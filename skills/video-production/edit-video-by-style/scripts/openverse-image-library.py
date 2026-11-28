@@ -45,7 +45,7 @@ def search(project, qfile):
         for attempt in range(0 if ov_down else 2):   # Openverse đã hỏng ở từ khoá trước → khỏi chờ lại
             try:
                 data = json.load(urllib.request.urlopen(urllib.request.Request(
-                    "https://api.openverse.org/v1/hinh-anh/?" + params, headers={"User-Agent": UA}), timeout=90))
+                    "https://api.openverse.org/v1/images/?" + params, headers={"User-Agent": UA}), timeout=90))
                 items = [{k: r.get(k) for k in ("id", "title", "url", "creator", "license", "license_version",
                                                 "foreign_landing_url", "width", "height", "source")} for r in data.get("results", [])]
                 break

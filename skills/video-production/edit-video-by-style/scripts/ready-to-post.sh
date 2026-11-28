@@ -63,7 +63,7 @@ case $V in
     for f in read-first.md direction-split.md; do [ -f $B/$f ] || { echo "✗ thiếu $B/$f (viết theo edit-video-by-style/references/split-by-direction.md mục Giao)"; exit 1; }; done
     mkdir -p "$CD"; cp $B/read-first.md $CD/; cp $B/direction-split.md $CD/direction-split-3-directions.md
     for l in $B/checks/skill-errors.md $B/2-full-version/checks/skill-errors.md; do [ -f $l ] && { cp $l $CD/; break; }; done   # lỗi kỹ năng ở checks/ của buổi hoặc của bản đầy đủ
-    for n in $BO_NAO/projects/content-log/huong-*.md; do cp $n $CD/work-log-${n:t}; done
+    for n in $BO_NAO/projects/content-log/direction-*.md; do cp $n $CD/work-log-${n:t}; done
     PD=$B/2-full-version/motion/src/captions.js SRT=$B/2-full-version/checks/cleanup/transcript.srt
     if [ -f $PD ]; then   # bản lời đã sửa (phụ đề cả buổi) → văn bản có mốc giờ
       node --no-warnings -e 'import(process.argv[1]).then(m=>{const f=s=>[s/3600,s%3600/60,s%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":");

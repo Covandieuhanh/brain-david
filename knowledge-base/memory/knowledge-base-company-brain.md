@@ -9,7 +9,7 @@ metadata:
 
 **Why:** công ty và cá nhân là hai câu hỏi khác nhau (công ty vận hành thế nào / David là ai), người được xem cũng khác nhau.
 
-**How to apply:** việc về công ty, đội, khách của công ty, giải pháp (Văn Phòng Shop…) thì AI làm và ghi ở bộ não công ty, đẩy bằng `bash ~/Documents/bo-nao-veltrix/sync.sh`; không ghi vào `bo-nao-david` (projects, status-report, idea-list). Khung tư duy (`business-model.md`) và sáu luật chỉ có một bản ở bộ não cá nhân, bộ não công ty trỏ tới đó. Tổng hợp nhóm Telegram công ty ghi ở `bo-nao-veltrix/operations-bot/work-log/`. Liên quan [[knowledge-base-profile-and-filter]].
+**How to apply:** việc về công ty, đội, khách của công ty, giải pháp (Văn Phòng Shop…) thì AI làm và ghi ở bộ não công ty, đẩy bằng `bash ~/Documents/bo-nao-veltrix/dong-bo.sh`; không ghi vào `bo-nao-david` (projects, status-report, idea-list). Khung tư duy (`business-model.md`) và sáu luật chỉ có một bản ở bộ não cá nhân, bộ não công ty trỏ tới đó. Tổng hợp nhóm Telegram công ty ghi ở `bo-nao-veltrix/dieu-hanh/nhat-ky/`. Liên quan [[knowledge-base-profile-and-filter]].
 
 Nguồn của luật: `AGENTS.md` mục "Giữ bộ não luôn mới" (hai bộ não). Ghi nhớ này giữ ngày, lời David, lý do.
 

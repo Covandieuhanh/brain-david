@@ -24,7 +24,7 @@ VAN_BAN = {'.md', '.py', '.sh', '.mjs', '.js', '.jsx', '.ts', '.tsx', '.json', '
 BO_QUA_THU_MUC = {'.git', '.git-mac', 'tu-dong-hoa', 'node_modules', '__pycache__', '.venv', 'DaVinci Resolve', 'TV', '.Trash'}
 BAO_VE = re.compile(r"Documents/[12]-[a-z-]+/(?!so-tay(?![a-z0-9-]))[^\s'\"`)\]>]*|Documents/[12]-[a-z-]+(?:/so-tay(?![a-z0-9-]))?|com\.david\.[a-z0-9.-]+|channels/[a-z0-9-]+|\.local/share/[a-z0-9-]+"
                     r"|\.bo-nao-david/[^\s'\"`)]*|\.claude/(?:hoc-lien-tuc|channels|projects|logs|backups)[^\s'\"`)]*"
-                    r"|bo-nao-(?:david|veltrix)(?:-mac)?|Covandieuhanh/[A-Za-z0-9._-]+|https?://(?!github\.com/Covandieuhanh/bo-nao-david)[^\s)\]>'\"`]+")
+                    r"|bo-nao-veltrix/[^\s'\"`)\]>]*|bo-nao-\((?:david|veltrix)[^)]*\)|bo-nao-(?:david|veltrix)(?:-mac)?|Covandieuhanh/[A-Za-z0-9._-]+|https?://(?!github\.com/Covandieuhanh/bo-nao-david)[^\s)\]>'\"`]+")
 TIEN_TO = [('xem-nhanh-', 'preview-'), ('tap-', 'episode-'), ('hl-', 'highlight-'), ('thiet-bi-', 'device-')]
 BO_QUA_DUONG = ('/automation/rename/', 'check-two-layer-language.py')   # tài liệu về chính việc đổi tên: nói tới tên cũ có chủ đích
 BO_QUA_TEP = ('rename-table.md', 'bang-doi-ten.md', 'rename.py', 'doi-ten.py')   # bảng và chính công cụ: giữ tên cũ

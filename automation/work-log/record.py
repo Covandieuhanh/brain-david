@@ -211,14 +211,14 @@ def main():
                 work_id=os.environ.get("DAVID_NHAT_KY_VIEC"))
     else:
         source = options.file.expanduser().resolve(strict=True)
-        mode = "nhap-van-ban" if options.van_ban else "nhap-jsonl"
+        mode = "nhap-van-ban" if options.text else "nhap-jsonl"
         # Gắn mã nội dung vào bản nhập để nhập lại cùng dữ liệu không tạo dòng trùng.
         digest = hashlib.sha256()
         with source.open("rb") as file:
             for chunk in iter(lambda: file.read(1024 * 1024), b""):
                 digest.update(chunk)
-        print(collect(options.nguon, options.phien, {}, None if options.van_ban else source,
-                      source.read_text(encoding="utf-8") if options.van_ban else None,
+        print(collect(options.nguon, options.phien, {}, None if options.text else source,
+                      source.read_text(encoding="utf-8") if options.text else None,
                       mode, hashlib.sha256((mode + ":" + digest.hexdigest()).encode()).hexdigest(), options.viec))
 
 

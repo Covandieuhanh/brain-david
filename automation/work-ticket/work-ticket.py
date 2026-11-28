@@ -77,11 +77,20 @@ def thay(s, P, la, ghi=''):
             .replace('{GHI}', (ghi or '').strip().replace('"', '')))
 
 
+BUOC_CU = {'nhan-tai-nguyen': 'receive-resources', 'loc-phan-huong': 'filter-by-direction', 'ban-dai': 'long-version', 'bai-dang': 'post', 'giao': 'deliver', 'ghi-lai': 'write-back', 'nhan-yeu-cau': 'receive-request', 'moi-truong': 'environment', 'tao-du-an': 'create-project', 'lam-sach': 'cleanup', 'khung': 'framing', 'chep-loi': 'transcribe', 'phu-de': 'captions', 'chan-doan': 'diagnosis', 'phong-cach-nhac': 'music-style', 'ke-hoach-canh': 'scene-plan', 'tranh-che': 'avoid-covering', 'xem-thu': 'trial-preview', 'soat-ban-cuoi': 'final-check', 'phat-hanh': 'publishing', 'chep-loi-phu-de': 'transcribe-captions', 'nguoi-noi': 'speakers', 'chon-y': 'select-ideas', 'cat-kiem-loi': 'trial-cut-check', 'dung-clip': 'build-clips', 'danh-sach-cat': 'cut-list', 'muc-tieu': 'goals', 'doc-hinh-mau': 'study-role-models', 'duyet': 'approval', 'thuc-thi': 'execute', 'tu-ra-soat': 'self-review'}   # mã bước trước lá A11 · keep-old-name
+
+
 def doc_phieu(P):
     f = P / TEN_PHIEU
+    cu = P / 'kiem-tra' / 'phieu-viec.json'   # phiếu trước lá A11 (dự án chưa đổi tên) · keep-old-name
+    if not f.exists() and cu.exists():
+        f.parent.mkdir(parents=True, exist_ok=True); f.write_text(cu.read_text(encoding='utf-8'), encoding='utf-8')
     if not f.exists():
         thoat(f'⛔ {P} chưa có phiếu việc. Mở phiếu trước khi làm: python3 -I {REPO}/automation/work-ticket/work-ticket.py open <lá> "{P}"')
-    return json.loads(f.read_text(encoding='utf-8'))
+    ph = json.loads(f.read_text(encoding='utf-8'))
+    ph['la'] = LA_CU.get(ph.get('la'), ph.get('la'))                       # mã lá, mã bước cũ đọc theo tên mới
+    ph['buoc'] = {BUOC_CU.get(k, k): v for k, v in ph.get('buoc', {}).items()}
+    return ph
 
 
 def ghi_phieu(P, ph):
@@ -217,6 +226,8 @@ def lenh_mo(la_ten, P, moi, doi_la=None):
     P.mkdir(parents=True, exist_ok=True)
     f = P / TEN_PHIEU
     cu = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
+    if cu:
+        cu['la'] = LA_CU.get(cu['la'], cu['la'])
     if cu and cu['la'] != la_ten and len((doi_la or '').strip()) < 15:
         # lá do lệnh tạo dự án mở là lá của việc; đổi sang lá khác (thường ít bước hơn) phải có lý do, ghi vào phiếu và báo cáo
         thoat(f'⛔ {P} đã có phiếu lá {cu["la"]} (lá của việc). Không đổi sang lá {la_ten}; nếu thật sự sai lá thì thêm '

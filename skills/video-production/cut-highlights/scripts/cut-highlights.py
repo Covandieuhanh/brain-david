@@ -52,7 +52,7 @@ def verify(clip, expected):
 plan = json.load(open(os.path.join(P, "options.json"), encoding="utf-8"))
 if plan.get("status") == "blocked" or not plan.get("options"):
     sys.exit("⛔ options.json chưa có clip để cắt" + (f": {plan['reason']}" if plan.get("reason") else "") + " — sửa đầu vào rồi chạy lại bước chọn ý.")
-src = next(os.path.join(P, f) for f in sorted(os.listdir(P)) if f.startswith("nguon."))
+src = next(os.path.join(P, f) for f in sorted(os.listdir(P)) if f.startswith("source-media."))
 env = dict(os.environ, PATH="/opt/homebrew/bin:" + os.environ.get("PATH", ""))
 dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src], env=env))
 # khung hiển thị (ffmpeg tự áp metadata xoay khi giải mã) — để cắt lại đúng cỡ sau khi phóng
