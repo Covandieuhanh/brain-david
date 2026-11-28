@@ -61,7 +61,7 @@ Hình mẫu đã học và nhật ký: `knowledge-base/role-models/1-personal-im
    - Chép lời bằng `whisper-cli -m ~/whisper-models/ggml-large-v3-turbo.bin -l en`; chép từng chữ (`-ml 1 -sow`) trên đoạn định dùng để
      lấy mốc đầu câu, chữ then chốt, cuối câu. Đo nhịp và pha, kiểm bằng mốc chữ (chữ then chốt rơi đúng phách).
    - Cắt: `ffmpeg -ss <đầu câu> -t <dài> -i <bài> -af "afade=t=in:d=0.06,afade=t=out:st=<cuối câu − đầu câu>:d=2" -ar 48000
-     public/nhac-intro.wav`, `<dài>` = cuối câu − đầu câu + 2 giây.
+     public/intro-music.wav`, `<dài>` = cuối câu − đầu câu + 2 giây.
    - Ghi câu ghi nguồn vào `music-credits.txt` cạnh bản cuối; mọi video dùng intro phải ghi câu đó ở mô tả.
 4. **Cắt đoạn:** `bash assets/intro-template/scene-cut.sh <thư mục 1-source> <scene-list.txt> <dự án>/public/scenes` (màu điện ảnh chung nằm
    trong script).

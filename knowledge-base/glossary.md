@@ -126,7 +126,7 @@ tiếng Anh chuẩn thì dùng đúng cột "Tên dùng"; chưa có thì thêm m
 | `package.json`, `node_modules/`, `src/`, `public/` | Node và Remotion tìm đúng tên này | Cấu hình gói / thư viện / mã nguồn / tài nguyên công khai | — |
 | `main.swift` | Swift chỉ chạy lệnh cấp cao trong file tên này | Chương trình chính | — |
 | `settings.json`, `.gitignore`, `.env` | Claude Code / Git đọc đúng tên này | Cài đặt / danh sách bỏ qua / biến môi trường | — |
-| `~/Documents`, `~/Movies`, `~/Downloads`, `~/Desktop` | Thư mục hệ thống macOS | Tài liệu / video / tải về / màn hình chính | `~/documents`, `~/video`, `~/tai-ve`, `~/man-hinh-chinh` |
+| `~/Documents`, `~/Movies`, `~/Downloads`, `~/Desktop` | Thư mục hệ thống macOS | Tài liệu / video / tải về / màn hình chính | `~/documents`, `~/video`, `~/downloads`, `~/man-hinh-chinh` |
 | Thư mục app: ChatGPT, Codex, Obsidian, Zoom, DaVinci Resolve, TV | App tự tạo, đổi thì app tạo lại hoặc lỗi | — | — |
 | Lệnh `playwright-cli` và thư mục `.playwright-cli/` nó tự tạo, tên gói npm | Tên chương trình do nhà phát triển đặt | — | — |
 | Module Python được import (`_chung.py`, `brand_profile.py`, `slide_library.py`) | Python cấm gạch nối trong tên module, dùng gạch dưới | — | — |

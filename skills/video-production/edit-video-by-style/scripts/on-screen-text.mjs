@@ -3,7 +3,7 @@
 //   node on-screen-text.mjs xuat <dự án>            → <dự án>/on-screen-text.txt (kèm bản gốc .on-screen-text.json để nhận biết thay đổi)
 //   node on-screen-text.mjs ap <dự án> [--render]   → ghi phần đã sửa vào scenes.js / captions.js, báo cảnh cần render lại
 //                                                   --render: render lại đúng các cảnh đó + xuất lại final-video.mp4
-// An toàn: sao lưu vào checks/truoc-sua-chu/ trước khi ghi · chữ vừa bị sửa ở cả bảng lẫn kịch bản → KHÔNG ghi, liệt kê để hỏi ·
+// An toàn: sao lưu vào checks/before-text-fix/ trước khi ghi · chữ vừa bị sửa ở cả bảng lẫn kịch bản → KHÔNG ghi, liệt kê để hỏi ·
 // ghi xong đọc thử lại kịch bản, lỗi thì trả bản cũ · không đoán khi không xác định được chỗ cần sửa.
 // Chưa làm: dự án ghép (cut-list.js / plan.json) — sửa qua Claude.
 import fs from 'node:fs';
@@ -189,7 +189,7 @@ if (fail.length) {
 const patch = (src, ops) => [...ops].sort((a, b) => b.i - a.i).reduce((s, o) => s.slice(0, o.i) + o.text + s.slice(o.i + o.len), src);
 
 // Sao lưu → ghi → đọc thử
-const bak = path.join(P, 'checks/truoc-sua-chu');
+const bak = path.join(P, 'checks/before-text-fix');
 fs.mkdirSync(bak, {recursive: true});
 fs.copyFileSync(F.scenes, path.join(bak, 'scenes.js'));
 if (capsSrc) fs.copyFileSync(F.caps, path.join(bak, 'captions.js'));

@@ -41,8 +41,8 @@ $CACHE/podcast-venv/bin/python -c "import numpy" 2>/dev/null; co "môi trường
 ~/.venvs/pyannote/bin/python -c "import pyannote.audio,torch,sys;sys.exit(pyannote.audio.__version__!='$PYANNOTE_AUDIO' or not torch.__version__.startswith('$TORCH'))" 2>/dev/null; co "pyannote $PYANNOTE_AUDIO + torch $TORCH" $?
 [ -d ~/.cache/torch/pyannote/models--pyannote--speaker-diarization-3.1 ] && dong "ĐẠT  mô hình tách người nói" || print "CHÚ Ý mô hình tách người nói chưa có (podcast nhiều người sẽ đoán theo giọng) — xem install-video-tools.sh"
 if [[ $OSTYPE != darwin* ]]; then
-  $CACHE/mat-venv/bin/python -c "import cv2" 2>/dev/null && [ -s $CACHE/face_detection_yunet_2023mar.onnx ] && [ -s $CACHE/face_landmarker.task ]; co "dò mặt (YuNet)" $?
-  $CACHE/mat-venv/bin/python -c "import mediapipe" 2>/dev/null && dong "ĐẠT  đo độ mở miệng (MediaPipe)" || print "CHÚ Ý chưa có MediaPipe (máy chip ARM) — dò được mặt, đoán người nói theo miệng kém hơn Mac"
+  $CACHE/face-venv/bin/python -c "import cv2" 2>/dev/null && [ -s $CACHE/face_detection_yunet_2023mar.onnx ] && [ -s $CACHE/face_landmarker.task ]; co "dò mặt (YuNet)" $?
+  $CACHE/face-venv/bin/python -c "import mediapipe" 2>/dev/null && dong "ĐẠT  đo độ mở miệng (MediaPipe)" || print "CHÚ Ý chưa có MediaPipe (máy chip ARM) — dò được mặt, đoán người nói theo miệng kém hơn Mac"
 fi
 command -v zsh >/dev/null && command -v rsync >/dev/null; co "zsh, rsync" $?
 if grep -qi microsoft /proc/version 2>/dev/null && command -v powershell.exe >/dev/null; then
@@ -78,8 +78,8 @@ EOF
 fi
 cp "$BO_THU/scenes.js" "$BO_THU/captions.js" "$P/motion/src/"
 CHUP=(thu-the@3 thu-the@7 thu-the-2@15.5 captions@4 captions@12)
-( cd "$P/motion" && node preview-stills.mjs $CHUP >/dev/null 2>"$P/checks/loi-chup.txt" ) || { tail -5 "$P/checks/loi-chup.txt"; dong "LỆCH Remotion không chụp được khung"; }
-( cd "$P/motion" && node render-layers.mjs thu-the-2 >/dev/null 2>"$P/checks/loi-xuat.txt" ) || { tail -5 "$P/checks/loi-xuat.txt"; dong "LỆCH Remotion không xuất được cảnh"; }
+( cd "$P/motion" && node preview-stills.mjs $CHUP >/dev/null 2>"$P/checks/capture-error.txt" ) || { tail -5 "$P/checks/capture-error.txt"; dong "LỆCH Remotion không chụp được khung"; }
+( cd "$P/motion" && node render-layers.mjs thu-the-2 >/dev/null 2>"$P/checks/export-error.txt" ) || { tail -5 "$P/checks/export-error.txt"; dong "LỆCH Remotion không xuất được cảnh"; }
 [ -s "$P/media/thu-the-2.mov" ] && dong "ĐẠT  xuất cảnh ProRes có nền trong ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$P/media/thu-the-2.mov" | cut -c1-4) s)"
 
 if [ -n "$TAO_CHUAN" ]; then

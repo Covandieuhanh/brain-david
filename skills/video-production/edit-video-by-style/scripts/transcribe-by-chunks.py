@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Chép lời theo từng phân đoạn ngắn rồi hợp nhất (chính xác hơn chép cả file nơi ồn).
 Dùng: python3 -I transcribe-by-chunks.py <video|audio> <thư-mục-ra> [độ-dài-khúc-giây]
-Ra: <thư-mục-ra>/khuc-NNNN.json (whisper) và loi-hop-nhat.txt (mốc giờ + chữ).
+Ra: <thư-mục-ra>/khuc-NNNN.json (whisper) và merged-transcript.txt (mốc giờ + chữ).
 Lưu ý: cuối mỗi khúc whisper hay bịa câu kêu gọi đăng ký; script lọc các câu đó, người làm vẫn phải soát tay chỗ nghi ngờ."""
 import json, os, subprocess, sys, glob
 src, out = sys.argv[1], sys.argv[2]
@@ -28,6 +28,6 @@ while t < dur:
     except Exception as e:
         print('lỗi phân đoạn', i, e)
     os.remove(wav); t += L; i += 1
-with open(f'{out}/loi-hop-nhat.txt', 'w', encoding='utf-8') as f:
+with open(f'{out}/merged-transcript.txt', 'w', encoding='utf-8') as f:
     for a, b, tx in rows: f.write(f'[{a:8.2f} → {b:8.2f}] {tx}\n')
-print('xong', len(rows), 'câu ->', f'{out}/loi-hop-nhat.txt')
+print('xong', len(rows), 'câu ->', f'{out}/merged-transcript.txt')

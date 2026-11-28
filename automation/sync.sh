@@ -44,7 +44,7 @@ kiem_loi_tat() {
 
 # Nhiều máy cùng đẩy (Mac + các máy dựng video, 20/11/2026): kéo về trước, git tự gộp khi hai máy sửa khác chỗ.
 # Hai máy sửa trùng một dòng → huỷ lần gộp (repo về nguyên trạng, không mất bản nào), ghi sổ XUNG_DOT; đầu phiên sau Claude thấy và báo David.
-XUNG_DOT="$HOME/.claude/logs/xung-dot-nao.txt"
+XUNG_DOT="$HOME/.claude/logs/brain-conflict.txt"
 keo() {   # keo <gc|gr> <tên repo>
   local G=$1 TEN=$2 tep
   $G fetch -q origin || { echo "⚠ Không kết nối được GitHub ($TEN), bỏ qua bước kéo."; return 0; }

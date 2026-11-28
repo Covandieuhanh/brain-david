@@ -185,13 +185,13 @@ def main():
         for i, b in enumerate(bang, 1):
             fh.write(f"| {i} | {b.get('hieu_ung', b['id'])} | {b['file']} | {mm_ss(b['tu'])}–{mm_ss(b['den'])} | "
                      f"{mm_ss(b['bat_dau'])}–{mm_ss(b['ket_thuc'])} | {b.get('ghi_chu', '')} |\n")
-    # Cảnh viết theo MỐC GỐC trong từng đoạn ("canh": [{id, type, start, end, props}]) → đổi sang mốc video ghép, ghi canh-ghep.js
+    # Cảnh viết theo MỐC GỐC trong từng đoạn ("canh": [{id, type, start, end, props}]) → đổi sang mốc video ghép, ghi montage-scenes.js
     canh = []
     for b in bang:
         for c in b.get('canh', []):
             canh.append(doi_moc(c, b['lech'], b['tu'], b['den']))
     if canh:
-        with open(os.path.join(ra, 'canh-ghep.js'), 'w', encoding='utf-8') as fh:
+        with open(os.path.join(ra, 'montage-scenes.js'), 'w', encoding='utf-8') as fh:
             fh.write('// Tự sinh bởi combine-effect-library-segments.py — mốc đã đổi sang video ghép. Chép vào SCENES của scenes.js\n')
             fh.write('export const SCENES_GHEP = ' + json.dumps(canh, ensure_ascii=False, indent=1) + ';\n')
     if co_loi:

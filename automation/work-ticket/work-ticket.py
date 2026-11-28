@@ -27,7 +27,7 @@ REPO = Path(__file__).resolve().parents[2]
 LA_GOC = Path(__file__).resolve().parent / 'leaves'
 # Thư mục lá khác chỉ dùng cho bài kiểm (PHIEU_VIEC_THU=1); đầu ra kiểm bằng lá thử không được cổng giao nhận
 LA_DIR = Path(os.environ['PHIEU_VIEC_LA']) if os.environ.get('PHIEU_VIEC_THU') == '1' and os.environ.get('PHIEU_VIEC_LA') else LA_GOC
-SO = Path(os.environ.get('PHIEU_VIEC_SO', Path.home() / '.local/share/phieu-viec'))
+SO = Path(os.environ.get('PHIEU_VIEC_SO', Path.home() / '.local/share/work-ticket'))
 TEN_PHIEU = 'checks/work-ticket.json'
 LON = 64 << 20          # file lớn hơn 64 MB: vân tay nhanh (cỡ + 8 MB đầu + 8 MB cuối) cho bằng chứng trung gian
 

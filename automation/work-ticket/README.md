@@ -20,7 +20,7 @@ Lá của việc (tra ở [cây quy trình](../../process-tree.md)) và thư m�
 
 1. **Mở phiếu:** `python3 -I automation/work-ticket/work-ticket.py open <lá> <thư mục>`. Lệnh tạo dự án video tự mở phiếu: `create-project.sh` mở B6, `create-podcast.sh` mở B7, `create-highlights.sh` mở B8, `create-montage.sh` mở GHEP.
 2. **Làm từng bước:** `work-ticket.py next <thư mục>` in bước kế tiếp: file phải đọc trọn, lệnh của repo, bằng chứng phải có, lệnh kiểm phải đạt. Làm xong thì `work-ticket.py done <thư mục> <bước>` (bước cần mắt xem thêm `--seen "đã xem gì, thấy gì"`, bước cần ghi thêm `--note "…"`). Bước được phép bỏ: `work-ticket.py skip <thư mục> <bước> --reason "…"`.
-3. **Kiểm cả phiếu:** `work-ticket.py check <thư mục>`. Đạt thì vân tay đầu ra (file video cuối) vào sổ đạt của máy (`~/.local/share/phieu-viec/dat.jsonl`).
+3. **Kiểm cả phiếu:** `work-ticket.py check <thư mục>`. Đạt thì vân tay đầu ra (file video cuối) vào sổ đạt của máy (`~/.local/share/work-ticket/dat.jsonl`).
 4. **Bước sau khi đạt** (giao, ghi lại): giao video chỉ qua `ready-to-post.sh send <tập>`; lệnh này chạy cổng giao `work-ticket.py delivery-check` và từ chối video không phải đầu ra của phiếu đạt.
 5. **Góp ý của David** (lá B13): sửa trong chính dự án; bước nào có bằng chứng bị đổi thì tự hết hiệu lực cùng mọi bước dựa vào nó; `tiep` chỉ đúng bước phải làm lại.
 

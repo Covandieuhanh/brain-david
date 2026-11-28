@@ -11,6 +11,6 @@ if [[ $OSTYPE == darwin* ]]; then
   fi
   exec $BIN "$@"
 fi
-PY=~/.cache/edit-video-by-style/mat-venv/bin/python
+PY=~/.cache/edit-video-by-style/face-venv/bin/python
 [ -x $PY ] || { echo "⛔ Thiếu môi trường dò mặt — chạy: bash ${0:A:h}/../../../../automation/other-devices/install-video-tools.sh"; exit 1; }
 exec $PY "$SC/face-recognition.py" "$@" 2> >(grep -vE "^(W0000|I0000|INFO:)|absl::InitializeLog|inference_feedback_manager" >&2)

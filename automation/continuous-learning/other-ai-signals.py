@@ -2,15 +2,15 @@
 """TÍN HIỆU TỰ HỌC TỪ AI KHÁC (không gọi AI, không tốn token): other-ai-signals.py [--all]
 Bộ não phải học được từ mọi AI David dùng, không chỉ Claude: lời David sửa trong phiên Codex trước đây không bao giờ quay về
 bộ não. Script đọc phiên Codex (~/.codex/sessions/**/*.jsonl, hoặc thư mục ở biến CODEX_SESSIONS) chưa đọc, rồi ghi tín hiệu
-CÙNG ĐỊNH DẠNG với record-signals.py (thêm khoá "ai") vào ~/.claude/hoc-lien-tuc/tin-hieu.jsonl để vòng nhìn lại tuần gom chung.
+CÙNG ĐỊNH DẠNG với record-signals.py (thêm khoá "ai") vào ~/.claude/continuous-learning/signals.jsonl để vòng nhìn lại tuần gom chung.
 AI khác chưa có trình đọc riêng: xuất lịch sử trò chuyện rồi nhập bằng automation/work-log/ (lá A10, README phiếu việc).
-Đã đọc phiên nào ghi ở ~/.claude/hoc-lien-tuc/da-doc-ai-khac.txt; --all đọc lại từ đầu."""
+Đã đọc phiên nào ghi ở ~/.claude/continuous-learning/other-ai-read.txt; --all đọc lại từ đầu."""
 import glob, importlib.util, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('gth', os.path.join(HERE, 'record-signals.py'))
 gth = importlib.util.module_from_spec(spec); spec.loader.exec_module(gth)   # dùng chung mẫu nhận lời sửa và nơi ghi
-DA = os.path.join(os.path.dirname(gth.RA), 'da-doc-ai-khac.txt')
+DA = os.path.join(os.path.dirname(gth.RA), 'other-ai-read.txt')
 NGUON = os.environ.get('CODEX_SESSIONS', os.path.expanduser('~/.codex/sessions'))
 
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Hook SessionEnd (không gọi AI, không tốn token): đọc nhật ký phiên vừa xong, ghi TÍN HIỆU để skill continuous-learning gom cuối tuần.
 Tín hiệu: skill đã dùng · lời David sửa/nhắc lại/không hài lòng (trích ngắn) · lỗi công cụ (tổng + theo tên công cụ) · số lượt.
-Ghi vào ~/.claude/hoc-lien-tuc/tin-hieu.jsonl (ở lại máy: có trích lời chat, không đưa GitHub).
+Ghi vào ~/.claude/continuous-learning/signals.jsonl (ở lại máy: có trích lời chat, không đưa GitHub).
 Dùng tay: python3 -I record-signals.py <transcript.jsonl>   (hook thì đọc JSON từ stdin)."""
 import json, os, re, sys, time
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DUONG = re.compile(r"(?:skills|skills)(?:[/\\]video-production)?[/\\]([a-z0-9-]+)")
 
-RA = os.path.expanduser("~/.claude/hoc-lien-tuc/tin-hieu.jsonl")
+RA = os.path.expanduser("~/.claude/continuous-learning/signals.jsonl")
 SUA = re.compile(r"(sai|chưa đúng|không đúng|không phải|nhắc lại|đã bảo|đã nói|sao vẫn|sao lại|lại nữa|lần nữa|làm lại|"
                  r"không được|tệ|chán|tốn token|lâu quá|chậm|nhầm|thiếu|bỏ cái|đừng|không cần|vẫn còn|vẫn chưa)", re.I)
 

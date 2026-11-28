@@ -8,7 +8,7 @@ description: "Nhật ký thay đổi skill multichannel-distribution: quyết đ
 - Câu "Không cổng duyệt" đổi thành "sau Đ1 không dừng giữa chừng"; dọn và đưa dự án lên Drive chỉ khi David chốt bản cuối (Đ2); chữ "đăng" nói trước khi có bản cuối ("xong thì đăng") chưa được tính; Claude giao bản cuối rồi hỏi "đăng bản này?". Nhật ký nội dung và sổ danh mục được ghi trước Đ1 (phần ghi chép). Góp ý của David là lời duyệt cho chính thay đổi đó. Lý do: David nói ngày 22/11 "không có trường hợp nào mà chạy lệch quy trình"; luật chung ở `process-tree.md` mục 1.
 
 ## Tái bản 4 — 20/11/2026: gom ý trùng giữa các file, bảng projects/upgrades/upgrade-4.md
-- 20/11/2026 · luật "Máy chỉ dựng video" (`vai-may` = `chi-video`): dấu ngày chuyển từ SKILL.md về đây.
+- 20/11/2026 · luật "Máy chỉ dựng video" (`machine-role` = `video-only`): dấu ngày chuyển từ SKILL.md về đây.
 
 ## Tái bản 3 — 14/11/2026: bản luật viết lại từ bảng projects/upgrades/republish-3-video.md
 - Mục "Nhật ký" ở cuối SKILL.md chuyển về đây:

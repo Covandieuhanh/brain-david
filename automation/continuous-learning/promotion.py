@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CÔNG CỤ THĂNG CẤP (trục tri thức mục 4): đếm chủ đề lặp lại trong các sổ tầng 3 rồi đề xuất thăng cấp; chỉ đề xuất, không tự sửa.
 Nguồn đọc: mọi changelog.md, common-errors.md, projects/content-log/, knowledge-base/root-evidence-log.md, ghi nhớ knowledge-base/memory/,
-và sổ tín hiệu ~/.claude/hoc-lien-tuc/tin-hieu.jsonl (lời David sửa, chỉ ở máy này).
+và sổ tín hiệu ~/.claude/continuous-learning/signals.jsonl (lời David sửa, chỉ ở máy này).
 Khoá gom nhóm: tham chiếu file trong dấu ` `, liên kết [[memory-note]], "khối N", và bốn chữ đầu của lời trích trong ngoặc kép.
 Đề xuất: khoá xuất hiện ở ≥ 2 mục khác ngày → nên có cách làm ở tầng 2 (kiểm xem quy trình đã ghi chưa); ≥ 3 mục khác ngày → đủ điều kiện
 lên tầng 1 nếu đã có câu kiểm: vòng tuần tự đưa lên, báo David sau. Dùng: python3 -I automation/continuous-learning/promotion.py [--details]"""
@@ -29,7 +29,7 @@ for mau in ['**/changelog.md', '**/common-errors.md', 'projects/content-log/*.md
     for p in glob.glob(mau, recursive=True):
         if any(b in p for b in BO): continue
         muc += muc_tu_file(p)
-th = os.path.expanduser('~/.claude/hoc-lien-tuc/tin-hieu.jsonl')
+th = os.path.expanduser('~/.claude/continuous-learning/signals.jsonl')
 if os.path.exists(th):
     for l in open(th, encoding='utf-8', errors='ignore'):
         try: o = json.loads(l)

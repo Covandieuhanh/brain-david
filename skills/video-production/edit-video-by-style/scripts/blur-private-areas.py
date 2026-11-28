@@ -4,7 +4,7 @@
 Bám mặt phẳng màn hình bằng đặc trưng SIFT + phép biến đổi phối cảnh (homography) từ vài khung mẫu, nên vùng mờ đi theo màn hình
 khi máy rung, phóng gần, ra xa. Chỉ làm mờ đúng vùng khai báo; tiếng giữ nguyên.
 
-Dùng (Python của ~/.cache/edit-video-by-style/mat-venv, có OpenCV):
+Dùng (Python của ~/.cache/edit-video-by-style/face-venv, có OpenCV):
   python -I blur-private-areas.py <video-vào> <video-ra> <vung.json>
 vung.json:
   {"khoang": [12.5, 56.5],                       # chỉ xử lý trong khoảng giây này của video vào

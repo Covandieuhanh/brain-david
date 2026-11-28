@@ -40,9 +40,9 @@ Thiết bị mới: lần đầu cài, chạy `check-device.sh` để xác nhậ
 ## Việc của Mac chính
 
 - **Nâng phiên bản công cụ** (Remotion, ffmpeg…): cài phiên bản mới, dựng thử, sửa `versions.env`, `package.json` và `package-lock.json` của mẫu. Sau đó tạo lại bản chuẩn: `zsh automation/other-devices/check-device.sh --create-standard <video người nói rõ mặt> <giây bắt đầu>`, rồi đẩy GitHub. Thiết bị khác chạy lại `install-video-tools.sh` rồi `check-device.sh`.
-- **Đo lại hệ số dò mặt** khi đổi cách dò: `~/.cache/edit-video-by-style/mat-venv/bin/python skills/video-production/edit-video-by-style/scripts/measure-face-coefficients.py <video> …`
+- **Đo lại hệ số dò mặt** khi đổi cách dò: `~/.cache/edit-video-by-style/face-venv/bin/python skills/video-production/edit-video-by-style/scripts/measure-face-coefficients.py <video> …`
 - Bộ thử thiết bị (đoạn 20 s và bản chuẩn) nằm trên Drive `source-footage/_bo-thu-may/`, không đưa lên GitHub (vì là video gốc).
 
 ## Nhiều thiết bị cùng đẩy
 
-Đầu phiên Claude kéo về, cuối phiên đẩy lên; git tự gộp khi hai thiết bị sửa khác chỗ. Nếu hai thiết bị sửa trùng một dòng, `sync.sh` huỷ lần gộp (không mất bản nào) và ghi `~/.claude/logs/xung-dot-nao.txt` (đường dẫn lưu chung cho mọi AI trên máy; sync.sh tự tạo). Đầu phiên sau, AI chạy sync.sh (Claude: hook tự chạy) thấy cảnh báo ⛔ và gộp thủ công giúp David.
+Đầu phiên Claude kéo về, cuối phiên đẩy lên; git tự gộp khi hai thiết bị sửa khác chỗ. Nếu hai thiết bị sửa trùng một dòng, `sync.sh` huỷ lần gộp (không mất bản nào) và ghi `~/.claude/logs/brain-conflict.txt` (đường dẫn lưu chung cho mọi AI trên máy; sync.sh tự tạo). Đầu phiên sau, AI chạy sync.sh (Claude: hook tự chạy) thấy cảnh báo ⛔ và gộp thủ công giúp David.

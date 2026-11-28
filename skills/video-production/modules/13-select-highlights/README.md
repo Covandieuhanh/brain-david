@@ -32,13 +32,13 @@ zsh $BASE/scripts/check-environment.sh
 zsh $SKILL/scripts/create-highlights.sh "<thư mục dự án gốc | video dài>" <tên-ngắn> ["<phụ đề .srt/.vtt>"]   # chạy nền; dòng cuối = $P
 ```
 Kết quả nằm ở `~/Movies/episode-<tên>/3-highlights/`: `nguon.<ext>`, `type.txt` (podcast · self-filmed · unclear), `checks/source/`: `transcript.srt`, `word-timestamps.srt`,
-`loudness-005s.txt` (độ lớn tiếng mỗi 0,05 s), `frame-sheet.jpg`; từ dự án gốc thêm `captions-goc.js` (lời đã sửa chính tả — nguồn chữ chính),
-`scenes-goc.js` (tên tập, người nói, kịch bản gốc), `source-project.txt`. Khi đầu vào là file video, skill chép lời bằng whisper.cpp và `large-v3-turbo`
+`loudness-005s.txt` (độ lớn tiếng mỗi 0,05 s), `frame-sheet.jpg`; từ dự án gốc thêm `captions-source.js` (lời đã sửa chính tả — nguồn chữ chính),
+`scenes-source.js` (tên tập, người nói, kịch bản gốc), `source-project.txt`. Khi đầu vào là file video, skill chép lời bằng whisper.cpp và `large-v3-turbo`
 (không dùng faster-whisper hay pip); khi `type.txt = unclear`, người dựng xem `frame-sheet.jpg` rồi quyết định theo bảng bước 0.
 Người dựng không dùng câu do Whisper bịa đặt (`../../shared-rules.md` mục 1) làm câu chọn.
 
 ### 2. Bản đồ cả video (bắt buộc, trước khi chọn câu)
-Người dựng đọc hết toàn bộ lời (ưu tiên `captions-goc.js`, không có thì dùng bản chép lời; sửa chính tả bằng `youtube-captions.srt`), ghép thành câu hoàn chỉnh,
+Người dựng đọc hết toàn bộ lời (ưu tiên `captions-source.js`, không có thì dùng bản chép lời; sửa chính tả bằng `youtube-captions.srt`), ghép thành câu hoàn chỉnh,
 rồi ghi vào đầu `$P/cut-plan.md`:
 - **Nỗi đau** video giải quyết và **lời hứa cốt lõi** — mỗi thứ một câu nguyên văn kèm mốc.
 - **Lời kêu gọi**: liệt kê MỌI câu kêu gọi kèm mốc, xếp theo độ mạnh; đánh dấu **lời kêu gọi chính** (việc người nói muốn người xem
@@ -105,7 +105,7 @@ Clip không có câu HANHDONG hoặc KEUGOI dùng được thì không dừng: k
 
 ### 6. Cắt ghép + tự kiểm
 Viết `$P/options.json` — mỗi clip một mục trong `options` (A, B, C…), câu **theo thứ tự phát trong clip**; mốc `start`/`end` = chữ đầu / chữ cuối của câu (tra `checks/source/word-timestamps.srt`),
-`text` = nguyên văn câu (từ captions-goc.js nếu có):
+`text` = nguyên văn câu (từ captions-source.js nếu có):
 ```json
 {"options": [
   {"id": "A", "layout": "Giao việc sớm, chốt cuối", "chon_y": {"boi_canh": "…", "y_tron": "…", "mang_ve": "…", "chua_lai": "…"}, "pieces": [

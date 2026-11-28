@@ -5,7 +5,7 @@ description: "Hệ thống lịch đăng bài Facebook cá nhân: 4 bài viết 
 # Hệ thống lịch đăng bài — Facebook cá nhân
 
 Hồ sơ hình ảnh (định vị, 4 trụ, 5 kiểu bài nền, luật ảnh): [personal-facebook-image.md](personal-facebook-image.md) · khung lịch: `channel.json` → `lich.facebook_ca_nhan`.
-**Trang đăng bài: http://localhost:8765/bai-dang** (cùng máy chủ với trang Kết quả video `automation/results-viewer.py`; tự bật khi mở máy bằng launchd `com.david.xem-ket-qua`, cài đặt bằng `bash automation/install-viewer-page.sh`): mỗi bài là một thẻ có giờ đăng, chữ đăng + nút **Chép bài**, ảnh hoặc video + nút **Tải**, nút **Đã đăng** (ghi `.posted` trong thư mục ngày).
+**Trang đăng bài: http://localhost:8765/post** (cùng máy chủ với trang Kết quả video `automation/results-viewer.py`; tự bật khi mở máy bằng launchd `com.david.results-viewer`, cài đặt bằng `bash automation/install-viewer-page.sh`): mỗi bài là một thẻ có giờ đăng, chữ đăng + nút **Chép bài**, ảnh hoặc video + nút **Tải**, nút **Đã đăng** (ghi `.posted` trong thư mục ngày).
 **Bài và ảnh** (sản phẩm, không đưa lên GitHub): `~/Documents/1-nghe-nghiep/bai-dang/` — mỗi ngày đăng là một thư mục `YYYY-MM-DD/` (`bai.md`, `anh.png`, `.posted` khi đã đăng: trang sẽ ẩn bài đó), video sẵn ở `ready-video/<tên>/`, kho ở `kho-bai-nen/`, bản tóm tắt tuần `tuan-YYYY-MM-DD.md`.
 
 ## Mục tiêu

@@ -23,7 +23,7 @@ for p in sorted(glob.glob('knowledge-base/memory/*.md')):
     if tuoi > NGAY: print(f'  - {ten} ({tuoi} ngày)'); n += 1
 print('  (không có)' if n == 0 else f'  → {n} ghi nhớ: đề xuất cất knowledge-base/memory/archive/, David duyệt')
 print(f'== Skill không có tín hiệu dùng trong {NGAY} ngày (máy này)')
-th = os.path.expanduser('~/.claude/hoc-lien-tuc/tin-hieu.jsonl'); dung = set()
+th = os.path.expanduser('~/.claude/continuous-learning/signals.jsonl'); dung = set()
 if os.path.exists(th):
     for l in open(th, encoding='utf-8', errors='ignore'):
         try: o = json.loads(l)

@@ -12,7 +12,7 @@ def khung(W, H, cx, out):
     d.ellipse([hx - r, hy - int(r * 1.2), hx + r, hy + int(r * 1.2)], fill=(236, 200, 170))                        # mặt
     d.pieslice([hx - int(r * 1.05), hy - int(r * 1.35), hx + int(r * 1.05), hy + int(r * 0.6)], 180, 360, fill=(40, 34, 30))   # tóc
     im.save(out, quality=92)
-khung(1080, 1920, 0.5, sys.argv[1] + '/nguoi-doc.jpg'); khung(1920, 1080, 0.66, sys.argv[1] + '/nguoi-ngang.jpg')
+khung(1080, 1920, 0.5, sys.argv[1] + '/person-vertical.jpg'); khung(1920, 1080, 0.66, sys.argv[1] + '/person-horizontal.jpg')
 for i, (a, b) in enumerate([((42, 111, 151), (255, 183, 3)), ((33, 158, 188), (2, 48, 71))]):
     im = Image.new('RGB', (1280, 960), a); d = ImageDraw.Draw(im)
     d.rounded_rectangle([160, 160, 1120, 800], 60, fill=b); d.ellipse([480, 300, 800, 620], fill=a)

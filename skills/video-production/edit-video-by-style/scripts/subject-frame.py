@@ -71,8 +71,8 @@ run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=black:s={PW}x{P
 THU = "--dry-run" in sys.argv   # --dry-run <giây>: chỉ ra checks/frames/thu.jpg một khung để soát vị trí (vài giây), không dựng video
 if THU:
     t0 = float(sys.argv[sys.argv.index("--dry-run") + 1]); v0 = [v for v in V if v.get("tu", 0) <= t0][-1]
-    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.2f}", "-i", src, "-frames:v", "1", f"{CK}/thu-goc.png"])   # tách khung trước: ảnh tĩnh ghép ảnh tĩnh
-    run(["ffmpeg", "-v", "error", "-y", "-i", bg, "-i", mask, "-i", f"{CK}/thu-goc.png", "-filter_complex",
+    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.2f}", "-i", src, "-frames:v", "1", f"{CK}/source-test.png"])   # tách khung trước: ảnh tĩnh ghép ảnh tĩnh
+    run(["ffmpeg", "-v", "error", "-y", "-i", bg, "-i", mask, "-i", f"{CK}/source-test.png", "-filter_complex",
          f"[2:v]crop={cw}:{ch}:{v0['x']}:{v0['y']},scale={PW}:{PH}:flags=lanczos,format=yuva420p[c];[1:v]format=gray[m];[c][m]alphamerge[p];"
          f"[0:v][p]overlay={PX}:{PY}", "-frames:v", "1", f"{CK}/thu.jpg"])
     print(f"{CK}/thu.jpg"); sys.exit(0)

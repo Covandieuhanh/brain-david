@@ -15,7 +15,7 @@ KH = json.load(open(sys.argv[1], encoding='utf-8'))
 P0 = os.path.expanduser(KH['nguon'])
 SRC = os.path.join(P0, 'media', 'source-video.mp4')
 DEM = float(KH.get('dem', 0.12))
-TAM = os.path.expanduser('~/Movies/tai-ve/tach-' + os.path.basename(os.path.dirname(P0.rstrip('/'))))
+TAM = os.path.expanduser('~/Movies/downloads/tach-' + os.path.basename(os.path.dirname(P0.rstrip('/'))))
 os.makedirs(TAM, exist_ok=True)
 
 s = open(os.path.join(P0, 'motion/src/captions.js'), encoding='utf-8').read()

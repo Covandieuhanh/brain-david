@@ -239,7 +239,7 @@ export const Intro = () => {
       <Sequence from={f(TEN)}>
         <ChotTen />
       </Sequence>
-      <Audio src={staticFile('nhac-intro.wav')} />
+      <Audio src={staticFile('intro-music.wav')} />
       <Sequence from={f(TEN)}>
         <Audio src={staticFile('sting.wav')} volume={0.3} />
       </Sequence>

@@ -44,7 +44,7 @@ node $SKILL/scripts/on-screen-text.mjs xuat "$P"            # → $P/on-screen-t
 node $SKILL/scripts/on-screen-text.mjs ap "$P"              # ghi vào scenes.js / captions.js, tự soát cảnh, báo cảnh cần render
 node $SKILL/scripts/on-screen-text.mjs ap "$P" --render     # render đúng các cảnh chờ + xuất lại final-video.mp4
 ```
-- Bản sao lưu nằm ở `checks/truoc-sua-chu/`. Chữ đổi ở cả bảng lẫn kịch bản, dòng bị xoá / để trống, hoặc không xác định chắc chỗ sửa thì script **không ghi gì**, liệt kê để hỏi.
+- Bản sao lưu nằm ở `checks/before-text-fix/`. Chữ đổi ở cả bảng lẫn kịch bản, dòng bị xoá / để trống, hoặc không xác định chắc chỗ sửa thì script **không ghi gì**, liệt kê để hỏi.
 - Claude sửa kịch bản sau khi xuất bảng thì xuất lại bảng. Phụ đề vẫn giữ đúng lời đã nói (luật "không bịa").
 - Claude không tự chạy `--render` khi David chưa yêu cầu. Chỉ đổi chữ, không đổi mốc: chữ dài hơn nhiều thì chụp thử cảnh đó.
 - Đồng bộ `hl` (từ tô màu của phụ đề) không tự đổi: sửa đúng từ đang tô thì nhờ Claude.

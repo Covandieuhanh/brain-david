@@ -3,7 +3,7 @@
 # → ~/Movies/episode-<tên>/3-highlights/ : nguon.<ext> + checks/source/ (transcript.srt, word-timestamps.srt, frame-sheet.jpg, khung-0X.jpg) + type.txt
 #   - Tham số 1 là THƯ MỤC dự án gốc (edit-podcast / edit-video-by-style, có motion/src/captions.js):
 #     lấy media/source-video.mp4 (bản không bìa — mốc khớp phụ đề; có source-video-raw.* cùng độ dài thì hình từ bản thô, tiếng bản cân), chép checks/source/{transcript,words}.srt và
-#     captions.js đã sửa chính tả (checks/source/captions-goc.js), scenes.js (checks/source/scenes-goc.js) — không chép lời lại.
+#     captions.js đã sửa chính tả (checks/source/captions-source.js), scenes.js (checks/source/scenes-source.js) — không chép lời lại.
 #     type.txt = podcast | self-filmed theo projects.js của dự án gốc.
 #   - Tham số 1 là FILE video: chép lời bằng whisper.cpp (analyze-video.sh của skill gốc); type.txt = unclear (Claude xem
 #     frame-sheet.jpg để quyết). Phụ đề YouTube (tham số 3) → checks/source/youtube-captions.srt để đối chiếu chính tả.
@@ -32,8 +32,8 @@ if [ -d "$SRC" ]; then
     cp "$G/media/source-video.mp4" "$P/source-media.mp4"
   fi
   cp "$G/checks/source/transcript.srt" "$G/checks/source/word-timestamps.srt" "$P/checks/source/" 2>/dev/null || true
-  cp "$G/motion/src/captions.js" "$P/checks/source/captions-goc.js"
-  cp "$G/motion/src/scenes.js" "$P/checks/source/scenes-goc.js"
+  cp "$G/motion/src/captions.js" "$P/checks/source/captions-source.js"
+  cp "$G/motion/src/scenes.js" "$P/checks/source/scenes-source.js"
   grep -q "podcast: true" "$G/motion/src/projects.js" && echo podcast > "$P/type.txt" || echo self-filmed > "$P/type.txt"
   echo "$G" > "$P/checks/source/source-project.txt"
   # lời chép sẵn của dự án gốc có thể bị Whisper "ảo" → kiểm, ảo thì chép lại

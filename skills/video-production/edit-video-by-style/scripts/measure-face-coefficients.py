@@ -1,5 +1,5 @@
 """CHỈ CHẠY TRÊN MAC: đo hệ số quy đổi để cách dò mặt của máy khác (face-recognition.py) ra khung giống Vision của Mac.
-  ~/.cache/edit-video-by-style/mat-venv/bin/python measure-face-coefficients.py <video> [video …]
+  ~/.cache/edit-video-by-style/face-venv/bin/python measure-face-coefficients.py <video> [video …]
 Lấy 1 khung / 15 giây (360 px như lúc dựng), dò bằng cả hai cách, ghép từng cặp mặt, lấy trung vị độ lệch tâm, tỉ lệ rộng/cao,
 tỉ lệ độ mở miệng → ghi face-coefficients.json cạnh file này (đẩy GitHub là mọi máy dùng). Giữ nguyên ngưỡng đang có."""
 import json, os, shutil, statistics as st, subprocess, sys, tempfile

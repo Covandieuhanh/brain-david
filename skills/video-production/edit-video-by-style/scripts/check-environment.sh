@@ -12,7 +12,7 @@ if [[ $OSTYPE == darwin* ]]; then
   chk "Homebrew" "command -v brew" '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"  (cần mật khẩu máy — người dùng tự chạy)'
   chk "Swift (dò mặt bằng Vision)" "command -v swiftc" "xcode-select --install  (người dùng tự chạy)"
 else
-  chk "Dò mặt (YuNet)" "~/.cache/edit-video-by-style/mat-venv/bin/python -c 'import cv2'" "$CAI"
+  chk "Dò mặt (YuNet)" "~/.cache/edit-video-by-style/face-venv/bin/python -c 'import cv2'" "$CAI"
 fi
 chk "ffmpeg" "command -v ffmpeg" "$CAI"
 chk "whisper.cpp" "command -v whisper-cli" "$CAI"

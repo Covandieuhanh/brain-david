@@ -29,7 +29,7 @@ ghi nhật ký thay đổi, push, rồi báo David một dòng cho mỗi thay đ
 4. Chạy công cụ đo chồng chéo (`python3 -I skills/restructure/measure-overlap.py`) khi sửa từ 5 chỗ trở lên trong tuần; công cụ báo "NÊN NÂNG CẤP" thì nhắc David một dòng (Việc 4).
 
 ## Việc 1 — Nhìn lại tuần (hệ thống tự động gửi `[TU-HOC]` 07:00 sáng thứ 6 — ngày tổng kết tuần, hoặc khi David yêu cầu)
-Hệ thống tự động đã ghi sẵn tín hiệu cuối mỗi phiên Claude (hook `automation/continuous-learning/record-signals.py` ghi vào `~/.claude/hoc-lien-tuc/tin-hieu.jsonl`), không tốn token. **Trước khi gom, chạy `python3 -I automation/continuous-learning/other-ai-signals.py`** để thêm tín hiệu từ phiên Codex (khoá `"ai"`): bộ não học từ mọi AI David dùng, không chỉ Claude.
+Hệ thống tự động đã ghi sẵn tín hiệu cuối mỗi phiên Claude (hook `automation/continuous-learning/record-signals.py` ghi vào `~/.claude/continuous-learning/signals.jsonl`), không tốn token. **Trước khi gom, chạy `python3 -I automation/continuous-learning/other-ai-signals.py`** để thêm tín hiệu từ phiên Codex (khoá `"ai"`): bộ não học từ mọi AI David dùng, không chỉ Claude.
 1. Chạy `python3 -I automation/continuous-learning/count-skills.py 7` để có danh sách skill dùng nhiều, skill bị sửa nhiều, skill không dùng.
 2. Đọc các dòng 7 ngày qua trong `signals.jsonl` (chỉ trường `david_sua`, `skill`, `loi_cong_cu`). Gom **điều lặp ít nhất 2 lần**: cùng một
    lỗi, cùng một câu David phải nhắc, cùng một việc David làm thủ công. Cần thêm ngữ cảnh thì chạy `python3 -I automation/find-session.py "<từ khoá>"`,

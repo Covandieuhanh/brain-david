@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Người dọn kho skill (học từ "curator" của Hermes), không gọi AI: đếm skill nào được dùng, skill nào lâu không dùng,
-skill nào bị David sửa nhiều; in bảng ngắn cho skill continuous-learning. Nguồn: ~/.claude/hoc-lien-tuc/tin-hieu.jsonl + danh sách skill trong repo.
+skill nào bị David sửa nhiều; in bảng ngắn cho skill continuous-learning. Nguồn: ~/.claude/continuous-learning/signals.jsonl + danh sách skill trong repo.
 Dùng: python3 -I count-skills.py [số ngày, mặc định 30]"""
 import datetime as dt, glob, json, os, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TH = os.path.expanduser("~/.claude/hoc-lien-tuc/tin-hieu.jsonl")
+TH = os.path.expanduser("~/.claude/continuous-learning/signals.jsonl")
 # Tên cũ → tên hiện hành (đổi tên skill thì thêm một dòng ở đây, để tín hiệu cũ vẫn đếm đúng skill).
 
 

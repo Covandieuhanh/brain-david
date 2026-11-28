@@ -147,13 +147,13 @@ câu bằng `ffmpeg` (`trim` + `concat`, mờ tiếng 15–30 ms ở mỗi đầ
 ```bash
 zsh $POD/scripts/create-podcast.sh "$P/cat/<id>.mp4" highlight-<tên>-<id> "" trim-excess   # mỗi clip → ~/Movies/episode-<tên>/3-highlights/clip-<id> = $E (chỉ lấy tiếng)
 zsh $POD/scripts/transcribe.sh "$E"
-python3 -I $BASE/scripts/captions.py "$E"                         # rồi sửa chữ theo captions-goc.js của $P (đã sửa chính tả)
+python3 -I $BASE/scripts/captions.py "$E"                         # rồi sửa chữ theo captions-source.js của $P (đã sửa chính tả)
 PY=$(zsh $POD/scripts/install-python.sh); $PY $POD/scripts/split-speaker-turns.py "$E"; $PY $POD/scripts/audio-envelope.py "$E"
 ```
 - `create-podcast.sh … trim-excess` còn 0,4 s lặng cuối thì đệm thêm cho đủ 1 s lặng, cập nhật `project.duration`, chạy lại `audio-envelope.py`.
 - **Tông, nhạc, thẻ cuối**: chạy `python3 -I $SKILL/scripts/apply-highlights.py "$P" <id> "$E"` để ghi `motion/src/highlights.js` (cắt cứng: `bar: false`,
   không có chip tua; tự trừ phần cắt đầu ghi trong `checks/source-trim.txt`).
-- Số người nói (1|2) và `STAGE` lấy từ `scenes-goc.js`: `title` là tên tập gốc, `speakers` là tên người nói gốc, `show` giữ như gốc.
+- Số người nói (1|2) và `STAGE` lấy từ `scenes-source.js`: `title` là tên tập gốc, `speakers` là tên người nói gốc, `show` giữ như gốc.
   `theme.js`/`fonts.js` khác mặc định thì chép sang. Biểu tượng vẽ thêm trong dự án gốc thì chép `icons.jsx` nếu cảnh cần.
 - **Không bìa** (`COVER = null`) trừ khi David muốn — video ngắn vào thẳng câu hook (câu chạm).
 - `"endcard": {}` trong options.json là đủ (để trống thì lấy `STAGE.title` và người nói của `STAGE`); mẫu tự bỏ thẻ cuối ở video dọc ngắn.
@@ -206,7 +206,7 @@ Mẫu: `~/Movies/episode-di-trainer/3-highlights/clip-{A,B,C}`, thành phẩm �
 ```
 ~/Movies/episode-<tên>/3-highlights/   (<tên> = đúng tên tập của bản dài)
 ├── nguon.<ext> · type.txt          # video nguồn (bản không bìa nếu lấy từ dự án) · loại video gốc
-├── checks/source/                      # transcript.srt · word-timestamps.srt · loudness-005s.txt · frame-sheet.jpg · captions-goc.js · scenes-goc.js · youtube-captions.srt
+├── checks/source/                      # transcript.srt · word-timestamps.srt · loudness-005s.txt · frame-sheet.jpg · captions-source.js · scenes-source.js · youtube-captions.srt
 ├── options.json                  # các clip (A, B, C…), chon_y + câu theo thứ tự phát (Claude viết)
 ├── cat/<id>.mp4 · <id>.md · <id>-map.json · <id>-kiem.txt
 ├── cut-plan.md · posting.md · metrics.md

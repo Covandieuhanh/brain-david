@@ -15,11 +15,11 @@ Drive `covandieuhanh@gmail.com` › `Drive của tôi`. Mac chỉ lưu dữ li�
 | `deliverables/<tập>/long-version`, `highlight/` | Thành phẩm để David tải về điện thoại và đăng: bản dài, bản xem dung lượng nhỏ, clip, ảnh thu nhỏ, bài đăng, chương, số liệu — mọi sản phẩm làm ra đều được tải lên đầy đủ (25/11/2026) |
 | `deliverables/_buoi-<buổi>/` | Kết quả chung của một buổi tách theo hướng: `read-first.md` (hướng nào ra sản phẩm gì, ở đâu), phân hướng, bản chép lời cả buổi, nhật ký ba hướng, lỗi kỹ năng — nội bộ, không đăng |
 | `mac-backup/video/<tập>/` | Toàn bộ dự án dựng: `1-source/` (tệp gốc), final-video (mọi bản, đạt hay không), kịch bản, phụ đề, kế hoạch cắt, `publishing/`. File tạm (check, davinci, public, node_modules) đã bỏ: dựng lại được từ tệp gốc + kịch bản |
-| `mac-backup/tai-ve/` | File tải về chưa thuộc tập nào |
+| `mac-backup/downloads/` | File tải về chưa thuộc tập nào |
 | `mac-backup/documents/` | `1-nghe-nghiep`, `2-ca-nhan`, `9-luu-tru` (gồm sổ sắp xếp file 07/11), `Obsidian` |
 | `mac-backup/brain/` | `bo-nao-david` (repo bộ não, cả `.git`) + `bo-nho-claude-tam/` (ghi nhớ Claude theo từng thư mục dự án). Bản gốc bộ não vẫn là GitHub |
 
-Từ 11/11 chỉ đồng bộ bộ não, video gốc, thành phẩm video. `mac-backup/tai-ve` và `Documents` là đợt chuyển một lần ngày 11/11, không cập nhật tiếp. Không tải lên: mật khẩu, lịch sử chat chưa xử lý, bộ nhớ đệm, dữ liệu app, dữ liệu cá nhân.
+Từ 11/11 chỉ đồng bộ bộ não, video gốc, thành phẩm video. `mac-backup/downloads` và `Documents` là đợt chuyển một lần ngày 11/11, không cập nhật tiếp. Không tải lên: mật khẩu, lịch sử chat chưa xử lý, bộ nhớ đệm, dữ liệu app, dữ liệu cá nhân.
 
 ## Khi nào xoá video gốc (lời David 25/11/2026)
 "Các video nguồn mà đã có đủ các bản video kết quả theo các hướng rồi thì hoàn toàn có thể xóa các file gốc đi vì không dùng tới nữa;

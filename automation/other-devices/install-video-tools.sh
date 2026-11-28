@@ -128,11 +128,11 @@ fi
 
 if [ "$OS" != Darwin ]; then
   buoc "Dò mặt (thay Vision của Mac): YuNet + MediaPipe"
-  [ -x "$CACHE/mat-venv/bin/python" ] || uv venv -q --python "$PYTHON" "$CACHE/mat-venv"
-  if uv pip install -q --python "$CACHE/mat-venv/bin/python" "mediapipe==$MEDIAPIPE" "opencv-python-headless==$OPENCV" 2>/dev/null; then ok "mat-venv: mediapipe $MEDIAPIPE + opencv"
+  [ -x "$CACHE/face-venv/bin/python" ] || uv venv -q --python "$PYTHON" "$CACHE/face-venv"
+  if uv pip install -q --python "$CACHE/face-venv/bin/python" "mediapipe==$MEDIAPIPE" "opencv-python-headless==$OPENCV" 2>/dev/null; then ok "face-venv: mediapipe $MEDIAPIPE + opencv"
   else   # MediaPipe chưa có bản cho chip ARM trên Linux/Windows → vẫn dò khung mặt bằng YuNet, chỉ không đo độ mở miệng
-    uv pip install -q --python "$CACHE/mat-venv/bin/python" "opencv-python-headless==$OPENCV" && \
-      echo "  ⚠ mat-venv: chỉ có opencv (máy chip $(uname -m) chưa có MediaPipe) — dò được mặt, không đo độ mở miệng" || loi "opencv"
+    uv pip install -q --python "$CACHE/face-venv/bin/python" "opencv-python-headless==$OPENCV" && \
+      echo "  ⚠ face-venv: chỉ có opencv (máy chip $(uname -m) chưa có MediaPipe) — dò được mặt, không đo độ mở miệng" || loi "opencv"
   fi
   tai "$YUNET_URL" "$CACHE/face_detection_yunet_2023mar.onnx" "$YUNET_SHA"
   tai "$LANDMARK_URL" "$CACHE/face_landmarker.task" "$LANDMARK_SHA"

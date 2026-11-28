@@ -78,10 +78,10 @@ lien_ket "$REPO/projects/content-catalog.md" "$HOME/Movies/_content-catalog/cont
 # Hook đồng bộ 2 chiều: đầu phiên kéo về, cuối phiên đẩy lên
 if [ $CHI_VIDEO = 1 ]; then
   python3 -I "$REPO/automation/install-hooks.py" "$REPO" --video-only
-  echo "chi-video" > "$CL/vai-may"     # vai trò máy: các script biết đây là máy chỉ dựng video
+  echo "video-only" > "$CL/machine-role"     # vai trò máy: các script biết đây là máy chỉ dựng video
 else
   python3 -I "$REPO/automation/install-hooks.py" "$REPO"
-  echo "chinh" > "$CL/vai-may"
+  echo "main" > "$CL/machine-role"
 fi
 
 # Plugin của Claude Code: chỉ Telegram. Mod giao diện đã gỡ hết 13/11/2026 (ghi nhớ rule-no-interface-mods).
