@@ -414,50 +414,50 @@ const DungHay = ({sceneId, start, ...p}) => {
     <DungHayKhung start={start} f={f} w={w} h={SAFE.bottom - aTop - H * 0.2} {...p} /></div></AbsoluteFill>;
 };
 
-// Đối chiếu song song: dọc trên / dưới, ngang trái / phải
+// Đối chiếu song song (MagentX reel 272 nghìn lượt, đo 28/11/2026 — thiet-ke-bo-cuc/nguon-tham-khao/magentx-2026-11-20.md "Giao diện đo"):
+// dọc: khung trên y 0,226–0,542 và khung dưới y 0,587–0,905, tràn ngang, góc vuông, không viền, không bóng; dải giữa đen #0E0E0E;
+// nền ngoài là chính video làm mờ tối. Nhãn viên thuốc góc trên trái mỗi khung: khung đầu nền #17F2BE → #3E6E6A chữ trắng,
+// khung sau nền #FCFCFC → #D1D3D5 chữ #2E4A48; chữ đậm nghiêng in hoa. Hai khung có ngay từ đầu cảnh (mẫu cắt thẳng, không trượt).
+// Ngang: mẫu không có — đặt trái / phải cùng kiểu.
 const TrenDuoi = ({start, tren = {}, duoi = {}}) => {
-  const f = useCurrentFrame();
-  const aTop = Math.max(SAFE.top, BRAND_BOT + 40), bot = SAFE.bottom - (LAND ? 110 : 150);   // chừa dải phụ đề
-  const gap = 24, x0 = SAFE.left, x1 = W - SAFE.right;
-  const o1 = {x: x0, y: aTop, w: LAND ? (x1 - x0 - gap) / 2 : x1 - x0, h: LAND ? bot - aTop : (bot - aTop - gap) / 2};
-  const o2 = LAND ? {...o1, x: x0 + o1.w + gap} : {...o1, y: aTop + o1.h + gap};
-  const fs = LAND ? H * 0.026 : W * 0.032;
-  const O = ({b, nguon, t, tu}) => {
-    const p = ease(f, t, t + 14);
-    return (
-      <div style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: 28, overflow: 'hidden', border: `2px solid ${C.line}`,
-        boxShadow: `0 30px 80px rgba(${C.bongRgb},0.55)`, opacity: p, transform: LAND ? `translateX(${(1 - p) * 60 * tu}px)` : `translateY(${(1 - p) * 60 * tu}px)`}}>
-        <Hinh nguon={nguon} start={start} fs={fs * 1.6} />
-        {nguon.nhan && <div style={{position: 'absolute', left: 18, top: 16, padding: `${fs * 0.25}px ${fs * 0.6}px`, borderRadius: fs, background: `rgba(${C.theRgb},0.82)`,
-          fontFamily: BODY, fontWeight: 700, fontSize: fs, letterSpacing: 2, color: C.text, textTransform: 'uppercase'}}>{nguon.nhan}</div>}
-      </div>
-    );
-  };
-  return <FullShell><O b={o1} nguon={tren} t={2} tu={-1} /><O b={o2} nguon={duoi} t={8} tu={1} /></FullShell>;
+  const o1 = LAND ? {x: 0, y: H * 0.16, w: W * 0.495, h: H * 0.62} : {x: 0, y: H * 0.226, w: W, h: H * 0.316};
+  const o2 = LAND ? {...o1, x: W * 0.505} : {x: 0, y: H * 0.587, w: W, h: H * 0.318};
+  const ph = LAND ? H * 0.045 : H * 0.027;   // cao viên thuốc
+  const VIEN = [{nen: 'linear-gradient(90deg, #17F2BE, #3E6E6A)', chu: '#FFFFFF'}, {nen: 'linear-gradient(90deg, #FCFCFC, #D1D3D5)', chu: '#2E4A48'}];
+  const O = ({b, nguon, v}) => (
+    <div style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, overflow: 'hidden'}}>
+      <Hinh nguon={nguon} start={start} fs={ph * 0.9} />
+      {nguon.nhan && <div style={{position: 'absolute', left: W * (LAND ? 0.015 : 0.028), top: H * (LAND ? 0.025 : 0.014), height: ph, padding: `0 ${ph * 0.55}px`,
+        borderRadius: ph, background: VIEN[v].nen, display: 'flex', alignItems: 'center', fontFamily: BODY, fontWeight: 700, fontStyle: 'italic',
+        fontSize: ph * 0.6, color: VIEN[v].chu, textTransform: 'uppercase'}}>{nguon.nhan}</div>}
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{background: '#0E0E0E'}}>
+      <AbsoluteFill style={{overflow: 'hidden'}}><OffthreadVideo src={staticFile('goc.mp4')} trimBefore={fr(start)} muted
+        style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(30px) brightness(0.3)', transform: 'scale(1.1)'}} /></AbsoluteFill>
+      {!LAND && <div style={{position: 'absolute', left: 0, top: o1.y + o1.h, width: W, height: o2.y - o1.y - o1.h, background: '#0E0E0E'}} />}
+      <O b={o1} nguon={tren} v={0} /><O b={o2} nguon={duoi} v={1} />
+    </AbsoluteFill>
+  );
 };
 
-// Hình toàn khung + người nói trong ô tròn
+// Hình toàn khung + người nói trong ô tròn (MagentX reel 964 nghìn lượt, đo 28/11/2026): hình tràn khung, không lớp tối; ô tròn không viền,
+// không bóng, đường kính 0,352 bề ngang, tâm giữa ngang ở y 0,72 (dọc); phụ đề nằm trên ô. Ngang: mẫu không có — góc dưới phải cùng kiểu.
 const OTron = ({sceneId, start, hinh, noi_dung}) => {
-  const f = useCurrentFrame();
-  const {durationInFrames: d} = useVideoConfig();
   const m = MAT[sceneId] || {cx: 0.5, cy: 0.42, w: 0.18, h: 0.3};
-  const D = LAND ? H * 0.3 : W * 0.34;
-  const cx = LAND ? W - SAFE.right - D / 2 : (SAFE.left + W - SAFE.right) / 2, cy = SAFE.bottom - (LAND ? 110 : 150) - D / 2;
+  const D = LAND ? H * 0.34 : W * 0.352;
+  const cx = LAND ? W - SAFE.right - D / 2 : W / 2, cy = LAND ? H - SAFE.left - D / 2 - H * 0.08 : H * 0.72;
   const s = Math.max(m.h * H, m.w * W) * 2.3, sc = D / s;   // ô = mặt + tóc + vai
-  const k = pop(f, 6), ra = ease(f, d - 8, d, 1, 0);
   const Comp = noi_dung && NOI[noi_dung.type];
   return (
-    <FullShell>
-      <AbsoluteFill style={{opacity: ease(f, 0, 10)}}>
-        {hinh ? <Hinh nguon={hinh} start={start} /> : Comp ? <Comp start={start} sceneId={sceneId} nen={false} {...noi_dung.props} /> : null}
-      </AbsoluteFill>
-      {hinh && <AbsoluteFill style={{background: `linear-gradient(transparent 55%, rgba(${C.theRgb},0.6))`}} />}
-      <div style={{position: 'absolute', left: cx - D / 2, top: cy - D / 2, width: D, height: D, borderRadius: '50%', overflow: 'hidden',
-        border: `4px solid ${C.accent}`, boxShadow: `0 20px 60px rgba(${C.bongRgb},0.6)`, transform: `scale(${k * ra})`}}>
+    <AbsoluteFill style={{background: '#000'}}>
+      {hinh ? <Hinh nguon={hinh} start={start} /> : Comp ? <Comp start={start} sceneId={sceneId} nen={false} {...noi_dung.props} /> : null}
+      <div style={{position: 'absolute', left: cx - D / 2, top: cy - D / 2, width: D, height: D, borderRadius: '50%', overflow: 'hidden'}}>
         <OffthreadVideo src={staticFile('goc.mp4')} trimBefore={fr(start)} muted
           style={{position: 'absolute', left: D / 2 - m.cx * W * sc, top: D / 2 - m.cy * H * sc, width: W * sc, height: H * sc, maxWidth: 'none'}} />
       </div>
-    </FullShell>
+    </AbsoluteFill>
   );
 };
 

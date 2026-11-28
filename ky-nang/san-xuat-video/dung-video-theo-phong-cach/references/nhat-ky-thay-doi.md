@@ -6,6 +6,7 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 ## 28/11/2026 (khuya): chỉ giữ hiệu ứng có mẫu, dùng đúng như mẫu
 
+- MagentX đo từ reel thành công (David: "phân tích hình mẫu thành công thôi chứ không phải cái gì cũng học"): `tren-duoi` (272 nghìn lượt) và `o-tron` (964 nghìn lượt) viết lại đúng mẫu — khung góc vuông không viền, nhãn viên thuốc xanh ngọc / trắng, ô tròn không viền ở y 0,72. `cau-hoi` học từ reel không thành công nên chuyển lưu trữ. `dung-hay` đã đo, mã chưa viết lại; công cụ chặn coi "chưa đo mẫu" là lỗi. Quy trình học mẫu thêm điều 3: chỉ học nhóm dẫn đầu.
 - David: "đã học từ hình mẫu thì mọi thứ chuẩn đúng theo hình mẫu ở cả hiệu ứng và cả motion graphics … giá trị của bạn nằm ở phân tích … đừng sáng tạo và thêm linh tinh nữa"; chọn "Chỉ giữ hiệu ứng có mẫu". Luật: `thu-vien-tai-nguyen/nhan-dien-chung.md` mục 0 điều 3–4.
 - Hiệu ứng tự chế chuyển sang lưu trữ: `thiet-ke-bo-cuc/hieu-ung-luu-tru.json` (illus, diagram, card, action, nhan, kinetic, các kiểu cũ khung dọc, NhanTram, MauMach, DuongMay trừ thẻ tên và câu đắt). Mã giữ để video cũ dựng lại được.
 - Công cụ chặn mới `scripts/kiem-hieu-ung-co-mau.py <canh.js>`: báo 0 mới được xuất. Bảng chọn nhanh theo dạng nội dung ở `huong-dan-lua-chon.md` bước 0.

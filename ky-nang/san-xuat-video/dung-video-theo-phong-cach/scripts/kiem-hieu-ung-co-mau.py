@@ -37,15 +37,17 @@ def main():
             loi.append(f"{c['id']}: DuongMay chỉ còn thẻ tên và câu đắt (mẫu The Diary Of A CEO); kiểu này tự chế")
         if t == 'bocuc' and isinstance(p.get('noi_dung'), dict) and p['noi_dung'].get('type') in LUU['loai']:
             loi.append(f"{c['id']}: nội dung lồng '{p['noi_dung']['type']}' tự chế, không có mẫu")
+        if t == 'bocuc' and p.get('kieu') in LUU.get('bocuc_kieu', {}):
+            loi.append(f"{c['id']}: bocuc '{p['kieu']}' lưu trữ ({LUU['bocuc_kieu'][p['kieu']]})")
         k = f"{t}:{p.get('kieu', 'o-nguoi')}" if t == 'bocuc' else ''
         if k in LUU['chua_do_mau']:
             bao.append(f"{c['id']}: {k} chưa đo giao diện mẫu ({LUU['chua_do_mau'][k]})")
     for x in loi:
         print('!  ' + x)
     for x in bao:
-        print('?  ' + x)
+        print('!  ' + x)
     print(f"Hiệu ứng không có mẫu: {len(loi)} · chưa đo mẫu: {len(bao)}")
-    sys.exit(1 if loi else 0)
+    sys.exit(1 if loi or bao else 0)   # chưa đo mẫu cũng chặn: chưa đúng mẫu thì chưa dùng
 
 
 if __name__ == '__main__':
