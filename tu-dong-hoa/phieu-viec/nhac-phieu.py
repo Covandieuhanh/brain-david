@@ -1,1 +1,0 @@
-../../automation/work-ticket/ticket-reminder.py

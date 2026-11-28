@@ -55,11 +55,7 @@ def van_tay_file(f):
     return 'nhanh:' + h.hexdigest()
 
 
-LA_CU = {'GOC': 'ROOT', 'GHEP': 'MONTAGE'}   # mã lá trước lá A11 · keep-old-name
-
-
 def doc_la(la):
-    la = LA_CU.get(la, la)
     f = LA_DIR / f'{la}.json'
     if not f.exists():
         co = ', '.join(sorted(p.stem for p in LA_DIR.glob('*.json')))
@@ -77,24 +73,11 @@ def thay(s, P, la, ghi=''):
             .replace('{GHI}', (ghi or '').strip().replace('"', '')))
 
 
-BUOC_CU = {'nhan-tai-nguyen': 'receive-resources', 'loc-phan-huong': 'filter-by-direction', 'ban-dai': 'long-version', 'bai-dang': 'post', 'giao': 'deliver', 'ghi-lai': 'write-back', 'nhan-yeu-cau': 'receive-request', 'moi-truong': 'environment', 'tao-du-an': 'create-project', 'lam-sach': 'cleanup', 'khung': 'framing', 'chep-loi': 'transcribe', 'phu-de': 'captions', 'chan-doan': 'diagnosis', 'phong-cach-nhac': 'music-style', 'ke-hoach-canh': 'scene-plan', 'tranh-che': 'avoid-covering', 'xem-thu': 'trial-preview', 'soat-ban-cuoi': 'final-check', 'phat-hanh': 'publishing', 'chep-loi-phu-de': 'transcribe-captions', 'nguoi-noi': 'speakers', 'chon-y': 'select-ideas', 'cat-kiem-loi': 'trial-cut-check', 'dung-clip': 'build-clips', 'danh-sach-cat': 'cut-list', 'muc-tieu': 'goals', 'doc-hinh-mau': 'study-role-models', 'duyet': 'approval', 'thuc-thi': 'execute', 'tu-ra-soat': 'self-review'}   # mã bước trước lá A11 · keep-old-name
-
-
 def doc_phieu(P):
     f = P / TEN_PHIEU
-    cu = P / 'kiem-tra' / 'phieu-viec.json'   # phiếu trước lá A11 (dự án chưa đổi tên) · keep-old-name
-    if not f.exists() and cu.exists():
-        f.parent.mkdir(parents=True, exist_ok=True); f.write_text(cu.read_text(encoding='utf-8'), encoding='utf-8')
     if not f.exists():
         thoat(f'⛔ {P} chưa có phiếu việc. Mở phiếu trước khi làm: python3 -I {REPO}/automation/work-ticket/work-ticket.py open <lá> "{P}"')
-    return chuan(json.loads(f.read_text(encoding='utf-8')))
-
-
-def chuan(ph):
-    """Phiếu ghi mã lá, mã bước trước lá A11 thì đọc theo tên mới."""
-    ph['la'] = LA_CU.get(ph.get('la'), ph.get('la'))
-    ph['buoc'] = {BUOC_CU.get(k, k): v for k, v in ph.get('buoc', {}).items()}
-    return ph
+    return json.loads(f.read_text(encoding='utf-8'))
 
 
 def ghi_phieu(P, ph):
@@ -225,11 +208,10 @@ def so_mo():
 
 # ---------- lệnh ----------
 def lenh_mo(la_ten, P, moi, doi_la=None):
-    la_ten = LA_CU.get(la_ten, la_ten)
     la = doc_la(la_ten)
     P.mkdir(parents=True, exist_ok=True)
     f = P / TEN_PHIEU
-    cu = chuan(json.loads(f.read_text(encoding='utf-8'))) if f.exists() else None
+    cu = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
     if cu and cu['la'] != la_ten and len((doi_la or '').strip()) < 15:
         # lá do lệnh tạo dự án mở là lá của việc; đổi sang lá khác (thường ít bước hơn) phải có lý do, ghi vào phiếu và báo cáo
         thoat(f'⛔ {P} đã có phiếu lá {cu["la"]} (lá của việc). Không đổi sang lá {la_ten}; nếu thật sự sai lá thì thêm '
@@ -375,7 +357,7 @@ def lenh_giao_kiem(D):
         P = Path(d['P'])
         if P not in phieu_cache:
             try:
-                ph = chuan(json.loads((P / TEN_PHIEU).read_text(encoding='utf-8'))); la = doc_la(ph['la'])
+                ph = json.loads((P / TEN_PHIEU).read_text(encoding='utf-8')); la = doc_la(ph['la'])
                 tt = danh_gia(P, ph, la)
                 phieu_cache[P] = [b['id'] for b in la['buoc'] if not b.get('sau_dat') and tt[b['id']] not in ('dat', 'bo')]
             except (OSError, ValueError, SystemExit):
@@ -417,7 +399,7 @@ def lenh_dang_mo():
         if not (p / TEN_PHIEU).exists():
             continue
         try:
-            ph = chuan(json.loads((p / TEN_PHIEU).read_text(encoding='utf-8'))); la = doc_la(ph['la'])
+            ph = json.loads((p / TEN_PHIEU).read_text(encoding='utf-8')); la = doc_la(ph['la'])
             b = buoc_tiep(danh_gia(p, ph, la), la)
         except SystemExit:
             continue
@@ -425,26 +407,16 @@ def lenh_dang_mo():
             print(f'- {P} · lá {d["la"]} · bước kế tiếp: {b["id"]} ({b["ten"]})')
 
 
-LENH_CU = {'mo': 'open', 'tiep': 'next', 'xong': 'done', 'bo': 'skip', 'kiem': 'check',      # tên lệnh trước lá A11  # keep-old-name
-           'trang-thai': 'status', 'giao-kiem': 'delivery-check', 'dang-mo': 'open-list'}   # keep-old-name
-CO_CU = {'moi': 'fresh', 'mat': 'seen', 'ghi': 'note', 'ly-do': 'reason', 'doi-la': 'change-leaf'}  # keep-old-name
-
-
-LENH_CU = {'mo': 'open', 'tiep': 'next', 'xong': 'done', 'bo': 'skip', 'kiem': 'check',      # tên lệnh trước lá A11  # keep-old-name
-           'trang-thai': 'status', 'giao-kiem': 'delivery-check', 'dang-mo': 'open-list'}   # keep-old-name
-CO_CU = {'moi': 'fresh', 'mat': 'seen', 'ghi': 'note', 'ly-do': 'reason', 'doi-la': 'change-leaf'}  # keep-old-name
-
-
 def main(a):
     if len(a) < 1:
         thoat(__doc__, 2)
-    lenh = LENH_CU.get(a[0], a[0])
+    lenh = a[0]
     opt = {}
     pos = []
     i = 1
     while i < len(a):
         if a[i].startswith('--'):
-            k = CO_CU.get(a[i][2:], a[i][2:])
+            k = a[i][2:]
             if k == 'fresh':
                 opt[k] = True; i += 1; continue
             opt[k] = a[i + 1] if i + 1 < len(a) else ''; i += 2

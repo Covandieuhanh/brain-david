@@ -35,10 +35,10 @@ if not CHI_VIDEO:
 # Tự học: cuối phiên ghi tín hiệu (lời David sửa, skill dùng, lỗi) cho skill continuous-learning, không gọi AI.
 can["SessionEnd#continuous-learning"] = (f'python3 -I "{repo}/automation/continuous-learning/record-signals.py"', '/automation/continuous-learning/record-signals.py"')
 cho = {"PermissionRequest": 1800, "PreToolUse": 1800}
-# Hook trỏ vào đường dẫn tiếng Việt cũ (trước lá A11): đổi sang đường dẫn mới, giữ phần còn lại của lệnh
-sys.path.insert(0, os.path.join(repo, "automation", "rename"))
-from old_hook_paths import doi_hook_cu
-doi_hook_cu(hooks)
+# Hook trỏ vào tệp không còn trong repo (đổi tên, xoá) thì bỏ trước khi ghi hook mới
+sys.path.insert(0, os.path.join(repo, "automation"))
+from stale_hooks import bo_hook_gay
+bo_hook_gay(hooks, repo)
 for khoa, (cmd, dau) in can.items():
     su_kien = khoa.split("#")[0]
     ds = hooks.setdefault(su_kien, [])

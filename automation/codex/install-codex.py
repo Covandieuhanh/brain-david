@@ -69,9 +69,9 @@ can = {
     'SessionStart': (f'{PY} -I {REPO}/automation/codex/session-start-load.py', ('session-start-load.py', 'david-brain-session-start.py')),
     'UserPromptSubmit': (f'{PY} -I {REPO}/automation/work-ticket/ticket-reminder.py', ('ticket-reminder.py',)),
 }
-sys.path.insert(0, str(Path(REPO) / 'automation' / 'rename'))   # hook trỏ vào đường dẫn cũ (trước lá A11): đổi sang đường dẫn mới
-from old_hook_paths import doi_hook_cu
-doi_hook_cu(hooks)
+sys.path.insert(0, str(Path(REPO) / 'automation'))   # hook trỏ vào tệp không còn trong repo thì bỏ trước khi ghi hook mới
+from stale_hooks import bo_hook_gay
+bo_hook_gay(hooks, REPO)
 for su_kien, (cmd, dau) in can.items():
     ds = hooks.setdefault(su_kien, [])
     co = [h for g in ds for h in g.get('hooks', []) if any(x in h.get('command', '') for x in dau)]

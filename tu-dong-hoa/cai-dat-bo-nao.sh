@@ -1,1 +1,0 @@
-../automation/install-brain.sh

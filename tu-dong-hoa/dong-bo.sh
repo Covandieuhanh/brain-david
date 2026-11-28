@@ -1,1 +1,0 @@
-../automation/sync.sh

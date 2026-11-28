@@ -34,32 +34,6 @@ loai_tru_rieng() {
   mv "$tam" "$ex"
 }
 
-# Tự sửa sau đợt đổi tên sang tiếng Anh (lá A11, 29/11/2026): máy nào còn hook, lối tắt trỏ vào đường dẫn tiếng Việt cũ
-# thì tự cài lại một lần (lối tắt tương thích trong tu-dong-hoa/ giữ cho hook cũ chạy được tới lúc này) · keep-old-name
-tu_sua_hook() {
-  local CL="$HOME/.claude" vai=""
-  [ "$(cat "$CL/vai-may" 2>/dev/null)" = chi-video ] && vai="--chi-video"
-  if grep -q "/tu-dong-hoa/" "$CL/settings.json" 2>/dev/null || { [ -L "$CL/skills/san-xuat-video" ] && [ ! -e "$CL/skills/video-production" ]; }; then  # keep-old-name
-    echo "⚠ Hook hoặc lối tắt còn trỏ vào tên cũ: cài lại bộ não theo tên mới"
-    bash "$REPO/automation/install-brain.sh" "$REPO" $vai >/dev/null 2>&1 && echo "✓ Đã cài lại hook và lối tắt theo tên mới" || echo "⚠ Chưa cài lại được: chạy bash $REPO/automation/install-brain.sh"
-  fi
-  # Lối tắt bộ nhớ của mọi thư mục dự án còn trỏ vào thư mục cũ (co-so-tri-thuc/bo-nho) thì trỏ lại sang knowledge-base/memory · keep-old-name
-  for m in "$CL"/projects/*/memory; do
-    [ -L "$m" ] && [ ! -e "$m" ] && case "$(readlink "$m")" in *co-so-tri-thuc/bo-nho*) ln -sfn "$REPO/knowledge-base/memory" "$m" && echo "✓ Bộ nhớ: $m";; esac  # keep-old-name
-  done
-  # Dự án video và kho phiếu việc trên máy này còn tên cũ thì đổi theo bảng (một lần)
-  local MV="$HOME/Movies" SO="$HOME/.local/share/phieu-viec" cu=0
-  { [ -d "$MV/cho-dang" ] || ls -d "$MV"/tap-* >/dev/null 2>&1; } && cu=1   # keep-old-name
-  [ -f "$SO/dang-mo.jsonl" ] && { [ -f "$SO/open-list.jsonl" ] && cat "$SO/dang-mo.jsonl" >> "$SO/open-list.jsonl" && mv "$SO/dang-mo.jsonl" "$SO/dang-mo.jsonl.merged"; cu=1; }   # keep-old-name
-  if [ $cu = 1 ]; then
-    for d in "$MV" "$SO"; do [ -d "$d" ] && python3 -I "$REPO/automation/rename/rename.py" "$REPO/knowledge-base/rename-table.md" "$d" --apply 2>&1 | tail -1; done
-  fi
-  if grep -q "/tu-dong-hoa/" "$HOME/.codex/hooks.json" 2>/dev/null; then   # keep-old-name
-    python3 -I "$REPO/automation/codex/install-codex.py" >/dev/null 2>&1 && echo "✓ Đã cài lại hook Codex theo tên mới (mở /hooks trong Codex, chọn Trust)"
-  fi
-  return 0
-}
-
 kiem_loi_tat() {
   local CL="$HOME/.claude" thieu=0
   for p in "$CL/david.md" "$CL/CLAUDE.md" "$CL/skills/video-production" "$CL/skills/requirements-gathering" "$CL/skills/browser-control"; do
@@ -121,7 +95,6 @@ case "$CHE_DO" in
     [ -s "$XUNG_DOT" ] && { echo "⛔ Lần đồng bộ trước bị xung đột, bộ não máy này CHƯA lên GitHub:"; cat "$XUNG_DOT"; }
     keo gc bo-nao-david
     [ $CO_RIENG = 1 ] && keo gr bo-nao-david-mac
-    tu_sua_hook
     if [ -f "$REPO/automation/work-log/install.py" ]; then
       python3 -I "$REPO/automation/work-log/install.py" claude-code --da-cai-bo-nao ||
         echo "⚠ Chưa cài được nhật ký phiên Claude Code."

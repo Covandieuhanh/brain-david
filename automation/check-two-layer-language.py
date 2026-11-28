@@ -11,14 +11,14 @@ Công cụ chặn ba kiểu lỗi, chỉ ở phần vừa đổi (so với commi
      Tên nội dung của David được giữ: phần sau tiền tố episode-, preview-, highlight-, device-.
   2. Dòng văn bản mới trong tệp .md viết tiếng Việt không dấu (từ bốn từ quen thuộc trở lên, không có chữ có dấu).
   3. Dòng văn bản mới trong tệp .md dùng chữ viết tắt thường ngày ("vd.", "ko", "TB", "đc", "ntn").
-Không kiểm: lối tắt tương thích tu-dong-hoa/, bảng đổi tên và công cụ đổi tên, tài liệu tham khảo và nghiên cứu (tên nguồn bên ngoài),
+Không kiểm: bảng đổi tên và công cụ đổi tên, tài liệu tham khảo và nghiên cứu (tên nguồn bên ngoài),
 lưu trữ, dòng có chữ keep-old-name (cố ý giữ tên cũ). Chỉ dùng thư viện chuẩn của Python.
 """
 import os, re, subprocess, sys
 
 R = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 BANG = os.path.join(R, 'knowledge-base', 'rename-table.md')
-BO_QUA = ('tu-dong-hoa/', 'references/', 'research/', 'archive/', 'hermes/', 'mac-only/', '.claude-plugin/')  # keep-old-name
+BO_QUA = ('references/', 'research/', 'archive/', 'hermes/', 'mac-only/', '.claude-plugin/')  # keep-old-name
 BO_QUA_TEP = ('knowledge-base/rename-table.md', 'automation/rename/rename.py', 'automation/check-two-layer-language.py')
 TIEN_TO_NOI_DUNG = ('episode-', 'preview-', 'highlight-', 'device-', '_session-', '_buoi-')   # keep-old-name
 # Từ tiếng Việt viết không dấu hay gặp trong câu văn (không trùng từ tiếng Anh thông dụng)

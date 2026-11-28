@@ -118,18 +118,6 @@ class PhieuViec(unittest.TestCase):
         self.assertEqual(self.pv('open', 'NGAN', self.P, '--fresh').returncode, 1)
         self.assertEqual(self.pv('open', 'NGAN', self.P, '--fresh', '--change-leaf', 'mở nhầm lá, việc này là lá ngắn').returncode, 0)
 
-    def test_ten_lenh_cu_van_chay(self):
-        self.assertEqual(self.pv('open', 'THU', self.P).returncode, 0)                      # lệnh trước lá A11 vẫn nhận
-        self.viet('a.txt'); self.assertEqual(self.pv('done', self.P, 'a').returncode, 0)
-        self.assertEqual(self.pv('trang-thai', self.P).returncode, 0)  # keep-old-name
-
-    def test_phieu_truoc_doi_ten_doc_theo_ten_moi(self):
-        import importlib.util
-        sp = importlib.util.spec_from_file_location('wt', PV); wt = importlib.util.module_from_spec(sp); sp.loader.exec_module(wt)
-        ph = wt.chuan({'la': 'GOC', 'buoc': {'muc-tieu': {}, 'giao': {}, 'x': {}}})  # keep-old-name
-        self.assertEqual(ph['la'], 'ROOT')
-        self.assertEqual(sorted(ph['buoc']), ['deliver', 'goals', 'x'])
-
     def test_la_thu_khong_qua_cong_that(self):
         env = {k: v for k, v in self.env.items() if k != 'PHIEU_VIEC_THU'}
         r = subprocess.run([sys.executable, '-I', str(PV), 'mo', 'THU', self.P], capture_output=True, text=True, env=env)

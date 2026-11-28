@@ -1,1 +1,0 @@
-../automation/install-hooks.py
