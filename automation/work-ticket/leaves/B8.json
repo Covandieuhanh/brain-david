@@ -1,0 +1,87 @@
+{
+ "la": "B8",
+ "ten": "Cắt đoạn nổi bật thành clip ngắn",
+ "quy_trinh": "skills/video-production/cut-highlights/SKILL.md",
+ "skill": "skills/video-production/cut-highlights",
+ "nhac": "Clip cùng khung với video gốc; mọi chữ là nguyên văn lời người nói. Mỗi clip dựng trong dự án riêng có phiếu GHEP (hoặc B7 khi nguồn podcast) và phải đạt trước khi giao.",
+ "dau_ra": [],
+ "buoc": [
+  {
+   "id": "receive-request",
+   "ten": "Nhận yêu cầu, đặt mục tiêu, tra sổ danh mục",
+   "doc": [
+    "{REPO}/process-tree.md",
+    "{SKILL}/SKILL.md",
+    "{REPO}/skills/video-production/modules/13-select-highlights/README.md",
+    "{REPO}/skills/video-production/shared-rules.md"
+   ],
+   "ghi": "mục tiêu một dòng · nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · yêu cầu riêng của David"
+  },
+  {
+   "id": "create-project",
+   "ten": "Tạo dự án highlight, bản đồ cả video",
+   "lenh": "zsh {SKILL}/scripts/create-highlights.sh <video dài | dự án gốc> <tên-ngắn>",
+   "bang_chung": [
+    "type.txt",
+    "checks/source/*.srt"
+   ]
+  },
+  {
+   "id": "chon-y",
+   "ten": "Tự chọn ý theo bốn câu (bối cảnh, ý trọn, mang về, chừa lại), chọn câu, lời kêu gọi",
+   "bang_chung": [
+    "options.json"
+   ],
+   "ghi": "mỗi clip: ý trọn gì, vì sao hiểu được khi xem riêng; ý loại vì sao"
+  },
+  {
+   "id": "cat-kiem-loi",
+   "ten": "Cắt thử, kiểm lời từng clip",
+   "lenh": "python3 -I {SKILL}/scripts/cut-highlights.py {P}",
+   "bang_chung": [
+    "cat/*.mp4"
+   ],
+   "mat": "nghe từng clip cắt thử: câu đầu, câu cuối trọn, không mất ý"
+  },
+  {
+   "id": "dung-clip",
+   "ten": "Dựng từng clip trong dự án riêng, mỗi phiếu clip đạt",
+   "ghi": "đường dẫn thư mục chứa các dự án clip (ví dụ ~/Movies/episode-<tên>/3-highlights)",
+   "kiem": [
+    "python3 -I {REPO}/automation/work-ticket/check-children.py \"{GHI}\""
+   ]
+  },
+  {
+   "id": "publishing",
+   "ten": "Phát hành clip: lịch đăng, khung bìa, mô tả, bình luận ghim dẫn về bản đầy đủ",
+   "doc": [
+    "{REPO}/skills/video-production/modules/15-publishing/README.md",
+    "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md"
+   ],
+   "bang_chung": [
+    "publishing/*.md"
+   ],
+   "kiem": []
+  },
+  {
+   "id": "giao",
+   "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
+   "sau_dat": true,
+   "lenh": "chép final-video.mp4 của từng clip vào ~/Movies/ready-to-post/<tập>/highlight/ → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh gui <tập>",
+   "ghi": "tên tập trong ~/Movies/ready-to-post (chỉ tên thư mục)",
+   "kiem": [
+    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"$HOME/Movies/ready-to-post/{GHI}\""
+   ],
+   "ghi_min": 1
+  },
+  {
+   "id": "write-back",
+   "ten": "Báo cáo giao, ghi sổ danh mục, sửa quy trình nếu gặp lỗi, đẩy GitHub",
+   "sau_dat": true,
+   "doc": [
+    "{REPO}/skills/working-standards.md"
+   ],
+   "ghi": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push"
+  }
+ ]
+}

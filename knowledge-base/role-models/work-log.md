@@ -1,0 +1,46 @@
+---
+description: "Nhật ký hình mẫu: mỗi lần nghiên cứu một mục — ngày, câu hỏi, số mẫu, kết luận, áp dụng vào đâu (mới nhất ở trên)."
+---
+
+# Nhật ký hình mẫu
+
+Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số mẫu · kết luận · áp dụng. Luật: [README](README.md).
+
+## 28/11/2026 — 8.4 thư ký, trợ lý điều hành
+- Câu hỏi: thư ký giỏi làm gì để chủ tin tưởng giao việc; bot Sổ nhớ còn thiếu gì.
+- Mẫu: 6 (Getting Things Done, Athena, Văn phòng Thư ký Nhà Trắng, Bonnie Low-Kramen, Tim Ferriss, IAAP CAP); số liệu phần lớn tự công bố hoặc nguồn phụ.
+- Kết luận: năm điểm chung (đáng tin tuyệt đối · báo đầu ngày và nhìn lại tuần · làm sắc điều cần quyết · giao quyền rõ, nới dần · đo kết quả).
+  Đo bot 7 ngày (21–28/11): 30 tin, trả lời trung vị 16 giây; 6 tin mất vì hết hạn mức (đã sửa), 15 lần bị từ chối quyền ghi (đã sửa luật).
+- Áp dụng (David duyệt 28/11): `../../automation/notebook-bot/bot-rules.md` (gõ lệnh đúng dạng, "Anh cần quyết", thẻ nhìn lại tuần và chuẩn bị hẹn), `missed-messages.py`, `expense-calculator.py`, `measure-bot.py`, tài liệu sở thích trong sổ nhớ.
+
+## 23/11/2026 — 8.3 tư duy gốc (việc #41)
+- Câu hỏi: các bộ óc hàng đầu thế giới suy nghĩ, học, giải quyết vấn đề thế nào; khung của cố vấn chiến lược của David đúng tới đâu.
+- Mẫu: 17 (Aristotle, Descartes, Musk, Feynman, Luhmann, Pólya, Toyota, Munger, Dalio, Kahneman, Popper, Meadows, Deming, Boyd, Argyris,
+  Kolb, Kirkpatrick); bản gốc miễn phí hợp pháp có cho khoảng một nửa số người, phần còn lại dùng bản tóm tắt được công nhận, sách cần mua ghi ở README tài liệu.
+- Kết luận: khung của cố vấn cùng loại với các vòng tư duy nổi tiếng nhất (Pólya, Deming, Argyris) và gọn hơn; bổ sung phép thử hai loại vấn đề,
+  đo trước khi làm, năm câu kiểm sai, đo học bằng thay đổi.
+- Áp dụng: `../root-thinking.md` (tầng 0), `../business-model.md` mục 5–6.
+
+## 23/11/2026 — 2.9 độ dài thẻ thương hiệu, intro (việc #41)
+- Câu hỏi: intro thương hiệu của kênh lớn dài bao nhiêu, đặt ở đâu.
+- Mẫu: 4 tập thật (The Diary Of A CEO, Mel Robbins Podcast, Tony Robbins Podcast, Vietcetera "10.000 hours"), xem 100 giây đầu, trích thành lưới mỗi giây
+  một khung hình; thêm bài hướng dẫn (Renderforest, Marmoset: 1–10 giây).
+- Kết luận: thẻ thương hiệu 4–11 giây, sau đoạn mở đầu thu hút người xem 45–60 giây.
+- Áp dụng: intro bản 7 dài 12,7 giây kể cả 2 giây nhạc nhỏ dần (`brand-intro.md`). Chưa đủ 5 mẫu tập thật: lần sau bổ sung.
+
+## 23/11/2026 — 1.2 intro thương hiệu diễn giả (việc #41)
+- Câu hỏi: intro sang trọng của diễn giả, trainer trông thế nào.
+- Mẫu: 6 (John Sanei, Jacob Brown, Tony Robbins Australia; Trần Hồng Hải, Ngô Bích Hà, TS. Khiêm Nguyễn).
+- Kết luận: màu điện ảnh tối ấm, ít cảnh đẹp, khoảnh khắc thật, tên giãn chữ trên nền đen; không lấy mẫu rối mắt.
+- Áp dụng: intro bản 2 trở đi.
+
+## 20/11/2026 — 2.1 mở đầu, chia đoạn, minh hoạ (trường hợp đã giải)
+- 8 hình mẫu có số liệu (Ali Abdaal, Jeff Su, The Diary Of A CEO, Nguyễn Hữu Trí, Huy Luong, Nhật Anh AI, Giang Ơi, Khánh Vy), 19 trường hợp đã giải.
+- Áp dụng: `layout-design/solved-cases.md`, `selection-guide.md`. Cùng ngày học Cường Mê AI (nguyên lý minh hoạ tinh gọn).
+
+## 03–06/11/2026 — 2.2–2.5 các loại video (80 video Việt + quốc tế)
+- 20 video nói trước camera, 20 vlog, 20 podcast, 20 highlight Việt; 10 Shorts quốc tế lượt xem cao (03/11); Hieu Nguyen 50 video.
+- Áp dụng: `guidelines.md` (7 điểm chung), hồ sơ thương hiệu từng loại.
+
+## 04/11/2026 — 4.1 khung lãnh đạo (CCL)
+- Hồ sơ CCL 42 trang, chuyển thành bản văn bản 07/11. Áp dụng: khung ba tầng làm chủ, thuật ngữ dịch chuẩn.

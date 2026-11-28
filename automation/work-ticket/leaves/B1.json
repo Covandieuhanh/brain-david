@@ -1,0 +1,81 @@
+{
+ "la": "B1",
+ "ten": "Một tài nguyên thành bản dài, clip, bài đăng (phân phối đa kênh)",
+ "quy_trinh": "skills/video-production/multichannel-distribution/SKILL.md",
+ "skill": "skills/video-production/multichannel-distribution",
+ "nhac": "Phiếu này đặt ở thư mục tập ~/Movies/episode-<tên>. Mỗi sản phẩm (bản dài B6/B7, clip B8) có phiếu riêng trong dự án của nó và phải đạt. Claude không đăng; chỉ chuẩn bị gói đăng.",
+ "dau_ra": [],
+ "buoc": [
+  {
+   "id": "receive-resources",
+   "ten": "Nhận tài nguyên, tra sổ danh mục, chép lời theo phân đoạn",
+   "doc": [
+    "{REPO}/process-tree.md",
+    "{SKILL}/SKILL.md",
+    "{SKILL}/references/receive-resources.md",
+    "{REPO}/skills/video-production/shared-rules.md"
+   ],
+   "bang_chung": [
+    "1-source/*"
+   ],
+   "ghi": "nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · mục tiêu"
+  },
+  {
+   "id": "loc-phan-huong",
+   "ten": "Lọc và phân theo ba hướng nghề, ghi nhật ký nội dung",
+   "doc": [
+    "{REPO}/skills/video-production/modules/00-content-screening/README.md"
+   ],
+   "bang_chung": [
+    "**/direction-split.md"
+   ]
+  },
+  {
+   "id": "long-version",
+   "ten": "Dựng bản dài theo loại (B6 người nói, B7 podcast), phiếu đạt",
+   "ghi": "đường dẫn dự án bản dài (một hoặc nhiều, cách nhau bằng dấu ;)",
+   "kiem": [
+    "python3 -I {REPO}/automation/work-ticket/check-children.py \"{GHI}\""
+   ]
+  },
+  {
+   "id": "clip",
+   "ten": "Clip ngắn (B8), phiếu từng clip đạt, hoặc lý do không có clip",
+   "ghi": "đường dẫn thư mục 3-highlights, hoặc \"none: <lý do>\"",
+   "kiem": [
+    "python3 -I {REPO}/automation/work-ticket/check-children.py \"{GHI}\""
+   ]
+  },
+  {
+   "id": "post",
+   "ten": "Bài đăng từng kênh theo giọng David, gói đăng đủ",
+   "doc": [
+    "{REPO}/skills/video-production/modules/15-publishing/README.md",
+    "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md"
+   ],
+   "bang_chung": [
+    "**/publishing/publishing.md"
+   ]
+  },
+  {
+   "id": "giao",
+   "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
+   "sau_dat": false,
+   "lenh": "chép bản cuối, clip, thumbnail, publishing.md vào ~/Movies/ready-to-post/<tập>/ → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh gui <tập>",
+   "ghi": "tên tập trong ~/Movies/ready-to-post (chỉ tên thư mục)",
+   "kiem": [
+    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"$HOME/Movies/ready-to-post/{GHI}\""
+   ],
+   "ghi_min": 1
+  },
+  {
+   "id": "write-back",
+   "ten": "Báo cáo giao, ghi sổ danh mục, sửa quy trình nếu gặp lỗi, đẩy GitHub",
+   "sau_dat": false,
+   "doc": [
+    "{REPO}/skills/working-standards.md"
+   ],
+   "ghi": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push"
+  }
+ ]
+}

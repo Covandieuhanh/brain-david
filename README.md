@@ -4,7 +4,7 @@ Repo công khai chỉ giữ phần dùng chung (luật, hồ sơ, skill, script,
 
 **GitHub là bản gốc của bộ não.** Có gì mới cho skill hoặc bộ não thì AI đẩy lên GitHub ngay. Bộ não có đủ mọi dữ liệu dùng chung: hồ sơ, luật, bộ nhớ, skill, mẫu, biểu mẫu, tài liệu tham khảo, việc làm chưa xong. Chỉ **sản phẩm** (video, bài viết, bài đăng… làm ra từ bộ não) ở lại máy và tài khoản đã làm ra nó.
 
-**AI đọc [AGENTS.md](AGENTS.md) trước.** Cài đặt trên máy mới: xem [huong-dan-cai-dat.md](huong-dan-cai-dat.md).
+**AI đọc [AGENTS.md](AGENTS.md) trước.** Cài đặt trên máy mới: xem [setup-guide.md](setup-guide.md).
 
 ## Câu mở đầu dán cho AI mới
 
@@ -14,26 +14,26 @@ Repo công khai chỉ giữ phần dùng chung (luật, hồ sơ, skill, script,
 
 | Muốn tìm | Mở |
 |---|---|
-| David là ai, định hướng nghề, lằn ranh | [co-so-tri-thuc/david.md](co-so-tri-thuc/david.md) |
-| Tính cách, điểm mạnh, động cơ | [co-so-tri-thuc/ho-so-ca-nhan.md](co-so-tri-thuc/ho-so-ca-nhan.md) |
-| Luật chung cho mọi phiên Claude | [co-so-tri-thuc/chi-dan-toan-cuc.md](co-so-tri-thuc/chi-dan-toan-cuc.md) |
-| Tác tử dùng chung (mô hình nhỏ để đọc, tìm, tóm tắt) | [tac-tu/](tac-tu/) |
-| Tên chuẩn của file, thư mục | [co-so-tri-thuc/bang-thuat-ngu.md](co-so-tri-thuc/bang-thuat-ngu.md) |
-| Các quyết định, bài học đã chốt | [co-so-tri-thuc/bo-nho/MEMORY.md](co-so-tri-thuc/bo-nho/MEMORY.md) (chia nhóm: luật, bộ não, video) |
-| Việc nào đang làm chưa xong, câu hỏi còn mở | [bao-cao-trang-thai.md](bao-cao-trang-thai.md) |
-| Trạng thái từng video, tài nguyên | [du-an/danh-muc-noi-dung.md](du-an/danh-muc-noi-dung.md) |
-| Hỏi trước khi làm | [ky-nang/thu-thap-yeu-cau/SKILL.md](ky-nang/thu-thap-yeu-cau/SKILL.md) |
-| Toàn bộ hệ thống dựng video | [ky-nang/san-xuat-video/tong-quan.md](ky-nang/san-xuat-video/tong-quan.md), [quy-tac-chung.md](ky-nang/san-xuat-video/quy-tac-chung.md) |
-| Sàng lọc nội dung có đáng làm không | [ky-nang/san-xuat-video/mo-dun/00-sang-loc-noi-dung/](ky-nang/san-xuat-video/mo-dun/00-sang-loc-noi-dung/) |
-| Giọng văn David | [ky-nang/san-xuat-video/ho-so-thuong-hieu/giong-thuong-hieu-david.md](ky-nang/san-xuat-video/ho-so-thuong-hieu/giong-thuong-hieu-david.md) |
-| Thông số từng loại video (hồ sơ tham số) | [ky-nang/san-xuat-video/ho-so-thuong-hieu/](ky-nang/san-xuat-video/ho-so-thuong-hieu/) |
-| Video mẫu chuẩn đã chốt | [ky-nang/san-xuat-video/mau-chuan/](ky-nang/san-xuat-video/mau-chuan/) |
-| Biểu mẫu kế hoạch đăng bài | [ky-nang/san-xuat-video/mo-dun/19-dang-bai/](ky-nang/san-xuat-video/mo-dun/19-dang-bai/) |
-| Biểu mẫu ghi số liệu sau khi đăng | [ky-nang/san-xuat-video/mo-dun/16-phan-tich-so-lieu/mau-so-lieu.md](ky-nang/san-xuat-video/mo-dun/16-phan-tich-so-lieu/mau-so-lieu.md) |
-| Hồ sơ CCL, hình mẫu chuẩn (kèm bảng thuật ngữ Anh – Việt) | [tai-lieu-tham-khao/ccl/ho-so-ccl-ban-tieng-viet.md](tai-lieu-tham-khao/ccl/ho-so-ccl-ban-tieng-viet.md) |
-| Nghiên cứu kênh, video mẫu | [nghien-cuu/](nghien-cuu/) |
-| Bản cũ đã thay, đã bỏ (không làm theo) | `luu-tru/`, chỉ ở repo riêng tư của Mac chính |
-| Cài đặt máy mới, đổi tài khoản | [huong-dan-cai-dat.md](huong-dan-cai-dat.md) |
+| David là ai, định hướng nghề, lằn ranh | [knowledge-base/david.md](knowledge-base/david.md) |
+| Tính cách, điểm mạnh, động cơ | [knowledge-base/personal-profile.md](knowledge-base/personal-profile.md) |
+| Luật chung cho mọi phiên Claude | [knowledge-base/global-instructions.md](knowledge-base/global-instructions.md) |
+| Tác tử dùng chung (mô hình nhỏ để đọc, tìm, tóm tắt) | [agents/](agents/) |
+| Tên chuẩn của file, thư mục | [knowledge-base/glossary.md](knowledge-base/glossary.md) |
+| Các quyết định, bài học đã chốt | [knowledge-base/memory/MEMORY.md](knowledge-base/memory/MEMORY.md) (chia nhóm: luật, bộ não, video) |
+| Việc nào đang làm chưa xong, câu hỏi còn mở | [status-report.md](status-report.md) |
+| Trạng thái từng video, tài nguyên | [projects/content-catalog.md](projects/content-catalog.md) |
+| Hỏi trước khi làm | [skills/requirements-gathering/SKILL.md](skills/requirements-gathering/SKILL.md) |
+| Toàn bộ hệ thống dựng video | [skills/video-production/overview.md](skills/video-production/overview.md), [shared-rules.md](skills/video-production/shared-rules.md) |
+| Sàng lọc nội dung có đáng làm không | [skills/video-production/modules/00-content-screening/](skills/video-production/modules/00-content-screening/) |
+| Giọng văn David | [skills/video-production/brand-profiles/david-brand-voice.md](skills/video-production/brand-profiles/david-brand-voice.md) |
+| Thông số từng loại video (hồ sơ tham số) | [skills/video-production/brand-profiles/](skills/video-production/brand-profiles/) |
+| Video mẫu chuẩn đã chốt | [skills/video-production/standard-samples/](skills/video-production/standard-samples/) |
+| Biểu mẫu kế hoạch đăng bài | [skills/video-production/modules/19-posting/](skills/video-production/modules/19-posting/) |
+| Biểu mẫu ghi số liệu sau khi đăng | [skills/video-production/modules/16-metrics-analysis/metrics-form.md](skills/video-production/modules/16-metrics-analysis/metrics-form.md) |
+| Hồ sơ CCL, hình mẫu chuẩn (kèm bảng thuật ngữ Anh – Việt) | [references/ccl/ccl-profile-vietnamese.md](references/ccl/ccl-profile-vietnamese.md) |
+| Nghiên cứu kênh, video mẫu | [research/](research/) |
+| Bản cũ đã thay, đã bỏ (không làm theo) | `archive/`, chỉ ở repo riêng tư của Mac chính |
+| Cài đặt máy mới, đổi tài khoản | [setup-guide.md](setup-guide.md) |
 
 ## Cấu trúc
 
@@ -41,18 +41,18 @@ Repo công khai chỉ giữ phần dùng chung (luật, hồ sơ, skill, script,
 |---|---|
 | `AGENTS.md` | Điểm vào cho mọi AI |
 | `CLAUDE.md` | Điểm vào cho Claude Code khi mở repo này |
-| `bao-cao-trang-thai.md` | Đang làm gì, việc tiếp theo |
-| `co-so-tri-thuc/` | Hồ sơ David, luật toàn cục, bộ nhớ (`bo-nho/`) |
-| `ky-nang/` | Toàn bộ skill: dựng video, phân phối đa kênh, hỏi chuyên gia, trình duyệt; mẫu và biểu mẫu nằm trong skill |
-| `du-an/` | Việc đang làm chưa xong: sổ danh mục, kho 100 video, rà soát video cũ |
-| `tai-lieu-tham-khao/` | Tài liệu gốc làm hình mẫu chuẩn lâu dài (hồ sơ CCL) |
-| `nghien-cuu/` | Nguyên liệu đã tra cứu, có ngày ở tên file |
+| `status-report.md` | Đang làm gì, việc tiếp theo |
+| `knowledge-base/` | Hồ sơ David, luật toàn cục, bộ nhớ (`memory/`) |
+| `skills/` | Toàn bộ skill: dựng video, phân phối đa kênh, hỏi chuyên gia, trình duyệt; mẫu và biểu mẫu nằm trong skill |
+| `projects/` | Việc đang làm chưa xong: sổ danh mục, kho 100 video, rà soát video cũ |
+| `references/` | Tài liệu gốc làm hình mẫu chuẩn lâu dài (hồ sơ CCL) |
+| `research/` | Nguyên liệu đã tra cứu, có ngày ở tên file |
 | `scripts/` | Cài đặt vào máy, đồng bộ 2 chiều, hook, quét bí mật |
 
 ## Đồng bộ
 
-Trên Mac đã chạy `tu-dong-hoa/cai-dat-bo-nao.sh`, các file bộ não trong `~/.claude` là lối tắt trỏ vào repo này, nên máy và repo là một bản. Hook tự kéo về ở đầu phiên và đẩy lên ở cuối phiên. Đồng bộ thủ công (nói với Claude Code **"cập nhật não"**, hoặc tự chạy lệnh):
+Trên Mac đã chạy `automation/install-brain.sh`, các file bộ não trong `~/.claude` là lối tắt trỏ vào repo này, nên máy và repo là một bản. Hook tự kéo về ở đầu phiên và đẩy lên ở cuối phiên. Đồng bộ thủ công (nói với Claude Code **"cập nhật não"**, hoặc tự chạy lệnh):
 
 ```bash
-bash tu-dong-hoa/dong-bo.sh
+bash automation/sync.sh
 ```

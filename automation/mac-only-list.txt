@@ -1,0 +1,19 @@
+# PHẦN RIÊNG CỦA MAC CHÍNH — chỉ lên repo riêng tư bo-nao-david-mac, KHÔNG lên repo công khai bo-nao-david (David 20/11/2026).
+# Máy khác (chỉ dựng video) không có các đường dẫn này. Mỗi dòng một đường dẫn tính từ gốc repo; thư mục kết thúc bằng /.
+# sync.sh đọc file này: repo công khai bỏ qua các đường dẫn dưới, repo riêng chỉ theo dõi các đường dẫn dưới.
+automation/notebook-bot/
+automation/operations-bot/
+automation/schedule/
+automation/data-collection/
+automation/document-viewer/
+automation/results-viewer.py
+automation/install-viewer-page.sh
+automation/check-mac-videos.py
+automation/check-accounts.sh
+automation/find-session.py
+skills/message-digest/
+skills/productize/
+hermes/
+archive/
+mac-only/
+.claude-plugin/

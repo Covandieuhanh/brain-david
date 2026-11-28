@@ -1,0 +1,90 @@
+{
+ "la": "GHEP",
+ "ten": "Dựng ghép nhiều đoạn (clip highlight có người nói, vlog)",
+ "quy_trinh": "skills/video-production/edit-video-by-style/references/multi-segment-video.md",
+ "skill": "skills/video-production/edit-video-by-style",
+ "nhac": "Mỗi clip một dự án dựng ghép, một phiếu. Chỉ dùng export-show.mjs của khuôn để xuất bản cuối.",
+ "dau_ra": [
+  "final-video.mp4"
+ ],
+ "buoc": [
+  {
+   "id": "cut-list",
+   "ten": "Danh sách cắt (đoạn, mốc, lời) viết từ phương án đã chọn",
+   "doc": [
+    "{SKILL}/references/multi-segment-video.md",
+    "{REPO}/skills/video-production/modules/11-montage/README.md"
+   ],
+   "bang_chung": [
+    "motion/src/cut-list.js"
+   ]
+  },
+  {
+   "id": "khung",
+   "ten": "Nâng khung từng đoạn (khung dọc) hoặc khung ngang theo skill",
+   "lenh": "python3 -I {SKILL}/scripts/lift-frame.py {P}",
+   "bang_chung": [
+    "checks/faces/lift.md"
+   ],
+   "bo_duoc": "khung ngang (cut-highlights mục Highlight ngang: không nâng khung)",
+   "mat": "xem khung từng đoạn: chủ thể đúng, mặt không bị cắt"
+  },
+  {
+   "id": "diagnosis",
+   "ten": "Chẩn đoán lời và hình",
+   "lenh": "python3 -I {SKILL}/scripts/diagnosis.py {P}",
+   "bang_chung": [
+    "checks/diagnosis.md"
+   ],
+   "doc": [
+    "{REPO}/skills/video-production/layout-design/selection-guide.md"
+   ]
+  },
+  {
+   "id": "scene-plan",
+   "ten": "Kế hoạch cảnh (Cần · Vì · Làm), màn chốt nguyên văn",
+   "bang_chung": [
+    "scene-plan.md"
+   ],
+   "kiem": [
+    "node {SKILL}/scripts/review-scenes.mjs {P} --official",
+    "test ! -f {P}/motion/src/scenes.js || python3 -I {SKILL}/scripts/check-effects-have-models.py {P}/motion/src/scenes.js"
+   ]
+  },
+  {
+   "id": "trial-preview",
+   "ten": "Chụp thử đủ lớp",
+   "lenh": "cd {P}/motion && node stills.mjs <giây> <giây> …",
+   "bang_chung": [
+    "checks/stills/*.jpg"
+   ],
+   "mat": "xem ảnh tĩnh: phụ đề, thẻ tiêu đề nguyên văn, mặt, vùng an toàn"
+  },
+  {
+   "id": "render",
+   "ten": "Xuất bản cuối bằng export-show.mjs",
+   "lenh": "cd {P}/motion && node export-show.mjs",
+   "bang_chung": [
+    "final-video.mp4",
+    "checks/export-stamp.json"
+   ],
+   "kiem": [
+    "python3 -I {SKILL}/scripts/check-final.py {P} --stamp-only"
+   ]
+  },
+  {
+   "id": "final-check",
+   "ten": "Soát trên chính file MP4 cuối",
+   "lenh": "python3 -I {SKILL}/scripts/check-final.py {P}",
+   "bang_chung": [
+    "checks/final/final.json",
+    "checks/final/contact-sheet.jpg"
+   ],
+   "kiem": [
+    "python3 -I {SKILL}/scripts/check-final.py {P}"
+   ],
+   "kiem_lai": true,
+   "mat": "mở checks/final/contact-sheet.jpg: chỗ nối, phụ đề, màn chốt; nghe chỗ nối"
+  }
+ ]
+}

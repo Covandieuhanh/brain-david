@@ -1,0 +1,102 @@
+---
+description: "Khối 17 dựng và kiểm tra chất lượng: chụp thử từng cảnh, render, rà soát lỗi."
+---
+
+# Khối 17-quality-control: Dựng và kiểm tra: chụp thử từng cảnh, render, ghép bản cuối, rà soát khung / âm lượng / tiếng rè
+
+**Dùng trong:** cả 4
+**Đầu vào:** dự án đã có kịch bản
+**Đầu ra:** final-video.mp4 + checks/{stills,sheet}.jpg
+**Tham số hồ sơ:** —
+**Sửa khối này thì chạy lại:** —
+
+**File thật (code, một bản duy nhất):**
+- `edit-video-by-style/scripts/{safe-zone.py,combine-stills.sh,check-frames.sh,export-final.py,clean-episode.py,save-to-drive.sh}`
+- `…/remotion-template/{preview-stills.mjs,render-layers.mjs}`
+- `…/montage-template/{stills.mjs,export-show.mjs}`
+- `edit-video-by-style/references/common-errors.md`
+
+## Cách làm
+
+### Chụp thử từng cảnh (trước khi render thật)
+
+```bash
+cd "$P/motion" && node preview-stills.mjs <id>@<giây> captions@<giây> <id>@<giây> captions@<giây> ...
+```
+(khi người dựng chụp `captions` cùng mốc với mỗi cảnh, combine-stills.sh ghép phụ đề lên cảnh đó để thấy chồng lấn, nếu có)
+Chụp mỗi cảnh ở khoảnh khắc "đầy nhất" (cuối cảnh, khi mọi phần tử đã hiện). Ghép lên khung video gốc và khung an toàn
+bằng `python3 $SKILL/scripts/safe-zone.py "$P"` (một lần) và `zsh $SKILL/scripts/combine-stills.sh "$P"` rồi xem `checks/stills.jpg`: chữ có tràn hoặc xuống dòng sai chỗ, dấu tiếng Việt
+có bị cắt, **hai dòng chữ có chồng nhau / chữ có chạm khung ảnh không** (kiểm chữ có Ố Ễ Ỗ), **ô hiệu ứng có bị cắt ở đáy hoặc chạm phụ đề không**
+(lớp phủ bị chặn bắt buộc ở đỉnh dải phụ đề; nếu thấy bị cắt thì rút gọn nội dung), có gì tràn vùng đỏ, **lớp phủ có đè lên mặt/đầu người nói không** (script dò mặt theo khung 0,5 s — cử động
+nhanh vẫn có thể bị bỏ sót; nếu thấy đè thì chỉ định thủ công `place`), chữ có đọc được trên nền, cảnh có khớp lời nói không. Người dựng sửa rồi chụp lại tới khi không còn lỗi.
+Chụp đúng mốc dễ lỗi (`shared-rules.md` mục 8), không chụp thừa. Đây là bước tiết kiệm chi phí nhất: sửa ở đây tốn ít hơn nhiều so với sửa sau khi render.
+Khung ngang (pillar): trước khi chụp, dựng nền ngang một lần —
+`node render-layers.mjs two-sides` (khoảng 1 phút / phút video) rồi `python3 -I $SKILL/scripts/column-background.py "$P"` để tạo `background-horizontal.mp4`;
+combine-stills.sh tự dùng nền này. Chụp thêm `two-sides@<giây>` ở vài mốc để kiểm chữ hai bên (tràn, xuống dòng sai chỗ).
+Khi đổi `SIDES` hoặc mốc cảnh, người dựng render lại `two-sides` và chạy lại `column-background.py`.
+
+### Render, đóng gói, xuất bản cuối
+
+```bash
+cd "$P/motion" && node render-layers.mjs                                  # chạy nền; ~10–40 s mỗi cảnh
+python3 -I $SKILL/scripts/column-background.py "$P"                      # chỉ khi xuất ngang từ gốc dọc (sau khi render two-sides)
+python3 -I $SKILL/scripts/credits-card.py "$P"                     # chỉ khi có dùng ảnh → image-credits.txt (dán vào mô tả)
+python3 -I $SKILL/scripts/export-final.py "$P"                   # chạy nền → final-video.mp4
+```
+
+**Thời gian render thật** (đo 18–19/11/2026, Mac này, 1080p, `concurrency: 3`; báo David theo bảng này, không đoán):
+| Mẫu / khung | Tốc độ | Ví dụ |
+|---|---|---|
+| ghép ngang 1920×1080 | khoảng 4–5,7 × độ dài | 11:45 → 44–60 phút (chạy cùng render khác: 60) · 54:30 → 5,2 giờ |
+| ghép dọc 1080×1920 clip ngắn | khoảng 6–7 × độ dài | 1:19 → khoảng 8 phút |
+Ổ đĩa cần còn trống ít nhất 2 × dung lượng file xuất ra cộng 5 GB (thư mục tạm `remotion-*` của Remotion); người dựng chỉ render bản dài sau khi đã rà soát khớp tiếng (khối 03) và
+chụp thử đủ lớp, để không phải render lại.
+
+### Kiểm tra bản cuối
+
+```bash
+zsh $SKILL/scripts/check-frames.sh "$P" "$P/final-video.mp4" <các mốc giây: giữa & cuối mỗi cảnh, vài chỗ không có cảnh, màn hình nguồn>
+```
+Xem `checks/contact-sheet.jpg`: cảnh đúng chỗ, không gì tràn vùng an toàn, không lớp phủ nào che mặt, không nhấp nháy hoặc màn hình đen. Âm thanh
+(cả bài −14 LUFS, đỉnh tối đa −1,5 dB — `ebur128=peak=true`; không so dB thô với nguồn vì giọng nhỏ đã được tăng âm lượng — khối 09) và tiếng rè so với giọng (`-af highpass=f=12000,astats` — mức RMS bản cuối
+chênh bản gốc tối đa 1 dB; nếu cao hơn hẳn thì âm thanh đã bị hạ bit ở một khâu nào đó, xem gotchas) và thời lượng (bằng bản sạch; video không có màn hình nguồn ảnh ở cuối).
+Khi có lỗi, người dựng sửa cảnh đó, chạy `node render-layers.mjs <id>` rồi chạy lại export-final.py.
+
+## Rà soát cảnh tự động
+Chạy **trước bước chụp thử** và sau mỗi lần sửa mốc / chữ:
+```bash
+node $SKILL/scripts/review-scenes.mjs "$P"     # in ra + ghi checks/soat.md; có P0 thì mã thoát 1. Không sửa gì, không render
+```
+Công cụ đọc từ `scenes.js` hoặc `cut-list.js` và báo mỗi lỗi một dòng `t=… · cảnh · vấn đề → cách sửa`:
+- **P0 (phải sửa):** kiểu cảnh hoặc biểu tượng không tồn tại, phần tử hiện ngoài cảnh, mốc sai hoặc tài nguyên thiếu. Render đầy đủ tự chạy bước soát và dừng khi còn P0.
+- Chẩn đoán là tài liệu để so lựa chọn với bản thử. Xem đủ chuyển động ở kích thước phát hành để đánh giá mặt người nói, điểm nhìn, nhịp và khả năng đọc.
+- **P1 (nên sửa):** nhãn không đủ đọc (0,5 s + 0,3 s mỗi từ), nhãn `illus` quá số chữ hồ sơ, hai cảnh toàn màn hình chồng nhau.
+- **P2 (tinh chỉnh, giữ có chủ đích được):** hình đứng yên quá 3 s sau khi đọc xong, thẻ tiêu đề / màn chốt thiếu hẳn thời gian đọc, hai cảnh cùng kiểu liền nhau (trừ cảnh vẽ tiếp `tu_buoc`, khối 07).
+Giới hạn: công cụ chỉ bắt lỗi đo được. Lỗi chữ tràn, che mặt, thẩm mỹ kém vẫn được xét bằng `checks/stills.jpg`. **Xem tờ ảnh ở đúng cỡ (mỗi khung 240–270 px, nhỏ hơn màn điện thoại): chữ cần đọc mà không đọc được thì tính là P0.**
+Khi xem bản thử, kiểm xem chuyển động có hướng mắt tới đúng ý, chữ có đọc được và mặt người nói có rõ ở cả điểm chuyển cảnh hay không.
+
+## Kiểm cảm nhận
+Claude tự làm, hai lần: sau bước chụp thử và sau bản cuối. Không gửi David chấm.
+1. **Xem như người xem mới trước:** xem tờ ảnh theo thứ tự thời gian (bản cuối: thêm vài đoạn video quanh đỉnh), chưa mở `scene-plan.md`. Ghi một
+   từ cho cảm xúc mỗi đoạn vào `checks/cam-nhan.md`.
+2. **Rồi mới so** với "Đường cảm xúc" trong `scene-plan.md` (khối 07): bảng ba cột `đoạn · dự định · cảm thấy`.
+3. **Khi lệch thì video sai, không phải đường cảm xúc sai:** Claude sửa cảnh (đổi kiểu, bỏ bớt hình, phóng lớn hình ở đỉnh) rồi chụp lại. Đồng thời rà soát:
+   đỉnh có phải chỗ đổi hình lớn nhất không · đoạn trước đỉnh có lặng hơn không · màn cuối có khép lại (không tắt dần) không.
+4. Báo cáo David chỉ thêm một dòng: "Cảm nhận: khớp N/M đoạn; đã sửa <đoạn>".
+
+## Dọn file tạm và đưa tập lên Drive khi David chốt bản cuối
+
+Claude không dọn ngay lúc render xong, mà dọn khi David nói "chốt" hoặc khi video đã đăng, không hỏi lại David. Nếu tập còn cắt highlight thì dọn sau khi đã có clip, vì dọn xong thì không còn `media/source-video.mp4` để cắt.
+```bash
+python3 -I $SKILL/scripts/clean-episode.py --xoa <dự án>    # David chốt → chạy thẳng, KHÔNG gửi danh sách hỏi lại
+python3 -I $SKILL/scripts/clean-episode.py <dự án>          # chỉ liệt kê, khi cần xem trước
+zsh $SKILL/scripts/save-to-drive.sh <dự án>               # chạy nền: lên Drive mac-backup/video/<tập>, kiểm khớp, xoá trên Mac
+```
+`<dự án>` = `~/Movies/episode-<tên>` hoặc `~/Movies/vlog/<tên>`. Chỉ hỏi David khi script báo **⏸** — việc làm chưa xong: tiến trình đang chạy
+trong dự án (thường là phiên khác), file kịch bản sửa sau bản cuối mà chưa render lại, hoặc chưa có `final-video.mp4`. Phần ⏸ để
+nguyên, phần còn lại vẫn dọn; tập có ⏸ chưa đưa lên Drive. Claude báo David một dòng: đã giải phóng bao nhiêu dung lượng, đã lên Drive chưa, phần nào bỏ qua và vì sao.
+- **Giữ (và đưa lên Drive):** `1-source/` · `final-video*.mp4` ở gốc mỗi dự án · `publishing/` · mọi file chữ.
+- **Xoá hẳn:** `node_modules` · `.remotion` · `.cache` · mọi file hình, tiếng, video tạm còn lại (dựng lại được từ gốc + kịch bản).
+- `save-to-drive.sh` chỉ xoá tập trên Mac khi mọi file đã lên Drive và khớp; khi có lỗi thì giữ bản trên Mac. Khi xong, Claude ghi loại tập (đạt · chờ duyệt ·
+  không đạt · thử) vào `projects/drive-storage.md`.
+- Dự án chưa có bản cuối thì script tự bỏ qua. Không có bản cho app chỉnh sửa (CapCut/DaVinci).

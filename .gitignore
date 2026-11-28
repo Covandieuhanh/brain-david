@@ -22,9 +22,9 @@ cookies*
 *.MOV
 
 # Ghi nhớ chỉ đúng cho một máy
-co-so-tri-thuc/bo-nho/thiet-bi-*
-co-so-tri-thuc/bo-nho/luu-tru/thiet-bi-*
+knowledge-base/memory/device-*
+knowledge-base/memory/archive/device-*
 
 
-# Repo riêng của Mac chính (bo-nao-david-mac) nằm cùng thư mục; phần riêng liệt kê ở tu-dong-hoa/phan-rieng-mac.txt
+# Repo riêng của Mac chính (bo-nao-david-mac) nằm cùng thư mục; phần riêng liệt kê ở automation/mac-only-list.txt
 .git-mac/

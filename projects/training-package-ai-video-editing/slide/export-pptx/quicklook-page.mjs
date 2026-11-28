@@ -1,0 +1,11 @@
+import { createRequire } from 'module';
+const require = createRequire('/Users/moon/.nvm/versions/node/v24.18.0/library/node_modules/@playwright/cli/');
+const { chromium } = require('playwright-core');
+const [html, out] = process.argv.slice(2);
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
+await p.goto('file://' + html); await p.waitForTimeout(1500);
+const els = await p.$$('.slide');
+for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: `${out}-${String(i + 1).padStart(2, '0')}.png` });
+console.log('presentation-pages', els.length);
+await b.close();

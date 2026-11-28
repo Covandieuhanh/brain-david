@@ -1,0 +1,20 @@
+{
+  "name": "video-style-edit-montage",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/entry.jsx",
+    "audio": "node build-audio.mjs",
+    "render": "node export-show.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "5.3.0",
+    "@fontsource/be-vietnam-pro": "5.3.0",
+    "@remotion/cli": "4.0.545",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545"
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
+}

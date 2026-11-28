@@ -1,0 +1,93 @@
+{
+  "_ghi_chu": "Mỗi bộ: ban_luat = file AI đọc khi làm việc (chỉ chứa luật hiện hành) · so = sổ quyết định (ngày, lời David, lý do; AI không đọc khi làm) · kho = thực đơn để chọn, không phải luật (không đo) · bo_qua = loại khỏi ban_luat. Đường dẫn tính từ gốc repo, ** = mọi tầng. nguong = mức kêu tái bản, chỉ cho dấu trùng / rối (dau_ngay, ghi_de, trung, gan_trung, viet_tat, mui_ten); nhac = mức nhắc nhẹ (sua), không kêu; số dòng chỉ in ra để biết độ lớn, không có ngưỡng vì bộ não lớn lên khi học thêm. Chỉnh ngưỡng sau mỗi lần tái bản cho sát. working-standards.md đo chung với bộ nao (luật dùng chung mọi skill). Ghi nhớ knowledge-base/memory/ không đo ở đây: đó là sổ, dọn bằng consolidate-memory.",
+  "video": {
+    "ban_luat": [
+      "skills/video-production/**/*.md"
+    ],
+    "bo_qua": [
+      "**/changelog.md",
+      "**/learn-from-*",
+      "**/reference-sources/**",
+      "**/node_modules/**",
+      "**/standard-samples/**",
+      "**/app/**",
+      "skills/video-production/layout-design/layout.md",
+      "skills/video-production/layout-design/audio.md",
+      "skills/video-production/layout-design/learning-sheet-template.md",
+      "skills/video-production/modules/19-posting/posting-plan-template.md",
+      "**/assets/**"
+    ],
+    "so": [
+      "skills/video-production/*/references/changelog.md"
+    ],
+    "kho": [
+      "skills/video-production/layout-design/layout.md",
+      "skills/video-production/layout-design/audio.md",
+      "skills/video-production/layout-design/reference-sources/",
+      "skills/video-production/*/references/learn-from-*",
+      "skills/video-production/modules/19-posting/posting-plan-template.md"
+    ],
+    "nguong": {
+      "dau_ngay": 30,
+      "ghi_de": 15,
+      "trung": 8,
+      "gan_trung": 30,
+      "viet_tat": 0,
+      "mui_ten": 0
+    },
+    "nhac": {
+      "sua": 40
+    }
+  },
+  "hoi": {
+    "ban_luat": [
+      "skills/requirements-gathering/SKILL.md"
+    ],
+    "bo_qua": [],
+    "so": [
+      "mục \"Nhật ký\" cuối mỗi SKILL.md"
+    ],
+    "kho": [],
+    "nguong": {
+      "dau_ngay": 8,
+      "ghi_de": 4,
+      "trung": 3,
+      "gan_trung": 5,
+      "viet_tat": 0,
+      "mui_ten": 0
+    },
+    "nhac": {
+      "sua": 15
+    }
+  },
+  "nao": {
+    "ban_luat": [
+      "knowledge-base/knowledge-axis.md",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "knowledge-base/global-instructions.md",
+      "knowledge-base/david.md",
+      "skills/working-standards.md",
+      "skills/shared-operating-procedure.md"
+    ],
+    "bo_qua": [],
+    "so": [
+      "lịch sử git",
+      "knowledge-base/memory/ (ghi nhớ là sổ: được ghi ngày + lời David; dọn bằng skill consolidate-memory)"
+    ],
+    "kho": [
+      "references/"
+    ],
+    "nguong": {
+      "dau_ngay": 15,
+      "ghi_de": 6,
+      "trung": 4,
+      "gan_trung": 6,
+      "viet_tat": 0,
+      "mui_ten": 0
+    },
+    "nhac": {
+      "sua": 25
+    }
+  }
+}

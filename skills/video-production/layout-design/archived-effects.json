@@ -1,0 +1,46 @@
+{
+ "_ghi_chu": "Hiệu ứng tự chế, không có hình mẫu (David 28/11/2026: chỉ giữ hiệu ứng có mẫu). Mã giữ lại để video cũ dựng lại được, KHÔNG chọn cho video mới. Khoá: loại cảnh, hoặc loại:kiểu. check-effects-have-models.py đọc file này. Khi học được mẫu thật cho một loại thì bỏ loại đó khỏi đây và ghi số đo ở reference-sources/.",
+ "loai": [
+  "illus",
+  "diagram",
+  "card",
+  "action",
+  "nhan",
+  "hook",
+  "lower",
+  "kinetic",
+  "listItem",
+  "montage",
+  "recap",
+  "converge",
+  "master",
+  "gens",
+  "build"
+ ],
+ "ve": [
+  "NhanTram",
+  "MauMach"
+ ],
+ "DuongMay": [
+  "thay",
+  "so",
+  "nhac",
+  "lat",
+  "nut",
+  "vet",
+  "ghep",
+  "khuon",
+  "buoc",
+  "dai-chuong"
+ ],
+ "chua_do_mau": {
+  "bocuc:right-or-wrong": "MagentX reel 174 nghìn lượt đã đo màu và bố cục (reference-sources/magentx-2026-11-20.md); mã chưa viết lại theo số đo — viết lại trước khi dùng"
+ },
+ "_vi_sao": "David 28/11/2026: \"khi học từ hình mẫu thì thẩm mỹ chuẩn hơn, khi tự xây dựng thì thẩm mỹ hay bị các lỗi nhỏ\".",
+ "ngoai_le": {
+  "edit-podcast": "giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu podcast hoặc có mẫu khác thay thế (David 28/11/2026); check-effects-have-models.py không chạy cho podcast"
+ },
+ "bocuc_kieu": {
+  "question": "thẻ câu hỏi học từ reel lời chứng MagentX không thuộc nhóm thành công (dưới 90 nghìn lượt), 28/11/2026"
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "la": "B7",
+ "ten": "Podcast hoặc ghi âm thành video đồ hoạ",
+ "quy_trinh": "skills/video-production/edit-podcast/SKILL.md",
+ "skill": "skills/video-production/edit-podcast",
+ "nhac": "Podcast giữ trọn lời, không cắt. Luôn làm từ file gốc trong dự án mới; chỉ dùng script của repo.",
+ "dau_ra": [
+  "final-video.mp4"
+ ],
+ "buoc": [
+  {
+   "id": "receive-request",
+   "ten": "Nhận yêu cầu, đặt mục tiêu, tra sổ danh mục",
+   "doc": [
+    "{REPO}/process-tree.md",
+    "{SKILL}/SKILL.md",
+    "{REPO}/skills/video-production/shared-rules.md"
+   ],
+   "ghi": "mục tiêu một dòng · nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · yêu cầu riêng của David"
+  },
+  {
+   "id": "environment",
+   "ten": "Kiểm môi trường dựng",
+   "lenh": "zsh {REPO}/skills/video-production/edit-video-by-style/scripts/check-environment.sh",
+   "kiem": [
+    "zsh {REPO}/skills/video-production/edit-video-by-style/scripts/check-environment.sh"
+   ]
+  },
+  {
+   "id": "create-project",
+   "ten": "Tạo dự án podcast (lấy tiếng, khung xuất theo nguồn)",
+   "lenh": "zsh {SKILL}/scripts/create-podcast.sh \"<file>\" <tên-ngắn> [doc|ngang]",
+   "bang_chung": [
+    "media/audio.wav"
+   ]
+  },
+  {
+   "id": "chep-loi-phu-de",
+   "ten": "Chép lời và phụ đề, soát chữ dễ sai",
+   "doc": [
+    "{REPO}/skills/video-production/modules/01-transcription/README.md",
+    "{REPO}/skills/video-production/modules/03-captions/README.md"
+   ],
+   "lenh": "theo edit-podcast/SKILL.md mục 2",
+   "bang_chung": [
+    "motion/src/captions.js"
+   ],
+   "ghi": "đã soát từ dễ nhận sai, dấu, tên riêng, câu phủ định, số liệu; mốc còn chưa chắc"
+  },
+  {
+   "id": "speakers",
+   "ten": "Tách lượt người nói, sóng âm, sân khấu",
+   "doc": [
+    "{REPO}/skills/video-production/modules/12-podcast-stage/README.md"
+   ],
+   "lenh": "PY=$(zsh {SKILL}/scripts/install-python.sh) → $PY {SKILL}/scripts/split-speaker-turns.py {P} [số người] → $PY {SKILL}/scripts/audio-envelope.py {P}",
+   "bang_chung": [
+    "motion/src/speakers.js",
+    "motion/src/audio-envelope.js"
+   ]
+  },
+  {
+   "id": "music-style",
+   "ten": "Phong cách và tuyến nội dung → nhạc nền (project.tuyen)",
+   "doc": [
+    "{REPO}/skills/video-production/modules/10-brand-identity/README.md",
+    "{REPO}/skills/video-production/modules/09-audio/README.md"
+   ],
+   "bang_chung": [
+    "motion/src/projects.js"
+   ],
+   "kiem": [
+    "grep -q 'tuyen' {P}/motion/src/projects.js"
+   ]
+  },
+  {
+   "id": "diagnosis",
+   "ten": "Chẩn đoán lời và hình (chủ thể, vật mang thông tin, nhịp)",
+   "doc": [
+    "{REPO}/skills/video-production/layout-design/viewer-needs.md",
+    "{REPO}/skills/video-production/layout-design/selection-guide.md"
+   ],
+   "lenh": "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/diagnosis.py {P}",
+   "bang_chung": [
+    "checks/diagnosis.md",
+    "checks/diagnosis.jpg"
+   ],
+   "mat": "mở checks/diagnosis.jpg và diagnosis.md: ý lớn, chỗ cần minh hoạ, nhịp"
+  },
+  {
+   "id": "scene-plan",
+   "ten": "Kế hoạch cảnh theo nội dung (Cần · Vì · Làm, nguồn kho, màn chốt nguyên văn) và mã cảnh",
+   "doc": [
+    "{REPO}/skills/video-production/layout-design/layout.md",
+    "{REPO}/skills/video-production/modules/07-illustration-scenes/README.md",
+    "{REPO}/skills/video-production/modules/08-ending/README.md"
+   ],
+   "bang_chung": [
+    "scene-plan.md",
+    "motion/src/scenes.js"
+   ],
+   "kiem": [
+    "node {REPO}/skills/video-production/edit-video-by-style/scripts/review-scenes.mjs {P} --official",
+    "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-effects-have-models.py {P}/motion/src/scenes.js"
+   ]
+  },
+  {
+   "id": "trial-preview",
+   "ten": "Chụp thử các cảnh liên tiếp trước khi render",
+   "lenh": "cd {P}/motion && node preview-stills.mjs",
+   "bang_chung": [
+    "checks/motion/*"
+   ],
+   "mat": "xem ảnh tĩnh các cảnh liên tiếp: bố cục, mặt người nói ở điểm chuyển, chữ một chỗ đọc mỗi lúc, vùng an toàn"
+  },
+  {
+   "id": "render",
+   "ten": "Render lớp cảnh và xuất bản cuối bằng lệnh xuất chính thức",
+   "doc": [
+    "{REPO}/skills/video-production/modules/17-quality-control/README.md"
+   ],
+   "lenh": "cd {P}/motion && node render-layers.mjs → python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/export-final.py {P} (video dài có teaser: chạy teaser.py ngay sau lệnh xuất, trước bước soát bản cuối)",
+   "bang_chung": [
+    "final-video.mp4",
+    "checks/export-stamp.json"
+   ],
+   "kiem": [
+    "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-final.py {P} --stamp-only"
+   ]
+  },
+  {
+   "id": "final-check",
+   "ten": "Soát trên chính file MP4 cuối (giải mã, khung, thời lượng, âm lượng, bảng ảnh mốc dễ lỗi)",
+   "lenh": "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-final.py {P}",
+   "bang_chung": [
+    "checks/final/final.json",
+    "checks/final/contact-sheet.jpg"
+   ],
+   "kiem": [
+    "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-final.py {P}"
+   ],
+   "kiem_lai": true,
+   "mat": "mở checks/final/contact-sheet.jpg: sân khấu, sóng âm đổi màu đúng người nói, chữ minh hoạ, màn chốt; nghe chỗ đầu và cuối"
+  },
+  {
+   "id": "publishing",
+   "ten": "Gói phát hành: tiêu đề, chương, teaser khi đủ dài, thumbnail không mặt khi ngang, mẫu số liệu",
+   "doc": [
+    "{REPO}/skills/video-production/modules/15-publishing/README.md",
+    "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md"
+   ],
+   "bang_chung": [
+    "publishing/publishing.md"
+   ],
+   "kiem": [
+    "grep -qi 'tiêu đề' {P}/publishing/publishing.md"
+   ],
+   "bo_duoc": "clip highlight dựng bằng create-podcast.sh (tên highlight-*): gói đăng của clip nằm ở phiếu B8"
+  },
+  {
+   "id": "giao",
+   "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
+   "sau_dat": true,
+   "lenh": "chép final-video.mp4 + publishing vào ~/Movies/ready-to-post/<tập>/long-version/ → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh gui <tập>",
+   "ghi": "tên tập trong ~/Movies/ready-to-post (chỉ tên thư mục)",
+   "kiem": [
+    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"$HOME/Movies/ready-to-post/{GHI}\""
+   ],
+   "ghi_min": 1
+  },
+  {
+   "id": "write-back",
+   "ten": "Báo cáo giao, ghi sổ danh mục, sửa quy trình nếu gặp lỗi, đẩy GitHub",
+   "sau_dat": true,
+   "doc": [
+    "{REPO}/skills/working-standards.md"
+   ],
+   "ghi": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push"
+  }
+ ]
+}
