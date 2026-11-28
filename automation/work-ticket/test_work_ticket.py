@@ -123,6 +123,13 @@ class PhieuViec(unittest.TestCase):
         self.viet('a.txt'); self.assertEqual(self.pv('done', self.P, 'a').returncode, 0)
         self.assertEqual(self.pv('trang-thai', self.P).returncode, 0)  # keep-old-name
 
+    def test_phieu_truoc_doi_ten_doc_theo_ten_moi(self):
+        import importlib.util
+        sp = importlib.util.spec_from_file_location('wt', PV); wt = importlib.util.module_from_spec(sp); sp.loader.exec_module(wt)
+        ph = wt.chuan({'la': 'GOC', 'buoc': {'muc-tieu': {}, 'giao': {}, 'x': {}}})  # keep-old-name
+        self.assertEqual(ph['la'], 'ROOT')
+        self.assertEqual(sorted(ph['buoc']), ['deliver', 'goals', 'x'])
+
     def test_la_thu_khong_qua_cong_that(self):
         env = {k: v for k, v in self.env.items() if k != 'PHIEU_VIEC_THU'}
         r = subprocess.run([sys.executable, '-I', str(PV), 'mo', 'THU', self.P], capture_output=True, text=True, env=env)

@@ -37,6 +37,8 @@ def doc_bang(f):
         c = [x.strip().strip('`') for x in d.strip().strip('|').split('|')]
         if len(c) < 2 or not c[0] or c[0] in ('Tên cũ', '---') or set(c[0]) <= {'-'}:
             continue
+        if 'keep-old-name' in d:
+            continue
         cu, moi = c[0], c[1]
         dich = duong if '/' in cu else tu
         if cu in dich and dich[cu] != moi:
@@ -132,7 +134,7 @@ def main(a):
                 rel = str(p.relative_to(goc))
                 moi = duong.get(rel) or ten_moi(ten)
                 if moi != ten:
-                    doi_ten.append((p, p.with_name(moi)))
+                    doi_ten.append((p, goc / moi if '/' in moi else p.with_name(moi)))
                 if ten in fs and not chi_ten and ten not in BO_QUA_TEP and not any(x in str(p) for x in BO_QUA_DUONG) and la_van_ban(p):
                     try:
                         s = p.read_text(encoding='utf-8')

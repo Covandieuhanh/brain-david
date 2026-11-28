@@ -25,6 +25,8 @@ TIEN_TO_NOI_DUNG = ('episode-', 'preview-', 'highlight-', 'device-', '_session-'
 KHONG_DAU = set('khong duoc nhung cua mot nguoi viec lam voi trong nay khi thi cac nhieu phai nen dang bang chua cung '
                 'nhu sau truoc hoac neu vao ra theo tung moi rieng chung dung xong giao duyet kiem tao sua them bot '
                 'video ban dau cuoi gio ngay tuan thang nam minh chi'.split()) - {'video', 'ban', 'dung', 'them', 'bot'}
+TIENG_ANH = set('chat can cat day man may mod ten the them than tin van gap cap bat con lap nap sat illus ban bot dung hang '
+                'long tong tan dan sang kho lam thu mau goal han'.split())   # trùng từ tiếng Anh hoặc tên riêng: không coi là tiếng Việt
 VIET_TAT = re.compile(r'(?<![\w/.-])(vd\.|ko|TB|đc|ntn|mn|k0)(?![\w/.-])')
 CO_DAU = re.compile(r'[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]', re.I)
 
@@ -37,7 +39,7 @@ def tu_viet():
         if len(c) < 2 or c[0] in ('Tên cũ', '---') or set(c[0]) <= {'-'}:
             continue
         cu |= set(re.split(r'[-_/.]', c[0])); moi |= set(re.split(r'[-_/.]', c[1]))
-    return {t for t in cu - moi if len(t) >= 3 and t.isalpha()}
+    return {t for t in cu - moi - TIENG_ANH if len(t) >= 3 and t.isalpha()}
 
 
 def git(*a):
@@ -49,17 +51,23 @@ def bo_qua(p):
     return p in BO_QUA_TEP or any(p.startswith(b) or ('/' + b) in p for b in BO_QUA) or '/node_modules/' in p
 
 
+def moc():
+    """Mốc so sánh: điểm chung với nhánh trên GitHub (gồm cả commit đã tạo mà chưa đẩy); không có nhánh trên thì HEAD."""
+    m = git('merge-base', 'HEAD', '@{upstream}').strip()
+    return m or 'HEAD'
+
+
 def tep_doi(tat_ca):
     if tat_ca:
         return [l for l in git('ls-files').splitlines()]
-    doi = git('diff', '--name-only', '--diff-filter=AR', 'HEAD').splitlines()
+    doi = git('diff', '--name-only', '--diff-filter=AR', moc()).splitlines()
     return doi + git('ls-files', '--others', '--exclude-standard').splitlines()
 
 
 def dong_moi():
     """{tệp .md: [(số dòng, nội dung)]} các dòng thêm mới so với HEAD (cả tệp chưa theo dõi)."""
     ra, tep, so = {}, None, 0
-    for d in git('diff', '-U0', 'HEAD', '--', '*.md').splitlines():
+    for d in git('diff', '-U0', moc(), '--', '*.md').splitlines():
         if d.startswith('+++ '):
             tep = d[6:] if d.startswith('+++ b/') else None
         elif d.startswith('@@'):
