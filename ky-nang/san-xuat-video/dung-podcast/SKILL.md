@@ -4,6 +4,8 @@ description: Biến một podcast (file âm thanh mp3/m4a/wav, hoặc video podc
 ---
 # Podcast thành video toàn motion graphics
 
+> **Thẻ bước (bắt buộc với mọi AI, lá A10):** dự án tạo bằng `tao-podcast.sh` thì phiếu việc lá **B7** tự mở. Mỗi bước: `python3 -I <repo>/tu-dong-hoa/phieu-viec/phieu-viec.py tiep <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `phieu-viec.py xong <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `tu-dong-hoa/phieu-viec/la/B7.json`. Không báo xong khi `phieu-viec.py kiem <dự án>` chưa đạt; giao chỉ qua `cho-dang.sh gui`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`xem-truoc-ban-dung.py`, `xuat-chuong-trinh.mjs`) hay lệnh chuẩn âm.
+
 **Chọn hiệu ứng và thẩm mỹ trước khi viết cảnh.** Áp dụng [hướng dẫn dùng chung](../thiet-ke-bo-cuc/huong-dan-lua-chon.md) bước 2b và 4d cho đầu vào này. Chọn bố cục, hiệu ứng và nhịp theo ý và hình mẫu. Xem thử để kiểm tra mặt người nói ở các điểm chuyển. Nếu mẫu thiếu công cụ, chuyển thể hoặc ghi lý do chọn ứng viên khác. Xem các cảnh liên tiếp trên video thử để xác nhận bố cục, nhịp và vùng an toàn.
 
 **Đọc trước:** `../quy-tac-chung.md` (mục 8) · hồ sơ `../ho-so-thuong-hieu/podcast.md`. Lỗi thường gặp: đọc phần của `$BASE` và phần của skill này.

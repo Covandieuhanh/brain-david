@@ -188,9 +188,9 @@ Thiết bị chỉ cần có repo này là đủ để dựng video giống Mac 
 5. **Thiết bị mới: làm bài kiểm suy luận** [bai-kiem/](ky-nang/san-xuat-video/thiet-ke-bo-cuc/bai-kiem/README.md) (không mở đáp án), chấm bằng
    `python3 -I cham.py bai-lam.json`; đạt ít nhất 8/10 mới dựng video thật, chưa đạt thì gửi các đoạn ✗ cho David.
 
-### Đồng bộ skill video đang cài cho Codex
+### Cài bộ não cho Codex
 
-Từ bản repo dùng chung, chạy `bash tu-dong-hoa/cai-dat-bo-nao.sh --codex-video`. Lệnh sao lưu hai thư mục skill cũ nếu có rồi liên kết skill dựng video, podcast và highlight với repo. Mở phiên mới để Codex nạp lại danh sách skill.
+Từ bản repo dùng chung, chạy `bash tu-dong-hoa/cai-dat-bo-nao.sh --codex` (tên cũ `--codex-video` vẫn chạy). Lệnh liên kết mọi skill dùng chung vào `~/.agents/skills/`, ghi chỉ dẫn toàn cục `~/.codex/AGENTS.md` có luật phiếu việc, và gộp hook đầu phiên, đầu lượt vào `~/.codex/hooks.json`; bản cũ được sao lưu ở `~/.codex/backups/`. Mở phiên Codex mới; lần đầu vào `/hooks` chọn Trust cho hook mới. Chi tiết: [phiếu việc](tu-dong-hoa/phieu-viec/README.md).
 
 ### Dựng lại một bản đối chiếu motion graphics
 

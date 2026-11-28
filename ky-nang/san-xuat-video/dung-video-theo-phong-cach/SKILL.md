@@ -4,6 +4,8 @@ description: Dựng video tự quay thành bản đăng được ngay (Reels/Tik
 ---
 # Dựng video theo phong cách mẫu
 
+> **Thẻ bước (bắt buộc với mọi AI, lá A10):** dự án tạo bằng `tao-du-an.sh` (chế độ ghép: `tao-dung-ghep.sh`, lá GHEP) thì phiếu việc lá **B6** tự mở. Mỗi bước: `python3 -I <repo>/tu-dong-hoa/phieu-viec/phieu-viec.py tiep <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `phieu-viec.py xong <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `tu-dong-hoa/phieu-viec/la/B6.json`. Không báo xong khi `phieu-viec.py kiem <dự án>` chưa đạt; giao chỉ qua `cho-dang.sh gui`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`xem-truoc-ban-dung.py`, `xuat-chuong-trinh.mjs`) hay lệnh chuẩn âm.
+
 **Chọn hiệu ứng và thẩm mỹ trước khi viết cảnh.** Áp dụng [hướng dẫn dùng chung](../thiet-ke-bo-cuc/huong-dan-lua-chon.md) bước 2b và 4d cho đầu vào này. Chọn bố cục, hiệu ứng và nhịp theo ý và hình mẫu. Xem thử để kiểm tra mặt người nói ở các điểm chuyển. Nếu mẫu thiếu công cụ, chuyển thể hoặc ghi lý do chọn ứng viên khác. Xem các cảnh liên tiếp trên video thử để xác nhận bố cục, nhịp và vùng an toàn.
 
 **Đọc trước:** `../quy-tac-chung.md` (mục 8) · hồ sơ `../ho-so-thuong-hieu/lam-video.md` (hoặc `ghep-vlog.md`).
@@ -49,7 +51,7 @@ bộ nhận diện, phát hành. Dưới đây chỉ là luật RIÊNG của ski
    không hứa "tập sau" khi người nói không hẹn. Claude ghi câu + lý do vào `ke-hoach-canh.md`.
 5. **Làm sạch:** video dài không cắt (quy-tac-chung 2), chỉ sửa chiều hình; video ngắn: cắt phần thừa đầu/cuối, câu nói lại (giữ lần nói sau cùng),
    khoảng lặng + tiếng đệm theo hồ sơ; giữ cảnh vẫy tay chào cuối.
-6. **Lớp phủ không che mặt** (`vi-tri-khuon-mat.sh`); nhân vật nằm thấp trong khung thì nâng khung (`nang-khung.py`), mức nâng theo hồ sơ.
+6. **Lớp phủ không che mặt** (`vi-tri-khuon-mat.sh`, chạy trên khung đã nâng); nhân vật nằm thấp trong khung thì nâng khung (`nang-khung.py`) theo **chủ thể từng cảnh**: đoạn một người chọn mặt người nói, hai người giữ cả hai, đoạn demo giữ trọn màn hình (mặt trên màn hình, người hậu cảnh không tính); đổi mức ngay tại điểm đổi cảnh; mức nâng theo hồ sơ.
 7. Claude không làm bản cho app chỉnh sửa (DaVinci/CapCut…), không nhắc tới trong báo cáo — David chỉ dùng bản render cuối.
    Thư mục `tu-lieu/` chỉ là tên lịch sử, chứa video nguồn và clip trung gian; dọn sau khi David chốt (bước 12).
 8. **Học từ 20 video nói trước camera tiếng Việt** (`references/hoc-tu-20-video-noi-truoc-camera-vn.md`):
@@ -92,14 +94,14 @@ khi không rõ file nào là mẫu. Với yêu cầu "Giống video trước", C
 | 1 | Môi trường *(bước nhẹ)* | [01](../mo-dun/01-chep-loi/README.md) | `zsh $SKILL/scripts/kiem-moi-truong.sh` |
 | 2 | Tạo dự án *(bước nhẹ)* | — | `zsh $SKILL/scripts/tao-du-an.sh "<video gốc>" "<video mẫu>" <tên>` (mục dưới) |
 | 3 | Làm sạch (luật 5) | [02](../mo-dun/02-lam-sach/README.md) | `phan-tich-lam-sach.sh` → sửa diem-cat.json → `ap-dung-lam-sach.py` |
-| 4 | Đổi khung (nếu cần) + nâng khung | [04](../mo-dun/04-khung-hinh/README.md) | `phan-tich-doi-khung.sh` + `ke-hoach-doi-khung.py sheet|apply` / `dat-dau-ra.py` · `nang-khung.py "$P" apply` |
+| 4 | Đổi khung (nếu cần) + kế hoạch khung theo chủ thể từng cảnh (`kiem-tra/khuon-mat/ke-hoach-khung.json`; đoạn demo, khóa 0: `ghi-de-khung.json`) + nâng khung | [04](../mo-dun/04-khung-hinh/README.md) | `phan-tich-doi-khung.sh` + `ke-hoach-doi-khung.py sheet|apply` / `dat-dau-ra.py` · `nang-khung.py "$P"` → `nang-khung.py "$P" apply` → xem `soat-khung.jpg` |
 | 5 | Chép lời + hiểu video *(bước nhẹ)* | [01](../mo-dun/01-chep-loi/README.md) | `phan-tich-video.sh` |
 | 6 | Phụ đề | [03](../mo-dun/03-phu-de/README.md) | `phu-de.py` → sửa từng dòng |
 | 6b | **Chẩn đoán → tự chọn**: yêu cầu người dùng, loại nội dung, bố cục nền (khung gốc / khung chủ thể / pillar), lớp thông tin (bảng ghi chú chạy `GHI_CHU`, chương), mỗi cảnh Cần · Vì · Làm | [`nhu-cau-nguoi-xem.md`](../thiet-ke-bo-cuc/nhu-cau-nguoi-xem.md) · [`huong-dan-lua-chon.md`](../thiet-ke-bo-cuc/huong-dan-lua-chon.md) · [04](../mo-dun/04-khung-hinh/README.md) | `chan-doan.py` → (`khung-chu-the.py luoi` → `apply`) |
 | 7 | Phong cách (video mẫu / dự án cũ) · **tuyến nội dung → nhạc** (`project.tuyen`, bắt buộc, ghi sau ap-dung-lam-sach.py) | [10](../mo-dun/10-nhan-dien-thuong-hieu/README.md) · [09](../mo-dun/09-am-thanh/README.md) | phong-cach.md → chu-de.js |
 | 8 | Kịch bản: bố cục tự cân · điểm nhấn · màn chốt nguyên văn | [07](../mo-dun/07-canh-minh-hoa/README.md) · [08](../mo-dun/08-phan-ket/README.md) · ([06](../mo-dun/06-phan-mo-dau/README.md) chỉ khi được yêu cầu) | canh.js + ke-hoach-canh.md |
 | 9 | Tránh che người | [05](../mo-dun/05-tranh-che-chu-the/README.md) | `vi-tri-khuon-mat.sh` |
-| 10 | Chụp thử → render → kiểm bản cuối (+ âm thanh) | [17](../mo-dun/17-kiem-soat-chat-luong/README.md) · [09](../mo-dun/09-am-thanh/README.md) | `xem-truoc.mjs` → `xuat-video.mjs` → `xem-truoc-ban-dung.py` → `kiem-khung-hinh.sh` |
+| 10 | Chụp thử → render → xuất chính thức (soát cảnh chặn, dấu xuất) → soát trên file MP4 cuối (+ âm thanh) | [17](../mo-dun/17-kiem-soat-chat-luong/README.md) · [09](../mo-dun/09-am-thanh/README.md) | `xem-truoc.mjs` → `xuat-video.mjs` → `xem-truoc-ban-dung.py` → `kiem-ban-cuoi.py` (bảng ảnh `kiem-tra/ban-cuoi/bang-anh.jpg`) |
 | 11 | Phát hành: tiêu đề, khung bìa, màn kết/chương/teaser (YouTube video dài), thumbnail (ngang), số liệu | [15](../mo-dun/15-xuat-ban/README.md) · [08](../mo-dun/08-phan-ket/README.md) · [14](../mo-dun/14-anh-thu-nho/README.md) · [16](../mo-dun/16-phan-tich-so-lieu/README.md) | `doan-gioi-thieu.py` · `chuong.py` · `anh-thu-nho.sh` |
 | 12 | Bàn giao bản cuối ngay khi hoàn thành, **tải đủ toàn bộ lên Drive** (David 25/11/2026; không chờ duyệt trước khi bàn giao, cây quy trình lá A6) → David góp ý (lá B13: sửa, tải bản mới lên, xoá bản cũ) hoặc chốt → David chốt thì tự dọn dẹp, đưa dự án lên Drive, xoá bản gốc theo quy trình (`../quy-tac-chung.md` mục 8) | [17](../mo-dun/17-kiem-soat-chat-luong/README.md) | `cho-dang.sh gui <tập>` → `don-tap.py --xoa <dự án>` → `luu-drive.sh <dự án>` (nền) |
 

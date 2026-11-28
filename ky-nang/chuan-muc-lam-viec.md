@@ -17,9 +17,9 @@ File này giữ **nguyên lý** dùng chung cho mọi skill (tầng 1: vì sao l
 
 ## 1. Đầu việc: đọc đúng phần cần
 - **Mục tiêu và tiêu chí hoàn thành** ("Xong khi") đặt trước khi làm (mục 5).
-- **Tra quy trình trước mọi việc để chuẩn hoá:** `quy-trinh.md`, từ gốc tới đúng lá. Việc có tài nguyên (video, ghi âm, bài viết) thì tra sổ danh mục nội dung trước tiên; tài nguyên đã làm thì làm lại theo yêu cầu mới và bản mới nhất thay bản cũ, ghi rõ trong sổ.
+- **Tra quy trình trước mọi việc để chuẩn hoá:** `quy-trinh.md`, từ gốc tới đúng lá, rồi mở phiếu việc của lá (`tu-dong-hoa/phieu-viec/README.md`): luật viết bằng chữ dễ bị đọc sót, nên mỗi bước được máy kiểm bằng chứng trước khi sang bước sau. Việc có tài nguyên (video, ghi âm, bài viết) thì tra sổ danh mục nội dung trước tiên; tài nguyên đã làm thì làm lại theo yêu cầu mới và bản mới nhất thay bản cũ, ghi rõ trong sổ.
 - **Tra hình mẫu trước khi làm:** không có việc nào chưa từng có người làm thành công; sao chép cái đã thành công, cải tiến, rồi thành của David (`co-so-tri-thuc/hinh-mau/`).
-- **Đọc đúng phần, không đọc cả kho:** chỉ đọc những khối, hồ sơ mà bước đang làm cần; tài liệu tham khảo, nhật ký thay đổi, ghi chú học chỉ mở khi cân nhắc đổi luật hoặc gỡ lỗi.
+- **Đọc trọn file của bước, không đọc cả kho:** file quy trình mà bước đang làm chỉ tới thì đọc trọn (đọc từng mẩu là nguồn gốc của bước bị sót); chỉ đọc những khối, hồ sơ mà bước đang làm cần; tài liệu tham khảo, nhật ký thay đổi, ghi chú học chỉ mở khi cân nhắc đổi luật hoặc gỡ lỗi.
 
 Cách làm: `quy-trinh-van-hanh-chung.md` mục 1.
 
@@ -50,7 +50,7 @@ Cách làm (mẫu bốn phần, câu báo qua Telegram, lịch tự chạy, tự
 Cách làm (lệnh theo lô, tệp lệnh trên Windows, agent phụ, bước nhẹ, không cài mod, sửa thứ dùng chung): `quy-trinh-van-hanh-chung.md` mục 3.
 
 ## 4. Cuối việc
-- **Tự soát trước khi báo xong:** đối chiếu tiêu chí hoàn thành; chạy đủ công cụ kiểm tra (`tu-dong-hoa/soat-sau-viec.sh`); việc sửa hàng loạt thì một AI chưa tham gia việc soát diff trước khi báo; người khác làm lại được ngay từ GitHub (`AGENTS.md` quy tắc 6).
+- **Tự soát trước khi báo xong:** `phieu-viec.py kiem` đạt; đối chiếu tiêu chí hoàn thành; chạy đủ công cụ kiểm tra (`tu-dong-hoa/soat-sau-viec.sh`); việc sửa hàng loạt thì một AI chưa tham gia việc soát diff trước khi báo; người khác làm lại được ngay từ GitHub (`AGENTS.md` quy tắc 6).
 - **Ghi lại gì, ở đâu, thăng cấp tầng nào:** theo trục `co-so-tri-thuc/truc-tri-thuc.md` (mục này là vòng học "mỗi việc" của trục). Lời David mới vào sổ (tầng 3) và cách làm (tầng 2) kèm một câu kiểm; lên tầng 1 khi công cụ thăng cấp báo đủ ba trường hợp và đã có câu kiểm (vòng tuần tự đưa lên); tầng 0 cập nhật dần theo trục.
 - **Càng làm càng cải tiến, như tự học:** cuối mỗi việc tự hỏi "lần sau làm thế nào nhanh hơn, chuẩn hơn"; thấy cách tốt hơn (công cụ, thứ tự bước, cách kiểm) thì sửa ngay vào đúng nguồn duy nhất của quy trình, báo trong kết quả (`ky-nang/hoc-lien-tuc/SKILL.md`), không để người sau lặp lại lỗi đã gặp.
 - **Nhắc lần hai thì thành luật ngay:** David phải nhắc lại một điều lần thứ hai thì sửa ngay đúng nguồn của luật đó, không đợi vòng tuần (skill, giọng văn, luật kênh: sửa ngay, báo sau; thông tin về David: Đ3).

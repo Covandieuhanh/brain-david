@@ -4,6 +4,14 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — dung-video-theo-phong-cach (quyết định của người dùng và lý do)
 
+## 29/11/2026: phiếu việc, mọi AI đi cùng một quy trình (lá A10)
+
+- David: "dù là ai nào sử dụng bộ não thì mục tiêu cũng phải là chạy được theo toàn bộ quy trình giống nhau". Nguyên nhân gốc (nhật ký phiên Codex 27–28/11, tập DJI 0057): luật chỉ là chữ, AI đọc từng mẩu skill, tự viết script thay lệnh xuất và lệnh chuẩn âm, sửa trên bản dựng cũ thay vì làm từ gốc; công cụ chặn chỉ có `soat-canh.mjs` và chỉ chạy khi render cả video.
+- Phiếu việc `tu-dong-hoa/phieu-viec/` (lá B6, B7, B8, GHEP, B1, GOC): lệnh tạo dự án tự mở phiếu; mỗi bước có bằng chứng, lệnh kiểm, bước cần mắt xem; đổi bằng chứng thì bước đó và bước sau hết hiệu lực; cổng giao trong `cho-dang.sh gui`.
+- Xuất chính thức: `xem-truoc-ban-dung.py` chạy `soat-canh.mjs --chinh-thuc` (thiếu chẩn đoán, lập luận là lỗi chặn), ghi ra file tạm, giải mã trọn rồi mới thay bản cuối, ghi dấu xuất `kiem-tra/dau-xuat.json` (cả `xuat-chuong-trinh.mjs`, `doan-gioi-thieu.py`). Soát bản cuối trên chính file MP4: `kiem-ban-cuoi.py`. Kiểm chiều hiển thị nguồn: `kiem-nguon.py`.
+- Nâng khung (góp ý của Codex, đã đối chiếu mã): bỏ nhánh "phóng" (công thức cho hệ số nhỏ hơn 1, phóng với gốc ở mép trên đẩy mặt xuống); kế hoạch khung theo cảnh thay cửa sổ 4 giây, đổi mức ngay tại điểm đổi cảnh; mặt nhỏ (màn hình điện thoại, hậu cảnh) không là chủ thể; hai người giữ cả hai; ghi đè đoạn demo; vân tay nội dung thay giờ sửa file; ảnh soát khung; bài kiểm `tests/test_nang_khung.py`.
+- Khuôn Remotion tìm skill ở mọi nơi cài (`~/.claude/skills`, `~/.codex/skills`, `~/.agents/skills`, repo), không ghi cố định đường dẫn của một AI.
+
 ## 28/11/2026 (khuya): chỉ giữ hiệu ứng có mẫu, dùng đúng như mẫu
 
 - MagentX đo từ reel thành công (David: "phân tích hình mẫu thành công thôi chứ không phải cái gì cũng học"): `tren-duoi` (272 nghìn lượt) và `o-tron` (964 nghìn lượt) viết lại đúng mẫu — khung góc vuông không viền, nhãn viên thuốc xanh ngọc / trắng, ô tròn không viền ở y 0,72. `cau-hoi` học từ reel không thành công nên chuyển lưu trữ. `dung-hay` đã đo, mã chưa viết lại; công cụ chặn coi "chưa đo mẫu" là lỗi. Quy trình học mẫu thêm điều 3: chỉ học nhóm dẫn đầu, và học khác dùng — học xong không tự đưa vào video (David: "tôi bảo học thôi chứ chưa bảo dùng ngay"); bản xem giữ nguyên 43 cảnh.

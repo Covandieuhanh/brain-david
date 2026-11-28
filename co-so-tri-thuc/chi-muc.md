@@ -13,7 +13,7 @@ description: Chỉ mục tự sinh của bộ não — mỗi file .md một dòn
 - [README.md](../README.md) — tầng 2 · Trang đầu repo bo-nao-david trên GitHub: bộ não dùng chung của David, cấu trúc, cách dùng. · ←1
 - [bao-cao-trang-thai.md](../bao-cao-trang-thai.md) — tầng 3 · Báo cáo trạng thái: chỉ ghi việc còn mở (đang làm chưa xong, chờ David quyết định, câu hỏi mở), mỗi dòng có ngày và bước tiếp theo; việc xong chuyển sang du-an/dong-goi/. Cập nhật cuối mỗi việc. · ←5
 - [huong-dan-cai-dat.md](../huong-dan-cai-dat.md) — tầng 2 · Hướng dẫn cài đặt bộ não lên thiết bị mới / nơi khác từ GitHub: Mac chính, Mac khác và Windows chỉ dựng video (khoá phiên bản, thiết bị tự kiểm tra), lối tắt, bot, lịch, những gì không đưa lên GitHub. · ←9
-- [quy-trinh.md](../quy-trinh.md) — tầng 2 · Cây quy trình của bộ não — việc gì cũng đi từ quy trình gốc, xuống nhánh, tới quy trình lá; bảng tra duy nhất: câu David hay nói, quy trình, điểm duyệt, xong khi. · ←4
+- [quy-trinh.md](../quy-trinh.md) — tầng 2 · Cây quy trình của bộ não — việc gì cũng đi từ quy trình gốc, xuống nhánh, tới quy trình lá; bảng tra duy nhất: câu David hay nói, quy trình, điểm duyệt, xong khi. · ←5
 
 ## ban-do
 
@@ -327,5 +327,7 @@ description: Chỉ mục tự sinh của bộ não — mỗi file .md một dòn
 
 ## tu-dong-hoa
 
+- [tu-dong-hoa/codex/AGENTS.mau.md](../tu-dong-hoa/codex/AGENTS.mau.md) — tầng 2 · Mẫu chỉ dẫn toàn cục cho Codex (luật phiếu việc, cách đọc bộ não); cai-codex.py bỏ phần đầu này, thay {REPO} rồi ghi vào ~/.codex/AGENTS.md. · ←1
 - [tu-dong-hoa/nhat-ky/README.md](../tu-dong-hoa/nhat-ky/README.md) — tầng 2 · Kho nhật ký gốc bằng văn bản. Cài ghi liên tục trên Claude Code hoặc Codex, nhập nguồn đã xuất và chuyển kho giữa thiết bị. · ←2
+- [tu-dong-hoa/phieu-viec/README.md](../tu-dong-hoa/phieu-viec/README.md) — tầng 2 · Lá A10 — phiếu việc: buộc mọi AI (Claude, Codex, AI khác) đi đủ từng bước của quy trình theo thứ tự, có bằng chứng; thiếu bước thì không giao được. Cách dùng, danh sách bước của các lá, cổng giao, cài cho Codex. · ←4
 - [tu-dong-hoa/thiet-bi-khac/README.md](../tu-dong-hoa/thiet-bi-khac/README.md) — tầng 2 · Thiết bị khác dựng video giống Mac chính (Windows qua WSL2, Mac khác): khoá phiên bản công cụ, cài một lệnh, thiết bị tự kiểm tra so với bản chuẩn của Mac. · ←4

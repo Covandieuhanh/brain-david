@@ -22,6 +22,7 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../co-so-tri-thuc/tang.js
 
 ## Luật và cách làm việc
 - [AGENTS](../AGENTS.md) — Cửa vào cho mọi AI: thứ tự đọc, sáu luật, trỏ tới cây quy trình.
+- [phieu-viec](../tu-dong-hoa/phieu-viec/README.md) — **Phiếu việc (lá A10)**: buộc mọi AI (Claude, Codex) đi đủ từng bước của lá theo thứ tự, có bằng chứng; cổng giao chặn video chưa qua phiếu; cài cho Codex bằng `cai-dat-bo-nao.sh --codex`.
 - [quy-trinh](../quy-trinh.md) — **Cây quy trình**: quy trình gốc 7 bước cho mọi việc, rồi nhánh, rồi lá (câu David hay nói, file quy trình, xong khi); công cụ kiểm tra `tu-dong-hoa/kiem-quy-trinh.py`.
 - [CLAUDE](../CLAUDE.md) — Cấu hình Claude Code của repo, nạp AGENTS.md.
 - [chi-dan-toan-cuc](../co-so-tri-thuc/chi-dan-toan-cuc.md) — Luật chung mọi phiên (bản gốc ~/.claude/CLAUDE.md).

@@ -5,6 +5,8 @@ description: Quy trình trọn gói của David — từ MỘT tài nguyên (vid
 
 # Đăng đa kênh — một lần nói thì đủ bài cho mọi kênh
 
+> **Thẻ bước (bắt buộc với mọi AI, lá A10):** dự án tạo bằng tay: `phieu-viec.py mo B1 ~/Movies/tap-<tên>` ngay khi nhận tài nguyên; bản dài và clip có phiếu riêng thì phiếu việc lá **B1** tự mở. Mỗi bước: `python3 -I <repo>/tu-dong-hoa/phieu-viec/phieu-viec.py tiep <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `phieu-viec.py xong <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `tu-dong-hoa/phieu-viec/la/B1.json`. Không báo xong khi `phieu-viec.py kiem <dự án>` chưa đạt; giao chỉ qua `cho-dang.sh gui`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`xem-truoc-ban-dung.py`, `xuat-chuong-trinh.mjs`) hay lệnh chuẩn âm.
+
 **Đọc trước:** `../../chuan-muc-lam-viec.md` · `../quy-tac-chung.md`. File khác chỉ đọc ở đúng bước cần (cột cuối bảng quy trình).
 
 **Vai trò:** nội dung là của David (nói tự do, có cảm xúc, không theo mẫu). Claude phụ trách nhận diện, lọc, thẩm mỹ, nhịp,

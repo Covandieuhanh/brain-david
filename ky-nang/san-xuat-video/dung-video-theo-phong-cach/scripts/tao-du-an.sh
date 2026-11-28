@@ -29,5 +29,6 @@ export default {fpsNum: $FN, fpsDen: $FD, width: $W, height: $H, duration: $DUR,
 JS
 ( cd "$P/chuyen-dong" && npm install --no-fund --no-audit >/dev/null 2>&1 && npm approve-scripts esbuild >/dev/null 2>&1 || true )
 echo "Video gốc: ${W}x${H}, ${FN}/${FD} fps, ${DUR}s"
+python3 -I "$SKILL/scripts/kiem-nguon.py" "$P" || echo "⚠ kiểm nguồn chưa đạt: xem kiem-tra/nguon.json trước khi làm tiếp"
 pv_mo B6 "$P"   # dự án nào cũng có phiếu việc (lá A10)
 echo "$P"

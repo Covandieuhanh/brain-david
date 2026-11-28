@@ -101,7 +101,8 @@
     "chuyen-dong/src/canh.js"
    ],
    "kiem": [
-    "node {REPO}/ky-nang/san-xuat-video/dung-video-theo-phong-cach/scripts/soat-canh.mjs {P} --chinh-thuc"
+    "node {REPO}/ky-nang/san-xuat-video/dung-video-theo-phong-cach/scripts/soat-canh.mjs {P} --chinh-thuc",
+    "python3 -I {REPO}/ky-nang/san-xuat-video/dung-video-theo-phong-cach/scripts/kiem-hieu-ung-co-mau.py {P}/chuyen-dong/src/canh.js"
    ]
   },
   {

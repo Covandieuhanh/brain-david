@@ -15,11 +15,11 @@ Khi tiếp nhận và làm rõ thông tin, trao đổi tự nhiên. Khi nhận n
 
 | # | Bước | Làm theo |
 |---|---|---|
-| 1 | **Nhận yêu cầu, tra cây:** tiếp nhận để hiểu đầu ra, xác định mục tiêu rồi tra quy trình; việc có tài nguyên thì tra sổ danh mục (đã làm chưa → làm lại thì bản mới thay bản cũ); tìm lá khớp ở mục 3 (David chỉ gửi video hoặc ghi âm không kèm lời thì là lá B1); có lá thì làm tự động hoàn toàn (mục 1) | file này |
+| 1 | **Nhận yêu cầu, tra cây, mở phiếu việc:** tiếp nhận để hiểu đầu ra, xác định mục tiêu rồi tra quy trình; mở phiếu việc của lá (lá A10; chưa có danh sách bước riêng thì lá GOC) và đi theo phiếu ở mọi bước sau; việc có tài nguyên thì tra sổ danh mục (đã làm chưa → làm lại thì bản mới thay bản cũ); tìm lá khớp ở mục 3 (David chỉ gửi video hoặc ghi âm không kèm lời thì là lá B1); có lá thì làm tự động hoàn toàn (mục 1) | file này |
 | 2 | **Đọc đúng phần cần, tra hình mẫu:** tra [bản đồ hình mẫu](co-so-tri-thuc/hinh-mau/README.md) cho mục nhỏ của việc; chưa có hoặc chưa đủ (ít nhất 5, việc lớn 10) thì nghiên cứu theo lá A8 trước khi làm, kết luận đưa vào kế hoạch; file quy trình của lá → chỉ những khối, hồ sơ mà bước đang làm cần; đặt Mục tiêu và Xong khi; được phép làm phần chuẩn bị (mục 1). Thiết bị chưa từng dựng video (chưa có `kiem-tra-thiet-bi.sh` đạt và bài kiểm suy luận đạt ít nhất 8/10) thì làm lá A2 trước khi dựng thật | `ky-nang/chuan-muc-lam-viec.md` mục 1 |
 | 3 | **Điểm duyệt Đ1, chỉ cho việc chưa có lá: trình 4 phần, dừng chờ "duyệt"**; việc đã có lá thì bỏ bước này, tự làm trọn (mục 1) | `chuan-muc-lam-viec.md` mục 2 · `ky-nang/thu-thap-yeu-cau/SKILL.md` |
 | 4 | **Làm đúng từng bước của lá theo thứ tự**, liên tục không ngắt quãng, không thêm, không bớt, không đổi bước; chỉ dừng ở Đ2, Đ3 hoặc chỗ lá ghi David cần xem. Gặp vấn đề: ở cách làm thì xử lý ngay; quy trình sai hay thiếu thì sửa quy trình rồi làm tiếp (mục 1); giả định của kế hoạch sai ở việc chưa có lá thì trình lại kế hoạch (`tu-duy-goc.md` khối 2) | file quy trình của lá · `chuan-muc-lam-viec.md` mục 3 |
-| 5 | **Tự rà soát** theo "Xong khi" của lá, gồm câu "một phiên mới chỉ đọc GitHub có làm ra đúng kết quả này không?" | `chuan-muc-lam-viec.md` mục 4 |
+| 5 | **Tự rà soát** theo "Xong khi" của lá, `phieu-viec.py kiem` phải đạt, gồm câu "một phiên mới chỉ đọc GitHub có làm ra đúng kết quả này không?" | `chuan-muc-lam-viec.md` mục 4 |
 | 6 | **Giao kết quả kèm báo cáo ngắn:** đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · đã sửa quy trình chỗ nào · 2–3 dòng so với hình mẫu (giống ở đâu, khác ở đâu, nên chỉnh gì) | lá A6 · `chuan-muc-lam-viec.md` mục 4 |
 | 7 | **Ghi lại, đẩy GitHub:** góp ý thì sửa đúng một chỗ và ghi nhật ký, việc mới thì viết thành lá (mục 2), `bash tu-dong-hoa/dong-bo.sh --push` | `chuan-muc-lam-viec.md` mục 4 · `AGENTS.md` luật 6 |
 
@@ -49,7 +49,7 @@ lại và báo David. Render lâu không phải lý do dừng (chạy nền). B�
 **Góp ý của David là lời duyệt** cho đúng thay đổi đó, gồm cả việc ghi thay đổi vào skill (lá B13): Claude sửa, render lại, giao lại mà không hỏi. Chỉ
 Claude tự thấy cần đổi quy trình ngoài lời góp ý thì sửa và báo trong kết quả, không qua Đ1 (trừ Đ3; tầng 0–1 đổi theo luật thăng cấp của trục).
 
-**Không lệch quy trình:** Claude làm đúng từng bước của lá theo thứ tự. Giữa chừng thấy quy trình sai, thiếu, hay hai chỗ ngược nhau thì
+**Không lệch quy trình:** Claude làm đúng từng bước của lá theo thứ tự, đánh dấu từng bước trên phiếu việc (lá A10). Giữa chừng thấy quy trình sai, thiếu, hay hai chỗ ngược nhau thì
 **sửa đúng chỗ đó của quy trình** (chọn theo luật ưu tiên `chuan-muc-lam-viec.md` mục 0), ghi nhật ký thay đổi, rồi làm tiếp theo bản đã sửa và báo trong kết quả;
 không làm khác quy trình mà không sửa quy trình.
 
@@ -78,6 +78,7 @@ ghi cố định công cụ chỉ một thiết bị có) · **Điểm duyệt**
 | A7 | việc chưa có lá: hỏi lại khi chưa rõ yêu cầu, trình 4 phần | [ky-nang/thu-thap-yeu-cau/SKILL.md](ky-nang/thu-thap-yeu-cau/SKILL.md) | chính là Đ1 | theo mục "Xong khi" của skill |
 | A8 | trước mọi việc chưa có đủ hình mẫu; "nghiên cứu hình mẫu", "xem người ta làm thế nào", "học từ người đã thành công" | [co-so-tri-thuc/hinh-mau/quy-trinh-nghien-cuu.md](co-so-tri-thuc/hinh-mau/quy-trinh-nghien-cuu.md) | không có cho phần nghiên cứu và ghi bản đồ (phần chuẩn bị); đưa vào skill, luật: theo việc chính | mục nhỏ có ít nhất 5 hình mẫu (việc lớn 10) đủ bốn cột, có ngày đo; nhật ký có mục mới; tin giao có 2–3 dòng đối chiếu |
 
+| A10 | mọi việc cần đầu ra, với mọi AI: "làm theo đủ quy trình", AI khác bỏ bước | [tu-dong-hoa/phieu-viec/README.md](tu-dong-hoa/phieu-viec/README.md) | không có Đ1; Đ2, Đ3 theo lá của việc; lá GOC có bước `duyet` là Đ1 cho việc chưa có lá | `phieu-viec.py kiem` đạt, video giao qua cổng giao `cho-dang.sh gui` |
 | A9 | lập bảng giao việc, bóc bước thực thi cho các ban | [Lập bảng giao việc](ky-nang/quy-trinh-van-hanh-chung.md#2a-lập-bảng-giao-việc) | lập bảng theo quy trình này; quyết định nghiệp vụ chưa chốt được đưa thành việc cần duyệt | mỗi dòng có hành động, ban, hạn và đầu ra kiểm được; thứ tự đúng phụ thuộc; Kết quả và Vấn đề trống |
 
 ### B. Sản xuất video (gốc nhánh: `phan-phoi-da-kenh` — một tài nguyên vào, đủ bản dài, clip, bài đăng ra)

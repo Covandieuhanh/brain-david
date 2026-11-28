@@ -1,5 +1,6 @@
 """Ghi hook vào ~/.claude/settings.json để đồng bộ 2 chiều bộ não với GitHub:
 - SessionStart: kéo bản mới từ GitHub về (dong-bo.sh --keo), rồi đưa bảng chỉ đường bộ não vào phiên (nap-bo-nao.sh)
+- UserPromptSubmit: nhắc luật phiếu việc và phiếu đang mở (tu-dong-hoa/phieu-viec/nhac-phieu.py, lá A10)
 - SessionEnd: đẩy thay đổi lên (dong-bo-hook.sh, chạy nền)
 - PostToolUse + Stop: hộp thư phiên, lời David qua Telegram vào đúng phiên (tu-dong-hoa/so-tay/hop-thu-phien.py)
 - PreToolUse: cổng duyệt việc rủi ro cho phiên việc toàn quyền (tu-dong-hoa/so-tay/cong-duyet.py)
@@ -17,6 +18,8 @@ can = {
     "SessionEnd": (f'bash "{repo}/tu-dong-hoa/dong-bo-hook.sh"', '/tu-dong-hoa/dong-bo-hook.sh"'),
     # Mọi phiên mới: bảng chỉ đường bộ não + trạng thái việc (David 28/11/2026), sau khi đã kéo bản mới về
     "SessionStart#nap-bo-nao": (f'bash "{repo}/tu-dong-hoa/nap-bo-nao.sh"', '/tu-dong-hoa/nap-bo-nao.sh"'),
+    # Đầu mỗi lượt: luật phiếu việc + phiếu đang mở chưa đạt (lá A10; cùng hook với Codex)
+    "UserPromptSubmit#nhac-phieu": (f'python3 -I "{repo}/tu-dong-hoa/phieu-viec/nhac-phieu.py"', '/tu-dong-hoa/phieu-viec/nhac-phieu.py"'),
 }
 # Máy chỉ dựng video (--chi-video: Windows/WSL2, Mac khác; David 20/11/2026): chỉ đồng bộ + tự học, bỏ hook Telegram
 # (bot, lịch tự chạy chỉ ở Mac chính).

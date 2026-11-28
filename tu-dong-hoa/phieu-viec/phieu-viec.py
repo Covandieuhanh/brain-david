@@ -246,9 +246,6 @@ def lenh_xong(P, bid, mat, ghi):
             thoat(f'⛔ chưa làm được "{bid}": bước nền "{d}" {tt[d]}. Làm theo thứ tự:\n' +
                   huong_dan(next(x for x in la['buoc'] if x['id'] == d), P, la))
     loi = []
-    vt, thieu = bang_chung(b, P, la)
-    if thieu:
-        loi.append('thiếu bằng chứng: ' + ', '.join(thieu))
     if b.get('mat') and len((mat or '').strip()) < 20:
         loi.append(f'bước cần mắt xem ({b["mat"]}): ghi --mat "đã xem gì, ở mốc nào, thấy gì" (ít nhất 20 ký tự)')
     if b.get('ghi') and len((ghi or '').strip()) < 10:
@@ -256,7 +253,10 @@ def lenh_xong(P, bid, mat, ghi):
     if b.get('sau_dat') and not (P / 'kiem-tra/phieu-dat.json').exists():
         loi.append(f'bước "{bid}" chỉ làm sau khi phiếu đạt: chạy phieu-viec.py kiem "{P}" trước')
     if not loi:
-        loi += chay_kiem(b, P, la, ghi)
+        loi += chay_kiem(b, P, la, ghi)          # lệnh kiểm chạy trước: có lệnh kiểm tự ghi bằng chứng (kiem-nguon.py)
+    vt, thieu = bang_chung(b, P, la)
+    if thieu:
+        loi.append('thiếu bằng chứng: ' + ', '.join(thieu))
     if loi:
         thoat(f'⛔ bước "{bid}" chưa đạt:\n  - ' + '\n  - '.join(loi) + '\n' + huong_dan(b, P, la))
     ph['buoc'][bid] = {'trang_thai': 'dat', 'luc': time.time(), 'van_tay': vt,

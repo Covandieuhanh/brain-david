@@ -4,6 +4,9 @@ description: "Lỗi thường gặp khi dựng video (ffmpeg, Remotion, Whisper�
 
 # Lỗi đã gặp và cách tránh
 
+## Quy trình
+- **AI làm thiếu bước dù đã đọc skill** (Codex, tập DJI 0057, 27–28/11/2026: sửa trên bản dựng cũ, tự viết script ghép và chuẩn âm, video không có hiệu ứng mới): đi theo phiếu việc (`tu-dong-hoa/phieu-viec/README.md`); lệnh tạo dự án tự mở phiếu, cổng giao chặn video chưa qua phiếu, bản cuối không có dấu xuất chính thức bị `kiem-ban-cuoi.py` chặn.
+
 ## Công cụ
 - **ffmpeg của Homebrew không có `drawtext`** (không có freetype) nên không viết chữ bằng ffmpeg được; mọi chữ được làm trong
   Remotion hoặc Pillow.

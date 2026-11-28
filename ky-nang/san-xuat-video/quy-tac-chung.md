@@ -118,6 +118,7 @@ Ghi `<dự án>/phat-hanh/phat-hanh.md`:
 ## 8. Quy trình chung
 
 **Máy Windows** (David 26/11/2026): cách đưa lên Drive và giới hạn khi dọn trên máy đó theo `du-an/kho-drive.md` mục "Máy Windows".
+- **Phiếu việc và làm từ gốc** (mọi skill dựng, mọi AI; lá A10): lệnh tạo dự án tự mở phiếu việc, đi đủ từng bước theo `phieu-viec.py tiep`, bản cuối chỉ do lệnh xuất của repo làm ra và chỉ giao qua `cho-dang.sh gui` khi phiếu đạt. "Làm video này" (kể cả tài nguyên đã làm) là dựng lại từ video gốc trong dự án mới theo skill hiện hành; chỉ sửa trên bản dựng cũ khi David nói rõ "sửa" (lá B13): khi đó phiếu của dự án cũ tự đánh dấu bước bị ảnh hưởng là hết hiệu lực.
 - **Cách chạy một công thức** (mọi skill dựng: `dung-video-theo-phong-cach`, `dung-podcast`, `cat-doan-noi-bat`):
   - SKILL.md là **công thức**: thứ tự khối, quyết định riêng của loại, tiêu chí đạt. Cách làm từng bước ở README của khối; sửa cách
     làm thì sửa khối, không sửa công thức. Con số lấy ở hồ sơ `ho-so-thuong-hieu/`, không ghi cố định.
