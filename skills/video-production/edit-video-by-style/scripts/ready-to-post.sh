@@ -4,15 +4,16 @@
 # long-version/, highlight/, bài đăng, ảnh bìa). Bản gốc + dự án dựng chỉ ở Drive (save-to-drive.sh).
 # ĐỦ HẾT LÊN DRIVE (David 25/11/2026: "khi quy trình đã làm ra sản phẩm gì thì đều tải lên drive đầy đủ hết"): mỗi tập có cả bản xem
 # nhẹ (gui tự làm), và mỗi buổi gốc có thư mục _buoi-<buổi>/ (lệnh buoi) chứa kết quả chung: hướng nào ra gì, phân hướng, lời, nhật ký.
-#   zsh ready-to-post.sh lay <tập>    chép Drive deliverables/<tập>/ → ~/Movies/ready-to-post/<tập>/, so khớp từng file
-#   zsh ready-to-post.sh gui <tập>    làm bản xem nhẹ nếu chưa có, chép ~/Movies/ready-to-post/<tập>/ → Drive deliverables/<tập>/, chờ lên mây, so khớp
-#   zsh ready-to-post.sh buoi <buổi>  gom ~/Movies/<buổi>/ (read-first.md, direction-split.md, lời, lỗi kỹ năng) + nhật ký 3 hướng
+#   zsh ready-to-post.sh get <tập>    chép Drive deliverables/<tập>/ → ~/Movies/ready-to-post/<tập>/, so khớp từng file
+#   zsh ready-to-post.sh send <tập>    làm bản xem nhẹ nếu chưa có, chép ~/Movies/ready-to-post/<tập>/ → Drive deliverables/<tập>/, chờ lên mây, so khớp
+#   zsh ready-to-post.sh session <buổi>  gom ~/Movies/<buổi>/ (read-first.md, direction-split.md, lời, lỗi kỹ năng) + nhật ký 3 hướng
 #                                → ~/Movies/ready-to-post/_buoi-<buổi>/ → Drive deliverables/_buoi-<buổi>/, so khớp
-#   zsh ready-to-post.sh xong <tập>   ĐĂNG XONG: kiểm deliverables/<tập>/ có đủ và đã lên mây, ghi posted.txt trên Drive, rồi mới xoá bản Mac
+#   zsh ready-to-post.sh done <tập>   ĐĂNG XONG: kiểm deliverables/<tập>/ có đủ và đã lên mây, ghi posted.txt trên Drive, rồi mới xoá bản Mac
 # Không khớp / chưa lên mây → giữ bản Mac, báo lỗi.
 setopt nullglob
 V=$1 TAP=${2:t}
-[ -n "$V" ] && [ -n "$TAP" ] || { echo "cách dùng: ready-to-post.sh lay|gui|buoi|xong <tập>"; exit 2; }
+case $V in lay) V=get;; gui) V=send;; buoi) V=session;; xong) V=done;; esac   # tên lệnh trước lá A11 vẫn nhận
+[ -n "$V" ] && [ -n "$TAP" ] || { echo "cách dùng: ready-to-post.sh get|send|session|done <tập>"; exit 2; }
 BO_NAO=${0:A:h}/../../../..
 source ${0:A:h}/drive-shared.sh || exit 1   # $G, da_len (Mac và Windows/WSL2)
 # Máy Windows chép qua ổ Google Drive từ phía Windows; Drive chưa chạy thì vẫn làm đủ bản trên máy và báo chưa lên
@@ -21,7 +22,7 @@ if ! tim_drive; then
   [[ $OSTYPE == darwin* ]] && { echo "✗ Không thấy Google Drive: $DRIVE_HUONG_DAN"; exit 1; }
   G=/khong-co-drive
   if tim_drive_windows; then QUA_WIN=1; else KHONG_DRIVE=1; fi
-  [ $V = lay ] && [ $QUA_WIN = 0 ] && { echo "✗ lay cần Drive: $DRIVE_HUONG_DAN"; exit 1; }
+  [ $V = get ] && [ $QUA_WIN = 0 ] && { echo "✗ get cần Drive: $DRIVE_HUONG_DAN"; exit 1; }
 fi
 # đường dẫn để David mở bằng Windows Explorer
 o_dau() { command -v wslpath >/dev/null && wslpath -w "$(realpath "$1")" || echo "$1"; }
@@ -43,12 +44,12 @@ gui_drive() { [ $KHONG_DRIVE = 1 ] && return 0
   mkdir -p "$TP"; rsync -a $EX "$CD/" "$TP/" || exit 1; cho_len "$TP" || exit 1
   khop "$CD" "$TP" || { echo "✗ Drive chưa khớp bản trên máy"; exit 1; }; }
 case $V in
-  lay)
+  get)
     [ $QUA_WIN = 1 ] && { tai_ve "deliverables/$TAP" "$CD" /XF posted.txt || { echo "✗ chép về chưa khớp"; exit 1; }; echo "✓ $TAP: bản cuối đã ở ~/Movies/ready-to-post/$TAP"; exit 0; }
     [ -d "$TP" ] || { echo "✗ không có $TP"; exit 1; }
     mkdir -p "$CD"; rsync -a $EX "$TP/" "$CD/" && khop "$TP" "$CD" || { echo "✗ chép về chưa khớp"; exit 1; }
     echo "✓ $TAP: bản cuối đã ở ~/Movies/ready-to-post/$TAP ($(du -sh "$CD" | cut -f1))";;
-  gui)
+  send)
     [ -d "$CD" ] || { echo "✗ không có $CD"; exit 1; }
     # CỔNG GIAO (lá A10): mọi video trong nơi giao phải là đầu ra của một phiếu việc đã đạt (đủ bước, đúng file đã kiểm)
     python3 -I "$BO_NAO/automation/work-ticket/work-ticket.py" delivery-check "$CD" || exit 1
@@ -57,7 +58,7 @@ case $V in
     [ $QUA_WIN = 1 ] && { echo "✓ $TAP: đã đưa lên Drive deliverables/$TAP ($LUU_Y_MAY)"; exit 0; }
     [ $KHONG_DRIVE = 1 ] && { print -r -- "✓ $TAP: bản cuối ở $(o_dau "$CD") — CHƯA lên Drive (Google Drive chưa chạy)"; exit 0; }
     echo "✓ $TAP: deliverables trên Drive khớp bản trên máy ($(ls -R "$CD" | grep -c '\.') tệp), $LEN";;
-  buoi)
+  session)
     B=$HOME/Movies/$TAP; TP="$G/deliverables/_buoi-$TAP" CD="$HOME/Movies/ready-to-post/_buoi-$TAP"
     for f in read-first.md direction-split.md; do [ -f $B/$f ] || { echo "✗ thiếu $B/$f (viết theo edit-video-by-style/references/split-by-direction.md mục Giao)"; exit 1; }; done
     mkdir -p "$CD"; cp $B/read-first.md $CD/; cp $B/direction-split.md $CD/direction-split-3-directions.md
@@ -72,7 +73,7 @@ case $V in
     [ $QUA_WIN = 1 ] && { echo "✓ _buoi-$TAP: đã đưa lên Drive deliverables/_buoi-$TAP ($LUU_Y_MAY)"; exit 0; }
     [ $KHONG_DRIVE = 1 ] && { print -r -- "✓ _buoi-$TAP: kết quả chung ở $(o_dau "$CD") — CHƯA lên Drive (Google Drive chưa chạy)"; exit 0; }
     echo "✓ _buoi-$TAP: kết quả chung của buổi trên Drive khớp bản trên máy ($(ls "$CD" | wc -l | tr -d ' ') tệp), $LEN";;
-  xong)
+  done)
     [ -d "$CD" ] || { echo "✓ $TAP: Mac không còn bản chờ đăng"; exit 0; }
     [ $QUA_WIN = 1 ] && { date "+đã đăng %d/%m/%Y %H:%M" > "$CD/posted.txt"; tai_len "$CD" "deliverables/$TAP" /XF .DS_Store || exit 1; print -r -- "✓ $TAP: đã ghi đã đăng trên Drive; vẫn giữ bản ở $(o_dau "$CD")"; exit 0; }
     [ $KHONG_DRIVE = 1 ] && { date "+đã đăng %d/%m/%Y %H:%M" > "$CD/posted.txt"; print -r -- "✓ $TAP: đã ghi posted.txt, giữ bản ở $(o_dau "$CD") (Google Drive chưa chạy nên chưa ghi lên Drive)"; exit 0; }
@@ -84,5 +85,5 @@ case $V in
     [ $DRIVE_KIEM_DUOC = 1 ] || { echo "✓ $TAP: đã ghi posted.txt. Máy này không hỏi được Drive → giữ bản trên máy; Drive báo xong thì xoá tay: rm -rf \"$CD\""; exit 0; }
     rm -rf "${CD:?}"; rmdir "$HOME/Movies/ready-to-post" 2>/dev/null
     echo "✓ $TAP: đã đăng, bản cuối vẫn ở Drive deliverables/$TAP, đã xoá trên Mac";;
-  *) echo "cách dùng: ready-to-post.sh lay|gui|buoi|xong <tập>"; exit 2;;
+  *) echo "cách dùng: ready-to-post.sh get|send|session|done <tập>"; exit 2;;
 esac

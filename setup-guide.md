@@ -123,7 +123,7 @@ zsh ~/Documents/bo-nao-david/automation/other-devices/check-device.sh
 **Dùng hằng ngày:** mở Ubuntu, `cd ~/Documents/bo-nao-david && claude`, rồi làm như trên Mac: gửi video, gọi skill.
 - Video gốc: David gửi link, Claude tải về bằng `gdown`.
 - Dự án dựng nằm ở `~/Movies` của Ubuntu. Mở bằng Windows Explorer: gõ `explorer.exe ~/Movies` trong Ubuntu, hoặc vào `\\wsl$\Ubuntu-24.04\home\<tên>\Movies`.
-- Thành phẩm lên Drive bằng `ready-to-post.sh gui` / `save-to-drive.sh` (tự chép từ phía Windows). Khác Mac: không hỏi được từng tệp đã lên mây chưa và không tự xoá bản trên máy.
+- Thành phẩm lên Drive bằng `ready-to-post.sh send` / `save-to-drive.sh` (tự chép từ phía Windows). Khác Mac: không hỏi được từng tệp đã lên mây chưa và không tự xoá bản trên máy.
 - Máy có card NVIDIA cài CUDA trong WSL thì Whisper chạy nhanh hơn nhiều (script tự dùng). Không có thì chạy bằng CPU: chậm hơn Mac nhưng ra cùng kết quả.
 
 ## 4. AI khác hoặc Claude bản web

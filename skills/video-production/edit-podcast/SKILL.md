@@ -4,7 +4,7 @@ description: Biến một podcast (file âm thanh mp3/m4a/wav, hoặc video podc
 ---
 # Podcast thành video toàn motion graphics
 
-> **Thẻ bước (bắt buộc với mọi AI, lá A10):** dự án tạo bằng `create-podcast.sh` thì phiếu việc lá **B7** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B7.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh gui`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
+> **Thẻ bước (bắt buộc với mọi AI, lá A10):** dự án tạo bằng `create-podcast.sh` thì phiếu việc lá **B7** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B7.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
 
 **Chọn hiệu ứng và thẩm mỹ trước khi viết cảnh.** Áp dụng [hướng dẫn dùng chung](../layout-design/selection-guide.md) bước 2b và 4d cho đầu vào này. Chọn bố cục, hiệu ứng và nhịp theo ý và hình mẫu. Xem thử để kiểm tra mặt người nói ở các điểm chuyển. Nếu mẫu thiếu công cụ, chuyển thể hoặc ghi lý do chọn ứng viên khác. Xem các cảnh liên tiếp trên video thử để xác nhận bố cục, nhịp và vùng an toàn.
 
@@ -37,7 +37,7 @@ Luật chung về video ở `../shared-rules.md` (chữ nguyên văn, không c�
 - **Thanh thời gian** nằm ở đáy vùng an toàn (thời gian đã chạy · "còn m:ss") suốt video, trên mọi cảnh — trừ podcast dọc trích ngắn: không có thanh thời gian, không có thẻ cuối (`asset-library/shared-identity.md` mục 1).
 - **Màn chốt** `cta` cuối video: ô câu chốt giữa sân khấu là **nguyên văn câu David nói cuối tập** (shared-rules 1). "Vấn đề / Kết quả"
   chỉ dùng ở bài đăng; "gỡ" chỉ đưa lên video khi David nói trong tập.
-- Claude không làm bản cho app chỉnh sửa (CapCut/DaVinci); sau khi David chốt: bản cuối vào `~/Movies/ready-to-post/<tập>/` + `ready-to-post.sh gui <tập>`, dọn file tạm rồi đưa dự án lên Drive (`clean-episode.py` rồi `save-to-drive.sh`, khối 17).
+- Claude không làm bản cho app chỉnh sửa (CapCut/DaVinci); sau khi David chốt: bản cuối vào `~/Movies/ready-to-post/<tập>/` + `ready-to-post.sh send <tập>`, dọn file tạm rồi đưa dự án lên Drive (`clean-episode.py` rồi `save-to-drive.sh`, khối 17).
 - **Học nhịp từ 50 video Hieu Nguyen** (`references/learn-from-hieu-nguyen-50.md` — học nhịp và cách trình bày; lời là của David, không
   thêm lời, không dùng lời mẫu):
   - **Mật độ hình:** hình phủ **khoảng 30% thời lượng** (`phu_hinh_muc_tieu`), không cố định: đoạn khó hiểu hoặc quan trọng thì dày

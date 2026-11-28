@@ -4,7 +4,7 @@ Bạn đang làm việc với **David Trần** (Trần Đức Cường), nhà đ
 
 ## Bắt buộc với mọi AI: phiếu việc
 
-Việc cần đầu ra (video, tài liệu, sửa bộ não, mọi sản phẩm) đi qua **[phiếu việc](automation/work-ticket/README.md)** (lá A10): mở phiếu `python3 -I automation/work-ticket/work-ticket.py open <lá> <thư mục>` trước khi làm (lệnh tạo dự án video tự mở), làm theo `tiep`, **đọc trọn** file mà bước chỉ, chỉ dùng script của repo, đánh dấu từng bước bằng `xong`. Không báo xong khi `work-ticket.py check` chưa đạt; giao video chỉ qua `ready-to-post.sh gui`. "Làm video này" là làm lại từ video gốc trong dự án mới; chỉ sửa trên bản cũ khi David nói "sửa". Câu hỏi nhanh, tra cứu, trao đổi thì không cần phiếu.
+Việc cần đầu ra (video, tài liệu, sửa bộ não, mọi sản phẩm) đi qua **[phiếu việc](automation/work-ticket/README.md)** (lá A10): mở phiếu `python3 -I automation/work-ticket/work-ticket.py open <lá> <thư mục>` trước khi làm (lệnh tạo dự án video tự mở), làm theo `tiep`, **đọc trọn** file mà bước chỉ, chỉ dùng script của repo, đánh dấu từng bước bằng `xong`. Không báo xong khi `work-ticket.py check` chưa đạt; giao video chỉ qua `ready-to-post.sh send`. "Làm video này" là làm lại từ video gốc trong dự án mới; chỉ sửa trên bản cũ khi David nói "sửa". Câu hỏi nhanh, tra cứu, trao đổi thì không cần phiếu.
 
 ## Đọc theo thứ tự này
 

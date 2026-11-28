@@ -161,7 +161,7 @@
    "id": "giao",
    "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
    "sau_dat": true,
-   "lenh": "chép final-video.mp4 + publishing vào ~/Movies/ready-to-post/<tập>/long-version/ → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh gui <tập>",
+   "lenh": "chép final-video.mp4 + publishing vào ~/Movies/ready-to-post/<tập>/long-version/ → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
    "ghi": "tên tập trong ~/Movies/ready-to-post (chỉ tên thư mục)",
    "kiem": [
     "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"$HOME/Movies/ready-to-post/{GHI}\""

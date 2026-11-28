@@ -72,7 +72,7 @@ Hình mẫu đã học và nhật ký: `knowledge-base/role-models/1-personal-im
 7. **Xuất và cân âm:** `npx remotion render src/index.jsx IntroNgang <thô.mp4> --codec=h264 --crf=16`, rồi
    `ffmpeg -i <thô.mp4> -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 256k -movflags +faststart <final>.mp4`.
    Đo âm lượng 3 giây cuối: phải giảm đều (bản 7: −11 xuống dưới −29 dB trong 2 giây).
-8. **Giao:** chép vào `~/Movies/ready-to-post/<tập>/long-version/` (kèm `music-credits.txt`), `zsh scripts/ready-to-post.sh gui <tập>`, gửi file cho
+8. **Giao:** chép vào `~/Movies/ready-to-post/<tập>/long-version/` (kèm `music-credits.txt`), `zsh scripts/ready-to-post.sh send <tập>`, gửi file cho
    David. Học theo mẫu xong thì xoá video mẫu đã tải.
 
 ## Điểm duyệt

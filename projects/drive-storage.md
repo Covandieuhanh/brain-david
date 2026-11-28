@@ -57,7 +57,7 @@ Trạng thái chi tiết, lịch đăng: sổ [content-catalog.md](content-catal
 **Giữ đăng nhập Google Drive, không đồng bộ về máy** (David 26/11/2026; lời nói sau cùng: "cứ để đăng nhập drive nhưng không đồng bộ về máy này là được, đơn giản nhất"; trước đó: "drive chỉ đóng vai trò là chủ động tải về video gốc hoặc tải lên thôi"). Mục này là nguồn duy nhất của luật cho máy này.
 - Google Drive cho máy tính chạy ở chế độ để tệp trên mây, tự mở khi đăng nhập Windows. Ổ Drive hiện trong Windows chỉ là cửa vào kho trên mây (David đã đồng ý). **Không** bật đồng bộ hai chiều, không thêm thư mục nào của máy vào đồng bộ, không đánh dấu dùng ngoại tuyến, không tải cả thư mục Drive về, không gắn ổ đó vào Ubuntu.
 - **Tải về:** video gốc bằng link David gửi (`gdown`, quy trình `skills/video-production/multichannel-distribution/references/receive-resources.md`); chỉ lấy từ ổ Drive đúng tệp đang cần.
-- **Tải lên:** `ready-to-post.sh gui|buoi|lay|xong` và `save-to-drive.sh` tự chép bằng robocopy từ phía Windows vào `deliverables/` và `mac-backup/video/` như trước, rồi so lại. Ổ Drive chưa hiện thì mở ứng dụng; vẫn chưa được thì giữ ở `D:\video-david\wsl-tap\ready-to-post\<tập>` và báo rõ "chưa lên Drive".
+- **Tải lên:** `ready-to-post.sh send|buoi|lay|xong` và `save-to-drive.sh` tự chép bằng robocopy từ phía Windows vào `deliverables/` và `mac-backup/video/` như trước, rồi so lại. Ổ Drive chưa hiện thì mở ứng dụng; vẫn chưa được thì giữ ở `D:\video-david\wsl-tap\ready-to-post\<tập>` và báo rõ "chưa lên Drive".
 - **Chỉ báo "đã lên mây" khi công cụ xác nhận:** sau khi chép, `drive-upload.py` đợi và kiểm từng tệp (mã thật trên mây, dung lượng, mã MD5; đo 26/11/2026 với tệp 150 MB). Công cụ đọc cơ sở dữ liệu nội bộ của ứng dụng Drive (Google không công bố): trả lỗi "không kiểm được" thì báo đúng như vậy, tệp quan trọng thì David mở trên điện thoại.
 - Máy này không tự xoá bản gốc hay thành phẩm trên máy.
 - **Làm việc từ xa** (kiểm 26/11/2026): máy cắm điện không tự ngủ; **không** tự đăng nhập Windows sau khi khởi động lại và ứng dụng Claude **không** nằm trong mục tự mở (đang tắt) → máy khởi động lại (mất điện, Windows Update ngoài giờ hoạt động 6–23 giờ) thì phải có người đăng nhập, mở Claude. Google Drive tự mở sau khi đăng nhập. Quyền trên Drive đã thử thật: tạo, ghi, thay tệp, đổi tên, lấy về trong `deliverables/`, `source-footage/`, `mac-backup/video/`; **quyền xoá chưa thử** trong lần kiểm này.
@@ -69,7 +69,7 @@ Khi chép file dung lượng lớn từ WSL sang `/mnt/d` thường bị báo th
 
 ## Sổ dọn Mac
 
-**Mac chỉ lưu bản cuối chưa đăng** ở `~/Movies/ready-to-post/<tập>/` (giống hệt `deliverables/<tập>/`, script `ready-to-post.sh lay|gui|xong`); khi đăng xong thì Drive `deliverables/<tập>/posted.txt` ghi ngày.
+**Mac chỉ lưu bản cuối chưa đăng** ở `~/Movies/ready-to-post/<tập>/` (giống hệt `deliverables/<tập>/`, script `ready-to-post.sh get|gui|xong`); khi đăng xong thì Drive `deliverables/<tập>/posted.txt` ghi ngày.
 Kiểm trước khi dọn: `localhost:8765/mac` hoặc `python3 automation/check-mac-videos.py` (tập nào ✅ an toàn, thiếu file nào, xoá được bao nhiêu dung lượng).
 
 - **20/11/2026:** đưa 5 tập (may đo giải pháp AI, giao dịch hàng hoá, bận cả ngày, cuộc gọi hợp tác, marketing) lên `mac-backup/video/` bằng `save-to-drive.sh`, xoá ba thư mục thử (`episode-thu-tai-ban-3`, `thu-doi-goc`, `thu-tu-chon`). Dung lượng trống của Mac tăng từ 2 GB lên 52 GB.

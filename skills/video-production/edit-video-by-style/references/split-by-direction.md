@@ -54,8 +54,8 @@ Mỗi video ra `~/Movies/episode-<tên>/2-full-version` có sẵn video gốc đ
 - Ảnh thu nhỏ `thumbnail.sh` (nguồn = giây trong video đã cắt); `publishing/publishing.md`: 3 tiêu đề, mô tả, chương (cộng độ dài teaser
   trong `publishing/teaser.json`), bình luận ghim, màn kết gắn các video cùng bộ, lịch và thứ tự đăng theo sản phẩm, mục "Ghi chú đăng" (người xuất hiện, lằn ranh, nhạc
   tạm — để David biết, không hỏi).
-- Giao theo cây quy trình lá A6, **đủ hết lên Drive** (lời David: "khi quy trình đã làm ra sản phẩm gì thì đều tải lên drive đầy đủ hết"): mỗi video `ready-to-post.sh gui <tập>` (tự làm bản xem
-  nhẹ); kết quả chung của buổi viết `~/Movies/<buổi>/read-first.md` rồi `ready-to-post.sh buoi <buổi>` đưa lên Drive `deliverables/_buoi-<buổi>/`.
+- Giao theo cây quy trình lá A6, **đủ hết lên Drive** (lời David: "khi quy trình đã làm ra sản phẩm gì thì đều tải lên drive đầy đủ hết"): mỗi video `ready-to-post.sh send <tập>` (tự làm bản xem
+  nhẹ); kết quả chung của buổi viết `~/Movies/<buổi>/read-first.md` rồi `ready-to-post.sh session <buổi>` đưa lên Drive `deliverables/_buoi-<buổi>/`.
   `read-first.md` là bảng ba dòng (Hướng · Kết quả · Ở đâu), **kể cả hướng không ra bản** và lý do; một dòng nói thư mục video có gì; một
   dòng nói thư mục buổi có gì (nội bộ, không đăng); chỗ để video gốc (không tải lên khi file dung lượng quá lớn). Mẫu: Drive `deliverables/_buoi-tap-dji0028-2311/`.
 
