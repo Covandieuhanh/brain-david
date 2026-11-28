@@ -61,10 +61,10 @@ Cột "Code": **có** = viết được ngay trong `canh.js` · **chưa** = mớ
 
 | Kiểu | Hợp khi | Ngang / dọc | Code |
 |---|---|---|---|
-| **Cặp đừng / hãy lặp mẫu** (`bocuc` · `dung-hay`): nhãn mục + ô ✗ đỏ / ô ✓ xanh, mọi cặp vào cùng một chỗ; ô là ảnh, video hoặc chữ nguyên văn | lời có ít nhất 2 cặp "đừng… hãy…", "sai… đúng…", "thay vì… thì…" | dọc: người nửa dưới, khung trên · ngang: cạnh người, thiếu chỗ thì dùng ô người | có |
-| **Trên / dưới đối chiếu** (`bocuc` · `tren-duoi`): hai hình cùng chạy, nhãn nhỏ ở góc | có hai nguồn hình cùng lúc (trước/sau, gốc/kết quả) | dọc: trên/dưới · ngang: trái/phải | có |
-| **Hình toàn khung + người ô tròn** (`bocuc` · `o-tron`): `hinh` (ảnh, video) hoặc `noi_dung` (illus/diagram) toàn khung, người nói trong ô tròn | lời tả chi tiết một thứ cần nhìn kỹ, có hình cho thứ đó | dọc: giữa trên phụ đề · ngang: góc dưới phải | có |
-| **Thẻ câu hỏi** (`bocuc` · `cau-hoi`): câu người hỏi trong thẻ vạch cam, dưới mặt; tên + vai trò người trả lời dùng `lower` | phỏng vấn, lời chứng, có người hỏi | cả hai | có |
+| **Cặp đừng / hãy lặp mẫu** (`bocuc` · `dung-hay`, MagentX 174 nghìn lượt): nhãn mục trắng, ĐỪNG đỏ #C81032 / HÃY xanh ngọc #00C890, ảnh bo góc nhỏ có dấu ✗ / ✓, cả cụm trên đầu người | lời có ít nhất 2 cặp "đừng… hãy…" nối nhau **và có ảnh cho từng vế** · với David: hiếm, chưa có đoạn nào đúng dạng | dọc: trên đầu người · ngang: cạnh người | đã đo, **mã chưa viết lại theo mẫu** (chặn) |
+| **Trên / dưới đối chiếu** (`bocuc` · `tren-duoi`, MagentX 272 nghìn lượt): hai khung tràn ngang góc vuông, dải đen giữa, nhãn viên thuốc nghiêng (kết quả xanh ngọc, gốc trắng) | có hai nguồn hình cùng lúc (gốc / kết quả). **Với David: chỉ video hướng giải pháp công nghệ AI có hình kết quả AI làm ra.** Không dùng cho video trainer phát triển bản thân (không có hai nguồn hình, thẩm mỹ quảng cáo lệch giọng) | dọc: trên/dưới (mẫu) · ngang: trái/phải | có |
+| **Hình toàn khung + người ô tròn** (`bocuc` · `o-tron`, MagentX 964 nghìn lượt): hình tràn khung, ô tròn không viền ở giữa ngang y 0,72 | lời tả chi tiết một thứ cần nhìn kỹ **và có cảnh quay chính thứ đó** (màn hình, sản phẩm, nơi chốn). **Với David: thỉnh thoảng**; không có cảnh quay vật thì không dùng | dọc: giữa, y 0,72 (mẫu) · ngang: góc dưới phải | có |
+| ~~Thẻ câu hỏi~~ (`bocuc` · `cau-hoi`): **lưu trữ** — học từ reel lời chứng không thuộc nhóm thành công (28/11/2026) | — | — | lưu trữ |
 | **Số thứ tự to** (`the-canh` · `so: 1`): số cam to đứng trước thẻ làm mốc danh sách | lời đếm ít nhất 3 mục, mỗi mục nói ít nhất khoảng 5 s | cả hai | có |
 | **Từ khoá to trong phụ đề** (`hl: ['^5 lần']`): một chữ quyết định nghĩa to khoảng 1,6 lần, màu nhấn; ghép được `^+` / `^-` | cụm có con số hoặc chữ đổi nghĩa; tối đa một chỗ mỗi dòng | chỉ phụ đề dọc ngắn | có |
 | **Kết quả trước, cách làm sau**: mở bằng thành quả, rồi mới cho xem bản gốc / quá trình | video trình bày một thành quả có bản gốc đi kèm | cả hai | không cần code (thứ tự cảnh) |

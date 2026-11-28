@@ -44,7 +44,12 @@ Tầng của từng file: bảng [tang.json](tang.json) (mẫu đường dẫn �
 
 ## 3. Quy trình cố định cho mọi thông tin mới (6 câu, lần nào cũng áp dụng)
 1. **Là gì?** dữ kiện · quyết định của David · cách làm · ví dụ / số liệu; câu trả lời quyết định tầng và loại file.
-2. **Phục vụ mục đích nào ở tầng 0?** Không gắn được với mục đích nào thì không lưu (hoặc chỉ ghi `du-an/danh-sach-y-tuong.md`).
+2. **Phục vụ mục đích nào ở tầng 0, và có hợp không?** Không gắn được với mục đích nào thì không lưu (hoặc chỉ ghi `du-an/danh-sach-y-tuong.md`).
+   **Sự phù hợp là điều quan trọng nhất** (David 29/11/2026: *"sự phù hợp mới là quan trọng chứ không phải là tôi nói gì bảo gì cũng cứ thế làm.
+   khuôn mẫu của bộ não, tư duy của bộ não, mọi nội dung đang có là để làm cơ sở đối chiếu cho sự học và mọi thông tin sau này"*).
+   Đối chiếu thông tin mới — kể cả hình mẫu David đưa và việc David giao — với hồ sơ David, ba hướng nghề, tư duy gốc, nội dung đang có:
+   hợp ở đâu, không hợp ở đâu, vì sao. Học thì ghi kèm **điều kiện dùng / không dùng** theo nội dung của David; phần không hợp thì nói rõ
+   và đề xuất, không học hay làm máy móc. David đã cân nhắc và quyết thì làm theo quyết định đó (luật 5).
 3. **Đã có nguồn duy nhất chưa?** Nếu có thì bổ sung hoặc sửa trực tiếp đúng nguồn đó. Nếu chưa thì tạo nguồn mới ở **tầng 3 trước**.
 4. **Gốc là gì?** Liên kết với khối nào của [tu-duy-goc.md](tu-duy-goc.md), gốc nào trong khung. Ghi ngắn lý do đúng (lý do giúp AI làm đúng thì viết trong luật; ngày và lời David thì ghi vào sổ).
 5. **Liên kết với đâu?** Liên kết tới nguyên lý / nơi dùng, một dòng ở `ban-do/` (quy ước: `quy-uoc-lien-ket.md`). Thông tin không được liên kết tới thì coi như không tồn tại.
