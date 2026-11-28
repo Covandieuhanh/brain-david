@@ -29,7 +29,7 @@ Gốc: [bản đồ bộ não](README.md). Định hướng: [career-strategy.md
 
 ## Công cụ thu thập ý tưởng và đóng gói
 - [projects/productize.md](../projects/productize.md) — kế hoạch, lịch chạy, kết quả lượt thử.
-- [projects/packaged/](../projects/packaged/2026-11-20.md) — phiếu đóng gói tuần (ẩn danh, mới nhất 20/11, tuần trước [15/11](../projects/packaged/2026-11-15.md)): nỗi đau, bổ sung gói, bài phễu nháp, ý video.
+- [projects/packaged/](../projects/packaged/2026-11-27.md) — phiếu đóng gói tuần (ẩn danh, mới nhất 27/11, tuần trước [20/11](../projects/packaged/2026-11-20.md)): nỗi đau, bổ sung gói, bài phễu nháp, ý video.
 - Lời giao lịch: nightly-collect-and-classify (`automation/schedule/assignment-prompts/nightly-collect-and-classify.md`, chỉ Mac chính) · weekly-packaging (`automation/schedule/assignment-prompts/weekly-packaging.md`, chỉ Mac chính)
 
 ## Phần riêng Mac chính
