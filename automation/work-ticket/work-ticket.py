@@ -412,6 +412,11 @@ LENH_CU = {'mo': 'open', 'tiep': 'next', 'xong': 'done', 'bo': 'skip', 'kiem': '
 CO_CU = {'moi': 'fresh', 'mat': 'seen', 'ghi': 'note', 'ly-do': 'reason', 'doi-la': 'change-leaf'}  # keep-old-name
 
 
+LENH_CU = {'mo': 'open', 'tiep': 'next', 'xong': 'done', 'bo': 'skip', 'kiem': 'check',      # tên lệnh trước lá A11  # keep-old-name
+           'trang-thai': 'status', 'giao-kiem': 'delivery-check', 'dang-mo': 'open-list'}   # keep-old-name
+CO_CU = {'moi': 'fresh', 'mat': 'seen', 'ghi': 'note', 'ly-do': 'reason', 'doi-la': 'change-leaf'}  # keep-old-name
+
+
 def main(a):
     if len(a) < 1:
         thoat(__doc__, 2)

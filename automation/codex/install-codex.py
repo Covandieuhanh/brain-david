@@ -69,6 +69,10 @@ can = {
     'SessionStart': (f'{PY} -I {REPO}/automation/codex/session-start-load.py', ('session-start-load.py', 'david-brain-session-start.py')),
     'UserPromptSubmit': (f'{PY} -I {REPO}/automation/work-ticket/ticket-reminder.py', ('ticket-reminder.py',)),
 }
+for su_kien, ds in list(hooks.items()):      # bỏ hook trỏ vào đường dẫn tiếng Việt cũ (trước lá A11)
+    for g in ds:
+        g['hooks'] = [h for h in g.get('hooks', []) if '/tu-dong-hoa/' not in h.get('command', '')]  # keep-old-name
+    hooks[su_kien] = [g for g in ds if g.get('hooks')]
 for su_kien, (cmd, dau) in can.items():
     ds = hooks.setdefault(su_kien, [])
     co = [h for g in ds for h in g.get('hooks', []) if any(x in h.get('command', '') for x in dau)]
