@@ -87,8 +87,12 @@ def doc_phieu(P):
         f.parent.mkdir(parents=True, exist_ok=True); f.write_text(cu.read_text(encoding='utf-8'), encoding='utf-8')
     if not f.exists():
         thoat(f'⛔ {P} chưa có phiếu việc. Mở phiếu trước khi làm: python3 -I {REPO}/automation/work-ticket/work-ticket.py open <lá> "{P}"')
-    ph = json.loads(f.read_text(encoding='utf-8'))
-    ph['la'] = LA_CU.get(ph.get('la'), ph.get('la'))                       # mã lá, mã bước cũ đọc theo tên mới
+    return chuan(json.loads(f.read_text(encoding='utf-8')))
+
+
+def chuan(ph):
+    """Phiếu ghi mã lá, mã bước trước lá A11 thì đọc theo tên mới."""
+    ph['la'] = LA_CU.get(ph.get('la'), ph.get('la'))
     ph['buoc'] = {BUOC_CU.get(k, k): v for k, v in ph.get('buoc', {}).items()}
     return ph
 
@@ -225,9 +229,7 @@ def lenh_mo(la_ten, P, moi, doi_la=None):
     la = doc_la(la_ten)
     P.mkdir(parents=True, exist_ok=True)
     f = P / TEN_PHIEU
-    cu = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
-    if cu:
-        cu['la'] = LA_CU.get(cu['la'], cu['la'])
+    cu = chuan(json.loads(f.read_text(encoding='utf-8'))) if f.exists() else None
     if cu and cu['la'] != la_ten and len((doi_la or '').strip()) < 15:
         # lá do lệnh tạo dự án mở là lá của việc; đổi sang lá khác (thường ít bước hơn) phải có lý do, ghi vào phiếu và báo cáo
         thoat(f'⛔ {P} đã có phiếu lá {cu["la"]} (lá của việc). Không đổi sang lá {la_ten}; nếu thật sự sai lá thì thêm '
@@ -373,7 +375,7 @@ def lenh_giao_kiem(D):
         P = Path(d['P'])
         if P not in phieu_cache:
             try:
-                ph = json.loads((P / TEN_PHIEU).read_text(encoding='utf-8')); la = doc_la(ph['la'])
+                ph = chuan(json.loads((P / TEN_PHIEU).read_text(encoding='utf-8'))); la = doc_la(ph['la'])
                 tt = danh_gia(P, ph, la)
                 phieu_cache[P] = [b['id'] for b in la['buoc'] if not b.get('sau_dat') and tt[b['id']] not in ('dat', 'bo')]
             except (OSError, ValueError, SystemExit):
@@ -415,7 +417,7 @@ def lenh_dang_mo():
         if not (p / TEN_PHIEU).exists():
             continue
         try:
-            ph = json.loads((p / TEN_PHIEU).read_text(encoding='utf-8')); la = doc_la(ph['la'])
+            ph = chuan(json.loads((p / TEN_PHIEU).read_text(encoding='utf-8'))); la = doc_la(ph['la'])
             b = buoc_tiep(danh_gia(p, ph, la), la)
         except SystemExit:
             continue

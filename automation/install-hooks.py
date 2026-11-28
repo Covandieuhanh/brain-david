@@ -35,16 +35,10 @@ if not CHI_VIDEO:
 # Tự học: cuối phiên ghi tín hiệu (lời David sửa, skill dùng, lỗi) cho skill continuous-learning, không gọi AI.
 can["SessionEnd#continuous-learning"] = (f'python3 -I "{repo}/automation/continuous-learning/record-signals.py"', '/automation/continuous-learning/record-signals.py"')
 cho = {"PermissionRequest": 1800, "PreToolUse": 1800}
-# Bỏ hook trỏ vào đường dẫn tiếng Việt cũ (trước lá A11, đổi tên sang tiếng Anh) để không chạy trùng
-for su_kien, ds in list(hooks.items()):
-    for g in ds:
-        g["hooks"] = [h for h in g.get("hooks", []) if "/tu-dong-hoa/" not in h.get("command", "")]  # keep-old-name
-    hooks[su_kien] = [g for g in ds if g.get("hooks")]
-# Bỏ hook trỏ vào đường dẫn tiếng Việt cũ (trước lá A11, đổi tên sang tiếng Anh) để không chạy trùng
-for su_kien, ds in list(hooks.items()):
-    for g in ds:
-        g["hooks"] = [h for h in g.get("hooks", []) if "/tu-dong-hoa/" not in h.get("command", "")]  # keep-old-name
-    hooks[su_kien] = [g for g in ds if g.get("hooks")]
+# Hook trỏ vào đường dẫn tiếng Việt cũ (trước lá A11): đổi sang đường dẫn mới, giữ phần còn lại của lệnh
+sys.path.insert(0, os.path.join(repo, "automation", "rename"))
+from old_hook_paths import doi_hook_cu
+doi_hook_cu(hooks)
 for khoa, (cmd, dau) in can.items():
     su_kien = khoa.split("#")[0]
     ds = hooks.setdefault(su_kien, [])

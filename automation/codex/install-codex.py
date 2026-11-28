@@ -69,10 +69,9 @@ can = {
     'SessionStart': (f'{PY} -I {REPO}/automation/codex/session-start-load.py', ('session-start-load.py', 'david-brain-session-start.py')),
     'UserPromptSubmit': (f'{PY} -I {REPO}/automation/work-ticket/ticket-reminder.py', ('ticket-reminder.py',)),
 }
-for su_kien, ds in list(hooks.items()):      # bỏ hook trỏ vào đường dẫn tiếng Việt cũ (trước lá A11)
-    for g in ds:
-        g['hooks'] = [h for h in g.get('hooks', []) if '/tu-dong-hoa/' not in h.get('command', '')]  # keep-old-name
-    hooks[su_kien] = [g for g in ds if g.get('hooks')]
+sys.path.insert(0, str(Path(REPO) / 'automation' / 'rename'))   # hook trỏ vào đường dẫn cũ (trước lá A11): đổi sang đường dẫn mới
+from old_hook_paths import doi_hook_cu
+doi_hook_cu(hooks)
 for su_kien, (cmd, dau) in can.items():
     ds = hooks.setdefault(su_kien, [])
     co = [h for g in ds for h in g.get('hooks', []) if any(x in h.get('command', '') for x in dau)]
@@ -84,4 +83,9 @@ for su_kien, (cmd, dau) in can.items():
 if hf.exists():
     SAO.mkdir(parents=True, exist_ok=True); shutil.copy2(hf, SAO / 'hooks.json')
 hf.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+# Nhật ký phiên Codex: chưa có thì cài (đã có thì giữ nguyên lệnh, kể cả kho nhật ký David đã chọn)
+if not any('/work-log/record.py' in h.get('command', '') and 'codex' in h.get('command', '')
+           for ds in hooks.values() for g in ds for h in g.get('hooks', [])):
+    import subprocess
+    subprocess.run([sys.executable, '-I', str(REPO / 'automation' / 'work-log' / 'install.py'), 'codex'], check=False)
 print('Xong. Mở phiên Codex mới; lần đầu vào /hooks chọn Trust cho hook mới.')

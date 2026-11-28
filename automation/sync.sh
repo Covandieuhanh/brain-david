@@ -43,6 +43,17 @@ tu_sua_hook() {
     echo "⚠ Hook hoặc lối tắt còn trỏ vào tên cũ: cài lại bộ não theo tên mới"
     bash "$REPO/automation/install-brain.sh" "$REPO" $vai >/dev/null 2>&1 && echo "✓ Đã cài lại hook và lối tắt theo tên mới" || echo "⚠ Chưa cài lại được: chạy bash $REPO/automation/install-brain.sh"
   fi
+  # Lối tắt bộ nhớ của mọi thư mục dự án còn trỏ vào thư mục cũ (co-so-tri-thuc/bo-nho) thì trỏ lại sang knowledge-base/memory · keep-old-name
+  for m in "$CL"/projects/*/memory; do
+    [ -L "$m" ] && [ ! -e "$m" ] && case "$(readlink "$m")" in *co-so-tri-thuc/bo-nho*) ln -sfn "$REPO/knowledge-base/memory" "$m" && echo "✓ Bộ nhớ: $m";; esac  # keep-old-name
+  done
+  # Dự án video và kho phiếu việc trên máy này còn tên cũ thì đổi theo bảng (một lần)
+  local MV="$HOME/Movies" SO="$HOME/.local/share/phieu-viec" cu=0
+  { [ -d "$MV/cho-dang" ] || ls -d "$MV"/tap-* >/dev/null 2>&1; } && cu=1   # keep-old-name
+  [ -f "$SO/dang-mo.jsonl" ] && { [ -f "$SO/open-list.jsonl" ] && cat "$SO/dang-mo.jsonl" >> "$SO/open-list.jsonl" && mv "$SO/dang-mo.jsonl" "$SO/dang-mo.jsonl.merged"; cu=1; }   # keep-old-name
+  if [ $cu = 1 ]; then
+    for d in "$MV" "$SO"; do [ -d "$d" ] && python3 -I "$REPO/automation/rename/rename.py" "$REPO/knowledge-base/rename-table.md" "$d" --apply 2>&1 | tail -1; done
+  fi
   if grep -q "/tu-dong-hoa/" "$HOME/.codex/hooks.json" 2>/dev/null; then   # keep-old-name
     python3 -I "$REPO/automation/codex/install-codex.py" >/dev/null 2>&1 && echo "✓ Đã cài lại hook Codex theo tên mới (mở /hooks trong Codex, chọn Trust)"
   fi
