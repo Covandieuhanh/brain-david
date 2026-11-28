@@ -38,7 +38,7 @@ cho = {"PermissionRequest": 1800, "PreToolUse": 1800}
 # Bỏ hook trỏ vào đường dẫn tiếng Việt cũ (trước lá A11, đổi tên sang tiếng Anh) để không chạy trùng
 for su_kien, ds in list(hooks.items()):
     for g in ds:
-        g["hooks"] = [h for h in g.get("hooks", []) if "/tu-dong-hoa/" not in h.get("command", "")]
+        g["hooks"] = [h for h in g.get("hooks", []) if "/tu-dong-hoa/" not in h.get("command", "")]  # keep-old-name
     hooks[su_kien] = [g for g in ds if g.get("hooks")]
 for khoa, (cmd, dau) in can.items():
     su_kien = khoa.split("#")[0]

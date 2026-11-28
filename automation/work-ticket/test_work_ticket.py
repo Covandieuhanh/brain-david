@@ -121,7 +121,7 @@ class PhieuViec(unittest.TestCase):
     def test_ten_lenh_cu_van_chay(self):
         self.assertEqual(self.pv('open', 'THU', self.P).returncode, 0)                      # lệnh trước lá A11 vẫn nhận
         self.viet('a.txt'); self.assertEqual(self.pv('done', self.P, 'a').returncode, 0)
-        self.assertEqual(self.pv('trang-thai', self.P).returncode, 0)
+        self.assertEqual(self.pv('trang-thai', self.P).returncode, 0)  # keep-old-name
 
     def test_la_thu_khong_qua_cong_that(self):
         env = {k: v for k, v in self.env.items() if k != 'PHIEU_VIEC_THU'}

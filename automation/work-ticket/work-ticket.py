@@ -407,9 +407,9 @@ def lenh_dang_mo():
             print(f'- {P} · lá {d["la"]} · bước kế tiếp: {b["id"]} ({b["ten"]})')
 
 
-LENH_CU = {'mo': 'open', 'tiep': 'next', 'xong': 'done', 'bo': 'skip', 'kiem': 'check',      # tên lệnh trước lá A11
-           'trang-thai': 'status', 'giao-kiem': 'delivery-check', 'dang-mo': 'open-list'}
-CO_CU = {'moi': 'fresh', 'mat': 'seen', 'ghi': 'note', 'ly-do': 'reason', 'doi-la': 'change-leaf'}
+LENH_CU = {'mo': 'open', 'tiep': 'next', 'xong': 'done', 'bo': 'skip', 'kiem': 'check',      # tên lệnh trước lá A11  # keep-old-name
+           'trang-thai': 'status', 'giao-kiem': 'delivery-check', 'dang-mo': 'open-list'}   # keep-old-name
+CO_CU = {'moi': 'fresh', 'mat': 'seen', 'ghi': 'note', 'ly-do': 'reason', 'doi-la': 'change-leaf'}  # keep-old-name
 
 
 def main(a):

@@ -12,7 +12,7 @@
 # Không khớp / chưa lên mây → giữ bản Mac, báo lỗi.
 setopt nullglob
 V=$1 TAP=${2:t}
-case $V in lay) V=get;; gui) V=send;; buoi) V=session;; xong) V=done;; esac   # tên lệnh trước lá A11 vẫn nhận
+case $V in lay) V=get;; gui) V=send;; buoi) V=session;; xong) V=done;; esac   # tên lệnh trước lá A11 vẫn nhận  # keep-old-name
 [ -n "$V" ] && [ -n "$TAP" ] || { echo "cách dùng: ready-to-post.sh get|send|session|done <tập>"; exit 2; }
 BO_NAO=${0:A:h}/../../../..
 source ${0:A:h}/drive-shared.sh || exit 1   # $G, da_len (Mac và Windows/WSL2)

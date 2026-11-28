@@ -23,7 +23,7 @@ RIENG_AI = {   # bộ cài, hook, cấu hình của từng AI: được phép n�
     'knowledge-base/global-instructions.md', 'CLAUDE.md', 'setup-guide.md', 'knowledge-base/glossary.md',
     'AGENTS.md', 'knowledge-base/index-catalog.md', 'automation/rename/rename.py', 'automation/codex/AGENTS.mau.md',
 }
-BO_QUA = ('/.git/', '/tu-dong-hoa/', '/node_modules/', '/archive/', '/memory/', 'changelog', 'content-log', '/projects/', '/research/',
+BO_QUA = ('/.git/', '/tu-dong-hoa/', '/node_modules/', '/archive/', '/memory/', 'changelog', 'content-log', '/projects/', '/research/',  # keep-old-name: thư mục lối tắt tương thích
           '/references/', '/hermes/', '/maps/', '/mac-only/', '__pycache__', 'common-errors.md', 'evidence-log')
 DUOI = ('.md', '.py', '.sh', '.mjs', '.js', '.jsx', '.json', '.swift')
 SCRIPT = ('.py', '.sh', '.mjs', '.js', '.jsx', '.swift')

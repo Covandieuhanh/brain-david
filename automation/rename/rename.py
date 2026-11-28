@@ -8,6 +8,7 @@ Bảng (knowledge-base/rename-table.md): mỗi dòng `| tên cũ | tên mới | 
   · Tên có dấu gạch nối hoặc gạch dưới: thay ở MỌI chỗ là một "từ máy" trọn vẹn (tên file, thư mục, chuỗi trong mã, cờ dòng lệnh).
   · Tên một từ (không gạch nối): chỉ thay khi đứng trong đường dẫn (cạnh dấu /) hoặc trước đuôi file (.js, .py, …), để không đụng câu văn.
   · Dòng có dấu / ở cột tên cũ: đổi riêng một đường dẫn (ưu tiên hơn đổi theo từng phần).
+  · Dòng có chữ keep-old-name: giữ nguyên (cố ý giữ tên cũ, ví dụ bí danh lệnh cũ, thư mục sổ nhớ so-tay).
   · Tiền tố: tap- → episode-, xem-nhanh- → preview-, hl- → highlight- (tên tập là tên nội dung của David, chỉ đổi tiền tố);
     thiet-bi- → device- (ghi nhớ chỉ đúng cho một thiết bị).
 Vùng được bảo vệ (không đổi): thư mục riêng của David (Documents/1-nghe-nghiep, Documents/2-ca-nhan, luật 4), tên repo trên
@@ -80,6 +81,8 @@ def tao_thay(tu):
         return s
 
     def thay(s):
+        if 'keep-old-name' in s:       # dòng có chữ keep-old-name: cố ý giữ tên cũ (bí danh lệnh cũ, thư mục riêng của David)
+            return ''.join(d if 'keep-old-name' in d else thay(d) for d in s.splitlines(keepends=True))
         out, i = [], 0
         for m in BAO_VE.finditer(s):
             out.append(thay_doan(s[i:m.start()])); out.append(m.group(0)); i = m.end()
@@ -87,8 +90,8 @@ def tao_thay(tu):
         return ''.join(out)
 
     def ten_moi(ten):
-        if ten.startswith('.') and ten.count('.') == 1:
-            return ten
+        if ten.startswith('.'):          # tệp, thư mục ẩn (.trang-thai): đổi phần sau dấu chấm như mọi tên khác
+            return '.' + ten_moi(ten[1:]) if len(ten) > 1 else ten
         goc, _, duoi = ten.partition('.')
         moi = goc if goc in ('',) else (tu[goc] if goc in tu else doi_tu(goc) if ('-' in goc or '_' in goc) else tu.get(goc, goc))
         return moi + ('.' + duoi if duoi else '')
