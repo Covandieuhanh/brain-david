@@ -15,10 +15,11 @@ const FULL_RENDER = only.size === 0;
 // Render đầy đủ chạy sau khi bộ soát không còn lỗi P0.
 // BO_QUA_SOAT=1 chỉ khi David cho phép.
 {
-  const SOAT = process.env.SOAT_CANH || [
-    '.claude/skills/dung-video-theo-phong-cach/scripts/soat-canh.mjs',
-    '.agents/skills/video-style-edit/scripts/soat-canh.mjs',
-  ].map((p) => path.join(process.env.HOME || '', p)).find((p) => fs.existsSync(p));
+  // tìm ở mọi nơi cài skill (Claude, Codex, repo bộ não), không ghi cố định một AI
+  const SOAT = process.env.SOAT_CANH || [process.env.SKILL_DUNG_VIDEO,
+    ...['.claude/skills', '.codex/skills', '.agents/skills'].map((d) => path.join(process.env.HOME || '', d, 'dung-video-theo-phong-cach')),
+    path.join(process.env.HOME || '', 'Documents/bo-nao-david/ky-nang/san-xuat-video/dung-video-theo-phong-cach')]
+    .filter(Boolean).map((d) => path.join(d, 'scripts/soat-canh.mjs')).find((p) => fs.existsSync(p));
   if (FULL_RENDER && !process.env.BO_QUA_SOAT) {
     if (!SOAT || !fs.existsSync(SOAT)) {
       console.error('DỪNG: thiếu soat-canh.mjs. Cài skill hoặc đặt SOAT_CANH tới script của repo.');

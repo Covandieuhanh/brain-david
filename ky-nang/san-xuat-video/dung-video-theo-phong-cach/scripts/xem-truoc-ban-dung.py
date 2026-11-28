@@ -12,6 +12,12 @@ if os.path.exists(os.path.join(M, ".dang-render")):
     _pid = open(os.path.join(M, ".dang-render")).read().strip()
     try: os.kill(int(_pid), 0); sys.exit("xuat-video.mjs đang chạy — chờ xong rồi ghép")
     except (OSError, ValueError): os.remove(os.path.join(M, ".dang-render"))
+# Lệnh xuất chính thức: soát cảnh ở chế độ chặn (thiếu kế hoạch, chẩn đoán, lập luận là P0). Render từng cảnh lẻ không qua cổng
+# soát của xuat-video.mjs, nên cổng đặt ở đây, trước khi ghép bản cuối (lá A10). Khuôn podcast cũng đi qua.
+_soat = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "soat-canh.mjs"), P, "--chinh-thuc"],
+                       capture_output=True, text=True, env=node_env())
+if _soat.returncode:
+    print(_soat.stdout[-2500:]); sys.exit("⛔ soát cảnh chưa đạt (kiem-tra/soat.md): sửa kế hoạch và cảnh rồi xuất lại")
 _thieu = [s["id"] for s in scenes if not os.path.exists(os.path.join(M, s["id"] + ".mov"))]
 if _thieu: sys.exit("thiếu lớp chưa render: " + ", ".join(_thieu))
 FPS = f'{pr["fpsNum"]}/{pr["fpsDen"]}'
@@ -186,7 +192,8 @@ if os.path.exists(bia):
     fl[-1] = fl[-1].replace("[v]", "[vmain]").replace("[a]", "[amain]")
     fl.append(f"[{k}:v]format=yuv420p,setsar=1,fps={FPS}[vb];[{k + 1}:a]{AF}[ab];[amain]{AF}[am2];"
               f"[vb][ab][vmain][am2]concat=n=2:v=1:a=1[v][a]")
-out = os.path.join(P, "video-hoan-chinh.mp4")
+out_cuoi = os.path.join(P, "video-hoan-chinh.mp4")
+out = os.path.join(P, "video-hoan-chinh.tam.mp4")   # ghi ra file tạm; chỉ thay bản cuối sau khi giải mã và đo đạt
 # Độ to đăng mạng xã hội chung cho cả 4 loại: −14 LUFS, đỉnh −1,5 dB (như xuat-chuong-trinh.mjs của chế độ ghép)
 fl.append("[a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
 args += ["-filter_complex", ";".join(fl), "-map", "[v]", "-map", "[aout]", "-r", FPS, "-c:v", "libx264", "-preset", "medium",
@@ -194,4 +201,23 @@ args += ["-filter_complex", ";".join(fl), "-map", "[v]", "-map", "[aout]", "-r",
 subprocess.run(args, check=True, env=node_env())
 # Chuẩn âm lượng chung: lệch mục tiêu thì chỉnh cả bài, giữ tương quan giọng và nhạc (khối 09)
 subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "chuan-am.py"), out], check=True)
+for _f in (out + ".truoc-chinh.mp4", out + ".chinh-am.mp4"):
+    if os.path.exists(_f): os.remove(_f)
+_gm = subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", out, "-f", "null", "-"], capture_output=True, text=True, env=node_env())
+if _gm.returncode:
+    sys.exit("⛔ bản xuất không giải mã trọn được, giữ nguyên bản cuối cũ: " + _gm.stderr.strip()[:300])
+os.replace(out, out_cuoi); out = out_cuoi
+# DẤU XUẤT CHÍNH THỨC (lá A10): chứng minh bản cuối do lệnh xuất của repo làm ra, từ đúng các lớp cảnh hiện có.
+# kiem-ban-cuoi.py và phiếu việc từ chối bản cuối không có dấu này hoặc đã bị sửa sau khi xuất (vân tay lệch).
+import hashlib, json as _dj, time as _dt
+_h = hashlib.sha256()
+with open(out, "rb") as _x:
+    for _k in iter(lambda: _x.read(1 << 20), b""): _h.update(_k)
+_dau = {"file": "video-hoan-chinh.mp4", "sha256": _h.hexdigest(), "luc": _dt.time(), "lenh": "xem-truoc-ban-dung.py",
+        "rong": out_["width"], "cao": out_["height"], "fps": FPS, "nen": out_["base"],
+        "canh": [s["id"] for s in scenes], "lop": [s["id"] for s in ov],
+        "giay_du_kien": round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                              "csv=p=0", os.path.join(M, out_["base"])], env=node_env()).decode().strip()) + (5 if os.path.exists(credits) else 0), 2)}
+os.makedirs(os.path.join(P, "kiem-tra"), exist_ok=True)
+_dj.dump(_dau, open(os.path.join(P, "kiem-tra/dau-xuat.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("done", out)

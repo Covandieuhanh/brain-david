@@ -11,20 +11,23 @@ const raw = path.resolve(name ? `../kiem-tra/ban-xuat-tho-${name}` : '../kiem-tr
 const out = path.resolve(`../${name || 'video-hoan-chinh.mp4'}`);
 fs.mkdirSync(path.dirname(raw), {recursive: true});
 const FULL_RENDER = a === undefined;
+// Thư mục skill dung-video-theo-phong-cach: tìm ở mọi nơi cài (Claude, Codex, repo bộ não), không ghi cố định một AI
+const SKILL_DIR = [process.env.SKILL_DUNG_VIDEO,
+  ...['.claude/skills', '.codex/skills', '.agents/skills'].map((d) => path.join(process.env.HOME || '', d, 'dung-video-theo-phong-cach')),
+  path.join(process.env.HOME || '', 'Documents/bo-nao-david/ky-nang/san-xuat-video/dung-video-theo-phong-cach')]
+  .find((d) => d && fs.existsSync(path.join(d, 'scripts/soat-canh.mjs')));
+if (!SKILL_DIR) { console.error('DỪNG: không tìm thấy skill dung-video-theo-phong-cach (đặt SKILL_DUNG_VIDEO tới thư mục skill trong repo).'); process.exit(1); }
 // CỔNG TỰ CHỌN (19/11/2026, David: "mọi lựa chọn đều phải được tự động setup phù hợp với nội dung của tài nguyên nguồn"):
 // Render đầy đủ chạy sau khi bộ soát không còn lỗi P0.
 // BO_QUA_SOAT=1 chỉ khi David cho phép.
 {
-  const SOAT = process.env.SOAT_CANH || [
-    '.claude/skills/dung-video-theo-phong-cach/scripts/soat-canh.mjs',
-    '.agents/skills/video-style-edit/scripts/soat-canh.mjs',
-  ].map((p) => path.join(process.env.HOME || '', p)).find((p) => fs.existsSync(p));
+  const SOAT = process.env.SOAT_CANH || path.join(SKILL_DIR, 'scripts/soat-canh.mjs');
   if (FULL_RENDER && !process.env.BO_QUA_SOAT) {
     if (!SOAT || !fs.existsSync(SOAT)) {
       console.error('DỪNG: thiếu soat-canh.mjs. Cài skill hoặc đặt SOAT_CANH tới script của repo.');
       process.exit(1);
     }
-    const r = spawnSync(process.execPath, [SOAT, path.resolve('..')], {stdio: 'inherit'});
+    const r = spawnSync(process.execPath, [SOAT, path.resolve('..'), '--chinh-thuc'], {stdio: 'inherit'});
     if (r.status !== 0) { console.error('DỪNG: bước soát cảnh chưa đạt hoặc chưa chạy được. Xem ../kiem-tra/soat.md và thông báo ở trên.'); process.exit(1); }
   }
 }
@@ -47,7 +50,18 @@ execFileSync(ff, ['-v', 'error', '-y', '-i', raw, '-c:v', 'copy', '-af',
   `volume=${gain}dB,aresample=192000,alimiter=limit=0.79:level=disabled:attack=5:release=60,aresample=48000`,
   '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out]);
 // Chuẩn âm lượng chung (khối 09): lệch mục tiêu thì chỉnh cả bài
-execFileSync('python3', ['-I', path.join(process.env.HOME, '.claude/skills/dung-video-theo-phong-cach/scripts/chuan-am.py'), out], {stdio: 'inherit'});
+execFileSync('python3', ['-I', path.join(SKILL_DIR, 'scripts/chuan-am.py'), out], {stdio: 'inherit'});
+for (const f of [out + '.truoc-chinh.mp4', out + '.chinh-am.mp4']) fs.rmSync(f, {force: true});
+// DẤU XUẤT CHÍNH THỨC (lá A10): bản cuối do lệnh xuất của repo làm ra; kiem-ban-cuoi.py và phiếu việc đối chiếu vân tay
+if (FULL_RENDER) {
+  const {createHash} = await import('node:crypto');
+  const h = createHash('sha256'); h.update(fs.readFileSync(out));
+  fs.writeFileSync(path.resolve('../kiem-tra/dau-xuat.json'), JSON.stringify({
+    file: 'video-hoan-chinh.mp4', sha256: h.digest('hex'), luc: Date.now() / 1000, lenh: 'xuat-chuong-trinh.mjs',
+    rong: composition.width, cao: composition.height, fps: `${composition.fps}/1`, canh: [], lop: [],
+    bo_qua_soat: !!process.env.BO_QUA_SOAT, giay_du_kien: Math.round(composition.durationInFrames / composition.fps * 100) / 100,
+  }, null, 1));
+}
 console.log('xong', out);
 // Bản bundle chép CẢ thư mục clip vào thư mục tạm (vlog 48 clip ≈ 4,4 GB/lần) — không dọn thì đầy ổ sau vài chục lần chạy (2026-11-04)
 fs.rmSync(serveUrl, {recursive: true, force: true});

@@ -45,7 +45,14 @@ const words = (t) => String(t ?? '').replace(/\*/g, '').trim().split(/\s+/).filt
 const need = (t) => 0.5 + 0.3 * words(t);          // đủ đọc: 0,5 s + 0,3 s mỗi từ
 const fmt = (t) => (Math.round(t * 10) / 10).toFixed(1).replace('.', ',');
 const lines = {P0: [], P1: [], P2: []};
-const bao = (m, t, id, msg, fix) => lines[m].push(`t=${fmt(t)} · ${id} · ${msg} → ${fix}`);
+// --chinh-thuc (lệnh xuất chính thức, phiếu việc lá A10): thiếu lập luận bắt buộc của kế hoạch cảnh (chẩn đoán, Thẩm mỹ, Loại,
+// Cần · Vì · Làm, Nguồn kho, Yêu cầu) là lỗi chặn P0, không còn là nhắc P1. Xem thử sớm (không cờ) vẫn chỉ nhắc.
+const CHINH_THUC = process.argv.includes('--chinh-thuc');
+const KE_HOACH_BAT_BUOC = /chưa chẩn đoán|Thẩm mỹ:|"Loại:"|nguyen-ly\.json|"Cần:|Cần: · Vì: · Làm:|không phải tên nguyên lý|chưa chỉ rõ mẫu|"Yêu cầu:"/;
+const bao = (m, t, id, msg, fix) => {
+  if (CHINH_THUC && m === 'P1' && KE_HOACH_BAT_BUOC.test(msg)) m = 'P0';
+  lines[m].push(`t=${fmt(t)} · ${id} · ${msg} → ${fix}`);
+};
 
 const flat = (o) => ({...o, ...(o.props || {})});
 const held = Object.fromEntries(holdEnds(list, duration || Infinity, HS).map((s) => [s.id, s]));
@@ -188,7 +195,6 @@ for (let i = 1; i < chuoi.length; i++) {
   }
   // LẬP LUẬN THEO NGƯỜI XEM (thiet-ke-bo-cuc/nhu-cau-nguoi-xem.md): "Loại:" cho cả video + mỗi cảnh nội dung một dòng
   // "- <id> · Cần: <nguyên lý> · Vì: … · Làm: …". Tên hợp lệ đọc từ thiet-ke-bo-cuc/nguyen-ly.json (một nguồn cho người và máy).
-  // Dự án cũ (không có yeu-cau.md — tạo trước khi có bước này) thì hai lỗi chặn hạ thành P1 để dựng lại bản cũ không bị chặn.
   {
     let NL = {loai: {}, nguyen_ly: {}};
     try { NL = JSON.parse(fs.readFileSync(new URL('../../thiet-ke-bo-cuc/nguyen-ly.json', import.meta.url), 'utf8')); } catch {}
