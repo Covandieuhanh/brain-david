@@ -41,7 +41,7 @@ Bóc tách từ `knowledge-base/david.md`, `career-strategy.md` (ba hướng ngh
 ## 3. Một dòng hình mẫu ghi gì
 | Cột | Ghi |
 |---|---|
-| Hình mẫu | tên người / kênh / tổ chức · (QT) quốc tế hay (VN) Việt Nam · link hoặc file nguồn |
+| Hình mẫu | tên người / kênh / tổ chức · (quốc tế) quốc tế hay (Việt Nam) Việt Nam · link hoặc file nguồn |
 | Bằng chứng | số liệu kiểm được kèm ngày đo (người theo dõi, lượt xem trung vị, doanh thu công bố, số học viên…); chưa có số thì ghi "chưa đo" |
 | Học được | yếu tố tạo nên thành công, viết thành điều áp dụng được ("thẻ thương hiệu 4–5 giây sau đoạn mở đầu") |
 | Đã dùng | file / skill / sản phẩm của David đã áp dụng, để đối chiếu khi đánh giá |

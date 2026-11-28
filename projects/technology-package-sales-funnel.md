@@ -40,7 +40,7 @@ Mục tiêu là có **khoản thu đầu tiên từ một gói công nghệ**, k
 - [x] Gói 2 bản 0: dựng bộ não bằng file cho AI (21/11)
 - [ ] Thử gói 2 trên tài khoản ChatGPT và Claude sạch (`training-package-ai-knowledge-base/2-roadmap.md` mục Thực thi)
 - [x] Hồ sơ hình ảnh Facebook cá nhân, lịch 4 tuần, 4 bài nháp tuần 1 (17/11) — [personal-facebook-image.md](personal-facebook-image.md)
-- [ ] Claude soạn bài kết quả thật từ quy trình dựng video của David (T5 26/11, David duyệt trước khi đăng)
+- [ ] Claude soạn bài kết quả thật từ quy trình dựng video của David (thứ 5 26/11, David duyệt trước khi đăng)
 - [ ] David cập nhật tên đội đối tác, sản phẩm, thành quả đăng được, rồi mới làm bài trụ 1, trụ 4
 - [x] Từ khoá nhắn tin hướng 3: "số hoá" (17/11, `channel.json`)
 - [ ] Liệt kê 5 người quen có nỗi đau này, nhắn hỏi thử

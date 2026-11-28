@@ -7,6 +7,7 @@ Không có --apply thì chỉ XEM TRƯỚC: in số tệp đổi tên, số tệ
 Bảng (knowledge-base/rename-table.md): mỗi dòng `| tên cũ | tên mới | nghĩa tiếng Việt |`.
   · Tên có dấu gạch nối hoặc gạch dưới: thay ở MỌI chỗ là một "từ máy" trọn vẹn (tên file, thư mục, chuỗi trong mã, cờ dòng lệnh).
   · Tên một từ (không gạch nối): chỉ thay khi đứng trong đường dẫn (cạnh dấu /) hoặc trước đuôi file (.js, .py, …), để không đụng câu văn.
+  · Tên tệp có hậu tố số (anh-bia-228.jpg): đổi phần trước hậu tố theo bảng; trong nội dung chỉ đổi khi hậu tố là ngày đủ (tong-hop-2026-11-14).
   · Dòng có dấu / ở cột tên cũ: đổi riêng một đường dẫn (ưu tiên hơn đổi theo từng phần).
   · Dòng có chữ keep-old-name: giữ nguyên (cố ý giữ tên cũ, ví dụ bí danh lệnh cũ, thư mục sổ nhớ so-tay).
   · Tiền tố: tap- → episode-, xem-nhanh- → preview-, hl- → highlight- (tên tập là tên nội dung của David, chỉ đổi tiền tố);
@@ -49,9 +50,14 @@ def doc_bang(f):
 
 
 def tao_thay(tu):
-    def doi_tu(t):
+    def doi_tu(t, la_ten=False):
         if t in tu:
             return tu[t]
+        # hậu tố: tên tệp đổi phần trước mọi hậu tố số (anh-bia-228 → thumbnail-228); nội dung chỉ đổi khi hậu tố là ngày đủ
+        # (tong-hop-2026-11-14 → digest-2026-11-14), để không đụng tên thẻ git, ví dụ trong tài liệu
+        m = re.fullmatch(r'(.+?)((?:-\d+)+)' if la_ten else r'(.+?)(-\d{4}-\d{2}-\d{2})', t)
+        if m and m.group(1) in tu:
+            return tu[m.group(1)] + m.group(2)
         for cu, moi in TIEN_TO:
             if t.startswith(cu) and len(t) > len(cu):
                 con = t[len(cu):]
@@ -96,7 +102,7 @@ def tao_thay(tu):
         if ten.startswith('.'):          # tệp, thư mục ẩn (.trang-thai): đổi phần sau dấu chấm như mọi tên khác
             return '.' + ten_moi(ten[1:]) if len(ten) > 1 else ten
         goc, _, duoi = ten.partition('.')
-        moi = goc if goc in ('',) else (tu[goc] if goc in tu else doi_tu(goc) if ('-' in goc or '_' in goc) else tu.get(goc, goc))
+        moi = goc if goc in ('',) else (tu[goc] if goc in tu else doi_tu(goc, True) if ('-' in goc or '_' in goc) else tu.get(goc, goc))
         return moi + ('.' + duoi if duoi else '')
     return thay, ten_moi
 

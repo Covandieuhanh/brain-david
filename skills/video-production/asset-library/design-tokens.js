@@ -43,7 +43,7 @@ export const GIAO_DIEN = {
   'joseph-mo': {   // Joseph (cả ba video): người làm mờ phía sau, đồ hoạ nổi giữa khung; chữ trắng, nhấn xanh coban sáng (phong 'nguoi-mo')
     text: '#FFFFFF', muted: 'rgba(255,255,255,0.78)', dim: 'rgba(255,255,255,0.4)', accent: '#3B5BFF', accentSoft: 'rgba(59,91,255,0.18)',
     accentRgb: '59,91,255', trenNhan: '#FFFFFF', khungNguoi: '#FFFFFF', hoa: 'none', head: '"Be Vietnam Pro", sans-serif'},
-  'doac': {   // The Diary Of A CEO short (đo khung 0:01): thẻ tên chữ trắng đậm không nền, dòng khách vàng #F5E62E; câu đắt hộp trắng
+  'doac': {   // The Diary Of A CEO short (đo khung 0:01): thẻ tên chữ trắng đậm không nền, dòng khách vàng #F5E62E; câu then chốt hộp trắng
     // #FFFFFF ôm chữ, chữ đen #111111 in hoa đậm bản rộng (font gần nhất: Be Vietnam Pro 700)
     card: '#FFFFFF', text: '#111111', accent: '#F5E62E', accentRgb: '245,230,46', kieuMau: 'doac', nhanMau: '#111111'},
   'ali-giay': {   // Ali Abdaal mục lục (đo khung 0:27,5): nền giấy phẳng #FAF5F2 lưới ô rất mờ, thẻ trắng bo 36 px không viền bóng rất nhẹ,

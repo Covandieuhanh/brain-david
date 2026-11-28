@@ -4,7 +4,7 @@ description: "Lá A10 — phiếu việc: buộc mọi AI (Claude, Codex, AI kh�
 
 # Phiếu việc (lá A10): mọi AI đi cùng một quy trình
 
-**Vì sao có:** luật viết bằng chữ thì AI nào cũng có thể đọc sót hay bỏ bước. Codex đã bỏ bước "đi lại từ video gốc, chọn hiệu ứng theo nội dung" dù đã đọc skill (đợt dựng DJI 0057, 27–28/11/2026). Phiếu việc chuyển quy trình từ "đọc rồi nhớ làm" thành **máy kiểm từng bước**: chưa đủ bước thì không đánh dấu được bước sau, không qua được cổng giao.
+**Vì sao có:** luật viết bằng chữ thì AI nào cũng có thể đọc sót hay bỏ bước. Codex đã bỏ bước "đi lại từ video gốc, chọn hiệu ứng theo nội dung" dù đã đọc skill (đợt dựng DJI 0057, 27–28/11/2026). Phiếu việc chuyển quy trình từ "đọc rồi nhớ làm" thành **công cụ kiểm tra từng bước**: chưa đủ bước thì không đánh dấu được bước sau, không qua được cổng giao.
 
 Máy bảo đảm **đủ bước, đúng thứ tự, đủ bằng chứng, đúng file đã kiểm**. Máy không bảo đảm **đẹp, đúng ý**: phần đó nằm ở các bước "mat" (cần mắt xem), AI ghi rõ đã xem gì, thấy gì.
 

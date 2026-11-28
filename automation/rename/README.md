@@ -1,50 +1,58 @@
 ---
-description: "Lá A11: hai lớp ngôn ngữ của bộ não (tên máy đọc tiếng Anh đủ chữ, văn bản người đọc tiếng Việt có dấu) và quy trình đổi tên an toàn bằng rename.py, kèm bài học đợt đổi tên 29/11/2026."
+description: "Lá A11: hai lớp ngôn ngữ của bộ não (tên máy đọc tiếng Anh đủ chữ theo từ vựng, văn bản người đọc tiếng Việt có dấu), cách đặt tên mới, quy trình đổi tên an toàn bằng rename.py, chuyển máy cũ, bài học đợt đổi tên 29/11/2026."
 ---
 
-# Hai lớp ngôn ngữ và quy trình đổi tên (lá A11)
+# Hai lớp ngôn ngữ, đặt tên và đổi tên (lá A11)
 
-David duyệt ngày 29/11/2026: "đổi luôn, đã chuẩn là chuẩn giống nhau hết từ máy đến drive để đồng bộ cách làm".
+David duyệt ngày 29/11/2026: "đổi luôn, đã chuẩn là chuẩn giống nhau hết từ máy đến drive để đồng bộ cách làm", và yêu cầu "chuẩn hoá và xoá hết các phần thừa, ghi lại các quy ước và luật … để sau này khi mở rộng thêm bất kì điều gì thì không bị sai".
 
-## Hai lớp
+## 1. Hai lớp
 
 | Lớp | Gồm | Ngôn ngữ |
 |---|---|---|
-| Máy đọc | tên file, thư mục, script, tên do script tạo ra, tên trên Drive, tên skill, mã lá, mã bước, lệnh và cờ dòng lệnh | tiếng Anh chuẩn, viết đủ chữ, chữ thường, gạch nối |
-| Người đọc | luật, skill, hồ sơ, báo cáo, chú thích trong mã | tiếng Việt có dấu, đủ chữ, không viết tắt (AGENTS.md luật 1) |
+| Máy đọc | mọi tên nằm trên đĩa hoặc máy gọi tới: file, thư mục, script, tệp trạng thái và tệp do script tạo ra, tên trên Drive, tên skill, mã lá, mã bước, lệnh và cờ dòng lệnh, tên phiên `screen`, nhãn lịch `com.david.*` | tiếng Anh chuẩn, viết đủ chữ, chữ thường, gạch nối |
+| Người đọc | luật, skill, hồ sơ, báo cáo, chú thích trong mã, lệnh David gõ cho bot Telegram (`/viec`, `/vang`) | tiếng Việt có dấu, đủ chữ, không viết tắt (AGENTS.md luật 1) |
 | Nội dung | lời video, phụ đề, bài đăng, tên tập (`episode-<tên tập>`) | tiếng Việt, giữ nguyên |
 
 Lý do: mọi AI (Claude, Codex, Gemini, Antigravity…) đọc tên tiếng Anh đủ chữ đúng nghĩa ngay; tên tiếng Việt không dấu bị đọc sai và bị viết tắt thêm.
-Định danh và khoá dữ liệu bên trong mã cũ (ví dụ khoá JSON `buoc`, biến `tieu_de`) giữ nguyên vì dữ liệu đã lưu dùng chúng; mã mới đặt tên tiếng Anh.
 
-## Công cụ
+**Giữ nguyên, không đổi** (ngoại lệ có chủ đích, bộ kiểm không chặn):
+- Tên biến, khoá và giá trị dữ liệu bên trong mã cũ (`buoc`, `tieu_de`, kiểu cảnh `nguoi-mo`): dữ liệu đã lưu dùng chúng. Mã mới đặt tên tiếng Anh.
+- Tên tập sau tiền tố `episode-`, `preview-`, `highlight-`; ghi nhớ riêng máy sau tiền tố `device-`; tên riêng (người, kênh, sản phẩm).
+- Thư mục riêng của David: `~/Documents/1-…`, `~/Documents/2-…` và mọi thứ bên trong, trừ tên tệp mà bot tạo ra trong sổ nhớ `2-ca-nhan/so-tay` (thư mục `so-tay` giữ tên). Thư mục `bai-dang/video-san` của David cũng giữ tên.
+- Thư mục chứa khoá bot (`~/.claude/channels/so-tay`, `~/.claude/channels/dieu-hanh`), hồ sơ trình duyệt có đăng nhập (`~/.cache/david-mxh-chrome`), thư mục riêng của Claude và Codex (`~/.claude/projects/…`).
+- Tên trong repo khác (bộ não công ty Veltrix: `bo-nao-veltrix/dong-bo.sh`) và tên repo trên GitHub.
+- Dòng có chữ `keep-old-name`: cố ý nói tới tên cũ (ví dụ thư mục của David); công cụ đổi tên và bộ kiểm bỏ qua dòng đó.
 
-- `knowledge-base/rename-table.md`: một nguồn duy nhất, mỗi dòng tên cũ, tên mới, nghĩa tiếng Việt.
-- `automation/rename/rename.py <bảng> <thư mục>…` xem trước; thêm `--apply` để đổi; `--names-only` chỉ đổi tên, không sửa nội dung (dữ liệu của David, Drive).
-- `automation/check-two-layer-language.py` (chạy trong `sync.sh` và `post-task-review.sh`): chặn tên mới có từ tiếng Việt không dấu, câu văn không dấu và chữ viết tắt trong phần vừa đổi.
-- Dòng có chữ `keep-old-name`: công cụ đổi tên và bộ kiểm bỏ qua (bí danh lệnh cũ, thư mục sổ nhớ `so-tay` của David).
+## 2. Đặt một tên mới (việc hằng ngày)
 
-## Các bước đổi tên
+1. Chọn từ tiếng Anh chuẩn, viết đủ chữ, đúng nghĩa (tra [hệ thuật ngữ](../../knowledge-base/glossary.md)); không viết tắt (`highlight`, không `hl`; `duration`, không `dur`).
+2. Mỗi từ phải có trong [từ vựng tên máy đọc](../../knowledge-base/machine-vocabulary.md). Từ mới thì thêm vào khối từ vựng trong cùng lần đổi; không bao giờ thêm từ tiếng Việt không dấu.
+3. Cờ dòng lệnh mới theo cùng luật (`--dry-run`, `--video-only`). Mô-đun Python được import dùng gạch dưới (`stale_hooks.py`).
+4. `automation/check-two-layer-language.py` chạy khi đẩy GitHub và chặn tên, cờ có từ chưa có trong từ vựng, câu không dấu, chữ viết tắt.
 
-1. Thêm dòng vào bảng đổi tên cho mọi tên mới (tên có gạch nối thay ở mọi chỗ; tên một từ chỉ thay trong đường dẫn).
-2. Chạy xem trước trên repo; sửa bảng tới khi `trùng tên: 0` và mẫu thay đổi đúng nghĩa.
-3. **Trước khi `--apply`**: liệt kê mọi đường dẫn mà hook, lịch chạy, bot trên mọi máy đang gọi (`~/.claude/settings.json`, `~/.codex/hooks.json`, `~/Library/LaunchAgents/com.david.*`); tạo lối tắt tương thích ở đường dẫn cũ (thư mục `tu-dong-hoa/` hiện nay) trong **cùng một lệnh** với `--apply`. Hook trỏ vào tệp không còn thì chặn mọi công cụ của AI.
-4. `--apply` trên repo. Nếu phải làm lại: sinh lại từ bản gốc trong git (commit trước khi đổi), không vá chồng.
-5. Sửa phần công cụ không tự làm, rồi tìm lại bằng lệnh: tên một từ ghép bằng mã (`Path(...) / 'la'`, `os.path.join(P, "checks", "goc")`), thuộc tính của cờ argparse (`options.cau_hinh` khi cờ đã thành `--config`), so khớp chuỗi trạng thái (`startswith('het')`), mã bước và mã lá một từ.
-6. Đổi dữ liệu ngoài repo cho khớp mã: `~/Movies` (tên và nội dung), Drive `deliverables`, `source-footage`, `mac-backup` (chỉ tên), sổ nhớ `~/Documents/2-ca-nhan/so-tay` (chỉ tên tệp bên trong; dừng bot trước), kho phiếu `~/.local/share/phieu-viec`. Thư mục riêng của David (`Documents/1-…`, `Documents/2-…`) và tài liệu khác trên Drive không đổi.
-7. Cài lại theo tên mới: `install-brain.sh` (hook, lối tắt skill, bộ nhớ), `codex/install-codex.py`, bot (`notebook-bot/install.sh`, `install-viewer-page.sh`, plist của bot Điều hành). Xoá lối tắt cũ đã gãy trong thư mục skill của từng AI (`~/.claude/skills`, `~/.agents/skills`). Máy khác tự cài lại ở lần kéo kế tiếp (`sync.sh --keo`, hàm `tu_sua_hook`).
-8. Kiểm: bài kiểm phiếu việc và nâng khung, kiểm liên kết (0 gãy, cả sổ nhớ), độc lập AI, hai lớp ngôn ngữ, cú pháp mọi script; chạy thật `create-project.sh` rồi chụp một khung bằng `preview-stills.mjs`; bot chạy lại (`launchctl list | grep com.david`).
-9. Đẩy GitHub bằng `sync.sh --push`; nhắc David chọn Trust cho hook mới trong Codex (`/hooks`).
+## 3. Đổi tên hàng loạt (khi có tên cũ cần chuẩn hoá)
 
-## Xong khi
+1. Thêm dòng vào [bảng đổi tên](../../knowledge-base/rename-table.md): tên cũ, tên mới, nghĩa tiếng Việt. Tên có gạch nối thay ở mọi chỗ; tên một từ chỉ thay trong đường dẫn; tên tệp có hậu tố số (`anh-bia-228.jpg`) đổi phần trước hậu tố; trong nội dung chỉ đổi khi hậu tố là ngày đủ.
+2. Xem trước: `python3 -I automation/rename/rename.py knowledge-base/rename-table.md <thư mục>`; sửa bảng tới khi `trùng tên: 0` và mẫu đúng nghĩa.
+3. **Dừng bot và lịch** dùng tệp sắp đổi (`launchctl bootout gui/$(id -u)/com.david.<tên>`), vì script đang chạy sẽ ghi lại tên cũ.
+4. `--apply` trên repo, rồi đổi dữ liệu ngoài repo cho khớp: `~/Movies` (tên và nội dung), Drive `deliverables`, `source-footage`, `mac-backup` và tệp trạng thái của bot (chỉ tên: `--names-only`), kho phiếu `~/.local/share/work-ticket`, tín hiệu `~/.claude/continuous-learning`, bộ nhớ đệm `~/.cache/edit-video-by-style`.
+5. Tìm phần công cụ không tự làm: tên một từ ghép bằng mã (`os.path.join(TT, "duyet")`, `Path(...) / 'la'`), cờ argparse (giữ thuộc tính cũ bằng `dest=`), chuỗi so khớp (`startswith('het')`), mã bước và mã lá một từ, nhãn `com.david.*`, tên phiên `screen`.
+6. Cài lại: `install-brain.sh` (hook, lối tắt skill, bộ nhớ), `codex/install-codex.py`, bot (`notebook-bot/install.sh`, `install-viewer-page.sh`, plist bot Điều hành). Bộ cài tự bỏ hook trỏ vào tệp không còn trong repo (`automation/stale_hooks.py`) và gộp lệnh trùng.
+7. Không để lại lối tắt, bí danh lệnh cũ hay bản sao: dữ liệu cũ thì chuyển hẳn sang tên mới; tệp thừa chuyển vào Thùng rác.
+8. Kiểm theo mục "Xong khi", rồi `bash automation/sync.sh --push`. Máy khác chạy một lần `bash automation/rename/migrate-device.sh` (xem [setup-guide.md](../../setup-guide.md)).
 
-- `rename.py` chạy lại trên repo báo 0 tệp đổi tên, 0 tệp đổi nội dung (đã nhất quán).
-- `check-two-layer-language.py --all`, kiểm liên kết, độc lập AI, bài kiểm đều đạt; dự án mới tạo được và chụp được khung.
-- Không còn hook, lịch, bot nào trỏ vào đường dẫn cũ trên máy này; lối tắt tương thích còn cho máy khác.
+## 4. Xong khi
 
-## Bài học đợt đổi tên 29/11/2026
+- `rename.py` chạy lại trên repo và `~/Movies` báo 0 tệp đổi tên, 0 tệp đổi nội dung.
+- `check-two-layer-language.py --all`, kiểm liên kết (0 gãy, cả sổ nhớ), độc lập AI, bài kiểm phiếu việc đều đạt; cú pháp mọi script đạt.
+- Tạo được dự án video mới và chụp được khung; bot chạy lại (`launchctl list | grep com.david`), không có lỗi mới trong nhật ký bot.
+- Không còn hook, lịch, bot, bộ nhớ đệm nào trỏ vào tên cũ trên máy này.
 
-- Hook `PreToolUse` trỏ vào tệp đã đổi tên làm mọi công cụ của AI bị chặn; David phải chạy lệnh tạo lối tắt. Từ nay lối tắt tạo cùng lệnh với `--apply` (bước 3).
-- Công cụ đổi tên sửa cả chính bảng đổi tên và mã của nó: hai tệp này luôn bị bỏ qua khi sửa nội dung.
-- Tên một từ cạnh dấu `/` có thể là câu văn ("đọc/ghi"): cụm có chữ có dấu thì không thay; link Markdown `[chữ có dấu](đường/dẫn)` vẫn thay vì dấu ngoặc ngăn cụm.
-- Hook đồng bộ cuối phiên tự đẩy bản giữa chừng khi phiên dừng vì hết lượt: không hỏng, nhưng phải làm tiếp tới khi nhất quán rồi đẩy lại.
+## 5. Bài học đợt đổi tên 29/11/2026
+
+- Hook trỏ vào tệp đã đổi tên chặn mọi công cụ của AI; từ nay bộ cài tự bỏ hook gãy, và việc đổi tên cài lại hook ngay sau `--apply`.
+- Công cụ đổi tên đã sửa cả chính bảng và mã của nó: hai tệp này cùng từ vựng luôn được bỏ qua khi sửa nội dung.
+- Mã đổi tên nhưng dữ liệu trên máy không đổi theo (bộ nhớ đệm dò mặt, kho nhật ký, tệp trạng thái bot, tệp có hậu tố ngày) làm hỏng ngầm: bước 4 và 5 phải làm đủ, kiểm bằng cách chạy thật.
+- Tên một từ cạnh dấu `/` có thể là câu văn ("đọc/ghi"): cụm có chữ có dấu thì không thay.
+- Hook đồng bộ cuối phiên tự đẩy bản giữa chừng khi phiên dừng: không hỏng, nhưng phải làm tiếp tới khi nhất quán rồi đẩy lại.

@@ -12,7 +12,7 @@
 # Dùng:
 #   bash automation/sync.sh          kéo về rồi đẩy lên (2 chiều) — mặc định
 #   bash automation/sync.sh --push   như trên (giữ tên cũ "cập nhật não")
-#   bash automation/sync.sh --keo    chỉ kéo bản mới từ GitHub về (đầu phiên)
+#   bash automation/sync.sh --pull    chỉ kéo bản mới từ GitHub về (đầu phiên)
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO"
@@ -89,7 +89,7 @@ day() {   # day <gc|gr> <tên repo> <thông điệp>
 
 loai_tru_rieng
 case "$CHE_DO" in
-  --keo)
+  --pull)
     # Bot Sổ nhớ (có TELEGRAM_STATE_DIR) không dùng nội dung repo và tự dọn phiên 10 phút một lần: không kéo, không báo đồng bộ.
     [ -n "${TELEGRAM_STATE_DIR:-}" ] && exit 0
     [ -s "$XUNG_DOT" ] && { echo "⛔ Lần đồng bộ trước bị xung đột, bộ não máy này CHƯA lên GitHub:"; cat "$XUNG_DOT"; }
@@ -100,7 +100,7 @@ case "$CHE_DO" in
         echo "⚠ Chưa cài được nhật ký phiên Claude Code."
     fi
     rm -f "$XUNG_DOT"; kiem_loi_tat; echo "Đã kéo bản mới nhất từ GitHub." ;;
-  --push|--day|*)
+  --push)
     kiem_loi_tat
     python3 -I "$REPO/automation/scan-secrets.py" "$REPO" || { echo "⛔ Quét thấy bí mật, không đẩy."; exit 1; }
     python3 -I "$REPO/automation/links/check-links.py" || { echo "⛔ Có link gãy (knowledge-base/link-conventions.md), sửa rồi đẩy lại."; exit 1; }
@@ -125,4 +125,6 @@ case "$CHE_DO" in
       day gr bo-nao-david-mac "Cập nhật phần riêng Mac"
     fi
     rm -f "$XUNG_DOT" ;;
+  *)
+    echo "⛔ sync.sh: cờ lạ \"$CHE_DO\" (dùng --pull hoặc --push). Máy cài trước 29/11/2026: chạy bash automation/rename/migrate-device.sh"; exit 2 ;;
 esac

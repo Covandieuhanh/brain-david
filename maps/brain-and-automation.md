@@ -28,7 +28,7 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 - [global-instructions](../knowledge-base/global-instructions.md) — Luật chung mọi phiên (bản gốc ~/.claude/CLAUDE.md).
 - [root-thinking](../knowledge-base/root-thinking.md) — **Tư duy gốc (tầng 0)**: cách nghĩ khi làm mọi việc, bốn khối Bóc tách · Hành động (vòng kết quả hoặc vấn đề) · Học và thay đổi · R&D (Nghiên cứu và phát triển); nguồn: [17 phiếu học](../references/root-thinking/README.md).
 - [knowledge-axis](../knowledge-base/knowledge-axis.md) — **Trục tri thức (tầng 0)**: cách bộ não tiếp nhận, xử lý, học, nâng cấp mọi thông tin, dựng theo cách mô hình AI được làm ra (dữ liệu → chưng cất → phản hồi → đánh giá → ra bản).
-- [quiz toàn bộ não](../knowledge-base/quiz/README.md) — Bộ đánh giá của trục: tình huống từ phản hồi của David và các ca thực hành dành cho phiên mới.
+- [quiz toàn bộ não](../knowledge-base/quiz/README.md) — Bộ đánh giá của trục: tình huống từ phản hồi của David và các trường hợp thực hành dành cho phiên mới.
 - [working-standards](../skills/working-standards.md) — Nguyên lý làm việc chung mọi skill đọc trước (tầng 1): khi hai điều ngược nhau, đầu việc, có quy trình thì tự động hoàn toàn (chưa có thì duyệt bốn phần), trong lúc làm, cuối việc, giữ phiên gọn, tài liệu và nguồn.
 - [shared-operating-procedure](../skills/shared-operating-procedure.md) — Cách làm từng bước của chuẩn mực (tầng 2, cùng số mục): lệnh, mẫu bốn phần, câu báo, soát sau việc, ghi sổ, dọn dẹp thiết bị, push lên GitHub.
 - [link-conventions](../knowledge-base/link-conventions.md) — Bộ quy tắc liên kết của bộ não — mô tả đầu file, đường nối, bản đồ nội dung, chỉ mục tự sinh, ghi chú kiến thức, công cụ kiểm tra; để Claude tra nhanh, ít token, không sót.

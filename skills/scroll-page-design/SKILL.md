@@ -316,7 +316,7 @@ Short version:
 
 ```bash
 node <skill>/scripts/create-kie-assets.mjs still "<style preamble>\n\n<scene>" out/01-hero.png --ar 16:9 [--ref brand-can.png]
-node <skill>/scripts/create-kie-assets.mjs shot  "<camera move>" out/01-hero.png out/01.mp4 --dur 5
+node <skill>/scripts/create-kie-assets.mjs shot  "<camera move>" out/01-hero.png out/01.mp4 --duration 5
 bash  <skill>/scripts/video-encoding.sh out/01.mp4 assets/01.mp4
 bash  <skill>/scripts/video-encoding.sh out/01.mp4 assets/01-m.mp4 mobile
 ```

@@ -63,7 +63,7 @@ Nguồn duy nhất: **A** là `AGENTS.md` (điểm vào: thứ tự đọc, sáu
 | 46 | Góp ý ghi đúng một chỗ; chỉ luật dùng chung cho nhiều skill mới vào `knowledge-base/memory/`, có ghi nhớ gần giống thì sửa ghi nhớ đó | T 4 | T:48, T:55 | — | sống (dời câu bộ nhớ về đúng gạch đầu dòng) |
 | 47 | Sửa trực tiếp, không chồng câu; ba loại file ở `restructure` | T 4 | T:49–52 | 10/11 | sống |
 | 48 | Đo chồng chéo sau mỗi lần sửa bản luật; công cụ cảnh báo thì nhắc một dòng, David quyết định | T 4 | T:53–54, T:81 | 10/11 | trùng → bảng mục 5 trỏ mục 4 |
-| 49 | Video đã chốt/đăng: dọn bằng `clean-episode.py --xoa`, chỉ hỏi khi có ⏸, chuyển vào Thùng rác | T 4 | T:56–57 | 08/11 | sống (bỏ ngày; xem Chéo bộ 2) |
+| 49 | Video đã chốt/đăng: dọn bằng `clean-episode.py --delete`, chỉ hỏi khi có ⏸, chuyển vào Thùng rác | T 4 | T:56–57 | 08/11 | sống (bỏ ngày; xem Chéo bộ 2) |
 | 50 | Cập nhật file theo dõi khi xong đợt | T 4 | T:58 | — | sống |
 | 51 | Việc tiếp theo lớn thì đề nghị phiên mới, ghi bước tiếp theo | T 5 (bảng) | T:60, T:74 | 08/11 | trùng → gộp vào hàng bảng |
 | 52 | Mục tiêu và Xong khi: ở đầu, giữa, cuối việc | T 5 | T:63–68 | 08/11 | sống (bỏ ngày ở tiêu đề) |
@@ -93,7 +93,7 @@ Nguồn duy nhất: **A** là `AGENTS.md` (điểm vào: thứ tự đọc, sáu
 ## Chéo bộ
 
 1. **Luật kênh trùng với `channel.json`** (bộ video): `knowledge-base/david.md` mục 5 vẫn ghi "Vấn đề / Kết quả", "đo bằng gỡ", 3 phần mỗi video; ghi nhớ `knowledge-base-profile-and-filter` nói `channel.json` là nguồn duy nhất của luật kênh (rà soát T3: "david.md giữ định hướng, bỏ chi tiết lặp"). Tái bản này giữ nguyên mục 5 (không đổi luật). Đề xuất: phiên điều phối đối chiếu với `skills/video-production/brand-profiles/channel.json`; chi tiết nào đã có ở đó thì `david.md` mục 5 chỉ còn một dòng trỏ.
-2. **Luật riêng của video nằm trong thói quen chung** (bộ video): `working-standards.md` mục 3 "Không tự render lại", mục 4 "dọn file tạm bằng `clean-episode.py --xoa` (khối 17)", mục 3 "render nối tiếp", mục 2 danh sách "phần cứng" (dấu góc, thẻ cuối, nhạc…). Đây là các luật chỉ dành cho video. Đề xuất: nguồn duy nhất đặt ở `skills/video-production/shared-rules.md`, thói quen chung chỉ giữ một dòng trỏ. Tái bản này chưa dời (cần bộ video tiếp nhận).
+2. **Luật riêng của video nằm trong thói quen chung** (bộ video): `working-standards.md` mục 3 "Không tự render lại", mục 4 "dọn file tạm bằng `clean-episode.py --delete` (khối 17)", mục 3 "render nối tiếp", mục 2 danh sách "phần cứng" (dấu góc, thẻ cuối, nhạc…). Đây là các luật chỉ dành cho video. Đề xuất: nguồn duy nhất đặt ở `skills/video-production/shared-rules.md`, thói quen chung chỉ giữ một dòng trỏ. Tái bản này chưa dời (cần bộ video tiếp nhận).
 3. **Ghi nhớ trùng với bản luật** (bộ memory-note): `knowledge-base-github-source-of-truth` lặp lại luật 6 của `AGENTS.md`; `rule-suggestions-for-david-to-choose`, `rule-results-over-speed`, `rule-ask-yourself-when-unclear`, `rule-edit-in-place-republish` lặp lại `working-standards.md` mục 0, 2, 4. Đề xuất: ghi nhớ giữ ngày, lời David và lý do (vai trò sổ), câu luật trỏ về nguồn duy nhất.
 4. **`~/.claude/CLAUDE.md`** (ngoài repo hoặc lối tắt, phiên điều phối kiểm tra): có hai dòng "trả lời tiếng Việt" và "hỏi trước theo requirements-gathering" trùng với `AGENTS.md` luật 1–2; đề xuất giữ vì file này được nạp ở mọi dự án ngoài repo, nhưng ghi rõ là dòng trỏ.
 5. **`requirements-gathering/SKILL.md:17`** trỏ "ngoại lệ được tự chọn" về `working-standards.md` mục 2; đường trỏ này vẫn đúng, số mục giữ nguyên (0–5) nên mọi đường trỏ "mục N" ở các skill khác vẫn khớp.

@@ -4,7 +4,7 @@ description: "Mẫu chỉ dẫn toàn cục cho Codex (luật phiếu việc, c�
 
 # Chỉ dẫn toàn cục của David cho Codex
 
-Bộ não chính thức của David nằm ở `{REPO}`. Tự tra bộ não trong mọi phiên, kể cả phiên ngoài repo hoặc không có dự án. David không cần nhắc đọc bộ não. Mã kiểm cấu hình toàn cục: `david-brain-global-v2` (bản này do `automation/codex/install-codex.py` ghi từ `automation/codex/AGENTS.mau.md`; sửa ở repo, không sửa tay file đã cài).
+Bộ não chính thức của David nằm ở `{REPO}`. Tự tra bộ não trong mọi phiên, kể cả phiên ngoài repo hoặc không có dự án. David không cần nhắc đọc bộ não. Mã kiểm cấu hình toàn cục: `david-brain-global-v2` (bản này do `automation/codex/install-codex.py` ghi từ `automation/codex/AGENTS.mau.md`; sửa ở repo, không sửa thủ công file đã cài).
 
 ## Phiếu việc: bắt buộc, không có ngoại lệ
 
@@ -21,4 +21,4 @@ Việc cần đầu ra (dựng video, viết tài liệu, sửa bộ não, bất
 - Ở lượt đầu, trước khi trả lời hoặc bắt tay vào việc, mở `AGENTS.md` trong bộ não, `knowledge-base/goals.md` và `skills/working-standards.md`. Dùng thứ tự đọc trong `AGENTS.md` để mở các tài liệu cần cho việc đang làm. Khi chuyển sang công việc khác, tra lại đúng nhánh. Khi tiếp tục phiên, đọc lại nếu nguồn hoặc quy trình đã đổi, hoặc nếu thiếu ngữ cảnh sau khi nén.
 - Với việc tiếp quản, tra `status-report.md` và mục liên quan. Khi cần thêm thông tin, tìm từ `knowledge-base/index-catalog.md` và `maps/`. Với công việc thuộc Veltrix, dùng chỉ dẫn phân phạm vi của bộ não trước khi mở repo công ty.
 - Trả lời tiếng Việt trừ khi David yêu cầu khác. Việc có quy trình thì tự chạy tới khi phiếu đạt. Việc chưa có quy trình thì trình bốn phần, chờ David "duyệt" (bước `approval` của lá `ROOT`). Tôn trọng các quyền của ứng dụng.
-- Đầu mỗi việc chạy `bash {REPO}/automation/sync.sh --keo` để có bản bộ não mới nhất (không chạy được vì hộp cát hay mạng thì nói rõ đang dùng commit nào). Hook đầu phiên cung cấp commit của bản cục bộ; hook đầu lượt nhắc luật phiếu và phiếu đang mở. Không có hook thì tự chạy `work-ticket.py open-list`. Nếu không đọc được tài liệu bắt buộc, nói rõ tệp và nguyên nhân, chỉ tiếp tục phần không phụ thuộc. Chỉ báo đã đọc hoặc soát phần nào khi đã thực hiện phần đó.
+- Đầu mỗi việc chạy `bash {REPO}/automation/sync.sh --pull` để có bản bộ não mới nhất (không chạy được vì hộp cát hay mạng thì nói rõ đang dùng commit nào). Hook đầu phiên cung cấp commit của bản cục bộ; hook đầu lượt nhắc luật phiếu và phiếu đang mở. Không có hook thì tự chạy `work-ticket.py open-list`. Nếu không đọc được tài liệu bắt buộc, nói rõ tệp và nguyên nhân, chỉ tiếp tục phần không phụ thuộc. Chỉ báo đã đọc hoặc soát phần nào khi đã thực hiện phần đó.

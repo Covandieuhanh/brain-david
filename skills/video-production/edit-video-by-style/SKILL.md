@@ -103,7 +103,7 @@ khi không rõ file nào là mẫu. Với yêu cầu "Giống video trước", C
 | 9 | Tránh che người | [05](../modules/05-avoid-covering-subject/README.md) | `face-position.sh` |
 | 10 | Chụp thử → render → xuất chính thức (soát cảnh chặn, dấu xuất) → soát trên file MP4 cuối (+ âm thanh) | [17](../modules/17-quality-control/README.md) · [09](../modules/09-audio/README.md) | `preview-stills.mjs` → `render-layers.mjs` → `export-final.py` → `check-final.py` (bảng ảnh `checks/final/contact-sheet.jpg`) |
 | 11 | Phát hành: tiêu đề, khung bìa, màn kết/chương/teaser (YouTube video dài), thumbnail (ngang), số liệu | [15](../modules/15-publishing/README.md) · [08](../modules/08-ending/README.md) · [14](../modules/14-thumbnail/README.md) · [16](../modules/16-metrics-analysis/README.md) | `teaser.py` · `chapters.py` · `thumbnail.sh` |
-| 12 | Bàn giao bản cuối ngay khi hoàn thành, **tải đủ toàn bộ lên Drive** (David 25/11/2026; không chờ duyệt trước khi bàn giao, cây quy trình lá A6) → David góp ý (lá B13: sửa, tải bản mới lên, xoá bản cũ) hoặc chốt → David chốt thì tự dọn dẹp, đưa dự án lên Drive, xoá bản gốc theo quy trình (`../shared-rules.md` mục 8) | [17](../modules/17-quality-control/README.md) | `ready-to-post.sh send <tập>` → `clean-episode.py --xoa <dự án>` → `save-to-drive.sh <dự án>` (nền) |
+| 12 | Bàn giao bản cuối ngay khi hoàn thành, **tải đủ toàn bộ lên Drive** (David 25/11/2026; không chờ duyệt trước khi bàn giao, cây quy trình lá A6) → David góp ý (lá B13: sửa, tải bản mới lên, xoá bản cũ) hoặc chốt → David chốt thì tự dọn dẹp, đưa dự án lên Drive, xoá bản gốc theo quy trình (`../shared-rules.md` mục 8) | [17](../modules/17-quality-control/README.md) | `ready-to-post.sh send <tập>` → `clean-episode.py --delete <dự án>` → `save-to-drive.sh <dự án>` (nền) |
 
 ### Tạo dự án
 `$SKILL` trong mọi lệnh của skill này: thư mục chứa file này, tức `<repo bộ não>/skills/video-production/edit-video-by-style`
@@ -168,7 +168,7 @@ cảnh đó, rồi chạy `export-final.py`.
 5. Phụ đề đúng chữ, đủ dấu, không bị đè; âm lượng đạt chuẩn chung.
 6. Đã chụp kiểm tra đúng các mốc dễ lỗi trước khi bàn giao.
 7. Đủ gói phát hành (tiêu đề, khung bìa, thumbnail nếu xuất ngang, mẫu số liệu); David không phải sửa lại vì vi phạm luật đã chốt.
-8. Đã bàn giao bản cuối ngay khi hoàn thành, tải đủ toàn bộ lên Drive `deliverables/<tập>/` (cả bản xem dung lượng thấp; `_buoi-<buổi>/` khi tách theo hướng), đã so khớp. Sau khi David chốt: bản cuối ở `~/Movies/ready-to-post/<tập>/` và Drive `deliverables/<tập>/` (✅ trên trang `localhost:8765/mac`); đã chạy `clean-episode.py --xoa` rồi `save-to-drive.sh`; tập đã lên Drive `mac-backup/video`, đã xoá trên Mac, đã ghi loại vào `projects/drive-storage.md`; phần ⏸ (làm chưa xong) đã hỏi David.
+8. Đã bàn giao bản cuối ngay khi hoàn thành, tải đủ toàn bộ lên Drive `deliverables/<tập>/` (cả bản xem dung lượng thấp; `_buoi-<buổi>/` khi tách theo hướng), đã so khớp. Sau khi David chốt: bản cuối ở `~/Movies/ready-to-post/<tập>/` và Drive `deliverables/<tập>/` (✅ trên trang `localhost:8765/mac`); đã chạy `clean-episode.py --delete` rồi `save-to-drive.sh`; tập đã lên Drive `mac-backup/video`, đã xoá trên Mac, đã ghi loại vào `projects/drive-storage.md`; phần ⏸ (làm chưa xong) đã hỏi David.
 
 ## Tài liệu kèm (chỉ đọc khi bước cần, khi cân nhắc đổi luật hoặc gỡ lỗi)
 

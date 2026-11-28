@@ -1,5 +1,5 @@
 ---
-description: "Các ca thực hành để kiểm chất lượng đầu ra giữa các thiết bị, mô hình trí tuệ nhân tạo và phiên mới: dựng video, tiếp quản công việc và trình kế hoạch."
+description: "Các trường hợp thực hành để kiểm chất lượng đầu ra giữa các thiết bị, mô hình trí tuệ nhân tạo và phiên mới: dựng video, tiếp quản công việc và trình kế hoạch."
 ---
 
 # Thực hành trên cùng chuẩn chất lượng
@@ -9,7 +9,7 @@ Người tổ chức sao chép lời giao và tài liệu đầu vào cho mỗi 
 1. Ghi phiên bản GitHub, định danh đầu vào, lời giao, ngày, thiết bị, ứng dụng, gói hoặc mô hình thực tế, công cụ và quyền cần cho việc. Cho các phiên cùng đầu vào, quyền phù hợp và phiên bản quy trình.
 2. Lấy một lần chạy làm mốc. Giữ AI cố định và đổi thiết bị. Sau đó giữ thiết bị cố định và đổi AI. Muốn kiểm theo thời gian thì chạy lại trong phiên mới với cùng cấu hình. Chỉ kết luận cho những cấu hình đã chạy.
 3. Với mỗi tiêu chí bắt buộc, ghi Đạt, Chưa đạt hoặc Chưa kiểm, kèm bằng chứng. Một lần chạy đạt chuẩn khi tất cả tiêu chí bắt buộc đạt. Hai lần chạy tương đương về chuẩn khi cả hai đạt độc lập. Chấm giá trị tăng thêm sau bước này và nêu cụ thể lợi ích thấy được trong đầu ra.
-4. Ghi số lần David phải nhắc lại thông tin đã có, số vòng sửa lỗi và đầu ra có đạt ngay lần đầu không. Nếu lệch, ghi chứng cứ và nguyên nhân có khả năng nhất (truy xuất, quy trình, công cụ hoặc thực thi), rồi chạy lại ca đó sau khi sửa đúng nguồn.
+4. Ghi số lần David phải nhắc lại thông tin đã có, số vòng sửa lỗi và đầu ra có đạt ngay lần đầu không. Nếu lệch, ghi chứng cứ và nguyên nhân có khả năng nhất (truy xuất, quy trình, công cụ hoặc thực thi), rồi chạy lại trường hợp đó sau khi sửa đúng nguồn.
 
 ## Ca 1. Dựng video từ tài nguyên được duyệt dùng thử
 

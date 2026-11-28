@@ -21,7 +21,7 @@ Hướng dẫn này áp dụng cho mọi skill dựng (`edit-video-by-style`, `e
   có hiệu ứng mẫu hợp thì giữ người và phụ đề. Bảng chọn nhanh theo dạng nội dung:
   danh sách ý → thẻ cạnh mặt hiện từng dòng (đoạn dài: người vào ô + thẻ chữ) · ý cũ đổi thành ý mới → thẻ cạnh mặt gạch chữ ·
   một con số → số vang · hai vế đối chiếu có hình → hai thẻ lần lượt tiết lộ · liệt kê có đánh số hoặc "trong video này" → mục lục tích luỹ ·
-  các ý theo thứ tự → thanh tiến trình · câu trích đắt → câu đắt hộp trắng · tự giới thiệu tên → thẻ tên · lời chào cuối → thẻ chào.
+  các ý theo thứ tự → thanh tiến trình · câu trích đắt → câu then chốt hộp trắng · tự giới thiệu tên → thẻ tên · lời chào cuối → thẻ chào.
 - **Công cụ chặn trước render** (`review-scenes.mjs`, chạy tự động trong `render-layers.mjs` và `export-show.mjs`), chi tiết ở bước 5.
 - **Mỗi mẫu có gì** (mẫu thiếu kiểu thì video ít hình, nên chọn mẫu đúng trước):
 

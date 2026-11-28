@@ -30,5 +30,5 @@ David chốt 14/11/2026: nhịp đêm + tuần; gói đang chạy tự bổ sung
 - [x] David duyệt thiết kế (14/11)
 - [x] Script gom + skill + lịch đêm và tuần (14/11)
 - [x] Chạy thử lượt đầu (14/11)
-- [ ] Chạy thử đóng gói lần 1 (CN 15/11 06:30, dòng `chỉ ngày` trong `automation/schedule/run-schedule-table.md`); lần 2 thứ 6 20/11 06:30
+- [ ] Chạy thử đóng gói lần 1 (Chủ nhật 15/11 06:30, dòng `chỉ ngày` trong `automation/schedule/run-schedule-table.md`); lần 2 thứ 6 20/11 06:30
 - [ ] Sau 2 tuần: rà soát xem phân loại có đúng hướng không, nỗi đau nào đạt ngưỡng, sửa skill theo `continuous-learning`

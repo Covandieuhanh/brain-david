@@ -167,6 +167,16 @@ Ví dụ: cùng một video gốc, yêu cầu và phiên bản quy trình, Mac v
 | Trình duyệt và kết nối của Claude | Bật lại trong ứng dụng Claude |
 | Video gốc, thành phẩm, kịch bản, bài đăng từng dự án | Ở Drive và `~/Movies` của máy làm, không nằm trong repo. Repo chỉ ghi trạng thái ở `status-report.md` và `projects/content-catalog.md` |
 
+### Máy đã cài trước ngày 29/11/2026 (trước đợt đổi tên sang tiếng Anh, lá A11)
+
+Hook cũ trên máy đó trỏ vào thư mục `tu-dong-hoa/` đã bỏ, nên phiên mới không tự kéo được bản mới. Chạy một lần trên máy đó (Windows thì trong WSL), rồi mở phiên mới: <!-- keep-old-name -->
+
+```bash
+cd ~/Documents/bo-nao-david && git pull --rebase && bash automation/rename/migrate-device.sh
+```
+
+Script kéo bản mới, đổi tên thư mục trạng thái, bộ nhớ đệm, dự án `~/Movies`, kho phiếu theo bảng đổi tên, rồi cài lại hook, lối tắt skill, Codex. Máy chỉ dựng video tự nhận ra (máy không phải Mac) hoặc thêm `--video-only`.
+
 ## 6. Sau khi cài, kiểm tra nhanh
 
 Mở Claude Code và nói: "Tôi là ai, và bạn phải làm gì trước khi tạo một file mới?" Câu trả lời đúng phải nói được David là nhà đào tạo cho người lần đầu dẫn người, và phải hỏi rồi chờ "ok".
@@ -190,7 +200,7 @@ Thiết bị chỉ cần có repo này là đủ để dựng video giống Mac 
 
 ### Cài bộ não cho Codex
 
-Từ bản repo dùng chung, chạy `bash automation/install-brain.sh --codex` (tên cũ `--codex-video` vẫn chạy). Lệnh liên kết mọi skill dùng chung vào `~/.agents/skills/`, ghi chỉ dẫn toàn cục `~/.codex/AGENTS.md` có luật phiếu việc, và gộp hook đầu phiên, đầu lượt vào `~/.codex/hooks.json`; bản cũ được sao lưu ở `~/.codex/backups/`. Mở phiên Codex mới; lần đầu vào `/hooks` chọn Trust cho hook mới. Chi tiết: [phiếu việc](automation/work-ticket/README.md).
+Từ bản repo dùng chung, chạy `bash automation/install-brain.sh --codex`. Lệnh liên kết mọi skill dùng chung vào `~/.agents/skills/`, ghi chỉ dẫn toàn cục `~/.codex/AGENTS.md` có luật phiếu việc, và gộp hook đầu phiên, đầu lượt vào `~/.codex/hooks.json`; bản cũ được sao lưu ở `~/.codex/backups/`. Mở phiên Codex mới; lần đầu vào `/hooks` chọn Trust cho hook mới. Chi tiết: [phiếu việc](automation/work-ticket/README.md).
 
 ### Dựng lại một bản đối chiếu motion graphics
 

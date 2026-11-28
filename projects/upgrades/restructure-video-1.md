@@ -156,14 +156,14 @@ Phân xử theo `working-standards.md` mục 0: lời David > ngày chốt gần
 | B54 | Vòng lặp: "thẻ cuối bỏ ở kiểu này" | — | khối 13 | 04/11 | **cũ** (mọi clip dọc không thẻ cuối) |
 | B55 | Không có HANHDONG/KEUGOI → "dừng, báo người dùng" | — | khối 13 bước 5 | 03/11 | **cũ** (08/11: không dừng, kết ở câu chốt ý) |
 | B56 | Thumbnail: lệnh, mẫu podcast không mặt, căn cứ | khối 14 | khối 14 | 06/11 | sống |
-| B57 | Luật kênh: lịch T3 + T6 20:00, mô tả/caption, ghim, không ghi lên video số tập…; đo bằng "gỡ" | khối 15 (dữ liệu `channel.json`) | khối 15, khối 16, 20, multichannel-distribution | 05/11 | sống |
+| B57 | Luật kênh: lịch T3 + thứ 6 20:00, mô tả/caption, ghim, không ghi lên video số tập…; đo bằng "gỡ" | khối 15 (dữ liệu `channel.json`) | khối 15, khối 16, 20, multichannel-distribution | 05/11 | sống |
 | B58 | Ghim highlight "Làm thử trong 48 giờ… Vấn đề/Kết quả… Bản đầy đủ" | — | khối 15 §8 | 03/11 | **ngược** với B57 (05/11) → thắng B57 + mẫu đăng đã duyệt (câu hỏi theo kiểu dẫn dắt + "Vấn đề"/"Kết quả" + link bản đầy đủ) |
 | B59 | Giao bản video thường (mục 10) và highlight (mục 8: lịch đăng, báo cáo 1–6 từng clip, mô tả tối đa 150 ký tự từ lời nguyên văn) | khối 15 | khối 15 | 04/11 | sống (bỏ "thẻ cuối" ở mục 6) |
 | B60 | Số liệu báo lỗi, không quyết định; thước đo chính "gỡ" | khối 16 | khối 16 | 05/11 | sống |
 | B61 | Chụp thử từng cảnh + composite, pillar, render, kiểm bản cuối | khối 17 | khối 17 | 04/11 | sống |
 | B62 | Soát cảnh tự động `review-scenes.mjs` P0/P1/P2; xem tờ ảnh đúng cỡ; câu hỏi "video có rối không" | khối 17 | khối 17 | 06/11, 10/11 | sống |
 | B63 | Kiểm cảm nhận (xem với góc nhìn mới → so → sửa video) | khối 17 | khối 17 | 10/11 | sống |
-| B64 | Dọn file tạm khi David chốt / đã đăng: `clean-episode.py --xoa`, không hỏi; chỉ hỏi ⏸; giữ/xoá/Thùng rác | khối 17 (thói quen chung trỏ) | khối 17, 3 SKILL, thoi-quen | 08/11 | trùng |
+| B64 | Dọn file tạm khi David chốt / đã đăng: `clean-episode.py --delete`, không hỏi; chỉ hỏi ⏸; giữ/xoá/Thùng rác | khối 17 (thói quen chung trỏ) | khối 17, 3 SKILL, thoi-quen | 08/11 | trùng |
 | B65 | Đăng bài: luật an toàn, thứ tự hẹn giờ, trình duyệt, từng nền tảng | khối 19 | khối 19 | 05–06/11 | sống (ngày quan sát → bỏ ngày) |
 | B66 | Hộp thư + số liệu chỉ đọc; ẩn danh | khối 20 | khối 20 | 05/11 | sống |
 

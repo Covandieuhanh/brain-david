@@ -5,7 +5,7 @@ description: "Hồ sơ tham số loại một người nói trước camera: hì
 # Hồ sơ: Làm video (1 người nói trước camera)
 
 **Hình mẫu chính:** video dài — Dr. Wynn Tran, Nguyễn Hữu Trí (nói thẳng vào máy quay, gần như không phủ chữ, uy tín bối cảnh,
-thumbnail mặt + 3 tầng chữ); video ngắn — Huỳnh Duy Khương, BS Tùng (thẻ tiêu đề 0–2 s, đếm ý, phụ đề nhịp chữ).
+thumbnail mặt + 3 tầng chữ); video ngắn — Huỳnh Duy Khương, bác sĩ Tùng (thẻ tiêu đề 0–2 s, đếm ý, phụ đề nhịp chữ).
 Báo cáo: `edit-video-by-style/references/learn-from-20-vietnamese-talking-head-videos.md`.
 
 | Khoá | Ý nghĩa |

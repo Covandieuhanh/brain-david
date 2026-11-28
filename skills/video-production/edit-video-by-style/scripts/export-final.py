@@ -13,7 +13,7 @@ if os.path.exists(os.path.join(M, ".dang-render")):
     try: os.kill(int(_pid), 0); sys.exit("render-layers.mjs đang chạy — chờ xong rồi ghép")
     except (OSError, ValueError): os.remove(os.path.join(M, ".dang-render"))
 # Lệnh xuất chính thức: soát cảnh ở chế độ chặn (thiếu kế hoạch, chẩn đoán, lập luận là P0). Render từng cảnh lẻ không qua cổng
-# soát của render-layers.mjs, nên cổng đặt ở đây, trước khi ghép bản cuối (lá A10). Khuôn podcast cũng đi qua.
+# soát của render-layers.mjs, nên cổng đặt ở đây, trước khi ghép bản cuối (lá A10). Mẫu podcast cũng đi qua.
 # BO_QUA_SOAT=1 (chỉ khi David cho phép): vẫn xuất được để xem, nhưng dấu xuất ghi bo_qua_soat nên bản này không qua cổng giao.
 BO_QUA_SOAT = bool(os.environ.get("BO_QUA_SOAT"))
 _soat = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "review-scenes.mjs"), P, "--official"],

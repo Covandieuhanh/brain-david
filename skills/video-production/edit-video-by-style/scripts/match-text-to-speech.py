@@ -118,7 +118,7 @@ def main():
                         if isinstance(vv, (int, float)) and not isinstance(vv, bool) and abs(vv - at) < 1e-6:
                             k2 = thay_moc(khoi, o[k], kk, vv, moi)
                             if k2 is None:
-                                print(f'   ↳ không tìm được chỗ ghi {kk} trong file — sửa tay')
+                                print(f'   ↳ không tìm được chỗ ghi {kk} trong file — sửa thủ công')
                                 continue
                             khoi = k2
                             o[kk] = moi

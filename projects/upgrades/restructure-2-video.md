@@ -36,7 +36,7 @@ Mọi dòng còn lại của bảng lần 1 giữ nguyên nguồn duy nhất, kh
 ## Chéo bộ
 
 Bộ `nao` (`skills/working-standards.md`):
-1. **§4 "Video đã chốt hoặc đã đăng: dọn file tạm bằng `clean-episode.py --xoa`…"** là luật riêng của video, nguồn nằm ở khối 17 (B64 lần 1). Đề xuất: thoi-quen §4 rút gọn còn một dòng trỏ "dọn file tạm video: khối 17", bỏ "(chốt 08/11/2026)".
+1. **§4 "Video đã chốt hoặc đã đăng: dọn file tạm bằng `clean-episode.py --delete`…"** là luật riêng của video, nguồn nằm ở khối 17 (B64 lần 1). Đề xuất: thoi-quen §4 rút gọn còn một dòng trỏ "dọn file tạm video: khối 17", bỏ "(chốt 08/11/2026)".
 2. §3 và §2 là nguồn của "lệnh nền / mật khẩu / hỏi một lần / báo cáo"; bộ video nay trỏ về đó (V2, V3, V5). Phiên `nao` không được đổi số mục 2–4 khi chưa báo, vì shared-rules §8 trỏ theo số mục.
 
 Ghi nhớ (`knowledge-base/memory/`, phiên memory-note):

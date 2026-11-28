@@ -12,7 +12,7 @@ Ra:  <ra>/source-video.mp4 (khung 1920x1080 hoặc 1080x1920 với --vertical, 3
      --transcribe: chép lời TỪNG ĐOẠN ngay sau khi cắt (whisper-cli), ghi <ra>/loi/word-timestamps.srt và transcript.srt theo mốc video ghép.
        Đoạn ngắn cho mốc từ đúng; chép một lượt cả video ghép dài làm mốc trôi tới hơn 1 giây (đo 28/11/2026). Mô hình: biến WHISPER_MODEL
        hoặc ~/whisper-models/ggml-large-v3-turbo.bin.
-     --write-back-segments <scenes.js>: chỉ ghi ngược cảnh đã sửa tay trong scenes.js (mốc ghép) về doan.json (mốc gốc) theo <ra>/timestamp-table.json — dùng khi
+     --write-back-segments <scenes.js>: chỉ ghi ngược cảnh đã sửa thủ công trong scenes.js (mốc ghép) về doan.json (mốc gốc) theo <ra>/timestamp-table.json — dùng khi
        đã sửa thẳng scenes.js, để doan.json vẫn là nguồn duy nhất. Không cắt, không ghép lại.
      --scenes-js: thay SCENES và CHAPTERS (mỗi đoạn một chương, tên = hieu_ung) trong scenes.js bằng cảnh đã đổi mốc — doan.json là nguồn
        duy nhất của cảnh, sửa cảnh thì sửa ở doan.json rồi chạy lại.

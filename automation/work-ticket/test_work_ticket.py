@@ -83,7 +83,7 @@ class PhieuViec(unittest.TestCase):
         self.viet('ra.mp4', 'video'); self.pv('done', self.P, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
         self.assertEqual(self.pv('check', self.P).returncode, 0)
         giao = Path(self.t.name) / 'giao'; giao.mkdir()
-        (giao / 'ban.mp4').write_text('video sửa tay sau khi kiểm')
+        (giao / 'ban.mp4').write_text('video sửa thủ công sau khi kiểm')
         self.assertEqual(self.pv('delivery-check', giao).returncode, 1)
 
     def lam_dat(self):

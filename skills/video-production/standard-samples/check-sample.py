@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """BỘ MẪU CHUẨN — chạy sau MỖI lần sửa khối / thư viện hình / hồ sơ (đợt 4, 2026-11-04).
-  python3 -I check-sample.py [tên mẫu …] [--chot]
+  python3 -I check-sample.py [tên mẫu …] [--approve]
 Với mỗi mẫu trong samples.json: dựng lại dự án mẫu bằng KHUNG DỰNG + THƯ VIỆN + HỒ SƠ hiện tại (chép template mới, giữ dữ liệu cũ của dự
 án: lời, kịch bản, mốc), chụp các khung cố định, ghép tờ `<tên>/new.jpg`, so với `<tên>/standard.jpg` (SSIM; < 0,97 = có thay đổi hình
-→ mở 2 tờ xem có đúng ý không). `--chot` = nhận bản mới làm chuẩn. Không đụng dự án gốc (làm trong thư mục tạm)."""
+→ mở 2 tờ xem có đúng ý không). `--approve` = nhận bản mới làm chuẩn. Không đụng dự án gốc (làm trong thư mục tạm)."""
 import json, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.realpath(__file__)); D = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(D, "modules")); import brand_profile as hoso
@@ -11,7 +11,7 @@ ENV = dict(os.environ, PATH="/opt/homebrew/bin:" + os.environ.get("PATH", ""))
 TPL = {"remotion": os.path.join(D, "edit-video-by-style/assets/remotion-template"), "montage": os.path.join(D, "edit-video-by-style/assets/montage-template")}
 DATA = {"remotion": ["captions.js", "scenes.js", "projects.js", "position.js", "speakers.js", "audio-envelope.js", "highlights.js", "output.js"],
         "montage": ["cut-list.js", "layer-lift.js"]}
-args = [a for a in sys.argv[1:] if not a.startswith("--")]; CHOT = "--chot" in sys.argv
+args = [a for a in sys.argv[1:] if not a.startswith("--")]; CHOT = "--approve" in sys.argv
 run = lambda *c, **k: subprocess.run(list(c), check=True, env=ENV, **k)
 def link_tree(src, dst):
     for root, _, files in os.walk(src):

@@ -33,7 +33,7 @@ David được phép dùng (trên máy và Drive `mac-backup/video/<tập>/1-sou
 5. **Viết code cho cách còn thiếu, đúng như mẫu (không thêm, không phối lại):** đo mẫu (bảng khung 0,67 giây ở đúng mốc, mã gốc của tác giả nếu có), thêm vào `custom/` (một file mẫu
    dùng lại, đăng ký trong `entry.js`), kiểm cú pháp bằng `esbuild`.
 6. **Ghép nguồn thành một video gốc:** viết `doan.json` (thứ tự theo nhóm của `layout.md`; cảnh của từng đoạn ở khoá `canh`, mốc theo nguồn).
-   `doan.json` là nguồn duy nhất của cảnh: sửa cảnh thì sửa ở đây rồi chạy lại, không sửa tay `scenes.js`. Chạy
+   `doan.json` là nguồn duy nhất của cảnh: sửa cảnh thì sửa ở đây rồi chạy lại, không sửa thủ công `scenes.js`. Chạy
    `python3 -I $SKILL/scripts/combine-effect-library-segments.py doan.json <thư mục> --transcribe --scenes-js <dự án>/motion/src/scenes.js`
    (thêm `--vertical` cho nhóm chỉ dùng khung dọc). Script cắt và nối đoạn, chép lời **từng đoạn** (mốc từ đúng; chép một lượt cả video ghép dài
    làm mốc trôi hơn 1 giây), ghi cảnh và chương vào `scenes.js`, chạy `match-text-to-speech.py --fix` để mọi chữ trên hình hiện đúng lúc nói,
@@ -63,7 +63,7 @@ Không có Đ1 (đã có lá). Đ3 khi một hiệu ứng mới đụng màu ch�
 - Tệp gốc trên Drive có thể đã bị dọn theo luật xoá tệp gốc (`projects/drive-storage.md`) giữa lúc đang chép: chọn nguồn khác có cùng dấu hiệu, ghi vào báo cáo.
 - Video điện thoại có góc xoay: script ghép tự xoay; nguồn dọc trong bản ngang được thu vừa khung, nên đưa hiệu ứng chỉ dọc vào bản `--vertical` riêng.
 - Kiểu cũ `lower`, `kinetic`, `converge`, `action` chỉ viết cho khung dọc (vị trí cố định 1040–1150 px): trên khung ngang chữ nằm ngoài khung hoặc bộ soát chặn.
-  `converge` còn có tiêu đề cố định "TẤT CẢ NHỮNG NGHỀ ĐÃ LÀM" (không phải lời người nói). Bản ngang dùng mẫu riêng tương đương (`DuongMay` thẻ tên, câu đắt;
+  `converge` còn có tiêu đề cố định "TẤT CẢ NHỮNG NGHỀ ĐÃ LÀM" (không phải lời người nói). Bản ngang dùng mẫu riêng tương đương (`DuongMay` thẻ tên, câu then chốt;
   `NhanTram` thẻ ý; `bocuc` side-card); `kinetic` đưa vào bản dọc.
 - Luật giữ hình gốc (`shared-rules.md` mục 4): bộ soát chặn `illus` / `diagram` toàn khung. Đặt chúng trong `bocuc` `person-box` (`noi_dung`); kiểu vốn toàn khung
   (màn chương, thanh tiến trình, thẻ các bước, nền người mờ, nền hạt) ghi lý do ở `props.soLieuToanKhung`.
@@ -71,7 +71,7 @@ Không có Đ1 (đã có lá). Đ3 khi một hiệu ứng mới đụng màu ch�
   nguồn đã làm sạch lệch 1 giây so với tệp thật. Đo bằng khoảng lặng (`ffmpeg silencedetect`) mới biết bản nào đúng; nay dùng lời chép
   từng đoạn và `match-text-to-speech.py`.
 - Đoạn lặp lại trong bản ghép (cùng một nguồn dùng cho nhiều hiệu ứng) làm `check-caption-sync.py` báo lệch giả hơn 3 giây ở chỗ lời trùng: đối chiếu với `timestamp-table.md` trước khi sửa.
-- Mẫu `DuongMay` (thẻ lật, gạch thay, câu đắt) từng có chữ 14–24 px ở khung ngang vì cỡ chữ tính như cả câu trên một dòng. Đã sửa 28/11/2026: `coChu()` trong `custom/stitch-line.jsx` cho xuống tối đa 2–4 dòng khi ô đủ cao. Vẫn xem bảng khung ở kích thước phát hành; chữ chính dưới khoảng 36 px ở khung 1080 thì nới ô `o`.
+- Mẫu `DuongMay` (thẻ lật, gạch thay, câu then chốt) từng có chữ 14–24 px ở khung ngang vì cỡ chữ tính như cả câu trên một dòng. Đã sửa 28/11/2026: `coChu()` trong `custom/stitch-line.jsx` cho xuống tối đa 2–4 dòng khi ô đủ cao. Vẫn xem bảng khung ở kích thước phát hành; chữ chính dưới khoảng 36 px ở khung 1080 thì nới ô `o`.
 - Sơ đồ và minh hoạ đặt trong `person-box` hay `beside-person` khung ngang từng tràn mép phải vì khung co theo vùng 60% bề ngang, trong khi sơ đồ vẽ 86%. Đã sửa 28/11/2026: `vungNoi()` trong `components/layout.jsx` co theo vùng vẽ thật của từng loại. Thêm loại nội dung lồng mới thì khai vùng vẽ của nó trong `VUNG_NOI`.
 - Bản 27/11/2026 phối lại hiệu ứng học từ mẫu sang màu kênh nên lỗi thẩm mỹ và che mặt (David 28/11/2026). Luật hiện hành: lấy chính xác màu, font, tỉ lệ của mẫu, kể cả màu nhấn; màu không phải nhận diện. Nay mỗi loại cảnh mang giao diện của mẫu
   gốc qua `MAU_CUA` / `GIAO_DIEN` (`library/design-tokens.js`); loại học từ mẫu mà chưa đo giao diện thì ghi vào báo cáo "chưa đo mẫu", không tự phối màu.

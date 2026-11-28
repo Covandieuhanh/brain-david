@@ -4,7 +4,7 @@ description: "Nghiên cứu 50 video nổi bật kênh Hieu Nguyen (podcast tài
 
 # Học từ 50 video nổi bật nhất kênh Hieu Nguyen (@hieu-tv) — 2026-11-05
 
-Kênh: 844 N đăng ký · 184 video · "Tài chính cá nhân và kinh nghiệm sống". 50 video xếp theo **Phổ biến** (445 nghìn đến 2,1 triệu lượt xem).
+Kênh: 844 nghìn đăng ký · 184 video · "Tài chính cá nhân và kinh nghiệm sống". 50 video xếp theo **Phổ biến** (445 nghìn đến 2,1 triệu lượt xem).
 Mục đích: David thấy phong cách kênh hợp mình và tỉ lệ chuyển đổi cao, nên Claude học nhịp điệu và cách làm podcast (luật "sao chép hình mẫu thành công").
 
 ## Cách đo (trên trình duyệt, không tải video)

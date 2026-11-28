@@ -10,16 +10,16 @@ description: "Nghiên cứu 10 video highlight dọc lượt xem cao (03/11) cho
 
 | # | Video | Lượt xem | Dài | Nhịp cắt | Loại |
 |---|---|---|---|---|---|
-| 1 | [Jay Shetty × Tom Holland — "Such a great quote"](https://www.youtube.com/shorts/Q0BOH_s9gSU) | 26 Tr | 11 s | 2,1 s/cảnh | Podcast, 2 người |
-| 2 | [TED — Jacob Collier "Love is all you need"](https://www.youtube.com/shorts/ytyzsAV4pxA) | 20 Tr | 180 s | 5,1 s/cảnh | Sự kiện sân khấu |
-| 3 | [GaryVee — Hot Wheels garage sale](https://www.youtube.com/shorts/MpQ8J8bhPdk) | 41 Tr | 34 s | 2,3 s/cảnh | Vlog ghép clip |
-| 4 | [Alex Hormozi — Build the Right Foundation](https://www.youtube.com/shorts/DDRP89Lizrg) | 9,5 Tr | 54 s | 2,7 s/cảnh | Tự quay + đạo cụ |
-| 5 | [Diary of a CEO — "Patient on my flight had 5 minutes to live"](https://www.youtube.com/shorts/i2EyQ1eo6O0) | 5,4 Tr | 141 s | 28 s/cảnh | Podcast, 1 người kể |
-| 6 | [Mel Robbins — 3 lessons from the hardest year](https://www.youtube.com/shorts/sjq5rhyteWE) | 5,4 Tr | 57 s | 19 s/cảnh | Tự quay selfie |
-| 7 | [Tony Robbins — Stop these 3 things](https://www.youtube.com/shorts/NYCCe3jWHeo) | 3 Tr | 59 s | 1 cảnh liền | Tự quay trước camera |
-| 8 | [Rap Việt — RhymTee thử mic](https://www.youtube.com/shorts/VXl-Qdxbn6Y) | 4,2 Tr | 52 s | 4,0 s/cảnh | Hậu trường game show |
-| 9 | [Have A Sip — GS Phan Văn Trường "Chọn văn minh hay hạnh phúc?"](https://www.youtube.com/shorts/kgKzOQxrqo8) | 1,7 Tr | 44 s | 2,6 s/cảnh | Podcast VN, 2 người |
-| 10 | [Dat Bike — 3 năm sau khi bị Shark Bình chê](https://www.youtube.com/shorts/ssqRBeDk4Hk) | 1,4 Tr | 55 s | 2,2 s/cảnh | Tin ghép tư liệu |
+| 1 | [Jay Shetty × Tom Holland — "Such a great quote"](https://www.youtube.com/shorts/Q0BOH_s9gSU) | 26 triệu | 11 s | 2,1 s/cảnh | Podcast, 2 người |
+| 2 | [TED — Jacob Collier "Love is all you need"](https://www.youtube.com/shorts/ytyzsAV4pxA) | 20 triệu | 180 s | 5,1 s/cảnh | Sự kiện sân khấu |
+| 3 | [GaryVee — Hot Wheels garage sale](https://www.youtube.com/shorts/MpQ8J8bhPdk) | 41 triệu | 34 s | 2,3 s/cảnh | Vlog ghép clip |
+| 4 | [Alex Hormozi — Build the Right Foundation](https://www.youtube.com/shorts/DDRP89Lizrg) | 9,5 triệu | 54 s | 2,7 s/cảnh | Tự quay + đạo cụ |
+| 5 | [Diary of a CEO — "Patient on my flight had 5 minutes to live"](https://www.youtube.com/shorts/i2EyQ1eo6O0) | 5,4 triệu | 141 s | 28 s/cảnh | Podcast, 1 người kể |
+| 6 | [Mel Robbins — 3 lessons from the hardest year](https://www.youtube.com/shorts/sjq5rhyteWE) | 5,4 triệu | 57 s | 19 s/cảnh | Tự quay selfie |
+| 7 | [Tony Robbins — Stop these 3 things](https://www.youtube.com/shorts/NYCCe3jWHeo) | 3 triệu | 59 s | 1 cảnh liền | Tự quay trước camera |
+| 8 | [Rap Việt — RhymTee thử mic](https://www.youtube.com/shorts/VXl-Qdxbn6Y) | 4,2 triệu | 52 s | 4,0 s/cảnh | Hậu trường game show |
+| 9 | [Have A Sip — GS Phan Văn Trường "Chọn văn minh hay hạnh phúc?"](https://www.youtube.com/shorts/kgKzOQxrqo8) | 1,7 triệu | 44 s | 2,6 s/cảnh | Podcast VN, 2 người |
+| 10 | [Dat Bike — 3 năm sau khi bị Shark Bình chê](https://www.youtube.com/shorts/ssqRBeDk4Hk) | 1,4 triệu | 55 s | 2,2 s/cảnh | Tin ghép tư liệu |
 
 ## 2. Từng video — 4 trục
 

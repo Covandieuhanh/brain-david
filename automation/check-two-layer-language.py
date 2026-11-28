@@ -7,7 +7,8 @@ Hai lớp:
     Bảng tên cũ → tên mới: knowledge-base/rename-table.md.
   · Lớp người đọc (luật, skill, hồ sơ, báo cáo, chú thích): tiếng Việt có dấu, viết đủ chữ, không viết tắt (AGENTS.md luật 1).
 Công cụ chặn ba kiểu lỗi, chỉ ở phần vừa đổi (so với commit gần nhất; --all thì kiểm tên của mọi tệp):
-  1. Tên tệp hoặc thư mục mới có từ tiếng Việt không dấu (từ nằm trong cột tên cũ của bảng đổi tên).
+  1. Tên tệp, thư mục mới, hoặc cờ dòng lệnh mới trong mã (--ten-co), có từ chưa nằm trong từ vựng tên máy đọc
+     (knowledge-base/machine-vocabulary.md). Từ tiếng Việt không dấu (cột tên cũ của bảng đổi tên) báo riêng để đặt tên tiếng Anh.
      Tên nội dung của David được giữ: phần sau tiền tố episode-, preview-, highlight-, device-.
   2. Dòng văn bản mới trong tệp .md viết tiếng Việt không dấu (từ bốn từ quen thuộc trở lên, không có chữ có dấu).
   3. Dòng văn bản mới trong tệp .md dùng chữ viết tắt thường ngày ("vd.", "ko", "TB", "đc", "ntn").
@@ -18,8 +19,9 @@ import os, re, subprocess, sys
 
 R = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 BANG = os.path.join(R, 'knowledge-base', 'rename-table.md')
+TU_VUNG = os.path.join(R, 'knowledge-base', 'machine-vocabulary.md')
 BO_QUA = ('references/', 'research/', 'archive/', 'hermes/', 'mac-only/', '.claude-plugin/')  # keep-old-name
-BO_QUA_TEP = ('knowledge-base/rename-table.md', 'automation/rename/rename.py', 'automation/check-two-layer-language.py')
+BO_QUA_TEP = ('knowledge-base/rename-table.md', 'knowledge-base/machine-vocabulary.md', 'automation/rename/rename.py', 'automation/check-two-layer-language.py')
 TIEN_TO_NOI_DUNG = ('episode-', 'preview-', 'highlight-', 'device-', '_session-', '_buoi-')   # keep-old-name
 # Từ tiếng Việt viết không dấu hay gặp trong câu văn (không trùng từ tiếng Anh thông dụng)
 KHONG_DAU = set('khong duoc nhung cua mot nguoi viec lam voi trong nay khi thi cac nhieu phai nen dang bang chua cung '
@@ -40,6 +42,19 @@ def tu_viet():
             continue
         cu |= set(re.split(r'[-_/.]', c[0])); moi |= set(re.split(r'[-_/.]', c[1]))
     return {t for t in cu - moi - TIENG_ANH if len(t) >= 3 and t.isalpha()}
+
+
+def tu_vung():
+    """Các từ trong khối ```text của từ vựng tên máy đọc."""
+    s = open(TU_VUNG, encoding='utf-8').read()
+    khoi = s.split('```text', 1)[1].split('```', 1)[0] if '```text' in s else ''
+    return set(khoi.split())
+
+
+def tu_cua(ten):
+    """Tách một tên thành từ; bỏ số, mã băm, ngày, cỡ khung (1080x1920)."""
+    return [t for t in re.split(r'[-_.\s]+', ten.lower())
+            if t and not re.fullmatch(r'\d+[a-z]{0,2}|[0-9a-f]{8,}|\d+x\d+|v\d+', t)]
 
 
 def git(*a):
@@ -64,17 +79,17 @@ def tep_doi(tat_ca):
     return doi + git('ls-files', '--others', '--exclude-standard').splitlines()
 
 
-def dong_moi():
+def dong_moi(mau=('*.md',)):
     """{tệp .md: [(số dòng, nội dung)]} các dòng thêm mới so với HEAD (cả tệp chưa theo dõi)."""
     ra, tep, so = {}, None, 0
-    for d in git('diff', '-U0', moc(), '--', '*.md').splitlines():
+    for d in git('diff', '-U0', moc(), '--', *mau).splitlines():
         if d.startswith('+++ '):
             tep = d[6:] if d.startswith('+++ b/') else None
         elif d.startswith('@@'):
             so = int(re.search(r'\+(\d+)', d).group(1)) - 1
         elif d.startswith('+') and tep:
             so += 1; ra.setdefault(tep, []).append((so, d[1:]))
-    for t in git('ls-files', '--others', '--exclude-standard', '--', '*.md').splitlines():
+    for t in git('ls-files', '--others', '--exclude-standard', '--', *mau).splitlines():
         try:
             ra[t] = list(enumerate(open(os.path.join(R, t), encoding='utf-8').read().splitlines(), 1))
         except (OSError, UnicodeDecodeError):
@@ -93,17 +108,29 @@ def main():
     tat_ca = '--all' in sys.argv
     viet = tu_viet()
     loi = []
+    vung = tu_vung()
     for p in tep_doi(tat_ca):
         if bo_qua(p):
             continue
         for phan in p.split('/'):
-            goc = phan.split('.')[0].lstrip('._')
-            if goc.startswith(TIEN_TO_NOI_DUNG):
+            if phan.lstrip('._').startswith(TIEN_TO_NOI_DUNG):
                 break                                  # tên tập: nội dung của David, giữ nguyên phía sau
-            sai = [t for t in re.split(r'[-_]', goc.lower()) if t in viet]
-            if sai:
-                loi.append(f'{p}: tên "{phan}" có từ tiếng Việt không dấu ({", ".join(sai)}) → dùng tiếng Anh đủ chữ, thêm dòng vào knowledge-base/rename-table.md')
+            la = [t for t in tu_cua(phan) if t not in vung]
+            if la:
+                viet_ = [t for t in la if t in viet]
+                loi.append(f'{p}: tên "{phan}" có từ ' + (f'tiếng Việt không dấu ({", ".join(viet_)}): đặt tên tiếng Anh đủ chữ, thêm dòng vào knowledge-base/rename-table.md'
+                           if viet_ else f'chưa có trong từ vựng ({", ".join(la)}): nếu là từ tiếng Anh đủ chữ thì thêm vào knowledge-base/machine-vocabulary.md, không thì đổi tên'))
                 break
+    for p, ds in dong_moi(('*.py', '*.sh', '*.mjs', '*.js')).items():     # cờ dòng lệnh mới trong mã
+        if bo_qua(p):
+            continue
+        for so, d in ds:
+            if 'keep-old-name' in d:
+                continue
+            for m in re.finditer(r'(?<![\w:(-])--([a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?!\s*:)', d):   # bỏ biến CSS (--bg: …, var(--bg))
+                la = [t for t in tu_cua(m.group(1)) if t not in vung]
+                if la:
+                    loi.append(f'{p}:{so}: cờ "--{m.group(1)}" có từ chưa có trong từ vựng ({", ".join(la)}): dùng từ tiếng Anh đủ chữ, thêm vào knowledge-base/machine-vocabulary.md nếu cần')
     for p, ds in dong_moi().items():
         if bo_qua(p):
             continue

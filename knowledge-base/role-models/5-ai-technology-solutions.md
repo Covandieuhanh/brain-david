@@ -10,10 +10,10 @@ Luật bản đồ: [README](README.md).
 ## 5.1 Nội dung dạy dùng AI ✅
 | Hình mẫu | Bằng chứng (đo 20/11/2026) | Học được | Đã dùng |
 |---|---|---|---|
-| Ali Abdaal (QT) | video tự động hoá dựng video bằng AI 625 N lượt | thử thật, cho thấy kết quả | `../../skills/video-production/layout-design/solved-cases.md` |
-| Jeff Su (QT) | video dùng ChatGPT trong 20 phút 596 N lượt | hướng dẫn màn hình từng bước | như trên |
-| Nhật Anh AI (VN) | 16 bài học sau 1000 giờ dùng Claude 285 N lượt (gấp khoảng 19 lần số theo dõi) | bài học từ giờ thực hành thật | như trên |
-| Cường Mê AI (VN) | học 20/11 | minh hoạ dễ hiểu, tinh gọn | `selection-guide.md` bước 4a |
+| Ali Abdaal (quốc tế) | video tự động hoá dựng video bằng AI 625 nghìn lượt | thử thật, cho thấy kết quả | `../../skills/video-production/layout-design/solved-cases.md` |
+| Jeff Su (quốc tế) | video dùng ChatGPT trong 20 phút 596 nghìn lượt | hướng dẫn màn hình từng bước | như trên |
+| Nhật Anh AI (Việt Nam) | 16 bài học sau 1000 giờ dùng Claude 285 nghìn lượt (gấp khoảng 19 lần số theo dõi) | bài học từ giờ thực hành thật | như trên |
+| Cường Mê AI (Việt Nam) | học 20/11 | minh hoạ dễ hiểu, tinh gọn | `selection-guide.md` bước 4a |
 
 ## 5.2 Gói đào tạo kỹ năng AI ⬜
 Chưa nghiên cứu khoá học AI bán chạy (giá, cấu trúc buổi học, tiêu chí đạt). Gói hiện có: `../../projects/training-package-ai-video-editing/`.

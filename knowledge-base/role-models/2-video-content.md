@@ -10,18 +10,18 @@ description: "Hình mẫu mục lớn 2 — nội dung video: mở đầu, video
 ## 2.1 Mở đầu 3 giây, chia đoạn, minh hoạ, bằng chứng ✅
 | Hình mẫu | Bằng chứng (đo 20/11/2026) | Học được | Đã dùng |
 |---|---|---|---|
-| Ali Abdaal (QT) | 6,71 tr theo dõi · trung vị 273 N / 26 N | dạy kỹ năng: nêu ngay điều người xem được và mất (stakes), chia bước rõ | `layout-design/solved-cases.md` |
-| Jeff Su (QT) | 1,95 tr · 260 N / 45,5 N | hướng dẫn màn hình gọn, từng bước | như trên |
-| The Diary Of A CEO (QT) | 22,1 tr · 7,3 tr / 248 N | trò chuyện: mở bằng chuỗi câu then chốt | như trên |
-| Nguyễn Hữu Trí (VN) | 1,05 tr · 54 N / 3,7 N | chia sẻ quan điểm nói thẳng vào camera | như trên |
-| Huy Luong (VN) | 68,7 N · 21,5 N / 2 N | dạy tài chính bằng con số cụ thể | như trên |
-| Nhật Anh AI (VN) | 15,2 N · 80 N / 1,6 N | bài học sau nhiều giờ dùng AI | như trên |
-| Giang Ơi (VN) | 1,67 tr · 109,5 N / 12,5 N | kể chuyện trải nghiệm thật | như trên |
-| Khánh Vy (VN) | 2,22 tr · 181 N / 97 N | mẹo ngắn một ý | như trên |
+| Ali Abdaal (quốc tế) | 6,71 triệu theo dõi · trung vị 273 nghìn / 26 nghìn | dạy kỹ năng: nêu ngay điều người xem được và mất (stakes), chia bước rõ | `layout-design/solved-cases.md` |
+| Jeff Su (quốc tế) | 1,95 triệu · 260 nghìn / 45,5 nghìn | hướng dẫn màn hình gọn, từng bước | như trên |
+| The Diary Of A CEO (quốc tế) | 22,1 triệu · 7,3 triệu / 248 nghìn | trò chuyện: mở bằng chuỗi câu then chốt | như trên |
+| Nguyễn Hữu Trí (Việt Nam) | 1,05 triệu · 54 nghìn / 3,7 nghìn | chia sẻ quan điểm nói thẳng vào camera | như trên |
+| Huy Luong (Việt Nam) | 68,7 nghìn · 21,5 nghìn / 2 nghìn | dạy tài chính bằng con số cụ thể | như trên |
+| Nhật Anh AI (Việt Nam) | 15,2 nghìn · 80 nghìn / 1,6 nghìn | bài học sau nhiều giờ dùng AI | như trên |
+| Giang Ơi (Việt Nam) | 1,67 triệu · 109,5 nghìn / 12,5 nghìn | kể chuyện trải nghiệm thật | như trên |
+| Khánh Vy (Việt Nam) | 2,22 triệu · 181 nghìn / 97 nghìn | mẹo ngắn một ý | như trên |
 19 trường hợp đã giải chi tiết: `../../skills/video-production/layout-design/solved-cases.md`.
 
 ## 2.2 Video dài nói trước camera ✅
-Dr. Wynn Tran, Nguyễn Hữu Trí (dài); Huỳnh Duy Khương, BS Tùng (ngắn). Hồ sơ: `../../skills/video-production/brand-profiles/talking-video.md` ·
+Dr. Wynn Tran, Nguyễn Hữu Trí (dài); Huỳnh Duy Khương, bác sĩ Tùng (ngắn). Hồ sơ: `../../skills/video-production/brand-profiles/talking-video.md` ·
 báo cáo 20 video: `../../skills/video-production/edit-video-by-style/references/learn-from-20-vietnamese-talking-head-videos.md`.
 
 ## 2.3 Vlog ✅

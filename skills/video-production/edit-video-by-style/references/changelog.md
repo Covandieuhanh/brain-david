@@ -147,7 +147,7 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 - David: "cái quan trọng nhất là học rất nhiều, tôi cần các skill phải tự động chọn ra được cách nào phù hợp với nội dung của video"; video cuộc gọi mất 4–5 giờ, "tập trung vào điện thoại" mà vẫn còn phần thừa, video nhiều nội dung cần hiện nhiều thông tin hơn. Claude thêm `layout-design/selection-guide.md` và `diagnosis.py` (bước 6b), `subject-frame.py` (kèm `--thu`), `notes-panel.jsx` (`GHI_CHU`), `frames.js`; sửa `normalize-loudness.py`, khoá render, `review-scenes.mjs`, `preview-stills.mjs`, `emphasis-position.py`; mục Nhịp làm; bảng lỗi ở gotchas.
 
 ## 11/11/2026: xong tập thì đưa lên Drive, xoá trên Mac
-- David: "máy mac này chỉ còn đóng mỗi vai trò là khi đang thực thi cái gì thì có dữ liệu và tài nguyên của cái đó thôi"; "nhớ lưu lại để lần sau tự động làm việc cho gọn và nhẹ máy mac". Lý do: ổ Mac 228 GB đã đầy. `clean-episode.py --xoa` xoá hẳn file tạm (bỏ Thùng rác), rồi `save-to-drive.sh` (mới, kèm `check-drive-upload.swift`, `free-drive-space.swift`) đưa tập lên Drive `mac-backup/video`, chờ lên mây, so khớp, giải phóng cache Drive, xoá trên Mac. Đã sửa SKILL bước 12 và Xong khi 8, khối 17, shared-rules 8, cat-highlight, podcast, overview.
+- David: "máy mac này chỉ còn đóng mỗi vai trò là khi đang thực thi cái gì thì có dữ liệu và tài nguyên của cái đó thôi"; "nhớ lưu lại để lần sau tự động làm việc cho gọn và nhẹ máy mac". Lý do: ổ Mac 228 GB đã đầy. `clean-episode.py --delete` xoá hẳn file tạm (bỏ Thùng rác), rồi `save-to-drive.sh` (mới, kèm `check-drive-upload.swift`, `free-drive-space.swift`) đưa tập lên Drive `mac-backup/video`, chờ lên mây, so khớp, giải phóng cache Drive, xoá trên Mac. Đã sửa SKILL bước 12 và Xong khi 8, khối 17, shared-rules 8, cat-highlight, podcast, overview.
 ## Tái bản 2 — 10/11/2026: bản luật viết lại từ bảng projects/upgrades/restructure-2-video.md
 - Nguồn luật bỏ phóng xen kẽ ở điểm cắt là shared-rules mục 2 (kèm lý do); khối 02, brand-profiles/highlights.md, cat-highlight luật 8 trỏ về đó. shared-rules mục 8 trỏ về thói quen chung (hỏi, lệnh nền, mật khẩu, báo cáo), chỉ giữ phần riêng của video. Đã bỏ câu sao chép ở gotchas, multichannel-distribution; sửa đường trỏ "hình của chính video" về khối 14. Đã viết lại 6 câu bị công cụ đo phát hiện nhầm ("thay cho", "THAY", tên file có ngày).
 
@@ -309,7 +309,7 @@ Sau bản đánh giá đối chiếu với kênh lớn (thể loại nói trư�
 - vlog-cut-list.py: plan.json `tuyen` chọn bài đoạn sôi, `nhac: {soi, lang}` chỉ định thủ công.
 
 ## 2026-11-08 · dọn file tạm
-- David: "cập nhật vào quy trình dọn để lần sau không cần hỏi lại tôi nữa trừ khi vướng vào file đang làm dở của phiên khác". David chốt nên `clean-episode.py --xoa` chạy trực tiếp.
+- David: "cập nhật vào quy trình dọn để lần sau không cần hỏi lại tôi nữa trừ khi vướng vào file đang làm dở của phiên khác". David chốt nên `clean-episode.py --delete` chạy trực tiếp.
 - clean-episode.py nhận cả `~/Movies/vlog/<tên>`; tự bỏ qua (⏸, hỏi David) khi có tiến trình chạy trong dự án, kịch bản sửa sau bản cuối, hoặc chưa có bản cuối.
 
 ## 2026-11-08 · nhiều người trong khung + người đang nói (David: "tất cả motion graphics không có gì cố định, bố trí tự động cho phù hợp nhất")

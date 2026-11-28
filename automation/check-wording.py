@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Công cụ kiểm tra ngôn từ (knowledge-base/glossary.md mục "Thuật ngữ trong văn bản"), bảng thay ở automation/ngon-tu.py.
+"""Công cụ kiểm tra ngôn từ (knowledge-base/glossary.md mục "Thuật ngữ trong văn bản"), bảng thay ở automation/wording.py.
   python3 -I automation/check-wording.py          quét cả bộ não, báo từ khẩu ngữ còn sót (cảnh báo, mã 0)
   python3 -I automation/check-wording.py --fix    thay từ cũ bằng thuật ngữ chuẩn trong mọi file (trừ lời trích, dòng trích dẫn, tài liệu nguồn)
 Quét: .md .txt .json (mọi chuỗi) · .py .sh .mjs .js (chỉ chú thích và thông báo). Bỏ: .git, node_modules, references, reference-sources, bảng thuật ngữ, file này."""

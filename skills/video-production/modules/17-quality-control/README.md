@@ -88,7 +88,7 @@ Claude tự làm, hai lần: sau bước chụp thử và sau bản cuối. Khô
 
 Claude không dọn ngay lúc render xong, mà dọn khi David nói "chốt" hoặc khi video đã đăng, không hỏi lại David. Nếu tập còn cắt highlight thì dọn sau khi đã có clip, vì dọn xong thì không còn `media/source-video.mp4` để cắt.
 ```bash
-python3 -I $SKILL/scripts/clean-episode.py --xoa <dự án>    # David chốt → chạy thẳng, KHÔNG gửi danh sách hỏi lại
+python3 -I $SKILL/scripts/clean-episode.py --delete <dự án>    # David chốt → chạy thẳng, KHÔNG gửi danh sách hỏi lại
 python3 -I $SKILL/scripts/clean-episode.py <dự án>          # chỉ liệt kê, khi cần xem trước
 zsh $SKILL/scripts/save-to-drive.sh <dự án>               # chạy nền: lên Drive mac-backup/video/<tập>, kiểm khớp, xoá trên Mac
 ```

@@ -12,30 +12,30 @@ quay người sau này ở `podcast-filmed-people.md`.*
 
 | # | Kênh — tập | Lượt xem | Dài | Hình |
 |---|---|---|---|---|
-| A1 | Vietcetera — Have A Sip #87 Thầy Minh Niệm "Chữa lành là trở về với chính mình…" | 5,4 Tr | 84 ph | 2 người, nhiều góc máy |
-| A2 | Vietcetera — Have A Sip #118 Khánh Vy "Điều gì kéo người trẻ về phía trước?" | 3,4 Tr | 92 ph | Teaser 30 s rồi mới chào |
-| A3 | TopCV — TS. Lê Thẩm Dương "Học cách định vị bản thân" | 5,3 Tr | 85 ph | 1 máy rộng sân khấu |
-| A4 | Chuyện Ma Chú 3 Duy — Tập 347 "Tai nạn giờ trùng tang" | 2,9 Tr | 44 ph | 1 người đọc thư, đèn tím |
-| A5 | Vietcetera — Have A Sip #117 MCK | 2,7 Tr | 87 ph | Mẫu A1, đổi màu |
-| A6 | Trấn Thành Town — Siêu Thực Thành mùa 2 tập 1 | 3,1 Tr | 36 ph | Talkshow ăn uống, nhiều khách |
-| A7 | Tuấn Tiền Tỉ — Đàm đạo lịch sử "Giải mã điệp viên Phạm Xuân Ẩn" | 4,2 Tr | 60 ph | Người dẫn + ảnh tư liệu |
-| B1 | VOV Live — "15 phút nghe kể chuyện đêm khuya dễ ngủ nhất" | 4,9 Tr | 134 ph | 1 tranh vẽ / truyện + sóng âm nhỏ |
-| B2 | Tu Thân — "Sống khôn nghe 50 câu chuyện mỗi tối trước khi ngủ" | 4,1 Tr | 64 ph | Tranh thuỷ mặc hoạt hoạ chậm |
-| B3 | Better Version — "#45 Động lực thực sự đến từ đâu? Nhà Giả Kim" | 3,4 Tr | 17 ph | Cảnh điện ảnh chậm + thẻ tựa |
-| B4 | Fonos — "[Sách nói] Bão giông mới là cuộc đời – Chương 1" | 2,7 Tr | 58 ph | Gần như tĩnh |
-| B5 | Audio – Trí Tuệ Sáng Suốt — "78 câu chuyện ngắn giúp bạn sống khôn" | 2,7 Tr | 96 ph | Ảnh AI mỗi truyện + chương |
-| B6 | Minh Niệm — "Tình yêu không đủ mạnh… | Radio Nâng dậy tâm hồn" | 3,8 Tr | 19 ph | Tiếng giảng + B-roll thiên nhiên |
-| B7 | Spiderum — "Bác Hồ đã giải phóng Việt Nam như thế nào?" | 4,5 Tr | 41 ph | Giọng kể + tư liệu 3,3 s |
-| B8 | Hieu Nguyen — "Một cuộc đời đáng sống" (A Life Well Lived, tập 17) | 1,7 Tr | 27 ph | Màn tối tối giản + thanh tiến trình |
-| B9 | Tri Kỷ Cảm Xúc (Web5ngay) — "Cách ngủ ít mà không mệt" | 9,3 Tr | 22 ph | Hoạt hoạ bảng trắng tay vẽ |
-| B10 | Audio Triết Lý Sống — "Chỉ cần im lặng…" (ngắn) | 496 N | 162 s | Nhân vật tĩnh + tít to + sóng âm |
-| B11 | Hành trình kỷ luật — "5 định luật bậc nhất để phát triển bản thân" (ngắn) | 912 N | 40 s | Biểu tượng nét trắng nền đen |
-| B12 | Tuấn Thầy Thuốc — "Bài tập thể dục cho người cao tuổi" (ngắn) | 767 N | 19 s | Nét vẽ tay nền giấy cũ |
-| B13 | Bản tin Hot Drama — Pháp Hoà "sự thật việc cúng cơm" (ngắn) | 1,65 Tr | 19 s | Tiếng + B-roll đổi 1,2 s |
+| A1 | Vietcetera — Have A Sip #87 Thầy Minh Niệm "Chữa lành là trở về với chính mình…" | 5,4 triệu | 84 phút | 2 người, nhiều góc máy |
+| A2 | Vietcetera — Have A Sip #118 Khánh Vy "Điều gì kéo người trẻ về phía trước?" | 3,4 triệu | 92 phút | Teaser 30 s rồi mới chào |
+| A3 | TopCV — TS. Lê Thẩm Dương "Học cách định vị bản thân" | 5,3 triệu | 85 phút | 1 máy rộng sân khấu |
+| A4 | Chuyện Ma Chú 3 Duy — Tập 347 "Tai nạn giờ trùng tang" | 2,9 triệu | 44 phút | 1 người đọc thư, đèn tím |
+| A5 | Vietcetera — Have A Sip #117 MCK | 2,7 triệu | 87 phút | Mẫu A1, đổi màu |
+| A6 | Trấn Thành Town — Siêu Thực Thành mùa 2 tập 1 | 3,1 triệu | 36 phút | Talkshow ăn uống, nhiều khách |
+| A7 | Tuấn Tiền Tỉ — Đàm đạo lịch sử "Giải mã điệp viên Phạm Xuân Ẩn" | 4,2 triệu | 60 phút | Người dẫn + ảnh tư liệu |
+| B1 | VOV Live — "15 phút nghe kể chuyện đêm khuya dễ ngủ nhất" | 4,9 triệu | 134 phút | 1 tranh vẽ / truyện + sóng âm nhỏ |
+| B2 | Tu Thân — "Sống khôn nghe 50 câu chuyện mỗi tối trước khi ngủ" | 4,1 triệu | 64 phút | Tranh thuỷ mặc hoạt hoạ chậm |
+| B3 | Better Version — "#45 Động lực thực sự đến từ đâu? Nhà Giả Kim" | 3,4 triệu | 17 phút | Cảnh điện ảnh chậm + thẻ tựa |
+| B4 | Fonos — "[Sách nói] Bão giông mới là cuộc đời – Chương 1" | 2,7 triệu | 58 phút | Gần như tĩnh |
+| B5 | Audio – Trí Tuệ Sáng Suốt — "78 câu chuyện ngắn giúp bạn sống khôn" | 2,7 triệu | 96 phút | Ảnh AI mỗi truyện + chương |
+| B6 | Minh Niệm — "Tình yêu không đủ mạnh… | Radio Nâng dậy tâm hồn" | 3,8 triệu | 19 phút | Tiếng giảng + B-roll thiên nhiên |
+| B7 | Spiderum — "Bác Hồ đã giải phóng Việt Nam như thế nào?" | 4,5 triệu | 41 phút | Giọng kể + tư liệu 3,3 s |
+| B8 | Hieu Nguyen — "Một cuộc đời đáng sống" (A Life Well Lived, tập 17) | 1,7 triệu | 27 phút | Màn tối tối giản + thanh tiến trình |
+| B9 | Tri Kỷ Cảm Xúc (Web5ngay) — "Cách ngủ ít mà không mệt" | 9,3 triệu | 22 phút | Hoạt hoạ bảng trắng tay vẽ |
+| B10 | Audio Triết Lý Sống — "Chỉ cần im lặng…" (ngắn) | 496 nghìn | 162 s | Nhân vật tĩnh + tít to + sóng âm |
+| B11 | Hành trình kỷ luật — "5 định luật bậc nhất để phát triển bản thân" (ngắn) | 912 nghìn | 40 s | Biểu tượng nét trắng nền đen |
+| B12 | Tuấn Thầy Thuốc — "Bài tập thể dục cho người cao tuổi" (ngắn) | 767 nghìn | 19 s | Nét vẽ tay nền giấy cũ |
+| B13 | Bản tin Hot Drama — Pháp Hoà "sự thật việc cúng cơm" (ngắn) | 1,65 triệu | 19 s | Tiếng + B-roll đổi 1,2 s |
 
 ## 2. Quy tắc rút ra
 
-1. **Podcast chỉ tiếng ở Việt Nam thắng với hình RẤT ÍT thay đổi.** B1, B2, B4, B8 (1,7–4,9 Tr, 27–134 phút) đổi hình vài phút
+1. **Podcast chỉ tiếng ở Việt Nam thắng với hình RẤT ÍT thay đổi.** B1, B2, B4, B8 (1,7–4,9 triệu, 27–134 phút) đổi hình vài phút
    một lần hoặc không đổi. Hình làm 2 việc: **không khí** (tranh ấm, thuỷ mặc, thiên nhiên, màn tối) và **nhận diện** (tên series,
    tên tập, logo). Thông tin nằm ở giọng.
 2. **Mỗi đoạn/truyện một "thẻ chương"**: VOV (tên truyện chữ viết tay + tác giả + giọng đọc), Trí Tuệ (chapters YouTube từng truyện),

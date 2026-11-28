@@ -1,5 +1,5 @@
 """Ghi hook vào ~/.claude/settings.json để đồng bộ 2 chiều bộ não với GitHub:
-- SessionStart: kéo bản mới từ GitHub về (sync.sh --keo), rồi đưa bảng chỉ đường bộ não vào phiên (load-brain.sh)
+- SessionStart: kéo bản mới từ GitHub về (sync.sh --pull), rồi đưa bảng chỉ đường bộ não vào phiên (load-brain.sh)
 - UserPromptSubmit: nhắc luật phiếu việc và phiếu đang mở (automation/work-ticket/ticket-reminder.py, lá A10)
 - SessionEnd: đẩy thay đổi lên (sync-hook.sh, chạy nền)
 - PostToolUse + Stop: hộp thư phiên, lời David qua Telegram vào đúng phiên (automation/notebook-bot/session-inbox.py)
@@ -14,7 +14,7 @@ cfg = json.load(open(p)) if os.path.exists(p) else {}
 hooks = cfg.setdefault("hooks", {})
 can = {
     # chỉ dòng cảnh báo (⛔ xung đột, ⚠ mất mạng) đi vào phiên để Claude báo David; còn lại im lặng
-    "SessionStart": (f'bash "{repo}/automation/sync.sh" --keo 2>&1 | grep -E "⛔|⚠" ; true', '/automation/sync.sh" --keo'),
+    "SessionStart": (f'bash "{repo}/automation/sync.sh" --pull 2>&1 | grep -E "⛔|⚠" ; true', '/automation/sync.sh" --'),
     "SessionEnd": (f'bash "{repo}/automation/sync-hook.sh"', '/automation/sync-hook.sh"'),
     # Mọi phiên mới: bảng chỉ đường bộ não + trạng thái việc (David 28/11/2026), sau khi đã kéo bản mới về
     "SessionStart#load-brain": (f'bash "{repo}/automation/load-brain.sh"', '/automation/load-brain.sh"'),
@@ -49,6 +49,7 @@ for khoa, (cmd, dau) in can.items():
         if su_kien in ("PermissionRequest", "PostToolUse", "PreToolUse"): g["matcher"] = "*"
         ds.append(g)
     print(f"Hook {su_kien}: {cmd}")
+bo_hook_gay(hooks, repo)   # gộp lệnh trùng sinh ra khi cập nhật lệnh cũ theo dấu nhận
 # Tự tóm tắt hội thoại sớm hơn (60 % cửa sổ): hội thoại càng dài Claude càng dễ sót (bài học "1000 giờ Claude", 14/11/2026)
 cfg.setdefault("env", {})["CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"] = "60"
 print("Tự tóm tắt hội thoại ở 60 % cửa sổ")

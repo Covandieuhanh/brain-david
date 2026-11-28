@@ -12,11 +12,11 @@ Chưa nghiên cứu. Câu hỏi nghiên cứu khi có việc: người nào đã
 ## 1.2 Intro thương hiệu ✅
 | Hình mẫu | Bằng chứng | Học được | Đã dùng |
 |---|---|---|---|
-| John Sanei (QT) · "Speaker Reel 2022" (YouTube `13wBZVznfJg`) | diễn giả chuyên nghiệp; chưa đo | nền đen, chữ mảnh giãn rộng có vạch trên dưới; cắt khoảng 1 giây một cảnh | chốt tên DAVID TRẦN |
-| Jacob Brown (QT) · reel diễn giả (`juNKkGYSGW4`) | chưa đo | màu điện ảnh tối ấm; khoảnh khắc thật với khán giả, bắt tay; tên giãn chữ giữa nền đen | màu, cách chọn cảnh |
-| Tony Robbins Australia (QT) · "Introduction" (`E2WkxFc8Btw`) | thương hiệu diễn giả lớn nhất thế giới; chưa đo kênh | chân dung cận, viền tối, ánh sáng có chủ đích | màu |
-| Trần Hồng Hải (VN) · "Giới thiệu diễn giả" (`UMZT1AfAYt0`) | chưa đo | vệt sáng vàng lóe, quay chậm, chân dung chốt có tên | vệt sáng chuyển cảnh |
-| Ngô Bích Hà, TS. Khiêm Nguyễn (VN) (`PYRBZgonMuE`, `t0WJJ8K6dRU`) | chưa đo | **không lấy**: mẫu rối (hạt lấp lánh, hình khối dồn dập) | — |
+| John Sanei (quốc tế) · "Speaker Reel 2022" (YouTube `13wBZVznfJg`) | diễn giả chuyên nghiệp; chưa đo | nền đen, chữ mảnh giãn rộng có vạch trên dưới; cắt khoảng 1 giây một cảnh | chốt tên DAVID TRẦN |
+| Jacob Brown (quốc tế) · reel diễn giả (`juNKkGYSGW4`) | chưa đo | màu điện ảnh tối ấm; khoảnh khắc thật với khán giả, bắt tay; tên giãn chữ giữa nền đen | màu, cách chọn cảnh |
+| Tony Robbins Australia (quốc tế) · "Introduction" (`E2WkxFc8Btw`) | thương hiệu diễn giả lớn nhất thế giới; chưa đo kênh | chân dung cận, viền tối, ánh sáng có chủ đích | màu |
+| Trần Hồng Hải (Việt Nam) · "Giới thiệu diễn giả" (`UMZT1AfAYt0`) | chưa đo | vệt sáng vàng lóe, quay chậm, chân dung chốt có tên | vệt sáng chuyển cảnh |
+| Ngô Bích Hà, TS. Khiêm Nguyễn (Việt Nam) (`PYRBZgonMuE`, `t0WJJ8K6dRU`) | chưa đo | **không lấy**: mẫu rối (hạt lấp lánh, hình khối dồn dập) | — |
 | Mel Robbins Podcast, Tony Robbins Podcast, Vietcetera "10.000 hours" (đo 23/11) | kênh lớn; thẻ thương hiệu đo trên tập thật | thẻ thương hiệu 4–11 giây, đặt sau đoạn mở đầu thu hút người xem 45–60 giây | độ dài intro 12,7 giây (bản 7) |
 Chi tiết, cách dựng: `../../skills/video-production/edit-video-by-style/references/brand-intro.md`.
 

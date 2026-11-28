@@ -10,7 +10,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 CL="$HOME/.claude"
 CHI_VIDEO=0; DU_AN=""
-for a in "$@"; do case "$a" in --codex|--codex-video) :;; --video-only) CHI_VIDEO=1;; *) DU_AN="$a";; esac; done
+for a in "$@"; do case "$a" in --codex) :;; --video-only) CHI_VIDEO=1;; *) DU_AN="$a";; esac; done
 [ "$(uname)" = Darwin ] || CHI_VIDEO=1
 DU_AN="${DU_AN:-$REPO}"
 DU_AN="$(cd "$DU_AN" && pwd)"
@@ -29,8 +29,7 @@ lien_ket() {
 }
 
 # Cài bộ não cho Codex (mọi skill dùng chung, chỉ dẫn toàn cục, hook phiếu việc), không cài bot hay hook của Claude.
-# --codex-video là tên cũ, giữ để lệnh cũ vẫn chạy.
-if [ "${1:-}" = "--codex" ] || [ "${1:-}" = "--codex-video" ]; then
+if [ "${1:-}" = "--codex" ]; then
   python3 -I "$REPO/automation/codex/install-codex.py"; exit $?
 fi
 

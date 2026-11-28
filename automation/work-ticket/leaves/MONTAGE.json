@@ -3,7 +3,7 @@
  "ten": "Dựng ghép nhiều đoạn (clip highlight có người nói, vlog)",
  "quy_trinh": "skills/video-production/edit-video-by-style/references/multi-segment-video.md",
  "skill": "skills/video-production/edit-video-by-style",
- "nhac": "Mỗi clip một dự án dựng ghép, một phiếu. Chỉ dùng export-show.mjs của khuôn để xuất bản cuối.",
+ "nhac": "Mỗi clip một dự án dựng ghép, một phiếu. Chỉ dùng export-show.mjs của mẫu để xuất bản cuối.",
  "dau_ra": [
   "final-video.mp4"
  ],

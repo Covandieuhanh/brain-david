@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dọn file tạm của một tập sau khi David chốt bản cuối (chốt là dọn luôn, không hỏi lại), rồi đưa tập lên Drive bằng save-to-drive.sh.
 
-  python3 -I clean-episode.py --xoa <dự án> [...]    David chốt bản cuối → Claude chạy thẳng, KHÔNG gửi danh sách hỏi duyệt
+  python3 -I clean-episode.py --delete <dự án> [...]    David chốt bản cuối → Claude chạy thẳng, KHÔNG gửi danh sách hỏi duyệt
   python3 -I clean-episode.py <dự án> [...]          chỉ LIỆT KÊ (xem trước khi cần), không đụng gì
   <dự án> = ~/Movies/episode-<tên> hoặc ~/Movies/vlog/<tên> (vlog ghép: bản cuối nằm ngay ở gốc thư mục).
 
@@ -102,8 +102,8 @@ def quet(T):
 
 def main():
     a = sys.argv[1:]
-    thuc = '--xoa' in a
-    taps = [os.path.realpath(os.path.expanduser(x)) for x in a if x != '--xoa']
+    thuc = '--delete' in a
+    taps = [os.path.realpath(os.path.expanduser(x)) for x in a if x != '--delete']
     if not taps: sys.exit(__doc__)
     tong = 0
     for T in taps:

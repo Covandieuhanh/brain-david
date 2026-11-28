@@ -79,7 +79,7 @@ description: "Nhật ký thay đổi skill cắt đoạn nổi bật: quyết đ
   bắt đầu (104,85 / 105,08 / 105,25 / 105,35) tới khi sạch — cách kiểm khi "⚠ nói liền".
 
 ## 2026-11-03 (học từ 10 Shorts top lượt xem)
-- Claude phân tích 10 Shorts lượt xem cao (7 quốc tế, 3 Việt Nam; 1,4–41 Tr), ghi ở `references/learn-from-leading-videos.md`. Người dùng đồng ý A–J,
+- Claude phân tích 10 Shorts lượt xem cao (7 quốc tế, 3 Việt Nam; 1,4–41 triệu), ghi ở `references/learn-from-leading-videos.md`. Người dùng đồng ý A–J,
   **bỏ K** ("giữ nguyên vị trí phụ đề") — phụ đề vẫn ở đáy vùng an toàn theo `caption-styles.js`, dù 7/10 video mẫu đặt giữa khung.
 - Luật 12 **thẻ tiêu đề mở 2–3 s** (nguyên văn cụm then chốt của câu chạm, nửa trên khung). Luật 13 **thẻ cuối dẫn về bản đầy đủ**
   khoảng 1,8 s (kiểu Have A Sip): chỉ tên tập gốc + người nói gốc + nút phát — người dùng cho phép thay cho luật "không nhãn BẢN ĐẦY

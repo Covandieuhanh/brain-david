@@ -10,7 +10,7 @@ Luật bản đồ: [README](README.md).
 ## 4.1 Khung phương pháp ba tầng làm chủ ✅
 | Hình mẫu | Bằng chứng | Học được | Đã dùng |
 |---|---|---|---|
-| CCL — Center for Creative Leadership (QT) | tổ chức đào tạo lãnh đạo hàng đầu thế giới; hồ sơ 42 trang (04/11/2026) | khung lãnh đạo, chương trình, thuật ngữ dịch chuẩn; dùng làm gốc rồi cải tiến | `../ccl-research.md`, `../../references/ccl/` |
+| CCL — Center for Creative Leadership (quốc tế) | tổ chức đào tạo lãnh đạo hàng đầu thế giới; hồ sơ 42 trang (04/11/2026) | khung lãnh đạo, chương trình, thuật ngữ dịch chuẩn; dùng làm gốc rồi cải tiến | `../ccl-research.md`, `../../references/ccl/` |
 
 ## 4.2 Chương trình cho người lần đầu dẫn người 🟡
 Gốc từ CCL (4.1). Chưa nghiên cứu chương trình Việt Nam cùng nhóm khách hàng mục tiêu (quản lý trẻ, quản lý mới) có kết quả công bố.

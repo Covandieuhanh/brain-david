@@ -11,26 +11,26 @@ khác khung mỗi 0,25 s, chụp 12 khung trải đều, đọc chữ trên khun
 
 | # | Kênh — clip | Lượt xem | Dài | Nhịp cắt | Kiểu |
 |---|---|---|---|---|---|
-| H1 | Vietcetera — Have A Sip GS Phan Văn Trường "Chọn văn minh hay hạnh phúc?" | 1,7 Tr | 44 s | 2,8 s | Podcast studio 2 người |
-| H2 | Thế Giới Toàn Cảnh (reup) — Lê Thẩm Dương "Tình yêu là gì" | 4,1 Tr | 155 s | 5 s | Hội thảo, không phụ đề |
-| H3 | VieTalents — Người Ấy Là Ai "Cú twist lịch sử" | 3,7 Tr | 60 s | 2,1 s | Gameshow TV |
-| H4 | Bản tin Hot Drama — Thích Pháp Hoà "sự thật việc cúng cơm" | 1,65 Tr | 19 s | 1,2 s | Tiếng + B-roll minh hoạ |
-| H5 | Vietcetera — Have A Sip Phan Đăng "Câu cuối cùng Đức Phật nói…" | 732 N | 53 s | 2,0 s | Podcast studio |
-| H6 | Vietcetera — Have A Sip GS Trương Nguyện Thành "Vượt qua án tử…" | 567 N | 54 s | 2,2 s | Podcast studio |
-| H7 | Thế Giới Toàn Cảnh — Lê Thẩm Dương "Dạy cách tán gái" | 2,4 Tr | 60 s | 6 s | Hội thảo ngang cắt dọc |
-| H8 | Vietcetera — Thầy Minh Niệm "Bạn sống vì điều gì?" | 494 N | 55 s | 3,7 s | Podcast ngoài trời, tông lắng |
-| H9 | Tâm Tỉnh Thức — Pháp Hoà "Vợ chồng là khổ đau" | 790 N | 56 s | 8 s | Tít cố định + ảnh minh hoạ |
-| H10 | Trạm Tin Sao — "Hậu phương các cá mập Shark Tank" | 961 N | 59 s | 2,8 s | Tin ghép tư liệu |
-| H11 | Nguyễn Hữu Trí — "Vợ anh Quéo…" | 576 N | 59 s | 3,1 s | Vlog trích |
-| H12 | Nguyễn Hữu Trí — "1 thói quen ăn uống hại cái lòng" | 513 N | 58 s | 3,6 s | Series talk + B-roll |
-| H13 | Sao Việt 24H — "Vân Sơn lần đầu kể về cú sập sự nghiệp" | 417 N | 21 s | 1,4 s | Khung 0 = bìa, chữ từng nhịp |
-| H14 | Du Lịch 1 Phút — "Vũ Linh kể chuyện trả nợ 20 năm" | 425 N | 15 s | 0 cắt | Clip thô + tít cố định |
-| H15 | Học Cách Sống Khoẻ — "BS Phúc hướng dẫn bổ sung vi chất" | 801 N | 107 s | 9,4 s | Ngang đặt giữa + chữ từng nhịp |
-| H16 | BS Trần Văn Phúc — "Người bác sĩ tương lai sẽ không cho thuốc men" | 503 N | 35 s | 0 cắt | 1 cảnh, không phụ đề |
-| H17 | Vietcetera — Have A Sip MC Hoàng Oanh "Bước ra cuộc hôn nhân là vì con" | 524 N | 43 s | 2,9 s | Podcast + ảnh đời thật |
-| H18 | Coinres TV — "Ba năm sau khi bị Shark Bình chê, Dat Bike gọi vốn 5 triệu USD" | 1,4 Tr | 55 s | 2,8 s | Tít cố định + tư liệu |
-| H19 | Audio Triết Lý Sống — "Chỉ cần im lặng, mọi thứ sẽ tìm đến bạn" | 496 N | 162 s | 1 cảnh | Audiogram tít to + sóng âm |
-| H20 | Vietcetera — "Tại sao Jenny Huỳnh giấu việc làm content?" | 255 N | 56 s | 2,3 s | 1 người, 2 góc máy |
+| H1 | Vietcetera — Have A Sip GS Phan Văn Trường "Chọn văn minh hay hạnh phúc?" | 1,7 triệu | 44 s | 2,8 s | Podcast studio 2 người |
+| H2 | Thế Giới Toàn Cảnh (reup) — Lê Thẩm Dương "Tình yêu là gì" | 4,1 triệu | 155 s | 5 s | Hội thảo, không phụ đề |
+| H3 | VieTalents — Người Ấy Là Ai "Cú twist lịch sử" | 3,7 triệu | 60 s | 2,1 s | Gameshow TV |
+| H4 | Bản tin Hot Drama — Thích Pháp Hoà "sự thật việc cúng cơm" | 1,65 triệu | 19 s | 1,2 s | Tiếng + B-roll minh hoạ |
+| H5 | Vietcetera — Have A Sip Phan Đăng "Câu cuối cùng Đức Phật nói…" | 732 nghìn | 53 s | 2,0 s | Podcast studio |
+| H6 | Vietcetera — Have A Sip GS Trương Nguyện Thành "Vượt qua án tử…" | 567 nghìn | 54 s | 2,2 s | Podcast studio |
+| H7 | Thế Giới Toàn Cảnh — Lê Thẩm Dương "Dạy cách tán gái" | 2,4 triệu | 60 s | 6 s | Hội thảo ngang cắt dọc |
+| H8 | Vietcetera — Thầy Minh Niệm "Bạn sống vì điều gì?" | 494 nghìn | 55 s | 3,7 s | Podcast ngoài trời, tông lắng |
+| H9 | Tâm Tỉnh Thức — Pháp Hoà "Vợ chồng là khổ đau" | 790 nghìn | 56 s | 8 s | Tít cố định + ảnh minh hoạ |
+| H10 | Trạm Tin Sao — "Hậu phương các cá mập Shark Tank" | 961 nghìn | 59 s | 2,8 s | Tin ghép tư liệu |
+| H11 | Nguyễn Hữu Trí — "Vợ anh Quéo…" | 576 nghìn | 59 s | 3,1 s | Vlog trích |
+| H12 | Nguyễn Hữu Trí — "1 thói quen ăn uống hại cái lòng" | 513 nghìn | 58 s | 3,6 s | Series talk + B-roll |
+| H13 | Sao Việt 24H — "Vân Sơn lần đầu kể về cú sập sự nghiệp" | 417 nghìn | 21 s | 1,4 s | Khung 0 = bìa, chữ từng nhịp |
+| H14 | Du Lịch 1 Phút — "Vũ Linh kể chuyện trả nợ 20 năm" | 425 nghìn | 15 s | 0 cắt | Clip thô + tít cố định |
+| H15 | Học Cách Sống Khoẻ — "BS Phúc hướng dẫn bổ sung vi chất" | 801 nghìn | 107 s | 9,4 s | Ngang đặt giữa + chữ từng nhịp |
+| H16 | bác sĩ Trần Văn Phúc — "Người bác sĩ tương lai sẽ không cho thuốc men" | 503 nghìn | 35 s | 0 cắt | 1 cảnh, không phụ đề |
+| H17 | Vietcetera — Have A Sip MC Hoàng Oanh "Bước ra cuộc hôn nhân là vì con" | 524 nghìn | 43 s | 2,9 s | Podcast + ảnh đời thật |
+| H18 | Coinres TV — "Ba năm sau khi bị Shark Bình chê, Dat Bike gọi vốn 5 triệu USD" | 1,4 triệu | 55 s | 2,8 s | Tít cố định + tư liệu |
+| H19 | Audio Triết Lý Sống — "Chỉ cần im lặng, mọi thứ sẽ tìm đến bạn" | 496 nghìn | 162 s | 1 cảnh | Audiogram tít to + sóng âm |
+| H20 | Vietcetera — "Tại sao Jenny Huỳnh giấu việc làm content?" | 255 nghìn | 56 s | 2,3 s | 1 người, 2 góc máy |
 
 Ghi chép đầy đủ từng clip: mục 4.
 
@@ -39,17 +39,17 @@ Ghi chép đầy đủ từng clip: mục 4.
 1. **Hai trường phái đều thắng.**
    - *Podcast cao cấp* (Have A Sip, 6/20): cắt qua lại khách–người dẫn 2–3 s, phụ đề ô tối nhỏ giữa-thấp, logo góc, chip
      "HAVE A SIP" + lịch phát sóng ở 0–3 s, thẻ cuối 5 s "Nghe bản full / audio tại…".
-   - *Clip lan truyền* (Sao Việt 24H, BS Phúc, Phạm Thành Long, Coinres…): tít to, phụ đề TỪNG 1–3 CHỮ in hoa từ khoá vàng,
+   - *Clip lan truyền* (Sao Việt 24H, bác sĩ Phúc, Phạm Thành Long, Coinres…): tít to, phụ đề TỪNG 1–3 CHỮ in hoa từ khoá vàng,
      ảnh tư liệu, cắt 1,2–2,8 s.
 2. **Tít cố định suốt clip** ở dải trên hoặc dưới, 2–3 dòng in hoa: 5/20 (Pháp Hoà, Dat Bike, Vũ Linh, Audio Triết Lý, Shark
    Tank). Người lướt vào giữa clip vẫn biết clip nói gì.
 3. **Tít = tiền cược / nghịch lý / câu hỏi về người nổi tiếng**: "án tử", "mất hết?", "giấu việc làm content", "vợ chồng là khổ
    đau", "không cho thuốc men", "3 năm sau khi bị chê".
 4. **Khung 0 dựng như ảnh bìa** (H13): chân dung + 3 dòng chữ cực to ở khung đầu thì Shorts lấy làm ảnh bìa, rồi vào ngay lời.
-5. **Cảnh phản ứng**: khán giả cười (Lê Thẩm Dương, Phạm Thành Long, BS Tùng), người dẫn nghe (Have A Sip), cận mặt phản ứng (Người
+5. **Cảnh phản ứng**: khán giả cười (Lê Thẩm Dương, Phạm Thành Long, bác sĩ Tùng), người dẫn nghe (Have A Sip), cận mặt phản ứng (Người
    Ấy Là Ai) — gần như mọi clip có người thứ hai đều cắt sang họ.
-6. **Không có người thì tiếng + B-roll minh hoạ đúng lời đổi mỗi 1,2 s** (H4, 1,65 Tr) hoặc audiogram tĩnh tít to (H19).
-7. **Nội dung thắng hình thức**: 4/20 gần như không dựng (hội thảo quay ngang, không phụ đề, 1 cảnh liền) vẫn 0,5–4 Tr.
+6. **Không có người thì tiếng + B-roll minh hoạ đúng lời đổi mỗi 1,2 s** (H4, 1,65 triệu) hoặc audiogram tĩnh tít to (H19).
+7. **Nội dung thắng hình thức**: 4/20 gần như không dựng (hội thảo quay ngang, không phụ đề, 1 cảnh liền) vẫn 0,5–4 triệu.
 8. **Độ dài**: 13/20 ở 40–60 s; 4/20 dài 94–162 s (hội thảo hài, hướng dẫn danh sách, audiogram triết lý) — danh sách/câu chuyện giữ người.
 9. **Ảnh đời thật đúng lúc nhắc** (H17 ảnh mẹ con, H10 ảnh đời tư) tăng cảm xúc.
 10. **Kết = dẫn về bản đầy đủ**: Have A Sip thẻ trắng 5 s "Nghe bản full tại"; Nguyễn Hữu Trí "Đón xem tập 2 vào thứ 4, 27/12".
@@ -63,7 +63,7 @@ Ghi chép đầy đủ từng clip: mục 4.
   áp sang highlight).
 - **HL-4 Highlight podcast đồ hoạ dày hình hơn**: đổi biểu tượng/cảnh minh hoạ theo từng cụm lời khoảng 1,5–2,5 s (H4) thay vì 3–4 cảnh/clip.
 - **HL-5 Thẻ cuối có nhãn ngắn "Xem bản đầy đủ"** cạnh tên tập (Have A Sip, Nguyễn Hữu Trí) — hiện luật cấm chữ tự viết ở thẻ cuối.
-- **HL-6 Cho phép 60–120 s** khi clip là danh sách đếm (ít nhất 5 ý) hoặc hướng dẫn từng bước (H15, BS Tùng 94–111 s).
+- **HL-6 Cho phép 60–120 s** khi clip là danh sách đếm (ít nhất 5 ý) hoặc hướng dẫn từng bước (H15, bác sĩ Tùng 94–111 s).
 
 ## 4. Ghi chép từng clip
 H1 kgKzOQxrqo8 Have A Sip GS Phan Văn Trường "Chọn văn minh hay hạnh phúc?" 1,7Tr · 44s · 2,8s/cảnh (15 cắt) · mở: câu khiêu khích "Một thằng Mỹ bảo nước các anh nghèo quá" phụ đề ô tối nhỏ giữa-thấp + chip HAVE A SIP + lịch phát sóng · cắt sang mặt người dẫn nghe · logo Vietcetera Podcast góc trên phải · kết: câu mệnh lệnh "Hãy chọn tiêu chuẩn nước hạnh phúc" rồi tới thẻ cuối: ảnh khách + tít to xanh lá "CHỌN VĂN MINH HAY CHỌN HẠNH PHÚC? / GS. PHAN VĂN TRƯỜNG" (tít = câu hỏi chủ đề, viết lại).

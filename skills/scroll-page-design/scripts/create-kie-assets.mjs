@@ -10,7 +10,7 @@
  *          seedream/5-pro-text-to-image (or -image-to-image with --ref).
  *          Photoreal by default. Stills are cheap; generate, look, reroll.
  *
- *   shot   <prompt> <in.png> <ra.mp4> [--tail b.png] [--dur 5]
+ *   shot   <prompt> <in.png> <ra.mp4> [--tail b.png] [--duration 5]
  *          kling/v2-1-pro image-to-video. --tail pins the LAST frame, which is
  *          the whole trick behind a seamless chain: leg N's tail is leg N+1's
  *          head, so the cut between them is frame-identical and invisible.
@@ -168,9 +168,9 @@ try {
   } else if (cmd === "shot") {
     const [prompt, head, out] = rest;
     if (!prompt || !head || !out) {
-      throw new Error('usage: create-kie-assets.mjs shot "<prompt>" <head.png> <ra.mp4> [--tail b.png] [--dur 5]');
+      throw new Error('usage: create-kie-assets.mjs shot "<prompt>" <head.png> <ra.mp4> [--tail b.png] [--duration 5]');
     }
-    const dur = flag(rest, "--dur", "5");
+    const dur = flag(rest, "--duration", "5");
     const tail = flag(rest, "--tail");
     const input = {
       prompt,
@@ -192,7 +192,7 @@ try {
 
   node create-kie-assets.mjs probe
   node create-kie-assets.mjs still "<prompt>" <out.png> [--ar 16:9] [--ref ref.png]
-  node create-kie-assets.mjs shot  "<prompt>" <head.png> <ra.mp4> [--tail tail.png] [--dur 5]
+  node create-kie-assets.mjs shot  "<prompt>" <head.png> <ra.mp4> [--tail tail.png] [--duration 5]
 `);
     process.exit(1);
   }

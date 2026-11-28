@@ -12,26 +12,26 @@ video); với video dài Claude xem kỹ 60 s đầu + ảnh thumbnail. Ngoài 2
 
 | # | Kênh — video | Lượt xem | Dài | Nhịp (30–75 s đầu) | Ghi nhanh |
 |---|---|---|---|---|---|
-| T1 | Dr. Wynn Tran — "#125. Uống dầu cá lợi và hại thế nào?" | 3,4 Tr | 14 ph | 1 cảnh liền | Phòng khám = uy tín |
-| T2 | Phạm Thành Long — "Bí mật con đường làm giàu từ hai bàn tay trắng" | 2,3 Tr | 22 ph | 3,3 s | Hội thảo, khán giả |
-| T3 | Vương Phạm — "Lên tiếng chính thức về chuyện lùm xùm" | 6,6 Tr | 36 ph | 1 cảnh | Webcam phòng ngủ |
-| T4 | Huỳnh Duy Khương — "5 thói quen NGUY HIỂM hủy hoại bộ não" | 823 N | 26 ph | 6 s | 2 góc máy + thẻ chữ |
-| T5 | Huỳnh Duy Khương — "1 cách nhận biết ai đang nói dối bạn" (ngắn) | 576 N | 38 s | 1 cảnh | Thẻ tít 0–2 s |
-| T6 | Bác sĩ Tùng — "Phận nữ 12 bến nước" (ngắn) | 1,7 Tr | 94 s | 2,9 s | Jump cut + khán giả cười |
-| T7 | Vương Phạm — "Kiếm $ từ nghề gì?" (ngắn) | 4 Tr | 59 s | 8,5 s | Phụ đề nhịp chữ |
-| T8 | BS Tùng Sỏi Thận — "Thận ứ nước mất chức năng" (ngắn) | 1 Tr | 11 s | 1 cảnh | Khám thật |
-| T9 | Phạm Thành Long — "Cách để trở nên giàu có" (ngắn) | 272 N | 49 s | 1,8 s | Chữ nhịp 2 màu |
-| T10 | Tuấn Thầy Thuốc — "3 bước đưa máu lên não" | 1,2 Tr | 22 ph | 1 cảnh | Studio y khoa |
-| T11 | Trinh Pham — "10 mẹo trong ngày ấy" | 3,6 Tr | 10 ph | 2,3 s | Teaser + thẻ chương |
-| T12 | Bác sĩ Tùng — "10 thói quen vàng giúp trường thọ" (ngắn) | 347 N | 111 s | ít cắt | Nhãn số từng ý |
-| T13 | Tuấn Thầy Thuốc — "5 bộ phận có thể khám tại nhà" (ngắn) | 299 N | 12 s | tĩnh | Infographic để lưu |
-| T14 | Thai Pham — "Cách làm giàu duy nhất bạn nên biết" (ngắn) | 142 N | 58 s | 1 cảnh | Thẻ tít 0–2 s |
-| T15 | Huỳnh Duy Khương — "4 lý do lời nói kém thu hút" (ngắn) | 310 N | 56 s | 1 cảnh | Chữ to màu theo nghĩa |
-| T16 | Nguyễn Hữu Trí — "Tuyệt chiêu GIAO TIẾP khi không biết nói gì!!!" | 1,6 Tr | 25 ph | ít cắt | Lesson #9 |
-| T17 | Nguyễn Hữu Trí — "TRÌ HOÃN không phải vì bạn lười, mà là vì…" | 1,4 Tr | 24 ph | 6 s | Meme chèn |
-| T18 | Thai Pham — "Ôm nhiều BĐS gồng đến bao giờ?" (ngắn) | 116 N | 59 s | 1 cảnh | Tít câu hỏi |
-| T19 | Changmakeup — "[SWATCH + REVIEW] Maybelline…" | 3,3 Tr | 10 ph | ít cắt | Cận sản phẩm |
-| T20 | Hana Giang Anh — "Giảm mỡ bụng dưới hiệu quả | Workout #78" | 7,9 Tr | 8 ph | 6 s | Tập theo |
+| T1 | Dr. Wynn Tran — "#125. Uống dầu cá lợi và hại thế nào?" | 3,4 triệu | 14 phút | 1 cảnh liền | Phòng khám = uy tín |
+| T2 | Phạm Thành Long — "Bí mật con đường làm giàu từ hai bàn tay trắng" | 2,3 triệu | 22 phút | 3,3 s | Hội thảo, khán giả |
+| T3 | Vương Phạm — "Lên tiếng chính thức về chuyện lùm xùm" | 6,6 triệu | 36 phút | 1 cảnh | Webcam phòng ngủ |
+| T4 | Huỳnh Duy Khương — "5 thói quen NGUY HIỂM hủy hoại bộ não" | 823 nghìn | 26 phút | 6 s | 2 góc máy + thẻ chữ |
+| T5 | Huỳnh Duy Khương — "1 cách nhận biết ai đang nói dối bạn" (ngắn) | 576 nghìn | 38 s | 1 cảnh | Thẻ tít 0–2 s |
+| T6 | Bác sĩ Tùng — "Phận nữ 12 bến nước" (ngắn) | 1,7 triệu | 94 s | 2,9 s | Jump cut + khán giả cười |
+| T7 | Vương Phạm — "Kiếm $ từ nghề gì?" (ngắn) | 4 triệu | 59 s | 8,5 s | Phụ đề nhịp chữ |
+| T8 | bác sĩ Tùng Sỏi Thận — "Thận ứ nước mất chức năng" (ngắn) | 1 triệu | 11 s | 1 cảnh | Khám thật |
+| T9 | Phạm Thành Long — "Cách để trở nên giàu có" (ngắn) | 272 nghìn | 49 s | 1,8 s | Chữ nhịp 2 màu |
+| T10 | Tuấn Thầy Thuốc — "3 bước đưa máu lên não" | 1,2 triệu | 22 phút | 1 cảnh | Studio y khoa |
+| T11 | Trinh Pham — "10 mẹo trong ngày ấy" | 3,6 triệu | 10 phút | 2,3 s | Teaser + thẻ chương |
+| T12 | Bác sĩ Tùng — "10 thói quen vàng giúp trường thọ" (ngắn) | 347 nghìn | 111 s | ít cắt | Nhãn số từng ý |
+| T13 | Tuấn Thầy Thuốc — "5 bộ phận có thể khám tại nhà" (ngắn) | 299 nghìn | 12 s | tĩnh | Infographic để lưu |
+| T14 | Thai Pham — "Cách làm giàu duy nhất bạn nên biết" (ngắn) | 142 nghìn | 58 s | 1 cảnh | Thẻ tít 0–2 s |
+| T15 | Huỳnh Duy Khương — "4 lý do lời nói kém thu hút" (ngắn) | 310 nghìn | 56 s | 1 cảnh | Chữ to màu theo nghĩa |
+| T16 | Nguyễn Hữu Trí — "Tuyệt chiêu GIAO TIẾP khi không biết nói gì!!!" | 1,6 triệu | 25 phút | ít cắt | Lesson #9 |
+| T17 | Nguyễn Hữu Trí — "TRÌ HOÃN không phải vì bạn lười, mà là vì…" | 1,4 triệu | 24 phút | 6 s | Meme chèn |
+| T18 | Thai Pham — "Ôm nhiều BĐS gồng đến bao giờ?" (ngắn) | 116 nghìn | 59 s | 1 cảnh | Tít câu hỏi |
+| T19 | Changmakeup — "[SWATCH + REVIEW] Maybelline…" | 3,3 triệu | 10 phút | ít cắt | Cận sản phẩm |
+| T20 | Hana Giang Anh — "Giảm mỡ bụng dưới hiệu quả | Workout #78" | 7,9 triệu | 8 phút | 6 s | Tập theo |
 
 ## 2. Quy tắc rút ra
 

@@ -9,7 +9,7 @@ description: "Hình mẫu mục lớn 6 — tài chính: kênh kiến thức gia
 ## 6.1 Kênh kiến thức giao dịch hàng hoá 🟡
 | Hình mẫu | Bằng chứng (đo 20/11/2026) | Học được | Đã dùng |
 |---|---|---|---|
-| Huy Luong (VN) | 68,7 N theo dõi · trung vị 21,5 N / 2 N; "6 điều khi thu nhập 20–50 triệu" 59 N | dạy tài chính bằng con số, tình huống cụ thể | `../../skills/video-production/layout-design/solved-cases.md` |
+| Huy Luong (Việt Nam) | 68,7 nghìn theo dõi · trung vị 21,5 nghìn / 2 nghìn; "6 điều khi thu nhập 20–50 triệu" 59 nghìn | dạy tài chính bằng con số, tình huống cụ thể | `../../skills/video-production/layout-design/solved-cases.md` |
 Chưa đủ 5 mẫu; chưa có mẫu riêng về giao dịch hàng hoá tại Việt Nam.
 
 ## 6.2 Hợp tác môi giới, mở tài khoản hợp pháp ⬜

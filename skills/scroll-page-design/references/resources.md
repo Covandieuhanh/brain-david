@@ -10,7 +10,7 @@ Generation through kie.ai, then encoding for scrubbing. All of it via
 ```bash
 node <skill>/scripts/create-kie-assets.mjs probe                     # credit check first
 node <skill>/scripts/create-kie-assets.mjs still "<prompt>" out/01.png --ar 16:9 [--ref brand.png]
-node <skill>/scripts/create-kie-assets.mjs shot  "<move>"   out/01.png out/01.mp4 --dur 5 [--tail end.png]
+node <skill>/scripts/create-kie-assets.mjs shot  "<move>"   out/01.png out/01.mp4 --duration 5 [--tail end.png]
 bash  <skill>/scripts/video-encoding.sh out/01.mp4 assets/01.mp4
 bash  <skill>/scripts/video-encoding.sh out/01.mp4 assets/01-m.mp4 mobile
 ```
@@ -189,7 +189,7 @@ head, so the joint is frame-identical:
 
 ```bash
 ffmpeg -y -sseof -0.05 -i leg1.mp4 -frames:v 1 -q:v 2 seam1.png
-node create-kie-assets.mjs shot "<move>" seam1.png leg2.mp4 --dur 5
+node create-kie-assets.mjs shot "<move>" seam1.png leg2.mp4 --duration 5
 ```
 
 Extract the seam frame from the **encoded** clip, not the source: re-encoding

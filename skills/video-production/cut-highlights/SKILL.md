@@ -222,7 +222,7 @@ $SKILL/assets/music/               # soi-*.mp3 · lang-*.mp3 — kho nhạc kên
 5. Phụ đề cụm khoảng 5–8 chữ (tối đa theo hồ sơ `phu_de.ngan_max_chu`) không chồng chữ motion graphic; không thẻ cuối; clip dọc không thanh thời gian.
 6. Nhạc từ kho kênh, thấp hơn giọng khoảng 23 dB.
 7. Có posting.md (lịch đăng, mốc bìa, mô tả, bình luận ghim) và metrics.md; David không phải sửa lại vì trái luật đã chốt.
-8. David chốt cả tập thì clip cuối vào `~/Movies/ready-to-post/<tập>/highlight/` và chạy `ready-to-post.sh send <tập>`, rồi dọn file tạm ngay bằng `clean-episode.py --xoa` rồi `save-to-drive.sh` lên Drive (khối 17), không hỏi lại; chỉ hỏi phần ⏸ đang làm chưa xong.
+8. David chốt cả tập thì clip cuối vào `~/Movies/ready-to-post/<tập>/highlight/` và chạy `ready-to-post.sh send <tập>`, rồi dọn file tạm ngay bằng `clean-episode.py --delete` rồi `save-to-drive.sh` lên Drive (khối 17), không hỏi lại; chỉ hỏi phần ⏸ đang làm chưa xong.
 
 ## Tài liệu kèm (chỉ đọc khi bước cần, cân nhắc đổi luật hoặc gỡ lỗi)
 - `references/changelog.md` — quyết định theo ngày kèm lý do.
