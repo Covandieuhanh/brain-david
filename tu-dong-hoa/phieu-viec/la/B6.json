@@ -33,7 +33,7 @@
    "ten": "Tạo dự án mới từ video gốc, kiểm chiều hiển thị",
    "lenh": "zsh {SKILL}/scripts/tao-du-an.sh \"<video gốc>\" \"<video mẫu hoặc rỗng>\" <tên-ngắn>",
    "bang_chung": [
-    "kiem-tra/nguon.json"
+    "chuyen-dong/src/ho-so.json"
    ],
    "kiem": [
     "python3 -I {SKILL}/scripts/kiem-nguon.py {P}"

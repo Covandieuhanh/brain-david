@@ -37,6 +37,7 @@ Không có Đ1 (đây là cách làm của mọi lá). Đ2, Đ3 giữ nguyên th
 - `python3 -I tu-dong-hoa/phieu-viec/test_phieu_viec.py` và `python3 -I ky-nang/san-xuat-video/dung-video-theo-phong-cach/tests/test_nang_khung.py` đạt.
 - Việc vừa làm có `kiem-tra/phieu-dat.json` mới hơn mọi bằng chứng, các bước sau khi đạt đã đánh dấu.
 - Video giao qua `cho-dang.sh gui` không bị cổng giao chặn.
+- Thử một AI khác có đi theo phiếu không (không nhắc phiếu trong lời giao): `zsh tu-dong-hoa/phieu-viec/thu-codex.sh <dự án có phiếu> [bước dừng]`; đạt khi phiếu tiến tới bước dừng, không có bước hết hiệu lực.
 
 ## Lỗi hay gặp
 

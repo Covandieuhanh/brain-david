@@ -192,6 +192,9 @@ def ke_hoach(base, dur):
             if g['tu'] < t1 - 0.05 and g['den'] > t0 + 0.05:
                 d.update(muc=int(g['muc']), chu_the=g.get('chu_the', d['chu_the']), ly_do='ghi đè: ' + g.get('ly_do', ''))
         doan.append(d)
+    for a_, b_ in zip(doan, doan[1:]):   # lệch không quá 30 px với đoạn trước (cùng chủ thể, không ghi đè): giữ mức cũ, đỡ nhảy khung
+        if b_['chu_the'] == a_['chu_the'] and abs(b_['muc'] - a_['muc']) <= 30 and not b_['ly_do'].startswith('ghi đè'):
+            b_['muc'] = a_['muc']
     gop = []
     for d in doan:   # gộp đoạn liền nhau cùng mức và cùng chủ thể
         if gop and gop[-1]['muc'] == d['muc'] and gop[-1]['chu_the'] == d['chu_the']:
