@@ -96,7 +96,7 @@ case "$CHE_DO" in
     keo gc bo-nao-david
     [ $CO_RIENG = 1 ] && keo gr bo-nao-david-mac
     if [ -f "$REPO/automation/work-log/install.py" ]; then
-      python3 -I "$REPO/automation/work-log/install.py" claude-code --da-cai-bo-nao ||
+      python3 -I "$REPO/automation/work-log/install.py" claude-code --if-brain-installed ||
         echo "⚠ Chưa cài được nhật ký phiên Claude Code."
     fi
     rm -f "$XUNG_DOT"; kiem_loi_tat; echo "Đã kéo bản mới nhất từ GitHub." ;;
@@ -113,7 +113,7 @@ case "$CHE_DO" in
     VT=$(ls "$REPO/projects/continuous-learning/" 2>/dev/null | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort | tail -1 | cut -c1-10)
     if [ -n "$VT" ] && [ $(( ( $(date +%s) - $(date -d "$VT" +%s 2>/dev/null || date -j -f %Y-%m-%d "$VT" +%s) ) / 86400 )) -gt 7 ]; then echo "⚠ Vòng tuần gần nhất $VT, đã quá 7 ngày: chạy bash automation/continuous-learning/weekly-cycle.sh"; fi
     # Sổ tay riêng (chỉ trên máy, không lên GitHub): kiểm + sinh chỉ mục, không chặn đẩy.
-    [ -d "$HOME/Documents/2-ca-nhan/so-tay" ] && { python3 -I "$REPO/automation/links/check-links.py" --goc "$HOME/Documents/2-ca-nhan/so-tay" || true; }
+    [ -d "$HOME/Documents/2-ca-nhan/so-tay" ] && { python3 -I "$REPO/automation/links/check-links.py" --root "$HOME/Documents/2-ca-nhan/so-tay" || true; }
     gc add -A
     # Chốt chặn: phần riêng không bao giờ lên repo công khai (kể cả khi .git/info/exclude bị mất)
     lot=$(gc diff --cached --name-only --diff-filter=ACMRT | grep -E "^($(printf '%s|' "${RIENG[@]}" | sed 's/|$//; s/\./\\./g'))(/|$)" || true)

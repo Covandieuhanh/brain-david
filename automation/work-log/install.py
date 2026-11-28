@@ -64,8 +64,8 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("ung_dung", choices=ghi.HOOKS)
     cli.add_argument("--config", type=Path)
-    cli.add_argument("--kho", type=Path)
-    cli.add_argument("--da-cai-bo-nao", action="store_true")
+    cli.add_argument("--store", dest='kho', type=Path)
+    cli.add_argument("--if-brain-installed", dest='da_cai_bo_nao', action="store_true")
     options = cli.parse_args()
     if options.ung_dung == "claude-code":
         home = Path(os.environ.get("CLAUDE_CONFIG_DIR", str(Path.home() / ".claude")))

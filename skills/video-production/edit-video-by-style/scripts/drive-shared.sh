@@ -65,7 +65,7 @@ kiem_len_may() {
   for x in "$@"; do [[ $x == /* ]] || bo+=($x); done   # /XF, /XD là cờ robocopy; phần còn lại là tên cần bỏ qua
   local py=$(powershell.exe -NoProfile -Command '(Get-Command python -ErrorAction SilentlyContinue).Source' 2>/dev/null | tr -d '\r')
   [ -n "$py" ] || { echo "✗ KHÔNG KIỂM ĐƯỢC trên mây: máy Windows chưa có Python"; return 3; }
-  "$(wslpath -u "$py")" -I -X utf8 "$(wslpath -w $_DC/drive-upload.py)" "$nguon" "$duoi" --cho ${DRIVE_CHO:-7200} --bo $bo
+  "$(wslpath -u "$py")" -I -X utf8 "$(wslpath -w $_DC/drive-upload.py)" "$nguon" "$duoi" --wait ${DRIVE_CHO:-7200} --exclude $bo
 }
 # tai_ve <đường dẫn dưới "My Drive"> <thư mục máy> [tham số loại trừ ...]
 tai_ve() {

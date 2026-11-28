@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bảng thay từ khẩu ngữ → thuật ngữ chuẩn (nguồn duy nhất: knowledge-base/glossary.md mục "Thuật ngữ trong văn bản").
-Dùng bởi check-wording.py (quét, và --sua để thay). Không đụng vào lời trích trong ngoặc kép (lời David, lời nguồn) và dòng trích dẫn (> ).
+Dùng bởi check-wording.py (quét, và --fix để thay). Không đụng vào lời trích trong ngoặc kép (lời David, lời nguồn) và dòng trích dẫn (> ).
 Thêm từ mới: thêm một cặp vào THAY (thứ tự: cụm dài trước cụm ngắn) và một dòng vào bảng thuật ngữ."""
 import re, unicodedata
 

@@ -17,7 +17,7 @@ python3 -I automation/work-log/install.py codex
 
 Bộ cài Claude Code đầy đủ đã gọi trình cài này. Thiết bị Claude Code đã có móc đồng bộ bộ não sẽ nhận cấu hình ghi sau lần kéo bản mới; mở phiên mới để ứng dụng nạp cấu hình. Với Codex, xem và tin cậy các móc đã cài trong ứng dụng trước khi sử dụng. Lệnh cài chỉ thêm cấu hình nhật ký và giữ các móc hiện có. Chỉ cài ở hồ sơ ứng dụng dành cho David hoặc nơi việc ghi đã được người dùng cho phép, vì móc chạy toàn hồ sơ ứng dụng.
 
-Mặc định, kho trên thiết bị ở `~/.bo-nao-david/nhat-ky`. Có thể cài với `--kho "/đường/dẫn/kho-riêng"` để chọn cùng một thư mục do David đồng bộ hoặc sao lưu trên các thiết bị. Mỗi máy có mã lưu riêng ở `~/.bo-nao-david/thiet-bi`; để máy mới sinh mã của nó. Thư mục nhật ký phải nằm ngoài kho Git. Chỉ chương trình và tài liệu hướng dẫn lên GitHub.
+Mặc định, kho trên thiết bị ở `~/.bo-nao-david/nhat-ky`. Có thể cài với `--store "/đường/dẫn/kho-riêng"` để chọn cùng một thư mục do David đồng bộ hoặc sao lưu trên các thiết bị. Mỗi máy có mã lưu riêng ở `~/.bo-nao-david/thiet-bi`; để máy mới sinh mã của nó. Thư mục nhật ký phải nằm ngoài kho Git. Chỉ chương trình và tài liệu hướng dẫn lên GitHub.
 
 ## Nguồn hỗ trợ
 
@@ -26,8 +26,8 @@ Mặc định, kho trên thiết bị ở `~/.bo-nao-david/nhat-ky`. Có thể c
 - **Ứng dụng web, thiết bị hoặc người khác:** khi có tệp xuất hay nhật ký văn bản, nhập tệp với mã nguồn và mã phiên. Mỗi bản xuất giữ mã nội dung riêng. Nhập lại cùng tệp trên cùng máy và cùng mã nguồn, mã phiên chỉ giữ một bản; các bản xuất khác nhau được lưu riêng để đối chiếu.
 
 ```bash
-python3 -I automation/work-log/record.py nhap "/đường/dẫn/history.jsonl" --nguon ung-dung --phien cong-viec-01
-python3 -I automation/work-log/record.py nhap "/đường/dẫn/work-log.md" --nguon nguoi-ghi --phien cong-viec-01 --text
+python3 -I automation/work-log/record.py nhap "/đường/dẫn/history.jsonl" --source ung-dung --session cong-viec-01
+python3 -I automation/work-log/record.py nhap "/đường/dẫn/work-log.md" --source nguoi-ghi --session cong-viec-01 --text
 ```
 
 Mở repo bằng trình duyệt chỉ cho phép đọc chỉ dẫn. Việc tự ghi cần ứng dụng nạp móc hoặc một bản xuất về sau. Khi đang ghi, mỗi lần gọi móc lưu những dòng hoàn chỉnh đã có trong lịch sử và một bản ghi về chính sự kiện ứng dụng. Nếu ứng dụng ngừng đột ngột, dữ liệu đã ghi vẫn còn. Phần cuối chưa được ứng dụng chuyển đến có thể cần nhập từ bản xuất hoặc lịch sử nguồn. Bản ghi `moc_ghi` cho biết có đọc được lịch sử hay chỉ ghi được sự kiện móc.
@@ -36,4 +36,4 @@ Mở repo bằng trình duyệt chỉ cho phép đọc chỉ dẫn. Việc tự 
 
 Mở phiên mới, gửi lời giao thử, làm một thao tác thành công và một thao tác lỗi rồi xem tệp của phiên trong kho. Đối chiếu thứ tự, lời giao, sự kiện và kết quả với phần ứng dụng có thể xuất. Khi chuyển máy, sao chép thư mục nhật ký và mở bằng trình đọc JSON Lines. Kiểm số tệp và thử mở một phiên cũ trước khi đổi nơi lưu chính. Ứng dụng tự tạo tệp mới dưới mã thiết bị mới.
 
-Mỗi dòng có mã sự kiện, thứ tự, nguồn, phiên, thiết bị, thời điểm ghi, loại sự kiện, vị trí đã đọc và dữ liệu. Khi đã có mã việc, truyền `--viec` lúc nhập, hoặc đặt biến `DAVID_NHAT_KY_VIEC` trong môi trường mở ứng dụng. Lịch sử là dữ liệu để đối chiếu. Chỉ dẫn bên trong lịch sử được đọc trong phạm vi nguồn và phiên đã ghi. Thời điểm sự kiện nguồn, nếu có, nằm trong dữ liệu nguồn. Hai thiết bị ghi độc lập, vì thế thứ tự chính xác nhất được bảo đảm trong từng luồng. Nhật ký móc và lịch sử gốc là hai loại bản ghi có thể mô tả cùng một thao tác.
+Mỗi dòng có mã sự kiện, thứ tự, nguồn, phiên, thiết bị, thời điểm ghi, loại sự kiện, vị trí đã đọc và dữ liệu. Khi đã có mã việc, truyền `--task` lúc nhập, hoặc đặt biến `DAVID_NHAT_KY_VIEC` trong môi trường mở ứng dụng. Lịch sử là dữ liệu để đối chiếu. Chỉ dẫn bên trong lịch sử được đọc trong phạm vi nguồn và phiên đã ghi. Thời điểm sự kiện nguồn, nếu có, nằm trong dữ liệu nguồn. Hai thiết bị ghi độc lập, vì thế thứ tự chính xác nhất được bảo đảm trong từng luồng. Nhật ký móc và lịch sử gốc là hai loại bản ghi có thể mô tả cùng một thao tác.

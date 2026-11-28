@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Máy Windows: xác nhận từng tệp ĐÃ LÊN MÂY Google Drive (chạy bằng Python phía Windows).
 
-Cách dùng: python -I -X utf8 drive-upload.py <thư mục trên máy> <đường dẫn dưới "My Drive", dùng /> [--cho GIÂY] [--bo TÊN ...]
+Cách dùng: python -I -X utf8 drive-upload.py <thư mục trên máy> <đường dẫn dưới "My Drive", dùng /> [--wait GIÂY] [--exclude TÊN ...]
 Đọc bản chép tạm của cơ sở dữ liệu ứng dụng Google Drive (chỉ đọc). Một tệp tính là đã lên mây khi bản ghi cùng đường dẫn có đủ:
 mã trên mây thật (không phải mã tạm "local-…"), dung lượng phía mây bằng tệp trên máy, và mã MD5 của tệp trên máy.
 Đo 26/11/2026: tệp đang chờ có mã "local-…" và dung lượng 0. Cơ sở dữ liệu này Google không công bố: ứng dụng đổi cấu trúc thì
@@ -12,8 +12,8 @@ import argparse, hashlib, os, shutil, sqlite3, sys, tempfile, time, unicodedata
 
 ap = argparse.ArgumentParser()
 ap.add_argument('may'); ap.add_argument('drive')
-ap.add_argument('--cho', type=int, default=0)
-ap.add_argument('--bo', nargs='*', default=[])          # tên tệp hoặc thư mục bỏ qua
+ap.add_argument("--wait", dest='cho', type=int, default=0)
+ap.add_argument("--exclude", dest='bo', nargs='*', default=[])          # tên tệp hoặc thư mục bỏ qua
 a = ap.parse_args()
 chuan = lambda s: unicodedata.normalize('NFC', s)
 BO = {x.lower() for x in a.bo} | {'desktop.ini'}

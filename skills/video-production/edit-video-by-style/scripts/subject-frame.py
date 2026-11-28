@@ -4,7 +4,7 @@ thành một khung bo góc đặt trên nền kênh — mọi rác xung quanh (b
 chạy (captions.jsx `GHI_CHU`), phụ đề và cảnh minh hoạ. Khác "cắt khung rồi phóng" (vẫn còn rác quanh chủ thể).
 
   subject-frame.py <dự án> luoi [giây …]   → checks/frames/luoi.jpg: khung gốc có lưới 10 % (vạch dày ở 50 %) để đọc toạ độ chủ thể
-  subject-frame.py <dự án> apply --thu <giây> → chỉ một khung checks/frames/thu.jpg (soát trước khi dựng ~10 phút)
+  subject-frame.py <dự án> apply --dry-run <giây> → chỉ một khung checks/frames/thu.jpg (soát trước khi dựng ~10 phút)
   subject-frame.py <dự án> apply           → đọc checks/frames.json, dựng lại media/source-video.mp4 (bản trước: source-video-before-reframe.mp4,
                                               mỗi lần apply luôn dựng từ bản này) + ghi motion/src/frames.js (vị trí khung trên hình xuất)
 
@@ -68,9 +68,9 @@ run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=black:s={W}x{H}
 run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=black:s={PW}x{PH}:d=1", "-vf",
      f"format=gray,geq=lum='255*{rr(PW, PH, R)}'", "-frames:v", "1", mask])
 
-THU = "--thu" in sys.argv   # --thu <giây>: chỉ ra checks/frames/thu.jpg một khung để soát vị trí (vài giây), không dựng video
+THU = "--dry-run" in sys.argv   # --dry-run <giây>: chỉ ra checks/frames/thu.jpg một khung để soát vị trí (vài giây), không dựng video
 if THU:
-    t0 = float(sys.argv[sys.argv.index("--thu") + 1]); v0 = [v for v in V if v.get("tu", 0) <= t0][-1]
+    t0 = float(sys.argv[sys.argv.index("--dry-run") + 1]); v0 = [v for v in V if v.get("tu", 0) <= t0][-1]
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.2f}", "-i", src, "-frames:v", "1", f"{CK}/thu-goc.png"])   # tách khung trước: ảnh tĩnh ghép ảnh tĩnh
     run(["ffmpeg", "-v", "error", "-y", "-i", bg, "-i", mask, "-i", f"{CK}/thu-goc.png", "-filter_complex",
          f"[2:v]crop={cw}:{ch}:{v0['x']}:{v0['y']},scale={PW}:{PH}:flags=lanczos,format=yuva420p[c];[1:v]format=gray[m];[c][m]alphamerge[p];"

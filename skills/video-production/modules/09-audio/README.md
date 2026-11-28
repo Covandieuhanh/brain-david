@@ -31,7 +31,7 @@ Mức âm lượng nằm ở nguồn duy nhất: hồ sơ chung `nhac`.
 - **Cả bài:** −14 LUFS, sai số 0,5 LU (`nhac.do_to_cuoi_LUFS`), đỉnh −1,5 dB.
 - **Giọng thu nhỏ thì được kéo lên, nhạc lớn thì được hạ xuống:** mức nhạc được tính theo độ lớn giọng đo được của từng video, rồi cả bài được đưa về chuẩn,
   nên giọng nhỏ hay lớn đều ra cùng một mức.
-- `scripts/normalize-loudness.py <video>` tự chạy ở cuối mỗi lần xuất; thêm `--chi-do` để chỉ đo.
+- `scripts/normalize-loudness.py <video>` tự chạy ở cuối mỗi lần xuất; thêm `--measure-only` để chỉ đo.
 - **Kiểm bản cuối:** cả bài −14 LUFS ±0,5, đỉnh tối đa −1,5 dB, tiếng rè (highpass 12 kHz) **so với giọng** tăng tối đa 1 dB, nhạc lúc nói thấp
   hơn giọng 22–24 LU (khối 17). Không so sánh âm lượng thô với nguồn: giọng nhỏ được kéo lên −14 LUFS nên có chênh lệch là đúng.
 

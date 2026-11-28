@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""TÍN HIỆU TỰ HỌC TỪ AI KHÁC (không gọi AI, không tốn token): other-ai-signals.py [--tat-ca]
+"""TÍN HIỆU TỰ HỌC TỪ AI KHÁC (không gọi AI, không tốn token): other-ai-signals.py [--all]
 Bộ não phải học được từ mọi AI David dùng, không chỉ Claude: lời David sửa trong phiên Codex trước đây không bao giờ quay về
 bộ não. Script đọc phiên Codex (~/.codex/sessions/**/*.jsonl, hoặc thư mục ở biến CODEX_SESSIONS) chưa đọc, rồi ghi tín hiệu
 CÙNG ĐỊNH DẠNG với record-signals.py (thêm khoá "ai") vào ~/.claude/hoc-lien-tuc/tin-hieu.jsonl để vòng nhìn lại tuần gom chung.
 AI khác chưa có trình đọc riêng: xuất lịch sử trò chuyện rồi nhập bằng automation/work-log/ (lá A10, README phiếu việc).
-Đã đọc phiên nào ghi ở ~/.claude/hoc-lien-tuc/da-doc-ai-khac.txt; --tat-ca đọc lại từ đầu."""
+Đã đọc phiên nào ghi ở ~/.claude/hoc-lien-tuc/da-doc-ai-khac.txt; --all đọc lại từ đầu."""
 import glob, importlib.util, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,7 +42,7 @@ def doc_codex(f):
 
 
 def main():
-    da = set() if '--tat-ca' in sys.argv or not os.path.exists(DA) else set(open(DA, encoding='utf-8').read().split())
+    da = set() if '--all' in sys.argv or not os.path.exists(DA) else set(open(DA, encoding='utf-8').read().split())
     moi = 0
     os.makedirs(os.path.dirname(gth.RA), exist_ok=True)
     for f in sorted(glob.glob(os.path.join(NGUON, '**/*.jsonl'), recursive=True)):

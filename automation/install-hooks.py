@@ -6,7 +6,7 @@
 - PreToolUse: cổng duyệt việc rủi ro cho phiên việc toàn quyền (automation/notebook-bot/approval-gate.py)
 - SessionEnd (thứ hai): ghi tín hiệu tự học (automation/continuous-learning/record-signals.py)
 - PermissionRequest: duyệt từ xa qua Telegram khi David vắng (automation/notebook-bot/remote-approval.py)
-Chạy lại nhiều lần không bị trùng. Dùng: python3 -I automation/install-hooks.py <đường dẫn repo> [--chi-video]"""
+Chạy lại nhiều lần không bị trùng. Dùng: python3 -I automation/install-hooks.py <đường dẫn repo> [--video-only]"""
 import json, os, subprocess, sys
 repo = os.path.abspath(sys.argv[1])
 p = os.path.expanduser("~/.claude/settings.json")
@@ -21,9 +21,9 @@ can = {
     # Đầu mỗi lượt: luật phiếu việc + phiếu đang mở chưa đạt (lá A10; cùng hook với Codex)
     "UserPromptSubmit#ticket-reminder": (f'python3 -I "{repo}/automation/work-ticket/ticket-reminder.py"', '/automation/work-ticket/ticket-reminder.py"'),
 }
-# Máy chỉ dựng video (--chi-video: Windows/WSL2, Mac khác; David 20/11/2026): chỉ đồng bộ + tự học, bỏ hook Telegram
+# Máy chỉ dựng video (--video-only: Windows/WSL2, Mac khác; David 20/11/2026): chỉ đồng bộ + tự học, bỏ hook Telegram
 # (bot, lịch tự chạy chỉ ở Mac chính).
-CHI_VIDEO = "--chi-video" in sys.argv
+CHI_VIDEO = "--video-only" in sys.argv
 if not CHI_VIDEO:
     # Duyệt từ xa qua Telegram (bot Sổ nhớ): David vắng thì yêu cầu duyệt và câu hỏi chuyển lên Telegram, chờ tối đa 30 phút.
     can["PermissionRequest"] = (f'python3 -I "{repo}/automation/notebook-bot/remote-approval.py"', '/automation/notebook-bot/remote-approval.py"')
@@ -69,4 +69,4 @@ if os.path.isdir(cty):
 json.dump(cfg, open(p, "w"), ensure_ascii=False, indent=2)
 
 subprocess.run([sys.executable, "-I", os.path.join(repo, "automation", "work-log", "install.py"),
-                "claude-code", "--config", p, "--da-cai-bo-nao"], check=True)
+                "claude-code", "--config", p, "--if-brain-installed"], check=True)

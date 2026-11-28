@@ -196,10 +196,10 @@ def main():
     hook.add_argument("source", choices=HOOKS)
     ingest = commands.add_parser("nhap")
     ingest.add_argument("file", type=Path)
-    ingest.add_argument("--nguon", required=True)
-    ingest.add_argument("--phien", required=True)
+    ingest.add_argument("--source", dest='nguon', required=True)
+    ingest.add_argument("--session", dest='phien', required=True)
     ingest.add_argument("--text", action="store_true")
-    ingest.add_argument("--viec")
+    ingest.add_argument("--task", dest='viec')
     options = cli.parse_args()
     if options.action == "hook":
         payload = json.load(sys.stdin)

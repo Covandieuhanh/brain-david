@@ -28,8 +28,8 @@ python3 -I $SKILL/scripts/captions.py "$P"          # checks/source/word-timesta
   cuối video) thì đối chiếu `checks/cleanup/transcript.srt` (lần chạy khác) và `loudness.txt` rồi thêm thủ công.
 - **Khớp tiếng, không chỉ đúng chữ** (phụ đề đúng chữ vẫn có thể lệch hàng chục giây ở chỗ lời người kia chen vào không có phụ đề,
   và chỉ lộ ra sau render): trước render đầy đủ chạy
-  `python3 -I $SKILL/scripts/check-caption-sync.py <video> <captions.json> [--tu --den] [--sua <ra.json>]` (≈ 45 s mỗi phút video, chạy nền).
-  Lệch > 3 s = P0, sửa bằng `--sua` (chỉ thay dòng lệch lớn); lệch 1,5–3 s dồn một chỗ thì nghe lại. Cắt bản theo hướng / clip từ phụ đề
+  `python3 -I $SKILL/scripts/check-caption-sync.py <video> <captions.json> [--from --to] [--fix <ra.json>]` (≈ 45 s mỗi phút video, chạy nền).
+  Lệch > 3 s = P0, sửa bằng `--fix` (chỉ thay dòng lệch lớn); lệch 1,5–3 s dồn một chỗ thì nghe lại. Cắt bản theo hướng / clip từ phụ đề
   bản dài: chép lời lại chính đoạn ghép (không nhạc) rồi canh mốc theo đó.
 - **Chỗ ngắt dòng**: không tách đôi từ ghép ("chia | sẻ", "giải | trình"); ngắt trước từ nối (thì, là, nhưng, mà…).
 Lớp motion graphic có chữ đang hiện thì phụ đề ẩn đúng khoảng đó (captions.jsx `LOP`, show.jsx `nhuong`). Highlight: `highlight-cut-list.py` chia dòng bằng quy hoạch động — ngắt ở hết câu / dấu phẩy / trước từ nối, không ngắt sau "rất, của, là, những…".

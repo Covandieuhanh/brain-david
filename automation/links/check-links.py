@@ -8,7 +8,7 @@
 
 Hai kho:
   - bộ não (mặc định): chỉ mục knowledge-base/index-catalog.md, bản đồ ở maps/.
-  - kho khác (--goc <thư mục>, ví dụ sổ tay riêng chỉ trên máy): chỉ mục index-catalog.md và bản đồ maps.md ở gốc kho.
+  - kho khác (--root <thư mục>, ví dụ sổ tay riêng chỉ trên máy): chỉ mục index-catalog.md và bản đồ maps.md ở gốc kho.
 
 Mô tả một file lấy theo thứ tự: khối `description:` đầu file → bảng MIEN_MO_TA (chỉ bộ não) → chữ sau " — " ở dòng
 bản đồ nối tới file đó (hoặc tới thư mục chứa nó) → tiêu đề đầu tiên (tính là thiếu mô tả).
@@ -20,7 +20,7 @@ Link tới ghi nhớ riêng máy (device-*, không lên GitHub) thiếu thì b�
 
 Dùng:
   python3 automation/links/check-links.py                      kiểm bộ não + sinh chỉ mục
-  python3 automation/links/check-links.py --goc ~/Documents/2-ca-nhan/so-tay
+  python3 automation/links/check-links.py --root ~/Documents/2-ca-nhan/so-tay
   thêm --details để liệt kê từng file mồ côi / thiếu mô tả
 """
 import os, re, sys, glob
@@ -50,8 +50,8 @@ CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
 
 
 def cau_hinh():
-    if "--goc" in sys.argv:
-        goc = os.path.abspath(os.path.expanduser(sys.argv[sys.argv.index("--goc") + 1]))
+    if "--root" in sys.argv:
+        goc = os.path.abspath(os.path.expanduser(sys.argv[sys.argv.index("--root") + 1]))
         la_nao = goc == NAO
     else:
         goc, la_nao = NAO, True

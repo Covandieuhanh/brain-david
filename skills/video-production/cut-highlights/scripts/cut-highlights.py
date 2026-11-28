@@ -15,7 +15,7 @@
 #   - mã hoá phần cứng theo máy — ma_hoa_h264() (libx264 chậm ~10×)
 # Ra cat/<id>.mp4 (khung như nguồn) + cat/<id>-map.json (mốc clip ↔ mốc nguồn) + bảng ở cat/<id>.md.
 # Tự kiểm: chép lời lại bản cắt (whisper.cpp) → so với "text" đã chọn; chữ thừa (tràn từ câu bên cạnh) / chữ thiếu (bị cụt)
-# in ra và ghi cuối cat/<id>.md. Bỏ kiểm bằng --khong-kiem.
+# in ra và ghi cuối cat/<id>.md. Bỏ kiểm bằng --no-check.
 import difflib, json, os, re, subprocess, sys
 import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.realpath(__file__)), '../../edit-video-by-style/scripts'))
 from _shared import ma_hoa_h264   # bộ mã hoá theo máy (Mac / NVIDIA / CPU)
@@ -31,7 +31,7 @@ _spec = _iu.spec_from_file_location("pauses", os.path.join(os.path.dirname(os.pa
 pauses = _iu.module_from_spec(_spec); _spec.loader.exec_module(pauses)
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 P = os.path.expanduser(args[0]); only = args[1] if len(args) > 1 else None
-CHECK = "--khong-kiem" not in sys.argv
+CHECK = "--no-check" not in sys.argv
 MODEL = os.path.expanduser("~/whisper-models/ggml-large-v3-turbo.bin")
 norm = lambda s: re.sub(r"[^\w\s]", " ", s.lower()).split()
 

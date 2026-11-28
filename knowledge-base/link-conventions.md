@@ -40,5 +40,5 @@ Kiến thức đáng giữ từ trao đổi với David (kể cả phần Claude
 ## Công cụ kiểm tra
 
 - `python3 automation/links/check-links.py`: báo liên kết gãy, file mồ côi, file thiếu mô tả; sinh lại `index-catalog.md`. Có liên kết gãy thì công cụ trả lỗi.
-- Chạy tự động trong `automation/sync.sh` trước khi push lên GitHub: có liên kết gãy trong bộ não thì không push; sổ tay riêng (`--goc ~/Documents/2-ca-nhan/so-tay`) chỉ kiểm và sinh chỉ mục, không chặn.
+- Chạy tự động trong `automation/sync.sh` trước khi push lên GitHub: có liên kết gãy trong bộ não thì không push; sổ tay riêng (`--root ~/Documents/2-ca-nhan/so-tay`) chỉ kiểm và sinh chỉ mục, không chặn.
 - `python3 automation/links/measure-retrieval.py`: đo 10 câu hỏi thử (`test-questions.json`), so sánh cách tìm toàn văn với cách tìm qua chỉ mục. Chạy lại khi kho tăng thêm nhiều để biết lúc nào cần tìm theo nghĩa.

@@ -2,19 +2,19 @@
 """Ghép các đoạn đã chọn từ nhiều video gốc thành MỘT video gốc chung cho bản xem đủ kho hiệu ứng
 (layout-design/README.md mục 4a, quy trình layout-design/effect-library-from-source-videos.md).
 
-  python3 -I combine-effect-library-segments.py <doan.json> <thư mục ra> [--doc] [--transcribe] [--canh-js <scenes.js của dự án>]
+  python3 -I combine-effect-library-segments.py <doan.json> <thư mục ra> [--vertical] [--transcribe] [--scenes-js <scenes.js của dự án>]
 
 doan.json: {"nguon": {"A": "/đường/dẫn/a.mp4", ...},
             "doan": [{"id": "side-card", "nguon": "A", "tu": 70.2, "den": 80.4, "hieu_ung": "side-card", "ghi_chu": "..."}, ...]}
-Ra:  <ra>/source-video.mp4 (khung 1920x1080 hoặc 1080x1920 với --doc, 30 fps, tiếng 48 kHz, nối liền theo thứ tự)
+Ra:  <ra>/source-video.mp4 (khung 1920x1080 hoặc 1080x1920 với --vertical, 30 fps, tiếng 48 kHz, nối liền theo thứ tự)
      <ra>/timestamp-table.json  — mỗi đoạn: mốc bắt đầu / kết thúc trong video ghép + mốc gốc, để đổi mốc lời gốc sang mốc ghép
      <ra>/timestamp-table.md    — bảng mốc đọc được (hiệu ứng · nguồn · mốc gốc · mốc trong video ghép)
      --transcribe: chép lời TỪNG ĐOẠN ngay sau khi cắt (whisper-cli), ghi <ra>/loi/word-timestamps.srt và transcript.srt theo mốc video ghép.
        Đoạn ngắn cho mốc từ đúng; chép một lượt cả video ghép dài làm mốc trôi tới hơn 1 giây (đo 28/11/2026). Mô hình: biến WHISPER_MODEL
        hoặc ~/whisper-models/ggml-large-v3-turbo.bin.
-     --ve-doan <scenes.js>: chỉ ghi ngược cảnh đã sửa tay trong scenes.js (mốc ghép) về doan.json (mốc gốc) theo <ra>/timestamp-table.json — dùng khi
+     --write-back-segments <scenes.js>: chỉ ghi ngược cảnh đã sửa tay trong scenes.js (mốc ghép) về doan.json (mốc gốc) theo <ra>/timestamp-table.json — dùng khi
        đã sửa thẳng scenes.js, để doan.json vẫn là nguồn duy nhất. Không cắt, không ghép lại.
-     --canh-js: thay SCENES và CHAPTERS (mỗi đoạn một chương, tên = hieu_ung) trong scenes.js bằng cảnh đã đổi mốc — doan.json là nguồn
+     --scenes-js: thay SCENES và CHAPTERS (mỗi đoạn một chương, tên = hieu_ung) trong scenes.js bằng cảnh đã đổi mốc — doan.json là nguồn
        duy nhất của cảnh, sửa cảnh thì sửa ở doan.json rồi chạy lại.
 Cắt từng đoạn bằng -ss trước -i (nhanh trên nguồn dài, khối 02), mã hoá lại để điểm nối khớp khung; video xoay (điện thoại) được ffmpeg tự xoay.
 Khung khác tỉ lệ được thu vừa và thêm viền tối, không cắt mất người.
@@ -137,9 +137,9 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     cau_hinh = json.load(open(sys.argv[1], encoding='utf-8'))
-    if '--ve-doan' in sys.argv:
+    if '--write-back-segments' in sys.argv:
         bang = json.load(open(os.path.join(sys.argv[2], 'timestamp-table.json'), encoding='utf-8'))
-        ve_doan(cau_hinh, bang, sys.argv[sys.argv.index('--ve-doan') + 1], sys.argv[1])
+        ve_doan(cau_hinh, bang, sys.argv[sys.argv.index('--write-back-segments') + 1], sys.argv[1])
         return
     # Lá B15 bước 4: đoạn dùng lại cho hiệu ứng khác chỉ khi nội dung thật sự hợp — cảnh báo để người dựng xem lại, không chặn
     ds = cau_hinh['doan']
@@ -149,7 +149,7 @@ def main():
     if chong:
         print('Cảnh báo — đoạn dùng chung lời, kiểm lại nội dung có hợp với từng hiệu ứng không:\n  ' + '\n  '.join(chong), file=sys.stderr)
     ra = sys.argv[2]
-    doc = '--doc' in sys.argv
+    doc = '--vertical' in sys.argv
     W, H = (1080, 1920) if doc else (1920, 1080)
     os.makedirs(ra, exist_ok=True)
     tam = tempfile.mkdtemp(prefix='ghep-kho-')
@@ -199,8 +199,8 @@ def main():
         srt_ghi(os.path.join(ra, 'loi', 'transcript.srt'), loi_cau)
         srt_ghi(os.path.join(ra, 'loi', 'word-timestamps.srt'), loi_tu)
         print(f"Lời từng đoạn: {len(loi_cau)} câu, {len(loi_tu)} từ → {ra}/loi/")
-    if '--canh-js' in sys.argv:
-        cj = sys.argv[sys.argv.index('--canh-js') + 1]
+    if '--scenes-js' in sys.argv:
+        cj = sys.argv[sys.argv.index('--scenes-js') + 1]
         js = open(cj, encoding='utf-8').read()
         chuong = [{'at': b['bat_dau'], 'text': b.get('hieu_ung', b['id'])} for b in bang]
         js = re.sub(r'export const SCENES = \[.*?\n\];', lambda m: 'export const SCENES = ' + json.dumps(canh, ensure_ascii=False, indent=1) + ';', js, count=1, flags=re.S)
@@ -210,7 +210,7 @@ def main():
         if co_loi:
             # chữ trên hình về đúng lúc nói (match-text-to-speech.py), rồi ghi mốc đã khớp ngược về doan.json để doan.json vẫn là nguồn duy nhất
             subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'match-text-to-speech.py'),
-                            cj, os.path.join(ra, 'loi', 'word-timestamps.srt'), '--sua'])
+                            cj, os.path.join(ra, 'loi', 'word-timestamps.srt'), '--fix'])
             ve_doan(cau_hinh, bang, cj, sys.argv[1])
     for p in danh_sach + [noi]:
         os.remove(p)

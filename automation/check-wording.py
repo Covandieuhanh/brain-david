@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Công cụ kiểm tra ngôn từ (knowledge-base/glossary.md mục "Thuật ngữ trong văn bản"), bảng thay ở automation/ngon-tu.py.
   python3 -I automation/check-wording.py          quét cả bộ não, báo từ khẩu ngữ còn sót (cảnh báo, mã 0)
-  python3 -I automation/check-wording.py --sua    thay từ cũ bằng thuật ngữ chuẩn trong mọi file (trừ lời trích, dòng trích dẫn, tài liệu nguồn)
+  python3 -I automation/check-wording.py --fix    thay từ cũ bằng thuật ngữ chuẩn trong mọi file (trừ lời trích, dòng trích dẫn, tài liệu nguồn)
 Quét: .md .txt .json (mọi chuỗi) · .py .sh .mjs .js (chỉ chú thích và thông báo). Bỏ: .git, node_modules, references, reference-sources, bảng thuật ngữ, file này."""
 import os, sys, unicodedata
 R = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(R, 'automation')); import wording as NT
 BO_DIR = ('.git', 'node_modules', 'references', 'reference-sources', 'out', 'dist')
 BO_FILE = ('glossary.md', 'check-wording.py', 'wording.py')
 LOAI = {'.md': 'md', '.txt': 'md', '.json': 'json', '.py': 'code', '.sh': 'code', '.mjs': 'code', '.js': 'code'}
-sua = '--sua' in sys.argv
+sua = '--fix' in sys.argv
 ket, da_sua = {}, 0
 for goc, ds, fs in os.walk(R):
     ds[:] = [d for d in ds if d not in BO_DIR]
@@ -30,6 +30,6 @@ for goc, ds, fs in os.walk(R):
 if sua: print(f'Đã thay trong {da_sua} file.')
 if not ket: print('✓ Ngôn từ: không còn từ khẩu ngữ ngoài lời trích.'); sys.exit(0)
 tong = sum(sum(v.values()) for v in ket.values())
-print(f'⚠ Ngôn từ: {tong} chỗ còn từ cũ trong {len(ket)} file (glossary.md mục văn bản; thay bằng --sua hoặc sửa tay nếu nghĩa khác):')
+print(f'⚠ Ngôn từ: {tong} chỗ còn từ cũ trong {len(ket)} file (glossary.md mục văn bản; thay bằng --fix hoặc sửa tay nếu nghĩa khác):')
 for p, n in sorted(ket.items(), key=lambda x: -sum(x[1].values()))[:25]:
     print('  ', p, ' · '.join(f'{k} ×{v}' for k, v in n.items()))

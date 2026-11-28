@@ -34,9 +34,9 @@ David được phép dùng (trên máy và Drive `mac-backup/video/<tập>/1-sou
    dùng lại, đăng ký trong `entry.js`), kiểm cú pháp bằng `esbuild`.
 6. **Ghép nguồn thành một video gốc:** viết `doan.json` (thứ tự theo nhóm của `layout.md`; cảnh của từng đoạn ở khoá `canh`, mốc theo nguồn).
    `doan.json` là nguồn duy nhất của cảnh: sửa cảnh thì sửa ở đây rồi chạy lại, không sửa tay `scenes.js`. Chạy
-   `python3 -I $SKILL/scripts/combine-effect-library-segments.py doan.json <thư mục> --transcribe --canh-js <dự án>/motion/src/scenes.js`
-   (thêm `--doc` cho nhóm chỉ dùng khung dọc). Script cắt và nối đoạn, chép lời **từng đoạn** (mốc từ đúng; chép một lượt cả video ghép dài
-   làm mốc trôi hơn 1 giây), ghi cảnh và chương vào `scenes.js`, chạy `match-text-to-speech.py --sua` để mọi chữ trên hình hiện đúng lúc nói,
+   `python3 -I $SKILL/scripts/combine-effect-library-segments.py doan.json <thư mục> --transcribe --scenes-js <dự án>/motion/src/scenes.js`
+   (thêm `--vertical` cho nhóm chỉ dùng khung dọc). Script cắt và nối đoạn, chép lời **từng đoạn** (mốc từ đúng; chép một lượt cả video ghép dài
+   làm mốc trôi hơn 1 giây), ghi cảnh và chương vào `scenes.js`, chạy `match-text-to-speech.py --fix` để mọi chữ trên hình hiện đúng lúc nói,
    rồi ghi mốc đã khớp ngược về `doan.json`. Ra `source-video.mp4`, `timestamp-table.json`, `timestamp-table.md`, `loi/`.
 7. **Dựng như một video thường:** `create-project.sh <source-video.mp4> "" kho-hieu-ung-<ngày>` → chép `<thư mục>/loi/*.srt` vào
    `checks/source/` (thay bản `analyze-video.sh`) → `captions.py` → `scene-plan.md` (Chẩn đoán đủ dòng) → `face-position.sh` →
@@ -61,7 +61,7 @@ Không có Đ1 (đã có lá). Đ3 khi một hiệu ứng mới đụng màu ch�
 
 ## Lỗi hay gặp
 - Tệp gốc trên Drive có thể đã bị dọn theo luật xoá tệp gốc (`projects/drive-storage.md`) giữa lúc đang chép: chọn nguồn khác có cùng dấu hiệu, ghi vào báo cáo.
-- Video điện thoại có góc xoay: script ghép tự xoay; nguồn dọc trong bản ngang được thu vừa khung, nên đưa hiệu ứng chỉ dọc vào bản `--doc` riêng.
+- Video điện thoại có góc xoay: script ghép tự xoay; nguồn dọc trong bản ngang được thu vừa khung, nên đưa hiệu ứng chỉ dọc vào bản `--vertical` riêng.
 - Kiểu cũ `lower`, `kinetic`, `converge`, `action` chỉ viết cho khung dọc (vị trí cố định 1040–1150 px): trên khung ngang chữ nằm ngoài khung hoặc bộ soát chặn.
   `converge` còn có tiêu đề cố định "TẤT CẢ NHỮNG NGHỀ ĐÃ LÀM" (không phải lời người nói). Bản ngang dùng mẫu riêng tương đương (`DuongMay` thẻ tên, câu đắt;
   `NhanTram` thẻ ý; `bocuc` side-card); `kinetic` đưa vào bản dọc.

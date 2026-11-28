@@ -966,3 +966,66 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | doc-hinh-mau | study-role-models | bước đọc quy trình, tra hình mẫu |
 | thuc-thi | execute | bước thực thi |
 | tu-ra-soat | self-review | bước tự rà soát |
+| bao-dieu-hanh | operations-bot-alert | trạng thái bot: đã báo bot Điều hành |
+| bot-chinh | main-bot | trạng thái bot: bot chính |
+| bu-lan-nay | catch-up-this-run | trạng thái bot: bù tin ở vòng này |
+| cho-bot | bot-waiting | trạng thái bot: tin chờ bot trả lời |
+| cho-chrome | chrome-wait | trạng thái lịch: chờ Chrome |
+| da-go-sau-mat-mang | typed-after-offline | trạng thái bot: đã gõ lại sau khi mất mạng |
+| da-gon | cleaned | trạng thái bot: đã dọn |
+| da-lich-chay | schedule-runs-done | trạng thái lịch: lịch đã chạy |
+| da-mo-dang-nhap | login-opened | trạng thái bot: đã mở trang đăng nhập |
+| da-ngat | disconnected | trạng thái bot: đã ngắt |
+| da-nhac | reminded | trạng thái bot: đã nhắc |
+| da-nhac-lap | repeat-reminded | trạng thái bot: đã nhắc lặp |
+| dien-giai | interpretation | nhật ký diễn giải lời nhắn |
+| dieu-hanh-da-khoi-dong | operations-bot-started | trạng thái: bot Điều hành đã khởi động |
+| dieu-hanh-nhip | operations-bot-heartbeat | nhịp sống của bot Điều hành |
+| dieu-hanh-offset | operations-bot-offset | vị trí tin đã đọc của bot Điều hành |
+| gian-doan-tu | interrupted-since | trạng thái bot: gián đoạn từ lúc |
+| gui-lai-lan-nay | resend-this-run | trạng thái bot: gửi lại ở vòng này |
+| hang-cho-so-nho | notebook-queue | hàng chờ của bot Sổ nhớ |
+| hop-phien | session-inbox | hộp thư phiên |
+| lan-mo | open-count | số lần mở phiên bot |
+| man-lich | schedule-screen | ảnh màn hình phiên lịch |
+| mat-mang-tu | offline-since | mất mạng từ lúc |
+| mo-luc | opened-at | phiên bot mở lúc |
+| mo-ngay | opened-date | phiên bot mở ngày |
+| mui-gio | timezone | múi giờ |
+| nhan-tin-moi | new-message-received | có tin mới |
+| so-nho-bao-han | notebook-limit-alert | bot Sổ nhớ đã báo hết hạn mức |
+| so-nho-da-tra | notebook-replied | bot Sổ nhớ đã trả lời |
+| so-nho-han-muc | notebook-usage-limit | hạn mức của bot Sổ nhớ |
+| so-nho-loi-lien | notebook-consecutive-errors | số lỗi liên tiếp của bot Sổ nhớ |
+| so-nho-nhan | notebook-received | nhật ký tin bot Sổ nhớ nhận |
+| so-nho-nhip | notebook-heartbeat | nhịp sống của bot Sổ nhớ |
+| so-nho-offset | notebook-offset | vị trí tin đã đọc của bot Sổ nhớ |
+| so-nho-phien | notebook-session | phiên của bot Sổ nhớ |
+| so-nho-tin | notebook-message | nhật ký tin bot Sổ nhớ |
+| so-viec-giao | assigned-task-count | số việc đã giao |
+| tai-khoan-app | app-account | tài khoản ứng dụng |
+| tin-go | typed-message | tin đã gõ vào phiên bot |
+| tin-sot-go | missed-message-typed | tin sót đã gõ lại |
+| tom-tat | summary | tóm tắt |
+| vong-cuoi | last-round | vòng canh cuối |
+| vua-noi-lai-luc | reconnected-at | vừa nối lại lúc |
+| het-han-muc | usage-limit-reached | hết hạn mức |
+| han-muc | usage-limit | hạn mức |
+| mat-venv | face-venv | môi trường Python dò mặt |
+| tai-ve | downloads | tải về |
+| loi-hop-nhat | merged-transcript | lời chép đã hợp nhất |
+| thu-goc | source-test | ảnh thử khung gốc |
+| truoc-sua-chu | before-text-fix | bản sao trước khi sửa chữ |
+| canh-ghep | montage-scenes | cảnh của video ghép |
+| captions-goc | captions-source | phụ đề của video gốc |
+| scenes-goc | scenes-source | cảnh của video gốc |
+| loi-chup | capture-error | lỗi chụp khung |
+| loi-xuat | export-error | lỗi xuất video |
+| nhac-intro | intro-music | nhạc mở đầu |
+| nguoi-doc | person-vertical | ảnh người khung dọc |
+| nguoi-ngang | person-horizontal | ảnh người khung ngang |
+| da-doc-ai-khac | other-ai-read | mốc đã đọc tín hiệu AI khác |
+| vai-may | machine-role | vai trò của máy |
+| chi-video | video-only | máy chỉ dựng video |
+| so-tay-canh | notebook-bot-watchdog | phiên canh bot Sổ nhớ |
+| bo-qua | skipped | danh sách bỏ qua |

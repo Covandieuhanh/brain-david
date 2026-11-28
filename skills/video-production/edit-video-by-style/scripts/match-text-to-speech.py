@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Khớp chữ trên hình với lời nói: mỗi chữ hiện ĐÚNG LÚC người nói nói ra nó (nguyên lý "Đúng lúc", selection-guide.md bước 4b).
 
-  python3 -I match-text-to-speech.py <scenes.js> <word-timestamps.srt> [--sua]
+  python3 -I match-text-to-speech.py <scenes.js> <word-timestamps.srt> [--fix]
 
 - Đọc SCENES trong scenes.js; mọi mục có chữ (text, label, chu, ten, value, lon) kèm `at`, và cặp `<khoá>` + `<khoá>_at` (ví dụ nhan + nhan_at).
 - Tìm cụm chữ đầu của mục (tối đa 3 từ, bỏ dấu *) trong bản mốc từng từ quanh cảnh, lấy lần nói gần `at` nhất.
 - In mục lệch (hiện sớm hơn lời quá 0,25 giây hoặc trễ quá 0,6 giây) và mục không tìm thấy trong lời (chữ không nguyên văn — luật 3 — hoặc lời chép sai).
-- --sua: dời `at` về lúc nói trừ 0,05 giây (khoá cùng mục trùng giá trị `at` cũ như sang_tu dời theo), ghi lại scenes.js. Mục đã khai
+- --fix: dời `at` về lúc nói trừ 0,05 giây (khoá cùng mục trùng giá trị `at` cũ như sang_tu dời theo), ghi lại scenes.js. Mục đã khai
   `"khop": false` thì giữ nguyên (mốc theo cử chỉ hoặc hình, không theo lời).
 Bản mốc từng từ phải là của CHÍNH video sẽ xuất. Video ghép nhiều đoạn: dùng bản chép từng đoạn (`combine-effect-library-segments.py --transcribe`).
 """
@@ -88,7 +88,7 @@ def thay_moc(khoi, chu, kt, cu, moi):
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
-    cj, sua = sys.argv[1], '--sua' in sys.argv
+    cj, sua = sys.argv[1], '--fix' in sys.argv
     TU = doc_tu(sys.argv[2])
     js = open(cj, encoding='utf-8').read()
     m, SC = doc_canh(js)

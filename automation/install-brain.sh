@@ -3,14 +3,14 @@
 # ~/.claude/david.md, CLAUDE.md, các skill, thư mục bộ nhớ và sổ danh mục được thay bằng LỐI TẮT trỏ vào repo,
 # nên sửa ở máy là sửa trong repo; sync.sh chỉ còn kéo về / đẩy lên GitHub (2 chiều).
 # Bản cũ trên máy được sao lưu trước khi thay. Chạy lại nhiều lần không sao.
-# Dùng: bash automation/install-brain.sh [thư mục dự án sẽ mở Claude Code] [--chi-video]   (mặc định: chính repo này)
-#   --chi-video: máy chỉ dựng video (Windows qua WSL2, Mac khác; David 20/11/2026) — đồng bộ 2 chiều như Mac chính, nhưng không cài
+# Dùng: bash automation/install-brain.sh [thư mục dự án sẽ mở Claude Code] [--video-only]   (mặc định: chính repo này)
+#   --video-only: máy chỉ dựng video (Windows qua WSL2, Mac khác; David 20/11/2026) — đồng bộ 2 chiều như Mac chính, nhưng không cài
 #   bot Telegram, lịch tự chạy, trang xem kết quả. Máy không phải Mac tự bật chế độ này. Công cụ dựng: automation/other-devices/install-video-tools.sh
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 CL="$HOME/.claude"
 CHI_VIDEO=0; DU_AN=""
-for a in "$@"; do case "$a" in --codex|--codex-video) :;; --chi-video) CHI_VIDEO=1;; *) DU_AN="$a";; esac; done
+for a in "$@"; do case "$a" in --codex|--codex-video) :;; --video-only) CHI_VIDEO=1;; *) DU_AN="$a";; esac; done
 [ "$(uname)" = Darwin ] || CHI_VIDEO=1
 DU_AN="${DU_AN:-$REPO}"
 DU_AN="$(cd "$DU_AN" && pwd)"
@@ -77,7 +77,7 @@ lien_ket "$REPO/projects/content-catalog.md" "$HOME/Movies/_content-catalog/cont
 
 # Hook đồng bộ 2 chiều: đầu phiên kéo về, cuối phiên đẩy lên
 if [ $CHI_VIDEO = 1 ]; then
-  python3 -I "$REPO/automation/install-hooks.py" "$REPO" --chi-video
+  python3 -I "$REPO/automation/install-hooks.py" "$REPO" --video-only
   echo "chi-video" > "$CL/vai-may"     # vai trò máy: các script biết đây là máy chỉ dựng video
 else
   python3 -I "$REPO/automation/install-hooks.py" "$REPO"

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""CHUẨN ÂM LƯỢNG ĐẦU RA (khối 09, David chốt 2026-11-06): normalize-loudness.py <video> [--chi-do]
+"""CHUẨN ÂM LƯỢNG ĐẦU RA (khối 09, David chốt 2026-11-06): normalize-loudness.py <video> [--measure-only]
 Đo độ to + đỉnh thật cả video. Lệch mục tiêu trong hồ sơ chung (`nhac.do_to_cuoi_LUFS`) quá `nhac.sai_so_LU`, HOẶC đỉnh thật vượt
 `nhac.dinh_dB` thì chỉnh cả bài cùng một mức (giữ tương quan giọng và nhạc) và chặn đỉnh ở mẫu 192 kHz (≈ đỉnh thật), không đụng hình.
-Trước 10/11/2026 độ to đạt thì bỏ qua đỉnh → podcast thử ra đỉnh −1,0 dB. Chặn đỉnh làm bài nhỏ đi nên đo lại và bù, tối đa 3 lượt, luôn xuất từ bản trước khi chỉnh. --chi-do: chỉ đo, không sửa."""
+Trước 10/11/2026 độ to đạt thì bỏ qua đỉnh → podcast thử ra đỉnh −1,0 dB. Chặn đỉnh làm bài nhỏ đi nên đo lại và bù, tối đa 3 lượt, luôn xuất từ bản trước khi chỉnh. --measure-only: chỉ đo, không sửa."""
 import json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.realpath(__file__))
@@ -22,7 +22,7 @@ f = os.path.expanduser(sys.argv[1])
 i, tp = do(f)
 lech = MUC - i
 dinh_vuot = tp > NH["dinh_dB"]
-if "--chi-do" in sys.argv or (abs(lech) <= SAI and not dinh_vuot):
+if "--measure-only" in sys.argv or (abs(lech) <= SAI and not dinh_vuot):
     print(f"âm lượng {i:.1f} LUFS (chuẩn {MUC}) · đỉnh {tp:.1f} dBTP: {'đạt' if abs(lech) <= SAI and not dinh_vuot else 'chưa đạt'}")
     sys.exit(0)
 tam, goc = f + ".loudness-adjust.mp4", f + ".before-adjust.mp4"

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """SOÁT PHỤ ĐỀ KHỚP TIẾNG (khối 03 + 17, 19/11/2026) — trước render, đo mỗi dòng phụ đề có hiện đúng lúc người nói nói câu đó không.
-  check-caption-sync.py <video|tiếng> <captions.json> [--tu GIÂY] [--den GIÂY] [--sua <ra.json>]
+  check-caption-sync.py <video|tiếng> <captions.json> [--from GIÂY] [--to GIÂY] [--fix <ra.json>]
 captions.json = [[vào, ra, chữ], …] cùng trục giây với file tiếng. Ghi <captions>.khop.md (bảng lệch) + mã thoát 1 nếu có dòng lệch > 3 s.
---sua: ghi bản mốc mới (giữ nguyên chữ) — chỉ thay dòng lệch > 3 s, còn lại giữ (mốc chép lời cũng sai ±1–2 s, không tốt hơn bản đã soát).
+--fix: ghi bản mốc mới (giữ nguyên chữ) — chỉ thay dòng lệch > 3 s, còn lại giữ (mốc chép lời cũng sai ±1–2 s, không tốt hơn bản đã soát).
 
 Vì sao: tập "Marketing là nỗi đau và nhu cầu" (18–19/11) — phụ đề đã soát chữ kỹ nhưng lệch tới 14 s ở chỗ lời người kia chen vào mà
 không có phụ đề; soát chữ không bắt được, phải render lại bản 11 phút. Cách đo:
@@ -14,8 +14,8 @@ import argparse, difflib, glob, json, os, re, shutil, statistics as st, subproce
 
 ap = argparse.ArgumentParser()
 ap.add_argument('nguon'); ap.add_argument('phude')
-ap.add_argument('--tu', type=float, default=None); ap.add_argument('--den', type=float, default=None)
-ap.add_argument('--sua', default=None); ap.add_argument('--model', default=os.path.expanduser('~/whisper-models/ggml-large-v3-turbo.bin'))
+ap.add_argument("--from", dest='tu', type=float, default=None); ap.add_argument("--to", dest='den', type=float, default=None)
+ap.add_argument("--fix", dest='sua', default=None); ap.add_argument('--model', default=os.path.expanduser('~/whisper-models/ggml-large-v3-turbo.bin'))
 A = ap.parse_args()
 norm = lambda s: re.sub(r'[^\w]', '', unicodedata.normalize('NFC', s.lower()))
 S = json.load(open(A.phude))
