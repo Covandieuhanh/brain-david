@@ -24,6 +24,7 @@ description: Chỉ mục tự sinh của bộ não — mỗi file .md một dòn
 
 - [automation/codex/AGENTS.mau.md](../automation/codex/AGENTS.mau.md) — tầng 2 · Mẫu chỉ dẫn toàn cục cho Codex (luật phiếu việc, cách đọc bộ não); install-codex.py bỏ phần đầu này, thay {REPO} rồi ghi vào ~/.codex/AGENTS.md. · ←1
 - [automation/other-devices/README.md](../automation/other-devices/README.md) — tầng 2 · Thiết bị khác dựng video giống Mac chính (Windows qua WSL2, Mac khác): khoá phiên bản công cụ, cài một lệnh, thiết bị tự kiểm tra so với bản chuẩn của Mac. · ←4
+- [automation/rename/README.md](../automation/rename/README.md) — tầng 2 · Lá A11: hai lớp ngôn ngữ của bộ não (tên máy đọc tiếng Anh đủ chữ, văn bản người đọc tiếng Việt có dấu) và quy trình đổi tên an toàn bằng rename.py, kèm bài học đợt đổi tên 29/11/2026. · ←1
 - [automation/work-log/README.md](../automation/work-log/README.md) — tầng 2 · Kho nhật ký gốc bằng văn bản. Cài ghi liên tục trên Claude Code hoặc Codex, nhập nguồn đã xuất và chuyển kho giữa thiết bị. · ←2
 - [automation/work-ticket/README.md](../automation/work-ticket/README.md) — tầng 2 · Lá A10 — phiếu việc: buộc mọi AI (Claude, Codex, AI khác) đi đủ từng bước của quy trình theo thứ tự, có bằng chứng; thiếu bước thì không giao được. Cách dùng, danh sách bước của các lá, cổng giao, cài cho Codex. · ←4
 
@@ -111,7 +112,7 @@ description: Chỉ mục tự sinh của bộ não — mỗi file .md một dòn
 - [knowledge-base/personal-profile.md](personal-profile.md) — tầng 3 · Hồ sơ thấu hiểu bản thân David: tính cách, điểm mạnh, điểm cần cải thiện, nguyên tắc, động cơ. · ←4
 - [knowledge-base/quiz/README.md](quiz/README.md) — tầng 3 · Bài kiểm toàn bộ não: 44 tình huống lấy từ chính những lần David phải sửa và các luật David đã chốt; một AI chưa đọc gì làm bài để đo bộ não có dạy đúng không (thước đo 1 của trục tri thức). · ←4
 - [knowledge-base/quiz/practice.md](quiz/practice.md) — tầng 3 · Các ca thực hành để kiểm chất lượng đầu ra giữa các thiết bị, mô hình trí tuệ nhân tạo và phiên mới: dựng video, tiếp quản công việc và trình kế hoạch. · ←2
-- [knowledge-base/rename-table.md](rename-table.md) — tầng 2 · Bảng đổi tên một nguồn của lớp máy đọc (lá A11): tên cũ tiếng Việt không dấu → tên mới tiếng Anh đủ chữ → nghĩa tiếng Việt có dấu. Công cụ automation/rename/rename.py đọc bảng này. · ←0
+- [knowledge-base/rename-table.md](rename-table.md) — tầng 2 · Bảng đổi tên một nguồn của lớp máy đọc (lá A11): tên cũ tiếng Việt không dấu → tên mới tiếng Anh đủ chữ → nghĩa tiếng Việt có dấu. Công cụ automation/rename/rename.py đọc bảng này. · ←2
 - [knowledge-base/role-models/1-personal-image.md](role-models/1-personal-image.md) — tầng 2 · Hình mẫu mục lớn 1 — hình tượng cá nhân, nhân hiệu của David: định vị trainer hai lĩnh vực, intro thương hiệu, nhận diện hình ảnh, giọng văn, ảnh và trang giới thiệu. · ←1
 - [knowledge-base/role-models/2-video-content.md](role-models/2-video-content.md) — tầng 2 · Hình mẫu mục lớn 2 — nội dung video: mở đầu, video dài nói trước camera, vlog, podcast, clip ngắn, minh hoạ, thumbnail, nhạc, độ dài thẻ thương hiệu; trỏ tới các báo cáo nghiên cứu của bộ skill video. · ←1
 - [knowledge-base/role-models/3-social-media-posts.md](role-models/3-social-media-posts.md) — tầng 2 · Hình mẫu mục lớn 3 — bài đăng mạng xã hội: bài kể chuyện Facebook cá nhân, caption video và bình luận ghim, lịch đăng, TikTok / Reels. · ←1

@@ -5,7 +5,7 @@
 #   zoom:   "none" (mặc định) = không phóng; "alt" = đoạn xen kẽ phóng 1,08× ở mối cắt (chỉ khi David yêu cầu)
 import glob, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _chung import node_env, ma_hoa_h264
+from _shared import node_env, ma_hoa_h264
 
 P = os.path.expanduser(sys.argv[1])
 MEDIA, O = os.path.join(P, "media"), os.path.join(P, "checks", "cleanup")

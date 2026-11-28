@@ -55,11 +55,15 @@ def van_tay_file(f):
     return 'nhanh:' + h.hexdigest()
 
 
+LA_CU = {'GOC': 'ROOT', 'GHEP': 'MONTAGE'}   # mã lá trước lá A11 · keep-old-name
+
+
 def doc_la(la):
+    la = LA_CU.get(la, la)
     f = LA_DIR / f'{la}.json'
     if not f.exists():
         co = ', '.join(sorted(p.stem for p in LA_DIR.glob('*.json')))
-        thoat(f'⛔ lá "{la}" chưa có danh sách bước. Lá có sẵn: {co}. Việc chưa có danh sách bước riêng thì mở phiếu lá GOC.', 2)
+        thoat(f'⛔ lá "{la}" chưa có danh sách bước. Lá có sẵn: {co}. Việc chưa có danh sách bước riêng thì mở phiếu lá ROOT.', 2)
     d = json.loads(f.read_text(encoding='utf-8'))
     ids = [b['id'] for b in d['buoc']]
     if len(ids) != len(set(ids)):
@@ -208,6 +212,7 @@ def so_mo():
 
 # ---------- lệnh ----------
 def lenh_mo(la_ten, P, moi, doi_la=None):
+    la_ten = LA_CU.get(la_ten, la_ten)
     la = doc_la(la_ten)
     P.mkdir(parents=True, exist_ok=True)
     f = P / TEN_PHIEU

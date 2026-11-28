@@ -8,7 +8,7 @@
 # sang mốc video đã cắt), scene-plan.md khung, checks/split-video.json (lưu lại đúng kế hoạch đã dùng).
 import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
-from _chung import ma_hoa_h264, node_env
+from _shared import ma_hoa_h264, node_env
 
 SKILL = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 KH = json.load(open(sys.argv[1], encoding='utf-8'))

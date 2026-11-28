@@ -9,6 +9,12 @@ TH = os.path.expanduser("~/.claude/hoc-lien-tuc/tin-hieu.jsonl")
 # Tên cũ → tên hiện hành (đổi tên skill thì thêm một dòng ở đây, để tín hiệu cũ vẫn đếm đúng skill).
 TEN_CU = {"dang-da-kenh": "multichannel-distribution", "video-style-edit": "edit-video-by-style",
           "ask-experts": "requirements-gathering"}
+# Tên skill tiếng Việt trước lá A11 (29/11/2026): tín hiệu cũ vẫn đếm đúng skill mới
+TEN_CU.update({"phan-phoi-da-kenh": "multichannel-distribution", "dung-video-theo-phong-cach": "edit-video-by-style",  # keep-old-name
+               "cat-doan-noi-bat": "cut-highlights", "dung-podcast": "edit-podcast", "phan-tich-video-mau": "analyze-reference-video",  # keep-old-name
+               "hoc-lien-tuc": "continuous-learning", "san-pham-hoa": "productize", "tai-cau-truc": "restructure",  # keep-old-name
+               "thu-thap-yeu-cau": "requirements-gathering", "tong-hop-tin-nhan": "message-digest",  # keep-old-name
+               "dieu-khien-trinh-duyet": "browser-control", "thiet-ke-trang-cuon": "scroll-page-design", "san-xuat-video": "video-production"})  # keep-old-name
 
 
 def main():

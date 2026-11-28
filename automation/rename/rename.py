@@ -26,6 +26,7 @@ BAO_VE = re.compile(r"Documents/[12]-[a-z-]+/(?!so-tay(?![a-z0-9-]))[^\s'\"`)\]>
                     r"|\.bo-nao-david/[^\s'\"`)]*|\.claude/(?:hoc-lien-tuc|channels|projects|logs|backups)[^\s'\"`)]*"
                     r"|bo-nao-(?:david|veltrix)(?:-mac)?|Covandieuhanh/[A-Za-z0-9._-]+|https?://(?!github\.com/Covandieuhanh/bo-nao-david)[^\s)\]>'\"`]+")
 TIEN_TO = [('xem-nhanh-', 'preview-'), ('tap-', 'episode-'), ('hl-', 'highlight-'), ('thiet-bi-', 'device-')]
+BO_QUA_DUONG = ('/automation/rename/', 'check-two-layer-language.py')   # tài liệu về chính việc đổi tên: nói tới tên cũ có chủ đích
 BO_QUA_TEP = ('rename-table.md', 'bang-doi-ten.md', 'rename.py', 'doi-ten.py')   # bảng và chính công cụ: giữ tên cũ
 TU = re.compile(r'(?<![A-Za-z0-9])[a-z0-9]+(?:[-_][a-z0-9]+)*(?![A-Za-z0-9])')
 
@@ -132,7 +133,7 @@ def main(a):
                 moi = duong.get(rel) or ten_moi(ten)
                 if moi != ten:
                     doi_ten.append((p, p.with_name(moi)))
-                if ten in fs and not chi_ten and ten not in BO_QUA_TEP and la_van_ban(p):
+                if ten in fs and not chi_ten and ten not in BO_QUA_TEP and not any(x in str(p) for x in BO_QUA_DUONG) and la_van_ban(p):
                     try:
                         s = p.read_text(encoding='utf-8')
                     except (UnicodeDecodeError, OSError):

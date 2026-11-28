@@ -2,7 +2,7 @@
 # two-sides.mp4 (node render-layers.mjs two-sides) + video gốc dọc thu vào cột giữa + tiếng gốc → media/background-horizontal.mp4
 import os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _chung import load, node_env, ma_hoa_h264
+from _shared import load, node_env, ma_hoa_h264
 
 P = os.path.expanduser(sys.argv[1])
 d = load(P); pr, o = d["project"], d["out"]

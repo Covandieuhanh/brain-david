@@ -15,7 +15,7 @@ Chạy SAU làm sạch (bản sạch), TRƯỚC chép lại phụ đề / face-p
 """
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _chung import load, node_env, ma_hoa_h264
+from _shared import load, node_env, ma_hoa_h264
 
 P = os.path.expanduser(sys.argv[1]); MODE = sys.argv[2] if len(sys.argv) > 2 else "luoi"
 M = os.path.join(P, "media"); CK = os.path.join(P, "checks/frames"); os.makedirs(CK, exist_ok=True)

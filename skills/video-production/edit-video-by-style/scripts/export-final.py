@@ -2,7 +2,7 @@
 # Video gốc + mọi cảnh motion (đè theo thứ tự trong scenes.js) + 5 giây nguồn ảnh (nếu có). Ra <dự án>/final-video.mp4
 import os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _chung import load, node_env
+from _shared import load, node_env
 
 P = os.path.expanduser(sys.argv[1])
 d = load(P); pr, scenes, out_ = d["project"], d["scenes"], d["out"]

@@ -1,5 +1,5 @@
 {
- "la": "GOC",
+ "la": "ROOT",
  "ten": "Quy trình gốc bảy bước (việc chưa có danh sách bước riêng, kể cả việc chưa có lá)",
  "quy_trinh": "process-tree.md",
  "skill": ".",
@@ -16,7 +16,7 @@
    "ghi": "mục tiêu một dòng · hai tới bốn dòng Xong khi · lá khớp (hoặc chưa có lá)"
   },
   {
-   "id": "doc-hinh-mau",
+   "id": "study-role-models",
    "ten": "Đọc trọn file quy trình của lá, tra hình mẫu",
    "doc": [
     "{REPO}/skills/working-standards.md",
@@ -25,7 +25,7 @@
    "ghi": "đã đọc trọn file nào · hình mẫu tham chiếu"
   },
   {
-   "id": "duyet",
+   "id": "approval",
    "ten": "Điểm duyệt Đ1 (chỉ việc chưa có lá): trình bốn phần, chờ \"duyệt\"",
    "doc": [
     "{REPO}/skills/requirements-gathering/SKILL.md"
@@ -33,18 +33,18 @@
    "ghi": "\"David đã duyệt: <nguyên văn>\" hoặc \"có lá <mã>, tự chạy\""
   },
   {
-   "id": "thuc-thi",
+   "id": "execute",
    "ten": "Làm đúng từng bước của lá theo thứ tự, không thêm, không bớt",
    "ghi": "đã làm các bước nào · sửa quy trình chỗ nào (nếu có)"
   },
   {
-   "id": "tu-ra-soat",
+   "id": "self-review",
    "ten": "Tự rà soát theo Xong khi, chạy công cụ kiểm",
    "lenh": "bash {REPO}/automation/post-task-review.sh",
    "ghi": "từng dòng Xong khi: đạt, chưa đạt, chưa kiểm · phiên mới chỉ đọc GitHub có làm lại được không"
   },
   {
-   "id": "giao",
+   "id": "deliver",
    "ten": "Giao kết quả kèm báo cáo ngắn",
    "ghi": "đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì"
   },

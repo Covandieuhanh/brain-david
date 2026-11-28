@@ -5,7 +5,7 @@
 Lời lấy từ motion/src/captions.js, không có thì checks/source/transcript.srt / word-timestamps.srt."""
 import glob, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _chung import load, node_env
+from _shared import load, node_env
 
 P = os.path.expanduser(sys.argv[1]); M = os.path.join(P, "media")
 cap = []

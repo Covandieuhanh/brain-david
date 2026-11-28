@@ -81,5 +81,5 @@ done
 ( cd "$P/motion" && npm install --no-fund --no-audit >/dev/null 2>&1 && npm approve-scripts esbuild >/dev/null 2>&1 || true
   node build-audio.mjs >/dev/null )
 echo "Clip (id · file gốc · kích thước · thời lượng):"; cat "$P/clips.tsv"
-pv_mo GHEP "$P"
+pv_mo MONTAGE "$P"
 echo "$P"

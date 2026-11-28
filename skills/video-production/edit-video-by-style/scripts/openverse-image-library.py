@@ -7,7 +7,7 @@
 # loạt) → tự chuyển sang tìm thẳng trên Wikimedia Commons (chỉ giữ CC0 / PD / CC BY / CC BY-SA — dùng thương mại được).
 import json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _chung import UA, curl, node_env, wiki_thumb
+from _shared import UA, curl, node_env, wiki_thumb
 
 def wikimedia(q):
     params = urllib.parse.urlencode({"action": "query", "generator": "search", "gsrsearch": q + " filetype:bitmap",

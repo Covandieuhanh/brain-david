@@ -30,7 +30,7 @@ Lá của việc (tra ở [cây quy trình](../../process-tree.md)) và thư m�
 
 ## Điểm duyệt
 
-Không có Đ1 (đây là cách làm của mọi lá). Đ2, Đ3 giữ nguyên theo lá của việc. Lá GOC có bước `duyet`: việc chưa có lá thì đây là Đ1, ghi nguyên văn lời duyệt của David.
+Không có Đ1 (đây là cách làm của mọi lá). Đ2, Đ3 giữ nguyên theo lá của việc. Lá ROOT có bước `approval`: việc chưa có lá thì đây là Đ1, ghi nguyên văn lời duyệt của David.
 
 ## Xong khi
 

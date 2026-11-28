@@ -13,7 +13,7 @@ Thiếu pyannote → người nói = mặt lớn nhất (như cũ). Cảnh khôn
 Graphic đọc file này qua src/library/person-space.js — không đè, không làm mờ bất kỳ ai; không con số vị trí cố định."""
 import json, os, subprocess, sys, statistics as st
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _chung import load
+from _shared import load
 
 P = os.path.expanduser(sys.argv[1])
 fj = f'{P}/checks/faces/faces.json'

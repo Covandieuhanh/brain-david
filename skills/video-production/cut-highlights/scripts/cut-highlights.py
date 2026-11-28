@@ -18,7 +18,7 @@
 # in ra và ghi cuối cat/<id>.md. Bỏ kiểm bằng --khong-kiem.
 import difflib, json, os, re, subprocess, sys
 import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.realpath(__file__)), '../../edit-video-by-style/scripts'))
-from _chung import ma_hoa_h264   # bộ mã hoá theo máy (Mac / NVIDIA / CPU)
+from _shared import ma_hoa_h264   # bộ mã hoá theo máy (Mac / NVIDIA / CPU)
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "../../modules")); import brand_profile as hoso   # tham số: brand-profiles/highlight
 _H = hoso.load('highlights')

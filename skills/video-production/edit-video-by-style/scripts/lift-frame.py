@@ -17,7 +17,7 @@ Luật tính (khung 1080×1920): tâm mặt nên ở ~800 px, cằm không xuố
 import json, os, re, subprocess, sys
 from pathlib import Path
 import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.realpath(__file__)))
-from _chung import ma_hoa_h264   # bộ mã hoá theo máy (Mac / NVIDIA / CPU)
+from _shared import ma_hoa_h264   # bộ mã hoá theo máy (Mac / NVIDIA / CPU)
 
 P = Path(sys.argv[1]).expanduser() if __name__ == '__main__' and len(sys.argv) > 1 else Path('.')
 MODE = sys.argv[2] if len(sys.argv) > 2 else 'plan'

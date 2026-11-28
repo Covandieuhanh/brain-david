@@ -21,7 +21,7 @@
    "ghi": "nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · mục tiêu"
   },
   {
-   "id": "loc-phan-huong",
+   "id": "filter-by-direction",
    "ten": "Lọc và phân theo ba hướng nghề, ghi nhật ký nội dung",
    "doc": [
     "{REPO}/skills/video-production/modules/00-content-screening/README.md"
@@ -58,7 +58,7 @@
    ]
   },
   {
-   "id": "giao",
+   "id": "deliver",
    "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
    "sau_dat": false,
    "lenh": "chép bản cuối, clip, thumbnail, publishing.md vào ~/Movies/ready-to-post/<tập>/ → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",

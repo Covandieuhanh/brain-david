@@ -53,7 +53,7 @@
    "bo_duoc": "video dài hơn 3 phút (shared-rules mục 2: không cắt, chỉ sửa chiều hình)"
   },
   {
-   "id": "khung",
+   "id": "framing",
    "ten": "Kế hoạch khung theo chủ thể từng cảnh, nâng khung, ảnh soát khung",
    "doc": [
     "{REPO}/skills/video-production/modules/04-framing/README.md"
@@ -198,7 +198,7 @@
    ]
   },
   {
-   "id": "giao",
+   "id": "deliver",
    "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
    "sau_dat": true,
    "lenh": "chép final-video.mp4 + publishing vào ~/Movies/ready-to-post/<tập>/long-version/ → zsh {SKILL}/scripts/ready-to-post.sh send <tập>",

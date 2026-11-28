@@ -214,13 +214,13 @@ báo từ cũ còn sót ở tầng 0–2 (cảnh báo, không chặn); mỗi l�
 
 ## Quy ước đặt tên (bổ sung 25/11/2026, David: "chuẩn cả trong cách ghi tên các file")
 
-1. Tên file, thư mục đi từ **thuật ngữ kinh doanh tiếng Anh chuẩn**, dịch sang tiếng Việt không dấu, chữ thường, gạch nối; tra cột "Tên dùng" ở bảng trên, chưa có thì thêm một dòng trước khi đặt.
-2. Không dùng từ khẩu ngữ trong tên: `khuon` thành `mau` (template), `may-khac` thành `other-devices` (other devices), `giai-mau` thành `solved-cases` (worked examples), `self-select` thành `selection-guide` (decision guide), `what-viewers-need` thành `viewer-needs` (viewer needs).
+1. Tên file, thư mục, script, tên do script tạo ra, tên trên Drive, mã lá, mã bước, lệnh và cờ dòng lệnh là **lớp máy đọc**: dùng **thuật ngữ kinh doanh tiếng Anh chuẩn, viết đủ chữ**, chữ thường, gạch nối (lá A11, David duyệt 29/11/2026: "đã chuẩn là chuẩn giống nhau hết từ máy đến drive"). Văn bản người đọc vẫn là tiếng Việt có dấu. Bảng tên cũ, tên mới, nghĩa tiếng Việt: [rename-table.md](rename-table.md); đặt tên mới thì thêm dòng ở đó trước.
+2. Không viết tắt trong tên (`highlight-` thay cho `hl-`, `configuration` hay `config` theo thói quen chung của công cụ), không dùng từ khẩu ngữ (`template` thay cho `khuon`, `other-devices`, `solved-cases`, `selection-guide`, `viewer-needs`). <!-- keep-old-name -->
 3. Tên bắt buộc của công cụ giữ nguyên tiếng Anh và **không tạo bản sao tên tiếng Việt**: `README.md`, `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`, `SKILL.md`, `package.json`. (Bốn bản sao `introduction.md`, `guide-for-ai.md`, `chi-dan-claude.md`, `contents.md` đã bỏ ngày 25/11/2026 vì là bản sao nguyên văn, dễ lệch.)
 4. Tên mô-đun mã nguồn được import (ví dụ `person-space.js`, `hold-scene.js`, `visual-thread.js`, `brand_profile.py`, `wording.py`) là định danh của mã: giữ nguyên; đổi tên thì phải sửa mọi import và chạy thử.
 5. Tên skill là lệnh gọi (`/ten-skill`): đổi tên thì sửa `automation/install-brain.sh` và chạy lại cài đặt trên mọi máy.
 6. Số thứ tự đứng đầu khi cần thứ tự (`00-`, `01-`); sổ theo ngày đặt `YYYY-MM-DD` đứng đầu.
-7. Đổi tên là một việc trọn: `git mv`, sửa mọi tham chiếu (công cụ kiểm liên kết phải báo 0 gãy), chạy thử một quy trình thật (`automation/other-devices/check-device.sh`), ghi bảng đổi tên vào `projects/standardize-names.md`.
+7. Đổi tên là một việc trọn, làm bằng công cụ `automation/rename/rename.py` theo [rename-table.md](rename-table.md) (xem trước, rồi `--apply`): sửa mọi tham chiếu (công cụ kiểm liên kết phải báo 0 gãy), giữ lối tắt tương thích cho đường dẫn mà hook hay lịch chạy trên máy khác còn gọi, chạy thử một quy trình thật (`automation/other-devices/check-device.sh`). Quy trình đầy đủ: lá A11.
 
 ## Từ điển thuật ngữ văn bản (chuẩn kinh doanh, dùng khi viết mọi file)
 

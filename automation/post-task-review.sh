@@ -8,6 +8,7 @@ chay() { local ten="$1"; shift; echo "== $ten"; "$@" || { echo "   ⛔ $ten chư
 chay "Liên kết (0 gãy, 0 mồ côi)" python3 -I automation/links/check-links.py
 chay "Cây quy trình" python3 -I automation/check-process-tree.py
 chay "Độc lập AI (mọi AI, mọi máy)" python3 -I automation/check-ai-independence.py
+chay "Hai lớp ngôn ngữ (lá A11)" python3 -I automation/check-two-layer-language.py
 chay "Phiếu việc (bài kiểm)" python3 -I automation/work-ticket/test_work_ticket.py
 chay "Nâng khung (bài kiểm)" python3 -I skills/video-production/edit-video-by-style/tests/test_lift_frame.py
 chay "Cổng kiểm soát gốc" python3 -I automation/root-control-gate.py

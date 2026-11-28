@@ -74,7 +74,7 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 - Lỗ hổng phát hiện: script tách video, chụp ảnh kiểm tra, xuất chỉ nằm ở thư mục tạm của phiên; 6 script ghi cố định `h264_videotoolbox` (chỉ chạy trên Mac)
   nên máy Windows / Linux bị lỗi ở các bước làm sạch, đổi khung, nâng lớp, highlight; phiếu `direction-split.md` và nhật ký nội dung (khối 00) chưa làm cho buổi này.
 - Sửa: `scripts/split-video.py` (cắt, tạo dự án, phụ đề dời mốc, `scenes.js` khung có `g()`), `scripts/scene-check-images.sh`,
-  `references/split-by-direction.md` (nối khối 00), `references/split-video-example.json`; `_chung.py` `ma_hoa_h264()` tự chọn videotoolbox /
+  `references/split-by-direction.md` (nối khối 00), `references/split-video-example.json`; `_shared.py` `ma_hoa_h264()` tự chọn videotoolbox /
   nvenc / libx264, thay thế ở 6 script; SKILL.md bảng chế độ thêm dòng tách theo hướng. Luật: `AGENTS.md` luật 6 và `working-standards.md` mục 4 (5).
 - Kiểm tra: chạy lại `split-video.py` với kế hoạch hôm nay thì ra 3 video cùng thời lượng (330,6 · 259,4 · 139,1 s), phụ đề giống từng chữ; khung
   `scenes.js` chạy được; dự án thử đã xoá. Đã ghi `~/Movies/episode-dji0022-2111/direction-split.md` và nhật ký nội dung hướng 2, 3.

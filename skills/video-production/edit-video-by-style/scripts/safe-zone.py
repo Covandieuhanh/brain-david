@@ -2,7 +2,7 @@
 # Ra media/safe-area.png — dùng để kiểm tra khung hình (check-frames.sh, chụp thử).
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _chung import load, safe_zone, font_he_thong
+from _shared import load, safe_zone, font_he_thong
 from PIL import Image, ImageDraw, ImageFont
 
 P = os.path.expanduser(sys.argv[1])

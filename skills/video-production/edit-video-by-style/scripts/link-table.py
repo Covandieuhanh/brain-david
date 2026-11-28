@@ -4,7 +4,7 @@
 # Chạy SAU khi viết cut-list.js, TRƯỚC khi render — người dùng duyệt tờ này + kế hoạch rồi mới render.
 import json, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _chung import node_env
+from _shared import node_env
 
 P = os.path.expanduser(sys.argv[1])
 M = os.path.join(P, "motion")

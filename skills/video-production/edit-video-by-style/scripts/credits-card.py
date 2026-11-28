@@ -3,7 +3,7 @@
 #   --card:   thêm màn hình 5 s media/image-credits.png ở cuối video (chỉ khi người dùng yêu cầu; cần Pillow → không -I)
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _chung import load, safe_zone, font_he_thong
+from _shared import load, safe_zone, font_he_thong
 
 P = os.path.expanduser(sys.argv[1])
 d_ = load(P); W, H = d_["out"]["width"], d_["out"]["height"]   # khung xuất

@@ -958,3 +958,11 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | y-tuong | ideas | ý tưởng |
 | yeu-cau | request | yêu cầu của David |
 | yeu-cau-moc | timestamp-request | yêu cầu theo mốc |
+| loc-phan-huong | filter-by-direction | bước lọc và phân theo ba hướng nghề |
+| chep-loi-phu-de | transcribe-captions | bước chép lời và phụ đề |
+| chon-y | select-ideas | bước chọn ý |
+| cat-kiem-loi | trial-cut-check | bước cắt thử, kiểm lời |
+| dung-clip | build-clips | bước dựng từng clip |
+| doc-hinh-mau | study-role-models | bước đọc quy trình, tra hình mẫu |
+| thuc-thi | execute | bước thực thi |
+| tu-ra-soat | self-review | bước tự rà soát |

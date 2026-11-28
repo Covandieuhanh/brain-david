@@ -34,6 +34,21 @@ loai_tru_rieng() {
   mv "$tam" "$ex"
 }
 
+# Tự sửa sau đợt đổi tên sang tiếng Anh (lá A11, 29/11/2026): máy nào còn hook, lối tắt trỏ vào đường dẫn tiếng Việt cũ
+# thì tự cài lại một lần (lối tắt tương thích trong tu-dong-hoa/ giữ cho hook cũ chạy được tới lúc này) · keep-old-name
+tu_sua_hook() {
+  local CL="$HOME/.claude" vai=""
+  [ "$(cat "$CL/vai-may" 2>/dev/null)" = chi-video ] && vai="--chi-video"
+  if grep -q "/tu-dong-hoa/" "$CL/settings.json" 2>/dev/null || { [ -L "$CL/skills/san-xuat-video" ] && [ ! -e "$CL/skills/video-production" ]; }; then  # keep-old-name
+    echo "⚠ Hook hoặc lối tắt còn trỏ vào tên cũ: cài lại bộ não theo tên mới"
+    bash "$REPO/automation/install-brain.sh" "$REPO" $vai >/dev/null 2>&1 && echo "✓ Đã cài lại hook và lối tắt theo tên mới" || echo "⚠ Chưa cài lại được: chạy bash $REPO/automation/install-brain.sh"
+  fi
+  if grep -q "/tu-dong-hoa/" "$HOME/.codex/hooks.json" 2>/dev/null; then   # keep-old-name
+    python3 -I "$REPO/automation/codex/install-codex.py" >/dev/null 2>&1 && echo "✓ Đã cài lại hook Codex theo tên mới (mở /hooks trong Codex, chọn Trust)"
+  fi
+  return 0
+}
+
 kiem_loi_tat() {
   local CL="$HOME/.claude" thieu=0
   for p in "$CL/david.md" "$CL/CLAUDE.md" "$CL/skills/video-production" "$CL/skills/requirements-gathering" "$CL/skills/browser-control"; do
@@ -95,6 +110,7 @@ case "$CHE_DO" in
     [ -s "$XUNG_DOT" ] && { echo "⛔ Lần đồng bộ trước bị xung đột, bộ não máy này CHƯA lên GitHub:"; cat "$XUNG_DOT"; }
     keo gc bo-nao-david
     [ $CO_RIENG = 1 ] && keo gr bo-nao-david-mac
+    tu_sua_hook
     if [ -f "$REPO/automation/work-log/install.py" ]; then
       python3 -I "$REPO/automation/work-log/install.py" claude-code --da-cai-bo-nao ||
         echo "⚠ Chưa cài được nhật ký phiên Claude Code."
@@ -107,6 +123,7 @@ case "$CHE_DO" in
     python3 -I "$REPO/automation/check-process-tree.py" || { echo "⛔ Cây quy trình chưa đạt (process-tree.md mục 2): việc gì cũng phải có lá, điểm duyệt, Xong khi, sửa rồi đẩy lại."; exit 1; }
     python3 -I "$REPO/automation/check-ai-independence.py" || { echo "⛔ Độc lập AI: phần dùng chung phải chạy được trên mọi AI, mọi máy (AGENTS.md mục Nếu bạn không phải Claude Code), sửa rồi đẩy lại."; exit 1; }
     python3 -I "$REPO/automation/root-control-gate.py" || { echo "⛔ Cổng kiểm soát gốc (knowledge-axis.md mục 7): file tầng 0 đổi phải có dòng trong root-evidence-log.md."; exit 1; }
+    python3 -I "$REPO/automation/check-two-layer-language.py" || { echo "⛔ Hai lớp ngôn ngữ (lá A11): tên máy đọc tiếng Anh đủ chữ, văn bản tiếng Việt có dấu, không viết tắt; sửa rồi đẩy lại."; exit 1; }
     python3 -I "$REPO/automation/check-wording.py" || true
     # Vòng tuần (continuous-learning Việc 1) quá 7 ngày thì nhắc, không chặn
     VT=$(ls "$REPO/projects/continuous-learning/" 2>/dev/null | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort | tail -1 | cut -c1-10)

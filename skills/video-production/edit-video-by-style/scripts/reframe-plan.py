@@ -6,7 +6,7 @@
 #   không có người/nhiều thứ cần thấy cùng lúc) ; cx = tâm khung 0–1 (tuỳ chọn, ghi đè) ; follow = khung trượt theo người
 import glob, json, os, re, shutil, statistics as st, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _chung import node_env, ma_hoa_h264
+from _shared import node_env, ma_hoa_h264
 
 P, MODE = os.path.expanduser(sys.argv[1]), sys.argv[2]
 O, MEDIA = os.path.join(P, "checks", "reframe"), os.path.join(P, "media")

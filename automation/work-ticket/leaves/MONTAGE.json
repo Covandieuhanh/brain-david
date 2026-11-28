@@ -1,5 +1,5 @@
 {
- "la": "GHEP",
+ "la": "MONTAGE",
  "ten": "Dựng ghép nhiều đoạn (clip highlight có người nói, vlog)",
  "quy_trinh": "skills/video-production/edit-video-by-style/references/multi-segment-video.md",
  "skill": "skills/video-production/edit-video-by-style",
@@ -20,7 +20,7 @@
    ]
   },
   {
-   "id": "khung",
+   "id": "framing",
    "ten": "Nâng khung từng đoạn (khung dọc) hoặc khung ngang theo skill",
    "lenh": "python3 -I {SKILL}/scripts/lift-frame.py {P}",
    "bang_chung": [

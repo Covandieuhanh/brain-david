@@ -27,7 +27,7 @@
    ]
   },
   {
-   "id": "chon-y",
+   "id": "select-ideas",
    "ten": "Tự chọn ý theo bốn câu (bối cảnh, ý trọn, mang về, chừa lại), chọn câu, lời kêu gọi",
    "bang_chung": [
     "options.json"
@@ -35,7 +35,7 @@
    "ghi": "mỗi clip: ý trọn gì, vì sao hiểu được khi xem riêng; ý loại vì sao"
   },
   {
-   "id": "cat-kiem-loi",
+   "id": "trial-cut-check",
    "ten": "Cắt thử, kiểm lời từng clip",
    "lenh": "python3 -I {SKILL}/scripts/cut-highlights.py {P}",
    "bang_chung": [
@@ -44,7 +44,7 @@
    "mat": "nghe từng clip cắt thử: câu đầu, câu cuối trọn, không mất ý"
   },
   {
-   "id": "dung-clip",
+   "id": "build-clips",
    "ten": "Dựng từng clip trong dự án riêng, mỗi phiếu clip đạt",
    "ghi": "đường dẫn thư mục chứa các dự án clip (ví dụ ~/Movies/episode-<tên>/3-highlights)",
    "kiem": [
@@ -64,7 +64,7 @@
    "kiem": []
   },
   {
-   "id": "giao",
+   "id": "deliver",
    "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
    "sau_dat": true,
    "lenh": "chép final-video.mp4 của từng clip vào ~/Movies/ready-to-post/<tập>/highlight/ → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",

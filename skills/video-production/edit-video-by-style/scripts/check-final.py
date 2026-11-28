@@ -35,7 +35,7 @@ def canh_js():
     if not os.path.exists(os.path.join(P, 'motion/src/projects.js')):
         return []   # khuôn ghép (cut-list.js): cảnh nằm trong bản dựng ghép, export-show.mjs đã soát trước khi render
     try:
-        from _chung import load
+        from _shared import load
         return load(P)['scenes']
     except Exception as e:
         loi.append(f'không đọc được scenes.js: {e}')
