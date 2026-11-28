@@ -27,12 +27,21 @@ L = round(sum(b - a for a, b in segs), 3)
 os.makedirs(os.path.join(P, "phat-hanh"), exist_ok=True)
 json.dump({"len": L, "cac-doan": segs}, open(os.path.join(P, "phat-hanh/doan-gioi-thieu.json"), "w"))
 print(f"teaser {L:.1f} s ({len(segs)} đoạn) → {fin}  · bản không teaser: {src}")
-# Cập nhật dấu xuất chính thức (lá A10): bản cuối có thêm teaser vẫn do lệnh của repo làm ra, từ bản đã có dấu
+# Cập nhật dấu xuất chính thức (lá A10): chỉ khi bản không teaser đúng là bản đã có dấu (vân tay khớp); không thì bỏ dấu, phải xuất lại
 _df = os.path.join(P, "kiem-tra/dau-xuat.json")
 if os.path.exists(_df):
     import hashlib
-    _d = json.load(open(_df, encoding="utf-8")); _h = hashlib.sha256()
-    with open(fin, "rb") as _x:
-        for _k in iter(lambda: _x.read(1 << 20), b""): _h.update(_k)
-    _d.update(sha256=_h.hexdigest(), giay_du_kien=round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src], env=env).decode()) + L, 2), gioi_thieu=L, lenh=_d.get("lenh", "") + " + doan-gioi-thieu.py")
-    json.dump(_d, open(_df, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    def _sha(f):
+        h = hashlib.sha256()
+        with open(f, "rb") as x:
+            for k in iter(lambda: x.read(1 << 20), b""): h.update(k)
+        return h.hexdigest()
+    _d = json.load(open(_df, encoding="utf-8"))
+    _s = _sha(src)
+    if _s in (_d.get("sha256"), _d.get("sha_truoc_teaser")):   # lần đầu: src là bản vừa có dấu; chạy lại teaser: src là bản trước teaser đã ghi
+        _d.update(sha_truoc_teaser=_s, sha256=_sha(fin), gioi_thieu=L, lenh=_d.get("lenh", "").split(" + ")[0] + " + doan-gioi-thieu.py",
+                  giay_xuat=round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", fin], env=env).decode()), 2))
+        json.dump(_d, open(_df, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    else:
+        os.remove(_df)
+        print("⛔ bản không teaser không phải bản có dấu xuất chính thức: đã bỏ dấu xuất; xuất lại bằng xem-truoc-ban-dung.py rồi chạy teaser")

@@ -20,7 +20,7 @@ class PhieuViec(unittest.TestCase):
         self.t = tempfile.TemporaryDirectory()
         r = Path(self.t.name)
         (r / 'la').mkdir(); (r / 'la/THU.json').write_text(json.dumps(LA), encoding='utf-8')
-        self.env = {**os.environ, 'PHIEU_VIEC_LA': str(r / 'la'), 'PHIEU_VIEC_SO': str(r / 'so')}
+        self.env = {**os.environ, 'PHIEU_VIEC_THU': '1', 'PHIEU_VIEC_LA': str(r / 'la'), 'PHIEU_VIEC_SO': str(r / 'so')}
         self.P = r / 'du-an'
 
     def tearDown(self):
@@ -85,6 +85,43 @@ class PhieuViec(unittest.TestCase):
         giao = Path(self.t.name) / 'giao'; giao.mkdir()
         (giao / 'ban.mp4').write_text('video sửa tay sau khi kiểm')
         self.assertEqual(self.pv('giao-kiem', giao).returncode, 1)
+
+    def lam_dat(self):
+        self.pv('mo', 'THU', self.P)
+        self.viet('a.txt'); self.pv('xong', self.P, 'a'); self.viet('b.txt'); self.pv('xong', self.P, 'b')
+        self.viet('ra.mp4', 'video'); self.pv('xong', self.P, 'c', '--mat', 'đã xem đầu giữa cuối, mặt rõ')
+        self.assertEqual(self.pv('kiem', self.P).returncode, 0)
+        giao = Path(self.t.name) / 'giao'; giao.mkdir(exist_ok=True)
+        (giao / 'ban.mp4').write_text('video')
+        return giao
+
+    def test_sua_sau_khi_dat_thi_cong_giao_chan(self):
+        giao = self.lam_dat()
+        self.assertEqual(self.pv('giao-kiem', giao).returncode, 0)
+        self.viet('b.txt', 'sửa phụ đề sau khi đạt')                                     # không làm lại, không xuất lại
+        r = self.pv('giao-kiem', giao)
+        self.assertEqual(r.returncode, 1); self.assertIn('hết hiệu lực sau khi đạt', r.stdout)
+
+    def test_ban_xem_nhe_theo_ban_dai(self):
+        giao = self.lam_dat()
+        (giao / 'xem-nhanh-ban.mp4').write_text('nhẹ')
+        self.assertEqual(self.pv('giao-kiem', giao).returncode, 0)
+        (giao / 'xem-nhanh-khac.mp4').write_text('nhẹ')
+        self.assertEqual(self.pv('giao-kiem', giao).returncode, 1)
+        (giao / 'xem-nhanh-khac.mp4').unlink(); (giao / '.an.mov').write_text('ẩn')
+        self.assertEqual(self.pv('giao-kiem', giao).returncode, 1)                      # file ẩn cũng bị kiểm
+
+    def test_doi_la_phai_co_ly_do(self):
+        la2 = dict(LA, la='NGAN', buoc=[{'id': 'x', 'ten': 'một bước'}])
+        (Path(self.t.name) / 'la/NGAN.json').write_text(json.dumps(la2), encoding='utf-8')
+        self.pv('mo', 'THU', self.P)
+        self.assertEqual(self.pv('mo', 'NGAN', self.P, '--moi').returncode, 1)
+        self.assertEqual(self.pv('mo', 'NGAN', self.P, '--moi', '--doi-la', 'mở nhầm lá, việc này là lá ngắn').returncode, 0)
+
+    def test_la_thu_khong_qua_cong_that(self):
+        env = {k: v for k, v in self.env.items() if k != 'PHIEU_VIEC_THU'}
+        r = subprocess.run([sys.executable, '-I', str(PV), 'mo', 'THU', self.P], capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 2)                                                 # ngoài bài kiểm: không đọc lá ở thư mục lạ
 
     def test_moi_la_dung_khung(self):
         for f in sorted((HERE / 'la').glob('*.json')):

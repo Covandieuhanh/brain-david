@@ -106,8 +106,8 @@ khi không rõ file nào là mẫu. Với yêu cầu "Giống video trước", C
 | 12 | Bàn giao bản cuối ngay khi hoàn thành, **tải đủ toàn bộ lên Drive** (David 25/11/2026; không chờ duyệt trước khi bàn giao, cây quy trình lá A6) → David góp ý (lá B13: sửa, tải bản mới lên, xoá bản cũ) hoặc chốt → David chốt thì tự dọn dẹp, đưa dự án lên Drive, xoá bản gốc theo quy trình (`../quy-tac-chung.md` mục 8) | [17](../mo-dun/17-kiem-soat-chat-luong/README.md) | `cho-dang.sh gui <tập>` → `don-tap.py --xoa <dự án>` → `luu-drive.sh <dự án>` (nền) |
 
 ### Tạo dự án
-`$SKILL` trong mọi lệnh của skill này: `SKILL=~/Documents/bo-nao-david/ky-nang/san-xuat-video/dung-video-theo-phong-cach` (thiết bị đã cài
-bộ não: `~/.claude/skills/dung-video-theo-phong-cach` trỏ tới cùng thư mục). Khi không có video mẫu thì để `""`.
+`$SKILL` trong mọi lệnh của skill này: thư mục chứa file này, tức `<repo bộ não>/ky-nang/san-xuat-video/dung-video-theo-phong-cach`
+(đường dẫn tính từ repo, giống nhau với mọi AI và mọi máy; lối tắt của từng AI như `~/.claude/skills/`, `~/.agents/skills/` cũng trỏ về đây). Khi không có video mẫu thì để `""`.
 
 ```bash
 zsh $SKILL/scripts/tao-du-an.sh "<video gốc>" "<video mẫu>" <tên-ngắn>

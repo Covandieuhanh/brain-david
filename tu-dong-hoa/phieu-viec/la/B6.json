@@ -160,7 +160,7 @@
    "doc": [
     "{REPO}/ky-nang/san-xuat-video/mo-dun/17-kiem-soat-chat-luong/README.md"
    ],
-   "lenh": "cd {P}/chuyen-dong && node xuat-video.mjs → python3 -I {SKILL}/scripts/xem-truoc-ban-dung.py {P}",
+   "lenh": "cd {P}/chuyen-dong && node xuat-video.mjs → python3 -I {SKILL}/scripts/xem-truoc-ban-dung.py {P} (video dài có teaser: chạy doan-gioi-thieu.py ngay sau lệnh xuất, trước bước soát bản cuối)",
    "bang_chung": [
     "video-hoan-chinh.mp4",
     "kiem-tra/dau-xuat.json"
@@ -205,7 +205,8 @@
    "ghi": "tên tập trong ~/Movies/cho-dang (chỉ tên thư mục)",
    "kiem": [
     "python3 -I {REPO}/tu-dong-hoa/phieu-viec/phieu-viec.py giao-kiem \"$HOME/Movies/cho-dang/{GHI}\""
-   ]
+   ],
+   "ghi_min": 1
   },
   {
    "id": "ghi-lai",

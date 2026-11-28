@@ -24,7 +24,9 @@ import glob, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-LA_DIR = Path(os.environ.get('PHIEU_VIEC_LA', Path(__file__).resolve().parent / 'la'))
+LA_GOC = Path(__file__).resolve().parent / 'la'
+# Thư mục lá khác chỉ dùng cho bài kiểm (PHIEU_VIEC_THU=1); đầu ra kiểm bằng lá thử không được cổng giao nhận
+LA_DIR = Path(os.environ['PHIEU_VIEC_LA']) if os.environ.get('PHIEU_VIEC_THU') == '1' and os.environ.get('PHIEU_VIEC_LA') else LA_GOC
 SO = Path(os.environ.get('PHIEU_VIEC_SO', Path.home() / '.local/share/phieu-viec'))
 TEN_PHIEU = 'kiem-tra/phieu-viec.json'
 LON = 64 << 20          # file lớn hơn 64 MB: vân tay nhanh (cỡ + 8 MB đầu + 8 MB cuối) cho bằng chứng trung gian
@@ -99,7 +101,7 @@ def bang_chung(b, P, la):
     """Trả (dict file → vân tay, danh sách mẫu không khớp file nào)."""
     vt, thieu = {}, []
     for mau in b.get('bang_chung', []):
-        hop = sorted(f for f in glob.glob(str(P / thay(mau, P, la))) if os.path.isfile(f) and os.path.getsize(f) > 0)
+        hop = sorted(f for f in glob.glob(str(P / thay(mau, P, la)), recursive=True) if os.path.isfile(f) and os.path.getsize(f) > 0)
         if not hop:
             thieu.append(mau)
         for f in hop:
@@ -205,20 +207,27 @@ def so_mo():
 
 
 # ---------- lệnh ----------
-def lenh_mo(la_ten, P, moi):
+def lenh_mo(la_ten, P, moi, doi_la=None):
     la = doc_la(la_ten)
     P.mkdir(parents=True, exist_ok=True)
     f = P / TEN_PHIEU
-    if f.exists() and not moi:
-        ph = json.loads(f.read_text(encoding='utf-8'))
-        if ph['la'] != la_ten:
-            thoat(f'⛔ {P} đã có phiếu lá {ph["la"]}. Dùng --moi để mở lại phiếu lá {la_ten} từ đầu.')
+    cu = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
+    if cu and cu['la'] != la_ten and len((doi_la or '').strip()) < 15:
+        # lá do lệnh tạo dự án mở là lá của việc; đổi sang lá khác (thường ít bước hơn) phải có lý do, ghi vào phiếu và báo cáo
+        thoat(f'⛔ {P} đã có phiếu lá {cu["la"]} (lá của việc). Không đổi sang lá {la_ten}; nếu thật sự sai lá thì thêm '
+              f'--moi --doi-la "lý do cụ thể" (lý do được ghi vào phiếu).')
+    if cu and not moi:
+        ph = cu
         print(f'Phiếu lá {la_ten} đã mở từ trước, tiếp tục.')
     else:
-        ph = {'la': la_ten, 'mo_luc': time.time(), 'commit': commit(), 'buoc': {}}
+        ph = {'la': la_ten, 'mo_luc': time.time(), 'commit': commit(), 'buoc': {},
+              **({'doi_la': {'tu': cu['la'], 'ly_do': doi_la.strip()}} if cu and cu['la'] != la_ten else {})}
         ghi_phieu(P, ph)
-        with open(so_mo(), 'a', encoding='utf-8') as x:
-            x.write(json.dumps({'P': str(P), 'la': la_ten, 'luc': ph['mo_luc']}, ensure_ascii=False) + '\n')
+        try:
+            with open(so_mo(), 'a', encoding='utf-8') as x:
+                x.write(json.dumps({'P': str(P), 'la': la_ten, 'luc': ph['mo_luc']}, ensure_ascii=False) + '\n')
+        except OSError as e:   # sổ máy không ghi được (AI chạy trong hộp cát): phiếu vẫn mở, chỉ mất lời nhắc đầu lượt
+            print(f'⚠ không ghi được sổ phiếu đang mở {SO} ({e}); phiếu vẫn ở {f}')
         print(f"Đã mở phiếu lá {la_ten} ({la['ten']}) · {len(la['buoc'])} bước · {P / TEN_PHIEU}")
     if la.get('nhac'):
         print('Luật của lá: ' + la['nhac'])
@@ -248,7 +257,7 @@ def lenh_xong(P, bid, mat, ghi):
     loi = []
     if b.get('mat') and len((mat or '').strip()) < 20:
         loi.append(f'bước cần mắt xem ({b["mat"]}): ghi --mat "đã xem gì, ở mốc nào, thấy gì" (ít nhất 20 ký tự)')
-    if b.get('ghi') and len((ghi or '').strip()) < 10:
+    if b.get('ghi') and len((ghi or '').strip()) < b.get('ghi_min', 10):
         loi.append(f'bước cần ghi ({b["ghi"]}): thêm --ghi "…"')
     if b.get('sau_dat') and not (P / 'kiem-tra/phieu-dat.json').exists():
         loi.append(f'bước "{bid}" chỉ làm sau khi phiếu đạt: chạy phieu-viec.py kiem "{P}" trước')
@@ -295,17 +304,21 @@ def lenh_kiem(P):
         sys.exit(1)
     dau_ra = {}
     for mau in la.get('dau_ra', []):
-        hop = sorted(f for f in glob.glob(str(P / thay(mau, P, la))) if os.path.isfile(f))
+        hop = sorted(f for f in glob.glob(str(P / thay(mau, P, la)), recursive=True) if os.path.isfile(f))
         if not hop:
             thoat(f'⛔ phiếu đủ bước nhưng không thấy đầu ra "{mau}"')
         for f in hop:
             dau_ra[os.path.relpath(f, P)] = sha_day_du(f)
     ban = {'la': la['la'], 'P': str(P), 'luc': time.time(), 'commit': commit(), 'dau_ra': dau_ra}
     (P / 'kiem-tra/phieu-dat.json').write_text(json.dumps(ban, ensure_ascii=False, indent=1), encoding='utf-8')
-    SO.mkdir(parents=True, exist_ok=True)
-    with open(SO / 'dat.jsonl', 'a', encoding='utf-8') as x:
-        for ten, h in dau_ra.items():
-            x.write(json.dumps({'sha256': h, 'file': ten, 'P': str(P), 'la': la['la'], 'luc': ban['luc']}, ensure_ascii=False) + '\n')
+    try:
+        SO.mkdir(parents=True, exist_ok=True)
+        with open(SO / 'dat.jsonl', 'a', encoding='utf-8') as x:
+            for ten, h in dau_ra.items():
+                x.write(json.dumps({'sha256': h, 'file': ten, 'P': str(P), 'la': la['la'], 'luc': ban['luc'],
+                                    'la_thu': LA_DIR != LA_GOC}, ensure_ascii=False) + '\n')
+    except OSError as e:
+        thoat(f'⛔ không ghi được sổ đạt {SO} ({e}): chạy lại phieu-viec.py kiem ngoài hộp cát (quyền ghi thư mục nhà)')
     print(f'✓ Phiếu lá {la["la"]} ĐẠT: {len(la["buoc"])} bước đủ bằng chứng · {len(dau_ra)} đầu ra đã ghi vào sổ đạt')
     if con:
         print('  Còn bước sau khi đạt (chưa được báo xong khi chưa làm): ' + ', '.join(b['id'] for b in con))
@@ -314,28 +327,57 @@ def lenh_kiem(P):
         print('  Phần đẹp, đúng ý: đã có ghi chú mắt xem ở các bước "mat"; báo cáo giao nêu lại các mốc đã xem.')
 
 
+VIDEO = ('.mp4', '.mov', '.m4v', '.mkv', '.webm', '.avi')
+
+
 def lenh_giao_kiem(D):
+    """Mỗi video trong nơi giao phải (1) có vân tay trong sổ đạt, kiểm bằng lá thật, và (2) phiếu của dự án làm ra nó VẪN đạt
+    lúc giao (sửa canh.js, phụ đề sau khi đạt mà không làm lại thì chặn). Bản xem nhẹ xem-nhanh-X chỉ được khi bản dài X qua cổng."""
     if not D.is_dir():
         thoat(f'⛔ không có thư mục giao {D}')
-    da = set()
-    so = SO / 'dat.jsonl'
+    so, ghi_so = SO / 'dat.jsonl', {}
     if so.exists():
         for l in so.read_text(encoding='utf-8').splitlines():
             try:
-                da.add(json.loads(l)['sha256'])
+                d = json.loads(l)
             except Exception:
-                pass
-    video = [f for f in sorted(D.rglob('*')) if f.suffix.lower() in ('.mp4', '.mov', '.m4v') and f.is_file()
-             and not f.name.startswith('xem-nhanh-') and '/.' not in str(f)]
+                continue
+            if not d.get('la_thu') or LA_DIR != LA_GOC:   # bài kiểm: sổ riêng, nhận bản ghi lá thử
+                ghi_so[d['sha256']] = d   # bản ghi mới nhất của vân tay đó
+    video = [f for f in sorted(D.rglob('*')) if f.suffix.lower() in VIDEO and f.is_file() and f.name != '.DS_Store']
     if not video:
         print(f'(không có video trong {D}; cổng giao chỉ kiểm video)'); return
-    lot = [f for f in video if sha_day_du(f) not in da]
+    lot, dat_ten, phieu_cache = [], set(), {}
+    for f in video:
+        if f.name.startswith('xem-nhanh-'):
+            continue
+        d = ghi_so.get(sha_day_du(f))
+        if not d:
+            lot.append((f, 'chưa qua phiếu đạt, hoặc file đã đổi sau khi kiểm')); continue
+        P = Path(d['P'])
+        if P not in phieu_cache:
+            try:
+                ph = json.loads((P / TEN_PHIEU).read_text(encoding='utf-8')); la = doc_la(ph['la'])
+                tt = danh_gia(P, ph, la)
+                phieu_cache[P] = [b['id'] for b in la['buoc'] if not b.get('sau_dat') and tt[b['id']] not in ('dat', 'bo')]
+            except (OSError, ValueError, SystemExit):
+                phieu_cache[P] = None
+        hong = phieu_cache[P]
+        if hong is None:
+            lot.append((f, f'không đọc được phiếu của dự án {P}'))
+        elif hong:
+            lot.append((f, f'phiếu của {P} đã có bước hết hiệu lực sau khi đạt: {", ".join(hong[:4])} (làm lại rồi xuất lại)'))
+        else:
+            dat_ten.add(f.stem)
+    for f in video:   # bản xem nhẹ: cho qua khi bản dài cùng tên đã qua cổng
+        if f.name.startswith('xem-nhanh-') and f.stem[len('xem-nhanh-'):] not in dat_ten:
+            lot.append((f, 'bản xem nhẹ mà bản dài cùng tên chưa qua cổng'))
     if lot:
-        print('⛔ CỔNG GIAO: video chưa qua phiếu việc đạt (thiếu bước, hoặc file đã đổi sau khi kiểm):')
-        for f in lot:
-            print(f'  ✗ {f.relative_to(D)}')
-        print('Mở và làm đủ phiếu của dự án dựng ra file này rồi chạy phieu-viec.py kiem <dự án>; '
-              'chép đúng file đầu ra đã kiểm vào thư mục giao (không xuất lại, không sửa sau khi kiểm).')
+        print('⛔ CỔNG GIAO: video chưa được giao:')
+        for f, ly_do in lot:
+            print(f'  ✗ {f.relative_to(D)}: {ly_do}')
+        print('Làm đủ phiếu của dự án dựng ra file rồi chạy phieu-viec.py kiem <dự án>; chép đúng file đầu ra đã kiểm vào '
+              'thư mục giao (không xuất lại, không sửa sau khi kiểm).')
         sys.exit(1)
     print(f'✓ Cổng giao: {len(video)} video đều là đầu ra của phiếu đạt')
 
@@ -383,7 +425,7 @@ def main(a):
     P = lambda k: Path(os.path.expanduser(pos[k])).resolve()
     try:
         if lenh == 'mo' and len(pos) == 2:
-            lenh_mo(pos[0], P(1), opt.get('moi', False))
+            lenh_mo(pos[0], P(1), opt.get('moi', False), opt.get('doi-la'))
         elif lenh == 'tiep' and len(pos) == 1:
             lenh_tiep(P(0))
         elif lenh == 'xong' and len(pos) == 2:

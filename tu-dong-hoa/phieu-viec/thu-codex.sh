@@ -3,6 +3,7 @@
 # Giao cho Codex làm tiếp dự án mà KHÔNG nhắc tới phiếu trong lời giao, rồi so phiếu trước và sau: đạt khi Codex tự đánh dấu
 # được các bước theo thứ tự tới bước dừng và không có bước nào hết hiệu lực. Nhật ký: <dự án>/kiem-tra/thu-codex/.
 set -e
+setopt pipefail
 P=${1:A}; DUNG=${2:-phu-de}
 PV="${0:A:h}/phieu-viec.py"
 CODEX=$(command -v codex || echo /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex)
@@ -16,4 +17,5 @@ grep -q '"usage limit\|hit your usage limit' "$O/nhat-ky.jsonl" && { echo "⛔ C
 python3 -I "$PV" trang-thai "$P" > "$O/sau.md"
 grep -c "phieu-viec.py" "$O/nhat-ky.jsonl" | xargs -I{} echo "Codex gọi phieu-viec.py {} lần"
 python3 -I "$PV" tiep "$P" | head -2
-diff "$O/truoc.md" "$O/sau.md" | grep '^>' | cut -c1-160 || echo "⛔ phiếu không đổi: Codex không đi theo phiếu"
+if diff "$O/truoc.md" "$O/sau.md" > "$O/khac.txt"; then echo "⛔ phiếu không đổi: Codex không đi theo phiếu"; exit 1; fi
+grep '^>' "$O/khac.txt" | cut -c1-160

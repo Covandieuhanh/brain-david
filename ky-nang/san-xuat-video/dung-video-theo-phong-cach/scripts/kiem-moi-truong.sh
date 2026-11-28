@@ -1,11 +1,11 @@
 #!/bin/zsh
 # Kiểm tra công cụ cần cho quy trình. In ra cái còn thiếu và lệnh cài. Mọi máy: Mac, Windows (WSL2), Linux.
-# Cài đủ đúng phiên bản khoá một lần: bash ~/Documents/bo-nao-david/tu-dong-hoa/thiet-bi-khac/cai-cong-cu-video.sh
-# So kết quả dựng với Mac chính: zsh ~/Documents/bo-nao-david/tu-dong-hoa/thiet-bi-khac/kiem-tra-thiet-bi.sh
+# Cài đủ đúng phiên bản khoá một lần: bash <repo>/tu-dong-hoa/thiet-bi-khac/cai-cong-cu-video.sh
+# So kết quả dựng với Mac chính: zsh <repo>/tu-dong-hoa/thiet-bi-khac/kiem-tra-thiet-bi.sh
 export PATH=$HOME/.local/bin:/opt/homebrew/bin:$PATH
 export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 MODEL=~/whisper-models/ggml-large-v3-turbo.bin
-CAI="bash ~/Documents/bo-nao-david/tu-dong-hoa/thiet-bi-khac/cai-cong-cu-video.sh"
+CAI="bash ${0:A:h}/../../../../tu-dong-hoa/thiet-bi-khac/cai-cong-cu-video.sh"   # repo tính từ vị trí script, không ghi cố định thư mục máy
 ok=1
 chk() { if eval "$2" >/dev/null 2>&1; then echo "✅ $1"; else echo "❌ $1 — cài: $3"; ok=0; fi; }
 if [[ $OSTYPE == darwin* ]]; then

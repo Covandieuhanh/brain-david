@@ -8,7 +8,7 @@ description: "Quy trình lá B5: dựng một đoạn thử ngắn để David x
 video dài (đủ dài để việc dựng cả bản tốn nhiều công sức, Claude tự cân nhắc) — Claude dựng đoạn thử trước, tự xem và soát, rồi dựng luôn cả video; chỉ dừng chờ khi David yêu cầu xem trước.
 
 **Đầu vào:** dự án gốc đã làm sạch, đã có phụ đề được rà soát chữ (`tu-lieu/video-goc.mp4`, `chuyen-dong/src/phu-de.js`).
-Trong các lệnh dưới: `SKILL=~/Documents/bo-nao-david/ky-nang/san-xuat-video/dung-video-theo-phong-cach`.
+Trong các lệnh dưới: `SKILL=<repo bộ não>/ky-nang/san-xuat-video/dung-video-theo-phong-cach` (giống nhau với mọi AI).
 
 ## Các bước
 1. **Chọn đoạn ngắn trọn vẹn ý, thể hiện rõ thay đổi nhất** (không cố định số giây, thường 1–2 phút — `quy-tac-chung.md` mục 8): đoạn có mật độ ý cao, có nhiều ý cần hình liền nhau (để thấy được nhiều cách trình bày và chuyển

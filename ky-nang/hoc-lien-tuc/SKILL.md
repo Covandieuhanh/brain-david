@@ -29,7 +29,7 @@ ghi nhật ký thay đổi, push, rồi báo David một dòng cho mỗi thay đ
 4. Chạy công cụ đo chồng chéo (`python3 -I ky-nang/tai-cau-truc/do-chong-cheo.py`) khi sửa từ 5 chỗ trở lên trong tuần; công cụ báo "NÊN NÂNG CẤP" thì nhắc David một dòng (Việc 4).
 
 ## Việc 1 — Nhìn lại tuần (hệ thống tự động gửi `[TU-HOC]` 07:00 sáng thứ 6 — ngày tổng kết tuần, hoặc khi David yêu cầu)
-Hệ thống tự động đã ghi sẵn tín hiệu cuối mỗi phiên (hook `tu-dong-hoa/hoc-lien-tuc/ghi-tin-hieu.py` ghi vào `~/.claude/hoc-lien-tuc/tin-hieu.jsonl`), không tốn token.
+Hệ thống tự động đã ghi sẵn tín hiệu cuối mỗi phiên Claude (hook `tu-dong-hoa/hoc-lien-tuc/ghi-tin-hieu.py` ghi vào `~/.claude/hoc-lien-tuc/tin-hieu.jsonl`), không tốn token. **Trước khi gom, chạy `python3 -I tu-dong-hoa/hoc-lien-tuc/tin-hieu-ai-khac.py`** để thêm tín hiệu từ phiên Codex (khoá `"ai"`): bộ não học từ mọi AI David dùng, không chỉ Claude.
 1. Chạy `python3 -I tu-dong-hoa/hoc-lien-tuc/dem-ky-nang.py 7` để có danh sách skill dùng nhiều, skill bị sửa nhiều, skill không dùng.
 2. Đọc các dòng 7 ngày qua trong `tin-hieu.jsonl` (chỉ trường `david_sua`, `skill`, `loi_cong_cu`). Gom **điều lặp ít nhất 2 lần**: cùng một
    lỗi, cùng một câu David phải nhắc, cùng một việc David làm thủ công. Cần thêm ngữ cảnh thì chạy `python3 -I tu-dong-hoa/tim-phien.py "<từ khoá>"`,
@@ -56,7 +56,7 @@ Hệ thống tự động đã ghi sẵn tín hiệu cuối mỗi phiên (hook `
 Nguồn: tài liệu, link, thư mục, hoặc "quy trình vừa làm trong phiên này". Khi đọc nguồn, phân biệt cách gọi và nghĩa theo [hệ thuật ngữ](../../co-so-tri-thuc/bang-thuat-ngu.md#áp-dụng-khi-trao-đổi-và-học-từ-nguồn-mới) trước khi rút bài học.
 1. Có skill gần đúng việc này thì **bổ sung vào skill đó** (ưu tiên). Chỉ tạo skill mới khi việc lặp ít nhất 3 lần hoặc David yêu cầu.
 2. Tạo mới: theo `skill-creator`; thư mục `ky-nang/<ten-khong-dau>/SKILL.md`; mô tả nói rõ khi nào dùng (câu David hay nói);
-   thêm một dòng vào bảng chọn skill trong `AGENTS.md`; chạy `bash tu-dong-hoa/cai-dat-bo-nao.sh` nếu skill cần liên kết vào `~/.claude/skills`.
+   thêm một dòng vào bảng chọn skill trong `AGENTS.md`; chạy `bash tu-dong-hoa/cai-dat-bo-nao.sh` (Claude) và `bash tu-dong-hoa/cai-dat-bo-nao.sh --codex` (Codex) để lối tắt của từng AI nhận skill mới.
 3. Thử một lần trên việc thật hoặc đoạn ngắn (`quy-tac-thu-bang-doan-ngan`), rồi báo David một dòng.
 
 ## Việc 4 — Nâng cấp (định kỳ, cả bộ não một đợt)

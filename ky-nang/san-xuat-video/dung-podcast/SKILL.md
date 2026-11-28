@@ -13,7 +13,7 @@ description: Biến một podcast (file âm thanh mp3/m4a/wav, hoặc video podc
 David đưa **một tập podcast** (file âm thanh, hoặc video mà David không muốn dùng hình). Mục tiêu: video **đăng được ngay**, mọi khung hình
 là đồ hoạ chuyển động theo lời nói. Vì không có hình người, skill dùng **sân khấu nền** (`san-khau.jsx`) chạy suốt video để lấp khoảng trống, các cảnh đặt lên trên.
 
-Skill này dùng chung template Remotion và phần lớn script của skill gốc — `$BASE=~/.claude/skills/dung-video-theo-phong-cach`, `$SKILL` = thư mục này.
+Skill này dùng chung template Remotion và phần lớn script của skill gốc — `$SKILL` = thư mục chứa file này (trong repo: `ky-nang/san-xuat-video/dung-podcast`), `BASE=$SKILL/../dung-video-theo-phong-cach` (đường dẫn tính từ repo, giống nhau với mọi AI và mọi máy).
 Luật nội dung của skill gốc vẫn áp dụng. Lệnh chạy quá 2 phút thì chạy nền. Claude giữ task list theo các bước.
 
 **Không hỏi** (`../../chuan-muc-lam-viec.md` mục 2): chữ thumbnail, tên các phần (TOPICS), nền lắng hay lưới tối do Claude tự chọn

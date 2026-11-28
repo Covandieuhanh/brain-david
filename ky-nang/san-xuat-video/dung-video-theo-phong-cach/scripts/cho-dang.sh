@@ -76,6 +76,8 @@ case $V in
     [ -d "$CD" ] || { echo "✓ $TAP: Mac không còn bản chờ đăng"; exit 0; }
     [ $QUA_WIN = 1 ] && { date "+đã đăng %d/%m/%Y %H:%M" > "$CD/da-dang.txt"; tai_len "$CD" "thanh-pham/$TAP" /XF .DS_Store || exit 1; print -r -- "✓ $TAP: đã ghi đã đăng trên Drive; vẫn giữ bản ở $(o_dau "$CD")"; exit 0; }
     [ $KHONG_DRIVE = 1 ] && { date "+đã đăng %d/%m/%Y %H:%M" > "$CD/da-dang.txt"; print -r -- "✓ $TAP: đã ghi da-dang.txt, giữ bản ở $(o_dau "$CD") (Google Drive chưa chạy nên chưa ghi lên Drive)"; exit 0; }
+    # có file mới chưa lên Drive thì file đó cũng phải qua cổng giao (lá A10); bản đã giao từ trước thì không kiểm lại
+    khop "$CD" "$TP" || python3 -I "$BO_NAO/tu-dong-hoa/phieu-viec/phieu-viec.py" giao-kiem "$CD" || exit 1
     rsync -a $EX "$CD/" "$TP/" || exit 1; cho_len "$TP" || exit 1   # thiếu gì trên Drive thì bổ sung trước
     khop "$CD" "$TP" || { echo "✗ Drive chưa khớp, giữ bản Mac"; exit 1; }
     date "+đã đăng %d/%m/%Y %H:%M" > "$TP/da-dang.txt"

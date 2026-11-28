@@ -64,6 +64,8 @@ for i, (a, b) in enumerate(keep):
 fc.append(f"{cat}concat=n={len(keep)}:v=1:a=1[v][a]")
 
 out = os.path.join(MEDIA, "video-goc.mp4")
+# bản sạch mới: bỏ bản trước nâng khung cũ, để nang-khung.py tính và nung lại từ bản mới (lá A10)
+if os.path.exists(os.path.join(MEDIA, "video-goc-truoc-nang.mp4")): os.remove(os.path.join(MEDIA, "video-goc-truoc-nang.mp4"))
 script = os.path.join(O, "bo-loc.txt")
 open(script, "w").write(";\n".join(fc))
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-stats", "-i", raw, "-/filter_complex", script,

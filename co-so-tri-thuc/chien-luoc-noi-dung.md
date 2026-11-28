@@ -23,4 +23,4 @@ description: "Chiến lược nội dung (david.md mục 5, 8): kênh video, b�
   - Gói công nghệ: có liên quan tới một mục tiêu / nỗi đau / vấn đề mà một gói công nghệ giải quyết được không?
 - **Bước 3, bán được gì:** mọi phiếu lọc ghi một dòng mục tiêu hay nỗi đau → gói nào (công nghệ / trainer / hợp tác tài chính) → bước tiếp theo trong phễu.
 - **Cây nội dung kênh trainer:** Gốc = làm chủ bản thân · Nhánh chính = áp dụng vào công việc của chính họ · Nhánh phụ = mối quan hệ (khi bắt nguồn từ bản thân) · Nhân hiệu = hành trình chỉ khi dẫn tới phát triển con người (ngoài ba hướng thì không dùng, chưa rõ thì hỏi David).
-- **David chỉ đưa tài nguyên**; Claude tự phân tích theo bộ lọc, đề xuất làm gì / ở đâu / lúc nào, rồi hỏi lại. Không có khung thời lượng cố định. Chi tiết: `~/.claude/skills/san-xuat-video/mo-dun/00-sang-loc-noi-dung/README.md`.
+- **David chỉ đưa tài nguyên**; Claude tự phân tích theo bộ lọc, đề xuất làm gì / ở đâu / lúc nào, rồi hỏi lại. Không có khung thời lượng cố định. Chi tiết: `ky-nang/san-xuat-video/mo-dun/00-sang-loc-noi-dung/README.md`.

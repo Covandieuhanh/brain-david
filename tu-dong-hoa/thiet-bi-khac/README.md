@@ -45,4 +45,4 @@ Thiết bị mới: lần đầu cài, chạy `kiem-tra-thiet-bi.sh` để xác 
 
 ## Nhiều thiết bị cùng đẩy
 
-Đầu phiên Claude kéo về, cuối phiên đẩy lên; git tự gộp khi hai thiết bị sửa khác chỗ. Nếu hai thiết bị sửa trùng một dòng, `dong-bo.sh` huỷ lần gộp (không mất bản nào) và ghi `~/.claude/logs/xung-dot-nao.txt`. Đầu phiên sau, Claude thấy cảnh báo ⛔ và gộp thủ công giúp David.
+Đầu phiên Claude kéo về, cuối phiên đẩy lên; git tự gộp khi hai thiết bị sửa khác chỗ. Nếu hai thiết bị sửa trùng một dòng, `dong-bo.sh` huỷ lần gộp (không mất bản nào) và ghi `~/.claude/logs/xung-dot-nao.txt` (đường dẫn lưu chung cho mọi AI trên máy; dong-bo.sh tự tạo). Đầu phiên sau, AI chạy dong-bo.sh (Claude: hook tự chạy) thấy cảnh báo ⛔ và gộp thủ công giúp David.

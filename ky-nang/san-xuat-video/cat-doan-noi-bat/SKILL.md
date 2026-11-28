@@ -10,7 +10,7 @@ description: Cắt một video dài (bản YouTube 5–60 phút) thành các cli
 
 **Đọc trước:** `../quy-tac-chung.md` (mục 8) · hồ sơ `../ho-so-thuong-hieu/doan-noi-bat.md`. Lỗi thường gặp: đọc của `$BASE`, thêm của `$POD` khi nguồn là podcast.
 
-`$BASE=~/.claude/skills/dung-video-theo-phong-cach`, `$POD=~/.claude/skills/dung-podcast`, `$SKILL` là thư mục này. Skill này đảm nhận **nhận loại
+`$SKILL` là thư mục chứa file này (trong repo: `ky-nang/san-xuat-video/cat-doan-noi-bat`), `BASE=$SKILL/../dung-video-theo-phong-cach`, `POD=$SKILL/../dung-podcast` (đường dẫn tính từ repo, giống nhau với mọi AI và mọi máy). Skill này đảm nhận **nhận loại
 video gốc, hiểu cả video, chọn khoảnh khắc, cắt câu, bố trí lời kêu gọi hành động**; phần dựng dùng quy trình của skill tương ứng.
 
 Mục tiêu: từ một video gốc, Claude **tự chọn ý** rồi ra các clip ngắn **cùng loại với video gốc**. Mỗi clip là **một ý trọn vẹn** và đạt cùng lúc **hai mục tiêu**:

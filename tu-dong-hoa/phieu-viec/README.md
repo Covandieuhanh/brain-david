@@ -18,7 +18,7 @@ Lá của việc (tra ở [cây quy trình](../../quy-trinh.md)) và thư mục 
 
 ## Các bước
 
-1. **Mở phiếu:** `python3 -I tu-dong-hoa/phieu-viec/phieu-viec.py mo <lá> <thư mục>`. Lệnh tạo dự án video tự mở phiếu: `tao-du-an.sh` mở B6, `tao-podcast.sh` mở B7, `tao-doan-noi-bat.sh` mở B8, `tao-dung-ghep.sh` mở GHEP (biến `PHIEU_LA` đổi lá khi cần).
+1. **Mở phiếu:** `python3 -I tu-dong-hoa/phieu-viec/phieu-viec.py mo <lá> <thư mục>`. Lệnh tạo dự án video tự mở phiếu: `tao-du-an.sh` mở B6, `tao-podcast.sh` mở B7, `tao-doan-noi-bat.sh` mở B8, `tao-dung-ghep.sh` mở GHEP.
 2. **Làm từng bước:** `phieu-viec.py tiep <thư mục>` in bước kế tiếp: file phải đọc trọn, lệnh của repo, bằng chứng phải có, lệnh kiểm phải đạt. Làm xong thì `phieu-viec.py xong <thư mục> <bước>` (bước cần mắt xem thêm `--mat "đã xem gì, thấy gì"`, bước cần ghi thêm `--ghi "…"`). Bước được phép bỏ: `phieu-viec.py bo <thư mục> <bước> --ly-do "…"`.
 3. **Kiểm cả phiếu:** `phieu-viec.py kiem <thư mục>`. Đạt thì vân tay đầu ra (file video cuối) vào sổ đạt của máy (`~/.local/share/phieu-viec/dat.jsonl`).
 4. **Bước sau khi đạt** (giao, ghi lại): giao video chỉ qua `cho-dang.sh gui <tập>`; lệnh này chạy cổng giao `phieu-viec.py giao-kiem` và từ chối video không phải đầu ra của phiếu đạt.

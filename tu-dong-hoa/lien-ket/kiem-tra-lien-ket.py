@@ -31,6 +31,8 @@ NAO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MIEN_MO_TA = {
     "AGENTS.md": "Cửa vào cho mọi AI: thứ tự đọc, sáu luật không được phá, bảng chọn skill theo việc.",
     "CLAUDE.md": "Cấu hình Claude Code của repo: nạp AGENTS.md.",
+    "GEMINI.md": "Lối vào cho Gemini và Antigravity: trỏ về AGENTS.md, luật phiếu việc.",
+    ".github/copilot-instructions.md": "Lối vào cho GitHub Copilot: trỏ về AGENTS.md, luật phiếu việc.",
     "co-so-tri-thuc/chi-dan-toan-cuc.md": "Luật chung của David cho mọi phiên Claude (bản gốc của ~/.claude/CLAUDE.md), nạp hồ sơ david.md.",
     "co-so-tri-thuc/david.md": "Hồ sơ David Trần cho Claude: là ai, cách làm việc, luật cá nhân, bảng tra mục 4–9 (nghề, nội dung, CCL, huyền học).",
     "co-so-tri-thuc/ho-so-ca-nhan.md": "Hồ sơ thấu hiểu bản thân David: tính cách, điểm mạnh, điểm cần cải thiện, nguyên tắc, động cơ.",

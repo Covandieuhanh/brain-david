@@ -8,8 +8,8 @@ description: "Tách một buổi nói dài (buổi gặp, buổi 1:1, bài giả
 lần đầu ngày 22/11/2026 (buổi gặp 37 phút thành 3 video); kế hoạch dùng lại được ở [vi-du-tach-video.json](vi-du-tach-video.json).
 
 **Đầu vào:** video buổi nói (nhận theo lá B2 `phan-phoi-da-kenh/references/nhan-tai-nguyen.md`).
-Trong các lệnh dưới: `SKILL=~/Documents/bo-nao-david/ky-nang/san-xuat-video/dung-video-theo-phong-cach` (máy tính đã cài bộ não thì
-`~/.claude/skills/dung-video-theo-phong-cach` trỏ cùng chỗ). Máy Windows: lệnh chạy trong WSL Ubuntu.
+Trong các lệnh dưới: `SKILL=<repo bộ não>/ky-nang/san-xuat-video/dung-video-theo-phong-cach` (giống nhau với mọi AI; lối tắt
+của từng AI trỏ cùng chỗ). Máy Windows: lệnh chạy trong WSL Ubuntu.
 
 **Thứ tự:** bước 1–2 (nhận, làm sạch, chép lời, phân hướng) là phần lọc, làm xong thì dựng luôn, không trình 4 phần, như `phan-phoi-da-kenh`
 bước 0–1; bước 3 trở đi (cắt, dựng, phát hành) làm liền sau đó.

@@ -56,6 +56,22 @@ Việc gì cũng có quy trình và đi từ gốc lên: tra **[cây quy trình]
 
 ## Nếu bạn không phải Claude Code
 
+Bộ não dùng được cho **mọi AI** (Claude, Codex, Gemini và Antigravity, Copilot, Cursor, AI trên web) với cùng tiêu chí đạt. Lối vào riêng của một số AI ([GEMINI.md](GEMINI.md), [.github/copilot-instructions.md](.github/copilot-instructions.md), chỉ dẫn toàn cục của Codex) chỉ trỏ về file này. Công cụ `tu-dong-hoa/kiem-doc-lap-ai.py` (chạy trong `soat-sau-viec.sh`) chặn phần dùng chung nào chỉ chạy được trên một AI.
+
+**Công cụ riêng của từng AI:** skill có nhắc tên công cụ của Claude thì dùng cách tương đương của bạn.
+
+| Skill ghi | Nghĩa là | Không có thì |
+|---|---|---|
+| `SendUserFile`, "gửi file cho David" | đưa tệp cho David xem | đính kèm tệp, hoặc ghi đường dẫn đầy đủ của tệp trong câu trả lời |
+| `AskUserQuestion`, "hỏi David" | hỏi một câu có lựa chọn | hỏi bằng chữ, đánh số lựa chọn, đề xuất đứng đầu |
+| tác tử phụ, agent phụ | giao việc đọc hoặc soát cho một tác tử khác | tự làm tuần tự; bước "AI khác soát diff" thì nhờ David mở một phiên AI khác |
+| trình duyệt trong app, Claude in Chrome, `mcp__…` | thao tác trang web | trình duyệt mà bạn có; không có thì nói rõ bước đó chưa làm được |
+| hook (`SessionStart`, `UserPromptSubmit`) | đầu phiên kéo bản mới nhất từ GitHub, nhắc phiếu việc đầu lượt | đầu mỗi việc tự chạy `bash tu-dong-hoa/dong-bo.sh --keo` (bản bộ não mới nhất; không chạy được thì nói rõ đang dùng bản nào), `python3 -I tu-dong-hoa/phieu-viec/phieu-viec.py dang-mo`, và đọc `bao-cao-trang-thai.md` |
+| `/<tên skill>` | gọi một skill | mở `SKILL.md` của skill đó (tra ở `quy-trinh.md`) và làm theo |
+
+**Không chạy được lệnh** (AI trên web, chỉ đọc): vẫn đi theo phiếu bằng chữ: mở `tu-dong-hoa/phieu-viec/la/<lá>.json`, làm đúng thứ tự từng bước, ghi bảng tiến độ (bước · đã làm · bằng chứng · chưa làm được vì sao) trong câu trả lời.
+
+
 - Skill là tài liệu quy trình: bạn đọc `SKILL.md` khi việc khớp với phần mô tả, rồi làm theo như luật của chính bạn. Chữ "Claude" trong skill và bộ nhớ nghĩa là bạn.
 - Codex: cài bằng `bash tu-dong-hoa/cai-dat-bo-nao.sh --codex` (skill vào `~/.agents/skills/`, chỉ dẫn toàn cục, hook phiếu việc). AI không có hook thì đầu mỗi việc tự chạy `python3 -I tu-dong-hoa/phieu-viec/phieu-viec.py dang-mo`.
 - Đường dẫn `~/.claude/skills/...` tương ứng với `ky-nang/...` trong repo. `~/.claude/david.md` là `co-so-tri-thuc/david.md`. `~/Movies/_danh-muc-noi-dung/danh-muc-noi-dung.md` là `du-an/danh-muc-noi-dung.md`.

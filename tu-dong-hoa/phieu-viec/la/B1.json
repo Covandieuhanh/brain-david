@@ -65,7 +65,8 @@
    "ghi": "tên tập trong ~/Movies/cho-dang (chỉ tên thư mục)",
    "kiem": [
     "python3 -I {REPO}/tu-dong-hoa/phieu-viec/phieu-viec.py giao-kiem \"$HOME/Movies/cho-dang/{GHI}\""
-   ]
+   ],
+   "ghi_min": 1
   },
   {
    "id": "ghi-lai",

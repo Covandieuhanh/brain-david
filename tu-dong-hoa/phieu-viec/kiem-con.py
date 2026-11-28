@@ -20,12 +20,11 @@ du_an = []
 for p in (Path(os.path.expanduser(x.strip())) for x in arg.split(';') if x.strip()):
     if not p.exists():
         sys.exit(f'⛔ không có {p}')
-    if (p / 'kiem-tra/phieu-viec.json').exists() and not str(p).endswith('3-doan-noi-bat'):
-        du_an.append(p)
-    con = [f.parent.parent for f in p.glob('*/kiem-tra/phieu-viec.json')] + [f.parent.parent for f in p.glob('*/*/kiem-tra/phieu-viec.json')]
-    du_an += con
-    if not du_an:
+    cua_p = [p] if (p / 'kiem-tra/phieu-viec.json').exists() and not str(p).endswith('3-doan-noi-bat') else []
+    cua_p += [f.parent.parent for f in p.glob('*/kiem-tra/phieu-viec.json')] + [f.parent.parent for f in p.glob('*/*/kiem-tra/phieu-viec.json')]
+    if not cua_p:   # kiểm riêng từng đường dẫn: đường dẫn nào không có dự án cũng bị báo
         sys.exit(f'⛔ {p}: không thấy dự án nào có phiếu việc (dự án phải tạo bằng lệnh tạo dự án của skill)')
+    du_an += cua_p
 loi = 0
 for d in dict.fromkeys(du_an):
     r = subprocess.run([sys.executable, '-I', str(PV), 'kiem', str(d)], capture_output=True, text=True)

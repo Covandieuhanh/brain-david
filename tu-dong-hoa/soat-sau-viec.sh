@@ -7,6 +7,9 @@ LOI=0
 chay() { local ten="$1"; shift; echo "== $ten"; "$@" || { echo "   ⛔ $ten chưa đạt"; LOI=1; }; }
 chay "Liên kết (0 gãy, 0 mồ côi)" python3 -I tu-dong-hoa/lien-ket/kiem-tra-lien-ket.py
 chay "Cây quy trình" python3 -I tu-dong-hoa/kiem-quy-trinh.py
+chay "Độc lập AI (mọi AI, mọi máy)" python3 -I tu-dong-hoa/kiem-doc-lap-ai.py
+chay "Phiếu việc (bài kiểm)" python3 -I tu-dong-hoa/phieu-viec/test_phieu_viec.py
+chay "Nâng khung (bài kiểm)" python3 -I ky-nang/san-xuat-video/dung-video-theo-phong-cach/tests/test_nang_khung.py
 chay "Cổng kiểm soát gốc" python3 -I tu-dong-hoa/cong-kiem-soat-goc.py
 chay "Quét bí mật" python3 -I tu-dong-hoa/quet-bi-mat.py "$REPO"
 echo "== Ngôn từ"; python3 -I tu-dong-hoa/kiem-ngon-tu.py | head -5

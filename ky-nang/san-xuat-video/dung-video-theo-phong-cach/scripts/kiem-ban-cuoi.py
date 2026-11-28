@@ -80,8 +80,10 @@ if dau.get('fps') and abs(phan(v['r_frame_rate']) - phan(dau['fps'])) > 0.01:
     loi.append(f"fps {v['r_frame_rate']} khác dự án {dau['fps']}")
 if any(sd.get('rotation') for sd in v.get('side_data_list', []) or []):
     loi.append('bản cuối còn cờ xoay: nền tảng có thể hiện sai chiều')
-if dau.get('giay_du_kien') and abs(dur - dau['giay_du_kien']) > 0.5:
-    loi.append(f"thời lượng {dur:.2f} s lệch dự kiến {dau['giay_du_kien']:.2f} s")
+if dau.get('giay_nen') and dur < dau['giay_nen'] - 0.5:
+    loi.append(f"bản cuối {dur:.2f} s ngắn hơn nền {dau['giay_nen']:.2f} s: mất đoạn (mở đầu, cuối) khi ghép")
+if dau.get('giay_xuat') and abs(dur - dau['giay_xuat']) > 0.1:
+    loi.append(f"thời lượng {dur:.2f} s khác lúc xuất {dau['giay_xuat']:.2f} s")
 if not a:
     loi.append('không có tiếng')
 

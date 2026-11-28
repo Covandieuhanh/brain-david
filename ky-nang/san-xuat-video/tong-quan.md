@@ -5,8 +5,8 @@ description: "Tổng quan bộ skill dựng video của David: 3 skill, mẫu d�
 # Bộ skill dựng video của David
 
 Thư mục này chứa **toàn bộ bộ skill dựng video**: 3 skill, mẫu dựng, nhạc nền, hiệu ứng tiếng, script. Muốn sao lưu hoặc chép sang
-thiết bị khác thì chỉ cần chép cả thư mục `san-xuat-video/`. Ở `~/.claude/skills/<tên>` chỉ là lối tắt trỏ về đây để Claude nhận lệnh `/<tên>`
-(chép sang thiết bị khác thì tạo lại lối tắt: `ln -s ~/.claude/skills/san-xuat-video/<tên> ~/.claude/skills/<tên>` cho từng skill).
+thiết bị khác thì chỉ cần chép cả thư mục `san-xuat-video/`. Lệnh trong skill luôn dùng đường dẫn tính từ repo; lối tắt của từng AI
+(`~/.claude/skills/<tên>` cho Claude, `~/.agents/skills/<tên>` cho Codex) chỉ để AI đó tự nhận skill, tạo bằng `tu-dong-hoa/cai-dat-bo-nao.sh` (Codex: `--codex`).
 
 | Skill | Dùng khi | Kết quả |
 |---|---|---|

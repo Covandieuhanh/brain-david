@@ -59,7 +59,7 @@ if (FULL_RENDER) {
   fs.writeFileSync(path.resolve('../kiem-tra/dau-xuat.json'), JSON.stringify({
     file: 'video-hoan-chinh.mp4', sha256: h.digest('hex'), luc: Date.now() / 1000, lenh: 'xuat-chuong-trinh.mjs',
     rong: composition.width, cao: composition.height, fps: `${composition.fps}/1`, canh: [], lop: [],
-    bo_qua_soat: !!process.env.BO_QUA_SOAT, giay_du_kien: Math.round(composition.durationInFrames / composition.fps * 100) / 100,
+    bo_qua_soat: !!process.env.BO_QUA_SOAT, giay_xuat: Math.round(Number(spawnSync(ff.replace(/ffmpeg$/, 'ffprobe'), ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], {encoding: 'utf8'}).stdout.trim()) * 100) / 100,
   }, null, 1));
 }
 console.log('xong', out);

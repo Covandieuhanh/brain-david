@@ -14,9 +14,11 @@ if os.path.exists(os.path.join(M, ".dang-render")):
     except (OSError, ValueError): os.remove(os.path.join(M, ".dang-render"))
 # Lệnh xuất chính thức: soát cảnh ở chế độ chặn (thiếu kế hoạch, chẩn đoán, lập luận là P0). Render từng cảnh lẻ không qua cổng
 # soát của xuat-video.mjs, nên cổng đặt ở đây, trước khi ghép bản cuối (lá A10). Khuôn podcast cũng đi qua.
+# BO_QUA_SOAT=1 (chỉ khi David cho phép): vẫn xuất được để xem, nhưng dấu xuất ghi bo_qua_soat nên bản này không qua cổng giao.
+BO_QUA_SOAT = bool(os.environ.get("BO_QUA_SOAT"))
 _soat = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "soat-canh.mjs"), P, "--chinh-thuc"],
-                       capture_output=True, text=True, env=node_env())
-if _soat.returncode:
+                       capture_output=True, text=True, env=node_env()) if not BO_QUA_SOAT else None
+if _soat and _soat.returncode:
     print(_soat.stdout[-2500:]); sys.exit("⛔ soát cảnh chưa đạt (kiem-tra/soat.md): sửa kế hoạch và cảnh rồi xuất lại")
 _thieu = [s["id"] for s in scenes if not os.path.exists(os.path.join(M, s["id"] + ".mov"))]
 if _thieu: sys.exit("thiếu lớp chưa render: " + ", ".join(_thieu))
@@ -207,6 +209,8 @@ _gm = subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", out, "-f", "null
 if _gm.returncode:
     sys.exit("⛔ bản xuất không giải mã trọn được, giữ nguyên bản cuối cũ: " + _gm.stderr.strip()[:300])
 os.replace(out, out_cuoi); out = out_cuoi
+_cu = os.path.join(P, "video-hoan-chinh-khong-gioi-thieu.mp4")   # bản không teaser của lần xuất trước: bỏ, để teaser ghép từ bản mới
+if os.path.exists(_cu): os.remove(_cu)
 # DẤU XUẤT CHÍNH THỨC (lá A10): chứng minh bản cuối do lệnh xuất của repo làm ra, từ đúng các lớp cảnh hiện có.
 # kiem-ban-cuoi.py và phiếu việc từ chối bản cuối không có dấu này hoặc đã bị sửa sau khi xuất (vân tay lệch).
 import hashlib, json as _dj, time as _dt
@@ -216,8 +220,12 @@ with open(out, "rb") as _x:
 _dau = {"file": "video-hoan-chinh.mp4", "sha256": _h.hexdigest(), "luc": _dt.time(), "lenh": "xem-truoc-ban-dung.py",
         "rong": out_["width"], "cao": out_["height"], "fps": FPS, "nen": out_["base"],
         "canh": [s["id"] for s in scenes], "lop": [s["id"] for s in ov],
-        "giay_du_kien": round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
-                              "csv=p=0", os.path.join(M, out_["base"])], env=node_env()).decode().strip()) + (5 if os.path.exists(credits) else 0), 2)}
+        "bo_qua_soat": BO_QUA_SOAT,
+        # nền (video gốc đã làm sạch): bản cuối không được ngắn hơn nền (mất đoạn mở đầu, cụt cuối); thẻ cuối, bìa, nguồn ảnh cộng thêm
+        "giay_nen": round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                              "csv=p=0", os.path.join(M, out_["base"])], env=node_env()).decode().strip()), 2),
+        "giay_xuat": round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                              "csv=p=0", out], env=node_env()).decode().strip()), 2)}
 os.makedirs(os.path.join(P, "kiem-tra"), exist_ok=True)
 _dj.dump(_dau, open(os.path.join(P, "kiem-tra/dau-xuat.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("done", out)
