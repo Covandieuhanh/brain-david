@@ -10,7 +10,8 @@ export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 BASE=${0:A:h:h:h}/dung-video-theo-phong-cach   # cùng bộ san-xuat-video
 SRC=${1:?thiếu file nguồn}; NAME=${2:-$(date +%Y%m%d-%H%M)}
 source "$BASE/scripts/noi-luu.sh"; P=$(noi_luu "$NAME")   # tap-<tên>/2-ban-day-du · hl-<tên>-<id> → tap-<tên>/3-doan-noi-bat/clip-<id>
-[ -e "$P" ] && { echo "Đã có $P — chọn tên khác"; exit 1; }
+source "${0:A:h}/../../../../tu-dong-hoa/phieu-viec/dung-chung.sh"   # phiếu việc (lá A10)
+pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
 mkdir -p "${P:h}"; luu_goc "$SRC" "$NAME"
 mkdir -p "$P"/{tai-lieu-tham-khao,kiem-tra/goc,hinh-anh,tu-lieu}
 M="$P/tu-lieu"
@@ -55,4 +56,5 @@ export default {fpsNum: 30, fpsDen: 1, width: $FW, height: $FH, duration: $D2, s
 JS
 ( cd "$P/chuyen-dong" && npm install --no-fund --no-audit >/dev/null 2>&1 && npm approve-scripts esbuild >/dev/null 2>&1 || true )
 echo "$(cat "$P/kiem-tra/cat-goc.txt") · nguồn ${W:-chỉ tiếng}${H:+×$H} → xuất $([ $LAND = 1 ] && echo 'ngang 1920×1080' || echo 'dọc 1080×1920')"
+pv_mo B7 "$P"
 echo "$P"

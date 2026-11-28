@@ -1,0 +1,80 @@
+{
+ "la": "B1",
+ "ten": "Một tài nguyên thành bản dài, clip, bài đăng (phân phối đa kênh)",
+ "quy_trinh": "ky-nang/san-xuat-video/phan-phoi-da-kenh/SKILL.md",
+ "skill": "ky-nang/san-xuat-video/phan-phoi-da-kenh",
+ "nhac": "Phiếu này đặt ở thư mục tập ~/Movies/tap-<tên>. Mỗi sản phẩm (bản dài B6/B7, clip B8) có phiếu riêng trong dự án của nó và phải đạt. Claude không đăng; chỉ chuẩn bị gói đăng.",
+ "dau_ra": [],
+ "buoc": [
+  {
+   "id": "nhan-tai-nguyen",
+   "ten": "Nhận tài nguyên, tra sổ danh mục, chép lời theo phân đoạn",
+   "doc": [
+    "{REPO}/quy-trinh.md",
+    "{SKILL}/SKILL.md",
+    "{SKILL}/references/nhan-tai-nguyen.md",
+    "{REPO}/ky-nang/san-xuat-video/quy-tac-chung.md"
+   ],
+   "bang_chung": [
+    "1-goc/*"
+   ],
+   "ghi": "nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · mục tiêu"
+  },
+  {
+   "id": "loc-phan-huong",
+   "ten": "Lọc và phân theo ba hướng nghề, ghi nhật ký nội dung",
+   "doc": [
+    "{REPO}/ky-nang/san-xuat-video/mo-dun/00-sang-loc-noi-dung/README.md"
+   ],
+   "bang_chung": [
+    "**/phan-huong.md"
+   ]
+  },
+  {
+   "id": "ban-dai",
+   "ten": "Dựng bản dài theo loại (B6 người nói, B7 podcast), phiếu đạt",
+   "ghi": "đường dẫn dự án bản dài (một hoặc nhiều, cách nhau bằng dấu ;)",
+   "kiem": [
+    "python3 -I {REPO}/tu-dong-hoa/phieu-viec/kiem-con.py \"{GHI}\""
+   ]
+  },
+  {
+   "id": "clip",
+   "ten": "Clip ngắn (B8), phiếu từng clip đạt, hoặc lý do không có clip",
+   "ghi": "đường dẫn thư mục 3-doan-noi-bat, hoặc \"khong-co: <lý do>\"",
+   "kiem": [
+    "python3 -I {REPO}/tu-dong-hoa/phieu-viec/kiem-con.py \"{GHI}\""
+   ]
+  },
+  {
+   "id": "bai-dang",
+   "ten": "Bài đăng từng kênh theo giọng David, gói đăng đủ",
+   "doc": [
+    "{REPO}/ky-nang/san-xuat-video/mo-dun/15-xuat-ban/README.md",
+    "{REPO}/ky-nang/san-xuat-video/ho-so-thuong-hieu/giong-thuong-hieu-david.md"
+   ],
+   "bang_chung": [
+    "**/phat-hanh/phat-hanh.md"
+   ]
+  },
+  {
+   "id": "giao",
+   "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
+   "sau_dat": false,
+   "lenh": "chép bản cuối, clip, thumbnail, phat-hanh.md vào ~/Movies/cho-dang/<tập>/ → zsh {REPO}/ky-nang/san-xuat-video/dung-video-theo-phong-cach/scripts/cho-dang.sh gui <tập>",
+   "ghi": "tên tập trong ~/Movies/cho-dang (chỉ tên thư mục)",
+   "kiem": [
+    "python3 -I {REPO}/tu-dong-hoa/phieu-viec/phieu-viec.py giao-kiem \"$HOME/Movies/cho-dang/{GHI}\""
+   ]
+  },
+  {
+   "id": "ghi-lai",
+   "ten": "Báo cáo giao, ghi sổ danh mục, sửa quy trình nếu gặp lỗi, đẩy GitHub",
+   "sau_dat": false,
+   "doc": [
+    "{REPO}/ky-nang/chuan-muc-lam-viec.md"
+   ],
+   "ghi": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy dong-bo.sh --push"
+  }
+ ]
+}

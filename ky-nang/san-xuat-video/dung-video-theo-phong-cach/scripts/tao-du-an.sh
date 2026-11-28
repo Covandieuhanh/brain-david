@@ -7,7 +7,8 @@ export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 SKILL=${0:A:h:h}
 SRC=${1:?thiếu video gốc}; REF=${2:-}; NAME=${3:-$(date +%Y%m%d-%H%M)}
 source "$SKILL/scripts/noi-luu.sh"; P=$(noi_luu "$NAME")   # ~/Movies/tap-<tên>/2-ban-day-du (xem noi-luu.sh)
-[ -e "$P" ] && { echo "Đã có $P — chọn tên khác"; exit 1; }
+source "${0:A:h}/../../../../tu-dong-hoa/phieu-viec/dung-chung.sh"   # phiếu việc (lá A10)
+pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
 mkdir -p "${P:h}"; luu_goc "$SRC" "$NAME"
 mkdir -p "$P"/{tai-lieu-tham-khao,kiem-tra,hinh-anh,tu-lieu}
 mkdir -p "$P/them-anh"; cp "$SKILL/assets/mau-du-an/yeu-cau.md" "$P/yeu-cau.md"   # yêu cầu + ảnh của người dùng (thiet-ke-bo-cuc/huong-dan-lua-chon.md bước 0b)
@@ -28,4 +29,5 @@ export default {fpsNum: $FN, fpsDen: $FD, width: $W, height: $H, duration: $DUR,
 JS
 ( cd "$P/chuyen-dong" && npm install --no-fund --no-audit >/dev/null 2>&1 && npm approve-scripts esbuild >/dev/null 2>&1 || true )
 echo "Video gốc: ${W}x${H}, ${FN}/${FD} fps, ${DUR}s"
+pv_mo B6 "$P"   # dự án nào cũng có phiếu việc (lá A10)
 echo "$P"

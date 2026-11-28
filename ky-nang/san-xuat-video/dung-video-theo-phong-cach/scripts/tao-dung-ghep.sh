@@ -21,7 +21,8 @@ while (( $# )); do
 done
 (( ${#CLIPS} >= 1 )) || { echo "Cần ít nhất 1 clip"; exit 1; }
 source "$SKILL/scripts/noi-luu.sh"; P=$(noi_luu "$NAME")   # hl-<tên>-<id> → tap-<tên>/3-doan-noi-bat/clip-<id>; vlog-<tên> → vlog/<tên>
-[ -e "$P" ] && { echo "Đã có $P — chọn tên khác"; exit 1; }
+source "${0:A:h}/../../../../tu-dong-hoa/phieu-viec/dung-chung.sh"   # phiếu việc (lá A10)
+pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
 mkdir -p "${P:h}"
 mkdir -p "$P"/{src,kiem-tra,tai-lieu-tham-khao}
 mkdir -p "$P/them-anh"; cp "$SKILL/assets/mau-du-an/yeu-cau.md" "$P/yeu-cau.md"   # yêu cầu + ảnh của người dùng (thiet-ke-bo-cuc/huong-dan-lua-chon.md bước 0b)
@@ -80,4 +81,5 @@ done
 ( cd "$P/chuyen-dong" && npm install --no-fund --no-audit >/dev/null 2>&1 && npm approve-scripts esbuild >/dev/null 2>&1 || true
   node tao-am-thanh.mjs >/dev/null )
 echo "Clip (id · file gốc · kích thước · thời lượng):"; cat "$P/clips.tsv"
+pv_mo GHEP "$P"
 echo "$P"

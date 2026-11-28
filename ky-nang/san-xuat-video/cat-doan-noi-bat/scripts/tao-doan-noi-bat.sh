@@ -14,7 +14,8 @@ export PATH=/opt/homebrew/bin:$PATH
 BASE=${0:A:h:h:h}/dung-video-theo-phong-cach   # cùng bộ san-xuat-video
 SRC=${1:?thiếu video dài hoặc dự án gốc}; NAME=${2:?thiếu tên ngắn}; SUB=${3:-}
 P=~/Movies/tap-$NAME/3-doan-noi-bat   # cùng thư mục tập với bản dài; clip sau đó đặt tên hl-$NAME-<id>
-[ -e "$P" ] && { echo "Đã có $P — chọn tên khác"; exit 1; }
+source "${0:A:h}/../../../../tu-dong-hoa/phieu-viec/dung-chung.sh"   # phiếu việc (lá A10)
+pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
 mkdir -p "$P"/{kiem-tra/goc,cat}
 if [ -d "$SRC" ]; then
   G=${SRC:A}
@@ -58,4 +59,5 @@ ffmpeg -v error -i "$P/kiem-tra/goc/a16.wav" -af "asetnsamples=800,astats=metada
 rm -f "$P/kiem-tra/goc/a16.wav"
 read W H <<< $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of default=nw=1:nk=1 "$V" | tr '\n' ' ')
 echo "Khung nguồn: ${W}x${H} · loại: $(cat "$P/loai.txt")"
+pv_mo B8 "$P"
 echo "$P"

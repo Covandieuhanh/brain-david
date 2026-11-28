@@ -50,6 +50,8 @@ case $V in
     echo "✓ $TAP: bản cuối đã ở ~/Movies/cho-dang/$TAP ($(du -sh "$CD" | cut -f1))";;
   gui)
     [ -d "$CD" ] || { echo "✗ không có $CD"; exit 1; }
+    # CỔNG GIAO (lá A10): mọi video trong nơi giao phải là đầu ra của một phiếu việc đã đạt (đủ bước, đúng file đã kiểm)
+    python3 -I "$BO_NAO/tu-dong-hoa/phieu-viec/phieu-viec.py" giao-kiem "$CD" || exit 1
     xem_nhe "$CD" || exit 1
     gui_drive
     [ $QUA_WIN = 1 ] && { echo "✓ $TAP: đã đưa lên Drive thanh-pham/$TAP ($LUU_Y_MAY)"; exit 0; }

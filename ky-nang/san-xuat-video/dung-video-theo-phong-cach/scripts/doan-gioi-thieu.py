@@ -27,3 +27,12 @@ L = round(sum(b - a for a, b in segs), 3)
 os.makedirs(os.path.join(P, "phat-hanh"), exist_ok=True)
 json.dump({"len": L, "cac-doan": segs}, open(os.path.join(P, "phat-hanh/doan-gioi-thieu.json"), "w"))
 print(f"teaser {L:.1f} s ({len(segs)} đoạn) → {fin}  · bản không teaser: {src}")
+# Cập nhật dấu xuất chính thức (lá A10): bản cuối có thêm teaser vẫn do lệnh của repo làm ra, từ bản đã có dấu
+_df = os.path.join(P, "kiem-tra/dau-xuat.json")
+if os.path.exists(_df):
+    import hashlib
+    _d = json.load(open(_df, encoding="utf-8")); _h = hashlib.sha256()
+    with open(fin, "rb") as _x:
+        for _k in iter(lambda: _x.read(1 << 20), b""): _h.update(_k)
+    _d.update(sha256=_h.hexdigest(), giay_du_kien=round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src], env=env).decode()) + L, 2), gioi_thieu=L, lenh=_d.get("lenh", "") + " + doan-gioi-thieu.py")
+    json.dump(_d, open(_df, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

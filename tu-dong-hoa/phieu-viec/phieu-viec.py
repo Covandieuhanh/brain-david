@@ -24,7 +24,7 @@ import glob, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-LA_DIR = Path(__file__).resolve().parent / 'la'
+LA_DIR = Path(os.environ.get('PHIEU_VIEC_LA', Path(__file__).resolve().parent / 'la'))
 SO = Path(os.environ.get('PHIEU_VIEC_SO', Path.home() / '.local/share/phieu-viec'))
 TEN_PHIEU = 'kiem-tra/phieu-viec.json'
 LON = 64 << 20          # file lớn hơn 64 MB: vân tay nhanh (cỡ + 8 MB đầu + 8 MB cuối) cho bằng chứng trung gian
@@ -65,9 +65,10 @@ def doc_la(la):
     return d
 
 
-def thay(s, P, la):
+def thay(s, P, la, ghi=''):
     skill = REPO / la.get('skill', '.')
-    return (s.replace('{P}', str(P)).replace('{SKILL}', str(skill)).replace('{REPO}', str(REPO)))
+    return (s.replace('{P}', str(P)).replace('{SKILL}', str(skill)).replace('{REPO}', str(REPO))
+            .replace('{GHI}', (ghi or '').strip().replace('"', '')))
 
 
 def doc_phieu(P):
@@ -106,11 +107,11 @@ def bang_chung(b, P, la):
     return vt, thieu
 
 
-def chay_kiem(b, P, la):
+def chay_kiem(b, P, la, ghi=''):
     """Chạy lệnh kiểm của bước; trả danh sách lỗi (rỗng là đạt)."""
     loi = []
     for lenh in b.get('kiem', []):
-        c = thay(lenh, P, la)
+        c = thay(lenh, P, la, ghi)
         r = subprocess.run(c, shell=True, cwd=str(P), capture_output=True, text=True,
                            env={**os.environ, 'PATH': '/opt/homebrew/bin:' + os.environ.get('PATH', '')})
         if r.returncode != 0:
@@ -151,7 +152,7 @@ def danh_gia(P, ph, la, chay_lenh=False):
                 ly_do = 'bước nền được làm lại sau bước này: ' + ', '.join(
                     d for d in pt[b['id']] if ph['buoc'].get(d, {}).get('luc', 0) > g['luc'])
         if not ly_do and chay_lenh and b.get('kiem_lai'):
-            loi = chay_kiem(b, P, la)
+            loi = chay_kiem(b, P, la, g.get('ghi', ''))
             if loi:
                 ly_do = loi[0]
         tt[b['id']] = f'het-hieu-luc: {ly_do}' if ly_do else 'dat'
@@ -252,8 +253,10 @@ def lenh_xong(P, bid, mat, ghi):
         loi.append(f'bước cần mắt xem ({b["mat"]}): ghi --mat "đã xem gì, ở mốc nào, thấy gì" (ít nhất 20 ký tự)')
     if b.get('ghi') and len((ghi or '').strip()) < 10:
         loi.append(f'bước cần ghi ({b["ghi"]}): thêm --ghi "…"')
+    if b.get('sau_dat') and not (P / 'kiem-tra/phieu-dat.json').exists():
+        loi.append(f'bước "{bid}" chỉ làm sau khi phiếu đạt: chạy phieu-viec.py kiem "{P}" trước')
     if not loi:
-        loi += chay_kiem(b, P, la)
+        loi += chay_kiem(b, P, la, ghi)
     if loi:
         thoat(f'⛔ bước "{bid}" chưa đạt:\n  - ' + '\n  - '.join(loi) + '\n' + huong_dan(b, P, la))
     ph['buoc'][bid] = {'trang_thai': 'dat', 'luc': time.time(), 'van_tay': vt,
@@ -280,7 +283,8 @@ def lenh_bo(P, bid, ly_do):
 def lenh_kiem(P):
     ph = doc_phieu(P); la = doc_la(ph['la'])
     tt = danh_gia(P, ph, la, chay_lenh=True)
-    hong = [(b, tt[b['id']]) for b in la['buoc'] if tt[b['id']] not in ('dat', 'bo')]
+    hong = [(b, tt[b['id']]) for b in la['buoc'] if tt[b['id']] not in ('dat', 'bo') and not b.get('sau_dat')]
+    con = [b for b in la['buoc'] if b.get('sau_dat') and tt[b['id']] not in ('dat', 'bo')]
     (P / 'kiem-tra/phieu-viec.md').write_text(bang(P, ph, la), encoding='utf-8')
     if hong:
         print(f'⛔ Phiếu lá {la["la"]} CHƯA ĐẠT: {len(hong)}/{len(la["buoc"])} bước chưa xong hoặc hết hiệu lực')
@@ -303,6 +307,9 @@ def lenh_kiem(P):
         for ten, h in dau_ra.items():
             x.write(json.dumps({'sha256': h, 'file': ten, 'P': str(P), 'la': la['la'], 'luc': ban['luc']}, ensure_ascii=False) + '\n')
     print(f'✓ Phiếu lá {la["la"]} ĐẠT: {len(la["buoc"])} bước đủ bằng chứng · {len(dau_ra)} đầu ra đã ghi vào sổ đạt')
+    if con:
+        print('  Còn bước sau khi đạt (chưa được báo xong khi chưa làm): ' + ', '.join(b['id'] for b in con))
+        print(huong_dan(con[0], P, la))
     if any(b.get('mat') for b in la['buoc']):
         print('  Phần đẹp, đúng ý: đã có ghi chú mắt xem ở các bước "mat"; báo cáo giao nêu lại các mốc đã xem.')
 
@@ -347,8 +354,7 @@ def lenh_dang_mo():
             thay_[d['P']] = d
     for P, d in thay_.items():
         p = Path(P)
-        if not (p / TEN_PHIEU).exists() or (p / 'kiem-tra/phieu-dat.json').exists() and \
-                (p / 'kiem-tra/phieu-dat.json').stat().st_mtime >= (p / TEN_PHIEU).stat().st_mtime:
+        if not (p / TEN_PHIEU).exists():
             continue
         try:
             ph = json.loads((p / TEN_PHIEU).read_text(encoding='utf-8')); la = doc_la(ph['la'])

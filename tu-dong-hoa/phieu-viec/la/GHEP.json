@@ -1,0 +1,89 @@
+{
+ "la": "GHEP",
+ "ten": "Dựng ghép nhiều đoạn (clip highlight có người nói, vlog)",
+ "quy_trinh": "ky-nang/san-xuat-video/dung-video-theo-phong-cach/references/nhieu-doan-video.md",
+ "skill": "ky-nang/san-xuat-video/dung-video-theo-phong-cach",
+ "nhac": "Mỗi clip một dự án dựng ghép, một phiếu. Chỉ dùng xuat-chuong-trinh.mjs của khuôn để xuất bản cuối.",
+ "dau_ra": [
+  "video-hoan-chinh.mp4"
+ ],
+ "buoc": [
+  {
+   "id": "danh-sach-cat",
+   "ten": "Danh sách cắt (đoạn, mốc, lời) viết từ phương án đã chọn",
+   "doc": [
+    "{SKILL}/references/nhieu-doan-video.md",
+    "{REPO}/ky-nang/san-xuat-video/mo-dun/11-dung-ghep/README.md"
+   ],
+   "bang_chung": [
+    "chuyen-dong/src/danh-sach-cat.js"
+   ]
+  },
+  {
+   "id": "khung",
+   "ten": "Nâng khung từng đoạn (khung dọc) hoặc khung ngang theo skill",
+   "lenh": "python3 -I {SKILL}/scripts/nang-khung.py {P}",
+   "bang_chung": [
+    "kiem-tra/khuon-mat/lift.md"
+   ],
+   "bo_duoc": "khung ngang (cat-doan-noi-bat mục Highlight ngang: không nâng khung)",
+   "mat": "xem khung từng đoạn: chủ thể đúng, mặt không bị cắt"
+  },
+  {
+   "id": "chan-doan",
+   "ten": "Chẩn đoán lời và hình",
+   "lenh": "python3 -I {SKILL}/scripts/chan-doan.py {P}",
+   "bang_chung": [
+    "kiem-tra/chan-doan.md"
+   ],
+   "doc": [
+    "{REPO}/ky-nang/san-xuat-video/thiet-ke-bo-cuc/huong-dan-lua-chon.md"
+   ]
+  },
+  {
+   "id": "ke-hoach-canh",
+   "ten": "Kế hoạch cảnh (Cần · Vì · Làm), màn chốt nguyên văn",
+   "bang_chung": [
+    "ke-hoach-canh.md"
+   ],
+   "kiem": [
+    "node {SKILL}/scripts/soat-canh.mjs {P} --chinh-thuc"
+   ]
+  },
+  {
+   "id": "xem-thu",
+   "ten": "Chụp thử đủ lớp",
+   "lenh": "cd {P}/chuyen-dong && node anh-tinh.mjs <giây> <giây> …",
+   "bang_chung": [
+    "kiem-tra/anh-tinh/*.jpg"
+   ],
+   "mat": "xem ảnh tĩnh: phụ đề, thẻ tiêu đề nguyên văn, mặt, vùng an toàn"
+  },
+  {
+   "id": "render",
+   "ten": "Xuất bản cuối bằng xuat-chuong-trinh.mjs",
+   "lenh": "cd {P}/chuyen-dong && node xuat-chuong-trinh.mjs",
+   "bang_chung": [
+    "video-hoan-chinh.mp4",
+    "kiem-tra/dau-xuat.json"
+   ],
+   "kiem": [
+    "python3 -I {SKILL}/scripts/kiem-ban-cuoi.py {P} --chi-dau"
+   ]
+  },
+  {
+   "id": "soat-ban-cuoi",
+   "ten": "Soát trên chính file MP4 cuối",
+   "lenh": "python3 -I {SKILL}/scripts/kiem-ban-cuoi.py {P}",
+   "bang_chung": [
+    "kiem-tra/ban-cuoi/ban-cuoi.json",
+    "kiem-tra/ban-cuoi/bang-anh.jpg"
+   ],
+   "kiem": [
+    "python3 -I {SKILL}/scripts/kiem-ban-cuoi.py {P}"
+   ],
+   "kiem_lai": true,
+   "mat": "mở kiem-tra/ban-cuoi/bang-anh.jpg: chỗ nối, phụ đề, màn chốt; nghe chỗ nối"
+  }
+ ]
+}
