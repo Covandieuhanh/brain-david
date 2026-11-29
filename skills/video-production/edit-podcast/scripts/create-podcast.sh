@@ -10,7 +10,7 @@ export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 BASE=${0:A:h:h:h}/edit-video-by-style   # cùng bộ video-production
 SRC=${1:?thiếu file nguồn}; NAME=${2:-$(date +%Y%m%d-%H%M)}
 source "$BASE/scripts/storage-location.sh"; P=$(noi_luu "$NAME")   # episode-<tên>/2-full-version · highlight-<tên>-<id> → episode-<tên>/3-highlights/clip-<id>
-source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (lá A10)
+source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
 mkdir -p "${P:h}"; luu_goc "$SRC" "$NAME"
 mkdir -p "$P"/{references,checks/source,images,media}
@@ -56,5 +56,5 @@ export default {fpsNum: 30, fpsDen: 1, width: $FW, height: $FH, duration: $D2, s
 JS
 ( cd "$P/motion" && npm install --no-fund --no-audit >/dev/null 2>&1 && npm approve-scripts esbuild >/dev/null 2>&1 || true )
 echo "$(cat "$P/checks/source-trim.txt") · nguồn ${W:-chỉ tiếng}${H:+×$H} → xuất $([ $LAND = 1 ] && echo 'ngang 1920×1080' || echo 'dọc 1080×1920')"
-pv_mo B7 "$P"
+pv_mo quy trình dựng podcast thành video đồ hoạ (mã B7) "$P"
 echo "$P"

@@ -24,7 +24,7 @@ Sổ gốc ghi lời nguyên văn: `~/Documents/2-personal/notebook-bot/ideas.md
 **Đối chiếu định hướng:**
 - Khớp: david.md 4.1 (12/11) đã mở nhiều kênh, bỏ giới hạn "không kinh doanh". Giá trị cốt lõi vẫn là đào tạo — đúng thế mạnh "con người" của David; công cụ chỉ là điểm tiếp cận ban đầu.
 - Tài nguyên có sẵn: chính bộ não brain-david (skill, bot Telegram, sổ ghi nhớ, cơ chế tự học) là một "OS cá nhân" đang vận hành thực tế — có thể dùng làm bản mẫu đầu tiên. David đã có người lập trình dựng hạ tầng.
-- Điểm lệch và rủi ro: David tự nhận không mạnh kinh doanh; Giai đoạn 1 (1–3 trường hợp thực tế) vẫn là ưu tiên số một; sản phẩm phần mềm cần bảo trì và hỗ trợ khách hàng — tốn năng lượng (luật 4 tiếng/ngày).
+- Điểm lệch và rủi ro: David tự nhận không mạnh kinh doanh; Giai đoạn 1 (1–3 trường hợp thực tế) vẫn là ưu tiên số một; sản phẩm phần mềm cần bảo trì và hỗ trợ khách hàng — tốn năng lượng (luật không tự động vào mạng xã hội và quyền riêng tư tiếng/ngày).
 
 **Câu hỏi cần chốt:**
 1. David làm việc này như một kênh hoặc nghề riêng, hay gộp vào hướng trainer ("Dẫn đội, không làm thay" + công cụ cho quản lý mới)?
@@ -67,7 +67,7 @@ Sổ gốc ghi lời nguyên văn: `~/Documents/2-personal/notebook-bot/ideas.md
 - **Mini App:** trang web (HTML/JS + `telegram-web-app.js`) mở ngay trong Telegram, triển khai lên HTTPS miễn phí (GitHub Pages / Vercel / Cloudflare Pages), gắn qua BotFather `/newapp` hoặc nút Menu. Mini App xác định được người dùng (kiểm `initData` bằng token bot), theo giao diện Telegram, có nút chính, lưu trữ đám mây, thanh toán Stars, chế độ toàn màn hình. Đề xuất: đặt lịch 1:1, check-in học viên hằng ngày, trang gói học kèm thanh toán, bảng duyệt việc của David.
 
 **Đối chiếu định hướng:**
-- Khớp: thước đo thành công "người được đồng hành tự chủ, không cần David xuất hiện"; luật 4 tiếng/ngày (bot đảm nhận việc lặp lại); khách hàng là người Việt, phục vụ online; gói công nghệ kèm đào tạo (chính hệ thống này là bản mẫu có thể bán).
+- Khớp: thước đo thành công "người được đồng hành tự chủ, không cần David xuất hiện"; luật không tự động vào mạng xã hội và quyền riêng tư tiếng/ngày (bot đảm nhận việc lặp lại); khách hàng là người Việt, phục vụ online; gói công nghệ kèm đào tạo (chính hệ thống này là bản mẫu có thể bán).
 - Lưu ý: bot phát ngôn trong nhóm tức là phát ngôn thay David nên cần lằn ranh (bot được làm gì, việc gì phải chuyển cho David); bot không chạm dữ liệu riêng của học viên ngoài nhóm.
 
 **Câu hỏi cần chốt:**
@@ -84,5 +84,5 @@ Sổ gốc ghi lời nguyên văn: `~/Documents/2-personal/notebook-bot/ideas.md
   (2) mẹo miễn phí, tiếp theo là "mẹo này chưa đủ", rồi dẫn tới khoá học; (3) kêu gọi bình luận bằng một từ khoá ("comment GO để nhận lộ trình") để chuyển đổi lượt xem thành người nhắn tin;
   (4) ẩn dụ đời thường cho gói ("ai cũng nổ máy chạy, khoá học là tấm bản đồ"); (5) lời chứng thực nêu rõ vai trò người nói (CEO doanh nghiệp bao bì, leader social content).
 - **Lưu ý:** lượt xem của trang doanh nghiệp phần lớn đến từ quảng cáo trả phí — chỉ so sánh tương đối. Nội dung là của David: đây là chất liệu để cân nhắc, không phải mẫu lời.
-- **Câu hỏi cần chốt:** có đưa (2)–(3) vào bộ lọc nội dung và phễu (`knowledge-base/content-strategy.md`, `projects/technology-package-sales-funnel.md`) không — xử lý qua 4 phần riêng.
+- **Câu hỏi cần chốt:** có đưa (2)–(3) vào bộ lọc nội dung và phễu (`knowledge-base/content-strategy.md`, `projects/technology-package-sales-funnel.md`) không — xử lý qua bốn phần riêng.
 - **Bước nhỏ nhất:** thử (3) "comment từ khoá" ở một bài đăng sắp tới, đo số người nhắn tin.

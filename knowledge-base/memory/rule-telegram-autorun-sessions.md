@@ -1,14 +1,14 @@
 ---
 name: rule-telegram-autorun-sessions
-description: "Phiên việc giao qua Telegram: việc đã có quy trình thì Claude tự làm tới kết quả và ghi sổ (chưa có quy trình thì trình 4 phần chờ duyệt, 26/11); chỉ hỏi khi đăng hoặc gửi ra ngoài, tốn tiền, đẩy ghi đè GitHub, xoá ổ đĩa; mọi phiên bật Remote Control, xong thì hỏi có đóng phiên không (12/11, 14/11/2026)"
+description: "Phiên việc giao qua Telegram: việc đã có quy trình thì Claude tự làm tới kết quả và ghi sổ (chưa có quy trình thì trình bốn phần chờ duyệt, 26/11); chỉ hỏi khi đăng hoặc gửi ra ngoài, tốn tiền, đẩy ghi đè GitHub, xoá ổ đĩa; mọi phiên bật Remote Control, xong thì hỏi có đóng phiên không (12/11, 14/11/2026)"
 metadata:
   type: feedback
 ---
 
-Với phiên việc giao qua Telegram: việc đã có quy trình thì Claude tự làm trọn rồi báo kết quả; việc chưa có quy trình thì trình đủ 4 phần trước, gửi qua `report.sh "#N ❓ Chờ anh duyệt 4 phần: …"` ([[rule-four-part-plan-approval]], sửa 26/11/2026).
+Với phiên việc giao qua Telegram: việc đã có quy trình thì Claude tự làm trọn rồi báo kết quả; việc chưa có quy trình thì trình đủ bốn phần trước, gửi qua `report.sh "#N ❓ Chờ anh duyệt bốn phần: …"` ([[rule-four-part-plan-approval]], sửa 26/11/2026).
 Khi làm (việc đã có quy trình, hoặc sau khi duyệt), Claude tự làm tới kết quả: xoá file, cài hoặc gỡ phần mềm, sửa cấu hình thiết bị hoặc Claude, sudo, thao tác GitHub thông thường thì **tự chạy, ghi sổ**
 `~/Documents/2-personal/notebook-bot/.status/self-approve.log`, và kể lại trong tin báo cáo cuối. Claude chỉ hỏi David khi: đăng hoặc gửi ra ngoài, bấm hoặc điền trên web
-(luật 4), tốn tiền, đẩy ghi đè GitHub / xoá repo (luật 6), xoá ổ đĩa.
+(luật không tự động vào mạng xã hội và quyền riêng tư), tốn tiền, đẩy ghi đè GitHub / xoá repo (luật một GitHub công khai giữ toàn bộ bộ não), xoá ổ đĩa.
 
 Mọi phiên tự bật Remote Control (`remoteControlAtStartup`, `install-hooks.py`) để David theo dõi trên app. Khi việc xong hoàn chỉnh, Claude hỏi
 "Đóng phiên nhé?"; David đồng ý thì Claude đóng phiên.
@@ -26,7 +26,7 @@ Nguồn của luật: `automation/notebook-bot/approval-gate.py` (mẫu có `!` 
 - 14/11/2026 (việc #14): "từ giờ có mở phiên hãy mở công khai để trên app cũng thấy nhé, tôi còn tiện theo dõi. Và cập nhật thêm là các
   phiên cứ xong hoàn chỉnh rồi, hỏi xác nhận tôi nếu xong rồi thì có thể đóng phiên cho đỡ nhiều. vì cái gì cũng lưu vào file ở máy rồi nên
   không lo", nên mọi phiên bật Remote Control và Claude hỏi trước khi đóng phiên.
-- 14/11/2026 (việc #22): phiên việc phải trình 4 phần trước khi tự chạy ([[rule-four-part-plan-approval]]).
+- 14/11/2026 (việc #22): phiên việc phải trình bốn phần trước khi tự chạy ([[rule-four-part-plan-approval]]).
 - 20/11/2026: "tôi cảm giác là hiện tại đang bị gộp quá nhiều tính năng trên 1 con bot telegram… mỗi bot telegram làm một việc để dễ
   quản lý và tương tác hơn", nên David duyệt tách hai bot theo cách dùng: Sổ nhớ (đời sống) và Điều hành (phiên Claude, duyệt bằng nút,
   báo cáo, cảnh báo thiết bị; chạy bằng script, không tốn token). Không chia theo ba hướng nghề: bot là điểm tương tác, không phải kho nội dung. Nguồn duy nhất

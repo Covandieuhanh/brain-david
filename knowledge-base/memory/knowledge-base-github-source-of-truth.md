@@ -19,7 +19,7 @@ David chốt 07/11/2026: GitHub là bộ não để dùng với bất kỳ tài 
 
 **Repo và lệnh (gộp từ ghi nhớ `co-so-tri-thuc-repo-david-claude`, 08/11/2026):** https://github.com/Covandieuhanh/brain-david (**công khai**: David chốt 20/11/2026 "cứ để công khai đi vì cũng không có mật khẩu hay token nào trên đó"; AI quét lại cả lịch sử git không thấy bí mật), bản trên máy `~/Documents/brain-david`, lập 05/11/2026. David nói **"cập nhật não"** thì AI sửa `status-report.md` nếu trạng thái đổi, rồi chạy `bash automation/sync.sh --push` (quét bí mật, commit, kéo về rồi đẩy lên). Hồ sơ thấu hiểu `knowledge-base/personal-profile.md` là bản đã bỏ số nợ và khoản chi; bản có số chỉ ở Drive `claude-backup-2026-11-07/`. Đổi tài khoản Claude: `setup-guide.md` mục 1. **Không đưa lên:** lịch sử chat thô, cookie, `.claude.json`, `~/Documents/mk.csv`, video.
 
-Nguồn của luật: `AGENTS.md` luật 6 và `setup-guide.md`. Ghi nhớ này giữ ngày, lời David, lý do.
+Nguồn của luật: `AGENTS.md` luật một GitHub công khai giữ toàn bộ bộ não và `setup-guide.md`. Ghi nhớ này giữ ngày, lời David, lý do.
 
 **Một repo (David 29/11/2026: "gộp hết mọi thứ vào link github công khai brain-david … mọi nơi dùng chung 1 github thôi"):** toàn bộ bộ não, kể cả phần chỉ chạy trên Mac chính (bot, lịch, trang xem kết quả; `automation/mac-only-list.txt`), nằm trong repo công khai brain-david. Repo riêng tư bo-nao-david-mac (tách ngày 20/11) đã gộp lại ở commit a1937ba, nội dung 71 tệp giống hệt. Liên quan [[knowledge-base-multiple-devices]].
 

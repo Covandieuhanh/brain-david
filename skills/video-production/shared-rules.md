@@ -63,7 +63,7 @@ ghi rõ là ngoại lệ. Thói quen làm việc chung (hỏi, chạy lệnh, cu
 - **Mỗi thời điểm một vị trí chữ** (mọi loại, mọi khung): lớp motion graphic có chữ (chữ to, thẻ, nhãn, ô liệt kê, sơ đồ, màn hành động, thẻ
   tiêu đề, màn chốt) đang hiện thì **phụ đề nhường**; hết lớp đó thì phụ đề hiện tiếp đúng cụm đang nói. Không tính dấu góc, tiêu đề ghim, thanh
   thời gian. Cảnh không có chữ: `props.giuPhuDe = true` để giữ phụ đề. Lý do: người xem không đọc được hai vị trí cùng lúc.
-- **Màu theo nghĩa**: trong `hl`, mục bắt đầu bằng `+` là nên làm (xanh lá), `-` là tránh (đỏ), còn lại màu cam — chỉ khi lời có cặp nên/tránh.
+- **Màu theo nghĩa**: trong `hl`, mục bắt đầu bằng `+` là nên làm (xanh quy trình), `-` là tránh (đỏ), còn lại màu cam — chỉ khi lời có cặp nên/tránh.
 - Phụ đề luôn đầy đủ, đúng từng chữ. Không gắn cố định phụ đề vào hình (burn-in) bằng ffmpeg (không có libass).
 
 ## 4. Hình
@@ -118,7 +118,7 @@ Ghi `<dự án>/publishing/publishing.md`:
 ## 8. Quy trình chung
 
 **Máy Windows** (David 26/11/2026): cách đưa lên Drive và giới hạn khi dọn trên máy đó theo `projects/drive-storage.md` mục "Máy Windows".
-- **Phiếu việc và làm từ gốc** (mọi skill dựng, mọi AI; lá A10): lệnh tạo dự án tự mở phiếu việc, đi đủ từng bước theo `work-ticket.py next`, bản cuối chỉ do lệnh xuất của repo làm ra và chỉ giao qua `ready-to-post.sh send` khi phiếu đạt. "Làm video này" (kể cả tài nguyên đã làm) là dựng lại từ video gốc trong dự án mới theo skill hiện hành; chỉ sửa trên bản dựng cũ khi David nói rõ "sửa" (lá B13): khi đó phiếu của dự án cũ tự đánh dấu bước bị ảnh hưởng là hết hiệu lực.
+- **Phiếu việc và làm từ gốc** (mọi skill dựng, mọi AI; quy trình phiếu việc (mã A10)): lệnh tạo dự án tự mở phiếu việc, đi đủ từng bước theo `work-ticket.py next`, bản cuối chỉ do lệnh xuất của repo làm ra và chỉ giao qua `ready-to-post.sh send` khi phiếu đạt. "Làm video này" (kể cả tài nguyên đã làm) là dựng lại từ video gốc trong dự án mới theo skill hiện hành; chỉ sửa trên bản dựng cũ khi David nói rõ "sửa" (quy trình sửa video theo góp ý, mã B13): khi đó phiếu của dự án cũ tự đánh dấu bước bị ảnh hưởng là hết hiệu lực.
 - **Cách chạy một công thức** (mọi skill dựng: `edit-video-by-style`, `edit-podcast`, `cut-highlights`):
   - SKILL.md là **công thức**: thứ tự khối, quyết định riêng của loại, tiêu chí đạt. Cách làm từng bước ở README của khối; sửa cách
     làm thì sửa khối, không sửa công thức. Con số lấy ở hồ sơ `brand-profiles/`, không ghi cố định.
@@ -126,7 +126,7 @@ Ghi `<dự án>/publishing/publishing.md`:
     dùng chung template) đọc một lần ở đầu phiên. File khác chỉ đọc ở đúng bước cần (cột "Khối" của công thức).
   - Bước đánh dấu *(bước nhẹ)*: nhắc đổi sang mô hình chi phí thấp hơn theo `../working-standards.md` mục 3.
   - Ghi góp ý đúng một chỗ: khối / skill bị ảnh hưởng, kèm một dòng ở sổ `references/changelog.md` của skill.
-- Hỏi, chạy liên tục, lệnh nền, báo cáo cuối: `../working-standards.md` mục 2–4; mật khẩu: `AGENTS.md` luật 4. Riêng video: đã có quy trình nên không có điểm dừng duyệt
+- Hỏi, chạy liên tục, lệnh nền, báo cáo cuối: `../working-standards.md` mục 2–4; mật khẩu: `AGENTS.md` luật không tự động vào mạng xã hội và quyền riêng tư. Riêng video: đã có quy trình nên không có điểm dừng duyệt
   giữa chừng (`process-tree.md` mục 1) (kể cả kế hoạch ghép vlog); báo cáo cuối thêm "đã chọn X vì Y" và tên riêng cần xác nhận.
 - Không tải video từ YouTube/TikTok để dựng (đề nghị David gửi file); tải để học mẫu: `layout-design/README.md` mục 4.
 - Chụp thử (stills) trước khi render để Claude tự rà soát, không gửi David chốt; kiểm bản cuối theo khối 17 và 09. **Chụp có giới hạn:** chụp đúng mốc dễ lỗi (khung mới lần

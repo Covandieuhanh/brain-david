@@ -29,13 +29,13 @@ Mỗi bài gồm: **Mục tiêu · Nội dung · Thực hành · Bài tập · X
 ## Bài 2 · Bốn file gốc và cuộc phỏng vấn
 - **Mục tiêu:** học viên có bốn file gốc mô tả đúng về chính mình.
 - **Nội dung:** vai trò từng file gốc: file cửa vào (AI đọc gì trước, bảng mọi file), hồ sơ (tôi là ai), luật làm việc (AI phải tuân theo gì), trạng thái (việc đang làm chưa xong). Dòng mô tả đầu file. Để AI phỏng vấn thay vì tự viết: AI hỏi từng vòng, học viên trả lời trung thực, AI viết, học viên sửa.
-- **Thực hành:** tạo bốn file từ mẫu (biểu mẫu 00 thao tác 3, biểu mẫu 01); tải bốn file và biểu mẫu 01 (tên `01-source-file-template.md`, để luôn trong Projects) lên Projects; chạy câu lệnh 1 (AI viết hồ sơ, luật, trạng thái và điền tên vào file cửa vào); đưa 5 điều thường phải nhắc vào luật 4 tới 8; thay file đã sửa (biểu mẫu 00 thao tác 4).
+- **Thực hành:** tạo bốn file từ mẫu (biểu mẫu 00 thao tác 3, biểu mẫu 01); tải bốn file và biểu mẫu 01 (tên `01-source-file-template.md`, để luôn trong Projects) lên Projects; chạy câu lệnh 1 (AI viết hồ sơ, luật, trạng thái và điền tên vào file cửa vào); đưa 5 điều thường phải nhắc vào luật không tự động vào mạng xã hội và quyền riêng tư tới 8; thay file đã sửa (biểu mẫu 00 thao tác 4).
 - **Bài tập:** mở cuộc trò chuyện mới trong Projects, hỏi "tóm 3 dòng về tôi"; sửa file ở chỗ AI tóm sai.
 - **Xong khi:** AI tóm đúng 3 dòng mà không cần giải thích thêm.
 
 ## Bài 3 · Trục bốn tầng
 - **Mục tiêu:** bộ não có một cách sắp xếp cố định, học thêm bao nhiêu cũng không lộn xộn.
-- **Nội dung:** bốn tầng (trục · nguyên lý · quy trình · dữ liệu); tầng càng cao càng ít thay đổi; tầng được nhận diện bằng chữ đầu tên file vì Projects không giữ thư mục con; trong tầng 1 và 2 mỗi ý chỉ có một nguồn duy nhất; luật thăng cấp: lặp ít nhất 2 lần thì thành quy trình, có ít nhất 3 trường hợp cùng bài học thì thành nguyên lý.
+- **Nội dung:** bốn tầng (trục · nguyên lý · quy trình · dữ liệu); tầng càng cao càng ít thay đổi; tầng được nhận diện bằng chữ đầu tên file vì Projects không giữ thư mục con; trong tầng 1 (nguyên lý) và 2 mỗi ý chỉ có một nguồn duy nhất; luật thăng cấp: lặp ít nhất 2 lần thì thành quy trình, có ít nhất 3 trường hợp cùng bài học thì thành nguyên lý.
 - **Thực hành:** tạo `learning-axis.md`, `lesson.md`, `ideas.md` từ mẫu; thêm ba dòng vào bảng file ở `read-first.md`; tải lên Projects.
 - **Bài tập:** chọn một việc học viên **đã làm ít nhất 2 lần** (ví dụ chốt một đơn hàng), viết `process-tree-<task-name>.md` theo mẫu: ít nhất 3 bước, mỗi bước có "đạt khi".
 - **Xong khi:** mỗi file thuộc một tầng; bảng file ở `read-first.md` có đủ mọi file trong `brain`.
@@ -56,7 +56,7 @@ Mỗi bài gồm: **Mục tiêu · Nội dung · Thực hành · Bài tập · X
 
 ## Bài 6 · Nhìn lại tuần
 - **Mục tiêu:** dữ liệu tự thăng cấp thành quy trình và nguyên lý, bộ não không chỉ dày thêm mà còn tốt hơn.
-- **Nội dung:** tầng 3 được phép có nhiều nội dung, vì là dữ liệu; tầng 1 và 2 phải tinh gọn. Cách nhận diện điều lặp lại; cách viết một nguyên lý (một câu "vì sao" và 1–3 trường hợp thực tế).
+- **Nội dung:** tầng 3 (dữ liệu) được phép có nhiều nội dung, vì là dữ liệu; tầng 1 (nguyên lý) và 2 phải tinh gọn. Cách nhận diện điều lặp lại; cách viết một nguyên lý (một câu "vì sao" và 1–3 trường hợp thực tế).
 - **Thực hành:** chạy câu lệnh 4 trên sổ của tuần vừa qua; duyệt đề xuất thăng cấp thành quy trình hoặc nguyên lý; ghi dòng nhìn lại tuần vào `lesson.md`.
 - **Bài tập:** đặt một giờ cố định mỗi tuần để nhìn lại; ghi giờ đó vào `learning-axis.md`.
 - **Xong khi:** có một dòng nhìn lại tuần trong `lesson.md`, kèm quy trình hoặc nguyên lý mới, hoặc ghi rõ "tuần này chưa có điều lặp".

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""KIỂM PHIẾU CON (lá A10): check-children.py "<đường dẫn>[; <đường dẫn> …]"
-Dùng trong phiếu lá cha (B1, B8): mọi dự án con (bản dài, clip) phải có phiếu việc ĐẠT với bản hiện tại.
+"""KIỂM PHIẾU CON (quy trình phiếu việc, mã A10): check-children.py "<đường dẫn>[; <đường dẫn> …]"
+Dùng trong phiếu của quy trình cha, tức quy trình xử lý tài nguyên mới (mã B1) và quy trình cắt đoạn nổi bật (mã B8): mọi dự án con (bản dài, clip) phải có phiếu việc ĐẠT với bản hiện tại.
 Mỗi đường dẫn là một dự án (có checks/work-ticket.json) hoặc thư mục chứa các dự án con (tìm sâu 3 tầng).
 Viết "none: <lý do ít nhất 15 ký tự>" khi đúng là không có sản phẩm con (ví dụ không có ý trọn để cắt clip).
 Mã thoát 0 khi mọi dự án con đạt."""

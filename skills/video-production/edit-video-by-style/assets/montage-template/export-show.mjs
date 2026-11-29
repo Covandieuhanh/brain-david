@@ -52,7 +52,7 @@ execFileSync(ff, ['-v', 'error', '-y', '-i', raw, '-c:v', 'copy', '-af',
 // Chuẩn âm lượng chung (khối 09): lệch mục tiêu thì chỉnh cả bài
 execFileSync('python3', ['-I', path.join(SKILL_DIR, 'scripts/normalize-loudness.py'), out], {stdio: 'inherit'});
 for (const f of [out + '.before-adjust.mp4', out + '.loudness-adjust.mp4']) fs.rmSync(f, {force: true});
-// DẤU XUẤT CHÍNH THỨC (lá A10): bản cuối do lệnh xuất của repo làm ra; check-final.py và phiếu việc đối chiếu vân tay
+// DẤU XUẤT CHÍNH THỨC (quy trình phiếu việc, mã A10): bản cuối do lệnh xuất của repo làm ra; check-final.py và phiếu việc đối chiếu vân tay
 if (FULL_RENDER) {
   const {createHash} = await import('node:crypto');
   const h = createHash('sha256'); h.update(fs.readFileSync(out));

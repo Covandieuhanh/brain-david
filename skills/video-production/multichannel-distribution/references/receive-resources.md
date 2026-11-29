@@ -1,5 +1,5 @@
 ---
-description: "Quy trình lá B2: nhận tài nguyên David gửi (link Google Drive, YouTube, file trong chat, thư mục Drive source-footage) và tải về đúng chỗ trước khi lọc, dựng."
+description: "Quy trình nhận liên kết hoặc tệp (mã B2): nhận tài nguyên David gửi (link Google Drive, YouTube, file trong chat, thư mục Drive source-footage) và tải về đúng chỗ trước khi lọc, dựng."
 ---
 
 # Nhận tài nguyên (cây quy trình lá B2)

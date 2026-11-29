@@ -45,7 +45,7 @@ const words = (t) => String(t ?? '').replace(/\*/g, '').trim().split(/\s+/).filt
 const need = (t) => 0.5 + 0.3 * words(t);          // đủ đọc: 0,5 s + 0,3 s mỗi từ
 const fmt = (t) => (Math.round(t * 10) / 10).toFixed(1).replace('.', ',');
 const lines = {P0: [], P1: [], P2: []};
-// --official (lệnh xuất chính thức, phiếu việc lá A10): thiếu lập luận bắt buộc của kế hoạch cảnh (chẩn đoán, Thẩm mỹ, Loại,
+// --official (lệnh xuất chính thức, phiếu việc quy trình phiếu việc (mã A10)): thiếu lập luận bắt buộc của kế hoạch cảnh (chẩn đoán, Thẩm mỹ, Loại,
 // Cần · Vì · Làm, Nguồn kho, Yêu cầu) là lỗi chặn P0, không còn là nhắc P1. Xem thử sớm (không cờ) vẫn chỉ nhắc.
 const CHINH_THUC = process.argv.includes('--official');
 const KE_HOACH_BAT_BUOC = /chưa chẩn đoán|Thẩm mỹ:|"Loại:"|principles\.json|"Cần:|Cần: · Vì: · Làm:|không phải tên nguyên lý|chưa chỉ rõ mẫu|"Yêu cầu:"/;
@@ -193,7 +193,7 @@ for (let i = 1; i < chuoi.length; i++) {
     for (const c of caps) if ((c.hl || []).filter((h) => h.startsWith('^')).length > 1)
       bao('P1', c.start, 'captions', `dòng "${c.text.slice(0, 40)}…" có ${(c.hl || []).filter((h) => h.startsWith('^')).length} từ khoá to`, 'mỗi dòng tối đa một mục "^"');
   }
-  // Cụm nhấn cam của B6 là đầu vào thiết kế cảnh. Một cụm lặp lại cần khớp cả mốc lời.
+  // Cụm nhấn cam của quy trình dựng video tự quay (mã B6) là đầu vào thiết kế cảnh. Một cụm lặp lại cần khớp cả mốc lời.
   if (CO_NGUOI && fs.existsSync(path.join(P, 'checks/motion-plan.json'))) {
     const caps = (await imp('captions.js')).default || [];
     const normalize = (value) => value.normalize('NFC').toLocaleLowerCase('vi').trim().replace(/\s+/g, ' ');

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RENAME (lá A11, tách hai lớp ngôn ngữ): đổi mọi tên máy đọc sang tiếng Anh theo một bảng duy nhất.
+"""RENAME (quy trình đặt tên và đổi tên, mã A11, tách hai lớp ngôn ngữ): đổi mọi tên máy đọc sang tiếng Anh theo một bảng duy nhất.
   rename.py <bảng .md> <thư mục> [<thư mục> …] [--apply] [--report <file>]
 --names-only: chỉ đổi tên tệp và thư mục, không sửa nội dung (dữ liệu riêng của David, ví dụ sổ nhớ).
 Không có --apply thì chỉ XEM TRƯỚC: in số tệp đổi tên, số tệp đổi nội dung, chỗ trùng tên (dừng nếu có), mẫu thay đổi.

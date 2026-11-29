@@ -9,7 +9,7 @@ metadata:
 
 Cùng ngày David: "nối sổ tay đi" thì sổ tay riêng được nối theo cùng quy ước, chỉ trên máy.
 
-**Why:** liên kết nằm trong file nên đi theo GitHub (luật 6), máy nào sao chép repo về cũng dùng được; app Obsidian chỉ dùng để xem bản đồ, không bắt buộc. Đo 10 câu hỏi thử: tra qua chỉ mục đọc ít hơn 48% byte, trúng 9/10 so với 7/10.
+**Why:** liên kết nằm trong file nên đi theo GitHub (luật một GitHub công khai giữ toàn bộ bộ não), máy nào sao chép repo về cũng dùng được; app Obsidian chỉ dùng để xem bản đồ, không bắt buộc. Đo 10 câu hỏi thử: tra qua chỉ mục đọc ít hơn 48% byte, trúng 9/10 so với 7/10.
 
 **How to apply:** luật ở [knowledge-base/link-conventions.md](../link-conventions.md); tra cứu bằng grep trong `knowledge-base/index-catalog.md` trước; cuối việc làm theo `skills/working-standards.md` mục 4. Liên quan [[knowledge-base-naming-convention]], [[knowledge-base-github-source-of-truth]].
 

@@ -20,7 +20,7 @@ description: "Khối 08 phần kết: màn chốt nguyên văn, thẻ cuối, d�
 ## Luật
 - **Màn chốt** (`cta`, khoảng 4 s cuối mọi video): video thu vào khung bo góc, một câu + biểu tượng + tick + "ting".
   Câu là **NGUYÊN VĂN lời người nói**: video của David dùng câu David nói ở cuối (lời kêu gọi, lời chào…); highlight và podcast dọc
-  trích ngắn theo `cut-highlights` luật 4 (có câu kêu gọi nguyên văn thì màn chốt dùng câu đó; không có thì kết ở câu chốt ý). Claude không
+  trích ngắn theo `cut-highlights` luật không tự động vào mạng xã hội và quyền riêng tư (có câu kêu gọi nguyên văn thì màn chốt dùng câu đó; không có thì kết ở câu chốt ý). Claude không
   tự viết; `kind` theo ý của câu (`comment` · `save` · `follow` · `share` · `moi`). Claude không hỏi David chọn câu chốt — quy trình đã định sẵn; Claude nêu
   câu đã dùng trong báo cáo.
 - **Video dọc ngắn** (luật ở `asset-library/shared-identity.md` mục 1): màn chốt không thu nhỏ video — ô câu nguyên văn nằm trên khung

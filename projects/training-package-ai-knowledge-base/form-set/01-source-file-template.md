@@ -116,7 +116,7 @@ Mô tả: Trạng thái hiện tại: việc đang dở, việc tiếp theo, vi�
 
 ---
 
-## `learning-axis.md` (trục học, tầng 0)
+## `learning-axis.md` (trục học, tầng 0 (trục))
 
 ```markdown
 Mô tả: Trục học của bộ não: cách nhận, lưu, nâng cấp mọi thông tin. Gần như không đổi; học thêm gì cũng đi qua đây.

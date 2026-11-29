@@ -5,13 +5,13 @@
   dau_ngay  dấu ngày / "chốt 08/11" nằm trong bản luật (ngày thuộc về sổ quyết định, không thuộc luật)
   ghi_de    câu kiểu "thay luật cũ", "ngoại lệ", "nới", "bổ sung 09/11", "chuyển nguyên văn từ SKILL.md cũ" — dấu luật vá lên luật
   trung     câu dài giống hệt nhau ở hai file (một luật hai nhà)
-  viet_tat  chữ viết tắt thường ngày ngoài phần code ("vd.", "ko", "TB", "đc", "sl", "tg", "cty") — file phải viết đủ từ (AGENTS.md luật 1)
-  mui_ten   mũi tên "→" trong câu văn (ngoài bảng, ngoài chuỗi bước nối lệnh / file) — câu văn viết "thì" / "thành" (AGENTS.md luật 1)
+  viet_tat  chữ viết tắt thường ngày ngoài phần code ("vd.", "ko", "TB", "đc", "sl", "tg", "cty") — file phải viết đủ từ (AGENTS.md, luật ngôn ngữ chuẩn)
+  mui_ten   mũi tên "→" trong câu văn (ngoài bảng, ngoài chuỗi bước nối lệnh / file) — câu văn viết "thì" / "thành" (AGENTS.md, luật ngôn ngữ chuẩn)
   gan_trung cặp dòng ở hai file khác nhau giống nhau quá nửa số chữ (một ý viết lại theo cách khác ở nhà thứ hai)
   sua       số lần bản luật bị sửa kể từ lần tái bản gần nhất (git, mốc ở history.md) — chỉ nhắc nhẹ
   dong      tổng số dòng bản luật — chỉ để biết độ lớn; bộ não lớn lên vì học thêm, dài không phải là rối
 Chuông chỉ kêu vì trùng / rối: một bộ bất kỳ vượt một ngưỡng ở rule-sets.json "nguong" (dau_ngay, ghi_de, trung, gan_trung, viet_tat, mui_ten) → in một dòng
-"NÊN NÂNG CẤP" kèm lý do, mã thoát 1 (nâng cấp là cả bộ não một đợt: continuous-learning Việc 4, dọn bằng restructure). "nhac" (sua) vượt chỉ in một dòng nhắc, không kêu. Không sửa file nào.
+"NÊN NÂNG CẤP" kèm lý do, mã thoát 1 (nâng cấp là cả bộ não một đợt: continuous-learning Việc 4 (nâng cấp bộ não), dọn bằng restructure). "nhac" (sua) vượt chỉ in một dòng nhắc, không kêu. Không sửa file nào.
 Phần "## Nhật ký" cuối file là sổ, không tính.
 """
 import fnmatch, glob, json, os, re, subprocess, sys
@@ -66,7 +66,7 @@ def ban_luat(bo):
     for m in c['ban_luat']:
         for f in glob.glob(os.path.join(REPO, m), recursive=True):
             r = os.path.relpath(f, REPO)
-            if os.path.isfile(f) and not khop(r, c.get('bo_qua', [])) and tang_cua(REPO, r) != 3: out.add(r)   # tầng 3 là dữ liệu, không đo
+            if os.path.isfile(f) and not khop(r, c.get('bo_qua', [])) and tang_cua(REPO, r) != 3: out.add(r)   # tầng 3 (dữ liệu) là dữ liệu, không đo
     return sorted(out)
 
 def doc(r):
@@ -174,5 +174,5 @@ for bo in (args or [k for k in CFG if not k.startswith('_')]):
         ket = 1; vuot_bo.append(f"{bo} ({'; '.join(vuot)})"); print(f"  ⇒ bộ {bo} vượt ngưỡng: " + '; '.join(vuot))
     else:
         print(f"  ⇒ bộ {bo} dưới ngưỡng.")
-print('\n' + (f"⇒ NÊN NÂNG CẤP (continuous-learning Việc 4, dọn bằng restructure): vượt ngưỡng ở {', '.join(vuot_bo)}" if vuot_bo else "⇒ Chưa cần nâng cấp."))
+print('\n' + (f"⇒ NÊN NÂNG CẤP (continuous-learning Việc 4 (nâng cấp bộ não), dọn bằng restructure): vượt ngưỡng ở {', '.join(vuot_bo)}" if vuot_bo else "⇒ Chưa cần nâng cấp."))
 sys.exit(ket)

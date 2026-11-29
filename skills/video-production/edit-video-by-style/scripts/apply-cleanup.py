@@ -64,7 +64,7 @@ for i, (a, b) in enumerate(keep):
 fc.append(f"{cat}concat=n={len(keep)}:v=1:a=1[v][a]")
 
 out = os.path.join(MEDIA, "source-video.mp4")
-# bản sạch mới: bỏ bản trước nâng khung cũ, để lift-frame.py tính và nung lại từ bản mới (lá A10)
+# bản sạch mới: bỏ bản trước nâng khung cũ, để lift-frame.py tính và nung lại từ bản mới (quy trình phiếu việc, mã A10)
 if os.path.exists(os.path.join(MEDIA, "source-video-before-lift.mp4")): os.remove(os.path.join(MEDIA, "source-video-before-lift.mp4"))
 script = os.path.join(O, "filter.txt")
 open(script, "w").write(";\n".join(fc))

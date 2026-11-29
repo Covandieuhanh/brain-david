@@ -1,8 +1,8 @@
 ---
-description: "Lá A11: hai lớp ngôn ngữ của bộ não (tên máy đọc tiếng Anh đủ chữ theo từ vựng, văn bản người đọc tiếng Việt có dấu), cách đặt tên mới, quy trình đổi tên an toàn bằng rename.py, chuyển máy cũ, bài học đợt đổi tên 29/11/2026."
+description: "Quy trình đặt tên và đổi tên (mã A11): hai lớp ngôn ngữ của bộ não (tên máy đọc tiếng Anh đủ chữ theo từ vựng, văn bản người đọc tiếng Việt có dấu), cách đặt tên mới, quy trình đổi tên an toàn bằng rename.py, chuyển máy cũ, bài học đợt đổi tên 29/11/2026."
 ---
 
-# Hai lớp ngôn ngữ, đặt tên và đổi tên (lá A11)
+# Hai lớp ngôn ngữ, đặt tên và đổi tên (quy trình đặt tên và đổi tên, mã A11)
 
 David duyệt ngày 29/11/2026: "đổi luôn, đã chuẩn là chuẩn giống nhau hết từ máy đến drive để đồng bộ cách làm", và yêu cầu "chuẩn hoá và xoá hết các phần thừa, ghi lại các quy ước và luật … để sau này khi mở rộng thêm bất kì điều gì thì không bị sai".
 
@@ -10,8 +10,8 @@ David duyệt ngày 29/11/2026: "đổi luôn, đã chuẩn là chuẩn giống 
 
 | Lớp | Gồm | Ngôn ngữ |
 |---|---|---|
-| Máy đọc | mọi tên nằm trên đĩa hoặc máy gọi tới: file, thư mục, script, tệp trạng thái và tệp do script tạo ra, tên trên Drive, tên skill, mã lá, mã bước, lệnh và cờ dòng lệnh, tên phiên `screen`, nhãn lịch `com.david.*` | tiếng Anh chuẩn, viết đủ chữ, chữ thường, gạch nối |
-| Người đọc | luật, skill, hồ sơ, báo cáo, chú thích trong mã, lệnh David gõ cho bot Telegram (`/viec`, `/vang`) | tiếng Việt có dấu, đủ chữ, không viết tắt (AGENTS.md luật 1) |
+| Máy đọc | mọi tên nằm trên đĩa hoặc máy gọi tới: file, thư mục, script, tệp trạng thái và tệp do script tạo ra, tên trên Drive, tên skill, mã quy trình, mã bước, lệnh và cờ dòng lệnh, tên phiên `screen`, nhãn lịch `com.david.*` | tiếng Anh chuẩn, viết đủ chữ, chữ thường, gạch nối |
+| Người đọc | luật, skill, hồ sơ, báo cáo, chú thích trong mã, lệnh David gõ cho bot Telegram (`/viec`, `/vang`) | tiếng Việt có dấu, đủ chữ, không viết tắt (AGENTS.md, luật ngôn ngữ chuẩn) |
 | Nội dung | lời video, phụ đề, bài đăng, chữ bên trong tài liệu | tiếng Việt, giữ nguyên |
 
 Lý do: mọi AI (Claude, Codex, Gemini, Antigravity…) đọc tên tiếng Anh đủ chữ đúng nghĩa ngay; tên tiếng Việt không dấu bị đọc sai và bị viết tắt thêm.
@@ -41,14 +41,14 @@ Lớp máy đọc áp dụng **mọi nơi làm việc** (David 29/11/2026: "ph�
    Tìm tên còn sót mà bảng chưa có: `python3 -I automation/rename/find-old-names.py <thư mục> [--skip <tên>]`; đặt tên tiếng Anh cho từng tên rồi chạy lại tới khi chỉ còn ngoại lệ.
 3. **Dừng bot và lịch** dùng tệp sắp đổi (`launchctl bootout gui/$(id -u)/com.david.<tên>`), vì script đang chạy sẽ ghi lại tên cũ.
 4. `--apply` trên repo, rồi đổi dữ liệu ngoài repo cho khớp: `~/Movies` (tên và nội dung), Drive `deliverables`, `source-footage`, `mac-backup` và tệp trạng thái của bot (chỉ tên: `--names-only`), kho phiếu `~/.local/share/work-ticket`, tín hiệu `~/.claude/continuous-learning`, bộ nhớ đệm `~/.cache/edit-video-by-style`.
-5. Tìm phần công cụ không tự làm: tên một từ ghép bằng mã (`os.path.join(TT, "duyet")`, `Path(...) / 'la'`), tên ghép với biến (`"khung-0$i.jpg"`, `f"mau-{ten}"`), cờ argparse (giữ thuộc tính cũ bằng `dest=`), chuỗi so khớp (`startswith('het')`), mã bước và mã lá một từ, nhãn `com.david.*`, tên phiên `screen`.
+5. Tìm phần công cụ không tự làm: tên một từ ghép bằng mã (`os.path.join(TT, "duyet")`, `Path(...) / 'la'`), tên ghép với biến (`"khung-0$i.jpg"`, `f"mau-{ten}"`), cờ argparse (giữ thuộc tính cũ bằng `dest=`), chuỗi so khớp (`startswith('het')`), mã bước và mã quy trình một từ, nhãn `com.david.*`, tên phiên `screen`.
 6. Cài lại: `install-brain.sh` (hook, lối tắt skill, bộ nhớ), `codex/install-codex.py`, bot (`notebook-bot/install.sh`, `install-viewer-page.sh`, plist bot Điều hành). Bộ cài tự bỏ hook trỏ vào tệp không còn trong repo (`automation/stale_hooks.py`) và gộp lệnh trùng.
 7. Không để lại lối tắt, bí danh lệnh cũ hay bản sao: dữ liệu cũ thì chuyển hẳn sang tên mới; tệp thừa chuyển vào Thùng rác.
 8. Kiểm theo mục "Xong khi", rồi `bash automation/sync.sh --push`. Máy khác chạy một lần `bash automation/rename/migrate-device.sh` (xem [setup-guide.md](../../setup-guide.md)).
 
 ## 4. Giữ chuẩn tự động mỗi ngày
 
-Lịch `daily-standards-check` (07:20, `automation/schedule/run-schedule-table.md`) chạy `zsh automation/standards-check.sh`: quét tên tiếng Việt còn sót ở repo, `~/Movies`, `~/Documents`, Drive đang dùng, cùng mọi bộ kiểm của bộ não. Đạt thì im lặng; lệch thì phiên lịch tự sửa theo lá này (bảng riêng, sửa script từ gốc, tên riêng vào `~/.local/share/rename-personal/allowed-names.txt`) rồi báo David một tin. Giao lên Drive cũng tự chặn tên tiếng Việt (`ready-to-post.sh send`).
+Lịch `daily-standards-check` (07:20, `automation/schedule/run-schedule-table.md`) chạy `zsh automation/standards-check.sh`: quét tên tiếng Việt còn sót ở repo, `~/Movies`, `~/Documents`, Drive đang dùng, cùng mọi bộ kiểm của bộ não. Đạt thì im lặng; lệch thì phiên lịch tự sửa theo quy trình này (bảng riêng, sửa script từ gốc, tên riêng vào `~/.local/share/rename-personal/allowed-names.txt`) rồi báo David một tin. Giao lên Drive cũng tự chặn tên tiếng Việt (`ready-to-post.sh send`).
 
 ## 5. Xong khi
 

@@ -42,7 +42,7 @@ gui_drive() { [ $KHONG_DRIVE = 1 ] && return 0
   [ $QUA_WIN = 1 ] && { tai_len "$CD" "deliverables/${CD:t}" /XF .DS_Store posted.txt || exit 1; return 0; }
   mkdir -p "$TP"; rsync -a $EX "$CD/" "$TP/" || exit 1; cho_len "$TP" || exit 1
   khop "$CD" "$TP" || { echo "✗ Drive chưa khớp bản trên máy"; exit 1; }; }
-ten_anh() {   # HAI LỚP NGÔN NGỮ (lá A11): tên tệp giao lên Drive là tiếng Anh đủ chữ; tên riêng (địa danh, người) thì chạy lại với ALLOW_PROPER_NAMES=1
+ten_anh() {   # HAI LỚP NGÔN NGỮ (quy trình đặt tên và đổi tên, mã A11): tên tệp giao lên Drive là tiếng Anh đủ chữ; tên riêng (địa danh, người) thì chạy lại với ALLOW_PROPER_NAMES=1
   [ "${ALLOW_PROPER_NAMES:-}" = 1 ] && return 0
   python3 -I "$BO_NAO/automation/rename/find-old-names.py" "$1" >/dev/null && return 0
   python3 -I "$BO_NAO/automation/rename/find-old-names.py" "$1" | sed 's/^/  /'
@@ -57,7 +57,7 @@ case $V in
     echo "✓ $TAP: bản cuối đã ở ~/Movies/ready-to-post/$TAP ($(du -sh "$CD" | cut -f1))";;
   send)
     [ -d "$CD" ] || { echo "✗ không có $CD"; exit 1; }
-    # CỔNG GIAO (lá A10): mọi video trong nơi giao phải là đầu ra của một phiếu việc đã đạt (đủ bước, đúng file đã kiểm)
+    # CỔNG GIAO (quy trình phiếu việc, mã A10): mọi video trong nơi giao phải là đầu ra của một phiếu việc đã đạt (đủ bước, đúng file đã kiểm)
     python3 -I "$BO_NAO/automation/work-ticket/work-ticket.py" delivery-check "$CD" || exit 1
     ten_anh "$CD" || exit 1
     xem_nhe "$CD" || exit 1
@@ -85,7 +85,7 @@ case $V in
     [ -d "$CD" ] || { echo "✓ $TAP: Mac không còn bản chờ đăng"; exit 0; }
     [ $QUA_WIN = 1 ] && { date "+đã đăng %d/%m/%Y %H:%M" > "$CD/posted.txt"; tai_len "$CD" "deliverables/$TAP" /XF .DS_Store || exit 1; print -r -- "✓ $TAP: đã ghi đã đăng trên Drive; vẫn giữ bản ở $(o_dau "$CD")"; exit 0; }
     [ $KHONG_DRIVE = 1 ] && { date "+đã đăng %d/%m/%Y %H:%M" > "$CD/posted.txt"; print -r -- "✓ $TAP: đã ghi posted.txt, giữ bản ở $(o_dau "$CD") (Google Drive chưa chạy nên chưa ghi lên Drive)"; exit 0; }
-    # có file mới chưa lên Drive thì file đó cũng phải qua cổng giao (lá A10); bản đã giao từ trước thì không kiểm lại
+    # có file mới chưa lên Drive thì file đó cũng phải qua cổng giao (quy trình phiếu việc, mã A10); bản đã giao từ trước thì không kiểm lại
     khop "$CD" "$TP" || python3 -I "$BO_NAO/automation/work-ticket/work-ticket.py" delivery-check "$CD" || exit 1
     rsync -a $EX "$CD/" "$TP/" || exit 1; cho_len "$TP" || exit 1   # thiếu gì trên Drive thì bổ sung trước
     khop "$CD" "$TP" || { echo "✗ Drive chưa khớp, giữ bản Mac"; exit 1; }

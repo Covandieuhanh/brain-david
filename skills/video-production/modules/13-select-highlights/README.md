@@ -56,7 +56,7 @@ Gán vai cho từng câu:
 **AI không hỏi David chọn đoạn.** Bốn câu hỏi `boi_canh`, `y_tron`, `mang_ve`, `chua_lai` ở đầu `cut-highlights/SKILL.md` là tiêu chí chọn; số clip và độ dài theo ý, không có số cố định.
 Từ bản đồ bước 2, liệt kê các **khoảnh khắc ứng viên** (một chuyện kể, một nghịch lý, một con số gây sốc, một lời khuyên làm được
 ngay…) kèm mốc; chấm theo 4 câu trước, rồi theo câu mở (mục 6 dưới). Giữ các ý đạt đủ 4 câu, khác nhau rõ
-(luật 2), đặt tên clip A (mạnh nhất), B, C… Với **mỗi clip**, chọn câu phục vụ lời hứa cốt lõi hoặc ý lớn của khoảnh khắc đó:
+(luật bốn bước làm việc), đặt tên clip A (mạnh nhất), B, C… Với **mỗi clip**, chọn câu phục vụ lời hứa cốt lõi hoặc ý lớn của khoảnh khắc đó:
 1. Một câu CHAM mạnh nhất (lấy từ đâu cũng được).
 2. 1–2 câu DAUHIEU / GOCRE nối tự nhiên với câu chạm — là ý chính của cả video, không phải chi tiết phụ.
 3. Đúng **một** việc HANHDONG — ưu tiên việc làm được ngay khi đang xem; là việc lời kêu gọi chính nhắm tới. Bỏ nhãn "bước 1"
@@ -101,7 +101,7 @@ Bất kể kiểu nào:
 
 Người dựng loại mọi câu liên quan tới **lằn ranh** (`../shared-rules.md` mục 1). Câu bị loại mà là câu chủ chốt thì báo David, **không tự sửa lời**.
 Clip không có câu HANHDONG hoặc KEUGOI dùng được thì không dừng: kết ở câu chốt ý, clip vẫn phải đạt `mang_ve`
-(`cut-highlights` luật 4); không thêm chữ, không ghép câu kêu gọi từ chỗ khác.
+(`cut-highlights` luật không tự động vào mạng xã hội và quyền riêng tư); không thêm chữ, không ghép câu kêu gọi từ chỗ khác.
 
 ### 6. Cắt ghép + tự kiểm
 Viết `$P/options.json` — mỗi clip một mục trong `options` (A, B, C…), câu **theo thứ tự phát trong clip**; mốc `start`/`end` = chữ đầu / chữ cuối của câu (tra `checks/source/word-timestamps.srt`),

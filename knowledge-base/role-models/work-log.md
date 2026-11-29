@@ -19,7 +19,7 @@ Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số 
   Kolb, Kirkpatrick); bản gốc miễn phí hợp pháp có cho khoảng một nửa số người, phần còn lại dùng bản tóm tắt được công nhận, sách cần mua ghi ở README tài liệu.
 - Kết luận: khung của cố vấn cùng loại với các vòng tư duy nổi tiếng nhất (Pólya, Deming, Argyris) và gọn hơn; bổ sung phép thử hai loại vấn đề,
   đo trước khi làm, năm câu kiểm sai, đo học bằng thay đổi.
-- Áp dụng: `../root-thinking.md` (tầng 0), `../business-model.md` mục 5–6.
+- Áp dụng: `../root-thinking.md` (tầng 0 (trục)), `../business-model.md` mục 5–6.
 
 ## 23/11/2026 — 2.9 độ dài thẻ thương hiệu, intro (việc #41)
 - Câu hỏi: intro thương hiệu của kênh lớn dài bao nhiêu, đặt ở đâu.

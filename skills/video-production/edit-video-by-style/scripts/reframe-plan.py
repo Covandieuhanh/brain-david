@@ -188,7 +188,7 @@ def apply():
         fc = f"[0:v]{rf}[v]"
     script = os.path.join(O, "filter.txt"); open(script, "w").write(fc)
     out = os.path.join(MEDIA, "source-video.mp4")
-    # bản sạch mới: bỏ bản trước nâng khung cũ, để lift-frame.py tính và nung lại từ bản mới (lá A10)
+    # bản sạch mới: bỏ bản trước nâng khung cũ, để lift-frame.py tính và nung lại từ bản mới (quy trình phiếu việc, mã A10)
     if os.path.exists(os.path.join(MEDIA, "source-video-before-lift.mp4")): os.remove(os.path.join(MEDIA, "source-video-before-lift.mp4"))
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-stats", "-i", v, "-/filter_complex", script, "-map", "[v]", "-map", "0:a",
                     "-r", FR, *ma_hoa_h264('20M'), "-pix_fmt", "yuv420p", "-c:a", "copy",

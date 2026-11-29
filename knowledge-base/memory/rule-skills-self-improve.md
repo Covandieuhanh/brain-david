@@ -1,6 +1,6 @@
 ---
 name: rule-skills-self-improve
-description: "Sáu luật AGENTS 12/11/2026: skill, giọng văn, luật kênh tự học theo hình mẫu có số liệu, phần sửa tự chạy theo quy trình, báo sau (26/11; trước đó 14/11 trình 4 phần); bỏ luật 'con người làm trung tâm'; lời mới nhất thắng (từ 29/11/2026 yêu cầu khác quy trình phải xác nhận hai lần, Đ4); GitHub dựng lại được 100%"
+description: "Sáu luật AGENTS 12/11/2026: skill, giọng văn, luật kênh tự học theo hình mẫu có số liệu, phần sửa tự chạy theo quy trình, báo sau (26/11; trước đó 14/11 trình bốn phần); bỏ luật 'con người làm trung tâm'; lời mới nhất thắng (từ 29/11/2026 yêu cầu khác quy trình phải xác nhận hai lần, điểm xác nhận hai lần khi yêu cầu khác quy trình); GitHub dựng lại được 100%"
 metadata:
   type: feedback
   modified: 2026-11-14
@@ -27,7 +27,7 @@ Nguồn của luật: `AGENTS.md` (Sáu luật) và `skills/continuous-learning/
 - 12/11/2026 David chốt sáu luật; bản đầu tiên: Claude chỉ hỏi trước khi động tới hồ sơ David, màu chủ đạo và chữ ký nhận diện, mạng xã hội, quyền riêng
   tư; skill, giọng văn, luật kênh tự cải tiến rồi báo một dòng (thay phần "sửa skill phải hỏi" của [[rule-suggestions-for-david-to-choose]]), vì luật
   cũ bắt buộc hỏi trước mọi lần sửa skill nên làm chậm việc học.
-- 14/11/2026 (việc #22): bỏ "chỉ hỏi khi đụng thông tin về David"; mọi việc, kể cả sửa skill, phải trình 4 phần chờ duyệt; việc tự học vẫn tự phân
-  tích, phần sửa được gom vào 4 phần ([[rule-four-part-plan-approval]]).
+- 14/11/2026 (việc #22): bỏ "chỉ hỏi khi đụng thông tin về David"; mọi việc, kể cả sửa skill, phải trình bốn phần chờ duyệt; việc tự học vẫn tự phân
+  tích, phần sửa được gom vào bốn phần ([[rule-four-part-plan-approval]]).
 
 Gốc: khối 3 (Học và thay đổi) của root-thinking.md — skill tự học từ hình mẫu có số liệu và gom phần sửa vào buổi nhìn lại tuần, nên mỗi bản sau đúng hơn bản trước.

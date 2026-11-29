@@ -14,7 +14,7 @@ export PATH=/opt/homebrew/bin:$PATH
 BASE=${0:A:h:h:h}/edit-video-by-style   # cùng bộ video-production
 SRC=${1:?thiếu video dài hoặc dự án gốc}; NAME=${2:?thiếu tên ngắn}; SUB=${3:-}
 P=~/Movies/episode-$NAME/3-highlights   # cùng thư mục tập với bản dài; clip sau đó đặt tên highlight-$NAME-<id>
-source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (lá A10)
+source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
 mkdir -p "$P"/{checks/source,cat}
 if [ -d "$SRC" ]; then
@@ -59,5 +59,5 @@ ffmpeg -v error -i "$P/checks/source/a16.wav" -af "asetnsamples=800,astats=metad
 rm -f "$P/checks/source/a16.wav"
 read W H <<< $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of default=nw=1:nk=1 "$V" | tr '\n' ' ')
 echo "Khung nguồn: ${W}x${H} · loại: $(cat "$P/type.txt")"
-pv_mo B8 "$P"
+pv_mo quy trình cắt đoạn nổi bật (mã B8) "$P"
 echo "$P"

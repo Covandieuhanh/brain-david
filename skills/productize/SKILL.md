@@ -5,7 +5,7 @@ description: Máy gom và đóng gói của David — mỗi đêm gom phần m�
 
 # Gom và đóng gói
 
-Đọc trước: `skills/working-standards.md`. Kế hoạch 4 phần: `projects/productize.md`.
+Đọc trước: `skills/working-standards.md`. Kế hoạch bốn phần: `projects/productize.md`.
 
 **Mục tiêu:** không ý, nỗi đau, bài học nào trôi mất; mỗi tuần nguyên liệu thật thành thứ bán được (`knowledge-base/david.md` 4.1: mục tiêu chung là ra tiền).
 
@@ -24,7 +24,7 @@ Gọi tắt `KG/` = `~/Documents/2-personal/notebook-bot/data-store/`.
 
 ## Luật cứng
 - **Ẩn danh khi ra khỏi `KG/`:** không tên khách, không người quen, không số điện thoại, số tài khoản, địa chỉ, sức khoẻ. Chỉ chuyện thật; chuyện người khác thì "một học viên", "một người bạn".
-- **Không đăng, không gửi tin cho ai** ngoài báo cáo về bot của David (`AGENTS.md` luật 4). Bài phễu là nháp chờ David duyệt.
+- **Không đăng, không gửi tin cho ai** ngoài báo cáo về bot của David (`AGENTS.md` luật không tự động vào mạng xã hội và quyền riêng tư). Bài phễu là nháp chờ David duyệt.
 - **Lằn ranh nghề** (`knowledge-base/david.md` 4.7): từ trường số là nội dung hướng trainer (không đọc số người thật chưa đồng ý, không hứa kết quả nhờ con số), không "chữa lành", tài chính không hứa lợi nhuận, không gọi lệnh; gói công nghệ chỉ hứa kết quả đã chạy thật.
 - Soạn hay bổ sung gói hướng 3: theo **Luật soạn gói hướng 3** ở `knowledge-base/career-strategy.md` mục 4.1 (luật của nghề, không thuộc skill này).
 - Không đọc lại cả kho cũ: mỗi đêm chỉ đọc file ngày mới nhất; mỗi tuần đọc `raw-materials.md` (7 ngày) + `pain-points.md`.
@@ -56,11 +56,11 @@ trùng và thư mục `thu-…`; tập đã có mục trong nhật ký nội dun
 Đọc `KG/raw-materials.md` 7 ngày qua, `KG/pain-points.md`, `projects/technology-package-sales-funnel.md`, README của gói đang chạy.
 1. **Gói đang chạy** (gói David đã chốt trong `technology-package-sales-funnel.md`, hiện là Gói 1 `training-package-ai-video-editing`): nguyên liệu dạng bài học,
    lỗi thường gặp, câu hỏi thường gặp → bổ sung thẳng vào đúng file của gói (giáo trình, SOP, danh sách kiểm soát), viết thành bước +
-   chuẩn đạt, sửa thẳng câu cũ nếu trùng (luật 5). Mỗi tuần tối đa 5 bổ sung, chọn cái giúp học viên ra kết quả nhanh nhất.
+   chuẩn đạt, sửa thẳng câu cũ nếu trùng (luật xác nhận hai lần trước khi đổi quy trình). Mỗi tuần tối đa 5 bổ sung, chọn cái giúp học viên ra kết quả nhanh nhất.
 2. **Bài phễu nháp:** 2–3 bài từ chuyện thật trong tuần, mỗi bài chạm một nỗi đau đang lặp nhiều nhất, theo giọng
    `skills/video-production/brand-profiles/david-brand-voice.md`, cuối bài mời nhắn từ khoá của hướng đó. Lưu `KG/funnel-post/`. Bài cho hướng 2 dùng
    lời David trong video / tin nhắn, không đặt lời vào miệng David.
-3. **Đề xuất gói mới:** mỗi nỗi đau `≥5 chờ đề xuất` → một mục trong phiếu tuần theo 4 phần: Mục tiêu (kết quả hứa, đo được) ·
+3. **Đề xuất gói mới:** mỗi nỗi đau `≥5 chờ đề xuất` → một mục trong phiếu tuần theo bốn phần: Mục tiêu (kết quả hứa, đo được) ·
    Kế hoạch (số buổi, công cụ) · Quy trình (bước dạy) · Thực thi (việc làm ngay để bán thử). Đổi trạng thái `đã đề xuất`. Không tạo
    thư mục gói khi David chưa chọn.
 4. **Ý video mới:** ý `ý video mới` theo hướng 1 và 2, đối chiếu `projects/content-plan-100-videos.md` (khớp ý số mấy, hay ý mới).
@@ -71,8 +71,8 @@ trùng và thư mục `thu-…`; tập đã có mục trong nhật ký nội dun
 
 ## Xong khi
 
-- Việc 1: `KG/raw-materials.md` và `KG/pain-points.md` có dòng của đêm đó (hoặc `collect.py` in "Không có gì mới"); không chép chuyện riêng của David và gia đình.
-- Việc 2: có phiếu tuần `projects/packaged/<ngày>.md` đủ sáu mục, phần bổ sung nằm trong đúng file của gói, tin báo đã gửi bot, đã đẩy GitHub.
+- Việc 1 (phân loại mỗi đêm): `KG/raw-materials.md` và `KG/pain-points.md` có dòng của đêm đó (hoặc `collect.py` in "Không có gì mới"); không chép chuyện riêng của David và gia đình.
+- Việc 2 (đóng gói sáng thứ 6): có phiếu tuần `projects/packaged/<ngày>.md` đủ sáu mục, phần bổ sung nằm trong đúng file của gói, tin báo đã gửi bot, đã đẩy GitHub.
 
 ## Lịch
 Nằm trong repo, không gắn tài khoản: `automation/schedule/run-schedule-table.md` (gom 23:00 mỗi đêm, đóng gói 06:30 thứ 6), lời giao ở `automation/schedule/assignment-prompts/`. Tới giờ máy canh bot mở phiên "Lịch · <tên>" hiện trong app Claude; đổi giờ thì sửa đúng file đó.

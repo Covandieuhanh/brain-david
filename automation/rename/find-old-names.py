@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""TÌM TÊN TIẾNG VIỆT CÒN SÓT (lá A11): quét tên tệp và thư mục ngoài repo (~/Movies, ~/Documents, Drive) tìm tên
+"""TÌM TÊN TIẾNG VIỆT CÒN SÓT (quy trình đặt tên và đổi tên, mã A11): quét tên tệp và thư mục ngoài repo (~/Movies, ~/Documents, Drive) tìm tên
 còn từ tiếng Việt không dấu hoặc có dấu, để đặt tên tiếng Anh (thêm vào bảng đổi tên hoặc bảng riêng rồi đổi).
   python3 -I automation/rename/find-old-names.py <thư mục>… [--skip <tên>]… [--allow-file <tệp>]
 Từ tiếng Việt không dấu lấy từ cột tên cũ của bảng đổi tên (như check-two-layer-language.py) cộng danh sách âm tiết hay gặp.
 Không đi vào: .git, node_modules, __pycache__, .obsidian, .venv và thư mục truyền qua --skip (ngoại lệ có chủ đích).
-Ngoại lệ có sẵn (lá A11 mục 1): tệp sinh theo mã cảnh của dự án video cũ (media/<mã>.mov, checks/motion*/<mã>@<giây>.png).
+Ngoại lệ có sẵn (quy trình đặt tên và đổi tên, mã A11 mục 1): tệp sinh theo mã cảnh của dự án video cũ (media/<mã>.mov, checks/motion*/<mã>@<giây>.png).
 --allow-file: mỗi dòng một biểu thức chính quy so với đường dẫn đầy đủ (tên riêng: người, địa danh, bài hát); dòng # là chú thích.
 Mã thoát 1 khi còn tên cần đổi.
 """

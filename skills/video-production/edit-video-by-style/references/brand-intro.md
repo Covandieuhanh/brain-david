@@ -1,5 +1,5 @@
 ---
-description: "Quy trình lá B14: dựng intro thương hiệu DAVID TRẦN (khung ngang, 10–13 giây theo hình mẫu kênh lớn, sang trọng kiểu intro diễn giả) từ album / thư mục tư liệu, chỉ cảnh đẹp và ấn tượng nhất, chuyển cảnh mềm, nhạc tiếng Anh có lời CC BY trích trọn câu, nhạc nhỏ dần 2 giây ở cuối."
+description: "Quy trình dựng đoạn mở đầu thương hiệu (mã B14): dựng intro thương hiệu DAVID TRẦN (khung ngang, 10–13 giây theo hình mẫu kênh lớn, sang trọng kiểu intro diễn giả) từ album / thư mục tư liệu, chỉ cảnh đẹp và ấn tượng nhất, chuyển cảnh mềm, nhạc tiếng Anh có lời CC BY trích trọn câu, nhạc nhỏ dần 2 giây ở cuối."
 ---
 
 # Intro thương hiệu DAVID TRẦN (cây quy trình lá B14)

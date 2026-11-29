@@ -1,5 +1,5 @@
 ---
-description: "Bảng đổi tên một nguồn của lớp máy đọc (lá A11): tên cũ tiếng Việt không dấu → tên mới tiếng Anh đủ chữ → nghĩa tiếng Việt có dấu. Công cụ automation/rename/rename.py đọc bảng này."
+description: "Bảng đổi tên một nguồn của lớp máy đọc (quy trình đặt tên và đổi tên, mã A11): tên cũ tiếng Việt không dấu → tên mới tiếng Anh đủ chữ → nghĩa tiếng Việt có dấu. Công cụ automation/rename/rename.py đọc bảng này."
 ---
 
 # Bảng đổi tên (lớp máy đọc)

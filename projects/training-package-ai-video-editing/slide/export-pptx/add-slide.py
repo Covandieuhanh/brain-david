@@ -117,7 +117,7 @@ D = {
 4: dict(after="goals",
   title="Dựng thô giống nhặt rau: bỏ phần héo, giữ phần ngon",
   rows=[("ClipboardList", "Lên thực đơn trước khi nấu", "ListOrdered", "<b>Kế hoạch sản xuất</b>: giữ đoạn nào, theo thứ tự nào"),
-        ("Leaf", "Nhặt bỏ lá héo, cọng già", "Scissors", "<b>Cắt</b> khoảng lặng dài và câu nói vấp"),
+        ("Leaf", "Nhặt cắt bỏ phần không còn dùng, cọng già", "Scissors", "<b>Cắt</b> khoảng lặng dài và câu nói vấp"),
         ("Droplets", "Rửa sạch rau", "Sparkles", "<b>Làm sạch</b>: xoay đúng chiều, chỉnh sáng, giảm ồn"),
         ("CookingPot", "Xếp món ra đĩa liền mạch", "Film", "<b>Ghép cảnh</b>: nối các đoạn, cắt thẳng là mặc định")],
   note="Nhấn mạnh thứ tự: duyệt kế hoạch trước, AI mới được cắt. Người duyệt chỉ cần đọc cột phải và nói đồng ý hay đổi.",

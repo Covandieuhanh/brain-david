@@ -4,7 +4,7 @@ description: Cắt một video dài (bản YouTube 5–60 phút) thành các cli
 ---
 # Cắt đoạn nổi bật cho mọi mục video ngắn
 
-> **Thẻ bước (bắt buộc với mọi AI, lá A10):** dự án tạo bằng `create-highlights.sh` (mỗi clip: `create-montage.sh`, lá MONTAGE; nguồn podcast: lá B7) thì phiếu việc lá **B8** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B8.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
+> **Thẻ bước (bắt buộc với mọi AI, quy trình phiếu việc (mã A10)):** dự án tạo bằng `create-highlights.sh` (mỗi clip: `create-montage.sh`, quy trình ghép nhiều video (mã MONTAGE); nguồn podcast: quy trình dựng podcast thành video đồ hoạ (mã B7)) thì phiếu việc quy trình **quy trình cắt đoạn nổi bật (mã B8)** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B8.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
 
 **Chọn hiệu ứng và thẩm mỹ trước khi viết cảnh.** Áp dụng [hướng dẫn dùng chung](../layout-design/selection-guide.md) bước 2b và 4d cho đầu vào này. Chọn bố cục, hiệu ứng và nhịp theo ý và hình mẫu. Xem thử để kiểm tra mặt người nói ở các điểm chuyển. Nếu mẫu thiếu công cụ, chuyển thể hoặc ghi lý do chọn ứng viên khác. Xem các cảnh liên tiếp trên video thử để xác nhận bố cục, nhịp và vùng an toàn.
 
@@ -114,7 +114,7 @@ Claude chỉnh tiếp trong cut-list.js:
   giao việc dùng `action` (`quote` nguyên văn) · câu hỏi then chốt dùng `callout` · điểm chốt dùng `pow` (tối đa 14 ký tự/dòng). **pow không phải mặc định.**
   Nền cảnh `phong: 'hat'` cho đoạn lắng. Mật độ theo nội dung: dày hơn ở `soi`, thưa hơn ở `lang`.
 - **Hình**: chọn cỡ khung, nhịp cắt và `replay` theo khoảnh khắc.
-- `CTA.kind` theo việc được kêu gọi (lưu dùng `save`, bình luận dùng `comment`…); không có câu kêu gọi hành động thì không đặt `CTA` (luật 4).
+- `CTA.kind` theo việc được kêu gọi (lưu dùng `save`, bình luận dùng `comment`…); không có câu kêu gọi hành động thì không đặt `CTA` (luật không tự động vào mạng xã hội và quyền riêng tư).
 - **Thẻ tiêu đề mở đầu** (luật 7): `{type: 'pow', start: 0, end: 2.5, text: '<TÍT nguyên văn>', y: 300}` — nửa trên khung, tách khỏi phụ đề.
   `ENDCARD` do `highlight-cut-list.py` ghi (luật 11), mẫu tự bỏ ở video dọc ngắn.
 Rồi làm như multi-segment-video.md: chạy `python3 -I $BASE/scripts/lift-frame.py "$E"`, rồi `python3 -I $BASE/scripts/protect-overlay.py "$E"` (lớp phủ che mặt hoặc thân trên thì
@@ -175,7 +175,7 @@ Mẫu: `~/Movies/episode-becoming-a-trainer/3-highlights/clip-{A,B,C}`, thành p
   `face-position.sh` báo "⚠ vẫn che mặt" thì đổi điểm chốt thành `card` toàn cảnh (ví dụ: `ages` cho con số: số chạy đúng lúc nói kèm `quote`
   nguyên văn; `ages` cần `pillAt` kể cả khi nhãn tự ẩn, thiếu thì lỗi "Frame NaN"), đặt sau phần dồn khung.
 - Tối đa một `card` nếu ý chính có con số, so sánh, danh sách; không có thì bỏ.
-- **Màn chốt** theo luật 4: có câu kêu gọi hành động nguyên văn thì `cta` `text` là câu đó (tối đa 55 ký tự; dài hơn thì chọn vế trọn ý; `**cụm**` để tô nhấn),
+- **Màn chốt** theo luật không tự động vào mạng xã hội và quyền riêng tư: có câu kêu gọi hành động nguyên văn thì `cta` `text` là câu đó (tối đa 55 ký tự; dài hơn thì chọn vế trọn ý; `**cụm**` để tô nhấn),
   `kind` theo việc được kêu gọi; báo cáo ghi mốc của câu. Không có thì kết ở câu chốt ý.
 - Kiểm thêm khi chụp thử: chữ to có đủ lớn không (dòng dài làm chữ co nhỏ thì giảm sức tác động, phải rút ngắn cụm); vài mốc thấy chữ chính đọc rõ, không chạm
   sóng âm. `captions@…` không có trong `combine-stills.sh` khi đứng riêng thì tự ghép lên `source-video.mp4` cùng mốc.
@@ -191,7 +191,7 @@ Mẫu: `~/Movies/episode-becoming-a-trainer/3-highlights/clip-{A,B,C}`, thành p
 
 ## Tiêu chí đạt
 - Mỗi clip đạt đủ bốn câu chọn ý (`chon_y`), báo cáo ghi 4 câu, lời đọc nối và mốc đoạn ghép
-- Thẻ tiêu đề nguyên văn; bố cục tự cân (dọc: mỗi lúc ít thành phần, `../layout-design/`); màn chốt theo luật 4; không thẻ cuối, không thanh thời gian; kiểm lời khớp
+- Thẻ tiêu đề nguyên văn; bố cục tự cân (dọc: mỗi lúc ít thành phần, `../layout-design/`); màn chốt theo luật không tự động vào mạng xã hội và quyền riêng tư; không thẻ cuối, không thanh thời gian; kiểm lời khớp
 - posting.md: lịch đăng, mốc bìa 0,3 s, mô tả, bình luận ghim · metrics.md
 
 ## Điều không làm

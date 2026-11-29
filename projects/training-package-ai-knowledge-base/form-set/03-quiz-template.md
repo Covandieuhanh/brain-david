@@ -5,7 +5,7 @@ description: "Biểu mẫu 03 gói dựng bộ não: mẫu bài kiểm (câu h�
 # Biểu mẫu 03 · Mẫu bài kiểm
 
 Bài kiểm là cách duy nhất để biết chắc bộ não dạy AI đúng hay không. **Câu hỏi và đáp án tách hai file:**
-- `brain/quiz.md`: chỉ câu hỏi, tải lên cùng bộ não (tầng 3), có dòng trong bảng file ở `read-first.md`.
+- `brain/quiz.md`: chỉ câu hỏi, tải lên cùng bộ não (tầng 3 (dữ liệu)), có dòng trong bảng file ở `read-first.md`.
 - `outside-brain/answers.md`: đáp án, **không bao giờ tải lên AI**. Vì nằm ngoài bộ não nên không cần dòng trong bảng file.
 
 ## `quiz.md`

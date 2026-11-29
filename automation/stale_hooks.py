@@ -1,6 +1,6 @@
 """Bỏ hook đã gãy: lệnh hook nào nhắc tới một script mà tệp đó không còn (đổi tên, xoá, thư mục repo đổi tên) thì bỏ; bỏ cả lệnh trùng trong cùng sự kiện.
 Bộ cài hook (install-hooks.py, codex/install-codex.py) gọi trước khi ghi hook mới, nên đổi tên hay xoá script không để lại hook gãy
-(hook gãy chặn mọi công cụ của AI; bài học lá A11, 29/11/2026)."""
+(hook gãy chặn mọi công cụ của AI; bài học quy trình đặt tên và đổi tên (mã A11), 29/11/2026)."""
 import os, re
 
 KY_TU_NGAT = r'\s"\'`;|&()<>,'   # ký tự kết thúc một đường dẫn trong dòng lệnh

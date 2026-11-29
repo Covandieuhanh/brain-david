@@ -1,6 +1,6 @@
 ---
 name: rule-knowledge-axis
-description: "Bộ não có một trục tri thức cố định (tầng 0), được xây dựng theo cách mô hình AI như Claude được tạo ra; mọi việc học, sửa, lưu đều đi qua trục, không đổi cách làm mỗi lần học (2026-11-20)"
+description: "Bộ não có một trục tri thức cố định (tầng 0 (trục)), được xây dựng theo cách mô hình AI như Claude được tạo ra; mọi việc học, sửa, lưu đều đi qua trục, không đổi cách làm mỗi lần học (2026-11-20)"
 metadata:
   type: feedback
   modified: 2026-11-20T23:50:00.000Z

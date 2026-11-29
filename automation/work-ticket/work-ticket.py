@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""PHIẾU VIỆC: buộc mọi AI (Claude, Codex, AI khác) đi đủ từng bước của một lá trong cây quy trình, theo đúng thứ tự,
-có bằng chứng, và chặn giao kết quả khi còn bước thiếu (lá A10, process-tree.md).
+"""PHIẾU VIỆC: buộc mọi AI (Claude, Codex, AI khác) đi đủ từng bước của một quy trình trong cây quy trình, theo đúng thứ tự,
+có bằng chứng, và chặn giao kết quả khi còn bước thiếu (quy trình phiếu việc, mã A10, process-tree.md).
 
 Cách dùng (P là thư mục dự án, hoặc thư mục bất kỳ cho việc không có dự án):
-  work-ticket.py open <lá> <P> [--fresh]        mở phiếu theo danh sách bước của lá (automation/work-ticket/leaves/<lá>.json);
+  work-ticket.py open <mã quy trình> <P> [--fresh]        mở phiếu theo danh sách bước của quy trình (automation/work-ticket/leaves/<mã quy trình>.json);
                                            --fresh: bỏ phiếu cũ, làm lại từ đầu
   work-ticket.py next <P>                   in bước kế tiếp: làm gì, đọc file nào, lệnh nào, bằng chứng nào
   work-ticket.py done <P> <bước> [--seen "đã xem gì, thấy gì"] [--note "nội dung"]
                                            đánh dấu một bước đã làm: kiểm thứ tự, bằng chứng, lệnh kiểm; bước cần mắt xem
                                            phải có --seen, bước cần ghi phải có --note
-  work-ticket.py skip <P> <bước> --reason "…"  bỏ một bước được phép bỏ (lá ghi "bo_duoc"), phải có lý do
+  work-ticket.py skip <P> <bước> --reason "…"  bỏ một bước được phép bỏ (quy trình ghi "bo_duoc"), phải có lý do
   work-ticket.py check <P>                   kiểm cả phiếu: bước thiếu, bằng chứng đổi sau khi đánh dấu (bước đó và các bước
                                            phụ thuộc hết hiệu lực), lệnh kiểm cuối; đạt thì ghi dấu vân tay đầu ra vào sổ đạt
   work-ticket.py status <P>             bảng trạng thái từng bước
@@ -25,7 +25,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 LA_GOC = Path(__file__).resolve().parent / 'leaves'
-# Thư mục lá khác chỉ dùng cho bài kiểm (PHIEU_VIEC_THU=1); đầu ra kiểm bằng lá thử không được cổng giao nhận
+# Thư mục quy trình khác chỉ dùng cho bài kiểm (PHIEU_VIEC_THU=1); đầu ra kiểm bằng quy trình thử không được cổng giao nhận
 LA_DIR = Path(os.environ['PHIEU_VIEC_LA']) if os.environ.get('PHIEU_VIEC_THU') == '1' and os.environ.get('PHIEU_VIEC_LA') else LA_GOC
 SO = Path(os.environ.get('PHIEU_VIEC_SO', Path.home() / '.local/share/work-ticket'))
 TEN_PHIEU = 'checks/work-ticket.json'
@@ -59,7 +59,7 @@ def doc_la(la):
     f = LA_DIR / f'{la}.json'
     if not f.exists():
         co = ', '.join(sorted(p.stem for p in LA_DIR.glob('*.json')))
-        thoat(f'⛔ lá "{la}" chưa có danh sách bước. Lá có sẵn: {co}. Việc chưa có danh sách bước riêng thì mở phiếu lá ROOT.', 2)
+        thoat(f'⛔ quy trình "{la}" chưa có danh sách bước. Quy trình có sẵn: {co}. Việc chưa có danh sách bước riêng thì mở phiếu quy trình gốc (mã ROOT).', 2)
     d = json.loads(f.read_text(encoding='utf-8'))
     ids = [b['id'] for b in d['buoc']]
     if len(ids) != len(set(ids)):
@@ -76,7 +76,7 @@ def thay(s, P, la, ghi=''):
 def doc_phieu(P):
     f = P / TEN_PHIEU
     if not f.exists():
-        thoat(f'⛔ {P} chưa có phiếu việc. Mở phiếu trước khi làm: python3 -I {REPO}/automation/work-ticket/work-ticket.py open <lá> "{P}"')
+        thoat(f'⛔ {P} chưa có phiếu việc. Mở phiếu trước khi làm: python3 -I {REPO}/automation/work-ticket/work-ticket.py open <mã quy trình> "{P}"')
     return json.loads(f.read_text(encoding='utf-8'))
 
 
@@ -184,7 +184,7 @@ def huong_dan(b, P, la):
 def bang(P, ph, la):
     tt = danh_gia(P, ph, la)
     ky = {'dat': '✓', 'bo': '–', 'chua': '·'}
-    dong = [f"# Phiếu việc · lá {la['la']} · {la['ten']}", '',
+    dong = [f"# Phiếu việc · quy trình {la['la']} · {la['ten']}", '',
             f"Quy trình: `{la.get('quy_trinh', '')}` · mở lúc {time.strftime('%d/%m/%Y %H:%M', time.localtime(ph['mo_luc']))}"
             f" · bộ não {ph.get('commit', '')}", '', '| # | Bước | Trạng thái | Ghi chú |', '|---|---|---|---|']
     for i, b in enumerate(la['buoc'], 1):
@@ -213,12 +213,12 @@ def lenh_mo(la_ten, P, moi, doi_la=None):
     f = P / TEN_PHIEU
     cu = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
     if cu and cu['la'] != la_ten and len((doi_la or '').strip()) < 15:
-        # lá do lệnh tạo dự án mở là lá của việc; đổi sang lá khác (thường ít bước hơn) phải có lý do, ghi vào phiếu và báo cáo
-        thoat(f'⛔ {P} đã có phiếu lá {cu["la"]} (lá của việc). Không đổi sang lá {la_ten}; nếu thật sự sai lá thì thêm '
+        # quy trình do lệnh tạo dự án mở là quy trình của việc; đổi sang quy trình khác (thường ít bước hơn) phải có lý do, ghi vào phiếu và báo cáo
+        thoat(f'⛔ {P} đã có phiếu quy trình {cu["la"]} (quy trình của việc). Không đổi sang quy trình {la_ten}; nếu thật sự sai quy trình thì thêm '
               f'--fresh --change-leaf "lý do cụ thể" (lý do được ghi vào phiếu).')
     if cu and not moi:
         ph = cu
-        print(f'Phiếu lá {la_ten} đã mở từ trước, tiếp tục.')
+        print(f'Phiếu quy trình {la_ten} đã mở từ trước, tiếp tục.')
     else:
         ph = {'la': la_ten, 'mo_luc': time.time(), 'commit': commit(), 'buoc': {},
               **({'doi_la': {'tu': cu['la'], 'ly_do': doi_la.strip()}} if cu and cu['la'] != la_ten else {})}
@@ -228,9 +228,9 @@ def lenh_mo(la_ten, P, moi, doi_la=None):
                 x.write(json.dumps({'P': str(P), 'la': la_ten, 'luc': ph['mo_luc']}, ensure_ascii=False) + '\n')
         except OSError as e:   # sổ máy không ghi được (AI chạy trong hộp cát): phiếu vẫn mở, chỉ mất lời nhắc đầu lượt
             print(f'⚠ không ghi được sổ phiếu đang mở {SO} ({e}); phiếu vẫn ở {f}')
-        print(f"Đã mở phiếu lá {la_ten} ({la['ten']}) · {len(la['buoc'])} bước · {P / TEN_PHIEU}")
+        print(f"Đã mở phiếu quy trình {la_ten} ({la['ten']}) · {len(la['buoc'])} bước · {P / TEN_PHIEU}")
     if la.get('nhac'):
-        print('Luật của lá: ' + la['nhac'])
+        print('Luật của quy trình: ' + la['nhac'])
     lenh_tiep(P)
 
 
@@ -248,7 +248,7 @@ def lenh_tiep(P):
 def lenh_xong(P, bid, mat, ghi):
     ph = doc_phieu(P); la = doc_la(ph['la'])
     b = next((x for x in la['buoc'] if x['id'] == bid), None) or thoat(
-        f'⛔ lá {ph["la"]} không có bước "{bid}". Các bước: ' + ', '.join(x['id'] for x in la['buoc']), 2)
+        f'⛔ quy trình {ph["la"]} không có bước "{bid}". Các bước: ' + ', '.join(x['id'] for x in la['buoc']), 2)
     tt = danh_gia(P, ph, la)
     for d in phu_thuoc(la)[bid]:
         if tt[d] not in ('dat', 'bo'):
@@ -296,7 +296,7 @@ def lenh_kiem(P):
     con = [b for b in la['buoc'] if b.get('sau_dat') and tt[b['id']] not in ('dat', 'bo')]
     (P / 'checks/work-ticket.md').write_text(bang(P, ph, la), encoding='utf-8')
     if hong:
-        print(f'⛔ Phiếu lá {la["la"]} CHƯA ĐẠT: {len(hong)}/{len(la["buoc"])} bước chưa xong hoặc hết hiệu lực')
+        print(f'⛔ Phiếu quy trình {la["la"]} CHƯA ĐẠT: {len(hong)}/{len(la["buoc"])} bước chưa xong hoặc hết hiệu lực')
         for b, t in hong:
             print(f'  ✗ {b["id"]} · {b["ten"]} · {t}')
         print('Không được giao, không được báo xong. Làm tiếp:')
@@ -319,7 +319,7 @@ def lenh_kiem(P):
                                     'la_thu': LA_DIR != LA_GOC}, ensure_ascii=False) + '\n')
     except OSError as e:
         thoat(f'⛔ không ghi được sổ đạt {SO} ({e}): chạy lại work-ticket.py check ngoài hộp cát (quyền ghi thư mục nhà)')
-    print(f'✓ Phiếu lá {la["la"]} ĐẠT: {len(la["buoc"])} bước đủ bằng chứng · {len(dau_ra)} đầu ra đã ghi vào sổ đạt')
+    print(f'✓ Phiếu quy trình {la["la"]} ĐẠT: {len(la["buoc"])} bước đủ bằng chứng · {len(dau_ra)} đầu ra đã ghi vào sổ đạt')
     if con:
         print('  Còn bước sau khi đạt (chưa được báo xong khi chưa làm): ' + ', '.join(b['id'] for b in con))
         print(huong_dan(con[0], P, la))
@@ -331,7 +331,7 @@ VIDEO = ('.mp4', '.mov', '.m4v', '.mkv', '.webm', '.avi')
 
 
 def lenh_giao_kiem(D):
-    """Mỗi video trong nơi giao phải (1) có vân tay trong sổ đạt, kiểm bằng lá thật, và (2) phiếu của dự án làm ra nó VẪN đạt
+    """Mỗi video trong nơi giao phải (1) có vân tay trong sổ đạt, kiểm bằng quy trình thật, và (2) phiếu của dự án làm ra nó VẪN đạt
     lúc giao (sửa scenes.js, phụ đề sau khi đạt mà không làm lại thì chặn). Bản xem nhẹ preview-X chỉ được khi bản dài X qua cổng."""
     if not D.is_dir():
         thoat(f'⛔ không có thư mục giao {D}')
@@ -342,7 +342,7 @@ def lenh_giao_kiem(D):
                 d = json.loads(l)
             except Exception:
                 continue
-            if not d.get('la_thu') or LA_DIR != LA_GOC:   # bài kiểm: sổ riêng, nhận bản ghi lá thử
+            if not d.get('la_thu') or LA_DIR != LA_GOC:   # bài kiểm: sổ riêng, nhận bản ghi quy trình thử
                 ghi_so[d['sha256']] = d   # bản ghi mới nhất của vân tay đó
     video = [f for f in sorted(D.rglob('*')) if f.suffix.lower() in VIDEO and f.is_file() and f.name != '.DS_Store']
     if not video:
@@ -404,7 +404,7 @@ def lenh_dang_mo():
         except SystemExit:
             continue
         if b:
-            print(f'- {P} · lá {d["la"]} · bước kế tiếp: {b["id"]} ({b["ten"]})')
+            print(f'- {P} · quy trình {d["la"]} · bước kế tiếp: {b["id"]} ({b["ten"]})')
 
 
 def main(a):

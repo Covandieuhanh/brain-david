@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CÀI BỘ NÃO CHO CODEX (lá A10): python3 -I automation/codex/install-codex.py
+"""CÀI BỘ NÃO CHO CODEX (quy trình phiếu việc, mã A10): python3 -I automation/codex/install-codex.py
 Chạy lại nhiều lần không trùng. Làm ba việc, để Codex đi cùng quy trình như Claude:
   1. Liên kết MỌI skill dùng chung của repo vào ~/.agents/skills/<tên skill> (Codex tự nhận skill theo mô tả). Bí danh cũ
      (video-style-edit, podcast-style-edit) chuyển vào thư mục sao lưu để không có hai bản cùng một skill.

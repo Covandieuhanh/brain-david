@@ -39,7 +39,7 @@ const TYPES = {
 };
 
 http.createServer((req, res) => {
-  // A malformed escape (e.g. /%E0%A4%A) makes decodeURIComponent throw, which
+  // A malformed escape (e.g. /%E0%quy trình nâng cấp bộ não (mã A4)%A) makes decodeURIComponent throw, which
   // would otherwise take the whole server down.
   let url;
   try { url = decodeURIComponent(req.url.split("?")[0]); }

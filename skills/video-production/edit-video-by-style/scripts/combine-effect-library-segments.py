@@ -141,7 +141,7 @@ def main():
         bang = json.load(open(os.path.join(sys.argv[2], 'timestamp-table.json'), encoding='utf-8'))
         ve_doan(cau_hinh, bang, sys.argv[sys.argv.index('--write-back-segments') + 1], sys.argv[1])
         return
-    # Lá B15 bước 4: đoạn dùng lại cho hiệu ứng khác chỉ khi nội dung thật sự hợp — cảnh báo để người dựng xem lại, không chặn
+    # Quy trình dựng bản xem kho hiệu ứng (mã B15) bước 4: đoạn dùng lại cho hiệu ứng khác chỉ khi nội dung thật sự hợp — cảnh báo để người dựng xem lại, không chặn
     ds = cau_hinh['doan']
     chong = [f"{a['id']} và {b['id']} (nguồn {a['nguon']}, chồng {min(a['den'], b['den']) - max(a['tu'], b['tu']):.1f} giây)"
              for i, a in enumerate(ds) for b in ds[i + 1:]

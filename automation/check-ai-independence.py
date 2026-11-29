@@ -11,7 +11,7 @@ AI khác đọc thiếu hoặc làm sai:
   3. Skill nhắc tên công cụ riêng của Claude mà bảng "Công cụ riêng của từng AI" trong AGENTS.md chưa có cách tương đương.
   4. Script dùng lệnh hay cú pháp chỉ chạy trên một hệ điều hành (macOS: `sed -i ''`, `stat -f`, `date -j`, `osascript`, `sips`…;
      Linux: `sed -i 's…'` không hậu tố, `stat -c`, `date -d`) mà không có đường lùi trên cùng dòng (`||`, `command -v`, `uname`).
-     Windows chạy qua WSL2 (Ubuntu), nên đạt trên macOS và Linux là đạt trên mọi thiết bị (lá A12).
+     Windows chạy qua WSL2 (Ubuntu), nên đạt trên macOS và Linux là đạt trên mọi thiết bị (quy trình độc lập thiết bị và AI, mã A12).
 Không kiểm: phần chỉ chạy trên Mac chính (automation/mac-only-list.txt), bộ cài và hook của từng AI (danh sách RIENG_AI), sổ, nhật ký,
 lưu trữ. Dòng có chữ "chỉ Claude" hoặc "riêng Claude" là lời giải thích có chủ đích, không tính.
 """
@@ -99,7 +99,7 @@ def main():
                 for mau, lui in HDH:
                     m = re.search(mau, ma)
                     if m and not (lui and re.search(lui, ma)):
-                        loi.append(f'{rel}:{i}: lệnh chỉ chạy trên một hệ điều hành ("{m.group(0).strip()}") mà không có đường lùi đúng loại trên cùng dòng → lá A12 bước 1 · {d.strip()[:100]}')
+                        loi.append(f'{rel}:{i}: lệnh chỉ chạy trên một hệ điều hành ("{m.group(0).strip()}") mà không có đường lùi đúng loại trên cùng dòng → quy trình độc lập thiết bị và AI (mã A12) bước 1 · {d.strip()[:100]}')
                         break
     if loi:
         print(f'⛔ Độc lập AI: {len(loi)} chỗ chỉ chạy được trên một AI hoặc một máy:')

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SOÁT BẢN CUỐI TRÊN CHÍNH FILE MP4 (khối 17, lá A10): check-final.py <dự án> [--stamp-only]
+"""SOÁT BẢN CUỐI TRÊN CHÍNH FILE MP4 (khối 17, quy trình phiếu việc (mã A10)): check-final.py <dự án> [--stamp-only]
 Kiểm trên file sẽ giao, không trên lớp trung gian:
   1. Dấu xuất chính thức (checks/export-stamp.json do export-final.py ghi) khớp vân tay file → file do lệnh xuất của repo
      làm ra và không bị sửa sau đó. Mọi cảnh trong scenes.js đều có trong dấu xuất (cảnh đã chọn mà không render thì chặn).

@@ -21,7 +21,7 @@ while (( $# )); do
 done
 (( ${#CLIPS} >= 1 )) || { echo "Cần ít nhất 1 clip"; exit 1; }
 source "$SKILL/scripts/storage-location.sh"; P=$(noi_luu "$NAME")   # highlight-<tên>-<id> → episode-<tên>/3-highlights/clip-<id>; vlog-<tên> → vlog/<tên>
-source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (lá A10)
+source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
 mkdir -p "${P:h}"
 mkdir -p "$P"/{src,checks,references}

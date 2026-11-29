@@ -81,12 +81,12 @@ Mục tiêu → Kế hoạch → Quy trình → Thực thi → Kết quả
 ```
 
 Cách phân biệt "xử lý được ngay" với "không xử lý được" (vấn đề ở cách làm hay ở giả định của kế hoạch), cách đo trước khi thực thi, cách
-tìm nguyên nhân gốc: [root-thinking.md](root-thinking.md) khối 2.
+tìm nguyên nhân gốc: [root-thinking.md](root-thinking.md) khối 2 (Hành động).
 
 ## 6. Ba bước học và thay đổi: Đào tạo · Áp dụng · Thay đổi
 
 David học từ cố vấn chiến lược (23/11/2026). Chưa có **thay đổi** thì chưa học xong. Khung này dùng cho cả cách bộ não học lẫn cách David dạy học
-viên; thước đo là người học làm khác đi và tự tạo ra kết quả. Cách dùng: [root-thinking.md](root-thinking.md) khối 3.
+viên; thước đo là người học làm khác đi và tự tạo ra kết quả. Cách dùng: [root-thinking.md](root-thinking.md) khối 3 (Học và thay đổi).
 
 ## 7. Dùng trong nghề của David
 

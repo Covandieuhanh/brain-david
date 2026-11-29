@@ -22,15 +22,15 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 
 ## Luật và cách làm việc
 - [AGENTS](../AGENTS.md) — Cửa vào cho mọi AI: thứ tự đọc, sáu luật, trỏ tới cây quy trình.
-- [work-ticket](../automation/work-ticket/README.md) — **Phiếu việc (lá A10)**: buộc mọi AI (Claude, Codex) đi đủ từng bước của lá theo thứ tự, có bằng chứng; cổng giao chặn video chưa qua phiếu; cài cho Codex bằng `install-brain.sh --codex`.
-- [process-tree](../process-tree.md) — **Cây quy trình**: quy trình gốc 7 bước cho mọi việc, rồi nhánh, rồi lá (câu David hay nói, file quy trình, xong khi); công cụ kiểm tra `automation/check-process-tree.py`.
+- [work-ticket](../automation/work-ticket/README.md) — **Phiếu việc (quy trình phiếu việc, mã A10)**: buộc mọi AI (Claude, Codex) đi đủ từng bước của quy trình theo thứ tự, có bằng chứng; cổng giao chặn video chưa qua phiếu; cài cho Codex bằng `install-brain.sh --codex`.
+- [process-tree](../process-tree.md) — **Cây quy trình**: quy trình gốc 7 bước cho mọi việc, rồi nhánh, rồi quy trình cụ thể (câu David hay nói, file quy trình, xong khi); công cụ kiểm tra `automation/check-process-tree.py`.
 - [CLAUDE](../CLAUDE.md) — Cấu hình Claude Code của repo, nạp AGENTS.md.
 - [global-instructions](../knowledge-base/global-instructions.md) — Luật chung mọi phiên (bản gốc ~/.claude/CLAUDE.md).
-- [root-thinking](../knowledge-base/root-thinking.md) — **Tư duy gốc (tầng 0)**: cách nghĩ khi làm mọi việc, bốn khối Bóc tách · Hành động (vòng kết quả hoặc vấn đề) · Học và thay đổi · R&D (Nghiên cứu và phát triển); nguồn: [17 phiếu học](../references/root-thinking/README.md).
-- [knowledge-axis](../knowledge-base/knowledge-axis.md) — **Trục tri thức (tầng 0)**: cách bộ não tiếp nhận, xử lý, học, nâng cấp mọi thông tin, dựng theo cách mô hình AI được làm ra (dữ liệu → chưng cất → phản hồi → đánh giá → ra bản).
+- [root-thinking](../knowledge-base/root-thinking.md) — **Tư duy gốc (tầng 0 (trục))**: cách nghĩ khi làm mọi việc, bốn khối Bóc tách · Hành động (vòng kết quả hoặc vấn đề) · Học và thay đổi · R&D (Nghiên cứu và phát triển); nguồn: [17 phiếu học](../references/root-thinking/README.md).
+- [knowledge-axis](../knowledge-base/knowledge-axis.md) — **Trục tri thức (tầng 0 (trục))**: cách bộ não tiếp nhận, xử lý, học, nâng cấp mọi thông tin, dựng theo cách mô hình AI được làm ra (dữ liệu → chưng cất → phản hồi → đánh giá → ra bản).
 - [quiz toàn bộ não](../knowledge-base/quiz/README.md) — Bộ đánh giá của trục: tình huống từ phản hồi của David và các trường hợp thực hành dành cho phiên mới.
-- [working-standards](../skills/working-standards.md) — Nguyên lý làm việc chung mọi skill đọc trước (tầng 1): khi hai điều ngược nhau, đầu việc, có quy trình thì tự động hoàn toàn (chưa có thì duyệt bốn phần), trong lúc làm, cuối việc, giữ phiên gọn, tài liệu và nguồn.
-- [shared-operating-procedure](../skills/shared-operating-procedure.md) — Cách làm từng bước của chuẩn mực (tầng 2, cùng số mục): lệnh, mẫu bốn phần, câu báo, soát sau việc, ghi sổ, dọn dẹp thiết bị, push lên GitHub.
+- [working-standards](../skills/working-standards.md) — Nguyên lý làm việc chung mọi skill đọc trước (tầng 1 (nguyên lý)): khi hai điều ngược nhau, đầu việc, có quy trình thì tự động hoàn toàn (chưa có thì duyệt bốn phần), trong lúc làm, cuối việc, giữ phiên gọn, tài liệu và nguồn.
+- [shared-operating-procedure](../skills/shared-operating-procedure.md) — Cách làm từng bước của chuẩn mực (tầng 2 (quy trình), cùng số mục): lệnh, mẫu bốn phần, câu báo, soát sau việc, ghi sổ, dọn dẹp thiết bị, push lên GitHub.
 - [link-conventions](../knowledge-base/link-conventions.md) — Bộ quy tắc liên kết của bộ não — mô tả đầu file, đường nối, bản đồ nội dung, chỉ mục tự sinh, ghi chú kiến thức, công cụ kiểm tra; để Claude tra nhanh, ít token, không sót.
 - [glossary](../knowledge-base/glossary.md) — Hệ thuật ngữ, định nghĩa, phạm vi sử dụng và quy ước đặt tên.
 - [index-catalog](../knowledge-base/index-catalog.md) — Chỉ mục tự sinh của bộ não — mỗi file .md một dòng (đường dẫn, mô tả, số file nối tới); Claude grep file này trước khi tìm toàn repo.
@@ -40,7 +40,7 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 ## Trạng thái và dự án của bộ não
 - [status-report](../status-report.md) — Báo cáo trạng thái: việc đang làm chưa xong, việc chờ David quyết, câu hỏi còn mở, cảnh báo, việc phải nhớ.
 - [projects](../projects/README.md) — Thư mục dự án: chỉ giữ file theo dõi việc làm chưa xong; dự án video và thành phẩm nằm ở thiết bị và Drive.
-- [knowledge-links](../projects/knowledge-links.md) — Dự án liên kết tri thức (14/11): biến bộ não thành mạng lưới file nối nhau để Claude tra nhanh, ít token; kế hoạch 4 phần và số đo trước / sau.
+- [knowledge-links](../projects/knowledge-links.md) — Dự án liên kết tri thức (14/11): biến bộ não thành mạng lưới file nối nhau để Claude tra nhanh, ít token; kế hoạch bốn phần và số đo trước / sau.
 - [standardize-names](../projects/standardize-names.md) — Bản đồ chuẩn hoá tên toàn bộ (14/11, đã xong): tên cũ đổi sang tên mới theo thuật ngữ kinh doanh tiếng Anh dịch sang tiếng Việt.
 - [standardize-skills](../projects/standardize-skills.md) — Dự án chuẩn hoá bộ skill theo thói quen làm việc chung (08/11): các bước, mốc commit, việc còn lại.
 - [rule-review](../projects/rule-review.md) — Rà soát luật bộ skill video (08/11), bước 1 của chuẩn hoá skill: luật trùng, lệch, cần gộp.
@@ -56,8 +56,9 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 - [MEMORY](../knowledge-base/memory/MEMORY.md) — Mục lục bộ nhớ: mỗi ghi nhớ một dòng.
 - [rule-installed-tools-into-skills](../knowledge-base/memory/rule-installed-tools-into-skills.md) — Công cụ David đã tải/cài (ví dụ: pyannote) là để nâng skill — công cụ giúp việc tốt hơn thì Claude đưa thẳng vào skill dựng video, không để công cụ không được dùng (2026-11-07)
 - [rule-david-md-fixed-facts-only](../knowledge-base/memory/rule-david-md-fixed-facts-only.md) — knowledge-base/david.md chỉ ghi điều cố định đã chốt; ý tưởng, góp ý đang cân nhắc ghi ở projects/idea-list.md
-- [rule-four-part-plan-approval](../knowledge-base/memory/rule-four-part-plan-approval.md) — Có quy trình thì tự động hoàn toàn, cần đổi thì sửa quy trình; chưa có quy trình thì trình 4 phần, David duyệt rồi mới làm; việc tự chạy hiện thành phiên trong app.
+- [rule-four-part-plan-approval](../knowledge-base/memory/rule-four-part-plan-approval.md) — Có quy trình thì tự động hoàn toàn, cần đổi thì sửa quy trình; chưa có quy trình thì trình bốn phần, David duyệt rồi mới làm; việc tự chạy hiện thành phiên trong app.
 - [rule-double-confirm-process-change](../knowledge-base/memory/rule-double-confirm-process-change.md) — Yêu cầu khác quy trình thì hỏi xác nhận hai lần rồi mới sửa quy trình
+- [rule-standalone-wording](../knowledge-base/memory/rule-standalone-wording.md) — Lời văn tự đủ nghĩa: gọi đủ tên thay cho mã, số luật, số tầng
 - [rule-shared-trainer-package](../knowledge-base/memory/rule-shared-trainer-package.md) — Gói trainer công nghệ chỉ dạy một kỹ năng thuần, cách làm chung bằng AI và máy của học viên; không tư duy, không chi tiết riêng của David
 - [rule-suggestions-for-david-to-choose](../knowledge-base/memory/rule-suggestions-for-david-to-choose.md) — Tài nguyên vào, kết quả ra: đã có quy trình nên Claude tự làm một mạch theo mặc định skill, ghi "đã chọn X vì Y", không hỏi.
 - [rule-learning-is-additive](../knowledge-base/memory/rule-learning-is-additive.md) — Học video mẫu mới là BỔ SUNG vào skill, không thay thế những gì David đã sửa; lỗi cũ đã sửa không được quay lại; số của khung dọc không dùng cho khung ngang (2026-11-08)
@@ -66,7 +67,7 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 - [rule-skills-self-improve](../knowledge-base/memory/rule-skills-self-improve.md) — Sáu luật AGENTS 12/11/2026: skill, giọng văn, luật kênh tự học theo hình mẫu có số liệu, phần sửa tự chạy theo quy trình, báo sau; bỏ luật 'con người làm trung t…
 - [rule-no-interface-mods](../knowledge-base/memory/rule-no-interface-mods.md) — Không dùng mod giao diện: David gỡ hết savvy-progress, collision-guard, goal-meter, Sổ việc (13/11/2026)
 - [rule-davids-content](../knowledge-base/memory/rule-davids-content.md) — Vai trò chia rõ — David tự xây nội dung, nói tự do có cảm xúc; skill lo hình. Người xem làm trung tâm; học kênh lớn ở nhịp và cách trình bày (2026-11-05, gộp 10/11)
-- [rule-telegram-autorun-sessions](../knowledge-base/memory/rule-telegram-autorun-sessions.md) — Phiên việc giao qua Telegram: có quy trình thì tự làm tới kết quả (chưa có thì trình 4 phần), ghi sổ; chỉ hỏi khi đăng/gửi, tốn tiền, đẩy đè GitHub, xoá ổ đĩa; mọi phiên…
+- [rule-telegram-autorun-sessions](../knowledge-base/memory/rule-telegram-autorun-sessions.md) — Phiên việc giao qua Telegram: có quy trình thì tự làm tới kết quả (chưa có thì trình bốn phần), ghi sổ; chỉ hỏi khi đăng/gửi, tốn tiền, đẩy đè GitHub, xoá ổ đĩa; mọi phiên…
 - [rule-root-thinking](../knowledge-base/memory/rule-root-thinking.md) — Lời David đặt bộ tư duy gốc, khung cố vấn làm nền tảng, học từ những chuyên gia hàng đầu thế giới (23/11).
 - [rule-knowledge-axis](../knowledge-base/memory/rule-knowledge-axis.md) — Lời David chốt trục tri thức cố định cho việc kaizen bộ não (20/11).
 - [rule-edit-in-place-republish](../knowledge-base/memory/rule-edit-in-place-republish.md) — Đổi luật thì sửa thẳng câu cũ (không chồng câu "bổ sung/thay luật", không ngày trong bản luật); định kỳ tái bản TOÀN BỘ bộ não một đợt khi công cụ đo chồng chéo báo…
@@ -86,8 +87,8 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 - [research](../agents/research.md) — Đọc tài liệu dài, tìm thông tin trong file hay trên web, tóm tắt ngắn gọn bằng tiếng Việt. Dùng cho việc cần đọc hoặc tìm nhiều mà không cần ra quyết định; trả kết…
 
 ## Skill công cụ
-- [requirements-gathering](../skills/requirements-gathering/SKILL.md) — Cách hỏi khi trình 4 phần (Mục tiêu · Kế hoạch · Quy trình · Thực thi) trước việc chưa có quy trình — hỏi theo vòng từ góc nhìn chuyên gia thực chiến, mỗi điểm cần chốt…
-- [continuous-learning](../skills/continuous-learning/SKILL.md) — Tự học, cải tiến liên tục: nhìn lại tuần, học hình mẫu có số liệu, học thành skill, và Việc 4 **Nâng cấp** định kỳ cả bộ não (đo trước / sau, chưng cất, cắt giảm, tái cấu trúc).
+- [requirements-gathering](../skills/requirements-gathering/SKILL.md) — Cách hỏi khi trình bốn phần (Mục tiêu · Kế hoạch · Quy trình · Thực thi) trước việc chưa có quy trình — hỏi theo vòng từ góc nhìn chuyên gia thực chiến, mỗi điểm cần chốt…
+- [continuous-learning](../skills/continuous-learning/SKILL.md) — Tự học, cải tiến liên tục: nhìn lại tuần, học hình mẫu có số liệu, học thành skill, và Việc 4 (nâng cấp bộ não) **Nâng cấp** định kỳ cả bộ não (đo trước / sau, chưng cất, cắt giảm, tái cấu trúc).
 - [changelog continuous-learning](../skills/continuous-learning/references/changelog.md) — Nhật ký thay đổi skill continuous-learning và máy đếm / ghi tín hiệu.
 - [continuous-learning 2026-11-15](../projects/continuous-learning/2026-11-15.md) — Phiếu tự học tuần 15/11: điều lặp, đã sửa, gộp ghi nhớ 47 thành 40, việc tuần sau.
 - [Trường hợp lập bảng giao việc hội thảo](../projects/continuous-learning/2026-11-26.md#trường-hợp-lập-bảng-giao-việc-hội-thảo) — Phản hồi thực tế về việc đọc nguồn, phân ban và chia từng việc để giao.

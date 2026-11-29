@@ -27,7 +27,7 @@ for p in goc:
         if 'nâng cấp' in d or 'đổi gốc' in d: dong_ok = True; break
     if not dong_ok: loi.append(p)
 if loi:
-    print('⛔ File gốc (tầng 0) thay đổi mà sổ dẫn chứng chưa ghi:', *loi, sep='\n  - ')
+    print('⛔ File gốc (tầng 0 (trục)) thay đổi mà sổ dẫn chứng chưa ghi:', *loi, sep='\n  - ')
     print('Ghi một dòng vào knowledge-base/root-evidence-log.md (ngày hôm nay, tên file, "nâng cấp" hoặc "đổi gốc" đã chốt, lời David) rồi đẩy lại.')
     sys.exit(1)
 print('✓ Cổng kiểm soát gốc: ' + ', '.join(goc) + ' có dòng sổ dẫn chứng.')

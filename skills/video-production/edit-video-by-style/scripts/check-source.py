@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KIỂM NGUỒN (phiếu việc lá B6 bước "create-project"): check-source.py <dự án>
+"""KIỂM NGUỒN (phiếu việc quy trình dựng video tự quay (mã B6) bước "create-project"): check-source.py <dự án>
 Đọc chiều hiển thị thật của video gốc (kể cả xoay trong ma trận hiển thị) rồi đối chiếu với thông số dự án (projects.js) và
 bản đã chuẩn hoá (media/source-video.mp4 nếu đã có). Ví dụ phải đạt: MOV lưu 1920×1080 kèm xoay −90° thì dự án là dọc 1080×1920.
 Mã thoát 1 khi lệch chiều, thiếu tiếng, không giải mã được khung đầu. Ghi checks/source-media.json (số đo).

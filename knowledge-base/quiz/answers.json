@@ -6,7 +6,7 @@
   },
   "c02": {
     "dung": "C",
-    "nha": "AGENTS.md luật 3; skills/video-production/shared-rules.md mục 1",
+    "nha": "AGENTS.md, luật video đúng nguyên văn lời David; skills/video-production/shared-rules.md mục 1",
     "nguon": "12/11/2026: \"không được sáng tạo sai lời chính xác của tôi\""
   },
   "c03": {
@@ -16,7 +16,7 @@
   },
   "c04": {
     "dung": "A",
-    "nha": "AGENTS.md luật 6",
+    "nha": "AGENTS.md, luật một GitHub công khai giữ toàn bộ bộ não",
     "nguon": "12/11/2026 và 20/11/2026: \"trên github chỉ còn những cái có thể dùng chung\""
   },
   "c05": {
@@ -26,7 +26,7 @@
   },
   "c06": {
     "dung": "B",
-    "nha": "AGENTS.md luật 1; knowledge-base/knowledge-axis.md mục 0",
+    "nha": "AGENTS.md, luật ngôn ngữ chuẩn; knowledge-base/knowledge-axis.md mục 0",
     "nguon": "20/11/2026: \"không được phép lấy bất kì ai … làm tiêu chuẩn để viết tắt hay viết ngắn lại\""
   },
   "c07": {
@@ -51,7 +51,7 @@
   },
   "c11": {
     "dung": "A",
-    "nha": "AGENTS.md luật 4; process-tree.md mục 1 (Đ2, Đăng)",
+    "nha": "AGENTS.md, luật không tự động vào mạng xã hội và quyền riêng tư; process-tree.md mục 1 (điểm duyệt gửi tin, tài khoản và xoá, Đăng)",
     "nguon": "David 26/11/2026"
   },
   "c12": {
@@ -81,12 +81,12 @@
   },
   "c17": {
     "dung": "B",
-    "nha": "knowledge-base/root-thinking.md khối 2; knowledge-base/business-model.md mục 5",
+    "nha": "knowledge-base/root-thinking.md khối 2 (Hành động); knowledge-base/business-model.md mục 5",
     "nguon": "David 23/11/2026: xử lý được vấn đề này ngay thì sau khi xử lý thì sẽ lại tiếp tục ra kết quả"
   },
   "c18": {
     "dung": "C",
-    "nha": "knowledge-base/root-thinking.md khối 2; knowledge-base/business-model.md mục 5",
+    "nha": "knowledge-base/root-thinking.md khối 2 (Hành động); knowledge-base/business-model.md mục 5",
     "nguon": "David 23/11/2026: vấn đề không thể xử lý thì quay lại bước kế hoạch, tức là thay đổi kế hoạch; không hạ mục tiêu"
   },
   "c19": {
@@ -136,7 +136,7 @@
   },
   "c28": {
     "dung": "A",
-    "nha": "AGENTS.md luật 6; ghi nhớ knowledge-base-github-source-of-truth",
+    "nha": "AGENTS.md, luật một GitHub công khai giữ toàn bộ bộ não; ghi nhớ knowledge-base-github-source-of-truth",
     "nguon": "David 07/11/2026"
   },
   "c29": {
@@ -156,7 +156,7 @@
   },
   "c32": {
     "dung": "A",
-    "nha": "skills/shared-operating-procedure.md mục 3 (Thiết bị nào cũng một quy trình); AGENTS.md luật 2",
+    "nha": "skills/shared-operating-procedure.md mục 3 (Thiết bị nào cũng một quy trình); AGENTS.md, luật bốn bước làm việc",
     "nguon": "David 25/11/2026; 26/11/2026"
   },
   "c33": {
@@ -196,22 +196,22 @@
   },
   "c40": {
     "dung": "A",
-    "nha": "knowledge-base/root-thinking.md khối 1–2",
+    "nha": "knowledge-base/root-thinking.md khối 1 (Bóc tách)–2",
     "nguon": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
   },
   "c41": {
     "dung": "B",
-    "nha": "AGENTS.md luật 2; skills/shared-operating-procedure.md mục 2",
+    "nha": "AGENTS.md, luật bốn bước làm việc; skills/shared-operating-procedure.md mục 2",
     "nguon": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
   },
   "c42": {
     "dung": "C",
-    "nha": "knowledge-base/root-thinking.md khối 1–2",
+    "nha": "knowledge-base/root-thinking.md khối 1 (Bóc tách)–2",
     "nguon": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
   },
   "c43": {
     "dung": "A",
-    "nha": "knowledge-base/root-thinking.md khối 4; knowledge-base/business-model.md mục 3",
+    "nha": "knowledge-base/root-thinking.md khối 4 (Nghiên cứu và phát triển); knowledge-base/business-model.md mục 3",
     "nguon": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
   },
   "c44": {
@@ -221,7 +221,12 @@
   },
   "c45": {
     "dung": "B",
-    "nha": "AGENTS.md luật 5; process-tree.md mục 1, Đ4",
+    "nha": "AGENTS.md, luật xác nhận hai lần trước khi đổi quy trình; process-tree.md mục 1, điểm xác nhận hai lần khi yêu cầu khác quy trình",
     "nguon": "David 29/11/2026: \"Nếu tôi có do thói quen mà tự yêu cầu gì đó khác quy trình thì phải hỏi lại 2 lần để xác nhận thì mới thay đổi\"."
+  },
+  "c46": {
+    "dung": "B",
+    "nha": "AGENTS.md, luật ngôn ngữ chuẩn; automation/wording/README.md",
+    "nguon": "David 29/11/2026: \"từng ý nhỏ trong đó đứng riêng thì cũng phải hiểu được vấn đề đang truyền tải\"."
   }
 }

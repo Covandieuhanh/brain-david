@@ -14,9 +14,9 @@ hóa tư duy của chính mình. Nhưng đầu tiên thì vẫn phải học t�
 
 **Why:** bộ não đã có cách lưu và học (trục tri thức) nhưng chưa có cách tư duy; khi gặp việc chưa có quy trình, AI phải tự đoán.
 
-**How to apply:** luật hiện hành ở `knowledge-base/root-thinking.md` (tầng 0): bốn khối Bóc tách · Hành động · Học và thay đổi · Bản chất
+**How to apply:** luật hiện hành ở `knowledge-base/root-thinking.md` (tầng 0 (trục)): bốn khối Bóc tách · Hành động · Học và thay đổi · Bản chất
 và kiểm sai; khung của cố vấn (`business-model.md`) được ưu tiên, phần học từ thế giới chỉ bổ sung. Thông tin mới phải liên kết với một khối.
-Các tệp ghi "cố vấn chiến lược của David", tên thật ở [root-thinking-sources.md](../root-thinking-sources.md) (công khai từ 29/11/2026 theo lời David). Đây là file tầng 0: đổi dần theo luật thăng cấp (`knowledge-axis.md` mục 4), hoặc ngay khi David nói thẳng.
+Các tệp ghi "cố vấn chiến lược của David", tên thật ở [root-thinking-sources.md](../root-thinking-sources.md) (công khai từ 29/11/2026 theo lời David). Đây là file tầng 0 (trục): đổi dần theo luật thăng cấp (`knowledge-axis.md` mục 4), hoặc ngay khi David nói thẳng.
 Liên quan: [[rule-knowledge-axis]], [[rule-learn-from-role-models]], [[knowledge-base-profile-and-filter]].
 
 Gốc: khối 4 (R&D) của root-thinking.md — mọi thứ phải từ bản chất và từ gốc; có bản lề cố định thì thông tin mới phát triển trên gốc, không mọc lệch.

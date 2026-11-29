@@ -27,7 +27,7 @@ L = round(sum(b - a for a, b in segs), 3)
 os.makedirs(os.path.join(P, "publishing"), exist_ok=True)
 json.dump({"len": L, "segments": segs}, open(os.path.join(P, "publishing/teaser.json"), "w"))
 print(f"teaser {L:.1f} s ({len(segs)} đoạn) → {fin}  · bản không teaser: {src}")
-# Cập nhật dấu xuất chính thức (lá A10): chỉ khi bản không teaser đúng là bản đã có dấu (vân tay khớp); không thì bỏ dấu, phải xuất lại
+# Cập nhật dấu xuất chính thức (quy trình phiếu việc, mã A10): chỉ khi bản không teaser đúng là bản đã có dấu (vân tay khớp); không thì bỏ dấu, phải xuất lại
 _df = os.path.join(P, "checks/export-stamp.json")
 if os.path.exists(_df):
     import hashlib

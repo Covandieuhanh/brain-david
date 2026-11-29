@@ -90,7 +90,7 @@ Với mỗi cảnh học mẫu, mở hình mẫu hoặc phiếu đo đúng ca c�
 
 Với câu then chốt kiểu The Diary Of A CEO, kiểm riêng hộp ôm sát chữ, chữ đậm bản rộng và vị trí dưới mặt. Cụm chữ phải tự mang ý đáng nhấn. Công cụ chặn xuống dòng thủ công và đổi giao diện; vị trí và tính đáng nhấn phải được xác nhận trên hình xuất.
 
-### Bằng chứng duyệt chuyển động (lá B6)
+### Bằng chứng duyệt chuyển động (quy trình dựng video tự quay, mã B6)
 
 - Trước khi xuất, ghi `checks/motion-plan.json` là mảng các đoạn ý phủ từ giây 0 đến hết phần nội dung. Mỗi đoạn có `id`, `start`, `end` (giây), `idea` (ý đang truyền), `viewer_need`, `treatment` và `reason`. Nếu giữ hình người nói và phụ đề, ghi lý do cụ thể. Với cảnh có chuyển động, ghi mốc kích hoạt và tác dụng lên ý đang nói trong cách thể hiện hoặc trong kế hoạch cảnh. So lại các khoảng giữa cảnh, nhất là khi lời đổi chủ đề.
 - Khi duyệt, đối chiếu các cụm cam đã nối với cảnh theo [khối 03](../03-captions/README.md#từ-cụm-nhấn-cam-đến-chuyển-động-b6). Kiểm chuyển động xuất hiện đúng nhịp lời và chỉ có một điểm đọc.

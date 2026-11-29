@@ -24,9 +24,9 @@ Bộ não chia thành bốn tầng. Tầng càng cao thì càng ít thay đổi,
 | 2 · Quy trình | các bước của một loại việc | các bước nhận một đơn hàng | một cách làm đã lặp lại ít nhất 2 lần |
 | 3 · Dữ liệu | sổ dự án, bài học, nguồn học, trạng thái, bài kiểm | sổ đợt bán Trung thu | thêm hằng ngày; chỉ thêm, không sửa nghĩa nội dung cũ |
 
-Trong tầng 1 và 2, mỗi ý chỉ nằm ở **một nguồn duy nhất**; nơi khác chỉ trỏ tới. Tầng 3 được phép có nhiều bản, vì là dữ liệu.
+Trong tầng 1 (nguyên lý) và 2, mỗi ý chỉ nằm ở **một nguồn duy nhất**; nơi khác chỉ trỏ tới. Tầng 3 được phép có nhiều bản, vì là dữ liệu.
 
-Lý do chia như vậy: đây chính là cách một mô hình AI được tạo ra. Rất nhiều ví dụ thực tế (tầng 3) được nén thành quy luật chung (tầng 1), nằm dưới vài nguyên tắc gốc (tầng 0), và mỗi phiên bản mới chỉ được phát hành khi làm bài kiểm tốt hơn phiên bản cũ.
+Lý do chia như vậy: đây chính là cách một mô hình AI được tạo ra. Rất nhiều ví dụ thực tế (tầng 3 (dữ liệu)) được nén thành quy luật chung (tầng 1 (nguyên lý)), nằm dưới vài nguyên tắc gốc (tầng 0 (trục)), và mỗi phiên bản mới chỉ được phát hành khi làm bài kiểm tốt hơn phiên bản cũ.
 
 **Cấu trúc thư mục: một thư mục phẳng, không có thư mục con.** Chức năng Projects của các ứng dụng AI không giữ thư mục con, nên tầng được nhận diện bằng **chữ đầu tên file**. Tên file tiếng Anh viết đủ chữ, chữ thường, gạch nối.
 
@@ -70,7 +70,7 @@ Bước 0–3 làm một lần. Bước 4–5 làm mỗi buổi. Bước 6 làm 
 ## Sáu câu hỏi khi lưu (cốt lõi của bước 4)
 1. **Là gì?** sự thật · quyết định của người dùng · cách làm · ví dụ hoặc số liệu. Câu trả lời quyết định tầng và file.
 2. **Phục vụ mục tiêu nào trong hồ sơ?** Không gắn được với mục tiêu thì không lưu, hoặc chỉ ghi vào `ideas.md`.
-3. **Đã có vị trí chưa?** Nếu có thì sửa trực tiếp tại vị trí đó (viết lại câu cũ, không chồng thêm câu mới). Nếu chưa có thì ghi ở tầng 3 trước.
+3. **Đã có vị trí chưa?** Nếu có thì sửa trực tiếp tại vị trí đó (viết lại câu cũ, không chồng thêm câu mới). Nếu chưa có thì ghi ở tầng 3 (dữ liệu) trước.
 4. **Vì sao đúng?** Ghi ngắn gọn lý do. Lý do giúp AI làm đúng thì viết trong luật; ngày và lời gốc thì ghi vào sổ.
 5. **Liên kết với đâu?** Thêm một dòng vào bảng file ở `read-first.md`, hoặc file liên quan ghi tên file này. Không file nào trỏ tới thì AI không biết file đó tồn tại.
 6. **Kiểm thế nào?** Câu kiểm nào, kết quả nào sẽ cho biết nội dung này có ích? Nếu chưa biết thì ghi một dự đoán, ví dụ "mong AI viết đúng giọng ngay lần đầu; xem lại sau 5 lần".

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm cấu trúc bằng chứng duyệt chuyển động của phiếu B6."""
+"""Kiểm cấu trúc bằng chứng duyệt chuyển động của phiếu quy trình dựng video tự quay (mã B6)."""
 import hashlib
 import json
 from pathlib import Path

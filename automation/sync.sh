@@ -88,12 +88,13 @@ case "$CHE_DO" in
     kiem_loi_tat
     python3 -I "$REPO/automation/scan-secrets.py" "$REPO" || { echo "⛔ Quét thấy bí mật, không đẩy."; exit 1; }
     python3 -I "$REPO/automation/links/check-links.py" || { echo "⛔ Có link gãy (knowledge-base/link-conventions.md), sửa rồi đẩy lại."; exit 1; }
-    python3 -I "$REPO/automation/check-process-tree.py" || { echo "⛔ Cây quy trình chưa đạt (process-tree.md mục 2): việc gì cũng phải có lá, điểm duyệt, Xong khi, sửa rồi đẩy lại."; exit 1; }
-    python3 -I "$REPO/automation/check-ai-independence.py" || { echo "⛔ Độc lập AI: phần dùng chung phải chạy được trên mọi AI, mọi máy (AGENTS.md mục Nếu bạn không phải Claude Code), sửa rồi đẩy lại."; exit 1; }
-    python3 -I "$REPO/automation/root-control-gate.py" || { echo "⛔ Cổng kiểm soát gốc (knowledge-axis.md mục 7): file tầng 0 đổi phải có dòng trong root-evidence-log.md."; exit 1; }
-    python3 -I "$REPO/automation/check-two-layer-language.py" || { echo "⛔ Hai lớp ngôn ngữ (lá A11): tên máy đọc tiếng Anh đủ chữ, văn bản tiếng Việt có dấu, không viết tắt; sửa rồi đẩy lại."; exit 1; }
+    python3 -I "$REPO/automation/check-process-tree.py" || { echo "⛔ Cây quy trình chưa đạt (process-tree.md mục 2): việc gì cũng phải có quy trình, điểm duyệt, Xong khi, sửa rồi đẩy lại."; exit 1; }
+    python3 -I "$REPO/automation/check-ai-independence.py" || { echo "⛔ Độc lập AI: phần dùng chung phải chạy được trên mọi AI, mọi máy (AGENTS.md, mục "Nếu bạn không phải Claude Code"), sửa rồi đẩy lại."; exit 1; }
+    python3 -I "$REPO/automation/root-control-gate.py" || { echo "⛔ Cổng kiểm soát gốc (knowledge-axis.md, mục 7 "Đổi trục"): tệp ở tầng trục của bộ não đổi thì phải có dòng trong sổ bằng chứng root-evidence-log.md."; exit 1; }
+    python3 -I "$REPO/automation/check-two-layer-language.py" || { echo "⛔ Hai lớp ngôn ngữ (quy trình đặt tên và đổi tên, mã A11): tên máy đọc tiếng Anh đủ chữ, văn bản tiếng Việt có dấu, không viết tắt; sửa rồi đẩy lại."; exit 1; }
     python3 -I "$REPO/automation/check-wording.py" || true
-    # Vòng tuần (continuous-learning Việc 1) quá 7 ngày thì nhắc, không chặn
+    python3 -I "$REPO/automation/wording/standalone-wording.py" || { echo "⛔ Lời văn tự đủ nghĩa (luật ngôn ngữ chuẩn trong AGENTS.md): gọi đủ tên thay cho mã, số luật, số tầng; chạy automation/wording/standalone-wording.py --all --apply rồi đọc lại, sửa rồi đẩy lại."; exit 1; }
+    # Vòng tuần (continuous-learning Việc 1 (nhìn lại tuần)) quá 7 ngày thì nhắc, không chặn
     VT=$(ls "$REPO/projects/continuous-learning/" 2>/dev/null | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort | tail -1 | cut -c1-10)
     if [ -n "$VT" ] && [ $(( ( $(date +%s) - $(date -d "$VT" +%s 2>/dev/null || date -j -f %Y-%m-%d "$VT" +%s) ) / 86400 )) -gt 7 ]; then echo "⚠ Vòng tuần gần nhất $VT, đã quá 7 ngày: chạy bash automation/continuous-learning/weekly-cycle.sh"; fi
     # Sổ tay riêng (chỉ trên máy, không lên GitHub): kiểm + sinh chỉ mục, không chặn đẩy.

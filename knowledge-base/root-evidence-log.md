@@ -1,5 +1,5 @@
 ---
-description: "Sổ dẫn chứng gốc (tầng 3): mỗi lần file tầng 0 thay đổi ghi một dòng — ngày, file, loại (nâng cấp / đổi gốc), nội dung, lời David làm dẫn chứng, trạng thái; cổng kiểm soát root-control-gate.py đọc sổ này."
+description: "Sổ dẫn chứng gốc (tầng 3 (dữ liệu)): mỗi lần file tầng 0 (trục) thay đổi ghi một dòng — ngày, file, loại (nâng cấp / đổi gốc), nội dung, lời David làm dẫn chứng, trạng thái; cổng kiểm soát root-control-gate.py đọc sổ này."
 ---
 
 # Sổ dẫn chứng gốc
@@ -67,3 +67,7 @@ Mỗi thay đổi file tầng 0 ghi **một dòng** ở đây trước khi đẩ
 | 2026-11-29 | AGENTS.md | đổi | Luật 5 thành "quy trình là chuẩn, đổi phải xác nhận hai lần": yêu cầu khác quy trình thì hỏi xác nhận hai lần rồi mới sửa quy trình; thêm Đ4 ở `process-tree.md`. | David: "Nếu tôi có do thói quen mà tự yêu cầu gì đó khác quy trình thì phải hỏi lại 2 lần để xác nhận thì mới thay đổi" |
 | 2026-11-29 | knowledge-base/global-instructions.md | đổi | Luật 5 thành "quy trình là chuẩn, đổi phải xác nhận hai lần": yêu cầu khác quy trình thì hỏi xác nhận hai lần rồi mới sửa quy trình; thêm Đ4 ở `process-tree.md`. | David: "Nếu tôi có do thói quen mà tự yêu cầu gì đó khác quy trình thì phải hỏi lại 2 lần để xác nhận thì mới thay đổi" |
 | 2026-11-29 | knowledge-base/david.md | đổi | Luật 5 thành "quy trình là chuẩn, đổi phải xác nhận hai lần": yêu cầu khác quy trình thì hỏi xác nhận hai lần rồi mới sửa quy trình; thêm Đ4 ở `process-tree.md`. | David: "Nếu tôi có do thói quen mà tự yêu cầu gì đó khác quy trình thì phải hỏi lại 2 lần để xác nhận thì mới thay đổi" |
+| 2026-11-29 | AGENTS.md | đổi | Lời văn tự đủ nghĩa: gọi đủ tên thay cho mã điểm duyệt, mã quy trình, số luật, số tầng; luật ngôn ngữ chuẩn thêm ý "mỗi ý tự đủ nghĩa"; sáu luật có tên đầy đủ. | David: "cần lời văn quy chuẩn để không cần ngữ cảnh cũng hiểu được"; duyệt kế hoạch: "oke theo đề xuất" |
+| 2026-11-29 | knowledge-base/global-instructions.md | đổi | Lời văn tự đủ nghĩa: gọi đủ tên thay cho mã điểm duyệt, mã quy trình, số luật, số tầng; luật ngôn ngữ chuẩn thêm ý "mỗi ý tự đủ nghĩa"; sáu luật có tên đầy đủ. | David: "cần lời văn quy chuẩn để không cần ngữ cảnh cũng hiểu được"; duyệt kế hoạch: "oke theo đề xuất" |
+| 2026-11-29 | knowledge-base/david.md | đổi | Lời văn tự đủ nghĩa: gọi đủ tên thay cho mã điểm duyệt, mã quy trình, số luật, số tầng; luật ngôn ngữ chuẩn thêm ý "mỗi ý tự đủ nghĩa"; sáu luật có tên đầy đủ. | David: "cần lời văn quy chuẩn để không cần ngữ cảnh cũng hiểu được"; duyệt kế hoạch: "oke theo đề xuất" |
+| 2026-11-29 | knowledge-base/knowledge-axis.md | đổi | Lời văn tự đủ nghĩa: gọi đủ tên thay cho mã điểm duyệt, mã quy trình, số luật, số tầng; luật ngôn ngữ chuẩn thêm ý "mỗi ý tự đủ nghĩa"; sáu luật có tên đầy đủ. | David: "cần lời văn quy chuẩn để không cần ngữ cảnh cũng hiểu được"; duyệt kế hoạch: "oke theo đề xuất" |

@@ -126,7 +126,7 @@ zsh ~/Documents/brain-david/automation/other-devices/check-device.sh
 
 ## Thiết bị và AI bất kỳ
 
-Bảng hỗ trợ, cách thử máy sạch và thử một AI: [lá A12](automation/portability/README.md). GitHub tự chạy bài thử máy sạch trên Ubuntu (giống Windows qua WSL2) và macOS mỗi lần đẩy.
+Bảng hỗ trợ, cách thử máy sạch và thử một AI: [quy trình độc lập thiết bị và AI (mã A12)](automation/portability/README.md). GitHub tự chạy bài thử máy sạch trên Ubuntu (giống Windows qua WSL2) và macOS mỗi lần đẩy.
 
 ## 4. AI khác hoặc Claude bản web
 
@@ -138,7 +138,7 @@ Bảng hỗ trợ, cách thử máy sạch và thử một AI: [lá A12](automat
 
 Dùng cùng mục này trên mọi AI và thiết bị khi David giao một việc cần đầu ra. Trao đổi để làm rõ thông tin tiếp tục theo tư duy gốc.
 
-1. **Nguồn và phiên bản.** Đọc `AGENTS.md`, Mục tiêu, nguồn trạng thái và quy trình lá phù hợp. Dùng bản repo đang có hiệu lực và cùng bản đầu vào khi so sánh hai lần chạy. Ghi mã commit khi xác định được. Nếu chỉ đọc một bản tệp được cung cấp, ghi nguồn và phiên bản chưa xác định nếu cần.
+1. **Nguồn và phiên bản.** Đọc `AGENTS.md`, Mục tiêu, nguồn trạng thái và quy trình phù hợp. Dùng bản repo đang có hiệu lực và cùng bản đầu vào khi so sánh hai lần chạy. Ghi mã commit khi xác định được. Nếu chỉ đọc một bản tệp được cung cấp, ghi nguồn và phiên bản chưa xác định nếu cần.
 2. **Khả năng thực thi.** Kiểm đúng công cụ, tài nguyên, quyền và cách ghi nhật ký cần cho việc đang làm. Khi quy trình có phép kiểm thiết bị, chạy phép kiểm đó. Với lời giao cần tạo tệp hoặc dựng video, xác nhận môi trường thực sự có thể mở nguồn, chạy công cụ và ghi đầu ra. Kiểm tra nhật ký theo mục dưới nếu ứng dụng có hỗ trợ.
 3. **Cách thay thế.** Nếu thiếu một cấu hình, công cụ hoặc quyền, dùng phương án tương đương đã kiểm được khi có. Tiếp tục các phần đã đủ điều kiện và nêu chính xác phần bị chặn, lý do và phần cần thiết để hoàn tất.
 4. **Nghiệm thu.** Dùng cùng các tiêu chí bắt buộc trong “Xong khi” trên mọi lần chạy. Phiên chỉ báo một tiêu chí đạt khi có đầu ra và bằng chứng tương ứng. Sau khi chuẩn chung đạt, ghi nhận giá trị sáng tạo tăng thêm của từng AI.
@@ -169,7 +169,7 @@ Ví dụ: cùng một video gốc, yêu cầu và phiên bản quy trình, Mac v
 | Trình duyệt và kết nối của Claude | Bật lại trong ứng dụng Claude |
 | Video gốc, thành phẩm, kịch bản, bài đăng từng dự án | Ở Drive và `~/Movies` của máy làm, không nằm trong repo. Repo chỉ ghi trạng thái ở `status-report.md` và `projects/content-catalog.md` |
 
-### Máy đã cài trước ngày 29/11/2026 (trước đợt đổi tên sang tiếng Anh, lá A11)
+### Máy đã cài trước ngày 29/11/2026 (trước đợt đổi tên sang tiếng Anh, quy trình đặt tên và đổi tên (mã A11))
 
 Hook cũ trên máy đó trỏ vào thư mục `tu-dong-hoa/` đã bỏ, nên phiên mới không tự kéo được bản mới. Chạy một lần trên máy đó (Windows thì trong WSL), rồi mở phiên mới: <!-- keep-old-name -->
 
@@ -192,7 +192,7 @@ Thiết bị chỉ cần có repo này là đủ để dựng video giống Mac 
    [viewer-needs.md](skills/video-production/layout-design/viewer-needs.md) (cách nghĩ: loại nội dung → cái khó của người xem → nguyên lý) →
    [solved-cases.md](skills/video-production/layout-design/solved-cases.md) (19 trường hợp thực tế từ hình mẫu thành công) →
    [selection-guide.md](skills/video-production/layout-design/selection-guide.md) (các bước + kho cách thể hiện theo nguyên lý) →
-   [layout.md](skills/video-production/layout-design/layout.md) (kiểu có sẵn, ảnh mẫu từng kiểu, cách viết `scenes.js`) → skill dựng (cây quy trình lá B6).
+   [layout.md](skills/video-production/layout-design/layout.md) (kiểu có sẵn, ảnh mẫu từng kiểu, cách viết `scenes.js`) → skill dựng (cây quy trình dựng video tự quay (mã B6)).
 3. **Yêu cầu của David** nằm trong thư mục dự án: `request.md` (viết tự do) và `added-images/` (ảnh `mau-*` là kiểu muốn học theo, ảnh khác là ảnh chèn).
    Cách xử lý: `selection-guide.md` bước 0b.
 4. **Lập luận thành chữ** trong `scene-plan.md`: `Loại:` cho cả video, mỗi cảnh `Cần · Vì · Làm`. `review-scenes.mjs` chặn render khi thiếu;

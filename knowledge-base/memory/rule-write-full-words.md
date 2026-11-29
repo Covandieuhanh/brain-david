@@ -12,6 +12,6 @@ Claude viết đủ từ, đủ nghĩa; không viết tắt từ ngữ thông th
 
 21/11/2026 David chốt cách viết ký hiệu "→": "Giữ trong bảng, câu viết chữ"; nghĩa là giữ ký hiệu trong bảng và chuỗi bước, còn trong câu văn thì viết bằng chữ ("thì", "thành").
 
-**How to apply:** nguồn của luật: `AGENTS.md` luật 1 (tóm tắt ở `knowledge-base/global-instructions.md`), trục `knowledge-base/knowledge-axis.md` mục 0. Công cụ đo chồng chéo đếm chữ viết tắt (`viet_tat`). Câu kiểm: `knowledge-base/quiz` câu c06. Liên quan [[rule-knowledge-axis]], [[knowledge-base-naming-convention]].
+**How to apply:** nguồn của luật: `AGENTS.md` luật ngôn ngữ chuẩn (tóm tắt ở `knowledge-base/global-instructions.md`), trục `knowledge-base/knowledge-axis.md` mục 0. Công cụ đo chồng chéo đếm chữ viết tắt (`viet_tat`). Câu kiểm: `knowledge-base/quiz` câu c06. Liên quan [[rule-knowledge-axis]], [[knowledge-base-naming-convention]].
 
 Gốc: khối 3 (Học và thay đổi) của root-thinking.md — viết bằng lời đủ và đơn giản để người đọc mới nào cũng hiểu là cách kiểm mình đã hiểu và là luật viết của bộ não.

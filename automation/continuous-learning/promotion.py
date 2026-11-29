@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""CÔNG CỤ THĂNG CẤP (trục tri thức mục 4): đếm chủ đề lặp lại trong các sổ tầng 3 rồi đề xuất thăng cấp; chỉ đề xuất, không tự sửa.
+"""CÔNG CỤ THĂNG CẤP (trục tri thức mục 4): đếm chủ đề lặp lại trong các sổ tầng 3 (dữ liệu) rồi đề xuất thăng cấp; chỉ đề xuất, không tự sửa.
 Nguồn đọc: mọi changelog.md, common-errors.md, projects/content-log/, knowledge-base/root-evidence-log.md, ghi nhớ knowledge-base/memory/,
 và sổ tín hiệu ~/.claude/continuous-learning/signals.jsonl (lời David sửa, chỉ ở máy này).
 Khoá gom nhóm: tham chiếu file trong dấu ` `, liên kết [[memory-note]], "khối N", và bốn chữ đầu của lời trích trong ngoặc kép.
 Đề xuất: khoá xuất hiện ở ≥ 2 mục khác ngày → nên có cách làm ở tầng 2 (kiểm xem quy trình đã ghi chưa); ≥ 3 mục khác ngày → đủ điều kiện
-lên tầng 1 nếu đã có câu kiểm: vòng tuần tự đưa lên, báo David sau. Dùng: python3 -I automation/continuous-learning/promotion.py [--details]"""
+lên tầng 1 (nguyên lý) nếu đã có câu kiểm: vòng tuần tự đưa lên, báo David sau. Dùng: python3 -I automation/continuous-learning/promotion.py [--details]"""
 import os, re, sys, glob, json, subprocess
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))); os.chdir(R)
 CHI_TIET = '--details' in sys.argv
@@ -64,7 +64,7 @@ for p in glob.glob('skills/**/*.md', recursive=True) + ['process-tree.md', 'AGEN
     if any(b in p for b in BO) or 'references/' in p: continue
     luat += open(p, encoding='utf-8', errors='ignore').read().lower()
 
-# Lọc báo nhầm (26/11/2026): khoá đã nằm ở tầng 0–1 thì không cần thăng cấp; tên file được nhắc nhiều là do file hay bị sửa, không phải một luật lặp.
+# Lọc báo nhầm (26/11/2026): khoá đã nằm ở tầng 0 đến tầng 1 (trục, nguyên lý) thì không cần thăng cấp; tên file được nhắc nhiều là do file hay bị sửa, không phải một luật lặp.
 import fnmatch
 TANG = json.load(open('knowledge-base/layers.json', encoding='utf-8'))['quy_tac']
 def tang(p):
@@ -84,21 +84,21 @@ def tang_nguon_ghi_nho(ten):
         for f in re.findall(r'`([A-Za-z0-9_./-]+\.md)`', l) + re.findall(r'\b(AGENTS\.md|CLAUDE\.md|david\.md)\b', l):
             for q in (duong_dan(os.path.basename(f)) or [f]): ts.append(tang(q))
     return min(ts) if ts else None
-bo_qua = {'khối tư duy gốc (tầng 0)': 0, 'file đã ở tầng 0–1': 0, 'file tầng 2–3 hay bị sửa': 0, 'ghi nhớ đã có nguồn luật ở tầng 0–1': 0}
+bo_qua = {'khối tư duy gốc (tầng 0 (trục))': 0, 'file đã ở tầng 0 đến tầng 1 (trục, nguyên lý)': 0, 'file tầng 2 đến tầng 3 (quy trình, dữ liệu) hay bị sửa': 0, 'ghi nhớ đã có nguồn luật ở tầng 0 đến tầng 1 (trục, nguyên lý)': 0}
 
 de_xuat = []
 for k, v in dem.items():
     ngay_khac = len({n for n, _ in v['lan']})
     if ngay_khac < 2: continue
-    if k.startswith('khối '): bo_qua['khối tư duy gốc (tầng 0)'] += 1; continue
+    if k.startswith('khối '): bo_qua['khối tư duy gốc (tầng 0 (trục))'] += 1; continue
     if not k.startswith(('[[', '"')):
         ps = duong_dan(k)
-        if ps and min(tang(p) for p in ps) <= 1: bo_qua['file đã ở tầng 0–1'] += 1
-        else: bo_qua['file tầng 2–3 hay bị sửa'] += 1
+        if ps and min(tang(p) for p in ps) <= 1: bo_qua['file đã ở tầng 0 đến tầng 1 (trục, nguyên lý)'] += 1
+        else: bo_qua['file tầng 2 đến tầng 3 (quy trình, dữ liệu) hay bị sửa'] += 1
         continue
     if k.startswith('[['):
         t = tang_nguon_ghi_nho(k.strip('[]'))
-        if t is not None and t <= 1: bo_qua['ghi nhớ đã có nguồn luật ở tầng 0–1'] += 1; continue
+        if t is not None and t <= 1: bo_qua['ghi nhớ đã có nguồn luật ở tầng 0 đến tầng 1 (trục, nguyên lý)'] += 1; continue
     goc = k.strip('`"[]…').lower()
     co_cau_kiem = goc[:25] in cau_kiem
     co_trong_luat = goc[:25] in luat

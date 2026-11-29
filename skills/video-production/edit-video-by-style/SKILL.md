@@ -4,7 +4,7 @@ description: Dựng video tự quay thành bản đăng được ngay (Reels/Tik
 ---
 # Dựng video theo phong cách mẫu
 
-> **Thẻ bước (bắt buộc với mọi AI, lá A10):** dự án tạo bằng `create-project.sh` (chế độ ghép: `create-montage.sh`, lá MONTAGE) thì phiếu việc lá **B6** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B6.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
+> **Thẻ bước (bắt buộc với mọi AI, quy trình phiếu việc (mã A10)):** dự án tạo bằng `create-project.sh` (chế độ ghép: `create-montage.sh`, quy trình ghép nhiều video (mã MONTAGE)) thì phiếu việc quy trình **quy trình dựng video tự quay (mã B6)** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B6.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
 
 **Chọn hiệu ứng và thẩm mỹ trước khi viết cảnh.** Áp dụng [hướng dẫn dùng chung](../layout-design/selection-guide.md) bước 2b và 4d cho đầu vào này. Chọn bố cục, hiệu ứng và nhịp theo ý và hình mẫu. Xem thử để kiểm tra mặt người nói ở các điểm chuyển. Nếu mẫu thiếu công cụ, chuyển thể hoặc ghi lý do chọn ứng viên khác. Xem các cảnh liên tiếp trên video thử để xác nhận bố cục, nhịp và vùng an toàn.
 
@@ -14,7 +14,7 @@ Người dùng đưa **video gốc** (thường là dọc 9:16, tiếng Việt) 
 câu nói; David không cần bản cho app chỉnh sửa (CapCut/DaVinci). Cách làm cốt lõi: **viết code hoạt hình** (Remotion/React) theo token phong cách, gắn cảnh vào
 mốc thời gian lời nói từ Whisper, render clip nền trong suốt rồi ghép lên video gốc.
 
-**Đã có quy trình nên tự động hoàn toàn** (`../../working-standards.md` mục 2): Claude không trình 4 phần, không hỏi thêm, chạy liên tục từ video gốc tới bản cuối. Khung xuất bằng khung gốc (bảng "Khung xuất");
+**Đã có quy trình nên tự động hoàn toàn** (`../../working-standards.md` mục 2): Claude không trình bốn phần, không hỏi thêm, chạy liên tục từ video gốc tới bản cuối. Khung xuất bằng khung gốc (bảng "Khung xuất");
 video dài hơn 3 phút làm đủ gói YouTube (màn kết, chương, thumbnail khi ngang; teaser khi video đủ dài, Claude tự quyết định); chữ bìa, cảnh minh hoạ chính, tuyến nhạc do Claude tự chọn
 theo khối. Luật về dừng giữa chừng, về báo cáo "đã chọn X vì Y" và về render lại toàn bộ khi có góp ý: `shared-rules.md` mục 8.
 
@@ -93,7 +93,7 @@ khi không rõ file nào là mẫu. Với yêu cầu "Giống video trước", C
 |---|---|---|---|
 | 1 | Môi trường *(bước nhẹ)* | [01](../modules/01-transcription/README.md) | `zsh $SKILL/scripts/check-environment.sh` |
 | 2 | Tạo dự án *(bước nhẹ)* | — | `zsh $SKILL/scripts/create-project.sh "<video gốc>" "<video mẫu>" <tên>` (mục dưới) |
-| 3 | Làm sạch (luật 5) | [02](../modules/02-cleanup/README.md) | `analyze-cleanup.sh` → sửa cut-points.json → `apply-cleanup.py` |
+| 3 | Làm sạch (luật xác nhận hai lần trước khi đổi quy trình) | [02](../modules/02-cleanup/README.md) | `analyze-cleanup.sh` → sửa cut-points.json → `apply-cleanup.py` |
 | 4 | Đổi khung (nếu cần) + kế hoạch khung theo chủ thể từng cảnh (`checks/faces/framing-plan.json`; đoạn demo, khóa 0: `framing-override.json`) + nâng khung | [04](../modules/04-framing/README.md) | `analyze-reframe.sh` + `reframe-plan.py sheet|apply` / `set-output.py` · `lift-frame.py "$P"` → `lift-frame.py "$P" apply` → xem `framing-check.jpg` |
 | 5 | Chép lời + hiểu video *(bước nhẹ)* | [01](../modules/01-transcription/README.md) | `analyze-video.sh` |
 | 6 | Phụ đề | [03](../modules/03-captions/README.md) | `captions.py` → sửa từng dòng |
@@ -103,7 +103,7 @@ khi không rõ file nào là mẫu. Với yêu cầu "Giống video trước", C
 | 9 | Tránh che người | [05](../modules/05-avoid-covering-subject/README.md) | `face-position.sh` |
 | 10 | Chụp thử → render → xuất chính thức (soát cảnh chặn, dấu xuất) → soát trên file MP4 cuối (+ âm thanh) | [17](../modules/17-quality-control/README.md) · [09](../modules/09-audio/README.md) | `preview-stills.mjs` → `render-layers.mjs` → `export-final.py` → `check-final.py` (bảng ảnh `checks/final/contact-sheet.jpg`) |
 | 11 | Phát hành: tiêu đề, khung bìa, màn kết/chương/teaser (YouTube video dài), thumbnail (ngang), số liệu | [15](../modules/15-publishing/README.md) · [08](../modules/08-ending/README.md) · [14](../modules/14-thumbnail/README.md) · [16](../modules/16-metrics-analysis/README.md) | `teaser.py` · `chapters.py` · `thumbnail.sh` |
-| 12 | Bàn giao bản cuối ngay khi hoàn thành, **tải đủ toàn bộ lên Drive** (David 25/11/2026; không chờ duyệt trước khi bàn giao, cây quy trình lá A6) → David góp ý (lá B13: sửa, tải bản mới lên, xoá bản cũ) hoặc chốt → David chốt thì tự dọn dẹp, đưa dự án lên Drive, xoá bản gốc theo quy trình (`../shared-rules.md` mục 8) | [17](../modules/17-quality-control/README.md) | `ready-to-post.sh send <tập>` → `clean-episode.py --delete <dự án>` → `save-to-drive.sh <dự án>` (nền) |
+| 12 | Bàn giao bản cuối ngay khi hoàn thành, **tải đủ toàn bộ lên Drive** (David 25/11/2026; không chờ duyệt trước khi bàn giao, cây quy trình giao kết quả cho David (mã A6)) → David góp ý (quy trình sửa video theo góp ý, mã B13: sửa, tải bản mới lên, xoá bản cũ) hoặc chốt → David chốt thì tự dọn dẹp, đưa dự án lên Drive, xoá bản gốc theo quy trình (`../shared-rules.md` mục 8) | [17](../modules/17-quality-control/README.md) | `ready-to-post.sh send <tập>` → `clean-episode.py --delete <dự án>` → `save-to-drive.sh <dự án>` (nền) |
 
 ### Tạo dự án
 `$SKILL` trong mọi lệnh của skill này: thư mục chứa file này, tức `<repo bộ não>/skills/video-production/edit-video-by-style`
@@ -136,7 +136,7 @@ Script tạo `~/Movies/episode-<tên>/2-full-version/` (gốc tự đặt vào `
 
 Lập bản đồ từ toàn bộ mạch lời trước khi chọn cảnh. Mỗi đoạn ý cần chỉ ra người xem cần hiểu, nhớ hoặc kiểm chứng điều gì, và hình hoặc chuyển động giúp gì ở đúng thời điểm. Có thể giữ người nói và phụ đề khi ánh mắt, cử chỉ hoặc chính câu nói đủ truyền ý. Giải thích lựa chọn đó theo từng đoạn. Mật độ cảnh theo nội dung. Thẻ nhận diện, phụ đề và màn chốt phục vụ vai trò riêng của chúng.
 
-Phiếu B6 yêu cầu bản đồ ý trước khi xuất và biên bản phát liền mạch trên chính MP4 cuối. Dùng định dạng ở [khối 17](../modules/17-quality-control/README.md#kiểm-cảm-nhận).
+Phiếu quy trình dựng video tự quay (mã B6) yêu cầu bản đồ ý trước khi xuất và biên bản phát liền mạch trên chính MP4 cuối. Dùng định dạng ở [khối 17](../modules/17-quality-control/README.md#kiểm-cảm-nhận).
 
 ## Sửa theo góp ý
 

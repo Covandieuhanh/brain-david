@@ -7,7 +7,7 @@ export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 SKILL=${0:A:h:h}
 SRC=${1:?thiếu video gốc}; REF=${2:-}; NAME=${3:-$(date +%Y%m%d-%H%M)}
 source "$SKILL/scripts/storage-location.sh"; P=$(noi_luu "$NAME")   # ~/Movies/episode-<tên>/2-full-version (xem storage-location.sh)
-source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (lá A10)
+source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
 mkdir -p "${P:h}"; luu_goc "$SRC" "$NAME"
 mkdir -p "$P"/{references,checks,images,media}
@@ -30,5 +30,5 @@ JS
 ( cd "$P/motion" && npm install --no-fund --no-audit >/dev/null 2>&1 && npm approve-scripts esbuild >/dev/null 2>&1 || true )
 echo "Video gốc: ${W}x${H}, ${FN}/${FD} fps, ${DUR}s"
 python3 -I "$SKILL/scripts/check-source.py" "$P" || echo "⚠ kiểm nguồn chưa đạt: xem checks/source-media.json trước khi làm tiếp"
-pv_mo B6 "$P"   # dự án nào cũng có phiếu việc (lá A10)
+pv_mo quy trình dựng video tự quay (mã B6) "$P"   # dự án nào cũng có phiếu việc (quy trình phiếu việc, mã A10)
 echo "$P"

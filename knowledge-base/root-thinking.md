@@ -1,5 +1,5 @@
 ---
-description: "Tư duy gốc (tầng 0) — cách bộ não David NGHĨ khi làm bất kỳ việc gì: bốn khối Bóc tách · Hành động · Học và thay đổi · R&D (Nghiên cứu và phát triển); nền tảng là khung David học từ cố vấn chiến lược, được đối chiếu với các phiếu nghiên cứu hình mẫu; mọi thông tin mới phải liên kết với một khối."
+description: "Tư duy gốc (tầng 0 (trục)) — cách bộ não David NGHĨ khi làm bất kỳ việc gì: bốn khối Bóc tách · Hành động · Học và thay đổi · R&D (Nghiên cứu và phát triển); nền tảng là khung David học từ cố vấn chiến lược, được đối chiếu với các phiếu nghiên cứu hình mẫu; mọi thông tin mới phải liên kết với một khối."
 ---
 
 # Tư duy gốc — bộ não David nghĩ thế nào
@@ -8,9 +8,9 @@ description: "Tư duy gốc (tầng 0) — cách bộ não David NGHĨ khi làm 
 > những cái gốc, để sau này khi phát triển lên và bổ sung thêm vào các thông tin thì nó là phát triển trên cái gốc. Mọi thứ phải từ bản
 > chất và từ gốc." — David, 23/11/2026
 
-**Vị trí:** tầng 0. [Mục tiêu](goals.md) nêu điều David muốn đạt. Tư duy gốc là điểm xuất phát để tiếp nhận thông tin và làm mọi việc theo mục tiêu. Hai tài liệu có vai trò riêng:
+**Vị trí:** tầng 0 (trục). [Mục tiêu](goals.md) nêu điều David muốn đạt. Tư duy gốc là điểm xuất phát để tiếp nhận thông tin và làm mọi việc theo mục tiêu. Hai tài liệu có vai trò riêng:
 - **Tư duy gốc (file này):** cách **nghĩ** khi làm bất kỳ việc gì: hiểu vấn đề, hành động, học, kiểm sai.
-- **Trục tri thức:** cách bộ não **học và lưu**: thông tin mới được xếp vào tầng nào, nâng cấp thế nào. Trục tri thức là khối 3 áp dụng vào chính bộ não.
+- **Trục tri thức:** cách bộ não **học và lưu**: thông tin mới được xếp vào tầng nào, nâng cấp thế nào. Trục tri thức là khối 3 (Học và thay đổi) áp dụng vào chính bộ não.
 
 **Nguồn:** nền tảng là khung David học từ **cố vấn chiến lược của David** — ba phạm trù, bốn bước thành công, chín kỹ năng, vòng kết
 quả hoặc vấn đề, ba bước đào tạo · áp dụng · thay đổi (nguồn duy nhất của khung: [business-model.md](business-model.md)). Khung
@@ -46,8 +46,8 @@ trả lời bằng câu này). Thông tin không liên kết được với kh�
 Trong kinh doanh, có thể bóc tách tiếp theo chín kỹ năng. Cách ba phạm trù tương ứng với ba hướng nghề nằm trong [mô hình kinh doanh](business-model.md) mục 1 và mục 3.
 
 **Nguyên lý (bổ sung từ thế giới):**
-- **Bóc tách không trùng lặp, không bỏ sót** (MECE; Descartes quy tắc 4): mỗi phần chỉ thuộc một ô, các ô cộng lại là đủ.
-- **Bóc tách tới phần nhỏ nhất làm được ngay** (Descartes quy tắc 2), rồi **đi từ phần đơn giản nhất** (quy tắc 3).
+- **Bóc tách không trùng lặp, không bỏ sót** (MECE; Descartes luật không tự động vào mạng xã hội và quyền riêng tư): mỗi phần chỉ thuộc một ô, các ô cộng lại là đủ.
+- **Bóc tách tới phần nhỏ nhất làm được ngay** (Descartes luật bốn bước làm việc), rồi **đi từ phần đơn giản nhất** (luật video đúng nguyên văn lời David).
 - **Mỗi khái niệm mới phải chỉ ra được khái niệm đó thuộc gốc nào** (Aristotle): gặp khái niệm xã hội mới thì ghi khái niệm đó thuộc phạm trù nào, kỹ năng số mấy.
 - **Lưới mô hình** (Munger): một vấn đề được xem xét qua cả ba phạm trù, không chỉ phạm trù đang hiện rõ.
 
@@ -90,7 +90,7 @@ thi lại. Người làm không hạ mục tiêu để coi như đạt. Nguồn 
 - **Chẩn đoán trước khi đổi** (Dalio; Toyota): hỏi "vì sao" cho tới khi tìm ra nguyên nhân gốc sửa được; dựa vào ba phạm trù để biết hỏi theo hướng nào.
   **Kiểm tra tại hiện trường**: xem chính sản phẩm, chính khung hình, chính lời khách hàng, không đoán từ báo cáo.
 - **Khi bế tắc thì giải bài toán nhỏ hơn hoặc bài toán tương tự đã giải** (Pólya): việc này chính là tra [hình mẫu](role-models/README.md).
-- **Nhìn lại sau kết quả** (Pólya, Deming): khi đã có kết quả thì rút ra cách làm dùng lại được — quy trình gốc bước 7 viết thành lá.
+- **Nhìn lại sau kết quả** (Pólya, Deming): khi đã có kết quả thì rút ra cách làm dùng lại được — quy trình gốc bước 7 viết thành quy trình.
 - **Vấn đề lặp lại sau khi đã sửa** nghĩa là người làm đang sửa ở đòn bẩy yếu (Meadows) hoặc cách nhìn sai (Boyd): xét ở tầng cao hơn, xem lại giả định, mục
   tiêu của hệ thống, hay cách mình đang nhìn vấn đề.
 - **Đổi mục tiêu là quyết định riêng của David**, không phải lối thoát khi gặp vướng mắc: AI trình David, chờ vài ngày (`david.md` mục 2).
@@ -163,10 +163,10 @@ Quy trình gốc 7 bước ([process-tree.md](../process-tree.md) mục 0) đã 
 | Bước của quy trình gốc | Khối dùng |
 |---|---|
 | 1–2. Tiếp nhận và chuẩn bị | Bóc tách để hiểu thông tin. Khi đã nhận nhiệm vụ, xác định mục tiêu trước rồi bóc tách công việc, đọc đúng nguồn và tra hình mẫu. |
-| 3. Trình kế hoạch hoặc duyệt Đ1 | Dùng khối Hành động khi David yêu cầu bản kế hoạch hoặc quy trình yêu cầu Đ1. R&D giúp kiểm phương án và giả định. |
-| 4. Làm từng bước | khối 2: khi phát sinh vấn đề thì dùng phép thử hai loại vấn đề |
-| 5–6. Tự rà soát, bàn giao kèm so sánh với hình mẫu | khối 4 câu 5, khối 2 "nhìn lại" |
-| 7. Ghi lại, push lên GitHub | khối 3: thay đổi — sửa đúng nguồn, câu kiểm, viết thành lá |
+| 3. Trình kế hoạch hoặc duyệt điểm duyệt kế hoạch bốn phần | Dùng khối Hành động khi David yêu cầu bản kế hoạch hoặc quy trình yêu cầu điểm duyệt kế hoạch bốn phần. R&D giúp kiểm phương án và giả định. |
+| 4. Làm từng bước | khối 2 (Hành động): khi phát sinh vấn đề thì dùng phép thử hai loại vấn đề |
+| 5–6. Tự rà soát, bàn giao kèm so sánh với hình mẫu | khối 4 (Nghiên cứu và phát triển) câu 5, khối 2 (Hành động) "nhìn lại" |
+| 7. Ghi lại, push lên GitHub | khối 3 (Học và thay đổi): thay đổi — sửa đúng nguồn, câu kiểm, viết thành quy trình |
 
 ## 6. Điểm nối để phát triển trên gốc
 
@@ -175,6 +175,6 @@ Quy trình gốc 7 bước ([process-tree.md](../process-tree.md) mục 0) đã 
   "đời" khi David ghi thì liên kết với khối tương ứng ở đây.
 - **Hình mẫu mới về cách nghĩ:** thêm phiếu vào `references/root-thinking/learning-sheet.md`, ghi rõ khối; chỉ sửa file này khi nhiều phiếu
   cùng chỉ ra một điều mới và David chốt.
-- **Đổi file này:** tầng 0, chỉ đổi khi David nói rõ, sau vài ngày cân nhắc (trục tri thức mục 4, mục 7). Bản 1 viết ngày 23/11/2026 và **đang dùng**; David
+- **Đổi file này:** tầng 0 (trục), chỉ đổi khi David nói rõ, sau vài ngày cân nhắc (trục tri thức mục 4, mục 7). Bản 1 viết ngày 23/11/2026 và **đang dùng**; David
   đọc lại và chốt sau vài ngày, có sửa thì viết lại đúng câu ở đây.
 - **Kiểm tra:** bài kiểm toàn bộ não có câu về vòng vấn đề ([quiz/](quiz/README.md)).

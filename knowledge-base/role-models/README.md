@@ -12,7 +12,7 @@ description: "Bản đồ hình mẫu của David: cây mục lớn → mục nh
 
 ## 1. Luật (nguồn duy nhất của luật hình mẫu)
 1. **Tra trước mọi việc** (quy trình gốc bước 2): Claude mở file mục lớn của việc, tìm mục nhỏ. Có đủ hình mẫu thì Claude làm theo cột "điều học được".
-2. **Chưa có hoặc chưa đủ thì nghiên cứu** theo [research-process.md](research-process.md) (cây quy trình lá A8): **ít nhất 5
+2. **Chưa có hoặc chưa đủ thì nghiên cứu** theo [research-process.md](research-process.md) (cây quy trình nghiên cứu hình mẫu (mã A8)): **ít nhất 5
    hình mẫu, việc lớn ít nhất 10**, càng nhiều càng tốt; ưu tiên mẫu có số liệu thành công kiểm chứng được. Đây là phần chuẩn bị, làm trước
    khi làm; kết luận đưa vào kế hoạch hoặc kết quả.
 3. **Sao chép rồi cải tiến, rồi thành của David:** Claude lấy yếu tố tạo nên thành công (nguyên lý, cấu trúc, nhịp, độ dài, cách trình bày), không

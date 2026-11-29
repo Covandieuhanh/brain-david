@@ -1,5 +1,5 @@
 ---
-description: "Từ vựng tên máy đọc (lá A11): mọi từ được phép dùng trong tên file, thư mục, script, tên script tạo ra, tên trên Drive, mã lá, mã bước, lệnh và cờ dòng lệnh; bộ kiểm hai lớp ngôn ngữ chặn từ chưa có ở đây."
+description: "Từ vựng tên máy đọc (quy trình đặt tên và đổi tên, mã A11): mọi từ được phép dùng trong tên file, thư mục, script, tên script tạo ra, tên trên Drive, mã quy trình, mã bước, lệnh và cờ dòng lệnh; bộ kiểm hai lớp ngôn ngữ chặn từ chưa có ở đây."
 ---
 
 # Từ vựng tên máy đọc

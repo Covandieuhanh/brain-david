@@ -57,8 +57,8 @@ tiếng Anh chuẩn thì dùng đúng cột "Tên dùng"; chưa có thì thêm m
 | Productization | Sản phẩm hoá | `productize` |
 | Requirements Elicitation | Thu thập yêu cầu | `requirements-gathering` |
 | Refactoring | Tái cấu trúc (bước Dọn của Nâng cấp) | `restructure` |
-| Knowledge Axis | Trục tri thức (tầng 0: cách tiếp nhận, xử lý, học mọi thông tin) | `knowledge-axis` |
-| Root Thinking | Tư duy gốc (tầng 0: cách nghĩ khi làm mọi việc; thuật ngữ tư duy dịch theo `references/root-thinking/README.md`) | `root-thinking` |
+| Knowledge Axis | Trục tri thức (tầng 0 (trục): cách tiếp nhận, xử lý, học mọi thông tin) | `knowledge-axis` |
+| Root Thinking | Tư duy gốc (tầng 0 (trục): cách nghĩ khi làm mọi việc; thuật ngữ tư duy dịch theo `references/root-thinking/README.md`) | `root-thinking` |
 | Role Models | Hình mẫu (người, kênh, tổ chức đã thành công trong một mục nhỏ, dùng để bắt chước, đối chiếu) | `role-models` |
 | Benchmarking Research | Nghiên cứu hình mẫu | `research-process` (trong `role-models/`) |
 | Upgrade | Nâng cấp (vòng R&D định kỳ: đo trước / sau, chưng cất, tỉa, dọn) | `upgrades` (mốc `upgrades-<n>`) |
@@ -188,7 +188,7 @@ báo từ cũ còn sót ở tầng 0–2 (cảnh báo, không chặn); mỗi l�
 | Decomposition | bóc tách (thuật ngữ khung của cố vấn David, giữ; nghĩa: phân rã một việc thành các phần) | — |
 | Boundary / Red line | lằn ranh (giữ; nghĩa: ranh giới không vượt) | — |
 | Approve / Sign-off | duyệt / chốt (lời David dùng, giữ) | — |
-| Process tree / Leaf process | cây quy trình / quy trình lá (thuật ngữ cấu trúc cây, giữ) | — |
+| Process tree / Leaf process | cây quy trình / quy trình (thuật ngữ cấu trúc cây, giữ) | — |
 | Upgrade vs. Root change | nâng cấp (không đổi nghĩa) / đổi gốc (đổi nghĩa) | — |
 | Manual (override / edit) | thủ công (sửa thủ công, chỉ định thủ công) | sửa tay, ép tay, bằng tay |
 | Checker / Validator / Metric tool | công cụ kiểm tra / công cụ chấm / công cụ đo | máy kiểm, máy chấm, máy đo |
@@ -213,13 +213,13 @@ báo từ cũ còn sót ở tầng 0–2 (cảnh báo, không chặn); mỗi l�
 
 ## Quy ước đặt tên (bổ sung 25/11/2026, David: "chuẩn cả trong cách ghi tên các file")
 
-1. Tên file, thư mục, script, tên do script tạo ra, tên trên Drive, mã lá, mã bước, lệnh và cờ dòng lệnh là **lớp máy đọc**: dùng **thuật ngữ kinh doanh tiếng Anh chuẩn, viết đủ chữ**, chữ thường, gạch nối (lá A11, David duyệt 29/11/2026: "đã chuẩn là chuẩn giống nhau hết từ máy đến drive"). Văn bản người đọc vẫn là tiếng Việt có dấu. Mỗi từ trong tên phải có trong [machine-vocabulary.md](machine-vocabulary.md) (từ vựng tên máy đọc); bảng tên cũ, tên mới, nghĩa tiếng Việt: [rename-table.md](rename-table.md).
+1. Tên file, thư mục, script, tên do script tạo ra, tên trên Drive, mã quy trình, mã bước, lệnh và cờ dòng lệnh là **lớp máy đọc**: dùng **thuật ngữ kinh doanh tiếng Anh chuẩn, viết đủ chữ**, chữ thường, gạch nối (quy trình đặt tên và đổi tên, mã A11, David duyệt 29/11/2026: "đã chuẩn là chuẩn giống nhau hết từ máy đến drive"). Văn bản người đọc vẫn là tiếng Việt có dấu. Mỗi từ trong tên phải có trong [machine-vocabulary.md](machine-vocabulary.md) (từ vựng tên máy đọc); bảng tên cũ, tên mới, nghĩa tiếng Việt: [rename-table.md](rename-table.md).
 2. Không viết tắt trong tên (`highlight-` thay cho `hl-`, `configuration` hay `config` theo thói quen chung của công cụ), không dùng từ khẩu ngữ (`template` thay cho `khuon`, `other-devices`, `solved-cases`, `selection-guide`, `viewer-needs`). <!-- keep-old-name -->
 3. Tên bắt buộc của công cụ giữ nguyên tiếng Anh và **không tạo bản sao tên tiếng Việt**: `README.md`, `AGENTS.md`, `CLAUDE.md`, `MEMORY.md`, `SKILL.md`, `package.json`. (Bốn bản sao `introduction.md`, `guide-for-ai.md`, `chi-dan-claude.md`, `contents.md` đã bỏ ngày 25/11/2026 vì là bản sao nguyên văn, dễ lệch.)
 4. Tên mô-đun mã nguồn được import (ví dụ `person-space.js`, `hold-scene.js`, `visual-thread.js`, `brand_profile.py`, `wording.py`) là định danh của mã: giữ nguyên; đổi tên thì phải sửa mọi import và chạy thử.
 5. Tên skill là lệnh gọi (`/ten-skill`): đổi tên thì sửa `automation/install-brain.sh` và chạy lại cài đặt trên mọi máy.
 6. Số thứ tự đứng đầu khi cần thứ tự (`00-`, `01-`); sổ theo ngày đặt `YYYY-MM-DD` đứng đầu.
-7. Đổi tên là một việc trọn, làm bằng công cụ `automation/rename/rename.py` theo [rename-table.md](rename-table.md) (xem trước, rồi `--apply`): sửa mọi tham chiếu (công cụ kiểm liên kết phải báo 0 gãy), giữ lối tắt tương thích cho đường dẫn mà hook hay lịch chạy trên máy khác còn gọi, chạy thử một quy trình thật (`automation/other-devices/check-device.sh`). Quy trình đầy đủ: lá A11.
+7. Đổi tên là một việc trọn, làm bằng công cụ `automation/rename/rename.py` theo [rename-table.md](rename-table.md) (xem trước, rồi `--apply`): sửa mọi tham chiếu (công cụ kiểm liên kết phải báo 0 gãy), giữ lối tắt tương thích cho đường dẫn mà hook hay lịch chạy trên máy khác còn gọi, chạy thử một quy trình thật (`automation/other-devices/check-device.sh`). Quy trình đầy đủ: quy trình đặt tên và đổi tên (mã A11).
 
 ## Từ điển thuật ngữ văn bản (chuẩn kinh doanh, dùng khi viết mọi file)
 
@@ -375,7 +375,7 @@ Nguồn áp dụng: [Chuẩn mực làm việc](../skills/working-standards.md),
 
 | Thuật ngữ dùng | Đối chiếu tiếng Anh | Định nghĩa và phạm vi |
 |---|---|---|
-| Nguyên lý | Underlying principle | Mệnh đề giải thích vì sao một cách làm có tác dụng; thường dùng cho kiến thức tầng 1. |
+| Nguyên lý | Underlying principle | Mệnh đề giải thích vì sao một cách làm có tác dụng; thường dùng cho kiến thức tầng 1 (nguyên lý). |
 | Nguyên tắc | Guiding principle | Căn cứ định hướng lựa chọn hoặc đánh đổi khi có nhiều cách làm phù hợp. |
 | Chính sách | Policy | Định hướng và giới hạn áp dụng cho một nhóm quyết định trong phạm vi xác định. |
 | Quy tắc | Rule | Chỉ dẫn phải thực hiện hoặc tránh trong điều kiện xác định. |
@@ -392,7 +392,7 @@ Nguồn áp dụng: [Chuẩn mực làm việc](../skills/working-standards.md),
 | Quy trình | Process | Chuỗi hoạt động có đầu vào, đầu ra và điểm kiểm để thực hiện một loại việc. |
 | Quy trình vận hành chuẩn | Standard operating procedure | Tài liệu quy định các bước lặp lại được, điều kiện và trách nhiệm để thực hiện một hoạt động. |
 | Cây quy trình | Process tree | Sơ đồ điều hướng từ quy trình chung tới các quy trình cụ thể. |
-| Quy trình lá | Leaf process | Quy trình cụ thể có thể chọn để thực hiện một loại việc trong cây. |
+| Quy trình | Leaf process | Quy trình cụ thể có thể chọn để thực hiện một loại việc trong cây. |
 | Kỹ năng của AI | Agent skill | Gói chỉ dẫn và tài nguyên để AI thực hiện một loại việc. Tệp điểm vào theo quy ước là `SKILL.md`. |
 | Thực thi | Execution | Thực hiện các bước bằng người, công cụ và nguồn lực thực tế. |
 | Kết quả | Result | Trong vòng hành động của David, đầu ra đã đáp ứng mục tiêu. Trong báo cáo đo, ghi rõ kết quả quan sát và mức đạt. |
@@ -455,8 +455,8 @@ Nguồn áp dụng: [Trục tri thức](knowledge-axis.md), [quy ước liên k�
 | Thăng cấp | Promotion between tiers | Đưa tri thức lên tầng ổn định hơn khi đáp ứng điều kiện của trục tri thức. |
 | Cắt giảm | Pruning | Rút nội dung ít giá trị ra khỏi tập đang dùng theo quy trình học. |
 | Lưu trữ | Archiving | Giữ nội dung để tra lịch sử sau khi đã rút khỏi phần hiện hành. |
-| Nâng cấp | Upgrade | Cải thiện bộ não có kiểm tra trước và sau; khi đụng tầng 0, áp dụng nghĩa cụ thể trong trục tri thức. |
-| Đổi gốc | Foundational change | Thay nghĩa hoặc logic tầng 0, áp dụng điều kiện và sổ dẫn chứng của trục tri thức. |
+| Nâng cấp | Upgrade | Cải thiện bộ não có kiểm tra trước và sau; khi đụng tầng 0 (trục), áp dụng nghĩa cụ thể trong trục tri thức. |
+| Đổi gốc | Foundational change | Thay nghĩa hoặc logic tầng 0 (trục), áp dụng điều kiện và sổ dẫn chứng của trục tri thức. |
 | Bài kiểm | Evaluation | Tập câu hỏi hoặc trường hợp thực hành để đánh giá theo tiêu chí định trước. |
 | Câu kiểm | Test item | Một tình huống hoặc điều kiện cụ thể trong bài kiểm. |
 | Trường hợp thử | Test case | Đầu vào, nhiệm vụ, kết quả mong đợi và cách chấm cho một phép thử. |
@@ -525,5 +525,5 @@ Nguồn áp dụng: [Bản đồ sản xuất video](../maps/video-production.md
 
 1. Khi dùng một từ ảnh hưởng tới quyết định, bước làm hoặc phép kiểm, tra định nghĩa theo phạm vi. Dùng tên tiếng Việt ưu tiên. Thêm tiếng Anh ở lần xuất hiện đầu nếu cần phân biệt nghĩa hoặc đối chiếu nguồn.
 2. Khi học từ nguồn mới, lưu cách gọi gốc, định nghĩa của nguồn, phạm vi và bằng chứng. Nếu nghĩa trùng, quy về tên ưu tiên khi viết phần tổng hợp. Nếu nghĩa khác, ghi rõ đó là nghĩa của nguồn hoặc của lĩnh vực chuyên biệt. Giữ nguyên từ trong lời trích.
-3. Nếu chưa có khái niệm tương ứng, ghi đề xuất kèm ví dụ, cách phân biệt và nguồn. Xem xét theo [trục tri thức](knowledge-axis.md) trước khi dùng làm chuẩn chung. Nếu nghĩa mới làm đổi quyết định, tiêu chuẩn đầu ra hoặc logic tầng 0, ghi ảnh hưởng và xử lý theo điều kiện thăng cấp hoặc đổi gốc.
+3. Nếu chưa có khái niệm tương ứng, ghi đề xuất kèm ví dụ, cách phân biệt và nguồn. Xem xét theo [trục tri thức](knowledge-axis.md) trước khi dùng làm chuẩn chung. Nếu nghĩa mới làm đổi quyết định, tiêu chuẩn đầu ra hoặc logic tầng 0 (trục), ghi ảnh hưởng và xử lý theo điều kiện thăng cấp hoặc đổi gốc.
 4. Khi chuẩn hóa tài liệu hiện hành, xét theo câu và chức năng. Giữ định danh kỹ thuật, đường dẫn, lời trích và tên riêng theo quy ước. Ví dụ, tài liệu “Chuẩn mực làm việc” có nội dung về cách ứng xử và thói quen, có thể chứa liên kết đến tiêu chuẩn chất lượng cụ thể. Dùng “tiêu chuẩn” khi nói về yêu cầu phải kiểm tra và “chuẩn mực” khi nói về hành vi được mong đợi.

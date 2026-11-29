@@ -188,7 +188,7 @@ def main():
         for f in nhom[g]:
             rel = os.path.relpath(f, os.path.dirname(chi_muc) or ".")
             t = tang_cua(goc, f)
-            dong.append(f"- [{f}]({rel}) — " + (f"tầng {t} · " if t is not None else "") + f"{desc[f][0]} · ←{len(toi[f])}")
+            dong.append(f"- [{f}]({rel}) — " + (f"tầng {t} ({ {0: 'trục', 1: 'nguyên lý', 2: 'quy trình', 3: 'dữ liệu'}.get(int(t), '')}) · " if t is not None else "") + f"{desc[f][0]} · ←{len(toi[f])}")
         dong.append("")
     noi_dung = "\n".join(dong)
     p = os.path.join(goc, chi_muc)

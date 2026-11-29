@@ -5,28 +5,28 @@ description: Tự học và cải tiến liên tục bộ skill của David (h�
 
 # Tự học, cải tiến skill
 
-Đọc trước: `knowledge-base/knowledge-axis.md` (trục: bốn tầng, luật thăng cấp, ba vòng học, bốn thước đo — skill này là vòng "mỗi tuần" và "Nâng cấp") · `skills/working-standards.md`. Luật nền: `AGENTS.md` luật 2 (đã có quy trình thì tự động hoàn toàn; skill này là quy trình nên tự chạy trọn, cần đổi thì sửa chính skill).
+Đọc trước: `knowledge-base/knowledge-axis.md` (trục: bốn tầng, luật thăng cấp, ba vòng học, bốn thước đo — skill này là vòng "mỗi tuần" và "Nâng cấp") · `skills/working-standards.md`. Luật nền: `AGENTS.md` luật bốn bước làm việc (đã có quy trình thì tự động hoàn toàn; skill này là quy trình nên tự chạy trọn, cần đổi thì sửa chính skill).
 
 **Mục tiêu:** mỗi tuần bộ skill làm ra kết quả tốt hơn tuần trước (đo bằng số liệu kênh và số lần David phải sửa), tốn ít token nhất.
 Học càng nhiều thì bộ não càng lớn, và lớn là đúng hướng; việc của skill này là giữ cho bộ não **càng lớn càng dễ hiểu, càng làm đúng**.
 
-Ba vòng học (mỗi việc · mỗi tuần · Nâng cấp) và luật thăng cấp giữa các tầng được nêu ở trục mục 4–5. Skill này làm vòng tuần (Việc 1–3) và Nâng cấp (Việc 4).
+Ba vòng học (mỗi việc · mỗi tuần · Nâng cấp) và luật thăng cấp giữa các tầng được nêu ở trục mục 4–5. Skill này làm vòng tuần (Việc 1 (nhìn lại tuần)–3) và Nâng cấp (Việc 4 (nâng cấp bộ não)).
 
 ## Tự sửa theo quy trình, báo sau
 
 Phần phân tích (đếm skill, đọc tín hiệu, so số liệu) và **phần sửa** đều tự chạy, không hỏi. Claude sửa liền một mạch theo "Cách sửa" dưới,
-ghi nhật ký thay đổi, push, rồi báo David một dòng cho mỗi thay đổi kèm lý do có số liệu (`working-standards.md` mục 2). Thăng cấp tầng 1, cập nhật dần tầng 0 cũng tự chạy theo luật của trục; chỉ chờ David duyệt khi sửa thông tin về David (mục dưới).
+ghi nhật ký thay đổi, push, rồi báo David một dòng cho mỗi thay đổi kèm lý do có số liệu (`working-standards.md` mục 2). Thăng cấp tầng 1 (nguyên lý), cập nhật dần tầng 0 (trục) cũng tự chạy theo luật của trục; chỉ chờ David duyệt khi sửa thông tin về David (mục dưới).
 - **Phạm vi Claude tự sửa:** mọi `SKILL.md`, khối, script, `references/`; giọng văn (`skills/video-production/brand-profiles/david-brand-voice.md`);
   luật kênh (`skills/video-production/brand-profiles/channel.json`: lịch đăng, dẫn dắt, từ khoá bình luận, cách đo); hiệu ứng, motion graphics.
-- **Trình David chờ "duyệt" trước khi sửa (Đ3, thông tin về David):** `knowledge-base/david.md`, `knowledge-base/personal-profile.md`, ghi nhớ David đã chốt; **màu chủ đạo** và **chữ ký
+- **Trình David chờ "duyệt" trước khi sửa (điểm duyệt thông tin về David, thông tin về David):** `knowledge-base/david.md`, `knowledge-base/personal-profile.md`, ghi nhớ David đã chốt; **màu chủ đạo** và **chữ ký
   nhận diện**; mọi thao tác trên mạng xã hội của David.
 - **Không bao giờ vi phạm:** chữ trên video là nguyên văn lời David (phụ đề, mô tả, motion graphics); quyền riêng tư (mật khẩu, OTP, token).
 
 ## Cách sửa một skill (mọi việc dưới đây dùng chung)
-1. Tìm **đúng một nguồn duy nhất** của luật (mỗi luật một chỗ, `working-standards.md`); sửa trực tiếp vào câu cũ, không chồng thêm lớp mới; góp ý của David làm khác quy trình hiện hành thì qua Đ4 (hỏi xác nhận hai lần) trước khi sửa.
+1. Tìm **đúng một nguồn duy nhất** của luật (mỗi luật một chỗ, `working-standards.md`); sửa trực tiếp vào câu cũ, không chồng thêm lớp mới; góp ý của David làm khác quy trình hiện hành thì qua điểm xác nhận hai lần khi yêu cầu khác quy trình (hỏi xác nhận hai lần) trước khi sửa.
 2. Ghi nhật ký thay đổi của skill đó (`references/changelog.md`, chưa có thì tạo): ngày · sửa gì · **vì sao** (tín hiệu nào, hoặc hình mẫu và số liệu nào).
 3. Push lên GitHub (`bash automation/sync.sh --push`). Báo David **một dòng cho mỗi thay đổi**: `Đã sửa <skill>: <điều đổi> (vì <bằng chứng>).`
-4. Chạy công cụ đo chồng chéo (`python3 -I skills/restructure/measure-overlap.py`) khi sửa từ 5 chỗ trở lên trong tuần; công cụ báo "NÊN NÂNG CẤP" thì nhắc David một dòng (Việc 4).
+4. Chạy công cụ đo chồng chéo (`python3 -I skills/restructure/measure-overlap.py`) khi sửa từ 5 chỗ trở lên trong tuần; công cụ báo "NÊN NÂNG CẤP" thì nhắc David một dòng (Việc 4 (nâng cấp bộ não)).
 
 ## Việc 1 — Nhìn lại tuần (hệ thống tự động gửi `[TU-HOC]` 07:00 sáng thứ 6 — ngày tổng kết tuần, hoặc khi David yêu cầu)
 Hệ thống tự động đã ghi sẵn tín hiệu cuối mỗi phiên Claude (hook `automation/continuous-learning/record-signals.py` ghi vào `~/.claude/continuous-learning/signals.jsonl`), không tốn token. **Trước khi gom, chạy `python3 -I automation/continuous-learning/other-ai-signals.py`** để thêm tín hiệu từ phiên Codex (khoá `"ai"`): bộ não học từ mọi AI David dùng, không chỉ Claude.
@@ -34,19 +34,19 @@ Hệ thống tự động đã ghi sẵn tín hiệu cuối mỗi phiên Claude 
 2. Đọc các dòng 7 ngày qua trong `signals.jsonl` (chỉ trường `david_sua`, `skill`, `loi_cong_cu`). Gom **điều lặp ít nhất 2 lần**: cùng một
    lỗi, cùng một câu David phải nhắc, cùng một việc David làm thủ công. Cần thêm ngữ cảnh thì chạy `python3 -I automation/find-session.py "<từ khoá>"`,
    không mở cả phiên.
-3. Mỗi điều lặp thành một chỗ sửa (Claude tự sửa theo "Cách sửa") **và một câu kiểm** vào bộ kiểm của bộ đó (trục mục 4), để bản sau không lặp lại. Việc làm thủ công lặp ít nhất 3 lần thì viết thành script hoặc bước trong skill (Việc 3).
+3. Mỗi điều lặp thành một chỗ sửa (Claude tự sửa theo "Cách sửa") **và một câu kiểm** vào bộ kiểm của bộ đó (trục mục 4), để bản sau không lặp lại. Việc làm thủ công lặp ít nhất 3 lần thì viết thành script hoặc bước trong skill (Việc 3 (học thành skill)).
 4. **Giọng văn:** đọc lời David trong tuần (tin nhắn, lời nói trong video đã duyệt). Thấy cách nói mới, từ hay dùng, từ David sửa
    lại thì cập nhật `david-brand-voice.md` (ví dụ nguyên văn ngắn kèm ngày).
 5. **Dọn:** skill 30 ngày không dùng thì đề xuất gộp hoặc chuyển vào `archive/` (không xoá). Ghi nhớ trùng hoặc quá dài trong `knowledge-base/memory/` thì
    gộp lại phần chữ (giữ nguyên ý David đã chốt), cập nhật `MEMORY.md`.
 6. Ghi phiếu tuần `projects/continuous-learning/<YYYY-MM-DD>.md` (không chép nguyên nội dung trò chuyện thô): điều lặp · đã sửa gì · số liệu kênh tuần · việc tuần sau.
-   Sửa xong thì ghi "đã sửa gì" vào phiếu, báo `📈 Tự học tuần: …`; điều cần David duyệt (Đ3) ghi riêng một mục.
+   Sửa xong thì ghi "đã sửa gì" vào phiếu, báo `📈 Tự học tuần: …`; điều cần David duyệt (điểm duyệt thông tin về David) ghi riêng một mục.
 
 ## Việc 2 — Học từ hình mẫu có số liệu
 1. **Số liệu của David trước:** đọc số liệu kênh (bước đo của `multichannel-distribution`, `channel.json` mục đo). Xác định video nào tốt nhất và kém nhất tuần, chúng khác nhau ở đâu.
 2. **Hình mẫu:** tra bản đồ `knowledge-base/role-models/` trước; chọn ít nhất 5 kênh (việc lớn thì 10 kênh) cùng thể loại, cùng ngôn ngữ hoặc
    cùng nhóm người xem mục tiêu, đang có số liệu tốt nhất **có thể kiểm chứng** (lượt xem trên số người theo dõi, lượt xem trung bình 10 video gần nhất,
-   tương tác). Ghi nguồn, số liệu và ngày đo vào bảng mục nhỏ của bản đồ và một mục nhật ký (quy trình lá A8).
+   tương tác). Ghi nguồn, số liệu và ngày đo vào bảng mục nhỏ của bản đồ và một mục nhật ký (quy trình nghiên cứu hình mẫu, mã A8).
 3. Học **yếu tố tạo ra số liệu** (mở đầu 3 giây, nhịp, độ dài, tiêu đề, bìa, lịch đăng, câu kêu gọi hành động), không chép nội dung. Video mẫu cụ thể
    thì dùng `analyze-reference-video`.
 4. Đưa vào skill hoặc `channel.json` theo "Cách sửa"; ghi giả thuyết đo lại: "đổi X, kỳ vọng Y tăng; đo lại sau N video". Tuần sau đo lại:
@@ -90,13 +90,13 @@ sau vài video: ra bản khi thước đo 2–5 đạt, ghi giả thuyết cho t
 
 ## Tiết kiệm token
 - Script làm phần đếm và tìm; Claude chỉ đọc kết quả rút gọn. Không đọc cả nhật ký phiên.
-- Một lượt nhìn lại mỗi tuần; Việc 2 chỉ chạy khi có số liệu mới (ít nhất 3 video từ lần học trước) hoặc khi David yêu cầu.
+- Một lượt nhìn lại mỗi tuần; Việc 2 (học từ hình mẫu) chỉ chạy khi có số liệu mới (ít nhất 3 video từ lần học trước) hoặc khi David yêu cầu.
 - Việc tốn nhiều tài nguyên chạy trong phiên Claude Code riêng (bot giao qua `assign-task.sh`), không chạy trong bot Telegram.
 
 ## Xong khi
 - **Việc 1 (nhìn lại tuần):** đã sửa xong mọi điều lặp (hoặc báo "tuần này không có gì cần sửa" kèm số tín hiệu đã đọc); phần sửa nằm ở
   đúng một nguồn duy nhất, có dòng nhật ký thay đổi, đã push lên GitHub, đã báo David một dòng cho mỗi thay đổi.
 - **Việc 2 (học hình mẫu):** phiếu học có số liệu đo kèm ngày đo, mỗi cách học có dấu hiệu nhận biết và nguồn; phần đưa vào skill có code hoặc luật thật, đã báo David.
-- **Việc 3 (học thành skill):** cách làm trở thành một lá trong cây quy trình `process-tree.md` (file quy trình đủ khung, script trong repo), chạy thử
+- **Việc 3 (học thành skill):** cách làm trở thành một quy trình trong cây quy trình `process-tree.md` (file quy trình đủ khung, script trong repo), chạy thử
   một lần ra đúng kết quả.
 - **Việc 4 (nâng cấp):** thước đo sau tốt hơn hoặc bằng trước ở thước đo 2–5, `measure-overlap.py` dưới ngưỡng, có mốc `upgrades-<n>`.

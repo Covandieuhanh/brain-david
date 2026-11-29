@@ -1,8 +1,8 @@
 ---
-description: "Quy trình lá B15: dựng bản xem đủ kho hiệu ứng — mỗi hiệu ứng trong bộ não ghép với một đoạn nội dung phù hợp trong các video gốc của David."
+description: "Quy trình dựng bản xem kho hiệu ứng (mã B15): dựng bản xem đủ kho hiệu ứng — mỗi hiệu ứng trong bộ não ghép với một đoạn nội dung phù hợp trong các video gốc của David."
 ---
 
-# Bản xem đủ kho hiệu ứng từ video gốc (cây quy trình lá B15)
+# Bản xem đủ kho hiệu ứng từ video gốc (cây quy trình dựng bản xem kho hiệu ứng (mã B15))
 
 **Khi nào dùng:** David muốn "thấy được hết mọi hiệu ứng đang có trong bộ não", "lấy từ các video gốc từng đoạn phù hợp với từng hiệu ứng",
 "kiểm kho hiệu ứng đã học đúng chưa". Đây là trường hợp riêng của [tái dựng theo đúng video mẫu](README.md#4a-tái-dựng-theo-đúng-video-mẫu).
@@ -14,7 +14,7 @@ David được phép dùng (trên máy và Drive `mac-backup/video/<tập>/1-sou
 
 1. **Kiểm kê kho:** chỉ tính hiệu ứng có hình mẫu (bỏ các loại trong `archived-effects.json`, David 28/11/2026). Liệt kê mọi kiểu có code (`bocuc` các `kieu`, `diagram`/`illus` các `mode`, `nhan`, `phong`, `custom/` mọi cảnh trong
    `entry.js`) và mọi cách "chưa code" ở `layout.md`. Mỗi kiểu ghi dấu hiệu bắt buộc lấy từ bảng 4c.
-2. **Gom nguồn:** chép video gốc về `~/Movies/episode-effect-library-<ngày>/1-source/` (lá B2). Ưu tiên video David nói một mình, có liệt kê, con số,
+2. **Gom nguồn:** chép video gốc về `~/Movies/episode-effect-library-<ngày>/1-source/` (quy trình nhận liên kết hoặc tệp, mã B2). Ưu tiên video David nói một mình, có liệt kê, con số,
    so sánh, quy trình. Ổ Drive chưa tải tệp về thì đọc bằng `cat <tệp> > <đích>` có thử lại (lệnh `cp` dễ hết thời gian chờ với tệp lớn).
 3. **Chép lời** từng nguồn chưa có lời: `zsh $SKILL/scripts/analyze-video.sh <video> ~/Movies/episode-effect-library-<ngày>/speech/<tên>`.
 4. **Nội dung chọn hiệu ứng, không phải hiệu ứng đi tìm đoạn** (David 28/11/2026: điều quan trọng nhất là nhận diện được nội dung này nên dùng
@@ -47,16 +47,16 @@ David được phép dùng (trên máy và Drive `mac-backup/video/<tập>/1-sou
    Đây là bản nội bộ để David xem, không đăng; lưu trên máy và Drive `deliverables/episode-effect-library-<ngày>/`.
 
 ## Điểm duyệt
-Không có Đ1 (đã có lá). Đ3 khi một hiệu ứng mới đụng màu chủ đạo hay chữ ký nhận diện của kênh (bản tái dựng giữ màu mẫu, không đổi nhận diện kênh).
+Không có điểm duyệt kế hoạch bốn phần (đã có quy trình). điểm duyệt thông tin về David khi một hiệu ứng mới đụng màu chủ đạo hay chữ ký nhận diện của kênh (bản tái dựng giữ màu mẫu, không đổi nhận diện kênh).
 
 ## Xong khi
 - Mọi kiểu có mẫu trong kho có một cảnh trong bản xem, hoặc có dòng "chưa có cảnh đủ điều kiện" / "chưa đo mẫu" kèm lý do; không cảnh nào dùng hiệu ứng lưu trữ.
 - Mỗi cảnh có dòng cái khó → nguyên lý → hiệu ứng; đọc lại thấy hiệu ứng sinh ra từ ý, không phải ngược lại. Đoạn dùng lại có lý do hợp riêng cho từng hiệu ứng.
 - `timestamp-table.md` ghi đủ mốc, đã xem đủ đầu / giữa / cuối từng cảnh mới ở kích thước phát hành, không che mặt, chữ đúng nguyên văn.
-- Code mới, script, lá này nằm trong repo và đã đẩy GitHub.
+- Code mới, script, quy trình này nằm trong repo và đã đẩy GitHub.
 
 ## Kiểm gì
-- Chữ trên hình là nguyên văn lời người nói (luật 3); lời chép sai thì sửa theo tiếng, không đoán.
+- Chữ trên hình là nguyên văn lời người nói (luật video đúng nguyên văn lời David); lời chép sai thì sửa theo tiếng, không đoán.
 - Đoạn có người khác hiện hình chỉ dùng nội bộ; không đưa vào bài đăng.
 
 ## Lỗi hay gặp

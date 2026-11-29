@@ -1,18 +1,18 @@
 ---
-description: "Quy trình vận hành chung (tầng 2, cách làm từng bước cho mọi skill), cùng số mục với chuẩn mực làm việc: đầu việc, mẫu bốn phần (việc chưa có quy trình) và câu báo, trong lúc làm (lệnh theo lô, tệp lệnh trên Windows, agent phụ, bước nhẹ), cuối việc (soát, ghi sổ, báo cáo, Telegram, dọn thiết bị, đẩy GitHub), giữ phiên gọn."
+description: "Quy trình vận hành chung (tầng 2 (quy trình), cách làm từng bước cho mọi skill), cùng số mục với chuẩn mực làm việc: đầu việc, mẫu bốn phần (việc chưa có quy trình) và câu báo, trong lúc làm (lệnh theo lô, tệp lệnh trên Windows, agent phụ, bước nhẹ), cuối việc (soát, ghi sổ, báo cáo, Telegram, dọn thiết bị, đẩy GitHub), giữ phiên gọn."
 ---
 
 # Quy trình vận hành chung (cách làm từng bước)
 
-Nguyên lý ở [working-standards.md](working-standards.md), cùng số mục. File này là tầng 2: đổi theo góp ý có dẫn chứng; mỗi bước có lệnh hoặc mẫu cụ thể. Phần ghi "Mac chính" là của bộ tự động hoá chỉ chạy trên Mac chính (`automation/mac-only-list.txt`); máy khác bỏ qua.
+Nguyên lý ở [working-standards.md](working-standards.md), cùng số mục. File này là tầng 2 (quy trình): đổi theo góp ý có dẫn chứng; mỗi bước có lệnh hoặc mẫu cụ thể. Phần ghi "Mac chính" là của bộ tự động hoá chỉ chạy trên Mac chính (`automation/mac-only-list.txt`); máy khác bỏ qua.
 
 ## 1. Đầu việc
 
 Khi thuật ngữ ảnh hưởng tới yêu cầu, quyết định hay tiêu chí nghiệm thu, đối chiếu [hệ thuật ngữ](../knowledge-base/glossary.md) ngay khi đọc yêu cầu và dùng cùng nghĩa trong báo cáo bàn giao.
 1. Với nhiệm vụ cần đầu ra, xác định mục tiêu trước rồi bóc tách công việc. Ghi một dòng **Mục tiêu** và hai tới bốn dòng **Xong khi** (tiêu chí hoàn thành) ngay tin nhắn đầu; skill đã có "Xong khi" thì lấy từ đó. Nêu rõ đầu ra bắt buộc, cách kiểm và quyết định AI được tự chọn nếu có.
-2. Tra cây quy trình `process-tree.md`: gốc, rồi lá đúng việc, rồi file quy trình của lá, rồi chỉ những khối và hồ sơ mà bước đang làm cần.
+2. Tra cây quy trình `process-tree.md`: gốc, rồi quy trình đúng việc, rồi file quy trình của quy trình, rồi chỉ những khối và hồ sơ mà bước đang làm cần.
 3. Việc có tài nguyên: tra sổ danh mục `~/Movies/_content-catalog/content-catalog.md` (trong repo: `projects/content-catalog.md`) trước tiên.
-4. Tra hình mẫu: mở `knowledge-base/role-models/README.md`, tìm mục nhỏ của việc; chưa đủ hình mẫu thì nghiên cứu theo lá A8.
+4. Tra hình mẫu: mở `knowledge-base/role-models/README.md`, tìm mục nhỏ của việc; chưa đủ hình mẫu thì nghiên cứu theo quy trình nghiên cứu hình mẫu (mã A8).
 5. Không đọc cả repo; không đọc `references/`, nhật ký thay đổi, `learn-from-*` trừ khi cân nhắc đổi luật hoặc gỡ lỗi. `common-errors.md` của skill đọc một lần ở đầu phiên. File dài: tìm bằng `grep` rồi đọc đúng đoạn; đã đọc trong phiên thì không đọc lại.
 
 ### Tiếp quản công việc đang dở
@@ -24,8 +24,8 @@ Khi thuật ngữ ảnh hưởng tới yêu cầu, quyết định hay tiêu ch�
 ## 2. Bốn phần và câu báo
 
 Trao đổi để làm rõ thông tin được trình bày tự nhiên. Khi nhiệm vụ lớn có việc nhỏ, ghi mục tiêu và tiêu chí nghiệm thu của việc nhỏ tại đúng bước Thực thi của việc lớn.
-- **Bốn phần** (khi David yêu cầu bản kế hoạch hoặc khi cần duyệt Đ1, theo [luật 2](../AGENTS.md#sáu-luật-không-được-phá)): Mục tiêu (kết quả, đo bằng gì) · Kế hoạch (làm gì, ở đâu, chọn gì vì sao) · Quy trình (từng bước) · Thực thi (danh sách kiểm nhỏ nhất, có mốc làm ngay). Kèm các điểm cần chốt, mỗi điểm có đề xuất đứng đầu. Trước khi gửi bản kế hoạch, rà đủ bốn đề mục theo thứ tự, tiêu chí nghiệm thu và trạng thái thực thi. Sửa phần nào thì trình lại phần đó.
-- **Phiên giao qua Telegram** (Mac chính): việc đã có quy trình thì làm trọn rồi báo `report.sh "#N ✅ …"`; việc chưa có quy trình thì gửi bốn phần bằng `report.sh "#N ❓ Chờ anh duyệt 4 phần: …"`.
+- **Bốn phần** (khi David yêu cầu bản kế hoạch hoặc khi cần duyệt điểm duyệt kế hoạch bốn phần, theo [luật bốn bước làm việc](../AGENTS.md#sáu-luật-không-được-phá)): Mục tiêu (kết quả, đo bằng gì) · Kế hoạch (làm gì, ở đâu, chọn gì vì sao) · Quy trình (từng bước) · Thực thi (danh sách kiểm nhỏ nhất, có mốc làm ngay). Kèm các điểm cần chốt, mỗi điểm có đề xuất đứng đầu. Trước khi gửi bản kế hoạch, rà đủ bốn đề mục theo thứ tự, tiêu chí nghiệm thu và trạng thái thực thi. Sửa phần nào thì trình lại phần đó.
+- **Phiên giao qua Telegram** (Mac chính): việc đã có quy trình thì làm trọn rồi báo `report.sh "#N ✅ …"`; việc chưa có quy trình thì gửi bốn phần bằng `report.sh "#N ❓ Chờ anh duyệt bốn phần: …"`.
 - **Lịch tự chạy đã duyệt** (Mac chính, `automation/schedule/run-schedule-table.md`, `[TU-HOC]`): chạy theo lời giao đã duyệt, không trình lại mỗi lần.
 - **Phiên tự chạy nhìn thấy được** (Mac chính): lịch và việc giao qua Telegram mở thành phiên hiện trong ứng dụng Claude (Remote Control); cách làm: `automation/schedule/run-schedule-table.md`, `automation/notebook-bot/README.md`.
 - **Tự học của skill:** skill, giọng văn, luật kênh tự học theo hình mẫu có số liệu (`skills/continuous-learning/SKILL.md`); phân tích và sửa đều tự chạy trong buổi nhìn lại tuần, báo David sau.
@@ -50,12 +50,12 @@ Trao đổi để làm rõ thông tin được trình bày tự nhiên. Khi nhi�
 - **Việc thử của AI** đặt tên riêng (`thu-…`) và chỉ thao tác trên việc đó; trước khi tắt hay chạy lại thứ dùng chung (render, tiến trình nền), kiểm có việc của David hoặc phiên khác đang chạy không, có thì hỏi trước.
 - **Không dùng mod giao diện:** không cài mod, plugin vẽ bảng hay thanh tiến độ, dòng trên ô nhập; chỉ giữ plugin Telegram; muốn mod mới thì hỏi David trước.
 - **Sửa thứ dùng chung** (script lịch, bot, hook): báo trước một dòng, giữ bản cũ chạy được tới khi bản mới đã thử.
-- Không đăng bài (chỉ chuẩn bị gói đăng, David tự đăng); gửi tin, xoá ngoài quy trình dọn, mật khẩu: `AGENTS.md` quy tắc 4.
+- Không đăng bài (chỉ chuẩn bị gói đăng, David tự đăng); gửi tin, xoá ngoài quy trình dọn, mật khẩu: `AGENTS.md` luật không tự động vào mạng xã hội và quyền riêng tư.
 
 ## 4. Cuối việc
 1. **Soát:** đối chiếu "Xong khi"; chạy `bash automation/post-task-review.sh` (liên kết, cây quy trình, cổng gốc, quét bí mật, ngôn từ, chồng chéo, bài kiểm, cú pháp mã); đổi tên, đổi cấu trúc, đổi luồng thì chạy thử trọn một quy trình thật (video: `automation/other-devices/check-device.sh`); việc sửa hàng loạt thì đề nghị một AI chưa tham gia soát diff (David cho phép agent phụ, mục 3).
 2. **Người khác làm lại được từ GitHub:** quét thư mục tạm của phiên và bộ nhớ riêng của AI; script, mẫu, cách làm, luật vừa dùng ra kết quả mà repo chưa có thì đưa vào đúng skill (file và một dòng chỉ đường trong SKILL.md hoặc khối), thay phần ghi cứng của một máy bằng phần tự nhận máy. Tự hỏi: "một phiên mới chỉ đọc repo có làm ra đúng kết quả này không?"
-3. **Ghi sổ:** góp ý của David sửa vào đúng nguồn duy nhất và một dòng nhật ký thay đổi của skill; lỗi David phải sửa thì thêm một câu kiểm (`knowledge-base/quiz/questions.json` hoặc bộ kiểm video); lời David mới vào sổ (tầng 3) và cách làm (tầng 2); file tầng 0 thay đổi thì ghi `knowledge-base/root-evidence-log.md`. Chỉ luật dùng chung cho nhiều skill mới vào `knowledge-base/memory/`; có ghi nhớ gần giống thì sửa ghi nhớ đó, không tạo cái mới. `knowledge-base/david.md` chỉ ghi điều cố định đã chốt; ý tưởng, góp ý đang cân nhắc ghi `projects/idea-list.md` (hoặc file `projects/` phù hợp), David chốt rồi mới đưa vào `david.md` (Đ3).
+3. **Ghi sổ:** góp ý của David sửa vào đúng nguồn duy nhất và một dòng nhật ký thay đổi của skill; lỗi David phải sửa thì thêm một câu kiểm (`knowledge-base/quiz/questions.json` hoặc bộ kiểm video); lời David mới vào sổ (tầng 3 (dữ liệu)) và cách làm (tầng 2 (quy trình)); file tầng 0 (trục) thay đổi thì ghi `knowledge-base/root-evidence-log.md`. Chỉ luật dùng chung cho nhiều skill mới vào `knowledge-base/memory/`; có ghi nhớ gần giống thì sửa ghi nhớ đó, không tạo cái mới. `knowledge-base/david.md` chỉ ghi điều cố định đã chốt; ý tưởng, góp ý đang cân nhắc ghi `projects/idea-list.md` (hoặc file `projects/` phù hợp), David chốt rồi mới đưa vào `david.md` (điểm duyệt thông tin về David).
 4. **Đo chồng chéo** sau mỗi việc có sửa bản luật: `python3 -I skills/restructure/measure-overlap.py`; báo "NÊN NÂNG CẤP" thì nhắc David một dòng; David đồng ý thì nâng cấp cả bộ não một đợt (`continuous-learning` Việc 4).
 5. **Cập nhật file theo dõi:** `status-report.md` (chỉ việc còn sống), file `projects/` liên quan, bản đồ nội dung `maps/` khi có file mới; kiến thức đáng giữ vào `knowledge-base/knowledge/`, nối tới ý tưởng, dự án, skill liên quan.
 6. **Báo cáo ngắn, tiếng Việt:** đã làm gì · đã kiểm gì · chưa kiểm gì · điều cần David xác nhận · hai tới ba dòng so với hình mẫu (giống ở đâu, khác ở đâu, nên chỉnh gì). Học thêm được gì về hình mẫu hay về David thì ghi bản đồ hình mẫu và nhật ký của nó.

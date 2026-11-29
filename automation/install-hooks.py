@@ -1,6 +1,6 @@
 """Ghi hook vào ~/.claude/settings.json để đồng bộ 2 chiều bộ não với GitHub:
 - SessionStart: kéo bản mới từ GitHub về (sync.sh --pull), rồi đưa bảng chỉ đường bộ não vào phiên (load-brain.sh)
-- UserPromptSubmit: nhắc luật phiếu việc và phiếu đang mở (automation/work-ticket/ticket-reminder.py, lá A10)
+- UserPromptSubmit: nhắc luật phiếu việc và phiếu đang mở (automation/work-ticket/ticket-reminder.py, quy trình phiếu việc (mã A10))
 - SessionEnd: đẩy thay đổi lên (sync-hook.sh, chạy nền)
 - PostToolUse + Stop: hộp thư phiên, lời David qua Telegram vào đúng phiên (automation/notebook-bot/session-inbox.py)
 - PreToolUse: cổng duyệt việc rủi ro cho phiên việc toàn quyền (automation/notebook-bot/approval-gate.py)
@@ -20,7 +20,7 @@ can = {
     "SessionEnd": (f'bash "{repo}/automation/sync-hook.sh"', '/automation/sync-hook.sh"'),
     # Mọi phiên mới: bảng chỉ đường bộ não + trạng thái việc (David 28/11/2026), sau khi đã kéo bản mới về
     "SessionStart#load-brain": (f'bash "{repo}/automation/load-brain.sh"', '/automation/load-brain.sh"'),
-    # Đầu mỗi lượt: luật phiếu việc + phiếu đang mở chưa đạt (lá A10; cùng hook với Codex)
+    # Đầu mỗi lượt: luật phiếu việc + phiếu đang mở chưa đạt (quy trình phiếu việc, mã A10; cùng hook với Codex)
     "UserPromptSubmit#ticket-reminder": (f'python3 -I "{repo}/automation/work-ticket/ticket-reminder.py"', '/automation/work-ticket/ticket-reminder.py"'),
 }
 # Máy chỉ dựng video (--video-only: Windows/WSL2, Mac khác; David 20/11/2026): chỉ đồng bộ + tự học, bỏ hook Telegram

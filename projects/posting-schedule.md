@@ -21,7 +21,7 @@ Không tuần nào trống: **4 bài viết kèm ảnh/tuần** (Chủ nhật ·
 | Đóng gói tuần | skill `productize` | đếm người bình luận kể chuyện, nhắn tin riêng; ghi lại câu chuyện nào thu hút được người kể |
 
 **Chọn bài cho từng ô:**
-- **Video:** không chiếm ô. Video David đã duyệt mà chưa đăng lên Facebook cá nhân được đặt ở `post/ready-video/<tên>/post.md` (chữ nguyên văn lời David, luật 3; dòng `Tệp:` trỏ tới video), hiển thị ở mục Video sẵn cuối trang; sau khi đăng và bấm Đã đăng thì video được ẩn.
+- **Video:** không chiếm ô. Video David đã duyệt mà chưa đăng lên Facebook cá nhân được đặt ở `post/ready-video/<tên>/post.md` (chữ nguyên văn lời David, luật video đúng nguyên văn lời David; dòng `Tệp:` trỏ tới video), hiển thị ở mục Video sẵn cuối trang; sau khi đăng và bấm Đã đăng thì video được ẩn.
 - **Mọi ô (Chủ nhật, thứ 3, thứ 5, thứ 6) là bài viết kèm ảnh:** Claude soạn mới từ lời David trong tuần qua (`~/Documents/2-personal/notebook-bot/data-store/`, sổ nhớ) đúng trụ của ngày; nếu chưa đủ dữ liệu đầu vào thì dùng bài nền từ kho.
 - **Kho bài nền:** luôn có **8 bài đã soạn**, đủ 5 kiểu (hồ sơ mục 4); lấy ra bao nhiêu bài thì soạn bổ sung bấy nhiêu bài. Bài nền đã dùng được chuyển sang thư mục ngày đăng.
 - **Ảnh:** theo hồ sơ mục 5 (ưu tiên ảnh của David, dùng ChatGPT trên Chrome khi không có ảnh nào).

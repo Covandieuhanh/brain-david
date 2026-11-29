@@ -12,4 +12,4 @@ description: "Nghiên cứu CCL (david.md mục 6): tài liệu chuẩn của Ce
 - Tài liệu cũ "Gốc CCL – Bộ khung dẫn mình, dẫn người" được giữ nguyên, không dùng làm tài liệu chính.
 - Bản tổng hợp của GPT và Perplexity đã được đối chiếu; bản Gemini không được dùng.
 - Sách CCL Press David sẽ tự mua: *Be the Boss Everyone Wants to Work For*, *Feedback That Works*, *Active Listening*, *Delegating Effectively*, *Better Conversations Every Day*, *Learning Agility*.
-- Tài liệu "Lộ trình kiếm tiền – Người lần đầu dẫn người" (4 phần, có checklist) đang tạm gác lại.
+- Tài liệu "Lộ trình kiếm tiền – Người lần đầu dẫn người" (bốn phần, có checklist) đang tạm gác lại.

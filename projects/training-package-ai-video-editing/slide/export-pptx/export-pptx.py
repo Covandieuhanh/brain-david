@@ -6,7 +6,7 @@ from pptx.util import Emu
 png = Path(sys.argv[1]); out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 meta = json.loads((png / "meta.json").read_text())
 
-# Tên tệp máy đọc là tiếng Anh đủ chữ (lá A11); tiêu đề tiếng Việt chỉ nằm trong tệp (core_properties.title)
+# Tên tệp máy đọc là tiếng Anh đủ chữ (quy trình đặt tên và đổi tên, mã A11); tiêu đề tiếng Việt chỉ nằm trong tệp (core_properties.title)
 TEN_TEP = {"1": "lesson-1-system-setup", "2": "lesson-2-assigning-work-correctly-to-ai", "3": "lesson-3-loading-and-understanding-materials",
            "4": "lesson-4-rough-cut-and-cleanup", "5": "lesson-5-captions-and-text", "6": "lesson-6-graphics-illustrations-and-music",
            "7": "lesson-7-export-frames-short-clips-and-covers", "8": "lesson-8-run-end-to-end-and-improve-the-sop"}

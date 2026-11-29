@@ -1,9 +1,9 @@
 {
  "la": "ROOT",
- "ten": "Quy trình gốc bảy bước (việc chưa có danh sách bước riêng, kể cả việc chưa có lá)",
+ "ten": "Quy trình gốc bảy bước (việc chưa có danh sách bước riêng, kể cả việc chưa có quy trình)",
  "quy_trinh": "process-tree.md",
  "skill": ".",
- "nhac": "Việc chưa có lá: bước 3 là điểm duyệt Đ1, dừng chờ David \"duyệt\". Việc đã có lá: bước 3 ghi \"có lá X, tự chạy\".",
+ "nhac": "Việc chưa có quy trình: bước 3 là điểm duyệt điểm duyệt kế hoạch bốn phần, dừng chờ David \"duyệt\". Việc đã có quy trình: bước 3 ghi \"có quy trình X, tự chạy\".",
  "dau_ra": [],
  "buoc": [
   {
@@ -13,11 +13,11 @@
     "{REPO}/process-tree.md",
     "{REPO}/knowledge-base/goals.md"
    ],
-   "ghi": "mục tiêu một dòng · hai tới bốn dòng Xong khi · lá khớp (hoặc chưa có lá)"
+   "ghi": "mục tiêu một dòng · hai tới bốn dòng Xong khi · quy trình khớp (hoặc chưa có quy trình)"
   },
   {
    "id": "study-role-models",
-   "ten": "Đọc trọn file quy trình của lá, tra hình mẫu",
+   "ten": "Đọc trọn file quy trình của quy trình, tra hình mẫu",
    "doc": [
     "{REPO}/skills/working-standards.md",
     "{REPO}/knowledge-base/role-models/README.md"
@@ -26,15 +26,15 @@
   },
   {
    "id": "approval",
-   "ten": "Điểm duyệt Đ1 (chỉ việc chưa có lá): trình bốn phần, chờ \"duyệt\"",
+   "ten": "Điểm duyệt điểm duyệt kế hoạch bốn phần (chỉ việc chưa có quy trình): trình bốn phần, chờ \"duyệt\"",
    "doc": [
     "{REPO}/skills/requirements-gathering/SKILL.md"
    ],
-   "ghi": "\"David đã duyệt: <nguyên văn>\" hoặc \"có lá <mã>, tự chạy\""
+   "ghi": "\"David đã duyệt: <nguyên văn>\" hoặc \"có quy trình <mã>, tự chạy\""
   },
   {
    "id": "execute",
-   "ten": "Làm đúng từng bước của lá theo thứ tự, không thêm, không bớt",
+   "ten": "Làm đúng từng bước của quy trình theo thứ tự, không thêm, không bớt",
    "ghi": "đã làm các bước nào · sửa quy trình chỗ nào (nếu có)"
   },
   {
@@ -50,9 +50,9 @@
   },
   {
    "id": "write-back",
-   "ten": "Ghi lại, viết thành lá nếu là việc mới, đẩy GitHub",
+   "ten": "Ghi lại, viết thành quy trình nếu là việc mới, đẩy GitHub",
    "lenh": "bash {REPO}/automation/sync.sh --push",
-   "ghi": "đã ghi ở đâu · lá mới (nếu có) · kết quả đẩy GitHub"
+   "ghi": "đã ghi ở đâu · quy trình mới (nếu có) · kết quả đẩy GitHub"
   }
  ]
 }

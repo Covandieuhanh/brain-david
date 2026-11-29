@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ĐỀ XUẤT CẮT GIẢM (trục tri thức mục 4 "đi xuống cũng có luật"; continuous-learning Việc 4): liệt kê thứ lâu không dùng để David quyết cất vào lưu trữ.
+"""ĐỀ XUẤT CẮT GIẢM (trục tri thức mục 4 "đi xuống cũng có luật"; continuous-learning Việc 4 (nâng cấp bộ não)): liệt kê thứ lâu không dùng để David quyết cất vào lưu trữ.
 (1) ghi nhớ không file nào trỏ tới (ngoài MEMORY.md, index-catalog.md) và không sửa quá 30 ngày; (2) skill không có tín hiệu dùng 30 ngày (máy này);
 (3) ý tưởng chờ quá 30 ngày chưa chốt. Chỉ đề xuất, không xoá. Dùng: python3 -I automation/continuous-learning/propose-reductions.py [số ngày]"""
 import os, re, sys, glob, json, subprocess, datetime as dt

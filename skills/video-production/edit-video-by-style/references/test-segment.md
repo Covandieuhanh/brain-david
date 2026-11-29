@@ -1,5 +1,5 @@
 ---
-description: "Quy trình lá B5: dựng một đoạn thử ngắn để David xem cách trình bày mới trước khi dựng cả video (không render lại cả video)."
+description: "Quy trình dựng đoạn xem trước (mã B5): dựng một đoạn thử ngắn để David xem cách trình bày mới trước khi dựng cả video (không render lại cả video)."
 ---
 
 # Đoạn thử trước khi dựng cả video (cây quy trình lá B5)

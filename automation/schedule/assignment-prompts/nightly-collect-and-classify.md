@@ -1,6 +1,6 @@
 ---
 name: nightly-collect-and-classify
-description: Gom phần mới ở mọi nguồn của David và phân loại theo ba hướng nghề (skill productize, Việc 1).
+description: Gom phần mới ở mọi nguồn của David và phân loại theo ba hướng nghề (skill productize, Việc 1 (phân loại mỗi đêm)).
 nap-gon: co
 ---
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BỘ KIỂM PHỦ LUẬT (trục tri thức mục 4: lỗi nào cũng thành câu kiểm; mục tiêu mọi luật tầng 1 có câu kiểm).
+"""BỘ KIỂM PHỦ LUẬT (trục tri thức mục 4: lỗi nào cũng thành câu kiểm; mục tiêu mọi luật tầng 1 (nguyên lý) có câu kiểm).
 Đọc các file tầng 0–1 (knowledge-base/layers.json), tách "luật" = dòng có cụm in đậm **…** ở đầu, gom theo mục ##; so với hai bộ đáp án
 (knowledge-base/quiz/answers.json, skills/video-production/layout-design/questions.json): một luật được coi là có câu kiểm khi một đáp án nhắc
 tên file đó và (số mục hoặc ba chữ đầu của luật). In tỉ lệ phủ và luật chưa có câu kiểm. Dùng: python3 -I automation/continuous-learning/check-coverage.py [--all-rules]"""
@@ -26,7 +26,7 @@ for f in files:
         co = co_file and (f'mục {muc}' in dap and f'{ten} mục {muc}' in dap or (len(tu) >= 2 and ' '.join(tu) in dap))
         tong += 1; phu += bool(co)
         if not co: thieu.setdefault(f, []).append(f'mục {muc}: {luat[:70]}')
-print(f'Bộ kiểm phủ luật tầng 0–1: {phu}/{tong} luật có câu kiểm ({100 * phu // max(tong, 1)} %)')
+print(f'Bộ kiểm phủ luật tầng 0 đến tầng 1 (trục, nguyên lý): {phu}/{tong} luật có câu kiểm ({100 * phu // max(tong, 1)} %)')
 for f, ds in thieu.items():
     print(f'  {f}: thiếu {len(ds)}')
     for d in ds[: (len(ds) if HET else 4)]: print('    -', d)

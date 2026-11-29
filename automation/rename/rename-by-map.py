@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ĐỔI TÊN THEO BẢNG TÊN ĐẦY ĐỦ (lá A11): dùng cho thư mục riêng của David, Drive, bộ não công ty, nơi tên do người đặt
+"""ĐỔI TÊN THEO BẢNG TÊN ĐẦY ĐỦ (quy trình đặt tên và đổi tên, mã A11): dùng cho thư mục riêng của David, Drive, bộ não công ty, nơi tên do người đặt
 (có dấu cách, dấu, chữ hoa) nên không tách được thành từng mảnh như rename.py.
   python3 -I automation/rename/rename-by-map.py <bảng.json> <thư mục>… [--content] [--skip <tên>]… [--apply]
 Bảng là JSON {"tên cũ": "tên mới"}, khớp nguyên tên (thư mục) hoặc phần trước đuôi tệp; đuôi tệp giữ nguyên.

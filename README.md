@@ -8,7 +8,7 @@ Một repo công khai duy nhất giữ toàn bộ bộ não: luật, hồ sơ, s
 
 ## Câu mở đầu dán cho AI mới
 
-> Đọc trọn file AGENTS.md trong repo Covandieuhanh/brain-david rồi đọc tiếp theo đúng thứ tự trong đó. Sau khi đọc, tóm tắt tôi là ai, bạn sẽ làm việc với tôi thế nào và việc đang dở là gì. Khi tôi giao việc cần đầu ra, đi theo phiếu việc (mục "Bắt buộc với mọi AI" trong AGENTS.md) từng bước theo thứ tự; không chạy được lệnh thì ghi bảng tiến độ từng bước của lá trong câu trả lời và nói rõ bước nào không làm được. Kiểm tra khả năng thực thi theo hướng dẫn cài đặt trước khi bắt đầu.
+> Đọc trọn file AGENTS.md trong repo Covandieuhanh/brain-david rồi đọc tiếp theo đúng thứ tự trong đó. Sau khi đọc, tóm tắt tôi là ai, bạn sẽ làm việc với tôi thế nào và việc đang dở là gì. Khi tôi giao việc cần đầu ra, đi theo phiếu việc (mục "Bắt buộc với mọi AI" trong AGENTS.md) từng bước theo thứ tự; không chạy được lệnh thì ghi bảng tiến độ từng bước của quy trình trong câu trả lời và nói rõ bước nào không làm được. Kiểm tra khả năng thực thi theo hướng dẫn cài đặt trước khi bắt đầu.
 
 ## Muốn tìm… thì mở…
 

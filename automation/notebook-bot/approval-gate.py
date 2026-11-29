@@ -7,7 +7,7 @@ không trả lời thì chặn, Claude nhận lý do và làm cách khác hoặc
 Hai mức (David chốt 12/11/2026: "đa phần tôi đều đồng ý các đề xuất, không cần hỏi, tôi chỉ quan tâm kết quả"):
 - TỰ CHẠY + GHI SỔ (không hỏi): xoá file, cài/gỡ phần mềm, sửa cấu hình máy hoặc Claude, sudo, thao tác GitHub thường…
   Ghi vào .status/self-approve.log; phiên kể lại trong tin báo cáo cuối việc.
-- VẪN HỎI (chỉ những việc không lấy lại được hoặc đụng luật 4 AGENTS.md): đăng/gửi ra ngoài (mạng xã hội, tin nhắn,
+- VẪN HỎI (chỉ những việc không lấy lại được hoặc đụng luật không tự động vào mạng xã hội và quyền riêng tư AGENTS.md): đăng/gửi ra ngoài (mạng xã hội, tin nhắn,
   bấm/điền trên web) · tốn tiền · đẩy đè GitHub hoặc xoá repo (luật 6: GitHub là bản sao lưu) · xoá ổ đĩa.
 Thử: echo '<json>' | TELEGRAM_VIEC=1 CONG_DUYET_THU=1 python3 -I approval-gate.py  (THU: chỉ in kết luận, không hỏi)."""
 import importlib.util, json, os, re, sys, time

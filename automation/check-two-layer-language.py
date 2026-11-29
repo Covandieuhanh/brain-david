@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""KIỂM HAI LỚP NGÔN NGỮ (lá A11, David duyệt 29/11/2026: "đã chuẩn là chuẩn giống nhau hết từ máy đến drive"):
+"""KIỂM HAI LỚP NGÔN NGỮ (quy trình đặt tên và đổi tên, mã A11, David duyệt 29/11/2026: "đã chuẩn là chuẩn giống nhau hết từ máy đến drive"):
 python3 -I automation/check-two-layer-language.py [--all]      (chạy trong post-task-review.sh và sync.sh; mã thoát 1 khi có lỗi chặn)
 
 Hai lớp:
   · Lớp máy đọc (tên file, thư mục, script, tên script tạo ra, tên trên Drive, tên skill, cờ dòng lệnh): tiếng Anh chuẩn, viết đủ chữ.
     Bảng tên cũ → tên mới: knowledge-base/rename-table.md.
-  · Lớp người đọc (luật, skill, hồ sơ, báo cáo, chú thích): tiếng Việt có dấu, viết đủ chữ, không viết tắt (AGENTS.md luật 1).
+  · Lớp người đọc (luật, skill, hồ sơ, báo cáo, chú thích): tiếng Việt có dấu, viết đủ chữ, không viết tắt (AGENTS.md, luật ngôn ngữ chuẩn).
 Công cụ chặn ba kiểu lỗi, chỉ ở phần vừa đổi (so với commit gần nhất; --all thì kiểm tên của mọi tệp):
   1. Tên tệp, thư mục mới, hoặc cờ dòng lệnh mới trong mã (--ten-co), có từ chưa nằm trong từ vựng tên máy đọc
      (knowledge-base/machine-vocabulary.md). Từ tiếng Việt không dấu (cột tên cũ của bảng đổi tên) báo riêng để đặt tên tiếng Anh.
@@ -166,7 +166,7 @@ def kiem(tat_ca, viet, vung, loi):
                 loi.append(f'{p}:{so}: câu tiếng Việt viết không dấu → viết có dấu đủ chữ · {d.strip()[:100]}')
             m = VIET_TAT.search(van)
             if m:
-                loi.append(f'{p}:{so}: chữ viết tắt "{m.group(1)}" → viết đủ chữ (AGENTS.md luật 1) · {d.strip()[:100]}')
+                loi.append(f'{p}:{so}: chữ viết tắt "{m.group(1)}" → viết đủ chữ (AGENTS.md, luật ngôn ngữ chuẩn) · {d.strip()[:100]}')
 
 
 if __name__ == '__main__':

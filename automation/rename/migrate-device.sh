@@ -1,5 +1,5 @@
 #!/bin/bash
-# Chuyển một máy đã cài bộ não trước đợt đổi tên sang tiếng Anh (lá A11, 29/11/2026) sang tên mới. Chạy một lần trên máy đó
+# Chuyển một máy đã cài bộ não trước đợt đổi tên sang tiếng Anh (quy trình đặt tên và đổi tên, mã A11, 29/11/2026) sang tên mới. Chạy một lần trên máy đó
 # (Windows thì trong WSL), chạy lại nhiều lần không sao:
 #   bash automation/rename/migrate-device.sh [--video-only]
 # Việc làm: kéo bản mới; đổi tên thư mục trạng thái và bộ nhớ đệm trên máy; đổi tên dự án trong ~/Movies và kho phiếu việc theo
@@ -51,7 +51,7 @@ echo "Đổi tên dự án và kho phiếu theo bảng:"
 for d in "$HOME/Movies" "$HOME/.local/share/work-ticket" "$HOME/.claude/continuous-learning"; do
   [ -d "$d" ] && python3 -I "$REPO/automation/rename/rename.py" "$REPO/knowledge-base/rename-table.md" "$d" --apply 2>&1 | tail -1
 done
-python3 -I "$REPO/automation/rename/migrate-tickets.py"   # mã lá, mã bước của phiếu cũ và sổ phiếu mở
+python3 -I "$REPO/automation/rename/migrate-tickets.py"   # mã quy trình, mã bước của phiếu cũ và sổ phiếu mở
 
 # Thư mục repo đổi tên bo-nao-david thành brain-david (David 29/11/2026), địa chỉ GitHub cũng đổi theo  # keep-old-name
 if [ "$(basename "$REPO")" = bo-nao-david ] && [ ! -e "$(dirname "$REPO")/brain-david" ]; then  # keep-old-name

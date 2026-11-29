@@ -19,12 +19,12 @@ Gốc bộ não: $REPO (đường dẫn tương đối trong AGENTS.md tính t�
 Trước việc đầu tiên David giao (không áp dụng cho câu hỏi nhanh, tra cứu), mở đúng phần cần, đọc theo thứ tự:
 1. $REPO/knowledge-base/root-thinking.md — cách nghĩ gốc của mọi việc (bốn khối)
 2. $REPO/skills/working-standards.md — thói quen chung mọi việc (mục 0–4)
-3. $REPO/process-tree.md — cây quy trình: tìm lá của việc; có lá thì tự làm trọn, chưa có thì trình 4 phần chờ "duyệt"
+3. $REPO/process-tree.md — cây quy trình: tìm quy trình của việc; có quy trình thì tự làm trọn, chưa có thì trình 4 phần chờ "duyệt"
 4. $REPO/status-report.md — việc đang làm, việc chờ David quyết
 5. $REPO/knowledge-base/memory/MEMORY.md — mục lục bài học, quyết định: mở file liên quan
 6. $REPO/knowledge-base/role-models/README.md — làm việc gì cũng học từ hình mẫu đã thành công
 Tìm nhanh: grep -i "<từ khoá>" $REPO/knowledge-base/index-catalog.md rồi mở đúng file. Thuật ngữ: $REPO/knowledge-base/glossary.md
-Việc công ty Veltrix: ~/Documents/brain-veltrix/AGENTS.md. Cuối việc: cập nhật bộ não và đẩy lên GitHub theo luật 6.
+Việc công ty Veltrix: ~/Documents/brain-veltrix/AGENTS.md. Cuối việc: cập nhật bộ não và đẩy lên GitHub theo luật một GitHub công khai giữ toàn bộ bộ não.
 EOF
 
 # Trạng thái hiện tại: dòng việc của ba mục đầu status-report.md (gọn, tối đa khoảng 1.500 chữ)

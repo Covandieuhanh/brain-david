@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 # KIỂM CHUẨN HẰNG NGÀY (David 29/11/2026: "từ sau trở đi tự động hết hoàn toàn cái gì cũng phải chuẩn theo quy trình mà làm việc").
-# Chỉ đọc, không sửa gì. Gom mọi bộ kiểm của các lá A10, A11, A12 và bộ não vào một báo cáo; lịch daily-standards-check đọc báo cáo
-# và tự sửa theo đúng lá (automation/schedule/assignment-prompts/daily-standards-check.md).
+# Chỉ đọc, không sửa gì. Gom mọi bộ kiểm của các quy trình phiếu việc (mã A10), quy trình đặt tên và đổi tên (mã A11), quy trình độc lập thiết bị và AI (mã A12) và bộ não vào một báo cáo; lịch daily-standards-check đọc báo cáo
+# và tự sửa theo đúng quy trình (automation/schedule/assignment-prompts/daily-standards-check.md).
 #   zsh automation/standards-check.sh            → in báo cáo, ghi ~/.local/share/standards-check/report.md, mã thoát 1 khi có chỗ lệch
 # Kiểm: tên tiếng Việt còn sót (repo, ~/Movies, ~/Documents, Drive đang dùng), công cụ đổi tên còn việc, hai lớp ngôn ngữ,
 # độc lập máy và AI, liên kết, cây quy trình, bài kiểm người đọc, phiếu việc mở quá 7 ngày.
@@ -37,7 +37,7 @@ import subprocess
 W = os.path.join(os.environ['R'], 'automation', 'work-ticket', 'work-ticket.py')
 cu = [p for p in cu if time.time() - p.get('luc', 0) > 7 * 86400 and os.path.isdir(p['P'])
       and subprocess.run(['python3', '-I', W, 'check', p['P']], capture_output=True).returncode != 0]   # phiếu đã đạt thì không tính
-for p in cu: print(f"phiếu mở quá 7 ngày: {p['P']} (lá {p['la']})")
+for p in cu: print(f"phiếu mở quá 7 ngày: {p['P']} (quy trình {p['la']})")
 sys.exit(1 if cu else 0)
 PY
   }
@@ -52,13 +52,14 @@ PY
   muc "Công cụ đổi tên không còn việc (repo, ~/Movies)" cong_cu
   muc "Hai lớp ngôn ngữ (mọi tệp đã lưu)" python3 -I "$R/automation/check-two-layer-language.py" --all
   muc "Hai lớp ngôn ngữ (tệp mới, chưa lưu)" python3 -I "$R/automation/check-two-layer-language.py"
+  muc "Lời văn tự đủ nghĩa (mọi tệp đã lưu)" python3 -I "$R/automation/wording/standalone-wording.py" --all
   muc "Độc lập máy và AI" python3 -I "$R/automation/check-ai-independence.py"
   muc "Liên kết bộ não" python3 -I "$R/automation/links/check-links.py"
   muc "Cây quy trình" python3 -I "$R/automation/check-process-tree.py"
   bai_kiem() { local k="$OUT/answer-key.json"; python3 -I "$R/knowledge-base/quiz/grade.py" --answer-key > "$k" && python3 -I "$R/knowledge-base/quiz/grade.py" "$k" | grep -q "→ ĐẠT"; }
   muc "Bài kiểm người đọc (đáp án mẫu đủ điểm)" bai_kiem
   muc "Phiếu việc không bỏ dở" phieu_cu
-  [ $LOI = 0 ] && echo "\n✅ ĐẠT: mọi chuẩn đều giữ." || echo "\n⛔ CÓ CHỖ LỆCH: sửa theo lá ghi trong lời giao daily-standards-check."
+  [ $LOI = 0 ] && echo "\n✅ ĐẠT: mọi chuẩn đều giữ." || echo "\n⛔ CÓ CHỖ LỆCH: sửa theo quy trình ghi trong lời giao daily-standards-check."
 } > "$BAO.new" || { echo "⛔ không ghi được báo cáo $BAO"; exit 1; }
 mv "$BAO.new" "$BAO" && cat "$BAO"
 grep -q "^✅ ĐẠT" "$BAO"

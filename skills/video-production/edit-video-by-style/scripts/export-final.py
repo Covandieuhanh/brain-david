@@ -13,7 +13,7 @@ if os.path.exists(os.path.join(M, ".dang-render")):
     try: os.kill(int(_pid), 0); sys.exit("render-layers.mjs đang chạy — chờ xong rồi ghép")
     except (OSError, ValueError): os.remove(os.path.join(M, ".dang-render"))
 # Lệnh xuất chính thức: soát cảnh ở chế độ chặn (thiếu kế hoạch, chẩn đoán, lập luận là P0). Render từng cảnh lẻ không qua cổng
-# soát của render-layers.mjs, nên cổng đặt ở đây, trước khi ghép bản cuối (lá A10). Mẫu podcast cũng đi qua.
+# soát của render-layers.mjs, nên cổng đặt ở đây, trước khi ghép bản cuối (quy trình phiếu việc, mã A10). Mẫu podcast cũng đi qua.
 # BO_QUA_SOAT=1 (chỉ khi David cho phép): vẫn xuất được để xem, nhưng dấu xuất ghi bo_qua_soat nên bản này không qua cổng giao.
 BO_QUA_SOAT = bool(os.environ.get("BO_QUA_SOAT"))
 _soat = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "review-scenes.mjs"), P, "--official"],
@@ -211,7 +211,7 @@ if _gm.returncode:
 os.replace(out, out_cuoi); out = out_cuoi
 _cu = os.path.join(P, "final-video-without-teaser.mp4")   # bản không teaser của lần xuất trước: bỏ, để teaser ghép từ bản mới
 if os.path.exists(_cu): os.remove(_cu)
-# DẤU XUẤT CHÍNH THỨC (lá A10): chứng minh bản cuối do lệnh xuất của repo làm ra, từ đúng các lớp cảnh hiện có.
+# DẤU XUẤT CHÍNH THỨC (quy trình phiếu việc, mã A10): chứng minh bản cuối do lệnh xuất của repo làm ra, từ đúng các lớp cảnh hiện có.
 # check-final.py và phiếu việc từ chối bản cuối không có dấu này hoặc đã bị sửa sau khi xuất (vân tay lệch).
 import hashlib, json as _dj, time as _dt
 _h = hashlib.sha256()

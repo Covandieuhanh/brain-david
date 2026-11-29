@@ -13,7 +13,7 @@ Skill này chỉ là **điểm vào**; không ghi luật riêng ở đây để 
 ## Bốn điều không được quên
 1. **Học là bổ sung** (bộ nhớ `rule-learning-is-additive`): không xoá hay sửa nghĩa thành phần cũ. Mở rộng kho bằng cả bố cục, chuyển động, nhịp và thẩm mỹ học được từ mẫu. Xem nhận diện kênh như tài nguyên khi dựng từng video.
 2. **Phiếu học trước, sửa skill sau.** Điền `../layout-design/learning-sheet-template.md` thành `../layout-design/reference-sources/<source-name>-<ngay>.md`,
-   gửi David. Không có cổng hỏi: điểm cần chọn thì Claude tự chọn theo tiêu chí của skill, ghi "đã chọn X vì Y" trong phiếu, rồi làm tiếp; đụng màu chủ đạo, chữ ký nhận diện thì chờ "duyệt" (Đ3).
+   gửi David. Không có cổng hỏi: điểm cần chọn thì Claude tự chọn theo tiêu chí của skill, ghi "đã chọn X vì Y" trong phiếu, rồi làm tiếp; đụng màu chủ đạo, chữ ký nhận diện thì chờ "duyệt" (điểm duyệt thông tin về David).
 3. **Chỉ học hình mẫu thành công, lấy đúng như mẫu** (David 28/11/2026: *"nhớ là phân tích hình mẫu thành công thôi chứ không phải cái gì cũng học nhé"*). Khi David đưa cả một kênh hay trang, xếp video theo lượt xem và chỉ học nhóm dẫn đầu (lượt xem trang doanh nghiệp thường do quảng cáo: so tương đối trong cùng kênh, cùng loại). Video lượt xem thấp thì không học, kể cả khi có kiểu hay. Đo màu, cỡ, vị trí, chuyển động từ khung gốc; không thêm, không phối lại (`asset-library/shared-identity.md` mục 0). **Học khác dùng:** David bảo học thì chỉ học (phiếu, số đo, mã đúng mẫu, ảnh thử); không đưa vào video hay bản xem nào, không xuất lại, cho tới khi David bảo dùng (David 28/11/2026: "tôi bảo học thôi chứ chưa bảo dùng ngay").
 4. **Kiểm tra không làm hỏng phần cũ** trước khi dùng vào video thật: chụp đủ lớp ở cả khung ngang lẫn dọc, phần cũ phải giữ nguyên.
 

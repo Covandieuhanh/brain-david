@@ -3,7 +3,7 @@
 Bộ não phải học được từ mọi AI David dùng, không chỉ Claude: lời David sửa trong phiên Codex trước đây không bao giờ quay về
 bộ não. Script đọc phiên Codex (~/.codex/sessions/**/*.jsonl, hoặc thư mục ở biến CODEX_SESSIONS) chưa đọc, rồi ghi tín hiệu
 CÙNG ĐỊNH DẠNG với record-signals.py (thêm khoá "ai") vào ~/.claude/continuous-learning/signals.jsonl để vòng nhìn lại tuần gom chung.
-AI khác chưa có trình đọc riêng: xuất lịch sử trò chuyện rồi nhập bằng automation/work-log/ (lá A10, README phiếu việc).
+AI khác chưa có trình đọc riêng: xuất lịch sử trò chuyện rồi nhập bằng automation/work-log/ (quy trình phiếu việc, mã A10, README phiếu việc).
 Đã đọc phiên nào ghi ở ~/.claude/continuous-learning/other-ai-read.txt; --all đọc lại từ đầu."""
 import glob, importlib.util, json, os, re, sys, time
 

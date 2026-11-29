@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bài kiểm tọa độ nâng khung (lá A10): python3 -I tests/test_lift_frame.py
+"""Bài kiểm tọa độ nâng khung (quy trình phiếu việc, mã A10): python3 -I tests/test_lift_frame.py
 Khung 1080×1920, mặt chuẩn hoá {x, y, w, h} gốc trên-trái. Kiểm hợp đồng: chỉ dịch lên (s luôn 1), mức tối đa 400 px,
 mặt nhỏ (trên màn hình điện thoại, người hậu cảnh) không là chủ thể, hai người thì giữ cả hai, không đủ mặt thì không nâng."""
 import importlib.util, os, sys, unittest

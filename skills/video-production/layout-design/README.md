@@ -38,7 +38,7 @@ Học càng nhiều thì càng có nhiều tài nguyên để chọn; khi dựng
 
 ## 4. Quy trình học một video mẫu mới
 
-Học là **bổ sung** (`rule-learning-is-additive`; trục `knowledge-base/knowledge-axis.md`: nguồn mới vào kho / tầng 3 trước): không xoá, không sửa nghĩa phần đã có. Skill `analyze-reference-video` tự kích hoạt khi David gửi video
+Học là **bổ sung** (`rule-learning-is-additive`; trục `knowledge-base/knowledge-axis.md`: nguồn mới vào kho / tầng 3 (dữ liệu) trước): không xoá, không sửa nghĩa phần đã có. Skill `analyze-reference-video` tự kích hoạt khi David gửi video
 và nói "học cái này"; skill đó chỉ trỏ về đây.
 
 Bước nhẹ (1–3): khi tới các bước đó, Claude nhắc một dòng để David tự đổi sang mô hình chi phí thấp hơn; Claude không tự đổi.
@@ -51,7 +51,7 @@ Bước nhẹ (1–3): khi tới các bước đó, Claude nhắc một dòng đ
    điều kiện dùng và một cách chuyển thể sang tư liệu của David. Đưa cả nguyên lý và kỹ thuật có tác dụng thẩm mỹ vào kho.
 5. **Phiếu học** (Claude điền, báo David) (mẫu ở `learning-sheet-template.md`): học được gì, dùng cho loại video nào, thêm thành phần nào, mỗi thành
    phần đối chiếu với các quy tắc chặn đã có thế nào. Đây là **cổng hỏi duy nhất**: gộp mọi điểm cần chọn, mỗi điểm 2–3 gợi ý.
-   **Claude sửa skill luôn, báo David; đụng màu chủ đạo, chữ ký nhận diện thì chờ "duyệt" (Đ3).**
+   **Claude sửa skill luôn, báo David; đụng màu chủ đạo, chữ ký nhận diện thì chờ "duyệt" (điểm duyệt thông tin về David).**
 6. **Ghi vào kho** (kho là thực đơn, không phải luật). Khi điều học được làm **đổi luật**, Claude sửa trực tiếp câu luật đó, ghi lý do vào sổ (thoi-quen mục 4), không thêm câu chồng lên.
    **Cách ghi kho:** một file `reference-sources/<source-name>-<ngay>.md` kể học gì từ đâu. Mỗi cách mới thêm một dòng ở `layout.md` hoặc `audio.md`,
    ghi rõ "đã có code" hay "chưa có code", **thêm vào dòng "Đã học" của nguyên lý ở `viewer-needs.md` và một dòng "dạng câu / hình thì cách thể hiện" dưới đúng nguyên lý
@@ -99,4 +99,4 @@ Dùng chế độ này khi David yêu cầu bản gốc bám sát mẫu hoặc m
 | [audio.md](audio.md) | cách đặt tiếng hiệu ứng / nhạc theo bố cục |
 | [reference-sources/](reference-sources/) | mỗi nguồn đã học một file: học gì, ở phút nào |
 | [learning-sheet-template.md](learning-sheet-template.md) | mẫu phiếu học Claude điền trước khi sửa skill |
-| [effect-library-from-source-videos.md](effect-library-from-source-videos.md) | lá B15: bản xem đủ kho hiệu ứng, mỗi hiệu ứng một đoạn video gốc phù hợp |
+| [effect-library-from-source-videos.md](effect-library-from-source-videos.md) | quy trình dựng bản xem kho hiệu ứng (mã B15): bản xem đủ kho hiệu ứng, mỗi hiệu ứng một đoạn video gốc phù hợp |

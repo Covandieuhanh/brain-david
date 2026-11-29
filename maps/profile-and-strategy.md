@@ -4,7 +4,7 @@ description: Bản đồ hồ sơ và chiến lược — David là ai, ba hư�
 
 # Hồ sơ và chiến lược
 
-Gốc: [bản đồ bộ não](README.md). AI sửa các file hồ sơ phải hỏi David trước (AGENTS.md luật 2).
+Gốc: [bản đồ bộ não](README.md). AI sửa các file hồ sơ phải hỏi David trước (AGENTS.md, luật bốn bước làm việc).
 
 ## Hồ sơ David
 - [david.md](../knowledge-base/david.md) — hồ sơ gốc nạp mỗi phiên: David là ai, luật cá nhân, cách làm việc với David, bảng tra mục 4–9.

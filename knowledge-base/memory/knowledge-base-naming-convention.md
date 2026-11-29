@@ -9,7 +9,7 @@ metadata:
 
 **Why:** quy ước trước (07/11 rồi 14/11) đặt tên tiếng Việt không dấu; mọi AI (Claude, Codex, Gemini, Antigravity) đọc tên tiếng Việt không dấu dễ sai nghĩa và viết tắt thêm, còn tên tiếng Anh đủ chữ thì bất kỳ ai, máy nào mở cũng hiểu ngay. Nội dung giữ tiếng Việt có dấu vì người đọc là David và khách người Việt.
 
-**How to apply:** khi đặt tên mới, chọn từ tiếng Anh chuẩn, viết đủ chữ, chữ thường, gạch nối; mỗi từ phải có trong `knowledge-base/machine-vocabulary.md` (thiếu thì thêm cùng lần đặt). Module Python được `import` dùng gạch dưới. Ngoại lệ chỉ theo danh sách ở `automation/rename/README.md` mục 1 (tên riêng, mã cảnh dự án cũ, thư mục khoá bot, ứng dụng ngoài, Làng Taiga, tên bắt buộc của công cụ ở bảng cuối `glossary.md`). Ghi nhớ chỉ áp dụng cho đúng một thiết bị thì đặt tiền tố `device-`. Tên cũ cần đổi: theo lá A11 (`rename.py`, `rename-by-map.py`, `find-old-names.py`). Liên quan [[knowledge-base-github-source-of-truth]].
+**How to apply:** khi đặt tên mới, chọn từ tiếng Anh chuẩn, viết đủ chữ, chữ thường, gạch nối; mỗi từ phải có trong `knowledge-base/machine-vocabulary.md` (thiếu thì thêm cùng lần đặt). Module Python được `import` dùng gạch dưới. Ngoại lệ chỉ theo danh sách ở `automation/rename/README.md` mục 1 (tên riêng, mã cảnh dự án cũ, thư mục khoá bot, ứng dụng ngoài, Làng Taiga, tên bắt buộc của công cụ ở bảng cuối `glossary.md`). Ghi nhớ chỉ áp dụng cho đúng một thiết bị thì đặt tiền tố `device-`. Tên cũ cần đổi: theo quy trình đặt tên và đổi tên (mã A11) (`rename.py`, `rename-by-map.py`, `find-old-names.py`). Liên quan [[knowledge-base-github-source-of-truth]].
 
 Nguồn của luật: `AGENTS.md` mục "Giữ bộ não luôn mới" (hai lớp ngôn ngữ) và `automation/rename/README.md`. Ghi nhớ này giữ ngày, lời David, lý do.
 

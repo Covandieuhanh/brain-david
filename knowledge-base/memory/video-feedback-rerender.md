@@ -7,7 +7,7 @@ metadata:
 
 Claude làm video liền một mạch (đã có quy trình nên không chờ duyệt, 26/11/2026): không qua cổng 1, cổng 2, ra ngay bản dài, clip ngắn và bài đăng trên Drive cùng trang xem kết
 quả (`automation/results-viewer.py`). Khi có góp ý, Claude sửa rồi **render lại toàn bộ ngay**, không chờ chữ "render". Việc đăng mạng xã hội vẫn chờ David nói
-"đăng" (AGENTS luật 4). Từ 26/11/2026 Claude không đăng nữa: chỉ chuẩn bị gói đăng, David tự đăng.
+"đăng" (AGENTS, luật không tự động vào mạng xã hội và quyền riêng tư). Từ 26/11/2026 Claude không đăng nữa: chỉ chuẩn bị gói đăng, David tự đăng.
 
 **Why:** David muốn đưa tài nguyên vào là có kết quả ngay; bước duyệt giữa chừng làm chậm tiến độ.
 

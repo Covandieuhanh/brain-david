@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Bài kiểm phiếu việc (lá A10): python3 -I automation/work-ticket/test_work_ticket.py
+"""Bài kiểm phiếu việc (quy trình phiếu việc, mã A10): python3 -I automation/work-ticket/test_work_ticket.py
 Các ca: làm đúng thứ tự thì đạt · nhảy bước bị chặn · thiếu bằng chứng bị chặn · bước cần mắt xem phải có ghi chú ·
 bỏ bước bắt buộc bị chặn · sửa bằng chứng sau khi đánh dấu thì bước đó và các bước sau hết hiệu lực · cổng giao chặn video
-chưa qua phiếu và nhận đúng file đã kiểm · file đổi sau khi kiểm thì cổng giao chặn · mọi lá có sẵn đọc được và đúng khung."""
+chưa qua phiếu và nhận đúng file đã kiểm · file đổi sau khi kiểm thì cổng giao chặn · mọi quy trình có sẵn đọc được và đúng khung."""
 import json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PV = HERE / 'work-ticket.py'
-LA = {"la": "THU", "ten": "lá thử", "skill": ".", "dau_ra": ["ra.mp4"], "buoc": [
+LA = {"la": "THU", "ten": "quy trình thử", "skill": ".", "dau_ra": ["ra.mp4"], "buoc": [
     {"id": "a", "ten": "bước a", "bang_chung": ["a.txt"]},
     {"id": "b", "ten": "bước b", "bang_chung": ["b.txt"], "kiem": ["test -s {P}/b.txt"], "bo_duoc": "khi không cần b"},
     {"id": "c", "ten": "bước c", "bang_chung": ["ra.mp4"], "mat": "xem ra.mp4"},
@@ -116,12 +116,12 @@ class PhieuViec(unittest.TestCase):
         (Path(self.t.name) / 'leaves/SHORT.json').write_text(json.dumps(la2), encoding='utf-8')
         self.pv('open', 'THU', self.P)
         self.assertEqual(self.pv('open', 'SHORT', self.P, '--fresh').returncode, 1)
-        self.assertEqual(self.pv('open', 'SHORT', self.P, '--fresh', '--change-leaf', 'mở nhầm lá, việc này là lá ngắn').returncode, 0)
+        self.assertEqual(self.pv('open', 'SHORT', self.P, '--fresh', '--change-leaf', 'mở nhầm quy trình, việc này là quy trình ngắn').returncode, 0)
 
     def test_la_thu_khong_qua_cong_that(self):
         env = {k: v for k, v in self.env.items() if k != 'PHIEU_VIEC_THU'}
         r = subprocess.run([sys.executable, '-I', str(PV), 'mo', 'THU', self.P], capture_output=True, text=True, env=env)
-        self.assertEqual(r.returncode, 2)                                                 # ngoài bài kiểm: không đọc lá ở thư mục lạ
+        self.assertEqual(r.returncode, 2)                                                 # ngoài bài kiểm: không đọc quy trình ở thư mục lạ
 
     def test_moi_la_dung_khung(self):
         for f in sorted((HERE / 'leaves').glob('*.json')):

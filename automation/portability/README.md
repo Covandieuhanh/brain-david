@@ -1,8 +1,8 @@
 ---
-description: "Lá A12: brain-david chạy như nhau trên mọi thiết bị (Mac, Windows qua WSL2, Linux) và với mọi AI (Claude, Codex, Gemini, Antigravity, Copilot, Cursor, AI trên web); bộ kiểm độc lập máy và AI, bài thử máy sạch GitHub tự chạy, kịch bản thử AI."
+description: "Quy trình độc lập thiết bị và AI (mã A12): brain-david chạy như nhau trên mọi thiết bị (Mac, Windows qua WSL2, Linux) và với mọi AI (Claude, Codex, Gemini, Antigravity, Copilot, Cursor, AI trên web); bộ kiểm độc lập máy và AI, bài thử máy sạch GitHub tự chạy, kịch bản thử AI."
 ---
 
-# Độc lập thiết bị và AI (lá A12)
+# Độc lập thiết bị và AI (quy trình độc lập thiết bị và AI, mã A12)
 
 David duyệt ngày 29/11/2026: "đảm bảo thực sự có thể dùng brain-david ở bất kì thiết bị nào mà không bị ảnh hưởng, mac hay win đều như nhau … claude hay codex hay antigravity hay bất kì ai nào khác … không có bất kì quy trình nào bị phụ thuộc vào ai nào cả".
 
@@ -27,7 +27,7 @@ Repo brain-david trên GitHub. Không cần gì khác của Mac chính.
 | Codex | `bash automation/install-brain.sh --codex` | hook của Codex | `test-ai.sh codex` |
 | Gemini CLI, Antigravity | đọc `GEMINI.md` rồi `AGENTS.md` | tự chạy `work-ticket.py open-list` đầu việc (AGENTS.md) | `test-ai.sh gemini` khi máy đã cài |
 | Copilot, Cursor, AI khác có dòng lệnh | đọc `AGENTS.md` (Copilot qua `.github/copilot-instructions.md`) | như trên | `test-ai.sh --command '<lệnh có {prompt}>'` |
-| AI trên web (chỉ đọc) | đọc `AGENTS.md`, đi phiếu bằng chữ theo `automation/work-ticket/leaves/<lá>.json` | bảng tiến độ trong câu trả lời | không thử tự động được |
+| AI trên web (chỉ đọc) | đọc `AGENTS.md`, đi phiếu bằng chữ theo `automation/work-ticket/leaves/<mã quy trình>.json` | bảng tiến độ trong câu trả lời | không thử tự động được |
 
 Phần chỉ chạy trên Mac chính (bot Telegram, lịch tự chạy, trang xem kết quả: `automation/mac-only-list.txt`) có trong repo ở mọi máy nhưng chỉ Mac chính cài.
 
@@ -44,11 +44,11 @@ Phần chỉ chạy trên Mac chính (bot Telegram, lịch tự chạy, trang xe
 
 ## Giữ chuẩn tự động
 
-Mỗi lần đẩy GitHub: `check-ai-independence.py` và bài thử máy sạch trên GitHub. Mỗi sáng: lịch `daily-standards-check` chạy `automation/standards-check.sh` (gồm độc lập máy và AI), lệch thì tự sửa theo lá này.
+Mỗi lần đẩy GitHub: `check-ai-independence.py` và bài thử máy sạch trên GitHub. Mỗi sáng: lịch `daily-standards-check` chạy `automation/standards-check.sh` (gồm độc lập máy và AI), lệch thì tự sửa theo quy trình này.
 
 ## Điểm duyệt
 
-Không có Đ1. Cài AI mới cần đăng nhập tài khoản thì David tự đăng nhập (luật 4).
+Không có điểm duyệt kế hoạch bốn phần. Cài AI mới cần đăng nhập tài khoản thì David tự đăng nhập (luật không tự động vào mạng xã hội và quyền riêng tư).
 
 ## Xong khi
 

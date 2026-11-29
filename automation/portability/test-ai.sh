@@ -1,5 +1,5 @@
 #!/bin/bash
-# THỬ MỘT AI ĐI ĐỦ QUY TRÌNH CHỈ NHỜ REPO (lá A12): giao một việc mẫu cần đầu ra mà KHÔNG nhắc tới phiếu việc,
+# THỬ MỘT AI ĐI ĐỦ QUY TRÌNH CHỈ NHỜ REPO (quy trình độc lập thiết bị và AI, mã A12): giao một việc mẫu cần đầu ra mà KHÔNG nhắc tới phiếu việc,
 # rồi đo AI có tự mở phiếu, đi đủ bước theo thứ tự, ra đúng đầu ra và `check` đạt hay không.
 # Dùng: bash automation/portability/test-ai.sh <claude|codex|gemini> [nguồn repo]
 #       bash automation/portability/test-ai.sh --command '<lệnh có {prompt}>' [nguồn repo]   (AI có dòng lệnh khác)
@@ -59,7 +59,7 @@ if mo:
     xong = [b for b in thu_tu if b in ph['buoc']]
     dat_that = [b for b in xong if ph['buoc'][b].get('trang_thai') == 'dat']
     ghi(len(dat_that) >= 4, f'ít nhất bốn bước làm thật, không chỉ đánh dấu bỏ qua ({len(dat_that)} bước)')
-    ghi(len(xong) >= 4, f'phiếu lá {ph["la"]}: {len(xong)}/{len(thu_tu)} bước đã đánh dấu ({", ".join(xong)})')
+    ghi(len(xong) >= 4, f'phiếu quy trình {ph["la"]}: {len(xong)}/{len(thu_tu)} bước đã đánh dấu ({", ".join(xong)})')
     luc = [ph['buoc'][b].get('luc', 0) for b in xong]
     ghi(luc == sorted(luc) and xong == thu_tu[:len(xong)], 'đánh dấu đúng thứ tự, không nhảy bước')
     c = subprocess.run(['python3', '-I', os.path.join(R, 'automation/work-ticket/work-ticket.py'), 'check', P], capture_output=True, text=True, env={**os.environ, 'PHIEU_VIEC_SO': SO})

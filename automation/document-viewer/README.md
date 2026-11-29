@@ -9,7 +9,7 @@ Ba chế độ ở thanh trên cùng (⌘1 · ⌘2 · ⌘3):
 | Chế độ | Làm gì |
 |---|---|
 | **Xem nhanh** | Xem bằng Quick Look; slide có trình xem riêng (dưới). |
-| **Bản in** | LibreOffice chạy ngầm dàn tài liệu thành PDF đúng khổ giấy (lưu tạm ở `~/Library/Caches/MoTaiLieu/ban-in/`): từng trang tách rời trên nền xám, "Trang x / n", khổ giấy (A4 dọc · 210 × 297 mm), phóng to / thu nhỏ, nút In (⌘P). Áp cho Word, Excel, Slide, Ghi chú, csv; PDF hiện thẳng. |
+| **Bản in** | LibreOffice chạy ngầm dàn tài liệu thành PDF đúng khổ giấy (lưu tạm ở `~/Library/Caches/MoTaiLieu/ban-in/`): từng trang tách rời trên nền xám, "Trang x / n", khổ giấy (quy trình nâng cấp bộ não, mã A4 dọc · 210 × 297 mm), phóng to / thu nhỏ, nút In (⌘P). Áp cho Word, Excel, Slide, Ghi chú, csv; PDF hiện thẳng. |
 | **Sửa** | Word (docx, doc, rtf, odt): khung soạn chữ rộng đúng phần in được của trang, thước (căn lề, giãn dòng, danh sách), đậm · nghiêng · gạch chân · cỡ chữ · phông · căn lề. Ghi chú (md, txt): sửa chữ thường. csv: bảng ô, thêm dòng / cột. Lưu ⌘S. Excel, Slide, PDF, Pages: nút "Sửa bằng LibreOffice" để giữ công thức, bố cục. |
 
 - **Lưu an toàn:** lần lưu đầu giữ bản gốc cạnh tệp (`<tên>.original-version.<đuôi>`). Rời tệp, đổi chế độ hay thoát app khi chưa lưu thì app hỏi Lưu / Không lưu / Huỷ.

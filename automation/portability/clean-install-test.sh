@@ -1,5 +1,5 @@
 #!/bin/bash
-# BÀI THỬ MÁY SẠCH (lá A12): giả lập một thiết bị chưa từng có bộ não, cài từ repo rồi chạy hết chuỗi việc chung.
+# BÀI THỬ MÁY SẠCH (quy trình độc lập thiết bị và AI, mã A12): giả lập một thiết bị chưa từng có bộ não, cài từ repo rồi chạy hết chuỗi việc chung.
 # Dùng: bash automation/portability/clean-install-test.sh [nguồn repo]
 #   nguồn repo: địa chỉ GitHub hoặc thư mục repo trên máy (mặc định: chính repo này, để thử bản chưa đẩy).
 # Chạy trên macOS, Linux, Windows qua WSL2; GitHub tự chạy trên Ubuntu và macOS mỗi lần đẩy (.github/workflows/portability.yml).
@@ -42,7 +42,7 @@ buoc "Codex có chỉ dẫn toàn cục trỏ vào repo" grep -q "$R" "$HOME/.co
 buoc "đồng bộ kéo về (sync.sh --pull) thật sự kéo được" bash -c 'out=$(bash automation/sync.sh --pull 2>&1); echo "$out"; echo "$out" | grep -q "Đã kéo bản mới nhất" && ! echo "$out" | grep -q "Chưa kéo được\|Không kết nối được"'
 
 P="$TAM/ticket-test"
-buoc "mở phiếu việc lá ROOT" python3 -I automation/work-ticket/work-ticket.py open ROOT "$P"
+buoc "mở phiếu việc quy trình gốc (mã ROOT)" python3 -I automation/work-ticket/work-ticket.py open ROOT "$P"
 buoc "bước kế tiếp của phiếu" python3 -I automation/work-ticket/work-ticket.py next "$P"
 buoc "đánh dấu bước goals" python3 -I automation/work-ticket/work-ticket.py done "$P" goals --note "Mục tiêu thử máy sạch. Xong khi: mọi bước đạt."
 buoc "phiếu chưa đủ bước thì check báo chưa đạt (mã thoát 1)" bash -c "out=\$(python3 -I automation/work-ticket/work-ticket.py check '$P' 2>&1); rc=\$?; echo \"\$out\"; [ \$rc = 1 ] && echo \"\$out\" | grep -q 'CHƯA ĐẠT'"

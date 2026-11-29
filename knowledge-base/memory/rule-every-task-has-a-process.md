@@ -5,8 +5,8 @@ metadata:
   type: feedback
 ---
 
-Mọi việc đều đi theo **cây quy trình** `process-tree.md`: quy trình gốc 7 bước cho mọi việc, rồi nhánh, rồi lá (câu David thường nói, file quy
-trình, xong khi). Việc chưa có quy trình lá thì Claude làm theo quy trình gốc, làm xong thì viết thành quy trình lá trước khi báo xong. Mọi luật, cách làm, script vừa dùng để tạo ra kết quả
+Mọi việc đều đi theo **cây quy trình** `process-tree.md`: quy trình gốc 7 bước cho mọi việc, rồi nhánh, rồi quy trình cụ thể (câu David thường nói, file quy
+trình, xong khi). Việc chưa có quy trình thì Claude làm theo quy trình gốc, làm xong thì viết thành quy trình trước khi báo xong. Mọi luật, cách làm, script vừa dùng để tạo ra kết quả
 phải nằm trong GitHub (không chỉ ở thư mục tạm, bộ nhớ riêng của AI, lịch sử chat); script không ghi cố định công cụ mà chỉ một thiết bị có.
 
 **Why:** 22/11/2026 — David: *"luôn luôn ở các phiên mới hoặc ai mới hay thiết bị mới hoàn toàn khi đọc được github là có thể làm ra ngay
@@ -17,12 +17,12 @@ Mac, thiết bị mới chưa được cài công cụ tải link, hai bảng ch
 
 Cùng ngày, David chốt điểm duyệt: *"Phần nào đến bước duyệt thì vẫn phải chờ duyệt… những yêu cầu đặc biệt giống như là tự động làm video
 cho đến khi ra kết quả luôn và bỏ qua các bước duyệt thì mới bỏ qua thôi, chứ còn không có trường hợp nào mà chạy lệch quy trình cả"*, từ đó có
-bốn điểm duyệt Đ1 (4 phần) · Đ2 (đăng, gửi, xoá, tài khoản — không bao giờ bỏ) · Đ3 (thông tin về David) · Đ4 (yêu cầu khác quy trình: hỏi xác nhận hai lần); chế độ tự chạy chỉ bỏ Đ1 khi lời
-David nói rõ; mỗi quy trình lá ghi điểm duyệt (`process-tree.md` mục 1, 3). Từ 26/11/2026: việc đã có lá thì tự chạy là mặc định, không có Đ1; Claude không đăng bài (Đ2 còn gửi tin, tài khoản); cần đổi thì sửa quy trình ([[rule-four-part-plan-approval]]).
+bốn điểm duyệt điểm duyệt kế hoạch bốn phần (bốn phần) · điểm duyệt gửi tin, tài khoản và xoá (đăng, gửi, xoá, tài khoản — không bao giờ bỏ) · điểm duyệt thông tin về David (thông tin về David) · điểm xác nhận hai lần khi yêu cầu khác quy trình (yêu cầu khác quy trình: hỏi xác nhận hai lần); chế độ tự chạy chỉ bỏ điểm duyệt kế hoạch bốn phần khi lời
+David nói rõ; mỗi quy trình ghi điểm duyệt (`process-tree.md` mục 1, 3). Từ 26/11/2026: việc đã có quy trình thì tự chạy là mặc định, không có điểm duyệt kế hoạch bốn phần; Claude không đăng bài (điểm duyệt gửi tin, tài khoản và xoá còn gửi tin, tài khoản); cần đổi thì sửa quy trình ([[rule-four-part-plan-approval]]).
 
 **How to apply:** khi bắt đầu việc, Claude tra `process-tree.md`; khi kết thúc việc, Claude tự rà soát bằng câu "một phiên mới chỉ đọc GitHub có làm ra đúng kết quả này không?"
-(`working-standards.md` mục 4). Công cụ kiểm tra `automation/check-process-tree.py` chặn việc đẩy lên GitHub khi quy trình lá thiếu file / "Xong khi" hoặc skill
-không có quy trình lá. Nguồn của luật: `process-tree.md`, `AGENTS.md` luật 6, `working-standards.md` mục 1 và 4. Liên quan
+(`working-standards.md` mục 4). Công cụ kiểm tra `automation/check-process-tree.py` chặn việc đẩy lên GitHub khi quy trình thiếu file / "Xong khi" hoặc skill
+không có quy trình. Nguồn của luật: `process-tree.md`, `AGENTS.md` luật một GitHub công khai giữ toàn bộ bộ não, `working-standards.md` mục 1 và 4. Liên quan
 [[rule-four-part-plan-approval]], [[knowledge-base-github-source-of-truth]].
 
 Gốc: khối 2 (Hành động) của root-thinking.md — cùng một quy trình gốc thì mọi phiên, mọi máy, mọi người ra cùng một kết quả.
