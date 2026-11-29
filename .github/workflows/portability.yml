@@ -1,0 +1,24 @@
+# Bài thử máy sạch (lá A12): mỗi lần đẩy, GitHub cài bộ não vào máy mới tinh trên Ubuntu (giống Windows qua WSL2) và macOS,
+# rồi chạy hết chuỗi việc chung: cài, đồng bộ, phiếu việc, mọi bộ kiểm. Kết quả xem ở tab Actions của repo.
+name: portability
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  clean-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Cài zsh trên Ubuntu (script dựng video chạy bằng zsh)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq zsh
+      - name: Bài thử máy sạch
+        run: bash automation/portability/clean-install-test.sh "$GITHUB_WORKSPACE"
