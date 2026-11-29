@@ -9,6 +9,9 @@ AI khác đọc thiếu hoặc làm sai:
   2. Script trong phần dùng chung ghi cố định thư mục của một máy (`/Users/<tên>`, `~/Documents/brain-david`). Script tính repo
      từ vị trí của chính nó.
   3. Skill nhắc tên công cụ riêng của Claude mà bảng "Công cụ riêng của từng AI" trong AGENTS.md chưa có cách tương đương.
+  4. Script dùng lệnh hay cú pháp chỉ chạy trên một hệ điều hành (macOS: `sed -i ''`, `stat -f`, `date -j`, `osascript`, `sips`…;
+     Linux: `sed -i 's…'` không hậu tố, `stat -c`, `date -d`) mà không có đường lùi trên cùng dòng (`||`, `command -v`, `uname`).
+     Windows chạy qua WSL2 (Ubuntu), nên đạt trên macOS và Linux là đạt trên mọi thiết bị (lá A12).
 Không kiểm: phần chỉ chạy trên Mac chính (automation/mac-only-list.txt), bộ cài và hook của từng AI (danh sách RIENG_AI), sổ, nhật ký,
 lưu trữ. Dòng có chữ "chỉ Claude" hoặc "riêng Claude" là lời giải thích có chủ đích, không tính.
 """
@@ -30,6 +33,8 @@ SCRIPT = ('.py', '.sh', '.mjs', '.js', '.jsx', '.swift')
 THU_MUC_AI = re.compile(r'(~|\$HOME|process\.env\.HOME[^\n]{0,20}|os\.path\.expanduser\(["\']~)[/"\', ]*\.(claude|codex)/')
 THAY_THE = re.compile(r'\.agents/skills|\.codex/skills.*\.claude|\.claude.*\.codex|<repo|chỉ Claude|riêng Claude|cho Claude|Claude Code đọc|mọi AI')
 MAY = re.compile(r'/Users/[a-z]+/|~/Documents/brain-david|\$HOME/Documents/brain-david')
+HDH = re.compile(r"sed -i ?''|sed -i ['\"]|\bstat -[fc] |\bdate -[jv]\b|\bdate -v[+-]|\bdate -d |\b(osascript|pbcopy|pbpaste|sips|afplay|mdls|launchctl|caffeinate|pmset|diskutil|tmutil|ditto)\b|\bdefaults (read|write)\b|\bopen -a\b")
+DUONG_LUI = re.compile(r"\|\||command -v|uname|Darwin|darwin|platform|which ")
 CONG_CU = re.compile(r'\b(SendUserFile|AskUserQuestion|TaskCreate|TodoWrite|SendToProject|ToolSearch|EnterPlanMode|mcp__[A-Za-z_]+)')
 
 
@@ -62,6 +67,11 @@ def main():
                     loi.append(f'{rel}:{i}: trỏ vào thư mục riêng của một AI → dùng đường dẫn tính từ repo · {d.strip()[:110]}')
                 if la_script and MAY.search(d) and not d.lstrip().startswith(('#', '//')) and 'brain-david/skills/video-production/edit-video-by-style' not in d:
                     loi.append(f'{rel}:{i}: ghi cố định thư mục của một máy → tính repo từ vị trí script · {d.strip()[:110]}')
+                if f.endswith(('.sh', '.py', '.mjs', '.js')) and not d.lstrip().startswith(('#', '//')):
+                    ma = re.split(r'\s#\s|\s//\s', d)[0]               # bỏ chú thích cuối dòng
+                    m = HDH.search(ma)
+                    if m and not DUONG_LUI.search(ma):
+                        loi.append(f'{rel}:{i}: lệnh chỉ chạy trên một hệ điều hành ("{m.group(0).strip()}") mà không có đường lùi → thêm cách cho hệ còn lại trên cùng dòng · {d.strip()[:100]}')
                 if f.endswith('.md'):
                     for m in CONG_CU.finditer(d):
                         ten = 'mcp__' if m.group(1).startswith('mcp__') else m.group(1)
@@ -71,7 +81,7 @@ def main():
         print(f'⛔ Độc lập AI: {len(loi)} chỗ chỉ chạy được trên một AI hoặc một máy:')
         print('\n'.join('  ' + x for x in loi[:60]))
         sys.exit(1)
-    print('✓ Độc lập AI: phần dùng chung không phụ thuộc thư mục riêng của một AI hay một máy; mọi công cụ riêng của Claude đều có cách tương đương')
+    print('✓ Độc lập máy và AI: phần dùng chung không phụ thuộc thư mục riêng của một AI, một máy hay một hệ điều hành; mọi công cụ riêng của Claude đều có cách tương đương')
 
 
 if __name__ == '__main__':
