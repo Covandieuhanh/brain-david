@@ -5,6 +5,7 @@
 #   zsh automation/standards-check.sh            → in báo cáo, ghi ~/.local/share/standards-check/report.md, mã thoát 1 khi có chỗ lệch
 # Kiểm: tên tiếng Việt còn sót (repo, ~/Movies, ~/Documents, Drive đang dùng), công cụ đổi tên còn việc, hai lớp ngôn ngữ,
 # độc lập máy và AI, liên kết, cây quy trình, bài kiểm người đọc, phiếu việc mở quá 7 ngày.
+[ -z "${ZSH_VERSION:-}" ] && exec zsh "$0" "$@"   # gọi nhầm bằng bash thì tự chạy lại bằng zsh
 setopt nullglob
 R=${0:A:h:h}
 OUT="$HOME/.local/share/standards-check"; mkdir -p "$OUT"; BAO="$OUT/report.md"
