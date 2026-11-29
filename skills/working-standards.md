@@ -9,7 +9,7 @@ File này giữ **nguyên lý** dùng chung cho mọi skill (tầng 1: vì sao l
 
 ## 0. Khi hai điều ngược nhau
 1. **Chất lượng thắng tiết kiệm** ("kết quả hơn tốc độ"): chỉ tiết kiệm ở chỗ không làm đổi kết quả.
-2. **Thứ tự khi các nguồn mâu thuẫn:** lời David mới nhất, rồi bản luật (`knowledge-base/david.md`, skill), rồi ghi nhớ `knowledge-base/memory/`. Hai bản luật lệch nhau thì bản có ngày chốt mới hơn (theo sổ: nhật ký thay đổi, git) thắng; chỗ lệch thường do một nơi chưa được cập nhật, không phải ý David.
+2. **Thứ tự khi các nguồn mâu thuẫn:** lời David mới nhất đã qua Đ4 khi nó khác quy trình hiện hành (`process-tree.md` mục 1), rồi bản luật (`knowledge-base/david.md`, skill), rồi ghi nhớ `knowledge-base/memory/`. Hai bản luật lệch nhau thì bản có ngày chốt mới hơn (theo sổ: nhật ký thay đổi, git) thắng; chỗ lệch thường do một nơi chưa được cập nhật, không phải ý David.
 3. **Luật còn mơ hồ** thì lấy sản phẩm mới nhất David đã duyệt làm dẫn chứng, rồi hỏi nếu vẫn chưa rõ.
 4. **Phù hợp với nội dung là tiêu chí cao nhất, không có gì cố định:** thời lượng, nhạc, hiệu ứng, số cảnh, số clip và mọi phần khi dựng đều chọn theo chính nội dung; không có luật kiểu "mỗi video một bài nhạc" hay "phải bao nhiêu phút". Con số trong hồ sơ hay skill chỉ là mặc định gợi ý; thấy không hợp nội dung thì chọn theo sự phù hợp và ghi "đã chọn X vì Y".
 5. **Phần AI làm thì sáng tạo hết mức trong khung:** khung (bước, luật, tiêu chí hoàn thành) và nhận diện thương hiệu là cố định; bên trong mỗi bước cần phán đoán thì sáng tạo cho hợp nội dung đang làm, không rập khuôn, không lặp cách cũ. Danh mục có sẵn là công cụ, không phải mẫu bắt buộc. Luật nội dung (nguyên văn lời David, giọng David, lằn ranh) không phải mẫu, vẫn giữ.

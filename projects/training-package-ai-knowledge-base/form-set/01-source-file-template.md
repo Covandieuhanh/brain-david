@@ -12,9 +12,9 @@ Học viên chép từng mẫu thành một file trong thư mục `brain`, đún
 |---|---|
 | bốn file gốc: `read-first.md`, `profile.md`, `working-rules.md`, `status.md` | 1 |
 | `learning-axis.md`, `lesson.md`, `ideas.md` | 3 |
-| `projects-<ten>.md` | 4 (buổi đầu mỗi dự án) |
+| `projects-<name>.md` | 4 (buổi đầu mỗi dự án) |
 | `process-tree-<task-name>.md` | 3 (bài tập, cho việc đã làm ít nhất 2 lần) và 6 |
-| `principles-<ten>.md` | 6 (khi nhìn lại tuần thấy ít nhất 3 chuyện cùng bài học) |
+| `principles-<name>.md` | 6 (khi nhìn lại tuần thấy ít nhất 3 chuyện cùng bài học) |
 | `quiz.md`, `answers.md` | 5 (mẫu ở biểu mẫu 03) |
 
 ---
@@ -129,7 +129,7 @@ Thước không đổi: một AI mới tinh, đọc ít nhất, vẫn làm đún
 | Tầng | Chứa | Tên file | Đổi khi |
 |---|---|---|---|
 | 0 Trục | cửa vào, hồ sơ, luật, trục học | read-first, profile, working-rules, learning-axis | tôi chốt sau vài ngày |
-| 1 Nguyên lý | vì sao làm vậy | principles-<ten> | có ít nhất 3 chuyện cùng bài học |
+| 1 Nguyên lý | vì sao làm vậy | principles-<name> | có ít nhất 3 chuyện cùng bài học |
 | 2 Quy trình | các bước một loại việc | process-tree-<task-name> | cách làm lặp ít nhất 2 lần |
 | 3 Dữ liệu | sổ, bài học, nguồn học, trạng thái, bài kiểm | projects-, learning-sources-, lesson, ideas, status, quiz | thêm hằng ngày, chỉ thêm |
 Trong tầng 1 và 2 mỗi ý chỉ một chỗ; nơi khác chỉ ghi tên file đó.
@@ -188,7 +188,7 @@ Mô tả: Ý tưởng, dự định chưa gắn với mục tiêu nào trong pro
 
 ---
 
-## `projects-<ten>.md` (sổ một dự án)
+## `projects-<name>.md` (sổ một dự án)
 
 ```markdown
 Mô tả: Sổ dự án <tên dự án>: mục tiêu, mỗi buổi một dòng, đã làm gì, học được gì, đã lưu vào đâu.
@@ -200,7 +200,7 @@ Mục tiêu dự án: <…>
 | <ngày> | <…> | <…> | <file> |
 ```
 
-## `principles-<ten>.md` (một nguyên lý)
+## `principles-<name>.md` (một nguyên lý)
 
 ```markdown
 Mô tả: Nguyên lý <tên>: <một câu>.

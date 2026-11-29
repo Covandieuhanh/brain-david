@@ -42,8 +42,8 @@ Mỗi bài gồm: **Mục tiêu · Nội dung · Thực hành · Bài tập · X
 
 ## Bài 4 · Làm dự án, lưu bằng sáu câu hỏi
 - **Mục tiêu:** mỗi buổi làm việc với AI để lại bài học ở đúng vị trí.
-- **Nội dung:** sáu câu hỏi khi lưu (là gì · phục vụ mục tiêu nào · đã có vị trí chưa · vì sao đúng · liên kết với đâu · kiểm thế nào). Sửa trực tiếp câu cũ thay vì chồng thêm câu mới. Sổ dự án `projects-<ten>.md`: mục tiêu, mỗi buổi một dòng.
-- **Thực hành:** chọn một dự án thực tế; tạo `projects-<ten>.md` từ mẫu; làm một việc thực tế với AI ngay trong buổi (soạn kế hoạch, bài viết, bảng giá…); cuối buổi chạy câu lệnh 2; duyệt từng đề xuất; thay các file đã sửa trong Projects. Từ buổi này, lần nào phải sửa AI thì học viên ghi ngay một dòng "Đã sửa AI: …" vào sổ dự án.
+- **Nội dung:** sáu câu hỏi khi lưu (là gì · phục vụ mục tiêu nào · đã có vị trí chưa · vì sao đúng · liên kết với đâu · kiểm thế nào). Sửa trực tiếp câu cũ thay vì chồng thêm câu mới. Sổ dự án `projects-<name>.md`: mục tiêu, mỗi buổi một dòng.
+- **Thực hành:** chọn một dự án thực tế; tạo `projects-<name>.md` từ mẫu; làm một việc thực tế với AI ngay trong buổi (soạn kế hoạch, bài viết, bảng giá…); cuối buổi chạy câu lệnh 2; duyệt từng đề xuất; thay các file đã sửa trong Projects. Từ buổi này, lần nào phải sửa AI thì học viên ghi ngay một dòng "Đã sửa AI: …" vào sổ dự án.
 - **Bài tập:** làm thêm 2 buổi việc thực tế ở nhà, lần nào cũng kết thúc bằng câu lệnh 2.
 - **Xong khi:** sổ dự án có ít nhất 3 dòng; bảng file ở `read-first.md` có mọi file mới.
 

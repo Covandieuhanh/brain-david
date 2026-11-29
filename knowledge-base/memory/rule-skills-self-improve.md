@@ -1,6 +1,6 @@
 ---
 name: rule-skills-self-improve
-description: "Sáu luật AGENTS 12/11/2026: skill, giọng văn, luật kênh tự học theo hình mẫu có số liệu, phần sửa tự chạy theo quy trình, báo sau (26/11; trước đó 14/11 trình 4 phần); bỏ luật 'con người làm trung tâm'; lời mới nhất thắng; GitHub dựng lại được 100%"
+description: "Sáu luật AGENTS 12/11/2026: skill, giọng văn, luật kênh tự học theo hình mẫu có số liệu, phần sửa tự chạy theo quy trình, báo sau (26/11; trước đó 14/11 trình 4 phần); bỏ luật 'con người làm trung tâm'; lời mới nhất thắng (từ 29/11/2026 yêu cầu khác quy trình phải xác nhận hai lần, Đ4); GitHub dựng lại được 100%"
 metadata:
   type: feedback
   modified: 2026-11-14

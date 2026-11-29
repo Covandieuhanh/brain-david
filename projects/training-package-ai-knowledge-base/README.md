@@ -32,9 +32,9 @@ Học viên bắt đầu ở mức cơ bản. Học viên chuyển lên mức n�
 | Knowledge Base | Cơ sở tri thức | toàn bộ thư mục bộ não của học viên |
 | Knowledge Axis | Trục tri thức | file `learning-axis.md`: cách bộ não nhận, lưu, nâng cấp mọi thông tin; gần như không thay đổi |
 | Entry File | File cửa vào | `read-first.md`: AI đọc file này đầu tiên; có bảng mọi file |
-| Principle | Nguyên lý | lý do làm như vậy; áp dụng được cho nhiều việc (file `principles-<ten>.md`) |
+| Principle | Nguyên lý | lý do làm như vậy; áp dụng được cho nhiều việc (file `principles-<name>.md`) |
 | Procedure | Quy trình | các bước của một loại việc (file `process-tree-<task-name>.md`) |
-| Log | Sổ | ghi theo ngày: đã làm gì, học được gì (`projects-<ten>.md`, `lesson.md`) |
+| Log | Sổ | ghi theo ngày: đã làm gì, học được gì (`projects-<name>.md`, `lesson.md`) |
 | Evals | Bài kiểm | `quiz.md` (câu hỏi) và `answers.md` (để ngoài bộ não): kiểm tra xem AI mới có hiểu đúng không |
 | Cold Reader | Người đọc mới | một AI mới hoàn toàn, chưa biết gì về học viên, chỉ đọc bộ não |
 | Distillation | Chưng cất | gộp nhiều bài học cùng gốc thành một nguyên lý |

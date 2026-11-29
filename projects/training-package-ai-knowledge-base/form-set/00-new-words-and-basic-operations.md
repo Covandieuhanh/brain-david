@@ -77,12 +77,12 @@ Khi kiểm, tải các file trong `brain`, **không tải thư mục `outside-br
 
 ## Thao tác 6 · Sao lưu
 - Nếu thư mục `brain` nằm trong Google Drive for desktop thì đã được tự sao lưu.
-- Trước mỗi đợt nâng cấp: trên máy tính, chép cả thư mục `brain` vào `outside-brain` và đặt tên `bo-nao-ban-<ngày>`. Trên Drive bản trình duyệt không chép được cả thư mục: tải thư mục về (Drive tự nén thành file .zip), lưu file .zip đó trong `outside-brain`.
+- Trước mỗi đợt nâng cấp: trên máy tính, chép cả thư mục `brain` vào `outside-brain` và đặt tên `brain-backup-<ngày>`. Trên Drive bản trình duyệt không chép được cả thư mục: tải thư mục về (Drive tự nén thành file .zip), lưu file .zip đó trong `outside-brain`.
 
 ## Thao tác 7 · Quay lại bản trước
 Dùng khi điểm đo sau thấp hơn điểm đo trước:
 1. Trong Projects: xoá **hết** các file của bộ não (giữ lại `01-source-file-template.md`).
-2. Lấy bản sao `bo-nao-ban-<ngày>` trong `outside-brain` (nếu là file .zip thì bấm đúp để giải nén thành thư mục).
+2. Lấy bản sao `brain-backup-<ngày>` trong `outside-brain` (nếu là file .zip thì bấm đúp để giải nén thành thư mục).
 3. Chép các file trong bản sao đè vào thư mục `brain`, rồi tải tất cả lên lại Projects.
 
 ## Thao tác 8 · Lưu trữ một file

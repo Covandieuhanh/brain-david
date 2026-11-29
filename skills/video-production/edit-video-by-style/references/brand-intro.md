@@ -76,7 +76,7 @@ Hình mẫu đã học và nhật ký: `knowledge-base/role-models/1-personal-im
    David. Học theo mẫu xong thì xoá video mẫu đã tải.
 
 ## Điểm duyệt
-Không có Đ1: chữ, độ dài, khung, logo, nguồn nhạc theo mặc định ở trên, ghi trong tin giao. Góp ý của David sau khi giao là lời duyệt cho chính thay đổi đó (lá B13).
+Không có Đ1: chữ, độ dài, khung, logo, nguồn nhạc theo mặc định ở trên, ghi trong tin giao. Góp ý của David sau khi giao là lời duyệt cho chính thay đổi đó (lá B13), trừ góp ý đổi màu chủ đạo hay chữ ký nhận diện (Đ3) và góp ý làm khác quy trình (Đ4).
 
 ## Xong khi
 - Bản cuối 1920×1080, 10–13 giây kể cả đuôi nhạc, khoảng −14 LUFS, nằm ở thư mục Chờ đăng và trên Drive `deliverables/` đã đồng bộ lên đám mây, kèm `music-credits.txt`.

@@ -59,7 +59,7 @@ Khi nguồn mới có thuật ngữ trùng tên, khác tên hoặc có thể đ�
 
 ## 4. Luật thăng cấp (như não ngủ để củng cố)
 - Thông tin mới **luôn vào tầng 3 trước**. Thông tin thăng cấp lên tầng 2 khi **lặp ít nhất 2 lần** hoặc David nói thành cách làm. Thăng cấp lên tầng 1 khi có **ít nhất 3 trường hợp cùng
-  gốc** và đã có câu kiểm. Thăng cấp lên tầng 0 đi dần, như bộ não người hiểu sâu dần qua các trường hợp thực tế: nguyên lý tầng 1 được xác nhận qua nhiều trường hợp ở ít nhất 3 ngày khác nhau thì làm rõ hoặc bổ sung vào câu gốc, có dòng sổ dẫn chứng. Luật thăng cấp áp dụng cho điều AI tự rút ra từ các trường hợp; lời David nói thẳng để đổi luật thì áp dụng ngay (lời mới nhất thắng), ghi sổ dẫn chứng. Thông tin về David (`david.md`, hồ sơ) thì vẫn chờ David duyệt. Luật 4 (mạng xã hội, mật khẩu, quyền riêng tư) và các điểm duyệt Đ2, Đ3 không tự đổi; chỉ đổi khi David nói thẳng.
+  gốc** và đã có câu kiểm. Thăng cấp lên tầng 0 đi dần, như bộ não người hiểu sâu dần qua các trường hợp thực tế: nguyên lý tầng 1 được xác nhận qua nhiều trường hợp ở ít nhất 3 ngày khác nhau thì làm rõ hoặc bổ sung vào câu gốc, có dòng sổ dẫn chứng. Luật thăng cấp áp dụng cho điều AI tự rút ra từ các trường hợp; lời David nói thẳng để đổi luật thì áp dụng sau khi David xác nhận đủ hai lần (luật 5, Đ4), ghi sổ dẫn chứng. Thông tin về David (`david.md`, hồ sơ) thì vẫn chờ David duyệt. Luật 4 (mạng xã hội, mật khẩu, quyền riêng tư) và các điểm duyệt Đ2, Đ3, Đ4 không tự đổi; chỉ đổi khi David nói thẳng.
 - **Lời David mới được xếp vào tầng theo bậc:** ghi sổ (tầng 3) và cách làm (tầng 2) kèm một câu kiểm ngay trong ngày; thăng cấp lên tầng 1 chỉ khi công cụ thăng cấp
   (`automation/continuous-learning/promotion.py`) báo đủ ba trường hợp cùng gốc và đã có câu kiểm thì vòng tuần tự đưa lên, báo David sau. AI không đưa một lời nói đơn lẻ trực tiếp vào tầng 1
   (trường hợp 25/11/2026: năm luật được đưa vào tầng 1 trong một ngày).
@@ -78,7 +78,7 @@ Khi nguồn mới có thuật ngữ trùng tên, khác tên hoặc có thể đ�
 1. **Người đọc mới làm đúng** — bài kiểm của bộ đạt, không thấp hơn bản trước.
 2. **Kết quả thực tế tốt lên** — người xem (nhắn "gỡ", giữ chân), David phải sửa ít đi.
 3. **Một ý một nguồn duy nhất** — công cụ đo chồng chéo không báo trùng / rối.
-4. **Bằng chứng thắng** — lời David mới nhất thắng; tầng càng cao càng cần bằng chứng mạnh; không có bằng chứng thì ghi giả thuyết, không đoán.
+4. **Bằng chứng thắng** — lời David mới nhất thắng khi đã qua Đ4 (yêu cầu khác quy trình phải xác nhận hai lần); tầng càng cao càng cần bằng chứng mạnh; không có bằng chứng thì ghi giả thuyết, không đoán.
 
 ## 7. Đổi trục
 **Nâng cấp khác đổi gốc** (David 25/11/2026: "đã là gốc rồi thì sẽ rất ít khi thay đổi, chỉ có nâng cấp và cải tiến để tối ưu hơn thôi, còn để dẫn đến trường hợp thay đổi vào gốc thì phải dựa vào rất nhiều lần tương tác và các dẫn chứng cụ thể"):

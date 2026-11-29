@@ -10,7 +10,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 - [Trục tri thức cố định](rule-knowledge-axis.md) — mọi việc học, sửa, lưu đều đi qua `knowledge-axis.md` (bốn tầng, sáu câu, luật thăng cấp, lỗi thì thành câu kiểm), không đổi cách mỗi lần học (20/11)
 - [Công cụ đã cài thì đưa vào skill](rule-installed-tools-into-skills.md) — công cụ David cài (pyannote…) giúp việc tốt hơn thì tích hợp vào skill, giữ cách cũ làm dự phòng (07/11)
 - [Không dùng mod giao diện](rule-no-interface-mods.md) — đã gỡ hết savvy-progress, collision-guard, goal-meter, Sổ việc; chỉ giữ Telegram (13/11)
-- [Skill tự cải tiến, sáu luật mới](rule-skills-self-improve.md) — skill, giọng văn, luật kênh tự học theo số liệu, phần sửa tự chạy, báo sau (sửa 26/11); lời mới nhất thắng (12/11)
+- [Skill tự cải tiến, sáu luật mới](rule-skills-self-improve.md) — skill, giọng văn, luật kênh tự học theo số liệu, phần sửa tự chạy, báo sau (sửa 26/11); lời mới nhất thắng (12/11; từ 29/11 yêu cầu khác quy trình phải xác nhận hai lần)
 - [Phiên Telegram tự chạy](rule-telegram-autorun-sessions.md) — việc có quy trình thì tự làm tới kết quả (chưa có thì trình 4 phần), ghi sổ; chỉ hỏi khi đăng hay gửi, tốn tiền, đẩy đè GitHub; mọi phiên bật Remote Control, xong thì hỏi đóng; hai bot Sổ nhớ và Điều hành (12/11, 14/11, 20/11)
 - [Bot Sổ nhớ là thư ký, tiết kiệm token](rule-notebook-bot-secretary.md) — dùng Sonnet, ít công cụ, luật lõi gọn, nối dòng không đọc file, dọn phiên sau 10 phút; phiên Claude thuộc bot Điều hành (22/11)
 - [Việc gì cũng có quy trình, đi từ gốc lên](rule-every-task-has-a-process.md) — tra cây `process-tree.md`; việc mới làm xong thì viết thành quy trình lá; GitHub luôn dựng lại được kết quả mới nhất (22/11)

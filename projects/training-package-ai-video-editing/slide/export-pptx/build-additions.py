@@ -235,7 +235,7 @@ foot(s, "Biểu mẫu 02")
 
 s = d.slide()
 eyebrow(s, "Biểu mẫu 02 · 2. Thư mục"); title(s, "Mỗi video một thư mục tập, ba ngăn")
-code(s, 0.9, 2.1, 7.0, 4.4, "talking-video/\n├── AGENTS.md        SOP này\n├── music/            nhạc miễn phí bản quyền\n└── episode-<ten-video>/\n    ├── 1-source/       tư liệu gốc\n    ├── 2-work/       speech.srt, scenes.md,\n    │                plan.md, file tạm\n    └── 3-export/      horizontal-version.mp4, vertical-version.mp4,\n                     clip-1.mp4…, cover-image.jpg", 14)
+code(s, 0.9, 2.1, 7.0, 4.4, "talking-video/\n├── AGENTS.md        SOP này\n├── music/            nhạc miễn phí bản quyền\n└── episode-<name>/\n    ├── 1-source/       tư liệu gốc\n    ├── 2-work/       transcript.srt, scenes.md,\n    │                plan.md, file tạm\n    └── 3-export/      horizontal-version.mp4, vertical-version.mp4,\n                     clip-1.mp4…, cover-image.jpg", 14)
 card(s, 8.2, 2.1, 4.2, 1.35, "1-source", "Không sửa, không xoá.", hl=True)
 card(s, 8.2, 3.6, 4.2, 1.35, "2-work", "Chỗ AI làm việc. Xong tập thì xoá file tạm.")
 card(s, 8.2, 5.1, 4.2, 1.35, "3-export", "Bản cuối để đăng.")
@@ -244,7 +244,7 @@ foot(s, "Biểu mẫu 02")
 s = d.slide()
 eyebrow(s, "Biểu mẫu 02 · 3. Khi tôi nói “Dựng episode-…”"); title(s, "Làm một mạch 8 bước")
 L = [("Nạp", "đo độ dài, khung, chất lượng file trong 1-source/."),
-     ("Hiểu", "chép lời → speech.srt; chụp khung, mô tả cảnh → scenes.md."),
+     ("Hiểu", "chép lời → transcript.srt; chụp khung, mô tả cảnh → scenes.md."),
      ("Kế hoạch", "→ plan.md. Video > 5 phút hoặc nhiều cảnh: cho xem trước."),
      ("Dựng thô", "bằng ffmpeg, theo kế hoạch.")]
 R = [("Làm sạch", "xoay, cắt khung, sáng màu nhẹ, giảm ồn."),

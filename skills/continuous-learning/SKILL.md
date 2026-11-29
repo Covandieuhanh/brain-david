@@ -23,7 +23,7 @@ ghi nhật ký thay đổi, push, rồi báo David một dòng cho mỗi thay đ
 - **Không bao giờ vi phạm:** chữ trên video là nguyên văn lời David (phụ đề, mô tả, motion graphics); quyền riêng tư (mật khẩu, OTP, token).
 
 ## Cách sửa một skill (mọi việc dưới đây dùng chung)
-1. Tìm **đúng một nguồn duy nhất** của luật (mỗi luật một chỗ, `working-standards.md`); sửa trực tiếp vào câu cũ, không chồng thêm lớp mới ("lời mới nhất thắng").
+1. Tìm **đúng một nguồn duy nhất** của luật (mỗi luật một chỗ, `working-standards.md`); sửa trực tiếp vào câu cũ, không chồng thêm lớp mới; góp ý của David làm khác quy trình hiện hành thì qua Đ4 (hỏi xác nhận hai lần) trước khi sửa.
 2. Ghi nhật ký thay đổi của skill đó (`references/changelog.md`, chưa có thì tạo): ngày · sửa gì · **vì sao** (tín hiệu nào, hoặc hình mẫu và số liệu nào).
 3. Push lên GitHub (`bash automation/sync.sh --push`). Báo David **một dòng cho mỗi thay đổi**: `Đã sửa <skill>: <điều đổi> (vì <bằng chứng>).`
 4. Chạy công cụ đo chồng chéo (`python3 -I skills/restructure/measure-overlap.py`) khi sửa từ 5 chỗ trở lên trong tuần; công cụ báo "NÊN NÂNG CẤP" thì nhắc David một dòng (Việc 4).

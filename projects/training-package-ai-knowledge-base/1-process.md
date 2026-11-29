@@ -36,19 +36,19 @@ brain/                          tải toàn bộ lên AI
 ├── profile.md                     tầng 0 · tôi là ai, mục tiêu, cách muốn được làm việc
 ├── working-rules.md             tầng 0 · luật AI phải theo
 ├── learning-axis.md                  tầng 0 · cách nhận, lưu, nâng cấp mọi thông tin
-├── principles-<ten>.md           tầng 1 · mỗi file một nguyên lý
+├── principles-<name>.md           tầng 1 · mỗi file một nguyên lý
 ├── process-tree-<task-name>.md      tầng 2 · mỗi file một loại việc
 ├── status.md                tầng 3 · việc đang dở, việc tiếp theo, việc chờ mình quyết
 ├── lesson.md                   tầng 3 · sổ bài học, nhìn lại tuần, các đợt nâng cấp
 ├── ideas.md                   tầng 3 · ý tưởng chưa gắn với mục tiêu nào (chưa làm)
-├── projects-<ten>.md               tầng 3 · mỗi dự án một file sổ
-├── learning-sources-<ten>.md           tầng 3 · tóm tắt một sách, khoá học, video đã học
+├── projects-<name>.md               tầng 3 · mỗi dự án một file sổ
+├── learning-sources-<name>.md           tầng 3 · tóm tắt một sách, khoá học, video đã học
 └── quiz.md                  tầng 3 · câu kiểm (chỉ câu hỏi)
 
 outside-brain/                    KHÔNG tải lên AI
 ├── answers.md                    đáp án bài kiểm
 ├── archive/                     file lâu không dùng hoặc đã lỗi thời (cất, không xoá)
-└── bo-nao-ban-<ngày>/           bản sao trước mỗi đợt nâng cấp
+└── brain-backup-<ngày>/           bản sao trước mỗi đợt nâng cấp
 ```
 
 ## Quy trình: 10 bước
@@ -58,7 +58,7 @@ outside-brain/                    KHÔNG tải lên AI
 | 1 | **Tạo bốn file gốc** | bốn file gốc là `read-first.md`, `profile.md`, `working-rules.md`, `status.md`; tạo từ mẫu (biểu mẫu 01, cách tạo file ở biểu mẫu 00 thao tác 3); tải cả bốn file **và file biểu mẫu 01** lên Projects | Projects có bốn file gốc; hỏi AI "trong Projects có những file nào" thì AI liệt kê đúng |
 | 2 | **Cho AI phỏng vấn người dùng** | dán câu lệnh 1; trả lời trung thực; AI viết lại hồ sơ và luật; người dùng sửa chỗ sai rồi thay file trong Projects (biểu mẫu 00, thao tác 4) | mở cuộc trò chuyện mới trong Projects, hỏi "tóm 3 dòng về tôi": AI tóm đúng tôi là ai, làm việc với tôi thế nào, việc đang làm chưa xong |
 | 3 | **Dựng trục bốn tầng** | tạo `learning-axis.md`, `lesson.md`, `ideas.md` từ mẫu; thêm ba dòng này vào bảng file ở `read-first.md` | mỗi file thuộc đúng một tầng; bảng file ở `read-first.md` có đủ mọi file trong `brain` (trừ chính file đó và file mẫu) |
-| 4 | **Làm dự án thực tế, cuối buổi lưu** | buổi đầu của một dự án: tạo `projects-<ten>.md` từ mẫu. Làm việc thực tế với AI; lần nào phải sửa AI thì ghi ngay một dòng "Đã sửa AI: …" vào sổ (dùng ở bước 5); cuối buổi dán câu lệnh 2; duyệt đề xuất; thay các file đã sửa | mỗi buổi để lại ít nhất một dòng ở sổ dự án; bảng file ở `read-first.md` có file mới |
+| 4 | **Làm dự án thực tế, cuối buổi lưu** | buổi đầu của một dự án: tạo `projects-<name>.md` từ mẫu. Làm việc thực tế với AI; lần nào phải sửa AI thì ghi ngay một dòng "Đã sửa AI: …" vào sổ (dùng ở bước 5); cuối buổi dán câu lệnh 2; duyệt đề xuất; thay các file đã sửa | mỗi buổi để lại ít nhất một dòng ở sổ dự án; bảng file ở `read-first.md` có file mới |
 | 5 | **Lỗi thành câu kiểm** | lần nào phải sửa AI (nhắc lại, chỉnh lời, đổi cách làm) thì dán câu lệnh 3: AI sửa đúng file gây lỗi, thêm một câu vào `quiz.md` và đáp án vào `outside-brain/answers.md` (biểu mẫu 03) | file gây lỗi đã được sửa; bài kiểm và đáp án đều có câu mới |
 | 6 | **Nhìn lại tuần** | mỗi tuần một lần, dán câu lệnh 4: AI đọc sổ của tuần qua, tìm điều lặp lại; lặp ít nhất 2 lần thì thành quy trình, có ít nhất 3 trường hợp cùng bài học thì thành nguyên lý | một dòng nhìn lại tuần trong `lesson.md`; có quy trình, nguyên lý mới, hoặc ghi rõ "tuần này chưa có điều lặp" |
 | 7 | **Nâng cấp định kỳ** | khoảng mỗi tháng, hoặc khi thấy luật chồng chéo, AI làm sai việc đã từng làm đúng. Ba bước: sao lưu bản cũ và **đo trước** (câu lệnh 6) · **dọn** bốn việc: gộp ý trùng, xử lý mâu thuẫn, lưu trữ nội dung lâu không dùng, viết rõ chỗ AI hiểu sai (câu lệnh 5) · **đo sau** (câu lệnh 6) | điểm đo sau bằng hoặc cao hơn điểm đo trước; thấp hơn thì quay lại bản đã sao lưu (biểu mẫu 00, thao tác 7) |

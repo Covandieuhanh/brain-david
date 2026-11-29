@@ -65,7 +65,7 @@ Chờ tôi duyệt rồi mới tạo file.
 ```text
 Đọc learning-axis.md, lesson.md và mọi file projects-*.md, chỉ phần từ <ngày> tới hôm nay.
 1. Liệt kê điều lặp lại: cách làm lặp ít nhất 2 lần, bài học có ít nhất 3 chuyện cùng gốc, lỗi lặp lại.
-2. Đề xuất: cách làm nào thành process-tree-<task-name>.md, bài học nào thành principles-<ten>.md (kèm 1–3 chuyện thật),
+2. Đề xuất: cách làm nào thành process-tree-<task-name>.md, bài học nào thành principles-<name>.md (kèm 1–3 chuyện thật),
    lỗi nào cần thêm câu kiểm. Không có điều lặp thì nói thẳng "tuần này chưa có điều lặp".
 3. Kiểm các file principles- và process-tree-: có ý nào nằm ở hai chỗ không? Đề xuất gom về một chỗ.
 4. Viết một dòng cho bảng "Nhìn lại tuần" trong lesson.md.

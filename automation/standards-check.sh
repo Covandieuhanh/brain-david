@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env zsh
 # KIỂM CHUẨN HẰNG NGÀY (David 29/11/2026: "từ sau trở đi tự động hết hoàn toàn cái gì cũng phải chuẩn theo quy trình mà làm việc").
 # Chỉ đọc, không sửa gì. Gom mọi bộ kiểm của các lá A10, A11, A12 và bộ não vào một báo cáo; lịch daily-standards-check đọc báo cáo
 # và tự sửa theo đúng lá (automation/schedule/assignment-prompts/daily-standards-check.md).
@@ -28,12 +28,15 @@ LOI=0
     done
   }
   phieu_cu() {   # phiếu việc mở quá 7 ngày chưa xong
-    python3 -I - "$HOME/.local/share/work-ticket/open-list.jsonl" <<'PY'
+    R="$R" python3 -I - "$HOME/.local/share/work-ticket/open-list.jsonl" <<'PY'
 import json, os, sys, time
 f = sys.argv[1]
 if not os.path.exists(f): sys.exit(0)
 cu = [json.loads(l) for l in open(f, encoding='utf-8') if l.strip()]
-cu = [p for p in cu if time.time() - p.get('luc', 0) > 7 * 86400 and os.path.isdir(p['P'])]
+import subprocess
+W = os.path.join(os.environ['R'], 'automation', 'work-ticket', 'work-ticket.py')
+cu = [p for p in cu if time.time() - p.get('luc', 0) > 7 * 86400 and os.path.isdir(p['P'])
+      and subprocess.run(['python3', '-I', W, 'check', p['P']], capture_output=True).returncode != 0]   # phiếu đã đạt thì không tính
 for p in cu: print(f"phiếu mở quá 7 ngày: {p['P']} (lá {p['la']})")
 sys.exit(1 if cu else 0)
 PY
@@ -52,9 +55,10 @@ PY
   muc "Độc lập máy và AI" python3 -I "$R/automation/check-ai-independence.py"
   muc "Liên kết bộ não" python3 -I "$R/automation/links/check-links.py"
   muc "Cây quy trình" python3 -I "$R/automation/check-process-tree.py"
-  bai_kiem() { local k="$OUT/answer-key.json"; python3 -I "$R/knowledge-base/quiz/grade.py" --answer-key > "$k" && python3 -I "$R/knowledge-base/quiz/grade.py" "$k" | grep -q "ĐẠT"; }
+  bai_kiem() { local k="$OUT/answer-key.json"; python3 -I "$R/knowledge-base/quiz/grade.py" --answer-key > "$k" && python3 -I "$R/knowledge-base/quiz/grade.py" "$k" | grep -q "→ ĐẠT"; }
   muc "Bài kiểm người đọc (đáp án mẫu đủ điểm)" bai_kiem
   muc "Phiếu việc không bỏ dở" phieu_cu
   [ $LOI = 0 ] && echo "\n✅ ĐẠT: mọi chuẩn đều giữ." || echo "\n⛔ CÓ CHỖ LỆCH: sửa theo lá ghi trong lời giao daily-standards-check."
-} | tee "$BAO"
+} > "$BAO.new" || { echo "⛔ không ghi được báo cáo $BAO"; exit 1; }
+mv "$BAO.new" "$BAO" && cat "$BAO"
 grep -q "^✅ ĐẠT" "$BAO"
