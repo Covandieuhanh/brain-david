@@ -23,6 +23,9 @@ Trên Mac chính, skill, hồ sơ, luật và bộ nhớ trong `~/.claude` là l
 
 3. Thiết bị tự làm khi phát hiện app đổi tài khoản: mở Terminal chạy `claude auth login` (David chọn đúng tài khoản mới, bấm cho phép; bot, giao việc, lịch thu thập/đóng gói dùng đăng nhập này) (lịch tự chạy dùng chính đăng nhập này, không phải cài lại). Kiểm tra: `bash automation/check-accounts.sh`.
 4. Bật lại trong ứng dụng: tiện ích Claude in Chrome đăng nhập đúng tài khoản mới (tổng hợp tin đọc Zalo, Messenger, Telegram qua đây), kết nối Claude Docs nếu cần viết tài liệu. Đăng nhập YouTube, Facebook, TikTok nằm ở hồ sơ Chrome trên máy, không gắn với tài khoản Claude.
+5. Đội AI (quy trình đội AI, mã A14, [automation/ai-team/README.md](automation/ai-team/README.md)): Codex, ChatGPT, Gemini, NotebookLM dùng tài khoản OpenAI và Google riêng nên không phải làm lại. `check-accounts.sh` có dòng kiểm Codex; thử nhanh một lượt soát theo mục "Các bước" của quy trình đội AI.
+
+**Trước khi đăng xuất tài khoản cũ:** trang Artifact, Claude Docs và lịch chạy trên đám mây tạo sau lần sao lưu ngày 07/11/2026 chỉ nằm trên tài khoản cũ; trang nào còn cần thì David tải về hoặc mở và lưu bản sao trước khi đăng xuất.
 
 **Những gì không chuyển sang tài khoản mới, và đã sao lưu ở đâu (07/11/2026):**
 

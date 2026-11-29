@@ -16,5 +16,9 @@ launchctl list 2>/dev/null | grep -q com.david.notebook-bot && ok "Máy canh bot
 grep -q "sync.sh" "$HOME/.claude/settings.json" 2>/dev/null && ok "Hook đồng bộ GitHub + tự học đã cài" || hong "Thiếu hook" "bash $NAO/automation/install-brain.sh $NAO"
 [ -L "$HOME/.claude/david.md" ] && [ -e "$HOME/.claude/david.md" ] && ok "Skill, hồ sơ, bộ nhớ trỏ vào repo" || hong "Lối tắt bộ não hỏng" "bash $NAO/automation/install-brain.sh $NAO"
 claude plugin list 2>/dev/null | grep -qi telegram && ok "Plugin Telegram đã cài" || hong "Thiếu plugin Telegram" "claude plugin install telegram@claude-plugins-official --scope user"
+CX="$(command -v codex 2>/dev/null)"; [ -z "$CX" ] && [ -x /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex ] && [ "$(uname)" = "Darwin" ] && CX=/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex
+if [ -z "$CX" ]; then echo "⚪ Chưa có Codex trên máy (quy trình đội AI, automation/ai-team/README.md)"
+elif "$CX" login status 2>&1 | grep -qi "not logged in"; then hong "Codex chưa đăng nhập" "David mở app Codex và đăng nhập ChatGPT"
+else ok "Codex đã đăng nhập (đội AI giao soát qua automation/ai-team/codex-review.sh)"; fi
 echo "Còn phải tự làm trong app (máy không kiểm được): tiện ích Claude in Chrome đăng nhập đúng tài khoản; Zalo/Messenger/Telegram Web trong Chrome còn đăng nhập."
 exit $LOI
