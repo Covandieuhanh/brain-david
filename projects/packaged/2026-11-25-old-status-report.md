@@ -108,4 +108,4 @@ Xem [setup-guide.md](../../setup-guide.md) mục 1. Drive `claude-backup-2026-11
 
 ## App notion
 
-Đã bỏ ngày 07/11/2026, thư mục trên máy đã chuyển vào Thùng rác. Mã nguồn còn trên GitHub (riêng tư): `Covandieuhanh/notion-db`, `notion-backend`, `notion-frontend`, `app-notion-goc`. File `.env` chỉ ở trên máy. Trạng thái sản phẩm xem bộ nhớ notion-v2-spec-plan (`archive/notion-app-memory/notion-v2-spec-plan.md`, chỉ Mac chính); ghi chép này từ tháng 8/2026, cần kiểm tra lại trên máy.
+Đã bỏ ngày 07/11/2026, thư mục trên máy đã chuyển vào Thùng rác. Mã nguồn còn trên GitHub (riêng tư): `Covandieuhanh/notion-db`, `notion-backend`, `notion-frontend`, `app-notion-goc`. File `.env` chỉ ở trên máy. Trạng thái sản phẩm xem bộ nhớ notion-v2-specification-plan (`archive/notion-app-memory/notion-v2-specification-plan.md`, chỉ Mac chính); ghi chép này từ tháng 8/2026, cần kiểm tra lại trên máy.

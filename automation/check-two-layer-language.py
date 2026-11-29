@@ -12,15 +12,15 @@ Công cụ chặn ba kiểu lỗi, chỉ ở phần vừa đổi (so với commi
      Tên nội dung của David được giữ: phần sau tiền tố episode-, preview-, highlight-, device-.
   2. Dòng văn bản mới trong tệp .md viết tiếng Việt không dấu (từ bốn từ quen thuộc trở lên, không có chữ có dấu).
   3. Dòng văn bản mới trong tệp .md dùng chữ viết tắt thường ngày ("vd.", "ko", "TB", "đc", "ntn").
-Không kiểm: bảng đổi tên và công cụ đổi tên, tài liệu tham khảo và nghiên cứu (tên nguồn bên ngoài),
-lưu trữ, dòng có chữ keep-old-name (cố ý giữ tên cũ). Chỉ dùng thư viện chuẩn của Python.
+Không kiểm: bảng đổi tên và công cụ đổi tên; câu văn trong tài liệu tham khảo và nghiên cứu (trích nguồn bên ngoài; tên tệp vẫn kiểm);
+dòng có chữ keep-old-name (cố ý giữ tên cũ). Chỉ dùng thư viện chuẩn của Python.
 """
 import os, re, subprocess, sys
 
 R = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 BANG = os.path.join(R, 'knowledge-base', 'rename-table.md')
 TU_VUNG = os.path.join(R, 'knowledge-base', 'machine-vocabulary.md')
-BO_QUA = ('references/', 'research/', 'archive/', 'hermes/', '.claude-plugin/')  # keep-old-name
+BO_QUA = ('references/', 'research/')   # chỉ khi kiểm câu văn: trích nguồn bên ngoài; tên tệp thì kiểm mọi nơi
 BO_QUA_TEP = ('knowledge-base/rename-table.md', 'knowledge-base/machine-vocabulary.md', 'automation/rename/rename.py', 'automation/check-two-layer-language.py')
 TIEN_TO_NOI_DUNG = ('episode-', 'preview-', 'highlight-', 'device-', '_session-', '_buoi-')   # keep-old-name
 # Từ tiếng Việt viết không dấu hay gặp trong câu văn (không trùng từ tiếng Anh thông dụng)
@@ -82,8 +82,12 @@ def chua_theo_doi(*mau):
     return ds
 
 
+def bo_qua_ten(p):
+    return p in BO_QUA_TEP or '/node_modules/' in p
+
+
 def bo_qua(p):
-    return p in BO_QUA_TEP or any(p.startswith(b) or ('/' + b) in p for b in BO_QUA) or '/node_modules/' in p
+    return bo_qua_ten(p) or any(p.startswith(b) or ('/' + b) in p for b in BO_QUA)
 
 
 def moc():
@@ -144,7 +148,7 @@ def main():
 
 def kiem(tat_ca, viet, vung, loi):
     for p in tep_doi(tat_ca):
-        if bo_qua(p):
+        if bo_qua_ten(p):
             continue
         for phan in p.split('/'):
             if phan.lstrip('._').startswith(TIEN_TO_NOI_DUNG):

@@ -1031,3 +1031,6 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | bo-qua | skipped | danh sách bỏ qua |
 | AGENTS.mau.md | AGENTS.template.md | mẫu chỉ dẫn toàn cục cho Codex |
 | bot-rules.moi.md | bot-rules.draft.md | bản nháp luật bot Sổ nhớ cho bộ nhận tin mới |
+| notion-local-dev-environment | notion-local-development-environment | môi trường phát triển trên máy của App notion (lưu trữ) |
+| notion-3tier-architecture | notion-three-tier-architecture | kiến trúc ba tầng của App notion (lưu trữ) |
+| notion-v2-spec-plan | notion-v2-specification-plan | đặc tả và kế hoạch bản 2 của App notion (lưu trữ) |
