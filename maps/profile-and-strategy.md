@@ -14,7 +14,7 @@ Gốc: [bản đồ bộ não](README.md). AI sửa các file hồ sơ phải h�
 ## Nghề và kinh doanh
 - [career-strategy.md](../knowledge-base/career-strategy.md) — ba hướng nghề, bảng giá, lằn ranh nghề: mở khi việc liên quan tới khách, giá, sản phẩm.
 - [role-models/README.md](../knowledge-base/role-models/README.md) — bản đồ hình mẫu: cây từ mục lớn xuống mục nhỏ rồi tới hình mẫu đã thành công; tra trước mọi việc, nhật ký nghiên cứu.
-- [business-model.md](../knowledge-base/business-model.md) — khung học từ cố vấn chiến lược (ba phạm trù, chín kỹ năng, bốn bước, vòng vấn đề, đào tạo · áp dụng · thay đổi); xương sống của [root-thinking.md](../knowledge-base/root-thinking.md).
+- [business-model.md](../knowledge-base/business-model.md) — ba bộ khung tư duy và cách ghép, bóc tách nhiều cấp, tên và nhánh của chín số Từ trường số, vòng giải quyết vấn đề, đào tạo · áp dụng · thay đổi; xương sống của [root-thinking.md](../knowledge-base/root-thinking.md).
 - [content-strategy.md](../knowledge-base/content-strategy.md) — kênh video và bộ lọc nội dung; chi tiết sản xuất ở [Sản xuất video](video-production.md).
 - [idea-list.md](../projects/idea-list.md) — ý tưởng chưa chốt (Company OS, talkshow hai đầu, Telegram cho thành viên).
 - [interviews/2026-11-20-video-editing-thinking.md](../projects/interviews/2026-11-20-video-editing-thinking.md) — phỏng vấn thiết kế: dạy tư duy dựng video thành file để AI nào ở máy nào cũng dựng được (đợt 1 xong, đợt 2 gồm trường hợp đã giải và bài kiểm).

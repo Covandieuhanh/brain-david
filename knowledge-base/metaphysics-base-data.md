@@ -14,7 +14,7 @@ description: "Từ trường số (david.md mục 7: nội dung theo hướng tr
   - **Mệnh** = kết quả của ngày tháng năm sinh, tính như **số đường đời** của thần số học.
   - **Vận** = kết quả của họ và tên đầy đủ, tính như **số sứ mệnh** của thần số học.
   - Từ trường số có cả **đạo** và **đời**; David cập nhật dần ở mục này. Phần ghi thêm được liên kết với khối tương ứng của `root-thinking.md` (mục 6).
-  - Chín số của từ trường số sau này ứng với chín kỹ năng, ngành nghề trong kinh doanh (`business-model.md` mục 3); David bổ sung khi có dịp.
+  - Tên đại diện, nhánh bên trong và cách xếp ba hạng mục của chín số Từ trường số nằm ở [Chín kỹ năng và ngành nghề](business-model.md#3-chín-kỹ-năng-và-ngành-nghề-khung-gốc-của-mọi-việc-kinh-doanh).
 - Xem số cho một người cụ thể: chỉ trong buổi riêng, khi người đó đồng ý, dùng như một lăng kính để tự quan sát bản thân; trò chuyện trước, xem số sau; không dùng làm căn cứ cho quyết định lớn; không áp dụng với người dưới 18 tuổi; không đề xuất đổi tên hoặc đổi số; không hỏi hay ghi số căn cước.
 
 ## 9. Dữ liệu nền huyền học (thông tin nền, tách khỏi nghề)
