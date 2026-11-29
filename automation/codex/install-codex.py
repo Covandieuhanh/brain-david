@@ -8,6 +8,8 @@ Chạy lại nhiều lần không trùng. Làm ba việc, để Codex đi cùng 
      phiếu việc, phiếu đang mở). Codex hỏi tin cậy hook mới một lần: mở /hooks trong Codex và chọn Trust.
 """
 import json, os, shutil, sys, time
+if os.environ.get('BRAIN_TEST_SANDBOX') == '1':   # lượt thử AI (automation/portability/test-ai.sh): không đụng cấu hình máy thật
+    print('Bỏ qua: đang trong lượt thử AI (BRAIN_TEST_SANDBOX=1), không cài vào máy thật.'); sys.exit(0)
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]

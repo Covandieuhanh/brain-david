@@ -35,11 +35,11 @@ Phần chỉ chạy trên Mac chính (bot Telegram, lịch tự chạy, trang xe
 
 1. **Viết đúng từ đầu** (mọi script, skill dùng chung):
    - Đường dẫn tính từ vị trí của script hoặc từ repo, không ghi cố định `/Users/<tên>` hay thư mục riêng của một AI.
-   - Lệnh có cú pháp khác giữa macOS và Linux thì có đường lùi trên cùng dòng: `stat -f … || stat -c …`, `date -j … || date -d …`, `sed -i.bak` (chạy cả hai) thay cho `sed -i ''`; công cụ chỉ macOS (`sips`, `osascript`, `qlmanage`) đặt sau `command -v` và có nhánh cho Linux.
+   - Lệnh có cú pháp khác giữa macOS và Linux thì có đường lùi **đúng loại, trên cùng dòng**: `stat -f … || stat -c …`, `date -j … || date -d …`, `sed -i.bak` (chạy cả hai) thay cho `sed -i ''`; `timeout` qua hàm có `command -v timeout`/`gtimeout`; công cụ chỉ macOS (`sips`, `osascript`, `qlmanage`) có `uname` hoặc `command -v` trên cùng dòng, và có nhánh cho Linux.
    - Skill nhắc công cụ riêng của một AI thì bảng "Công cụ riêng của từng AI" trong `AGENTS.md` phải có cách tương đương.
 2. **Kiểm trên máy:** `python3 -I automation/check-ai-independence.py` (chạy khi đẩy GitHub, chặn khi sai).
 3. **Thử máy sạch:** `bash automation/portability/clean-install-test.sh` cài bộ não vào thư mục nhà tạm rồi chạy cài đặt, đồng bộ, phiếu việc, mọi bộ kiểm. GitHub tự chạy bài này trên Ubuntu và macOS mỗi lần đẩy (`.github/workflows/portability.yml`); kết quả ở tab Actions của repo.
-4. **Thử AI:** `bash automation/portability/test-ai.sh <claude|codex|gemini>` giao một việc mẫu không nhắc phiếu trong bản sao tạm; đạt khi AI tự mở phiếu, đánh dấu ít nhất bốn bước đúng thứ tự, `check` đạt, có đầu ra, liên kết 0 gãy. Chạy khi đổi `AGENTS.md`, luật phiếu việc, hoặc thêm một AI mới.
+4. **Thử AI:** `bash automation/portability/test-ai.sh <claude|codex|gemini>` giao một việc mẫu không nhắc phiếu trong bản sao tạm; đạt khi AI tự mở phiếu, đánh dấu ít nhất bốn bước đúng thứ tự, `check` đạt, có đầu ra, liên kết 0 gãy. Lượt thử cách ly khỏi máy thật: biến `BRAIN_TEST_SANDBOX=1` làm mọi bộ cài bỏ qua, git không đẩy được lên GitHub thật, kho phiếu tạm. Chạy khi đổi `AGENTS.md`, luật phiếu việc, hoặc thêm một AI mới.
 5. AI mới chưa có trong bảng: thêm lối vào (tệp chỉ dẫn mà AI đó tự đọc, chỉ trỏ về `AGENTS.md`), thêm dòng vào bảng trên, chạy bước 4.
 
 ## Điểm duyệt

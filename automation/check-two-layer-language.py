@@ -145,7 +145,7 @@ def kiem(tat_ca, viet, vung, loi):
         if bo_qua(p):
             continue
         for so, d in ds:
-            if 'keep-old-name' in d or 'external-tool' in d:   # cờ của công cụ bên ngoài (ffmpeg, LibreOffice…): không đổi được
+            if 'keep-old-name' in d or re.search(r'#\s*external-tool\s*$', d):   # cờ của công cụ bên ngoài (chú thích cuối dòng): không đổi được
                 continue
             for m in re.finditer(r'(?<![\w:(-])--([a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?![a-z0-9-])(?!\s*:)', d):   # bỏ biến CSS (--bg: …, var(--bg))
                 la = [t for t in tu_cua(m.group(1)) if t not in vung]

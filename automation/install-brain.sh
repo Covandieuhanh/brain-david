@@ -7,6 +7,7 @@
 #   --video-only: máy chỉ dựng video (Windows qua WSL2, Mac khác; David 20/11/2026) — đồng bộ 2 chiều như Mac chính, nhưng không cài
 #   bot Telegram, lịch tự chạy, trang xem kết quả. Máy không phải Mac tự bật chế độ này. Công cụ dựng: automation/other-devices/install-video-tools.sh
 set -euo pipefail
+[ "${BRAIN_TEST_SANDBOX:-}" = 1 ] && { echo "Bỏ qua: đang trong lượt thử AI (BRAIN_TEST_SANDBOX=1), không cài vào máy thật."; exit 0; }
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 CL="$HOME/.claude"
 CHI_VIDEO=0; DU_AN=""

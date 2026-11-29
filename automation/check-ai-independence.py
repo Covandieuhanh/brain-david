@@ -34,8 +34,17 @@ SCRIPT = ('.py', '.sh', '.mjs', '.js', '.jsx', '.swift')
 THU_MUC_AI = re.compile(r'(~|\$HOME|process\.env\.HOME[^\n]{0,20}|os\.path\.expanduser\(["\']~)[/"\', ]*\.(claude|codex)/')
 THAY_THE = re.compile(r'\.agents/skills|\.codex/skills.*\.claude|\.claude.*\.codex|<repo|chỉ Claude|riêng Claude|cho Claude|Claude Code đọc|mọi AI')
 MAY = re.compile(r'/Users/[a-z]+/|~/Documents/brain-david|\$HOME/Documents/brain-david')
-HDH = re.compile(r"sed -i ?''|sed -i ['\"]|\bstat -[fc] |\bdate -[jv]\b|\bdate -v[+-]|\bdate -d |\b(osascript|pbcopy|pbpaste|sips|afplay|mdls|launchctl|caffeinate|pmset|diskutil|tmutil|ditto)\b|\bdefaults (read|write)\b|\bopen -a\b")
-DUONG_LUI = re.compile(r"\|\||command -v|uname|Darwin|darwin|platform|which ")
+# Luật 4: (mẫu chỉ một hệ điều hành, mẫu đường lùi hợp lệ trên cùng dòng)
+HDH = [
+    (r"sed -i ?''", None),                                         # chỉ BSD: dùng sed -i.bak (chạy cả hai)
+    (r"sed -i ['\"]", None),                                       # chỉ GNU: dùng sed -i.bak
+    (r"\bstat -f ", r"stat -c"), (r"\bstat -c ", r"stat -f"),
+    (r"\bdate -[jv]\b|\bdate -v[+-]", r"date -d"), (r"\bdate -d ", r"date -[jv]"),
+    (r"\breadlink -f\b", r"realpath|python3"), (r"\bgrep -P\b", None),
+    (r"(^|[;&|(]\s*)timeout [0-9]", r"gtimeout|command -v timeout"),
+    (r"\b(osascript|pbcopy|pbpaste|sips|afplay|mdls|launchctl|caffeinate|pmset|diskutil|tmutil|ditto|qlmanage|xdg-open)\b|\bdefaults (read|write)\b|\bopen -a\b",
+     r"command -v|uname|Darwin|sys\.platform|platform\.system"),
+]
 CONG_CU = re.compile(r'\b(SendUserFile|AskUserQuestion|TaskCreate|TodoWrite|SendToProject|ToolSearch|EnterPlanMode|mcp__[A-Za-z_]+)')
 
 
@@ -68,16 +77,30 @@ def main():
                     loi.append(f'{rel}:{i}: trỏ vào thư mục riêng của một AI → dùng đường dẫn tính từ repo · {d.strip()[:110]}')
                 if la_script and MAY.search(d) and not d.lstrip().startswith(('#', '//')) and 'brain-david/skills/video-production/edit-video-by-style' not in d:
                     loi.append(f'{rel}:{i}: ghi cố định thư mục của một máy → tính repo từ vị trí script · {d.strip()[:110]}')
-                if f.endswith(('.sh', '.py', '.mjs', '.js')) and not d.lstrip().startswith(('#', '//')):
-                    ma = re.split(r'\s#\s|\s//\s', d)[0]               # bỏ chú thích cuối dòng
-                    m = HDH.search(ma)
-                    if m and not DUONG_LUI.search(ma):
-                        loi.append(f'{rel}:{i}: lệnh chỉ chạy trên một hệ điều hành ("{m.group(0).strip()}") mà không có đường lùi → thêm cách cho hệ còn lại trên cùng dòng · {d.strip()[:100]}')
                 if f.endswith('.md'):
                     for m in CONG_CU.finditer(d):
                         ten = 'mcp__' if m.group(1).startswith('mcp__') else m.group(1)
                         if ten not in bang:
                             loi.append(f'{rel}:{i}: công cụ riêng của Claude "{m.group(1)}" chưa có cách tương đương trong bảng của AGENTS.md')
+    for goc, ds, fs in os.walk(R):                     # luật 4: mọi script dùng chung, kể cả bộ cài và script thử
+        ds[:] = [d for d in ds if d not in ('.git', 'node_modules', '__pycache__')]
+        for f in fs:
+            rel = os.path.relpath(os.path.join(goc, f), R)
+            if not f.endswith(('.sh', '.zsh', '.py', '.mjs', '.js')) or any(rel.startswith(x) for x in rm) or rel == 'automation/check-ai-independence.py':
+                continue
+            try:
+                dong = open(os.path.join(goc, f), encoding='utf-8').read().splitlines()
+            except (UnicodeDecodeError, OSError):
+                continue
+            for i, d in enumerate(dong, 1):
+                if d.lstrip().startswith(('#', '//')):
+                    continue
+                ma = re.split(r'\s#\s|\s//\s', d)[0]                # bỏ chú thích cuối dòng
+                for mau, lui in HDH:
+                    m = re.search(mau, ma)
+                    if m and not (lui and re.search(lui, ma)):
+                        loi.append(f'{rel}:{i}: lệnh chỉ chạy trên một hệ điều hành ("{m.group(0).strip()}") mà không có đường lùi đúng loại trên cùng dòng → lá A12 bước 1 · {d.strip()[:100]}')
+                        break
     if loi:
         print(f'⛔ Độc lập AI: {len(loi)} chỗ chỉ chạy được trên một AI hoặc một máy:')
         print('\n'.join('  ' + x for x in loi[:60]))

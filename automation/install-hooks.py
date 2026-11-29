@@ -8,6 +8,8 @@
 - PermissionRequest: duyệt từ xa qua Telegram khi David vắng (automation/notebook-bot/remote-approval.py)
 Chạy lại nhiều lần không bị trùng. Dùng: python3 -I automation/install-hooks.py <đường dẫn repo> [--video-only]"""
 import json, os, subprocess, sys
+if os.environ.get('BRAIN_TEST_SANDBOX') == '1':   # lượt thử AI (automation/portability/test-ai.sh): không đụng cấu hình máy thật
+    print('Bỏ qua: đang trong lượt thử AI (BRAIN_TEST_SANDBOX=1), không cài vào máy thật.'); sys.exit(0)
 repo = os.path.abspath(sys.argv[1])
 p = os.path.expanduser("~/.claude/settings.json")
 cfg = json.load(open(p)) if os.path.exists(p) else {}
