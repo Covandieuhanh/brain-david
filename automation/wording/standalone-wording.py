@@ -43,6 +43,9 @@ SO = ('knowledge-base/root-evidence-log.md', 'knowledge-base/rename-table.md', '
       'projects/standardize-names.md', 'automation/rename/migrate-tickets.py', 'automation/wording/standalone-wording.py')
 THU_MUC_SO = ('/archive/', 'references/', 'research/', 'projects/upgrades/', 'projects/packaged/', 'projects/content-log/',
               'projects/continuous-learning/', 'node_modules/', '/reference-sources/')
+TEP_LUAT = ('AGENTS.md', 'knowledge-base/global-instructions.md', 'knowledge-base/david.md', 'process-tree.md',
+            'skills/working-standards.md', 'knowledge-base/knowledge-axis.md', 'skills/shared-operating-procedure.md')
+RE_LA_MA = re.compile(r'(?<![\w/.-])(?:quy trình|lá) ([A-H]\d{1,2})\b(?!\.)')
 DUOI = ('.md', '.json', '.py', '.sh', '.mjs', '.html', '.txt')
 MA = '|'.join(sorted(QUY_TRINH, key=len, reverse=True))
 RE_MA = re.compile(r'(?<![\w/.<"\'-])(?<!mã )(?:(lá|quy trình) )?(' + MA + r')(?![\w"\'-]|\.json|\.md)')
@@ -62,17 +65,19 @@ def thay_dong(d, p):
     o = re.match(r'(\s*\| (?:' + MA + r') \|)(.*)', d)   # cột mã đầu bảng: giữ ô mã, các ô sau vẫn gọi đủ tên
     if o:
         return o.group(1) + thay_dong(o.group(2), p)
-    phan = re.split(r'(`[^`]*`)', d)   # chỉ thay ngoài lệnh, tên tệp đặt trong dấu `…`
-    return ''.join(x if x.startswith('`') and x.endswith('`') and len(x) > 1 else thay_doan(x, p) for x in phan)
+    mau = r'(`[^`]*`|"[^"]*")' if p.endswith('.json') else r'(`[^`]*`)'   # JSON: giữ giá trị trong ngoặc kép
+    phan = re.split(mau, d)
+    return ''.join(x if x[:1] in '`"' and x[-1:] == x[:1] and len(x) > 1 else thay_doan(x, p) for x in phan)
 
 
 def thay_doan(d, p):
-    for k, v in DIEM.items():
-        d = d.replace(k, v)
+    for k, v in DIEM.items():   # "Điểm Đ1" → "Điểm duyệt …", không thành "Điểm điểm duyệt …"; không đụng đích liên kết (…Đ1…)
+        d = re.sub(r'(?<![\w#/(-])(?:([Đđ])iểm )?' + k + r'(?![\w)-])',
+                   lambda m: (v[0].upper() + v[1:]) if m.group(1) == 'Đ' else v, d)
     if True:
         d = RE_MA.sub(lambda m: f'{QUY_TRINH[m.group(2)]} (mã {m.group(2)})', d)
         d = re.sub(r'\((quy trình (?:(?!, mã)[^()])+) \(mã (\w+)\)', r'(\1, mã \2', d)   # "(lá A11, …)" → "(quy trình …, mã A11, …)"
-    if p.endswith('.md') or 'AGENTS' in d:   # trong mã, "luật 4" thường là luật riêng của chính công cụ
+    if p in TEP_LUAT or 'AGENTS' in d:   # chỉ số luật của AGENTS.md; "luật 2 của trò chơi" ở tệp khác giữ nguyên
         d = RE_LUAT.sub(lambda m: (f'{m.group(1)}, ' if m.group(1) else '') + LUAT[m.group(2)], d)
     d = RE_TANG.sub(lambda m: (f'tầng {m.group(1)} đến tầng {m.group(2)} ({", ".join(TANG[str(i)] for i in range(int(m.group(1)), int(m.group(2)) + 1))})'
                                if m.group(2) else f'tầng {m.group(1)} ({TANG[m.group(1)]})'), d)
@@ -115,6 +120,10 @@ def main():
         for i, (a, b) in enumerate(zip(dong, moi), 1):
             if a != b:
                 con.append(f'{p}:{i}: {a.strip()[:110]}')
+            elif 'keep-old-name' not in a:   # mã quy trình chưa có trong bảng tên: người soát đặt tên rồi thêm vào QUY_TRINH
+                for m in RE_LA_MA.finditer(a):
+                    if m.group(1) not in QUY_TRINH:
+                        con.append(f'{p}:{i}: mã {m.group(1)} chưa có tên đầy đủ trong bảng QUY_TRINH của công cụ')
         if lam and moi != dong:
             open(f, 'w', encoding='utf-8').write('\n'.join(moi)); doi += 1
     if lam:

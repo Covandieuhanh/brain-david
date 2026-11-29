@@ -45,7 +45,7 @@ ghi rõ là ngoại lệ. Thói quen làm việc chung (hỏi, chạy lệnh, cu
   (`edit-video-by-style/references/multi-segment-video.md` mục 11).
   Riêng khi **làm lại video cũ**: cắt màn tiêu đề và lời chào hoặc lời giới thiệu kênh cũ (tên kênh cũ, nghề cũ, kinh doanh) và chữ, viền kênh cũ in
   trong hình — chỉ đúng các đoạn đó (khối 02). Phần lằn ranh David chọn cắt thì chỉ cắt đúng đoạn đó.
-- **Chỉ cắt với video tối đa 3 phút và highlight**: khoảng lặng ít nhất 0,45 s thì rút còn khoảng 0,24 s, và cắt tiếng đệm "ờ/ừm" đứng riêng (cắt cứng). Chọn chuyển động theo ý và kiểm tra mặt khi thay đổi cỡ khung. giữ 1 s lặng sau câu hỏi kêu gọi. Clip ngắn luôn trích từ bản gốc, ưu tiên dẫn người xem về video dài trên YouTube; người xem không
+- **Rút khoảng lặng chỉ áp dụng cho video tối đa 3 phút và đoạn nổi bật**: khoảng lặng ít nhất 0,45 s thì rút còn khoảng 0,24 s, và cắt cứng bỏ tiếng đệm "ờ", "ừm" đứng riêng. Chọn chuyển động theo ý và kiểm tra mặt khi thay đổi cỡ khung. giữ 1 s lặng sau câu hỏi kêu gọi. Clip ngắn luôn trích từ bản gốc, ưu tiên dẫn người xem về video dài trên YouTube; người xem không
   chuyển sang thì clip vẫn cần tạo tương tác / tin nhắn trên Facebook, TikTok. **Vlog ghép** giữ nhịp tự nhiên.
 - Nhịp cắt và nhịp hiệu ứng đi theo ý, cách nói và hình gốc.
 - Mỗi màn gồm một ý, một hình, một câu. Không chồng 2 lớp phủ.
@@ -132,11 +132,11 @@ Ghi `<dự án>/publishing/publishing.md`:
 - Chụp thử (stills) trước khi render để Claude tự rà soát, không gửi David chốt; kiểm bản cuối theo khối 17 và 09. **Chụp có giới hạn:** chụp đúng mốc dễ lỗi (khung mới lần
   đầu, chỗ chồng lớp, điểm cắt, màn chốt, thẻ cuối, chỗ David góp ý), không chụp từng cảnh; xem bố cục thì dùng ảnh thu nhỏ.
 - **Khi có góp ý, Claude sửa rồi render lại toàn bộ ngay**, không chờ chữ "render"; bàn giao lại như lần đầu (Drive + trang xem
-  kết quả). Render nối tiếp, không song song. Claude không dừng chờ ở bước nào trước khi xong; Claude không đăng (David tự đăng), dọn dẹp làm khi David nói "chốt".
+  kết quả). Render nối tiếp, không song song. Claude làm liên tục từ đầu tới khi giao video, không dừng chờ duyệt ở bước nào (các điểm duyệt bắt buộc vẫn giữ); Claude không đăng (David tự đăng), dọn dẹp làm khi David nói "chốt".
 - **Tự lựa chọn thẩm mỹ:** người dựng chọn nhận diện trong cảnh, dấu góc, màn chốt, thẻ cuối, nhạc và mức đồ họa theo nội dung. Chuẩn âm lượng và nơi giao file theo yêu cầu dự án. Tên riêng chưa chắc chắn thì kiểm lại với nguồn.
 - **Thử skill bằng đoạn ngắn trọn một ý:** cắt từ đầu tới cuối một ý của video nguồn (không cố định số giây, không chạy cả video dài)
   vào thư mục thử riêng `episode-thu-…`, chạy theo skill, cho David xem bản cuối, xong thì dọn dẹp. Đoạn ngắn trọn ý cho kết quả tốt thì video dài cũng tốt.
-- **Dựng ngay trong phiên Claude** theo skill (`multichannel-distribution` → skill dựng). Không đề xuất dựng app hay công cụ tự động dựng video
+- **Dựng ngay trong phiên Claude** theo skill (`multichannel-distribution` → skill dựng). Claude không đề xuất dựng ứng dụng hay công cụ riêng để tự động dựng video
   trừ khi David yêu cầu, vì chạy app tốn nhiều token hơn.
 - **Mọi sản phẩm làm ra đều tải đủ lên Drive** (lời David: "khi quy trình đã làm ra sản phẩm gì thì đều tải lên drive đầy đủ hết"): làm xong thì chạy `ready-to-post.sh send <tập>` (bản dài, bản xem nhẹ, clip,
   ảnh thu nhỏ, bài đăng, chương, số liệu) và, khi tách buổi theo hướng, `ready-to-post.sh session <buổi>`; so khớp từng tệp rồi mới báo. Chỉ video gốc dung lượng quá lớn thì không tải, ghi vị trí lưu.

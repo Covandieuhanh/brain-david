@@ -4,7 +4,7 @@ description: "Chuẩn mực làm việc (tầng 1 (nguyên lý), nguyên lý dù
 
 # Chuẩn mực làm việc (nguyên lý dùng chung, mọi skill đọc trước)
 
-Mục tiêu: làm đúng quy trình, ra đúng ý ngay lần đầu, không tốn tài nguyên vô ích.
+Mục tiêu của các thói quen này: AI làm đúng quy trình, ra kết quả đúng ý David ngay lần đầu, không tốn tài nguyên vô ích.
 File này giữ **nguyên lý** dùng chung cho mọi skill (tầng 1 (nguyên lý): vì sao làm vậy). **Cách làm từng bước** (tầng 2 (quy trình)) ở [shared-operating-procedure.md](shared-operating-procedure.md), cùng số mục với file này. Quy tắc riêng của video ở `video-production/shared-rules.md`. Sáu quy tắc không được phá ở `AGENTS.md`. Mỗi ý chỉ có một nguồn duy nhất; nơi khác trỏ về.
 
 ## 0. Khi hai điều ngược nhau
@@ -24,7 +24,7 @@ File này giữ **nguyên lý** dùng chung cho mọi skill (tầng 1 (nguyên l
 Cách làm: `shared-operating-procedure.md` mục 1.
 
 ## 2. Có quy trình thì tự động hoàn toàn, chưa có thì duyệt bốn phần
-- **Việc đã có quy trình thì tự động hoàn toàn:** việc khớp một quy trình trong `process-tree.md` thì không trình bốn phần, không dừng chờ duyệt; tự làm trọn một mạch, tự thử thật tới khi chắc dùng được, xong báo kết quả. Gốc giữ cố định; quy trình là thứ tối ưu mọi lúc.
+- **Việc đã có quy trình thì tự động hoàn toàn:** việc khớp một quy trình trong `process-tree.md` thì không trình kế hoạch bốn phần để chờ duyệt (các điểm duyệt bắt buộc trong `process-tree.md` mục 1 vẫn giữ); tự làm trọn một mạch, tự thử thật tới khi chắc dùng được, xong báo kết quả. Gốc giữ cố định; quy trình là thứ tối ưu mọi lúc.
 - **Cần đổi thì sửa quy trình, không xin duyệt:** thấy quy trình sai, thiếu, cũ, hay hai chỗ ngược nhau thì chọn theo luật ưu tiên mục 0, sửa đúng một chỗ của quy trình (tầng 2 (quy trình): quy trình, skill, script), ghi nhật ký thay đổi, làm tiếp và báo trong kết quả. Vòng nhìn lại tuần và Nâng cấp cũng là quy trình: tự phân tích, tự sửa, báo sau.
 - **Việc chưa có quy trình** thì trình đủ bốn phần (Mục tiêu, Kế hoạch, Quy trình, Thực thi) kèm các điểm cần chốt, mỗi điểm có đề xuất đứng đầu, rồi dừng chờ David "duyệt". Duyệt rồi thì tự làm trọn một mạch, không dừng giữa chừng; xong viết cách vừa làm thành quy trình mới (`process-tree.md` mục 2) để lần sau tự động.
 - **Miễn báo cáo bốn phần trong chế độ tự chạy và các trao đổi ngắn** (bản kế hoạch được yêu cầu vẫn theo [luật bốn bước làm việc](../AGENTS.md#sáu-luật-không-được-phá)): câu hỏi nhanh, tra cứu, giải thích; bot Sổ nhớ ghi và tra sổ; lịch tự chạy đã có; mọi việc đã có quy trình.

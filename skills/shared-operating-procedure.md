@@ -10,9 +10,9 @@ Nguyên lý ở [working-standards.md](working-standards.md), cùng số mục. 
 
 Khi thuật ngữ ảnh hưởng tới yêu cầu, quyết định hay tiêu chí nghiệm thu, đối chiếu [hệ thuật ngữ](../knowledge-base/glossary.md) ngay khi đọc yêu cầu và dùng cùng nghĩa trong báo cáo bàn giao.
 1. Với nhiệm vụ cần đầu ra, xác định mục tiêu trước rồi bóc tách công việc. Ghi một dòng **Mục tiêu** và hai tới bốn dòng **Xong khi** (tiêu chí hoàn thành) ngay tin nhắn đầu; skill đã có "Xong khi" thì lấy từ đó. Nêu rõ đầu ra bắt buộc, cách kiểm và quyết định AI được tự chọn nếu có.
-2. Tra cây quy trình `process-tree.md`: gốc, rồi quy trình đúng việc, rồi file quy trình của quy trình, rồi chỉ những khối và hồ sơ mà bước đang làm cần.
+2. Tra cây quy trình `process-tree.md`: gốc, rồi quy trình đúng việc, rồi tệp quy trình của việc, rồi chỉ những khối và hồ sơ mà bước đang làm cần.
 3. Việc có tài nguyên: tra sổ danh mục `~/Movies/_content-catalog/content-catalog.md` (trong repo: `projects/content-catalog.md`) trước tiên.
-4. Tra hình mẫu: mở `knowledge-base/role-models/README.md`, tìm mục nhỏ của việc; chưa đủ hình mẫu thì nghiên cứu theo quy trình nghiên cứu hình mẫu (mã A8).
+4. Tra hình mẫu: mở `knowledge-base/role-models/README.md`, tìm mục nhỏ của việc; chưa đủ hình mẫu thì áp dụng quy trình nghiên cứu hình mẫu (mã A8).
 5. Không đọc cả repo; không đọc `references/`, nhật ký thay đổi, `learn-from-*` trừ khi cân nhắc đổi luật hoặc gỡ lỗi. `common-errors.md` của skill đọc một lần ở đầu phiên. File dài: tìm bằng `grep` rồi đọc đúng đoạn; đã đọc trong phiên thì không đọc lại.
 
 ### Tiếp quản công việc đang dở

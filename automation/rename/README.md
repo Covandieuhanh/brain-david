@@ -31,7 +31,7 @@ Lớp máy đọc áp dụng **mọi nơi làm việc** (David 29/11/2026: "ph�
 1. Chọn từ tiếng Anh chuẩn, viết đủ chữ, đúng nghĩa (tra [hệ thuật ngữ](../../knowledge-base/glossary.md)); không viết tắt (`highlight`, không `hl`; `duration`, không `dur`).
 2. Mỗi từ phải có trong [từ vựng tên máy đọc](../../knowledge-base/machine-vocabulary.md). Từ mới thì thêm vào khối từ vựng trong cùng lần đổi; không bao giờ thêm từ tiếng Việt không dấu.
 3. Cờ dòng lệnh mới theo cùng luật (`--dry-run`, `--video-only`). Dòng gọi công cụ bên ngoài có cờ không đổi được (LibreOffice `--outdir`) thì thêm chú thích `external-tool` cuối dòng để bộ kiểm bỏ qua. Mô-đun Python được import dùng gạch dưới (`stale_hooks.py`).
-4. `automation/check-two-layer-language.py` chạy khi đẩy GitHub và chặn tên, cờ có từ chưa có trong từ vựng, câu không dấu, chữ viết tắt.
+4. `automation/check-two-layer-language.py` chạy khi đẩy GitHub và chặn tên máy đọc hoặc cờ dòng lệnh có từ chưa có trong từ vựng tên máy đọc, chặn câu tiếng Việt không dấu và chữ viết tắt.
 
 ## 3. Đổi tên hàng loạt (khi có tên cũ cần chuẩn hoá)
 
