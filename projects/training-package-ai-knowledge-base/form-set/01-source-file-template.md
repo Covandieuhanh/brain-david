@@ -10,7 +10,7 @@ Học viên chép từng mẫu thành một file trong thư mục `brain`, đún
 
 | Mẫu | Tạo ở bước |
 |---|---|
-| bốn file gốc: `read-first.md`, `profile.md`, `luat-lam-viec.md`, `status.md` | 1 |
+| bốn file gốc: `read-first.md`, `profile.md`, `working-rules.md`, `status.md` | 1 |
 | `learning-axis.md`, `lesson.md`, `ideas.md` | 3 |
 | `projects-<ten>.md` | 4 (buổi đầu mỗi dự án) |
 | `process-tree-<task-name>.md` | 3 (bài tập, cho việc đã làm ít nhất 2 lần) và 6 |
@@ -33,7 +33,7 @@ Bạn đang làm việc với <tên>. Các file ở đây là bộ não của <t
 
 ## Đọc theo thứ tự
 1. profile.md
-2. luat-lam-viec.md
+2. working-rules.md
 3. status.md
 4. Các file khác: tra bảng dưới, mở file đúng việc đang làm.
 
@@ -44,7 +44,7 @@ Tên file bắt đầu bằng "process-tree-" là tầng 2, "principles-" là t�
 | File | Tầng | Chứa |
 |---|---|---|
 | profile.md | 0 | tôi là ai, mục tiêu |
-| luat-lam-viec.md | 0 | luật bạn phải theo |
+| working-rules.md | 0 | luật bạn phải theo |
 | status.md | 3 | việc đang dở |
 ```
 
@@ -77,7 +77,7 @@ Mô tả: Hồ sơ của <tên>: là ai, làm gì, mục tiêu, thế mạnh, c�
 
 ---
 
-## `luat-lam-viec.md` (luật AI phải theo)
+## `working-rules.md` (luật AI phải theo)
 
 Luật 4 tới 8 là **5 điều học viên hay phải nhắc AI nhất** (học viên ghi ra ở bài tập bài 1).
 
@@ -128,7 +128,7 @@ Thước không đổi: một AI mới tinh, đọc ít nhất, vẫn làm đún
 ## Bốn tầng (tầng càng cao càng ít đổi)
 | Tầng | Chứa | Tên file | Đổi khi |
 |---|---|---|---|
-| 0 Trục | cửa vào, hồ sơ, luật, trục học | read-first, profile, luat-lam-viec, learning-axis | tôi chốt sau vài ngày |
+| 0 Trục | cửa vào, hồ sơ, luật, trục học | read-first, profile, working-rules, learning-axis | tôi chốt sau vài ngày |
 | 1 Nguyên lý | vì sao làm vậy | principles-<ten> | có ít nhất 3 chuyện cùng bài học |
 | 2 Quy trình | các bước một loại việc | process-tree-<task-name> | cách làm lặp ít nhất 2 lần |
 | 3 Dữ liệu | sổ, bài học, nguồn học, trạng thái, bài kiểm | projects-, learning-sources-, lesson, ideas, status, quiz | thêm hằng ngày, chỉ thêm |

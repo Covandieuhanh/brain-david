@@ -29,7 +29,7 @@ vòng 1 tôi là ai và làm gì; vòng 2 mục tiêu và thước đo thành c�
 vòng 4 tôi muốn AI làm việc với tôi thế nào, 5 điều tôi hay phải nhắc AI nhất, điều AI không bao giờ được làm.
 Câu nào tôi trả lời mơ hồ thì hỏi lại một lần, có gợi ý sẵn 2–3 lựa chọn.
 Không hỏi mật khẩu, số giấy tờ, thông tin tài chính.
-Hỏi xong thì viết profile.md, luat-lam-viec.md, status.md (việc tôi đang làm, việc tiếp theo, việc chờ tôi quyết)
+Hỏi xong thì viết profile.md, working-rules.md, status.md (việc tôi đang làm, việc tiếp theo, việc chờ tôi quyết)
 và điền tên tôi vào read-first.md, theo đúng mẫu, viết đủ từ, không viết tắt,
 rồi hỏi tôi chỗ nào sai để sửa. Khi tôi nói "được", tạo bốn file để tôi tải về.
 ```
@@ -78,9 +78,9 @@ Trước câu lệnh này, học viên đã sao lưu bản cũ (biểu mẫu 00,
 
 ```text
 Ta dọn bộ não trong một đợt nâng cấp. Điểm đo trước: <đúng>/<tổng>; câu sai hoặc "phải tự suy": <số câu, nội dung>.
-1. Gom: tìm ý trùng hoặc gần trùng ở các file principles-, process-tree- và luat-lam-viec.md; đề xuất mỗi ý một chỗ, nơi khác chỉ ghi tên file đó.
+1. Gom: tìm ý trùng hoặc gần trùng ở các file principles-, process-tree- và working-rules.md; đề xuất mỗi ý một chỗ, nơi khác chỉ ghi tên file đó.
 2. Gỡ: tìm luật mâu thuẫn nhau; lời tôi nói sau cùng thắng; chỗ không rõ thì gom lại hỏi tôi một lần.
-3. Cất: tìm file, luật lâu không dùng hoặc đã lỗi thời; đề xuất chuyển ra ngoai-bo-nao/archive/ (không xoá hẳn): tôi sẽ xoá nó khỏi Projects và bỏ dòng của nó khỏi bảng file.
+3. Cất: tìm file, luật lâu không dùng hoặc đã lỗi thời; đề xuất chuyển ra outside-brain/archive/ (không xoá hẳn): tôi sẽ xoá nó khỏi Projects và bỏ dòng của nó khỏi bảng file.
 4. Viết rõ: với mỗi câu sai hoặc "phải tự suy", chỉ ra file làm AI hiểu sai và đề xuất câu viết lại cho rõ.
 Không đặt thêm luật mới trong đợt này: chỉ gom, gỡ, cất, và viết rõ hơn luật đã có (được thêm câu giải thích cho luật đã có).
 Đưa tôi bảng đề xuất cho cả bốn việc, chờ duyệt rồi mới tạo file.
@@ -89,7 +89,7 @@ Sửa xong, học viên **đo sau** bằng câu lệnh 6. Điểm đo sau thấp
 
 ## Câu lệnh 6 · Kiểm bằng người đọc mới
 
-Học viên dùng một AI mới hoàn toàn (biểu mẫu 00, thao tác 5), tải các file trong `brain`, **không tải gì trong `ngoai-bo-nao`**, rồi dán:
+Học viên dùng một AI mới hoàn toàn (biểu mẫu 00, thao tác 5), tải các file trong `brain`, **không tải gì trong `outside-brain`**, rồi dán:
 
 ```text
 Bạn chưa biết gì về tôi. Hãy đọc read-first.md rồi đọc tiếp theo thứ tự trong đó.

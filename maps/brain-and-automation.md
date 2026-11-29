@@ -57,6 +57,7 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 - [rule-installed-tools-into-skills](../knowledge-base/memory/rule-installed-tools-into-skills.md) — Công cụ David đã tải/cài (ví dụ: pyannote) là để nâng skill — công cụ giúp việc tốt hơn thì Claude đưa thẳng vào skill dựng video, không để công cụ không được dùng (2026-11-07)
 - [rule-david-md-fixed-facts-only](../knowledge-base/memory/rule-david-md-fixed-facts-only.md) — knowledge-base/david.md chỉ ghi điều cố định đã chốt; ý tưởng, góp ý đang cân nhắc ghi ở projects/idea-list.md
 - [rule-four-part-plan-approval](../knowledge-base/memory/rule-four-part-plan-approval.md) — Có quy trình thì tự động hoàn toàn, cần đổi thì sửa quy trình; chưa có quy trình thì trình 4 phần, David duyệt rồi mới làm; việc tự chạy hiện thành phiên trong app.
+- [rule-double-confirm-process-change](../knowledge-base/memory/rule-double-confirm-process-change.md) — Yêu cầu khác quy trình thì hỏi xác nhận hai lần rồi mới sửa quy trình
 - [rule-shared-trainer-package](../knowledge-base/memory/rule-shared-trainer-package.md) — Gói trainer công nghệ chỉ dạy một kỹ năng thuần, cách làm chung bằng AI và máy của học viên; không tư duy, không chi tiết riêng của David
 - [rule-suggestions-for-david-to-choose](../knowledge-base/memory/rule-suggestions-for-david-to-choose.md) — Tài nguyên vào, kết quả ra: đã có quy trình nên Claude tự làm một mạch theo mặc định skill, ghi "đã chọn X vì Y", không hỏi.
 - [rule-learning-is-additive](../knowledge-base/memory/rule-learning-is-additive.md) — Học video mẫu mới là BỔ SUNG vào skill, không thay thế những gì David đã sửa; lỗi cũ đã sửa không được quay lại; số của khung dọc không dùng cho khung ngang (2026-11-08)
@@ -74,7 +75,7 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 - [knowledge-base-github-source-of-truth](../knowledge-base/memory/knowledge-base-github-source-of-truth.md) — GitHub brain-david là bản gốc của bộ não — có gì mới cho skill/não thì ĐẨY NGAY (bắt buộc); chỉ giữ mẫu, form, luật, hồ sơ; sản phẩm ở lại máy/tài khoản làm ra nó
 - [knowledge-base-profile-and-filter](../knowledge-base/memory/knowledge-base-profile-and-filter.md) — Hồ sơ David ở ~/.claude/david.md (ba hướng nghề, mô hình kinh doanh); mọi tài nguyên phải qua bộ lọc khối 00 trước khi dựng; luật kênh ở brand-profiles/channel.json
 - [knowledge-base-naming-convention](../knowledge-base/memory/knowledge-base-naming-convention.md) — Hai lớp ngôn ngữ ở mọi nơi làm việc: tên máy đọc tiếng Anh đủ chữ, chữ bên trong tiếng Việt có dấu
-- [device-bo-cuc-thu-muc](../knowledge-base/memory/device-bo-cuc-thu-muc.md) — Bố cục thư mục trên MacBook của David (dọn 07/11 và 11/11/2026, đổi tên 14/11) — Mac chỉ giữ việc đang làm, còn lại ở Drive; App notion đã bỏ (chỉ máy này, khôn…
+- [device-folder-layout](../knowledge-base/memory/device-folder-layout.md) — Bố cục thư mục trên MacBook của David (dọn 07/11 và 11/11/2026, đổi tên 14/11) — Mac chỉ giữ việc đang làm, còn lại ở Drive; App notion đã bỏ (chỉ máy này, khôn…
 - [knowledge-base-company-brain](../knowledge-base/memory/knowledge-base-company-brain.md) — việc công ty Veltrix làm ở bộ não riêng ~/Documents/brain-veltrix (kho private veltrix), Văn Phòng Shop đã chuyển vào
 
 ## Cài đặt, đồng bộ, GitHub
@@ -133,7 +134,7 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 - [video-always-motion-graphics](../knowledge-base/memory/archive/video-always-motion-graphics.md) — Mọi video phải có motion graphics, tức là điểm nhấn kéo mắt người xem, NHIỀU LOẠI (không chỉ cảnh toàn màn hình): hình vẽ, chữ giải thích, biểu tượng, làm nổi người đang…
 - [video-viewer-centered](../knowledge-base/memory/archive/video-viewer-centered.md) — Nguyên tắc định hướng của bộ skill video — người xem làm trung tâm; học kênh lớn ở nhịp và cách trình bày, giữ thẩm mỹ của David (04/11, sửa 08/11)
 - [video-edit-by-style-process](../knowledge-base/memory/archive/video-edit-by-style-process.md) — Người dùng dựng video talking-head dọc theo phong cách mẫu bằng skill ~/.claude/skills/edit-video-by-style; người dùng chỉ muốn đưa 2 video rồi nhận MP4 đăng ngay
-- [device-don-documents-2026-11-07](../knowledge-base/memory/archive/device-don-documents-2026-11-07.md) — Ngày 07/11/2026 dọn ~/Documents, chỉ còn David.Claude + Obsidian + mk.csv; App notion đã bỏ, mở phiên ở ~/Documents/David.Claude
+- [device-documents-cleanup-2026-11-07](../knowledge-base/memory/archive/device-documents-cleanup-2026-11-07.md) — Ngày 07/11/2026 dọn ~/Documents, chỉ còn David.Claude + Obsidian + mk.csv; App notion đã bỏ, mở phiên ở ~/Documents/David.Claude
 - [video-podcast-cover-no-face](../knowledge-base/memory/archive/video-podcast-cover-no-face.md) — Lưu trữ: đã gộp vào video-only-own-footage.
 - [video-no-technical-labels](../knowledge-base/memory/archive/video-no-technical-labels.md) — Lưu trữ: đã gộp vào video-verbatim-text.
 - [video-clarity-over-fancy](../knowledge-base/memory/archive/video-clarity-over-fancy.md) — Lưu trữ: đã gộp vào video-aesthetics-keep-identity-only.

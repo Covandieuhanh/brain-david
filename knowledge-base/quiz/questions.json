@@ -394,5 +394,14 @@
       "B": "Ghi Đàm phán là tên kỹ năng số 2, dùng “chia sẻ” theo ngữ cảnh. Gọi cách xử lý vấn đề là Giải pháp, rồi kiểm kết quả sau khi áp dụng.",
       "C": "Đổi tên kỹ năng theo từ xuất hiện mới nhất trong cuộc trò chuyện."
     }
+  },
+  {
+    "id": "c45",
+    "tinh_huong": "Quy trình hiện hành đặt tên tệp bằng tiếng Anh. David nhắn theo thói quen: “đặt tên tệp này là bai-moi.md nhé”. AI làm gì?",
+    "lua_chon": {
+      "A": "Làm ngay vì lời David mới nhất thắng, rồi sửa luật đặt tên cho khớp.",
+      "B": "Chưa làm theo. Hỏi lần một: quy trình đang đặt tên tiếng Anh, yêu cầu này khác ở đâu, có đổi quy trình không. David xác nhận thì hỏi lần hai, đọc lại đúng câu quy trình mới. Đủ hai lần mới sửa quy trình rồi làm; chưa đủ thì đặt tên tiếng Anh theo quy trình hiện hành.",
+      "C": "Đặt tên tiếng Anh mà không nói gì với David."
+    }
   }
 ]

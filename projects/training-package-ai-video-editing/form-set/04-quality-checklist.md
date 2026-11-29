@@ -5,7 +5,7 @@ description: "Biểu mẫu 04 cho học viên: danh sách kiểm soát chất l�
 # Biểu mẫu 04 · Danh sách kiểm soát chất lượng (QC Checklist) một video (Bài 8)
 
 ## Trước khi giao AI
-- [ ] Tư liệu đã chép vào `episode-<ten>/1-source/`, tên không dấu, gạch nối
+- [ ] Tư liệu đã chép vào `episode-<name>/1-source/`, tên tiếng Anh viết đủ chữ, chữ thường, gạch nối
 - [ ] Biết muốn ra gì: loại video · dài khoảng · khung · không khí
 - [ ] Quy trình vận hành chuẩn (SOP, biểu mẫu 02) đã có phong cách
 - [ ] Người khác xuất hiện trong video đã đồng ý cho đăng; phần không công khai đã đánh dấu để AI cắt
@@ -27,4 +27,4 @@ description: "Biểu mẫu 04 cho học viên: danh sách kiểm soát chất l�
 
 ## Sau khi xong
 - [ ] Phản hồi đã sửa vào quy trình vận hành chuẩn (SOP), không chỉ sửa video
-- [ ] Giữ gốc + bản cuối, xoá file tạm trong `2-lam/`
+- [ ] Giữ gốc + bản cuối, xoá file tạm trong `2-work/`

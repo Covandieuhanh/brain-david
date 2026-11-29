@@ -6,7 +6,7 @@ description: "Biểu mẫu 03 gói dựng bộ não: mẫu bài kiểm (câu h�
 
 Bài kiểm là cách duy nhất để biết chắc bộ não dạy AI đúng hay không. **Câu hỏi và đáp án tách hai file:**
 - `brain/quiz.md`: chỉ câu hỏi, tải lên cùng bộ não (tầng 3), có dòng trong bảng file ở `read-first.md`.
-- `ngoai-bo-nao/answers.md`: đáp án, **không bao giờ tải lên AI**. Vì nằm ngoài bộ não nên không cần dòng trong bảng file.
+- `outside-brain/answers.md`: đáp án, **không bao giờ tải lên AI**. Vì nằm ngoài bộ não nên không cần dòng trong bảng file.
 
 ## `quiz.md`
 
@@ -29,7 +29,7 @@ Mô tả: Đáp án bài kiểm. Giữ ngoài bộ não, không tải lên khi c
 
 | Câu | Đáp án | Vì sao | Nằm ở file | Từ lỗi ngày |
 |---|---|---|---|---|
-| 1 | B | <…> | luat-lam-viec.md luật 4 | <ngày> |
+| 1 | B | <…> | working-rules.md luật 4 | <ngày> |
 ```
 
 ## Câu kiểm tốt

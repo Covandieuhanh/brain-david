@@ -62,7 +62,7 @@ MO_LENH = f'''<section id="open-command-window">
 <div class="win" style="max-width:1664px">
 <div class="bar"><x-shape kind="ellipse" class="dot" style="background:#E8742A"></x-shape><x-shape kind="ellipse" class="dot" style="background:#F2C14E"></x-shape><x-shape kind="ellipse" class="dot" style="background:#8FD3A6"></x-shape><p class="ttl">Cửa sổ hiện ra trông như thế này</p></div>
 <div class="term">
-<p class="cmd">may-cua-ban ~ % <span style="color:#F7F5F0">▍</span></p>
+<p class="cmd">your-machine ~ % <span style="color:#F7F5F0">▍</span></p>
 <p class="dim">← con trỏ nhấp nháy: máy đang chờ bạn gõ. Chữ trước dấu % (hay &gt; trên Windows) là tên máy, mỗi máy một khác.</p>
 </div>
 </div>
@@ -89,8 +89,8 @@ D = {
 2: dict(after="goals",
   title="SOP giống công thức nấu ăn dán trên tủ lạnh",
   rows=[("BookOpen", "Công thức nấu ăn: ai đọc cũng nấu ra <b>cùng một vị</b>", "FileText", "<b>SOP</b>: AI đọc mỗi lần, dựng ra <b>cùng một phong cách</b>"),
-        ("Archive", "Ba ngăn bếp: đồ sống · đang sơ chế · món đã bày", "FolderOpen", "Ba ngăn thư mục: <b>1-source</b> · <b>2-lam</b> · <b>3-export</b>"),
-        ("Utensils", "Gọi món: “cho tôi bát phở tái, ít hành”", "MessageSquareText", "<b>Câu giao việc</b>: “Dựng episode-thu, dọc, 30 giây”"),
+        ("Archive", "Ba ngăn bếp: đồ sống · đang sơ chế · món đã bày", "FolderOpen", "Ba ngăn thư mục: <b>1-source</b> · <b>2-work</b> · <b>3-export</b>"),
+        ("Utensils", "Gọi món: “cho tôi bát phở tái, ít hành”", "MessageSquareText", "<b>Câu giao việc</b>: “Dựng episode-test, dọc, 30 giây”"),
         ("PencilLine", "Khách chê mặn → đầu bếp <b>sửa luôn công thức</b>", "RefreshCw", "<b>Phản hồi</b> → AI sửa video và sửa một câu trong SOP")],
   note="Hình ảnh công thức nấu ăn giúp học viên hiểu vì sao phải viết SOP: không có công thức thì mỗi lần nấu một vị.",
   gloss=[("FileText", "SOP (quy trình vận hành chuẩn)", "Sổ tay cách làm. AI đọc nó trước mỗi lần dựng."),
@@ -98,7 +98,7 @@ D = {
          ("FolderOpen", "Thư mục tập", "Một video, một thư mục riêng, trong có ba ngăn."),
          ("MessageSquareText", "Câu giao việc", "Một câu nói rõ: tư liệu nào, ra gì, khung nào, dài bao nhiêu."),
          ("RefreshCw", "Phản hồi", "Bạn xem rồi nói chỗ chưa ưng. AI sửa và ghi nhớ vào SOP."),
-         ("Type", "Tên không dấu", "Viết episode-khai-truong thay cho “Tập khai trương”: máy đọc không lỗi.")],
+         ("Type", "Tên tiếng Anh", "Viết episode-grand-opening thay cho “Tập khai trương”: máy và mọi AI đọc đúng nghĩa, không lỗi.")],
   gnote="Nhấn mạnh: SOP viết bằng tiếng Việt bình thường, không phải lập trình."),
 3: dict(after="goals",
   title="AI không có mắt: nó hiểu video như người đọc hồ sơ",

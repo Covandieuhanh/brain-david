@@ -16,6 +16,7 @@ Mọi tệp dưới đây nằm trong repo công khai brain-david như các ph�
 ## Lịch tự chạy
 
 - [run-schedule-table](../automation/schedule/run-schedule-table.md) — Bảng lịch: giờ chạy, tên việc, lời giao; máy canh bot đọc mỗi phút.
+- [daily-standards-check](../automation/schedule/assignment-prompts/daily-standards-check.md) — Lời giao 07:20: tự kiểm mọi chuẩn của bộ não (`automation/standards-check.sh`), lệch đâu tự sửa theo đúng lá
 - [message-digest](../automation/schedule/assignment-prompts/message-digest.md) — Lời giao 7:00 sáng: tổng hợp tin Zalo, Messenger, Telegram (skill [message-digest](../skills/message-digest/SKILL.md), lá E1).
 - [nightly-collect-and-classify](../automation/schedule/assignment-prompts/nightly-collect-and-classify.md) — Lời giao 23:00: gom và phân loại nguyên liệu (skill [productize](../skills/productize/SKILL.md) Việc 1, lá E2).
 - [weekly-packaging](../automation/schedule/assignment-prompts/weekly-packaging.md) — Lời giao 06:30 thứ 6: đóng gói sản phẩm (productize Việc 2).

@@ -15,6 +15,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 - [Bot Sổ nhớ là thư ký, tiết kiệm token](rule-notebook-bot-secretary.md) — dùng Sonnet, ít công cụ, luật lõi gọn, nối dòng không đọc file, dọn phiên sau 10 phút; phiên Claude thuộc bot Điều hành (22/11)
 - [Việc gì cũng có quy trình, đi từ gốc lên](rule-every-task-has-a-process.md) — tra cây `process-tree.md`; việc mới làm xong thì viết thành quy trình lá; GitHub luôn dựng lại được kết quả mới nhất (22/11)
 - [Có quy trình thì tự động hoàn toàn](rule-four-part-plan-approval.md) — có lá thì tự làm trọn, cần đổi thì sửa quy trình, không xin duyệt (26/11); chưa có lá thì duyệt 4 phần trước; việc tự chạy hiện thành phiên trong app (14/11)
+- [Đổi quy trình phải xác nhận hai lần](rule-double-confirm-process-change.md) — yêu cầu khác quy trình (thường do thói quen) thì hỏi hai lần rồi mới sửa quy trình (29/11)
 - [Tài nguyên vào, kết quả ra](rule-suggestions-for-david-to-choose.md) — đã có quy trình nên tự làm một mạch theo mặc định của skill, ghi "đã chọn X vì Y" (11/11, sửa 26/11)
 - [Học là bổ sung](rule-learning-is-additive.md) — học mẫu chỉ thêm, giữ các quy tắc chặn cũ; học nguyên lý để cải tiến cái đang có, không sao chép từng hiệu ứng rời (20/11); khung mới thì chụp đủ lớp trước khi render (08/11)
 - [Kết quả hơn tốc độ](rule-results-over-speed.md) — bước cần kết quả render thì chờ; muốn rút ngắn thì trao đổi với David (05/11)
@@ -63,5 +64,5 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 
 ## Chỉ máy Mac chính (file không lên GitHub)
 
-- [Bố cục thư mục máy này](device-bo-cuc-thu-muc.md) — brain-david (lối tắt David.Claude), 1-career, 2-personal; hợp đồng và giấy tờ ở 2-personal/legal (15/11); Mac chỉ giữ việc đang làm; dọn 07/11 bỏ App notion (07/11, 11/11; gộp 14/11)
-- [Xoá phiên app Claude](device-xoa-phien-app-claude.md) — thoát app, chuyển local_*.json đi sao lưu, ghi deleted_<id>, mở lại app (20/11)
+- [Bố cục thư mục máy này](device-folder-layout.md) — brain-david (lối tắt David.Claude), 1-career, 2-personal; hợp đồng và giấy tờ ở 2-personal/legal (15/11); Mac chỉ giữ việc đang làm; dọn 07/11 bỏ App notion (07/11, 11/11; gộp 14/11)
+- [Xoá phiên app Claude](device-delete-claude-app-sessions.md) — thoát app, chuyển local_*.json đi sao lưu, ghi deleted_<id>, mở lại app (20/11)

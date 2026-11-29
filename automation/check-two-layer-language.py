@@ -22,7 +22,7 @@ BANG = os.path.join(R, 'knowledge-base', 'rename-table.md')
 TU_VUNG = os.path.join(R, 'knowledge-base', 'machine-vocabulary.md')
 BO_QUA = ('references/', 'research/')   # chỉ khi kiểm câu văn: trích nguồn bên ngoài; tên tệp thì kiểm mọi nơi
 BO_QUA_TEP = ('knowledge-base/rename-table.md', 'knowledge-base/machine-vocabulary.md', 'automation/rename/rename.py', 'automation/check-two-layer-language.py')
-TIEN_TO_NOI_DUNG = ('device-',)   # tên tập sau episode- cũng là tiếng Anh từ 29/11/2026
+TIEN_TO_NOI_DUNG = ()   # mọi tên đều tiếng Anh, kể cả sau episode- và device- (29/11/2026)
 # Từ tiếng Việt viết không dấu hay gặp trong câu văn (không trùng từ tiếng Anh thông dụng)
 KHONG_DAU = set('khong duoc nhung cua mot nguoi viec lam voi trong nay khi thi cac nhieu phai nen dang bang chua cung '
                 'nhu sau truoc hoac neu vao ra theo tung moi rieng chung dung xong giao duyet kiem tao sua them bot '

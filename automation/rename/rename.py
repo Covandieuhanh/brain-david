@@ -31,9 +31,7 @@ BAO_VE = re.compile(r"com\.david\.[a-z0-9.-]+|channels/[a-z0-9-]+"
 TIEN_TO = [('xem-nhanh-', 'preview-'), ('tap-', 'episode-'), ('hl-', 'highlight-'), ('thiet-bi-', 'device-'), ('buoi-tap-', 'session-'), ('buoi-episode-', 'session-')]   # keep-old-name
 # Tiền tố tên tập (đã là tiếng Anh): phần tên tập phía sau cũng dịch theo bảng (David 29/11/2026: mọi tên máy chạm tới đều tiếng Anh)
 TIEN_TO_TAP = ('episode-', 'preview-', 'highlight-', 'session-')
-BO_QUA_DUONG = ('/automation/rename/', 'check-two-layer-language.py',   # tài liệu về chính việc đổi tên: nói tới tên cũ có chủ đích
-                '/projects/training-package-ai-video-editing/slide/lesson-', '/projects/training-package-ai-video-editing/form-set/',
-                '/export-pptx/build-additions.py', '/export-pptx/rewrite-for-clarity.py')   # nội dung bài giảng bán cho khách: ví dụ thư mục là chữ trong bài
+BO_QUA_DUONG = ('/automation/rename/', 'check-two-layer-language.py')   # tài liệu về chính việc đổi tên: nói tới tên cũ có chủ đích
 BO_QUA_TEP = ('rename-table.md', 'bang-doi-ten.md', 'rename.py', 'doi-ten.py')   # bảng và chính công cụ: giữ tên cũ
 TU = re.compile(r'(?<![A-Za-z0-9])[a-z0-9]+(?:[-_][a-z0-9]+)*(?![A-Za-z0-9])')
 

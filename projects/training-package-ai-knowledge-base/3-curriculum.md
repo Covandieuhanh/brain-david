@@ -22,7 +22,7 @@ Mỗi bài gồm: **Mục tiêu · Nội dung · Thực hành · Bài tập · X
 ## Bài 1 · AI quên gì, bộ não bằng file lưu gì
 - **Mục tiêu:** học viên hiểu lý do cần bộ não bằng file; chuẩn bị xong môi trường làm việc.
 - **Nội dung:** mỗi cuộc trò chuyện mới AI bắt đầu từ số 0; "trí nhớ" có sẵn trong ứng dụng ngắn, khó sửa, không chuyển đi được; file thì đọc được, sửa được, AI nào cũng dùng được. Thước đo không đổi: AI mới hoàn toàn đọc ít nhất vẫn làm đúng. Hai mức cơ bản và nâng cao. Bảng từ mới (biểu mẫu 00). Luật an toàn: không lưu mật khẩu, mã OTP, giấy tờ, dữ liệu riêng của khách hàng.
-- **Thực hành:** trainer demo: hỏi một AI mới "tôi là ai, tôi muốn làm việc thế nào" khi chưa nạp và khi đã nạp bộ não mẫu. Học viên làm thao tác 1 và 2 của biểu mẫu 00: tạo thư mục `brain`, `ngoai-bo-nao`, tạo Projects "Bộ não".
+- **Thực hành:** trainer demo: hỏi một AI mới "tôi là ai, tôi muốn làm việc thế nào" khi chưa nạp và khi đã nạp bộ não mẫu. Học viên làm thao tác 1 và 2 của biểu mẫu 00: tạo thư mục `brain`, `outside-brain`, tạo Projects "Bộ não".
 - **Bài tập:** ghi ra **5 điều** học viên phải nhắc lại AI nhiều lần nhất.
 - **Xong khi:** có hai thư mục, có Projects, có danh sách 5 điều thường phải nhắc.
 
@@ -49,7 +49,7 @@ Mỗi bài gồm: **Mục tiêu · Nội dung · Thực hành · Bài tập · X
 
 ## Bài 5 · Lỗi thành câu kiểm
 - **Mục tiêu:** lỗi đã sửa một lần thì AI không lặp lại.
-- **Nội dung:** "lỗi" là lần nào mình phải nhắc lại, chỉnh lời, hay đổi cách làm của AI. Mỗi lỗi được sửa ở ba vị trí: đúng file gây lỗi; một câu hỏi trong `quiz.md` (tình huống, 4 lựa chọn, không có đáp án); một dòng trong `ngoai-bo-nao/answers.md` (đáp án, lý do, nằm ở file nào). Đáp án không bao giờ được tải lên AI. Bài kiểm chỉ tăng thêm, không giảm.
+- **Nội dung:** "lỗi" là lần nào mình phải nhắc lại, chỉnh lời, hay đổi cách làm của AI. Mỗi lỗi được sửa ở ba vị trí: đúng file gây lỗi; một câu hỏi trong `quiz.md` (tình huống, 4 lựa chọn, không có đáp án); một dòng trong `outside-brain/answers.md` (đáp án, lý do, nằm ở file nào). Đáp án không bao giờ được tải lên AI. Bài kiểm chỉ tăng thêm, không giảm.
 - **Thực hành:** lấy các dòng "Đã sửa AI" trong sổ dự án, chạy câu lệnh 3 cho từng lần; tạo `quiz.md` và `answers.md` theo biểu mẫu 03.
 - **Bài tập:** ghi lại mỗi lần phải sửa AI trong tuần; cuối tuần biến tất cả thành câu kiểm, đủ 10 câu trước buổi 4.
 - **Xong khi:** bài kiểm có ít nhất 5 câu, mỗi câu từ một lỗi thực tế, đáp án nằm ngoài bộ não.

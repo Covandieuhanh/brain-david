@@ -1,5 +1,10 @@
 import { createRequire } from 'module';
-const require = createRequire('/Users/moon/.nvm/versions/node/v24.18.0/library/node_modules/@playwright/cli/');
+import { execSync } from 'child_process';
+// playwright-core: cài cạnh thư mục đang chạy, hoặc trong @playwright/cli cài toàn máy (npm install -g @playwright/cli); không ghi cứng thư mục của một máy
+const GOC_NPM = execSync('npm root -g').toString().trim();
+const require = [process.cwd() + '/', GOC_NPM + '/@playwright/cli/', GOC_NPM + '/'].map(d => createRequire(d))
+  .find(r => { try { r.resolve('playwright-core'); return true; } catch { return false; } });
+if (!require) { console.error('⛔ chưa có playwright-core: chạy npm install -g @playwright/cli'); process.exit(1); }
 const { chromium } = require('playwright-core');
 const [html, out] = process.argv.slice(2);
 const b = await chromium.launch({ channel: 'chrome' });

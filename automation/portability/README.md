@@ -42,6 +42,10 @@ Phần chỉ chạy trên Mac chính (bot Telegram, lịch tự chạy, trang xe
 4. **Thử AI:** `bash automation/portability/test-ai.sh <claude|codex|gemini>` giao một việc mẫu không nhắc phiếu trong bản sao tạm; đạt khi AI tự mở phiếu, đánh dấu ít nhất bốn bước đúng thứ tự, `check` đạt, có đầu ra, liên kết 0 gãy. Lượt thử cách ly khỏi máy thật: biến `BRAIN_TEST_SANDBOX=1` làm mọi bộ cài bỏ qua, git không đẩy được lên GitHub thật, kho phiếu tạm. Chạy khi đổi `AGENTS.md`, luật phiếu việc, hoặc thêm một AI mới.
 5. AI mới chưa có trong bảng: thêm lối vào (tệp chỉ dẫn mà AI đó tự đọc, chỉ trỏ về `AGENTS.md`), thêm dòng vào bảng trên, chạy bước 4.
 
+## Giữ chuẩn tự động
+
+Mỗi lần đẩy GitHub: `check-ai-independence.py` và bài thử máy sạch trên GitHub. Mỗi sáng: lịch `daily-standards-check` chạy `automation/standards-check.sh` (gồm độc lập máy và AI), lệch thì tự sửa theo lá này.
+
 ## Điểm duyệt
 
 Không có Đ1. Cài AI mới cần đăng nhập tài khoản thì David tự đăng nhập (luật 4).

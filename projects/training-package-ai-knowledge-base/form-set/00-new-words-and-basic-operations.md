@@ -25,7 +25,7 @@ Học viên đọc biểu mẫu này trước bài 1. Mọi thao tác dưới đ
 | **Đo trước, đo sau** | chạy bài kiểm trước và sau khi sửa bộ não, so sánh điểm để biết phiên bản mới có tốt hơn không |
 | **OTP** | mã dùng một lần gửi qua tin nhắn để đăng nhập; không bao giờ đưa vào bộ não |
 | **Google Drive** | ổ lưu trữ trực tuyến của Google |
-| **Tên file không dấu, chữ thường** | tên file viết tiếng Việt không dấu, không viết hoa, nối bằng gạch ngang, ví dụ `luat-lam-viec.md` |
+| **Tên file tiếng Anh, chữ thường** | tên file viết bằng từ tiếng Anh đủ chữ (không viết tắt), không viết hoa, nối bằng gạch ngang, để máy và mọi AI đọc đúng nghĩa; ví dụ `working-rules.md` |
 | **UTF-8** | cách máy tính lưu chữ có dấu tiếng Việt cho đúng; khi lưu file trên Windows chọn "UTF-8" ở ô Mã hoá (Encoding) |
 | **File .zip** | một file nén chứa cả thư mục; bấm đúp vào thì máy tự giải nén thành thư mục |
 | **Dấu `*` trong tên file** | nghĩa là "mọi file bắt đầu như vậy": `projects-*.md` là mọi file sổ dự án |
@@ -38,7 +38,7 @@ Học viên đọc biểu mẫu này trước bài 1. Mọi thao tác dưới đ
 - **Khuyên dùng Google Drive** để bộ não không bị mất khi hỏng máy: tải ứng dụng "Google Drive cho máy tính" (Google Drive for desktop) ở trang google.com/drive/download, cài đặt, đăng nhập tài khoản Google. Máy sẽ có thêm một ổ tên Google Drive; tạo hai thư mục dưới đây trong ổ đó ("Drive của tôi" hay "My Drive").
 - Nếu không dùng Google Drive thì tạo trong thư mục Tài liệu (Documents), và tự sao lưu theo thao tác 6.
 - Cách tạo thư mục: **Mac** mở Finder, vào đúng vị trí, bấm chuột phải vào chỗ trống, chọn "Thư mục mới" (New Folder), gõ tên. **Windows** mở File Explorer, vào đúng vị trí, bấm chuột phải, chọn "Mới" rồi "Thư mục" (New, Folder), gõ tên.
-- Tạo hai thư mục: `brain` (tải lên AI) và `ngoai-bo-nao` (chứa đáp án bài kiểm, bản cũ, file đã lưu trữ; không bao giờ tải lên AI).
+- Tạo hai thư mục: `brain` (tải lên AI) và `outside-brain` (chứa đáp án bài kiểm, bản cũ, file đã lưu trữ; không bao giờ tải lên AI).
 
 ## Thao tác 2 · Tạo Projects
 - **ChatGPT:** ở thanh bên trái, bấm "Projects" (hoặc "New project"), đặt tên "Bộ não". Tại ô "Instructions" dán một câu: `Trước khi trả lời, luôn đọc file read-first.md và làm theo.`
@@ -73,20 +73,20 @@ Chức năng trí nhớ của ứng dụng khiến AI không còn "mới" (đã 
 - ChatGPT: bật "Trò chuyện tạm thời" (Temporary Chat) rồi tải bộ não vào cuộc trò chuyện đó.
 - Hoặc tắt trí nhớ trong Cài đặt, mục Cá nhân hoá (Personalization), phần Trí nhớ (Memory), rồi bật lại sau khi kiểm.
 
-Khi kiểm, tải các file trong `brain`, **không tải thư mục `ngoai-bo-nao`**. AI bản miễn phí có thể không nhận hết nhiều file một lúc: khi đó dùng cách thứ hai (trò chuyện tạm thời trên tài khoản đang dùng), hoặc yêu cầu AI đang dùng gộp mọi file trong `brain` thành một file `bo-nao-gop.md` để tải về rồi tải file đó lên AI dùng để kiểm.
+Khi kiểm, tải các file trong `brain`, **không tải thư mục `outside-brain`**. AI bản miễn phí có thể không nhận hết nhiều file một lúc: khi đó dùng cách thứ hai (trò chuyện tạm thời trên tài khoản đang dùng), hoặc yêu cầu AI đang dùng gộp mọi file trong `brain` thành một file `merged-brain.md` để tải về rồi tải file đó lên AI dùng để kiểm.
 
 ## Thao tác 6 · Sao lưu
 - Nếu thư mục `brain` nằm trong Google Drive for desktop thì đã được tự sao lưu.
-- Trước mỗi đợt nâng cấp: trên máy tính, chép cả thư mục `brain` vào `ngoai-bo-nao` và đặt tên `bo-nao-ban-<ngày>`. Trên Drive bản trình duyệt không chép được cả thư mục: tải thư mục về (Drive tự nén thành file .zip), lưu file .zip đó trong `ngoai-bo-nao`.
+- Trước mỗi đợt nâng cấp: trên máy tính, chép cả thư mục `brain` vào `outside-brain` và đặt tên `bo-nao-ban-<ngày>`. Trên Drive bản trình duyệt không chép được cả thư mục: tải thư mục về (Drive tự nén thành file .zip), lưu file .zip đó trong `outside-brain`.
 
 ## Thao tác 7 · Quay lại bản trước
 Dùng khi điểm đo sau thấp hơn điểm đo trước:
 1. Trong Projects: xoá **hết** các file của bộ não (giữ lại `01-source-file-template.md`).
-2. Lấy bản sao `bo-nao-ban-<ngày>` trong `ngoai-bo-nao` (nếu là file .zip thì bấm đúp để giải nén thành thư mục).
+2. Lấy bản sao `bo-nao-ban-<ngày>` trong `outside-brain` (nếu là file .zip thì bấm đúp để giải nén thành thư mục).
 3. Chép các file trong bản sao đè vào thư mục `brain`, rồi tải tất cả lên lại Projects.
 
 ## Thao tác 8 · Lưu trữ một file
-Chuyển file từ `brain` sang `ngoai-bo-nao/archive/`, **xoá file đó khỏi Projects**, bỏ dòng của file đó khỏi bảng file ở `read-first.md`.
+Chuyển file từ `brain` sang `outside-brain/archive/`, **xoá file đó khỏi Projects**, bỏ dòng của file đó khỏi bảng file ở `read-first.md`.
 
 ## Giới hạn số file
-Projects của mỗi ứng dụng có giới hạn số file (xem trong ứng dụng, thường từ vài chục file trở lên). Khi gần đạt giới hạn thì: gộp các sổ dự án đã xong thành một file `du-an-da-xong.md`, hoặc chuyển lên mức nâng cao.
+Projects của mỗi ứng dụng có giới hạn số file (xem trong ứng dụng, thường từ vài chục file trở lên). Khi gần đạt giới hạn thì: gộp các sổ dự án đã xong thành một file `completed-projects.md`, hoặc chuyển lên mức nâng cao.

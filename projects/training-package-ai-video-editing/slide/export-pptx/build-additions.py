@@ -224,7 +224,7 @@ s = d.slide()
 eyebrow(s, "Biểu mẫu 02 · Quy trình vận hành chuẩn (SOP)"); title(s, "Lưu đúng tên để AI tự đọc, rồi điền phong cách")
 for i, (a, f) in enumerate([("Claude Code", "CLAUDE.md"), ("Codex", "AGENTS.md"), ("Gemini CLI", "GEMINI.md")]):
     card(s, 0.9, 2.15 + i * 1.15, 3.8, 1.0, a, f, dsize=16)
-tx(s, 0.9, 5.7, 3.8, 1.0, "Giao việc chỉ cần nói: “Dựng episode-ten-video”.", 15, C["ink"], True)
+tx(s, 0.9, 5.7, 3.8, 1.0, "Giao việc chỉ cần nói: “Dựng episode-video-name”.", 15, C["ink"], True)
 box(s, 5.0, 2.15, 7.4, 4.45, C["card"], C["line"])
 tx(s, 5.25, 2.35, 7.0, 0.4, "1. PHONG CÁCH (HỌC VIÊN ĐIỀN, SỬA DẦN)", 13, C["rust"], True, HEAD)
 tx(s, 5.25, 2.85, 7.0, 3.7, ["Màu chính: …… · màu phụ: ……", "Kiểu chữ: tiêu đề …… · phụ đề ……",
@@ -235,16 +235,16 @@ foot(s, "Biểu mẫu 02")
 
 s = d.slide()
 eyebrow(s, "Biểu mẫu 02 · 2. Thư mục"); title(s, "Mỗi video một thư mục tập, ba ngăn")
-code(s, 0.9, 2.1, 7.0, 4.4, "talking-video/\n├── AGENTS.md        SOP này\n├── music/            nhạc miễn phí bản quyền\n└── episode-<ten-video>/\n    ├── 1-source/       tư liệu gốc\n    ├── 2-lam/       loi.srt, scenes.md,\n    │                plan.md, file tạm\n    └── 3-export/      horizontal-version.mp4, vertical-version.mp4,\n                     clip-1.mp4…, cover-image.jpg", 14)
+code(s, 0.9, 2.1, 7.0, 4.4, "talking-video/\n├── AGENTS.md        SOP này\n├── music/            nhạc miễn phí bản quyền\n└── episode-<ten-video>/\n    ├── 1-source/       tư liệu gốc\n    ├── 2-work/       speech.srt, scenes.md,\n    │                plan.md, file tạm\n    └── 3-export/      horizontal-version.mp4, vertical-version.mp4,\n                     clip-1.mp4…, cover-image.jpg", 14)
 card(s, 8.2, 2.1, 4.2, 1.35, "1-source", "Không sửa, không xoá.", hl=True)
-card(s, 8.2, 3.6, 4.2, 1.35, "2-lam", "Chỗ AI làm việc. Xong tập thì xoá file tạm.")
+card(s, 8.2, 3.6, 4.2, 1.35, "2-work", "Chỗ AI làm việc. Xong tập thì xoá file tạm.")
 card(s, 8.2, 5.1, 4.2, 1.35, "3-export", "Bản cuối để đăng.")
 foot(s, "Biểu mẫu 02")
 
 s = d.slide()
 eyebrow(s, "Biểu mẫu 02 · 3. Khi tôi nói “Dựng episode-…”"); title(s, "Làm một mạch 8 bước")
 L = [("Nạp", "đo độ dài, khung, chất lượng file trong 1-source/."),
-     ("Hiểu", "chép lời → loi.srt; chụp khung, mô tả cảnh → scenes.md."),
+     ("Hiểu", "chép lời → speech.srt; chụp khung, mô tả cảnh → scenes.md."),
      ("Kế hoạch", "→ plan.md. Video > 5 phút hoặc nhiều cảnh: cho xem trước."),
      ("Dựng thô", "bằng ffmpeg, theo kế hoạch.")]
 R = [("Làm sạch", "xoay, cắt khung, sáng màu nhẹ, giảm ồn."),
@@ -285,9 +285,9 @@ for k in range(0, 8, 2):
 
 s = d.slide()
 eyebrow(s, "Biểu mẫu 04 · Danh sách kiểm soát chất lượng"); title(s, "Kiểm một video trước khi dùng")
-cols = [("Trước khi giao AI", ["Tư liệu ở episode-<ten>/1-source/, tên không dấu", "Biết muốn ra gì: loại · dài · khung · không khí", "SOP đã có phong cách"]),
+cols = [("Trước khi giao AI", ["Tư liệu ở episode-<name>/1-source/, tên tiếng Anh viết đủ chữ", "Biết muốn ra gì: loại · dài · khung · không khí", "SOP đã có phong cách"]),
         ("Xem bản AI giao", ["Mạch trơn, không mất đoạn chính", "Hình đúng chiều, đủ sáng, không lệch", "Tiếng rõ, nhạc không lấn giọng", "Phụ đề đúng, đọc kịp, không che", "Chữ nhấn, đồ hoạ đúng lúc", "Bản dọc vẫn rõ chủ thể", "Clip ngắn đứng riêng vẫn hiểu", "Ảnh bìa rõ khi nhỏ"]),
-        ("Sau khi xong", ["Phản hồi đã sửa vào SOP, không chỉ sửa video", "Giữ gốc + bản cuối, xoá file tạm trong 2-lam/"])]
+        ("Sau khi xong", ["Phản hồi đã sửa vào SOP, không chỉ sửa video", "Giữ gốc + bản cuối, xoá file tạm trong 2-work/"])]
 xs = [(0.9, 3.5), (4.6, 4.3), (9.1, 3.3)]
 for (x, w), (t, its) in zip(xs, cols):
     box(s, x, 2.1, w, 4.55, C["card"], C["line"])

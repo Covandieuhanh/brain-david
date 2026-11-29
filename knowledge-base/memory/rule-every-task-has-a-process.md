@@ -17,7 +17,7 @@ Mac, thiết bị mới chưa được cài công cụ tải link, hai bảng ch
 
 Cùng ngày, David chốt điểm duyệt: *"Phần nào đến bước duyệt thì vẫn phải chờ duyệt… những yêu cầu đặc biệt giống như là tự động làm video
 cho đến khi ra kết quả luôn và bỏ qua các bước duyệt thì mới bỏ qua thôi, chứ còn không có trường hợp nào mà chạy lệch quy trình cả"*, từ đó có
-ba điểm duyệt Đ1 (4 phần) · Đ2 (đăng, gửi, xoá, tài khoản — không bao giờ bỏ) · Đ3 (thông tin về David); chế độ tự chạy chỉ bỏ Đ1 khi lời
+bốn điểm duyệt Đ1 (4 phần) · Đ2 (đăng, gửi, xoá, tài khoản — không bao giờ bỏ) · Đ3 (thông tin về David) · Đ4 (yêu cầu khác quy trình: hỏi xác nhận hai lần); chế độ tự chạy chỉ bỏ Đ1 khi lời
 David nói rõ; mỗi quy trình lá ghi điểm duyệt (`process-tree.md` mục 1, 3). Từ 26/11/2026: việc đã có lá thì tự chạy là mặc định, không có Đ1; Claude không đăng bài (Đ2 còn gửi tin, tài khoản); cần đổi thì sửa quy trình ([[rule-four-part-plan-approval]]).
 
 **How to apply:** khi bắt đầu việc, Claude tra `process-tree.md`; khi kết thúc việc, Claude tự rà soát bằng câu "một phiên mới chỉ đọc GitHub có làm ra đúng kết quả này không?"

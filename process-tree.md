@@ -18,14 +18,14 @@ Khi tiếp nhận và làm rõ thông tin, trao đổi tự nhiên. Khi nhận n
 | 1 | **Nhận yêu cầu, tra cây, mở phiếu việc:** tiếp nhận để hiểu đầu ra, xác định mục tiêu rồi tra quy trình; mở phiếu việc của lá (lá A10; chưa có danh sách bước riêng thì lá ROOT) và đi theo phiếu ở mọi bước sau; việc có tài nguyên thì tra sổ danh mục (đã làm chưa → làm lại thì bản mới thay bản cũ); tìm lá khớp ở mục 3 (David chỉ gửi video hoặc ghi âm không kèm lời thì là lá B1); có lá thì làm tự động hoàn toàn (mục 1) | file này |
 | 2 | **Đọc đúng phần cần, tra hình mẫu:** tra [bản đồ hình mẫu](knowledge-base/role-models/README.md) cho mục nhỏ của việc; chưa có hoặc chưa đủ (ít nhất 5, việc lớn 10) thì nghiên cứu theo lá A8 trước khi làm, kết luận đưa vào kế hoạch; file quy trình của lá → chỉ những khối, hồ sơ mà bước đang làm cần; đặt Mục tiêu và Xong khi; được phép làm phần chuẩn bị (mục 1). Thiết bị chưa từng dựng video (chưa có `check-device.sh` đạt và bài kiểm suy luận đạt ít nhất 8/10) thì làm lá A2 trước khi dựng thật | `skills/working-standards.md` mục 1 |
 | 3 | **Điểm duyệt Đ1, chỉ cho việc chưa có lá: trình 4 phần, dừng chờ "duyệt"**; việc đã có lá thì bỏ bước này, tự làm trọn (mục 1) | `working-standards.md` mục 2 · `skills/requirements-gathering/SKILL.md` |
-| 4 | **Làm đúng từng bước của lá theo thứ tự**, liên tục không ngắt quãng, không thêm, không bớt, không đổi bước; chỉ dừng ở Đ2, Đ3 hoặc chỗ lá ghi David cần xem. Gặp vấn đề: ở cách làm thì xử lý ngay; quy trình sai hay thiếu thì sửa quy trình rồi làm tiếp (mục 1); giả định của kế hoạch sai ở việc chưa có lá thì trình lại kế hoạch (`root-thinking.md` khối 2) | file quy trình của lá · `working-standards.md` mục 3 |
+| 4 | **Làm đúng từng bước của lá theo thứ tự**, liên tục không ngắt quãng, không thêm, không bớt, không đổi bước; chỉ dừng ở Đ2, Đ3, Đ4 hoặc chỗ lá ghi David cần xem. Gặp vấn đề: ở cách làm thì xử lý ngay; quy trình sai hay thiếu thì sửa quy trình rồi làm tiếp (mục 1); giả định của kế hoạch sai ở việc chưa có lá thì trình lại kế hoạch (`root-thinking.md` khối 2) | file quy trình của lá · `working-standards.md` mục 3 |
 | 5 | **Tự rà soát** theo "Xong khi" của lá, `work-ticket.py check` phải đạt, gồm câu "một phiên mới chỉ đọc GitHub có làm ra đúng kết quả này không?" | `working-standards.md` mục 4 |
 | 6 | **Giao kết quả kèm báo cáo ngắn:** đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · đã sửa quy trình chỗ nào · 2–3 dòng so với hình mẫu (giống ở đâu, khác ở đâu, nên chỉnh gì) | lá A6 · `working-standards.md` mục 4 |
 | 7 | **Ghi lại, đẩy GitHub:** góp ý thì sửa đúng một chỗ và ghi nhật ký, việc mới thì viết thành lá (mục 2), `bash automation/sync.sh --push` | `working-standards.md` mục 4 · `AGENTS.md` luật 6 |
 
 ## 1. Điểm duyệt, chế độ tự chạy, không lệch quy trình
 
-**Ba điểm duyệt** (mỗi lá ghi rõ lá đó dừng ở điểm nào, mục 3):
+**Bốn điểm duyệt** (mỗi lá ghi rõ lá đó dừng ở điểm nào trong Đ1 tới Đ3, mục 3; Đ4 áp dụng cho mọi lá):
 - **Đ1 — duyệt 4 phần trước khi làm, chỉ cho việc chưa có lá.** Việc đã có lá thì không có Đ1. Trước Đ1 Claude chỉ được làm **phần chuẩn bị**, không thay đổi gì của David hay của bộ não: đọc, tải
   tài nguyên về thư mục dự án, chép lời, đo, ghi phiếu lọc hoặc `direction-split.md` trong thư mục dự án, ghi mục nhật ký nội dung
   (`projects/content-log/`) và dòng "lọc" trong sổ danh mục (đây là ghi chép, không đổi luật). Không sửa skill, luật, hồ sơ; không
@@ -38,15 +38,20 @@ Khi tiếp nhận và làm rõ thông tin, trao đổi tự nhiên. Khi nhận n
     (ai xuất hiện, lằn ranh) để David biết, không hỏi.
 - **Đ3 — duyệt trước khi sửa thông tin về David** (`david.md`, hồ sơ, ghi nhớ David đã chốt), màu chủ đạo, chữ ký nhận diện: Claude luôn trình
   lại, chờ "duyệt". Không bỏ ở chế độ tự chạy.
+- **Đ4 — yêu cầu của David khác quy trình hiện hành** (`AGENTS.md` luật 5): yêu cầu đi ngược hay khác cách một lá, skill, luật đang định
+  (thường do thói quen cũ) thì Claude chưa làm theo và chưa sửa quy trình. Lần hỏi một: quy trình đang định gì, yêu cầu khác ở đâu, có đổi quy
+  trình không. David xác nhận thì lần hỏi hai: đọc lại đúng câu quy trình sẽ viết lại, hỏi xác nhận lần cuối. Đủ hai lần thì sửa chính quy trình
+  (mọi nơi chép câu đó) rồi làm theo quy trình mới; David không xác nhận, trả lời khác hay chưa trả lời thì làm theo quy trình hiện hành.
+  Góp ý cho chính sản phẩm đang làm, nằm trong lựa chọn quy trình cho phép (đổi chữ, đổi cảnh, sửa lỗi), không phải Đ4. Không bỏ ở chế độ tự chạy.
 
 **Chế độ tự chạy:** là mặc định của **mọi việc đã có lá**. Với việc chưa có lá, Claude chỉ bật khi chính lời David trong yêu cầu đó nói rõ, ví dụ "làm tới khi có kết quả, không cần hỏi lại", "tự làm
 luôn, bỏ qua duyệt". Khi chạy, chế độ này: bỏ Đ1 và các lần dừng chờ giữa
 chừng (chốt phương án; riêng đoạn thử B5 khi David yêu cầu xem trước thì vẫn dừng); điểm nào cần chọn thì theo mặc định của skill, chưa có mặc định thì theo tiêu chí của skill, ghi
 "đã chọn X vì Y" trong báo cáo; câu chạm lằn ranh thì theo mặc định giữ nguyên lời nói (không dùng làm chữ đồ hoạ, tiêu đề, mô tả) và liệt kê trong
-báo cáo. **Vẫn giữ Đ2, Đ3.** Không làm tiếp được (thiếu file, nguồn hỏng, không có mặc định cho một lựa chọn làm đổi hẳn kết quả) thì dừng
+báo cáo. **Vẫn giữ Đ2, Đ3, Đ4.** Không làm tiếp được (thiếu file, nguồn hỏng, không có mặc định cho một lựa chọn làm đổi hẳn kết quả) thì dừng
 lại và báo David. Render lâu không phải lý do dừng (chạy nền). Báo cáo cuối ghi đã chọn gì, đã sửa quy trình chỗ nào.
 
-**Góp ý của David là lời duyệt** cho đúng thay đổi đó, gồm cả việc ghi thay đổi vào skill (lá B13): Claude sửa, render lại, giao lại mà không hỏi. Chỉ
+**Góp ý của David là lời duyệt** cho đúng thay đổi đó (góp ý làm khác quy trình thì qua Đ4), gồm cả việc ghi thay đổi vào skill (lá B13): Claude sửa, render lại, giao lại mà không hỏi. Chỉ
 Claude tự thấy cần đổi quy trình ngoài lời góp ý thì sửa và báo trong kết quả, không qua Đ1 (trừ Đ3; tầng 0–1 đổi theo luật thăng cấp của trục).
 
 **Không lệch quy trình:** Claude làm đúng từng bước của lá theo thứ tự, đánh dấu từng bước trên phiếu việc (lá A10). Giữa chừng thấy quy trình sai, thiếu, hay hai chỗ ngược nhau thì

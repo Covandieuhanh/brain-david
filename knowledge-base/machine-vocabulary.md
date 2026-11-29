@@ -44,4 +44,8 @@ wait waiting warnings watch watchdog wav weekly what when why width window with 
 yml yourself youtube
 zone
 map
+allow
+confirm
+daily
+double
 ```

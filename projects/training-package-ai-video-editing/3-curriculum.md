@@ -6,7 +6,7 @@ description: "Gói 1 dựng video bằng AI, phần 3 giáo trình 8 bài: mục
 
 Mỗi bài: **Mục tiêu · Nội dung · Thực hành · Bài tập · Xong khi**. Học viên làm trên tư liệu thật của mình. Biểu mẫu dùng trong bài: [form-set/](form-set/README.md).
 
-Liên kết slide thuộc tài khoản Claude cũ (13/11/2026). Bản xem trên máy, đủ ảnh và ghi chú trainer: `~/Documents/1-career/training-package-ai-video-editing/slide-preview/` (mở `lesson-1.html` … `bai-8.html`). Bản PowerPoint đủ bộ ở `~/Documents/1-career/training-package-ai-video-editing/slide-pptx/`: bài 0 tổng quan gói (quy trình, lộ trình, phiếu) · bài 1–8 · bộ biểu mẫu · ghi chú trainer (docx). Cách xuất và luật để mở được trên Mac: `slide/export-pptx/README.md`. Đổi tài khoản thì trainer dựng lại slide từ mã trong `slide/` và ảnh trong thư mục bản xem.
+Liên kết slide thuộc tài khoản Claude cũ (13/11/2026). Bản xem trên máy, đủ ảnh và ghi chú trainer: `~/Documents/1-career/training-package-ai-video-editing/slide-preview/` (mở `lesson-1.html` … `lesson-8.html`). Bản PowerPoint đủ bộ ở `~/Documents/1-career/training-package-ai-video-editing/slide-pptx/`: bài 0 tổng quan gói (quy trình, lộ trình, phiếu) · bài 1–8 · bộ biểu mẫu · ghi chú trainer (docx). Cách xuất và luật để mở được trên Mac: `slide/export-pptx/README.md`. Đổi tài khoản thì trainer dựng lại slide từ mã trong `slide/` và ảnh trong thư mục bản xem.
 
 | Bài | Tên | Buổi | Biểu mẫu | Slide |
 |---|---|---|---|---|

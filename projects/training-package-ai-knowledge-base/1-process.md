@@ -19,7 +19,7 @@ Bộ não chia thành bốn tầng. Tầng càng cao thì càng ít thay đổi,
 
 | Tầng | Chứa | Ví dụ | Đổi khi |
 |---|---|---|---|
-| 0 · Trục | người dùng là ai, luật làm việc, cách học | `profile.md`, `luat-lam-viec.md` | gần như không đổi; người dùng tự chốt sau vài ngày suy nghĩ |
+| 0 · Trục | người dùng là ai, luật làm việc, cách học | `profile.md`, `working-rules.md` | gần như không đổi; người dùng tự chốt sau vài ngày suy nghĩ |
 | 1 · Nguyên lý | lý do làm như vậy; áp dụng được cho nhiều việc | "khách hỏi giá thì trả lời kèm lý do, vì khách sợ bị hớ" | có ít nhất 3 trường hợp cùng một bài học |
 | 2 · Quy trình | các bước của một loại việc | các bước nhận một đơn hàng | một cách làm đã lặp lại ít nhất 2 lần |
 | 3 · Dữ liệu | sổ dự án, bài học, nguồn học, trạng thái, bài kiểm | sổ đợt bán Trung thu | thêm hằng ngày; chỉ thêm, không sửa nghĩa nội dung cũ |
@@ -28,13 +28,13 @@ Trong tầng 1 và 2, mỗi ý chỉ nằm ở **một nguồn duy nhất**; nơ
 
 Lý do chia như vậy: đây chính là cách một mô hình AI được tạo ra. Rất nhiều ví dụ thực tế (tầng 3) được nén thành quy luật chung (tầng 1), nằm dưới vài nguyên tắc gốc (tầng 0), và mỗi phiên bản mới chỉ được phát hành khi làm bài kiểm tốt hơn phiên bản cũ.
 
-**Cấu trúc thư mục: một thư mục phẳng, không có thư mục con.** Chức năng Projects của các ứng dụng AI không giữ thư mục con, nên tầng được nhận diện bằng **chữ đầu tên file**. Tên file không dấu, chữ thường, gạch nối.
+**Cấu trúc thư mục: một thư mục phẳng, không có thư mục con.** Chức năng Projects của các ứng dụng AI không giữ thư mục con, nên tầng được nhận diện bằng **chữ đầu tên file**. Tên file tiếng Anh viết đủ chữ, chữ thường, gạch nối.
 
 ```
 brain/                          tải toàn bộ lên AI
 ├── read-first.md                 tầng 0 · file cửa vào: AI đọc đầu tiên, có bảng mọi file
 ├── profile.md                     tầng 0 · tôi là ai, mục tiêu, cách muốn được làm việc
-├── luat-lam-viec.md             tầng 0 · luật AI phải theo
+├── working-rules.md             tầng 0 · luật AI phải theo
 ├── learning-axis.md                  tầng 0 · cách nhận, lưu, nâng cấp mọi thông tin
 ├── principles-<ten>.md           tầng 1 · mỗi file một nguyên lý
 ├── process-tree-<task-name>.md      tầng 2 · mỗi file một loại việc
@@ -45,7 +45,7 @@ brain/                          tải toàn bộ lên AI
 ├── learning-sources-<ten>.md           tầng 3 · tóm tắt một sách, khoá học, video đã học
 └── quiz.md                  tầng 3 · câu kiểm (chỉ câu hỏi)
 
-ngoai-bo-nao/                    KHÔNG tải lên AI
+outside-brain/                    KHÔNG tải lên AI
 ├── answers.md                    đáp án bài kiểm
 ├── archive/                     file lâu không dùng hoặc đã lỗi thời (cất, không xoá)
 └── bo-nao-ban-<ngày>/           bản sao trước mỗi đợt nâng cấp
@@ -54,12 +54,12 @@ ngoai-bo-nao/                    KHÔNG tải lên AI
 ## Quy trình: 10 bước
 | # | Bước | Làm gì | Đạt khi |
 |---|---|---|---|
-| 0 | **Chuẩn bị** | chọn AI đang dùng; tạo thư mục `brain` và `ngoai-bo-nao`; tạo Projects (biểu mẫu 00, thao tác 1 và 2) | có hai thư mục và một Projects tên "Bộ não" |
-| 1 | **Tạo bốn file gốc** | bốn file gốc là `read-first.md`, `profile.md`, `luat-lam-viec.md`, `status.md`; tạo từ mẫu (biểu mẫu 01, cách tạo file ở biểu mẫu 00 thao tác 3); tải cả bốn file **và file biểu mẫu 01** lên Projects | Projects có bốn file gốc; hỏi AI "trong Projects có những file nào" thì AI liệt kê đúng |
+| 0 | **Chuẩn bị** | chọn AI đang dùng; tạo thư mục `brain` và `outside-brain`; tạo Projects (biểu mẫu 00, thao tác 1 và 2) | có hai thư mục và một Projects tên "Bộ não" |
+| 1 | **Tạo bốn file gốc** | bốn file gốc là `read-first.md`, `profile.md`, `working-rules.md`, `status.md`; tạo từ mẫu (biểu mẫu 01, cách tạo file ở biểu mẫu 00 thao tác 3); tải cả bốn file **và file biểu mẫu 01** lên Projects | Projects có bốn file gốc; hỏi AI "trong Projects có những file nào" thì AI liệt kê đúng |
 | 2 | **Cho AI phỏng vấn người dùng** | dán câu lệnh 1; trả lời trung thực; AI viết lại hồ sơ và luật; người dùng sửa chỗ sai rồi thay file trong Projects (biểu mẫu 00, thao tác 4) | mở cuộc trò chuyện mới trong Projects, hỏi "tóm 3 dòng về tôi": AI tóm đúng tôi là ai, làm việc với tôi thế nào, việc đang làm chưa xong |
 | 3 | **Dựng trục bốn tầng** | tạo `learning-axis.md`, `lesson.md`, `ideas.md` từ mẫu; thêm ba dòng này vào bảng file ở `read-first.md` | mỗi file thuộc đúng một tầng; bảng file ở `read-first.md` có đủ mọi file trong `brain` (trừ chính file đó và file mẫu) |
 | 4 | **Làm dự án thực tế, cuối buổi lưu** | buổi đầu của một dự án: tạo `projects-<ten>.md` từ mẫu. Làm việc thực tế với AI; lần nào phải sửa AI thì ghi ngay một dòng "Đã sửa AI: …" vào sổ (dùng ở bước 5); cuối buổi dán câu lệnh 2; duyệt đề xuất; thay các file đã sửa | mỗi buổi để lại ít nhất một dòng ở sổ dự án; bảng file ở `read-first.md` có file mới |
-| 5 | **Lỗi thành câu kiểm** | lần nào phải sửa AI (nhắc lại, chỉnh lời, đổi cách làm) thì dán câu lệnh 3: AI sửa đúng file gây lỗi, thêm một câu vào `quiz.md` và đáp án vào `ngoai-bo-nao/answers.md` (biểu mẫu 03) | file gây lỗi đã được sửa; bài kiểm và đáp án đều có câu mới |
+| 5 | **Lỗi thành câu kiểm** | lần nào phải sửa AI (nhắc lại, chỉnh lời, đổi cách làm) thì dán câu lệnh 3: AI sửa đúng file gây lỗi, thêm một câu vào `quiz.md` và đáp án vào `outside-brain/answers.md` (biểu mẫu 03) | file gây lỗi đã được sửa; bài kiểm và đáp án đều có câu mới |
 | 6 | **Nhìn lại tuần** | mỗi tuần một lần, dán câu lệnh 4: AI đọc sổ của tuần qua, tìm điều lặp lại; lặp ít nhất 2 lần thì thành quy trình, có ít nhất 3 trường hợp cùng bài học thì thành nguyên lý | một dòng nhìn lại tuần trong `lesson.md`; có quy trình, nguyên lý mới, hoặc ghi rõ "tuần này chưa có điều lặp" |
 | 7 | **Nâng cấp định kỳ** | khoảng mỗi tháng, hoặc khi thấy luật chồng chéo, AI làm sai việc đã từng làm đúng. Ba bước: sao lưu bản cũ và **đo trước** (câu lệnh 6) · **dọn** bốn việc: gộp ý trùng, xử lý mâu thuẫn, lưu trữ nội dung lâu không dùng, viết rõ chỗ AI hiểu sai (câu lệnh 5) · **đo sau** (câu lệnh 6) | điểm đo sau bằng hoặc cao hơn điểm đo trước; thấp hơn thì quay lại bản đã sao lưu (biểu mẫu 00, thao tác 7) |
 | 8 | **Sao lưu, đổi AI, đổi thiết bị** | thư mục `brain` nằm trong Google Drive (khuyên dùng ở mức cơ bản; không có thì sao lưu thủ công theo biểu mẫu 00 thao tác 6) hoặc GitHub (mức nâng cao). Projects tự có trên mọi thiết bị đăng nhập cùng tài khoản; bản trên Drive dùng khi đổi sang AI khác hoặc mất tài khoản | tải bộ não vào một AI khác, AI đó tóm đúng 3 dòng về người dùng |

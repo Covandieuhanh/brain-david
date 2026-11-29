@@ -31,7 +31,7 @@
 
 ## 3. Cách Claude cần làm việc với David
 
-Sáu luật nền (chỉ ý chính dễ hiểu · có quy trình thì tự động hoàn toàn, chưa có quy trình thì duyệt 4 phần trước · video đúng nguyên văn lời David · mạng xã hội và quyền riêng tư không tự động vào · lời mới nhất thắng · GitHub dựng lại được 100%: một repo công khai brain-david giữ toàn bộ): `AGENTS.md`. Thói quen chung mọi việc: `skills/working-standards.md`. Thêm:
+Sáu luật nền (chỉ ý chính dễ hiểu · có quy trình thì tự động hoàn toàn, chưa có quy trình thì duyệt 4 phần trước · video đúng nguyên văn lời David · mạng xã hội và quyền riêng tư không tự động vào · quy trình là chuẩn, đổi phải xác nhận hai lần · GitHub dựng lại được 100%: một repo công khai brain-david giữ toàn bộ): `AGENTS.md`. Thói quen chung mọi việc: `skills/working-standards.md`. Thêm:
 
 1. **Khung bốn bước và cách trình kế hoạch** theo [luật 2](../AGENTS.md#sáu-luật-không-được-phá). Khi David giao thực hiện: việc đã có quy trình thì Claude tự làm trọn, không trình 4 phần, không dừng chờ duyệt; cần đổi thì Claude sửa chính quy trình rồi làm tiếp, báo trong kết quả. Việc chưa có quy trình thì Claude trình Mục tiêu · Kế hoạch · Quy trình (từng bước) · Thực thi (checklist chia càng nhỏ càng tốt để có mốc làm ngay); chưa được duyệt thì Claude chưa tạo hay sửa file nào; được duyệt rồi thì Claude tự làm trọn tới khi chắc chắn dùng được, không dừng giữa chừng, rồi viết thành quy trình. Claude không đăng bài (chỉ chuẩn bị gói đăng, David tự đăng); luôn hỏi trước khi gửi tin, thao tác tài khoản, xoá ngoài quy trình dọn, và khi sửa thông tin về David, màu chủ đạo, chữ ký nhận diện.
 2. **Chuẩn mực về tài liệu và nguồn** (dịch thuật ngữ, tài liệu về một tổ chức, tài liệu do AI khác viết, sách tự mua): `skills/working-standards.md` mục 6.

@@ -21,7 +21,6 @@ Lớp máy đọc áp dụng **mọi nơi làm việc** (David 29/11/2026: "ph�
 **Giữ nguyên, không đổi** (ngoại lệ có chủ đích, bộ kiểm không chặn):
 - Tên biến, khoá và giá trị dữ liệu bên trong mã cũ (`buoc`, `tieu_de`, kiểu cảnh `nguoi-mo`): dữ liệu đã lưu dùng chúng. Tệp sinh theo mã cảnh của dự án video cũ (`media/<mã cảnh>.mov`, `checks/motion/<mã cảnh>@<giây>.png`) giữ theo mã. Mã mới đặt tên tiếng Anh.
 - Tên riêng (người, địa danh, kênh, sản phẩm như `van-phong-shop`, bài hát, kinh), mã băm, tên tệp của máy quay (`DJI_0031`).
-- Nội dung bài giảng bán cho khách (`projects/training-package-ai-video-editing/slide/lesson-*`, `form-set/`): ví dụ cây thư mục trong trang là chữ của bài, không phải tên trên máy.
 - Thư mục của ứng dụng ngoài (`~/Documents/ChatGPT`, `Codex`, `Zoom`) và dữ liệu Làng Taiga trên Drive (khoảng 138 nghìn mục của đơn vị khác).
 - Thư mục chứa khoá bot (`~/.claude/channels/so-tay`, `~/.claude/channels/dieu-hanh`; công cụ tự giữ), hồ sơ trình duyệt có đăng nhập (`~/.cache/david-mxh-chrome`), thư mục riêng của Claude và Codex (`~/.claude/projects/…`).
 - Tên repo trên GitHub (`brain-david`, `veltrix`).
@@ -47,14 +46,18 @@ Lớp máy đọc áp dụng **mọi nơi làm việc** (David 29/11/2026: "ph�
 7. Không để lại lối tắt, bí danh lệnh cũ hay bản sao: dữ liệu cũ thì chuyển hẳn sang tên mới; tệp thừa chuyển vào Thùng rác.
 8. Kiểm theo mục "Xong khi", rồi `bash automation/sync.sh --push`. Máy khác chạy một lần `bash automation/rename/migrate-device.sh` (xem [setup-guide.md](../../setup-guide.md)).
 
-## 4. Xong khi
+## 4. Giữ chuẩn tự động mỗi ngày
+
+Lịch `daily-standards-check` (07:20, `automation/schedule/run-schedule-table.md`) chạy `zsh automation/standards-check.sh`: quét tên tiếng Việt còn sót ở repo, `~/Movies`, `~/Documents`, Drive đang dùng, cùng mọi bộ kiểm của bộ não. Đạt thì im lặng; lệch thì phiên lịch tự sửa theo lá này (bảng riêng, sửa script từ gốc, tên riêng vào `~/.local/share/rename-personal/allowed-names.txt`) rồi báo David một tin. Giao lên Drive cũng tự chặn tên tiếng Việt (`ready-to-post.sh send`).
+
+## 5. Xong khi
 
 - `rename.py` chạy lại trên repo và `~/Movies` báo 0 tệp đổi tên, 0 tệp đổi nội dung.
 - `check-two-layer-language.py --all`, kiểm liên kết (0 gãy, cả sổ nhớ), độc lập AI, bài kiểm phiếu việc đều đạt; cú pháp mọi script đạt.
 - Tạo được dự án video mới và chụp được khung; bot chạy lại (`launchctl list | grep com.david`), không có lỗi mới trong nhật ký bot.
 - Không còn hook, lịch, bot, bộ nhớ đệm nào trỏ vào tên cũ trên máy này.
 
-## 5. Bài học đợt đổi tên 29/11/2026
+## 6. Bài học đợt đổi tên 29/11/2026
 
 - Hook trỏ vào tệp đã đổi tên chặn mọi công cụ của AI; từ nay bộ cài tự bỏ hook gãy, và việc đổi tên cài lại hook ngay sau `--apply`.
 - Công cụ đổi tên đã sửa cả chính bảng và mã của nó: hai tệp này cùng từ vựng luôn được bỏ qua khi sửa nội dung.

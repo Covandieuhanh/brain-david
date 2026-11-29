@@ -26,9 +26,9 @@ S["lesson-1/presentation-pages/two-kinds-of-ai.html"] = f'''<section id="two-kin
 </div>
 <div class="stack">
 <p class="h3" style="font-size:30px;font-weight:700;color:#B04A12">Trợ lý AI chạy lệnh · tự làm trên máy</p>
-{win("talking-video — trợ lý AI", '''<p class="ask">Cắt chỗ im lặng trong episode-thu</p>
+{win("talking-video — trợ lý AI", '''<p class="ask">Cắt chỗ im lặng trong episode-test</p>
 <p class="say">Tôi đã nghe hết video: có một chỗ im lặng <b>2,2 giây</b> sau lời chào.</p>
-<p class="ok">✓ Đã cắt, lưu bản mới vào 2-lam/tho.mp4</p>
+<p class="ok">✓ Đã cắt, lưu bản mới vào 2-work/raw.mp4</p>
 <p class="mean">bạn chỉ xem kết quả</p>''')}
 </div>
 </div>
@@ -112,7 +112,7 @@ S["lesson-3/presentation-pages/measure.html"] = f'''<section id="measure">
 {fact("Timer", "Dài 6 phút 48 giây", "Nặng 516 MB, cỡ 100 bức ảnh chụp điện thoại.", i=2)}
 {fact("Volume1", "Tiếng hơi nhỏ", "Nhỏ hơn mức chuẩn trên mạng: phải nâng ở bước âm thanh.", warn=True, i=3)}
 </div>
-{win("AI báo kết quả đo · bằng lời thường", '''<p class="ask">Đo giúp tôi video trong episode-thu/1-source</p>
+{win("AI báo kết quả đo · bằng lời thường", '''<p class="ask">Đo giúp tôi video trong episode-test/1-source</p>
 <p class="say">Video của bạn: <b>ngang</b>, nét, <b>60 hình/giây</b>, dài <b>6:48</b>.</p>
 <p class="say">Âm lượng <b>−22,6</b>, nhỏ hơn mức chuẩn <b>−14</b>. Tôi sẽ nâng lên ở bước âm thanh.</p>
 <p class="mean">số âm lượng càng gần 0 càng to; −14 là mức YouTube, TikTok dùng</p>

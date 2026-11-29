@@ -4,13 +4,13 @@ description: "Biểu mẫu 04 gói dựng bộ não: danh sách kiểm soát ch�
 
 # Biểu mẫu 04 · Danh sách kiểm soát chất lượng bộ não
 
-Học viên đánh dấu trước và sau mỗi đợt nâng cấp. Ô nào chưa đạt thì học viên sửa trước khi giữ bản mới. Danh sách này chỉ xét thư mục `brain`; thư mục `ngoai-bo-nao` (đáp án, bản cũ, file đã cất) không tính.
+Học viên đánh dấu trước và sau mỗi đợt nâng cấp. Ô nào chưa đạt thì học viên sửa trước khi giữ bản mới. Danh sách này chỉ xét thư mục `brain`; thư mục `outside-brain` (đáp án, bản cũ, file đã cất) không tính.
 
 ## Cấu trúc
 - [ ] File nào cũng có dòng mô tả ở đầu
 - [ ] Bảng file ở `read-first.md` có đủ mọi file trong `brain` (trừ chính `read-first.md` và `01-source-file-template.md`), không thừa dòng của file đã cất; file đã cất không còn trong Projects
 - [ ] Mỗi file thuộc đúng một tầng (nhận ra bằng tên file, xem bảng tầng ở `learning-axis.md`)
-- [ ] Tên file không dấu, chữ thường, gạch nối; không có hai file cùng tên trong Projects
+- [ ] Tên file tiếng Anh viết đủ chữ, chữ thường, gạch nối; không có hai file cùng tên trong Projects
 
 ## Gọn và rõ
 - [ ] Trong các file `principles-` và `process-tree-`, mỗi ý chỉ nằm một chỗ; nơi khác chỉ ghi tên file đó

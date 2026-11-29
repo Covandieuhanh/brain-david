@@ -45,7 +45,7 @@ Với bước có nhãn *(bước nhẹ)*, Claude nhắc đổi sang mô hình c
 
 ## Xong khi
 1. Bản dài + bản xem nhẹ + clip ngắn + thumbnail (khi ngang) + `publishing.md` (và `_session-<buổi>/` khi tách theo hướng, nằm ngang cấp `episode-<tên>/`) đều có trên Drive `deliverables/episode-<ten>/` và ở `~/Movies/ready-to-post/episode-<ten>/`, hiện trên trang xem kết quả và trang Chờ đăng (`localhost:8765/mac`, cột ✅). Thiết bị chỉ dựng video: chỉ cần có trên Drive `deliverables/episode-<ten>/` và `~/Movies/ready-to-post/episode-<ten>/` (chưa lên được thì báo rõ vì sao).
-2. Không dừng hỏi giữa chừng (trừ Đ2, Đ3; quy trình sai thì sửa quy trình rồi làm tiếp); mọi lựa chọn ghi "đã chọn X vì Y" trong báo cáo cuối.
+2. Không dừng hỏi giữa chừng (trừ Đ2, Đ3, Đ4; quy trình sai thì sửa quy trình rồi làm tiếp); mọi lựa chọn ghi "đã chọn X vì Y" trong báo cáo cuối.
 3. Bài đủ kênh theo kết luận, đúng giọng David, kiểu dẫn dắt khớp tỉ lệ.
 4. Khi có góp ý, Claude đã render lại toàn bộ và bàn giao lại, không chờ nhắc.
 5. Claude không đăng nội dung nào; gói đăng đủ để David tự đăng, có ở nơi giao và Drive.

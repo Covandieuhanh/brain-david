@@ -25,8 +25,8 @@ khỏi phần "làm thế nào", chuyển lịch sử ngắn vào **Why**. Khi g
 | knowledge-base-naming-convention | Tên tiếng Việt không dấu, chữ thường, gạch nối | giữ |
 | knowledge-base-github-source-of-truth | GitHub là bản gốc; đồng bộ 2 chiều; repo, lệnh "cập nhật não" | giữ |
 | knowledge-base-profile-and-filter | Đường dẫn hồ sơ, bộ lọc, channel.json, sổ danh mục, đăng mạng xã hội | giữ |
-| device-bo-cuc-thu-muc | Bố cục thư mục Mac chính | giữ nguyên (may-) |
-| device-don-documents-2026-11-07 | Dọn Documents 07/11 | giữ nguyên (may-) |
+| device-folder-layout | Bố cục thư mục Mac chính | giữ nguyên (may-) |
+| device-documents-cleanup-2026-11-07 | Dọn Documents 07/11 | giữ nguyên (may-) |
 | video-standard-version-2026-11-06 | 5 video chuẩn, samples.json 5 mẫu | giữ |
 | video-bo-app | Bỏ app dựng video 10/11; dựng trong phiên | giữ (xem Chéo bộ 4) |
 | video-self-balancing-layout | Bỏ số cố định; tránh mọi người, bám người nói; khung gốc `layout-design/` | sửa: điểm 1 (chỉ học trình bày, không chép màu/font) đã lỗi thời từ 10/11 → viết lại theo luật hiện hành, lịch sử chuyển vào Why; link chuẩn âm → nhạc |

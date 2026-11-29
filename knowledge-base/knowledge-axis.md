@@ -86,5 +86,5 @@ Khi nguồn mới có thuật ngữ trùng tên, khác tên hoặc có thể đ�
 - **Đổi gốc:** đổi nghĩa một câu gốc. Việc này đi dần qua nhiều lần tương tác, có dẫn chứng cụ thể ghi ở [root-evidence-log.md](root-evidence-log.md) từ ít nhất 3 ngày khác nhau; mỗi lần đổi một câu, không đổi hẳn một lần; báo David sau.
 - **Cổng kiểm soát gốc:** `automation/root-control-gate.py` chạy trong `sync.sh --push`: file tầng 0 thay đổi mà sổ dẫn chứng không có dòng tương ứng (ngày, file, loại, lời David) thì không cho push.
 
-Trục đổi theo hai đường: David nói rõ thì là luật hiện hành ngay (luật 5, lời mới nhất thắng); còn lại đổi dần theo luật thăng cấp mục 4; khi đổi thì viết lại đúng câu ở đây, lý do ghi vào ghi nhớ `rule-knowledge-axis`.
+Trục đổi theo hai đường: David xác nhận đủ hai lần thì là luật hiện hành ngay (luật 5, Đ4); còn lại đổi dần theo luật thăng cấp mục 4; khi đổi thì viết lại đúng câu ở đây, lý do ghi vào ghi nhớ `rule-knowledge-axis`.
 Mọi thay đổi khác của bộ não (học nguồn mới, đổi luật, thêm skill) đi **qua** trục, không sửa trục.

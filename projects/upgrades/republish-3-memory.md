@@ -37,8 +37,8 @@ Cột "Bản luật": **có** = trỏ đúng và luật có ở đó · **thêm*
 | knowledge-base-profile-and-filter | Đường dẫn hồ sơ, bộ lọc khối 00, channel.json, sổ danh mục, đăng mạng xã hội | — (tham chiếu) | — | đúng | đường dẫn bộ lọc `~/.claude/skills/…` → `skills/…` |
 | knowledge-base-knowledge-links | Bộ não là mạng lưới file liên kết với nhau, không dùng Obsidian (14/11) | có: link-conventions | — | đúng | giữ |
 | knowledge-base-naming-convention | Tên đặt từ thuật ngữ kinh doanh tiếng Anh, dịch đúng nghĩa, không ngoại lệ (14/11) | thêm: AGENTS + glossary | — | đúng | thêm dòng nguồn |
-| device-bo-cuc-thu-muc | Bố cục thư mục Mac chính (11/11) | — (tham chiếu thiết bị) | device-don-documents (cùng chủ đề) | sai đường dẫn: `David.Claude`, `in-progress/drive-storage.md`, `_so-danh-muc`, `1-nghe-trainer`, tiền tố `may-`, `mac-backup/Documents` | `name:` theo tên file; viết lại đường dẫn theo tên 14/11; **nhận phần gộp** sổ dọn 07/11 |
-| device-don-documents-2026-11-07 | Dọn ~/Documents 07/11, bỏ App notion | — | device-bo-cuc-thu-muc | cũ (David.Claude đã đổi tên, mk.csv đã xoá 11/11); quyết định "App notion bỏ" vẫn còn hiệu lực | **gộp** vào device-bo-cuc-thu-muc, file chuyển sang `archive/` |
+| device-folder-layout | Bố cục thư mục Mac chính (11/11) | — (tham chiếu thiết bị) | device-don-documents (cùng chủ đề) | sai đường dẫn: `David.Claude`, `in-progress/drive-storage.md`, `_so-danh-muc`, `1-nghe-trainer`, tiền tố `may-`, `mac-backup/Documents` | `name:` theo tên file; viết lại đường dẫn theo tên 14/11; **nhận phần gộp** sổ dọn 07/11 |
+| device-documents-cleanup-2026-11-07 | Dọn ~/Documents 07/11, bỏ App notion | — | device-folder-layout | cũ (David.Claude đã đổi tên, mk.csv đã xoá 11/11); quyết định "App notion bỏ" vẫn còn hiệu lực | **gộp** vào device-folder-layout, file chuyển sang `archive/` |
 | device-van-phong-shop | Văn Phòng Shop là mẫu cho công ty, tách khỏi bộ não (14/11) | — (việc) | — | đúng | giữ |
 | video-vietnam-images | Nhiều ảnh thật, chỉ dùng ảnh Việt Nam (13/11) | có: shared-rules mục 4 | — | đúng | giữ |
 | video-standard-version-2026-11-06 | 5 video chuẩn, samples.json 5 mẫu (06/11) | — (việc) | doc-khuon (cùng 3 clip mẫu, khác ý) | sai đường dẫn `projects/publishing-old/` (đã bỏ khỏi repo 07/11) | sửa đường dẫn → Drive / drive-storage |
@@ -72,7 +72,7 @@ Cột "Bản luật": **có** = trỏ đúng và luật có ở đó · **thêm*
 | archive/video-always-motion-graphics | (gộp 10/11 vào do-hoa-ke-chuyen) | — | — | lịch sử | giữ |
 | archive/video-viewer-centered | (gộp 10/11 vào noi-dung-cua-david) | — | — | lịch sử | giữ |
 | archive/video-edit-by-style-process | (cũ) | — | — | lịch sử | giữ |
-| archive/device-don-documents-2026-11-07 | (gộp 14/11 vào device-bo-cuc-thu-muc) | — | — | lịch sử | mới chuyển, có ghi chú đầu file |
+| archive/device-documents-cleanup-2026-11-07 | (gộp 14/11 vào device-folder-layout) | — | — | lịch sử | mới chuyển, có ghi chú đầu file |
 
 Bốn ghi nhớ cùng liên quan tới chủ đề "khi nào hỏi / duyệt" (goi-y 11/11, self-improve 12/11, telegram 12/11, four-part-approval 14/11) **không gộp**: mỗi ghi nhớ ghi một
 quyết định khác nhau, ba ghi nhớ cũ đã có đoạn 14/11 trỏ về four-part-approval. Không ghi nhớ nào bị bỏ quyết định mà không có quyết định mới hơn thay thế.
@@ -89,7 +89,7 @@ quyết định khác nhau, ba ghi nhớ cũ đã có đoạn 14/11 trỏ về f
    `projects/rule-review.md` (biên bản cũ) còn `video-khong-tu-render`, `video-kien-truc-skill`: giữ nguyên như tái bản 2.
 4. **nao / điều phối** — `.gitignore`: thêm dòng `knowledge-base/memory/archive/device-*` để ghi nhớ `device-` khi chuyển sang lưu trữ vẫn
    không bị đưa lên GitHub. Các trang `maps/` chép mô tả ghi nhớ: đã chuyển dòng `device-don-documents` sang mục Lưu trữ của
-   `maps/brain-and-automation.md`; mô tả của `rule-skills-self-improve`, `rule-suggestions-for-david-to-choose`, `device-bo-cuc-thu-muc`
+   `maps/brain-and-automation.md`; mô tả của `rule-skills-self-improve`, `rule-suggestions-for-david-to-choose`, `device-folder-layout`
    đã đổi nên chữ ở bản đồ hơi lệch (link không gãy) — phiên phụ trách bản đồ chép lại nếu muốn.
 5. **video** — giữa chừng công cụ kiểm tra báo 2 file mồ côi là file mới của phiên video (`changelog.md` của multichannel-distribution,
    analyze-reference-video); lần kiểm cuối 14/11 đã về 0.
@@ -105,9 +105,9 @@ quyết định khác nhau, ba ghi nhớ cũ đã có đoạn 14/11 trỏ về f
 ## Đã viết lại
 
 - `name:` của 9 ghi nhớ được đổi theo tên file (tên cũ trước đợt chuẩn hoá 14/11: `-skill`, `-app`, `may-`, `motion-`, `-render`, `movies-`).
-- Gộp `device-don-documents-2026-11-07` vào `device-bo-cuc-thu-muc`; bản cũ ở `memory/archive/`.
+- Gộp `device-documents-cleanup-2026-11-07` vào `device-folder-layout`; bản cũ ở `memory/archive/`.
 - Sửa đường trỏ: `video-ban-chuan` (publishing-old), `video-chi-hinh` (khối 14), `video-no-technical-labels` (shared-rules mục 4),
-  đổi `~/.claude/skills/…` thành `skills/…` ở 3 ghi nhớ, sửa đường dẫn cũ trong `device-bo-cuc-thu-muc`.
+  đổi `~/.claude/skills/…` thành `skills/…` ở 3 ghi nhớ, sửa đường dẫn cũ trong `device-folder-layout`.
 - Thêm dòng "Nhà của luật" ở 13 ghi nhớ còn thiếu.
 - `MEMORY.md`: bỏ dòng của ghi nhớ đã gộp, viết lại dòng thư mục thiết bị; 47 dòng khớp với 47 file.
 
@@ -122,5 +122,5 @@ Phần thân mỗi ghi nhớ nay là trạng thái hiện hành; ngày + lời D
 - `video-self-balancing-layout`: viết lại thành 5 điểm hiện hành; điểm 4 "zoom… bám người nói" nghĩa là **khung cắt** bám theo người nói, không dùng hiệu ứng zoom (theo `shared-rules.md` mục 4); sổ 07/11 · 08/11 · 10/11 · 13/11.
 - `rule-learning-is-additive` ("Từ 10/11"), `video-short-clip-standalone` ("Chốt thêm 07/11"), `video-aesthetics-keep-identity-only` ("Thay phần…"), `knowledge-base-profile-and-filter` ("Từ 13/11"): bỏ câu chuyển tiếp, giữ ngày trong ngoặc.
 - `video-skill-architecture`, `rule-edit-in-place-republish`: thêm dòng trỏ tới sổ đổi giá trị hồ sơ `skills/video-production/brand-profiles/changelog.md`.
-- Mô tả đã đổi của 6 ghi nhớ (`goi-y`, `phien-telegram`, `self-improve`, `khong-tu-xuat`, `bo-cuc-tu-can`, `device-bo-cuc-thu-muc`) đã được chép lại vào `maps/brain-and-automation.md`, `maps/video-production.md`.
+- Mô tả đã đổi của 6 ghi nhớ (`goi-y`, `phien-telegram`, `self-improve`, `khong-tu-xuat`, `bo-cuc-tu-can`, `device-folder-layout`) đã được chép lại vào `maps/brain-and-automation.md`, `maps/video-production.md`.
 - `.gitignore` đã có `knowledge-base/memory/archive/device-*`. Chưa đổi tên 2 ghi nhớ (chờ David, Hỏi David 1).

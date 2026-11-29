@@ -24,6 +24,7 @@ Phiên lần trước của cùng việc được đóng khi lần mới bắt �
 
 Dạng dòng giống `task-reminder.md`: `- mỗi ngày HH:MM · <tên>` · `- mỗi thứ 6 HH:MM · <tên>` · `- chỉ ngày YYYY-MM-DD HH:MM · <tên>` (một lần). Dừng: `(đã dừng) ` ngay sau `· `.
 
+- mỗi ngày 07:20 · daily-standards-check · bù 16h
 - mỗi ngày 07:00 · message-digest · bù 16h
 - mỗi ngày 23:00 · nightly-collect-and-classify · bù 13h
 - mỗi thứ 6 06:30 · weekly-packaging · bù 48h
