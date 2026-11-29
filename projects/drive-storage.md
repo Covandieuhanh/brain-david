@@ -13,7 +13,7 @@ Drive `covandieuhanh@gmail.com` › `Drive của tôi`. Mac chỉ lưu dữ li�
 |---|---|
 | `source-footage/` | Video, ghi âm gốc David gửi lên. Tệp gốc của video đang làm: `source-footage/<tập>/` |
 | `deliverables/<tập>/long-version`, `highlight/` | Thành phẩm để David tải về điện thoại và đăng: bản dài, bản xem dung lượng nhỏ, clip, ảnh thu nhỏ, bài đăng, chương, số liệu — mọi sản phẩm làm ra đều được tải lên đầy đủ (25/11/2026) |
-| `deliverables/_buoi-<buổi>/` | Kết quả chung của một buổi tách theo hướng: `read-first.md` (hướng nào ra sản phẩm gì, ở đâu), phân hướng, bản chép lời cả buổi, nhật ký ba hướng, lỗi kỹ năng — nội bộ, không đăng |
+| `deliverables/_session-<buổi>/` | Kết quả chung của một buổi tách theo hướng: `read-first.md` (hướng nào ra sản phẩm gì, ở đâu), phân hướng, bản chép lời cả buổi, nhật ký ba hướng, lỗi kỹ năng — nội bộ, không đăng |
 | `mac-backup/video/<tập>/` | Toàn bộ dự án dựng: `1-source/` (tệp gốc), final-video (mọi bản, đạt hay không), kịch bản, phụ đề, kế hoạch cắt, `publishing/`. File tạm (check, davinci, public, node_modules) đã bỏ: dựng lại được từ tệp gốc + kịch bản |
 | `mac-backup/downloads/` | File tải về chưa thuộc tập nào |
 | `mac-backup/documents/` | `1-nghe-nghiep`, `2-ca-nhan`, `9-luu-tru` (gồm sổ sắp xếp file 07/11), `Obsidian` |

@@ -3,11 +3,11 @@
 # "tôi chỉ quan tâm đến các kết quả cuối thôi"). Mac giữ đúng bản cuối chưa đăng ở ~/Movies/ready-to-post/<tập>/ (cùng mẫu deliverables:
 # long-version/, highlight/, bài đăng, ảnh bìa). Bản gốc + dự án dựng chỉ ở Drive (save-to-drive.sh).
 # ĐỦ HẾT LÊN DRIVE (David 25/11/2026: "khi quy trình đã làm ra sản phẩm gì thì đều tải lên drive đầy đủ hết"): mỗi tập có cả bản xem
-# nhẹ (gui tự làm), và mỗi buổi gốc có thư mục _buoi-<buổi>/ (lệnh buoi) chứa kết quả chung: hướng nào ra gì, phân hướng, lời, nhật ký.
+# nhẹ (gui tự làm), và mỗi buổi gốc có thư mục _session-<buổi>/ (lệnh buoi) chứa kết quả chung: hướng nào ra gì, phân hướng, lời, nhật ký.
 #   zsh ready-to-post.sh get <tập>    chép Drive deliverables/<tập>/ → ~/Movies/ready-to-post/<tập>/, so khớp từng file
 #   zsh ready-to-post.sh send <tập>    làm bản xem nhẹ nếu chưa có, chép ~/Movies/ready-to-post/<tập>/ → Drive deliverables/<tập>/, chờ lên mây, so khớp
 #   zsh ready-to-post.sh session <buổi>  gom ~/Movies/<buổi>/ (read-first.md, direction-split.md, lời, lỗi kỹ năng) + nhật ký 3 hướng
-#                                → ~/Movies/ready-to-post/_buoi-<buổi>/ → Drive deliverables/_buoi-<buổi>/, so khớp
+#                                → ~/Movies/ready-to-post/_session-<buổi>/ → Drive deliverables/_session-<buổi>/, so khớp
 #   zsh ready-to-post.sh done <tập>   ĐĂNG XONG: kiểm deliverables/<tập>/ có đủ và đã lên mây, ghi posted.txt trên Drive, rồi mới xoá bản Mac
 # Không khớp / chưa lên mây → giữ bản Mac, báo lỗi.
 setopt nullglob
@@ -58,7 +58,7 @@ case $V in
     [ $KHONG_DRIVE = 1 ] && { print -r -- "✓ $TAP: bản cuối ở $(o_dau "$CD") — CHƯA lên Drive (Google Drive chưa chạy)"; exit 0; }
     echo "✓ $TAP: deliverables trên Drive khớp bản trên máy ($(ls -R "$CD" | grep -c '\.') tệp), $LEN";;
   session)
-    B=$HOME/Movies/$TAP; TP="$G/deliverables/_buoi-$TAP" CD="$HOME/Movies/ready-to-post/_buoi-$TAP"
+    B=$HOME/Movies/$TAP; TP="$G/deliverables/_session-${TAP#episode-}" CD="$HOME/Movies/ready-to-post/_session-${TAP#episode-}"
     for f in read-first.md direction-split.md; do [ -f $B/$f ] || { echo "✗ thiếu $B/$f (viết theo edit-video-by-style/references/split-by-direction.md mục Giao)"; exit 1; }; done
     mkdir -p "$CD"; cp $B/read-first.md $CD/; cp $B/direction-split.md $CD/direction-split-3-directions.md
     for l in $B/checks/skill-errors.md $B/2-full-version/checks/skill-errors.md; do [ -f $l ] && { cp $l $CD/; break; }; done   # lỗi kỹ năng ở checks/ của buổi hoặc của bản đầy đủ
@@ -69,9 +69,9 @@ case $V in
         require("fs").writeFileSync(process.argv[2],"# Bản chép lời cả buổi (nội bộ, không đăng)\n\n"+m.default.map(c=>`[${f(c.start)}] ${c.text.replace(/\n/g," ")}`).join("\n")+"\n")})' $PD $CD/session-transcript.txt || exit 1
     elif [ -f $SRT ]; then cp $SRT $CD/session-transcript.srt; fi
     gui_drive
-    [ $QUA_WIN = 1 ] && { echo "✓ _buoi-$TAP: đã đưa lên Drive deliverables/_buoi-$TAP ($LUU_Y_MAY)"; exit 0; }
-    [ $KHONG_DRIVE = 1 ] && { print -r -- "✓ _buoi-$TAP: kết quả chung ở $(o_dau "$CD") — CHƯA lên Drive (Google Drive chưa chạy)"; exit 0; }
-    echo "✓ _buoi-$TAP: kết quả chung của buổi trên Drive khớp bản trên máy ($(ls "$CD" | wc -l | tr -d ' ') tệp), $LEN";;
+    [ $QUA_WIN = 1 ] && { echo "✓ _session-${TAP#episode-}: đã đưa lên Drive deliverables/_session-${TAP#episode-} ($LUU_Y_MAY)"; exit 0; }
+    [ $KHONG_DRIVE = 1 ] && { print -r -- "✓ _session-${TAP#episode-}: kết quả chung ở $(o_dau "$CD") — CHƯA lên Drive (Google Drive chưa chạy)"; exit 0; }
+    echo "✓ _session-${TAP#episode-}: kết quả chung của buổi trên Drive khớp bản trên máy ($(ls "$CD" | wc -l | tr -d ' ') tệp), $LEN";;
   done)
     [ -d "$CD" ] || { echo "✓ $TAP: Mac không còn bản chờ đăng"; exit 0; }
     [ $QUA_WIN = 1 ] && { date "+đã đăng %d/%m/%Y %H:%M" > "$CD/posted.txt"; tai_len "$CD" "deliverables/$TAP" /XF .DS_Store || exit 1; print -r -- "✓ $TAP: đã ghi đã đăng trên Drive; vẫn giữ bản ở $(o_dau "$CD")"; exit 0; }

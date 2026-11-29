@@ -168,7 +168,7 @@ cảnh đó, rồi chạy `export-final.py`.
 5. Phụ đề đúng chữ, đủ dấu, không bị đè; âm lượng đạt chuẩn chung.
 6. Đã chụp kiểm tra đúng các mốc dễ lỗi trước khi bàn giao.
 7. Đủ gói phát hành (tiêu đề, khung bìa, thumbnail nếu xuất ngang, mẫu số liệu); David không phải sửa lại vì vi phạm luật đã chốt.
-8. Đã bàn giao bản cuối ngay khi hoàn thành, tải đủ toàn bộ lên Drive `deliverables/<tập>/` (cả bản xem dung lượng thấp; `_buoi-<buổi>/` khi tách theo hướng), đã so khớp. Sau khi David chốt: bản cuối ở `~/Movies/ready-to-post/<tập>/` và Drive `deliverables/<tập>/` (✅ trên trang `localhost:8765/mac`); đã chạy `clean-episode.py --delete` rồi `save-to-drive.sh`; tập đã lên Drive `mac-backup/video`, đã xoá trên Mac, đã ghi loại vào `projects/drive-storage.md`; phần ⏸ (làm chưa xong) đã hỏi David.
+8. Đã bàn giao bản cuối ngay khi hoàn thành, tải đủ toàn bộ lên Drive `deliverables/<tập>/` (cả bản xem dung lượng thấp; `_session-<buổi>/` khi tách theo hướng), đã so khớp. Sau khi David chốt: bản cuối ở `~/Movies/ready-to-post/<tập>/` và Drive `deliverables/<tập>/` (✅ trên trang `localhost:8765/mac`); đã chạy `clean-episode.py --delete` rồi `save-to-drive.sh`; tập đã lên Drive `mac-backup/video`, đã xoá trên Mac, đã ghi loại vào `projects/drive-storage.md`; phần ⏸ (làm chưa xong) đã hỏi David.
 
 ## Tài liệu kèm (chỉ đọc khi bước cần, khi cân nhắc đổi luật hoặc gỡ lỗi)
 

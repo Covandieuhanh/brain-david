@@ -82,7 +82,7 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | ap-dung-lam-sach | apply-cleanup | áp dụng làm sạch |
 | ba-khung | three-frames | ba khung |
 | ba-loai | three-types | ba loại |
-| bai-dang | post | bài đăng |
+| bai-dang | posts | bài đăng Facebook cá nhân |
 | bai-hoc | lesson | bài học |
 | bai-hoc-1 | lesson-1 | bài học 1 |
 | bai-hoc-2 | lesson-2 | bài học 2 |
@@ -747,7 +747,7 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | so-lieu-mau | metrics-template | mẫu số liệu |
 | so-lieu-tong | metrics-summary | số liệu tổng |
 | so-sanh | comparison | so sánh |
-| so-tay | notebook-bot | sổ tay (bot Sổ nhớ) |
+| so-tay | notebook-bot | sổ nhớ của bot Sổ nhớ (thư mục khoá bot `~/.claude/channels/so-tay` giữ tên) |
 | so-viec | task-count | số việc |
 | soat-ban-cuoi | final-check | soát bản cuối |
 | soat-canh | review-scenes | soát cảnh |
@@ -1034,3 +1034,52 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | notion-local-dev-environment | notion-local-development-environment | môi trường phát triển trên máy của App notion (lưu trữ) |
 | notion-3tier-architecture | notion-three-tier-architecture | kiến trúc ba tầng của App notion (lưu trữ) |
 | notion-v2-spec-plan | notion-v2-specification-plan | đặc tả và kế hoạch bản 2 của App notion (lưu trữ) |
+| 1-nghe-nghiep | 1-career | thư mục nghề nghiệp của David |
+| 2-ca-nhan | 2-personal | thư mục cá nhân của David |
+| kho-bai-nen | base-post-bank | kho bài nền |
+| anh-mau-david | david-sample-photos | ảnh mẫu của David |
+| bo-nao-veltrix | brain-veltrix | bộ não công ty Veltrix |
+
+| con-nguoi | people | tệp riêng của David (đổi tên 29/11/2026) |
+| quy-tac-phien-chinh | main-session-rules | tệp riêng của David (đổi tên 29/11/2026) |
+| bai-1 | lesson-1 | tệp riêng của David (đổi tên 29/11/2026) |
+| slide-ban-xem | slide-preview | tệp riêng của David (đổi tên 29/11/2026) |
+| may-do-giai-phap-ai | tailored-ai-solution | tệp riêng của David (đổi tên 29/11/2026) |
+| muc-tieu-su-menh | goals-and-mission | tệp riêng của David (đổi tên 29/11/2026) |
+| ban-ca-ngay | busy-all-day | tệp riêng của David (đổi tên 29/11/2026) |
+| 9-luu-tru | 9-archive | tệp riêng của David (đổi tên 29/11/2026) |
+| ai-dung-video-dji0057-doc-lap | ai-video-edit-dji0057-vertical | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| chua-lanh-doanh-nhan | healing-business-owners | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| dfs-tai-tro-dia-diem | dfs-venue-sponsorship | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| dji0057-dung-moi | dji0057-new-edit | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| gan-ket-bang-cong-viec | bonding-through-work | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| kho-hieu-ung | effect-library | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| kho-hieu-ung-doc | effect-library-vertical | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| marketing-noi-dau-nhu-cau | marketing-pain-points-and-needs | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| photos-2511-ban-day-du | photos-2511-full-version | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| ai-san-xuat-video | ai-video-production | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| 5-nguyen-tac-tien | five-money-principles | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| ai-may-do-cho-khach | ai-tailored-for-customers | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| cuoc-song-giau-co | wealthy-life | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| dan-doi-bang-quy-trinh | lead-the-team-with-processes | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| di-bo-hang-ngay | daily-walking | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| di-trainer | becoming-a-trainer | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| dung-mua-thu-ban-thich | dont-buy-what-you-like | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| giao-dich-hang-hoa | commodity-trading | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| hang-hoa-thi-truong-moi | commodities-new-market | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| hanh-trinh-david | david-journey | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| hoc-de-biet-vi-sao-gay | learn-why-things-break | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| ket-noi-doanh-nhan | connecting-business-owners | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| may-do-giai-phap | tailored-solution | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| quy-trinh-cho-ai | processes-for-ai | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| su-tap-trung | focus | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| tap-trung-mot-duong | focus-on-one-path | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| thi-lai-dai-hoc | retaking-university-exam | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| thoi-quen-nho | small-habits | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| ung-dung-ai-doc-gu-khach | ai-reading-customer-taste | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| vong-dong-xu | coin-cycle | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| tham-quan-doi-cong-nghe | technology-team-visit | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| bo-thu-may | machine-test-set | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| cuoc-goi-hop-tac | partnership-call | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| hdbank-cong-bo-ipo | hdbank-ipo-announcement | tên tập video (đổi sang tiếng Anh 29/11/2026) |
+| ngay | days | thư mục kho thô theo ngày (data-store) |

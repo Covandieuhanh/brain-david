@@ -23,10 +23,14 @@ DUOI = 'js|jsx|mjs|ts|tsx|py|sh|json|md|txt|html|css|png|jpg|jpeg|webp|svg|mp3|w
 VAN_BAN = {'.md', '.py', '.sh', '.mjs', '.js', '.jsx', '.ts', '.tsx', '.json', '.txt', '.html', '.css', '.swift', '.env',
            '.toml', '.yml', '.yaml', '.plist', '.srt', '.vtt', '.tsv', '.csv', '.gitignore', ''}
 BO_QUA_THU_MUC = {'.git', 'node_modules', '__pycache__', '.venv', 'DaVinci Resolve', 'TV', '.Trash'}
-BAO_VE = re.compile(r"Documents/[12]-[a-z-]+/(?!so-tay(?![a-z0-9-]))[^\s'\"`)\]>]*|Documents/[12]-[a-z-]+(?:/so-tay(?![a-z0-9-]))?|com\.david\.[a-z0-9.-]+|channels/[a-z0-9-]+"
+# Vùng không đổi: thư mục khoá bot (~/.claude/channels/…), thư mục riêng của Claude (projects, backups), nhãn lịch com.david.*,
+# tên repo GitHub và địa chỉ web bên ngoài. Thư mục riêng của David (~/Documents/1-…, 2-…) đổi theo bảng như mọi nơi (David 29/11/2026).
+BAO_VE = re.compile(r"com\.david\.[a-z0-9.-]+|channels/[a-z0-9-]+"
                     r"|\.(?:bo-nao|brain)-david/[^\s'\"`)]*|\.claude/(?:channels|projects|backups)[^\s'\"`)]*"
-                    r"|bo-nao-veltrix/[^\s'\"`)\]>]*|bo-nao-\((?:david|veltrix)[^)]*\)|(?:bo-nao-(?:david|veltrix)|brain-david)(?:-mac)?|Covandieuhanh/[A-Za-z0-9._-]+|https?://(?!github\.com/Covandieuhanh/(?:bo-nao|brain)-david)[^\s)\]>'\"`]+")
-TIEN_TO = [('xem-nhanh-', 'preview-'), ('tap-', 'episode-'), ('hl-', 'highlight-'), ('thiet-bi-', 'device-')]
+                    r"|bo-nao-\((?:david|veltrix)[^)]*\)|(?:bo-nao-david|brain-david)(?:-mac)?|Covandieuhanh/[A-Za-z0-9._-]+|https?://(?!github\.com/Covandieuhanh/(?:bo-nao|brain)-david)[^\s)\]>'\"`]+")
+TIEN_TO = [('xem-nhanh-', 'preview-'), ('tap-', 'episode-'), ('hl-', 'highlight-'), ('thiet-bi-', 'device-'), ('buoi-tap-', 'session-')]
+# Tiền tố tên tập (đã là tiếng Anh): phần tên tập phía sau cũng dịch theo bảng (David 29/11/2026: mọi tên máy chạm tới đều tiếng Anh)
+TIEN_TO_TAP = ('episode-', 'preview-', 'highlight-', 'session-')
 BO_QUA_DUONG = ('/automation/rename/', 'check-two-layer-language.py')   # tài liệu về chính việc đổi tên: nói tới tên cũ có chủ đích
 BO_QUA_TEP = ('rename-table.md', 'bang-doi-ten.md', 'rename.py', 'doi-ten.py')   # bảng và chính công cụ: giữ tên cũ
 TU = re.compile(r'(?<![A-Za-z0-9])[a-z0-9]+(?:[-_][a-z0-9]+)*(?![A-Za-z0-9])')
@@ -60,8 +64,15 @@ def tao_thay(tu):
             return tu[m.group(1)] + m.group(2)
         for cu, moi in TIEN_TO:
             if t.startswith(cu) and len(t) > len(cu):
-                con = t[len(cu):]
-                return moi + tu.get(con, con)
+                return doi_tu(moi + t[len(cu):], la_ten)
+        for tt in TIEN_TO_TAP:
+            if t.startswith(tt) and len(t) > len(tt):
+                con = t[len(tt):]
+                if con in tu:
+                    return tt + tu[con]
+                m = re.fullmatch(r'(.+?)((?:-[0-9a-z]*\d[0-9a-z]*)+)', con)   # hậu tố ngày, số (-2511, -2026-11-14, -v2)
+                if m and m.group(1) in tu:
+                    return tt + tu[m.group(1)] + m.group(2)
         return t
     mot = {k: v for k, v in tu.items() if '-' not in k and '_' not in k}
     mot_re = re.compile(r'(?<![A-Za-z0-9_.-])(' + '|'.join(sorted(map(re.escape, mot), key=len, reverse=True)) +
@@ -101,6 +112,8 @@ def tao_thay(tu):
     def ten_moi(ten):
         if ten.startswith('.'):          # tệp, thư mục ẩn (.trang-thai): đổi phần sau dấu chấm như mọi tên khác
             return '.' + ten_moi(ten[1:]) if len(ten) > 1 else ten
+        if ten.startswith('_') and len(ten) > 1:   # thư mục đặt đầu danh sách (_session-…, _content-catalog): đổi phần sau dấu gạch dưới
+            return '_' + ten_moi(ten[1:])
         goc, _, duoi = ten.partition('.')
         moi = goc if goc in ('',) else (tu[goc] if goc in tu else doi_tu(goc, True) if ('-' in goc or '_' in goc) else tu.get(goc, goc))
         return moi + ('.' + duoi if duoi else '')
