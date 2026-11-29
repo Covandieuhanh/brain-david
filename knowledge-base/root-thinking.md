@@ -163,7 +163,7 @@ Quy trình gốc 7 bước ([process-tree.md](../process-tree.md) mục 0) đã 
 | Bước của quy trình gốc | Khối dùng |
 |---|---|
 | 1–2. Tiếp nhận và chuẩn bị | Bóc tách để hiểu thông tin. Khi đã nhận nhiệm vụ, xác định mục tiêu trước rồi bóc tách công việc, đọc đúng nguồn và tra hình mẫu. |
-| 3. Trình kế hoạch hoặc duyệt điểm duyệt kế hoạch bốn phần | Dùng khối Hành động khi David yêu cầu bản kế hoạch hoặc quy trình yêu cầu điểm duyệt kế hoạch bốn phần. R&D giúp kiểm phương án và giả định. |
+| 3. Trình kế hoạch hoặc qua điểm duyệt kế hoạch bốn phần | Dùng khối Hành động khi David yêu cầu bản kế hoạch hoặc quy trình yêu cầu điểm duyệt kế hoạch bốn phần. R&D giúp kiểm phương án và giả định. |
 | 4. Làm từng bước | khối 2 (Hành động): khi phát sinh vấn đề thì dùng phép thử hai loại vấn đề |
 | 5–6. Tự rà soát, bàn giao kèm so sánh với hình mẫu | khối 4 (Nghiên cứu và phát triển) câu 5, khối 2 (Hành động) "nhìn lại" |
 | 7. Ghi lại, push lên GitHub | khối 3 (Học và thay đổi): thay đổi — sửa đúng nguồn, câu kiểm, viết thành quy trình |

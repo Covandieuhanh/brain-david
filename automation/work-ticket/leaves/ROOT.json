@@ -3,7 +3,7 @@
  "ten": "Quy trình gốc bảy bước (việc chưa có danh sách bước riêng, kể cả việc chưa có quy trình)",
  "quy_trinh": "process-tree.md",
  "skill": ".",
- "nhac": "Việc chưa có quy trình: bước 3 là điểm duyệt điểm duyệt kế hoạch bốn phần, dừng chờ David \"duyệt\". Việc đã có quy trình: bước 3 ghi \"có quy trình X, tự chạy\".",
+ "nhac": "Việc chưa có quy trình: bước 3 là điểm duyệt kế hoạch bốn phần, dừng chờ David \"duyệt\". Việc đã có quy trình: bước 3 ghi \"có quy trình X, tự chạy\".",
  "dau_ra": [],
  "buoc": [
   {
@@ -26,7 +26,7 @@
   },
   {
    "id": "approval",
-   "ten": "Điểm duyệt điểm duyệt kế hoạch bốn phần (chỉ việc chưa có quy trình): trình bốn phần, chờ \"duyệt\"",
+   "ten": "Điểm duyệt kế hoạch bốn phần (chỉ việc chưa có quy trình): trình bốn phần, chờ \"duyệt\"",
    "doc": [
     "{REPO}/skills/requirements-gathering/SKILL.md"
    ],

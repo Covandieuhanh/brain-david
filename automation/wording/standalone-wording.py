@@ -96,6 +96,7 @@ def thay_doan(d, p):
     d = d.replace('bỏ lá héo', 'cắt bỏ phần không còn dùng').replace('nhánh, rồi lá', 'nhánh, rồi quy trình cụ thể')
     d = re.sub(r'(?<![\w/<])(?<!thuốc )([Ll])á(?![\w>])', lambda m: 'Quy trình' if m.group(1) == 'L' else 'quy trình', d)
     d = re.sub(r'mã quy trình (?=một|của|trong|ở)', 'mã quy trình ', d)
+    d = d.replace('điểm duyệt điểm duyệt', 'điểm duyệt').replace('Điểm duyệt điểm duyệt', 'Điểm duyệt')   # "điểm Đ1" đã có chữ "điểm"
     return d.replace('quy trình quy trình', 'quy trình').replace('Quy trình quy trình', 'Quy trình')
 
 
