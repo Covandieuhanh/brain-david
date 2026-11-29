@@ -1,3 +1,7 @@
+---
+description: "Mẫu yêu cầu soát chỉ đọc giao cho Codex (quy trình đội AI, mã A14): mục tiêu, phạm vi được đọc, tiêu chí đạt, đầu ra có tệp:dòng và tình huống lỗi."
+---
+
 # Yêu cầu soát chỉ đọc cho Codex (mẫu)
 
 Chép mẫu này vào thư mục kết quả của việc, điền phần trong ngoặc nhọn, rồi chạy `bash automation/ai-team/codex-review.sh <thư mục> <tệp yêu cầu>`.

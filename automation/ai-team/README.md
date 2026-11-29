@@ -32,12 +32,12 @@ Việc đơn giản chỉ cần một công cụ: Claude tự làm, không giao 
 ## Các bước
 
 1. **Chọn công cụ theo phần khó nhất của việc** (bảng phân vai). Claude đủ năng lực thì tự làm.
-2. **Giao một phần việc rõ:** mục tiêu, dữ liệu được dùng, phạm vi thao tác, đầu ra cần trả, tiêu chí đạt. Với Codex: chép `automation/ai-team/review-request-template.md` vào thư mục phiếu việc, điền, rồi chạy:
+2. **Giao một phần việc rõ:** mục tiêu, dữ liệu được dùng, phạm vi thao tác, đầu ra cần trả, tiêu chí đạt. Với Codex: chép [mẫu yêu cầu soát](review-request-template.md) vào thư mục phiếu việc, điền, rồi chạy:
    `bash automation/ai-team/codex-review.sh <thư mục cần soát> <tệp yêu cầu> <thư mục kết quả>`
    Script tự tìm Codex (đường dẫn lệnh, hoặc đi kèm app ChatGPT trên macOS), dùng phiên đăng nhập sẵn có, chạy `codex exec --sandbox read-only`, ghi thời gian, token và trạng thái vào `codex-runs.tsv`.
 3. **Kiểm lại trước khi báo David:** Claude mở đúng `tệp:dòng` của từng phát hiện, giữ phát hiện có bằng chứng, bỏ phát hiện sai và ghi lý do. Kết quả là bằng chứng cho bước liên quan trên phiếu việc.
 4. **Trạng thái gián đoạn** (mã thoát của script): không tìm thấy Codex (3) · chưa đăng nhập (4, David tự đăng nhập) · hết hạn mức (5, Claude tự làm tiếp) · quá giờ (6, chia nhỏ yêu cầu) · lỗi khác (7, đọc `codex-log.txt`). Phần đã làm giữ nguyên.
-5. **Ghi số đo** vào `projects/ai-team/trial-log.md` khi thử cách vận hành mới: phát hiện có bằng chứng, thời gian, số lần David can thiệp, token hoặc hạn mức hiển thị.
+5. **Ghi số đo** vào [nhật ký thử đội AI](../../projects/ai-team/trial-log.md) khi thử cách vận hành mới: phát hiện có bằng chứng, thời gian, số lần David can thiệp, token hoặc hạn mức hiển thị.
 
 ## Đổi tài khoản Claude
 
