@@ -1,12 +1,12 @@
 # TÁCH MỘT BUỔI NÓI DÀI THÀNH NHIỀU VIDEO THEO HƯỚNG (references/split-by-direction.md):  python3 -I split-video.py <split-plan.json>
 # Đầu vào: dự án gốc đã làm sạch + chép lời đã soát (media/source-video.mp4 + motion/src/captions.js) và file kế hoạch:
-#   {"nguon": "~/Movies/episode-X/2-full-version", "dem": 0.12,
+#   {"nguon": "~/Movies/videos/<mã video gốc>/<ngày>-<tập phân hướng>/2-full-version", "dem": 0.12,
 #    "video": {"<tên>": {"doan": [[giây_đầu, giây_cuối], …], "topic": "MAY ĐO", "tuyen": "kien_thuc", "ytEnd": 20}, …}}
 #   Mốc lấy đúng đầu / cuối câu trong phụ đề dự án gốc (cắt giữa hai câu, không cắt giữa từ).
 # Mỗi video: cắt + nối các đoạn (đệm `dem` giây, fade âm 50 ms ở điểm nối) → create-project.sh <tên> → ghi projects.js (topic, tuyen, ytEnd),
 # captions.js (lấy từ phụ đề gốc, dời mốc theo đoạn cắt — không chép lời lại), scenes.js khung sẵn hàm g() (viết mốc theo video GỐC, g() đổi
 # sang mốc video đã cắt), scene-plan.md khung, checks/split-video.json (lưu lại đúng kế hoạch đã dùng).
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 from _shared import ma_hoa_h264, node_env
 
@@ -72,10 +72,13 @@ for ten, v in KH['video'].items():
     mp4 = os.path.join(TAM, ten + '.mp4')
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', SRC, '-filter_complex', ';'.join(fl), '-map', '[v]', '-map', '[a]',
                     *ma_hoa_h264('20M'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', mp4], check=True, env=node_env())
-    P = os.path.expanduser(f'~/Movies/episode-{ten}/2-full-version')
+    # gom theo video gốc: tập mới nằm cùng thư mục video gốc với tập phân hướng (storage-location.sh)
+    VIDEOS = os.environ.get('VIDEOS_GOC') or os.path.expanduser('~/Movies/videos')
+    ma = os.environ.get('MA_GOC') or os.path.basename(os.path.dirname(os.path.dirname(os.path.realpath(P0))))   # …/videos/<mã>/<tập>/2-full-version
+    P = os.path.join(VIDEOS, ma, time.strftime('%Y-%m-%d') + '-' + ten, '2-full-version')
     if os.path.exists(P):
         sys.exit(f'{P} đã có — đổi tên video hoặc tự xoá dự án cũ trước (không tự xoá dự án của David)')
-    subprocess.run(['zsh', os.path.join(SKILL, 'scripts/create-project.sh'), mp4, '', ten], check=True, env=node_env(), stdout=subprocess.DEVNULL)
+    subprocess.run(['zsh', os.path.join(SKILL, 'scripts/create-project.sh'), mp4, '', ten], check=True, env={**node_env(), 'MA_GOC': ma}, stdout=subprocess.DEVNULL)
     src = os.path.join(P, 'motion/src')
     dur = re.search(r'duration: ([\d.]+)', open(os.path.join(src, 'projects.js'), encoding='utf-8').read()).group(1)
     them = ''.join(f", {k}: {json.dumps(v[k], ensure_ascii=False)}" for k in ('topic', 'tuyen', 'ytEnd') if k in v)

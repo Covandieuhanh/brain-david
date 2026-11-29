@@ -14,7 +14,7 @@ Trong các lệnh dưới: `SKILL=<repo bộ não>/skills/video-production/edit-
 1. **Chọn đoạn ngắn trọn vẹn ý, thể hiện rõ thay đổi nhất** (không cố định số giây, thường 1–2 phút — `shared-rules.md` mục 8): đoạn có mật độ ý cao, có nhiều ý cần hình liền nhau (để thấy được nhiều cách trình bày và chuyển
    cảnh khác nhau). Mốc đầu / cuối trùng với đầu / cuối câu trong phụ đề.
 2. **Cắt thành dự án thử:** lập kế hoạch tách một video, tên bắt đầu bằng `thu-`, chạy
-   `python3 -I $SKILL/scripts/split-video.py ke-hoach-thu.json` (`references/split-by-direction.md` mục 3) — kết quả nằm ở `~/Movies/episode-thu-<tên>/`.
+   `python3 -I $SKILL/scripts/split-video.py ke-hoach-thu.json` (`references/split-by-direction.md` mục 3) — kết quả nằm ở `~/Movies/videos/<mã video gốc>/<ngày>-thu-<tên>/`.
 3. **Dựng như video thật:** chẩn đoán, mở kho hình mẫu để chọn cách trình bày cho từng ý, ghi `Nguồn kho:` (`layout-design/selection-guide.md` bước 4d);
    mỗi cảnh ghi nguồn trong `scenes.js`; thay đổi hiệu ứng vào / ra giữa các cảnh.
 4. **Rà soát:** `review-scenes.mjs` → `scene-check-images.sh` → xem lưới ảnh: không che ai, chữ đọc được; sửa rồi chụp lại.

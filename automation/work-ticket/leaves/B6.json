@@ -206,10 +206,10 @@
    "id": "deliver",
    "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
    "sau_dat": true,
-   "lenh": "chép final-video.mp4 + publishing vào ~/Movies/ready-to-post/<tập>/long-version/ → zsh {SKILL}/scripts/ready-to-post.sh send <tập>",
-   "ghi": "tên tập trong ~/Movies/ready-to-post (chỉ tên thư mục)",
+   "lenh": "chép final-video.mp4 + publishing vào <tập>/ready-to-post/long-version/ (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {SKILL}/scripts/ready-to-post.sh send <tập>",
+   "ghi": "đường dẫn đầy đủ của thư mục ready-to-post trong tập (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/ready-to-post)",
    "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"$HOME/Movies/ready-to-post/{GHI}\""
+    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"{GHI}\""
    ],
    "ghi_min": 1
   },

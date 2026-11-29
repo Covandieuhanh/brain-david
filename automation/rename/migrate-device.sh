@@ -52,6 +52,10 @@ for d in "$HOME/Movies" "$HOME/.local/share/work-ticket" "$HOME/.claude/continuo
   [ -d "$d" ] && python3 -I "$REPO/automation/rename/rename.py" "$REPO/knowledge-base/rename-table.md" "$d" --apply 2>&1 | tail -1
 done
 python3 -I "$REPO/automation/rename/migrate-tickets.py"   # mã quy trình, mã bước của phiếu cũ và sổ phiếu mở
+# Gom video theo video gốc (David xác nhận hai lần ngày 29/11/2026): tập mới tự vào ~/Movies/videos/<mã video gốc>/<ngày>-<tên>.
+# Thư mục kiểu cũ trên máy này thì báo để đưa lên Drive và dọn theo quy trình dọn (automation/videos/README.md), không tự xoá.
+cu=(); for d in "$HOME"/Movies/episode-* "$HOME/Movies/ready-to-post" "$HOME/Movies/vlog"; do [ -d "$d" ] && cu+=("$d"); done
+if (( ${#cu[@]} )); then echo "⚠ Còn thư mục video kiểu cũ (trước khi gom theo video gốc):"; printf '   %s\n' "${cu[@]}"; echo "   → làm theo automation/videos/README.md: lập bảng ánh xạ, chạy group-by-source.py, kiểm khớp rồi mới xoá."; fi
 
 # Thư mục repo đổi tên bo-nao-david thành brain-david (David 29/11/2026), địa chỉ GitHub cũng đổi theo  # keep-old-name
 if [ "$(basename "$REPO")" = bo-nao-david ] && [ ! -e "$(dirname "$REPO")/brain-david" ]; then  # keep-old-name

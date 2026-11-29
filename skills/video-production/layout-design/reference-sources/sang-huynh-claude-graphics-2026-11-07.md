@@ -77,7 +77,7 @@ Mã: `edit-video-by-style/assets/remotion-template/src/custom/sang-huynh-sample.
 | 00:28–00:40 | `TheDocToi` | thẻ dọc tối x 0,655–0,965, y 0,05–0,95, mở từ trên xuống khoảng 0,4 giây; tít to có số màu nhấn; từng hình thu nhỏ + số thứ tự + nhãn sáng lên đúng lúc nói; nút cuối thẻ |
 | bố cục 3 | `NguoiTrongThe` | chuỗi thẻ trắng nối bằng dây đứt cam; thẻ bước có hình chứa chính video người nói |
 
-Ví dụ dùng từng cảnh trên tư liệu thật: `~/Movies/episode-effect-library-2711/montage/segments.json` (bản xem đủ kho hiệu ứng, lá B15).
+Ví dụ dùng từng cảnh trên tư liệu thật: `videos/effect-library/2026-11-27-horizontal/montage/segments.json` (bản xem đủ kho hiệu ứng, lá B15).
 
 ## Giao diện đo (28/11/2026, từ khung hình gốc 12:38–17:35)
 

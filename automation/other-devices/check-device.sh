@@ -2,9 +2,9 @@
 # MÁY NÀY DỰNG RA GIỐNG MAC CHÍNH CHƯA? — chạy sau install-video-tools.sh, và mỗi khi đổi phiên bản công cụ.
 #   zsh check-device.sh                  so công cụ với versions.env + dựng thử bộ thử máy, so với bản chuẩn của Mac
 #   zsh check-device.sh --create-standard <video> [giây bắt đầu]   (CHỈ MAC CHÍNH) cắt 20 s, dựng bằng Mac, lưu làm bản chuẩn
-# Bộ thử máy nằm trên Drive: source-footage/_machine-test-set/ (video gốc không lên GitHub). Chỉ định chỗ khác: BO_THU=<thư mục>.
+# Bộ thử máy nằm trên Drive: videos/_tests-and-samples/machine-test-set/ (video gốc không lên GitHub). Chỉ định chỗ khác: BO_THU=<thư mục>.
 # Dựng thử bằng đúng script của skill: create-project.sh → analyze-video.sh (Whisper) → detect-faces.sh → preview-stills.mjs + render-layers.mjs (Remotion).
-# Dự án thử ở ~/Movies/episode-thu-may-<giờ>, xong thì xoá. Kết quả: ĐẠT / LỆCH từng mục, mã thoát 0 = máy dùng được như Mac.
+# Dự án thử ở ~/Movies/videos/machine-test/<ngày>-thu-may-<giờ> (mã video gốc đặt tay MA_GOC=machine-test), xong thì xoá. Kết quả: ĐẠT / LỆCH từng mục, mã thoát 0 = máy dùng được như Mac.
 setopt nullglob
 HERE=${0:A:h}; REPO=${HERE:h:h}
 SK="$REPO/skills/video-production/edit-video-by-style"
@@ -18,7 +18,7 @@ co() { if [ $2 = 0 ]; then dong "ĐẠT  $1"; else dong "THIẾU $1 — chạy l
 
 # ---------- Bộ thử máy ----------
 if [ -z "$BO_THU" ]; then
-  source "$SK/scripts/drive-shared.sh" 2>/dev/null && tim_drive && BO_THU="$G/source-footage/_machine-test-set"
+  source "$SK/scripts/drive-shared.sh" 2>/dev/null && tim_drive && BO_THU="$G/videos/_tests-and-samples/machine-test-set"
 fi
 if [ "$1" = --create-standard ]; then
   [[ $OSTYPE == darwin* ]] || { echo "Bản chuẩn chỉ tạo trên Mac chính"; exit 2; }
@@ -52,10 +52,10 @@ fi
 # ---------- 2. Dựng thử ----------
 print "\n== 2. Dựng thử 20 s (đúng script của skill)"
 TEN=thu-may-$(date +%H%M%S)
-OUT=$(zsh "$SK/scripts/create-project.sh" "$BO_THU/clip.mp4" "" $TEN 2>&1) || { print -r -- "$OUT"; dong "LỆCH tạo dự án"; exit 1; }
+OUT=$(MA_GOC=machine-test zsh "$SK/scripts/create-project.sh" "$BO_THU/clip.mp4" "" $TEN 2>&1) || { print -r -- "$OUT"; dong "LỆCH tạo dự án"; exit 1; }
 P=${${(f)OUT}[-1]}
 dong "ĐẠT  tạo dự án + cài Remotion $REMOTION ($(grep -m1 '"version"' $P/motion/node_modules/remotion/package.json | grep -o '[0-9.]*'))"
-don_du_an() { rm -rf ~/Movies/episode-$TEN; }
+don_du_an() { rm -rf "${VIDEOS_GOC:-$HOME/Movies/videos}/machine-test"; }
 trap don_du_an EXIT
 M="$P/checks/source"
 zsh "$SK/scripts/analyze-video.sh" "$P/media/source-video.mp4" "$M" >/dev/null || dong "LỆCH Whisper không chạy"

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # KIỂM VIDEO TRÊN MAC (David 20/11/2026: "cần sắp xếp để tôi tự kiểm tra nhanh hơn cho những lần sau").
 # CHỈ ĐỌC, không xoá gì. Hai phần:
-#  1. CHỜ ĐĂNG (chính — David 20/11: "tôi chỉ quan tâm đến các kết quả cuối thôi"): mỗi tập trong ~/Movies/ready-to-post/ — bản cuối trên Mac,
-#     đã có y hệt ở Drive deliverables/<tập>/ và đã lên mây chưa. Đăng xong: ready-to-post.sh done <tập>.
-#  2. Dự án dựng còn trên Mac — mỗi tập trong ~/Movies (episode-*, vlog/*, self-filmed-video/*):
-#   dung lượng · bản render đã nằm trên Drive và đã lên mây chưa · bản gốc (1-source/) đã có trên Drive chưa · xoá được bao nhiêu.
-# "Có trên Drive" = cùng tên hoặc cùng cỡ (đúng từng byte) ở deliverables/<tập>/, mac-backup/video/<tập>/, source-footage/<tập>/;
+#  1. CHỜ ĐĂNG (chính — David 20/11: "tôi chỉ quan tâm đến các kết quả cuối thôi"): thư mục ready-to-post/ của mỗi tập trong ~/Movies/videos —
+#     bản cuối trên Mac, đã có y hệt ở cùng đường dẫn trên Drive (videos/…) và đã lên mây chưa. Đăng xong: ready-to-post.sh done <tập>.
+#  2. Dự án dựng còn trên Mac — mỗi tập ~/Movies/videos/<mã video gốc>/<ngày>-<tên> (gom theo video gốc) và vlog/<tên>:
+#   dung lượng · bản render đã nằm trên Drive và đã lên mây chưa · video gốc (<mã video gốc>/source/) đã có trên Drive chưa · xoá được bao nhiêu.
+# "Có trên Drive" = cùng tên hoặc cùng cỡ (đúng từng byte) trong thư mục video gốc tương ứng trên Drive (videos/<mã video gốc>/);
 # "đã lên mây" = cả thư mục chứa file đó trên Drive đã tải lên xong (check-drive-upload, cùng công cụ save-to-drive.sh dùng; mã
 # com.google.drivefs.item-id trên file không ổn định nên không dùng). Xoá vẫn chỉ bằng save-to-drive.sh (luật "Giữ dung lượng Mac thấp").
 #   python3 automation/check-mac-videos.py         → in bảng
@@ -13,11 +13,11 @@
 import os, subprocess, sys
 
 H0 = os.path.expanduser("~")
-MOV = os.environ.get("KIEM_MOVIES") or os.path.join(H0, "Movies")   # KIEM_MOVIES: chỉ để thử script
+MOV = os.environ.get("KIEM_MOVIES") or os.path.join(H0, "Movies/videos")   # KIEM_MOVIES: chỉ để thử script
 DRIVE = os.path.join(H0, "Library/CloudStorage/GoogleDrive-covandieuhanh@gmail.com/Drive của tôi")
 VID = (".mp4", ".mov", ".m4v", ".mkv")
 # thư mục trung gian khi dựng: bản chép nguồn, khung tạm, bản thử — dựng lại được, không tính là "bản render"
-TRUNG_GIAN = {"motion", "public", "media", "tam", "temporary", "checks", "cat", "cuts", "src", "rekhung", "node_modules", "xem-nhe", "9-luu-cu"}   # keep-old-name: dự án cũ còn tên thư mục trung gian cũ
+TRUNG_GIAN = {"ready-to-post", "motion", "public", "media", "tam", "temporary", "checks", "cat", "cuts", "src", "rekhung", "node_modules", "xem-nhe", "9-luu-cu"}   # keep-old-name: dự án cũ còn tên thư mục trung gian cũ
 NGUON = ("nguon", "source-video", "goc", "raw-render", "raw-export")   # tên file là bản chép nguồn / bản xuất thô
 
 
@@ -76,17 +76,16 @@ def phan_loai(tap):
             if not f.lower().endswith(VID): continue
             p = os.path.join(r, f)
             if os.path.getsize(p) < 1e6: continue
-            if rel[0] == "1-source": goc.append(p)
+            if rel[0] == "source": goc.append(p)
             elif not os.path.splitext(f)[0].lower().startswith(NGUON): render.append(p)
     return goc, render
 
 
-def cac_tap():
+def cac_tap():   # <mã video gốc>/<ngày>-<tên>, <mã video gốc>/source, vlog/<tên>
     out = []
     for n in sorted(os.listdir(MOV)) if os.path.isdir(MOV) else []:
         p = os.path.join(MOV, n)
-        if n.startswith("episode-") and os.path.isdir(p): out.append(n)
-        elif n in ("vlog", "self-filmed-video") and os.path.isdir(p):
+        if os.path.isdir(p) and not n.startswith("."):
             out += [f"{n}/{m}" for m in sorted(os.listdir(p)) if os.path.isdir(os.path.join(p, m)) and not m.startswith(".")]
     return out
 
@@ -97,7 +96,7 @@ def kiem():
     for rel in cac_tap():
         tap = os.path.join(MOV, rel); ten = os.path.basename(rel)
         size = du(tap); goc, render = phan_loai(tap)
-        idx = chi_muc([f"deliverables/{ten}", f"mac-backup/video/{rel}", f"source-footage/{ten}"]) if co_drive else ({}, {})
+        idx = chi_muc([f"videos/{os.path.dirname(rel)}"]) if co_drive else ({}, {})
         def an_toan(p):
             d = tim(p, idx); return bool(d) and len_may(d)
         r_ok = [p for p in render if an_toan(p)]; g_ok = [p for p in goc if an_toan(p)]
@@ -115,15 +114,15 @@ def kiem():
 
 
 def cho_dang():
-    goc = os.path.join(MOV, "ready-to-post"); rows = []
-    for t in sorted(os.listdir(goc)) if os.path.isdir(goc) else []:
-        b = os.path.join(goc, t)
-        if not os.path.isdir(b) or t.startswith("."): continue
+    rows = []
+    for t in cac_tap():
+        b = os.path.join(MOV, t, "ready-to-post")
+        if not os.path.isdir(b): continue
         vids, thieu = [], []
         for r, _, fs in os.walk(b):
             for f in fs:
                 if f.startswith(".") or f == "posted.txt": continue
-                p = os.path.join(r, f); rel = os.path.relpath(p, b); d = os.path.join(DRIVE, "deliverables", t, rel)
+                p = os.path.join(r, f); rel = os.path.relpath(p, b); d = os.path.join(DRIVE, "videos", t, "ready-to-post", rel)
                 if f.lower().endswith(VID): vids.append(rel)
                 ok = os.path.isfile(d) and os.path.getsize(d) == os.path.getsize(p) and len_may(d)
                 if not ok: thieu.append(rel)
@@ -135,7 +134,7 @@ def cho_dang():
 def bang(k):
     if not k["drive"]: return "⚠️ Google Drive chưa mở: không kiểm được. Mở app Google Drive rồi chạy lại."
     C = k.get("cho_dang") or []
-    L = ["## Chờ đăng (~/Movies/ready-to-post)", ""]
+    L = ["## Chờ đăng (ready-to-post/ trong mỗi tập ở ~/Movies/videos)", ""]
     if not C: L.append("Không có bản cuối nào chờ đăng.")
     else:
         L += ["| Tập | Video | Dung lượng | Kết luận |", "|---|---|---|---|"]

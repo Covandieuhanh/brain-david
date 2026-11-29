@@ -1,8 +1,9 @@
 # Trang xem kết quả (David 13/11/2026: "xem được đầy đủ mọi kết quả của từng video làm ra").
 # Chỉ ĐỌC, không dựng, không tốn token. Gom mỗi tập từ bốn nguồn rồi trả một trang web:
-#   1. ~/Movies/episode-*                     — đang làm trên Mac (mới nhất)
-#   2. Drive mac-backup/video/episode-*, vlog/* — dự án đã xong: thumbnail, publishing.md, posting.md, lời từng clip, số liệu
-#   3. Drive deliverables/                  — thành quả video giao David
+#   1. ~/Movies/videos/<mã video gốc>/<ngày>-<tên>   — đang làm trên Mac (mới nhất)
+#   2. Drive videos/<mã video gốc>/<ngày>-<tên>      — dự án đã xong (thumbnail, publishing.md, lời từng clip, số liệu)
+#   3. ready-to-post/ trong mỗi tập (máy và Drive)    — thành quả video giao David
+#   Gom theo video gốc (David xác nhận hai lần ngày 29/11/2026), cùng đường dẫn trên máy và Drive.
 #   4. ~/Movies/_content-catalog/content-catalog.md  — kết luận lọc, điểm, kênh, lịch, trạng thái
 #   python3 automation/results-viewer.py            → http://localhost:8765 (mở luôn trình duyệt; --not-opened để không mở)
 # Giao diện (David 13/11/2026: "xem được video và ảnh bìa ngay khi mở, giảm thao tác, file ấn mới xem"): mỗi tập một hàng
@@ -12,9 +13,8 @@ import html, http.server, os, re, socketserver, sys, time, urllib.parse, webbrow
 H0 = os.path.expanduser("~")
 DRIVE = os.path.join(H0, "Library/CloudStorage/GoogleDrive-covandieuhanh@gmail.com/Drive của tôi")
 ROOTS = {  # id → (thư mục, nhãn)
-    "mac": (os.path.join(H0, "Movies"), "Mac · đang làm"),
-    "luu": (os.path.join(DRIVE, "mac-backup/video"), "Drive · dự án"),
-    "xong": (os.path.join(DRIVE, "deliverables"), "Drive · deliverables"),
+    "mac": (os.path.join(H0, "Movies/videos"), "Mac · đang làm"),
+    "luu": (os.path.join(DRIVE, "videos"), "Drive · dự án"),
     "post": (os.path.join(H0, "Documents/1-career/posts"), "Bài đăng Facebook cá nhân"),
 }
 DANH_MUC = os.path.join(H0, "Movies/_content-catalog/content-catalog.md")
@@ -29,7 +29,7 @@ TEN = {  # tên hiển thị gọn
     "coin-cycle": "Vòng đồng xu cổ", "nang-luc": "Năng lực (thumbnail)", "vlog-the-view-vung-tau": "Vlog The View Vũng Tàu",
     "vlog-nhan-xe-vf3": "Vlog nhận xe VF3", "vlog-mieu-ba-cam": "Vlog Miếu Bà Cam",
 }
-BO = {"checks", "motion", "images", "src", "node_modules", "references", "media", "1-source", "9-luu-cu", "contact-sheet", "small-images", "public"}
+BO = {"ready-to-post", "source", "checks", "motion", "images", "src", "node_modules", "references", "media", "1-source", "9-luu-cu", "contact-sheet", "small-images", "public"}
 
 # ---------- đọc ----------
 def ls(p):
@@ -87,16 +87,18 @@ def scan_project(t, root, rel):
         m = re.match(r"([A-Z])\.md$", f)
         if m: t.add(t.clip(m.group(1))["txt"], root, os.path.join(hl, "cuts", f))
 
-def scan_xong(t, rel):
-    t.src.append(ROOTS["xong"][1]); base = os.path.join(ROOTS["xong"][0], rel)
-    if isf(base): return t.add(t.dai_vid, "xong", rel)
-    for d in ls(base):
+def scan_xong(t, root, rel):
+    """Thư mục ready-to-post/ của một tập: long-version/, highlight/, bài đăng, ảnh bìa."""
+    base = os.path.join(ROOTS[root][0], rel)
+    if isf(base): return t.add(t.dai_vid, root, rel)
+    for d in [""] + [x for x in ls(base) if os.path.isdir(os.path.join(base, x))]:
         for f in ls(os.path.join(base, d)):
             r = os.path.join(rel, d, f); fl = f.lower(); m = re.match(r"clip-([a-z])\.", fl)
-            if d == "highlight" and m and fl.endswith(VID): t.add(t.clip(m.group(1))["vid"], "xong", r)
-            elif fl.endswith(VID): t.add(t.dai_vid, "xong", r)
-            elif fl.endswith(IMG) and "@160" not in fl: t.add(t.anh_nho, "xong", r)
-            elif fl.endswith((".md", ".txt")): t.add(t.dai_txt, "xong", r)
+            if os.path.isdir(os.path.join(base, d, f)): continue
+            if d == "highlight" and m and fl.endswith(VID): t.add(t.clip(m.group(1))["vid"], root, r)
+            elif fl.endswith(VID): t.add(t.dai_vid, root, r)
+            elif fl.endswith(IMG) and "@160" not in fl: t.add(t.anh_nho, root, r)
+            elif fl.endswith((".md", ".txt")): t.add(t.dai_txt, root, r)
 
 def danh_muc():
     """Bảng sổ danh mục → [(dict cột, các khoá tập nhắc tới)]."""
@@ -125,21 +127,25 @@ def nhom(key):
 def tap_all():
     taps = {}
     def get(k): k = ALIAS.get(k, k); return taps.setdefault(k, Tap(k))
-    for root in ("mac", "luu"):
+    chu = {}   # tên tập → mã video gốc đầu tiên dùng tên đó
+    for root in ("mac", "luu"):   # máy trước (mới hơn), rồi Drive; cùng đường dẫn videos/<mã video gốc>/<ngày>-<tên>
         R = ROOTS[root][0]
-        for d in ls(R):
-            if d.startswith("episode-") and os.path.isdir(os.path.join(R, d)): scan_project(get(d.removeprefix("episode-")), root, d)
-            elif d == "edit-phone-work-standard-skill": scan_project(get(d), root, d)
-        for v in ls(os.path.join(R, "vlog")):
-            p = os.path.join(R, "vlog", v)
-            if os.path.isdir(p) and not v.startswith("_") and re.fullmatch(r"[a-z0-9-]+", v) and (isf(os.path.join(p, "final-video.mp4")) or os.path.isdir(os.path.join(p, "publishing"))):
-                scan_project(get("vlog-" + v), root, os.path.join("vlog", v))
-    X = ROOTS["xong"][0]
-    for d in ls(X):
-        if d.startswith("episode-"): scan_xong(get(d.removeprefix("episode-")), d)
-        elif d in ("vlog", "self-filmed-video"):
-            for f in ls(os.path.join(X, d)):
-                if f.lower().endswith(VID): scan_xong(get((d + "-" if d == "vlog" else "self-filmed-") + os.path.splitext(f)[0]), os.path.join(d, f))
+        for ma in ls(R):
+            if ma == "vlog":
+                for v in ls(os.path.join(R, ma)):
+                    p = os.path.join(R, ma, v)
+                    if os.path.isdir(p) and not v.startswith("_") and re.fullmatch(r"[a-z0-9-]+", v):
+                        scan_project(get("vlog-" + v), root, os.path.join(ma, v))
+                if os.path.isdir(os.path.join(R, ma, "ready-to-post")): scan_xong(get("vlog"), root, os.path.join(ma, "ready-to-post"))
+                continue
+            for b in ls(os.path.join(R, ma)):
+                m = re.match(r"\d{4}-\d{2}-\d{2}-(.+)$", b)
+                if not m or not os.path.isdir(os.path.join(R, ma, b)): continue
+                k = m.group(1)   # tên tập không có ngày; trùng tên với tập của video gốc khác (session, full-version, vertical…) thì kèm mã video gốc
+                if k == "session" or chu.setdefault(k, ma) != ma: k = f"{ma}-{k}"
+                rel = os.path.join(ma, b)
+                scan_project(get(k), root, rel)
+                if os.path.isdir(os.path.join(R, rel, "ready-to-post")): scan_xong(get(k), root, os.path.join(rel, "ready-to-post"))
     for row, keys in danh_muc():
         for k in keys:
             if k in taps: taps[k].danh_muc.append(row)
@@ -357,7 +363,7 @@ def page_mac():
     body = "<h2 style='margin:18px 0 8px'>Bản cuối chờ đăng</h2>"
     if not C: body += "<p class=dem>Không có bản cuối nào chờ đăng.</p>"
     else:
-        body += ("<p class=dem>Mở trong Finder: <code>~/Movies/ready-to-post/&lt;tập&gt;/</code> (long-version, highlight, bài đăng). Đăng xong nhắn Claude "
+        body += ("<p class=dem>Mở trong Finder: <code>~/Movies/videos/&lt;mã video gốc&gt;/&lt;tập&gt;/ready-to-post/</code> (long-version, highlight, bài đăng). Đăng xong nhắn Claude "
                  "\"đã đăng &lt;tập&gt;\" — kiểm Drive rồi mới xoá bản Mac.</p>")
         body += tb(["Tập", "Video", "Dung lượng", "Kết luận"], "".join(
             f"<tr><td>{esc(ten(type('T', (), {'key': r['tap'].removeprefix('episode-')})))}<div class=dem>{esc(r['tap'])}</div></td>"

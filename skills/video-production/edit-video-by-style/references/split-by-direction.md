@@ -37,7 +37,7 @@ Viết `split-plan.json` theo mẫu `split-video-example.json`: mỗi video `doa
 ```bash
 python3 -I $SKILL/scripts/split-video.py split-plan.json
 ```
-Mỗi video ra `~/Movies/episode-<tên>/2-full-version` có sẵn video gốc đã nối (đệm 0,12 s, fade âm 50 ms), phụ đề dời mốc, `projects.js`,
+Mỗi video ra một tập mới cùng thư mục video gốc với tập phân hướng: `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version` có sẵn video gốc đã nối (đệm 0,12 s, fade âm 50 ms), phụ đề dời mốc, `projects.js`,
 `scenes.js` khung có hàm `g()`, `scene-plan.md` khung, `checks/split-video.json`.
 
 ### 4. Dựng từng video (như "Làm video", từ bước chẩn đoán)
@@ -55,9 +55,9 @@ Mỗi video ra `~/Movies/episode-<tên>/2-full-version` có sẵn video gốc đ
   trong `publishing/teaser.json`), bình luận ghim, màn kết gắn các video cùng bộ, lịch và thứ tự đăng theo sản phẩm, mục "Ghi chú đăng" (người xuất hiện, lằn ranh, nhạc
   tạm — để David biết, không hỏi).
 - Giao theo cây quy trình lá A6, **đủ hết lên Drive** (lời David: "khi quy trình đã làm ra sản phẩm gì thì đều tải lên drive đầy đủ hết"): mỗi video `ready-to-post.sh send <tập>` (tự làm bản xem
-  nhẹ); kết quả chung của buổi viết `~/Movies/<buổi>/read-first.md` rồi `ready-to-post.sh session <buổi>` đưa lên Drive `deliverables/_session-<buổi>/`.
+  nhẹ); kết quả chung của buổi viết `<tập phân hướng>/read-first.md` rồi `ready-to-post.sh session <tên tập phân hướng>` gom vào `<tập phân hướng>/ready-to-post/` và đưa lên Drive cùng đường dẫn.
   `read-first.md` là bảng ba dòng (Hướng · Kết quả · Ở đâu), **kể cả hướng không ra bản** và lý do; một dòng nói thư mục video có gì; một
-  dòng nói thư mục buổi có gì (nội bộ, không đăng); chỗ để video gốc (không tải lên khi file dung lượng quá lớn). Mẫu: Drive `deliverables/_session-dji0028-2311/`.
+  dòng nói thư mục buổi có gì (nội bộ, không đăng); chỗ để video gốc (không tải lên khi file dung lượng quá lớn). Mẫu: Drive `videos/dji-0028-2311/2026-11-24-session/ready-to-post/`.
 
 ## Điểm duyệt
 - Không có Đ1 (đã có quy trình): sau bước 2 Claude cắt và dựng luôn theo mặc định, bảng video theo hướng ghi trong báo cáo.
@@ -66,7 +66,7 @@ Mỗi video ra `~/Movies/episode-<tên>/2-full-version` có sẵn video gốc đ
   xuất hiện (cả khách Veltrix) thì vẫn dựng, ghi vào "Ghi chú đăng", không hỏi.
 
 ## Xong khi
-- Có `direction-split.md` của tập và mục nhật ký nội dung từng hướng có ý; Drive `deliverables/_session-<buổi>/` có `read-first.md`, phân hướng,
+- Có `direction-split.md` của tập và mục nhật ký nội dung từng hướng có ý; Drive `videos/<mã video gốc>/<ngày>-<tập phân hướng>/ready-to-post/` có `read-first.md`, phân hướng,
   bản chép lời cả buổi, nhật ký ba hướng (và lỗi kỹ năng nếu có), so khớp từng tệp.
 - Mỗi video theo hướng là một dự án dựng xong: soát cảnh đạt, lưới ảnh kiểm không che ai, âm lượng −14 LUFS, có clip ngắn (hoặc ghi lý
   do không có), gói phát hành và ảnh thu nhỏ; đã giao theo lá A6.

@@ -103,12 +103,12 @@ Claude không dọn ngay lúc render xong, mà dọn khi David nói "chốt" ho�
 ```bash
 python3 -I $SKILL/scripts/clean-episode.py --delete <dự án>    # David chốt → chạy thẳng, KHÔNG gửi danh sách hỏi lại
 python3 -I $SKILL/scripts/clean-episode.py <dự án>          # chỉ liệt kê, khi cần xem trước
-zsh $SKILL/scripts/save-to-drive.sh <dự án>               # chạy nền: lên Drive mac-backup/video/<tập>, kiểm khớp, xoá trên Mac
+zsh $SKILL/scripts/save-to-drive.sh <dự án>               # chạy nền: lên Drive videos/<mã video gốc>/<ngày>-<tên>, kiểm khớp, xoá trên Mac
 ```
-`<dự án>` = `~/Movies/episode-<tên>` hoặc `~/Movies/vlog/<tên>`. Chỉ hỏi David khi script báo **⏸** — việc làm chưa xong: tiến trình đang chạy
+`<dự án>` = `~/Movies/videos/<mã video gốc>/<ngày>-<tên>` hoặc `~/Movies/videos/vlog/<tên>`. Chỉ hỏi David khi script báo **⏸** — việc làm chưa xong: tiến trình đang chạy
 trong dự án (thường là phiên khác), file kịch bản sửa sau bản cuối mà chưa render lại, hoặc chưa có `final-video.mp4`. Phần ⏸ để
 nguyên, phần còn lại vẫn dọn; tập có ⏸ chưa đưa lên Drive. Claude báo David một dòng: đã giải phóng bao nhiêu dung lượng, đã lên Drive chưa, phần nào bỏ qua và vì sao.
-- **Giữ (và đưa lên Drive):** `1-source/` · `final-video*.mp4` ở gốc mỗi dự án · `publishing/` · mọi file chữ.
+- **Giữ (và đưa lên Drive):** video gốc ở `<mã video gốc>/source/` · `ready-to-post/` · `final-video*.mp4` ở gốc mỗi dự án · `publishing/` · mọi file chữ.
 - **Xoá hẳn:** `node_modules` · `.remotion` · `.cache` · mọi file hình, tiếng, video tạm còn lại (dựng lại được từ gốc + kịch bản).
 - `save-to-drive.sh` chỉ xoá tập trên Mac khi mọi file đã lên Drive và khớp; khi có lỗi thì giữ bản trên Mac. Khi xong, Claude ghi loại tập (đạt · chờ duyệt ·
   không đạt · thử) vào `projects/drive-storage.md`.

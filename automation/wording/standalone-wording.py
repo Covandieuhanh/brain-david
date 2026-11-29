@@ -26,6 +26,7 @@ QUY_TRINH = {
     'B9': 'quy trình học từ video mẫu', 'B10': 'quy trình viết gói phát hành', 'B11': 'quy trình ghi nhận đã đăng',
     'B12': 'quy trình đọc số liệu sau khi đăng', 'B13': 'quy trình sửa video theo góp ý',
     'B14': 'quy trình dựng đoạn mở đầu thương hiệu', 'B15': 'quy trình dựng bản xem kho hiệu ứng',
+    'B16': 'quy trình gom video theo video gốc và dọn máy',
     'C1': 'quy trình làm trang cuộn', 'C2': 'quy trình điều khiển trình duyệt',
     'E1': 'quy trình tổng hợp tin nhắn', 'E2': 'quy trình gom và đóng gói sản phẩm', 'E3': 'quy trình vận hành bot và lịch tự chạy',
 }

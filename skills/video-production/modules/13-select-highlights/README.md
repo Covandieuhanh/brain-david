@@ -31,7 +31,7 @@ của bản dài); người dựng luôn dựng lại từ đầu.
 zsh $BASE/scripts/check-environment.sh
 zsh $SKILL/scripts/create-highlights.sh "<thư mục dự án gốc | video dài>" <tên-ngắn> ["<phụ đề .srt/.vtt>"]   # chạy nền; dòng cuối = $P
 ```
-Kết quả nằm ở `~/Movies/episode-<tên>/3-highlights/`: `nguon.<ext>`, `type.txt` (podcast · self-filmed · unclear), `checks/source/`: `transcript.srt`, `word-timestamps.srt`,
+Kết quả nằm ở `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/3-highlights/`: `nguon.<ext>`, `type.txt` (podcast · self-filmed · unclear), `checks/source/`: `transcript.srt`, `word-timestamps.srt`,
 `loudness-005s.txt` (độ lớn tiếng mỗi 0,05 s), `frame-sheet.jpg`; từ dự án gốc thêm `captions-source.js` (lời đã sửa chính tả — nguồn chữ chính),
 `scenes-source.js` (tên tập, người nói, kịch bản gốc), `source-project.txt`. Khi đầu vào là file video, skill chép lời bằng whisper.cpp và `large-v3-turbo`
 (không dùng faster-whisper hay pip); khi `type.txt = unclear`, người dựng xem `frame-sheet.jpg` rồi quyết định theo bảng bước 0.

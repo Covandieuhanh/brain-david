@@ -98,7 +98,7 @@ Gốc: [bản đồ bộ não](README.md). Chiến lược kênh: [content-strat
 ## Kế hoạch nội dung, kho, đăng
 - [content-catalog](../projects/content-catalog.md) — Sổ danh mục nội dung: mọi video/tài nguyên đã lọc, điểm, hướng nghề, trạng thái, lịch đăng.
 - [content-plan-100-videos](../projects/content-plan-100-videos.md) — Kế hoạch nội dung: kho 100 video của kênh, mọi video mới đối chiếu ở phiếu lọc.
-- [drive-storage](../projects/drive-storage.md) — Kho Google Drive: bộ não, video gốc (source-footage), thành phẩm video; Mac chỉ giữ việc đang làm.
+- [drive-storage](../projects/drive-storage.md) — Kho Google Drive: bộ não, thư mục videos/ gom theo video gốc (video gốc, dự án, thành phẩm); Mac chỉ giữ việc đang làm.
 - [learning-queue](../projects/learning-queue.md) — Mẫu chờ học: kênh và video David gửi để học phong cách dựng sau (skill analyze-reference-video).
 - [old-video-review](../projects/old-video-review.md) — Rà soát video cũ trên TikTok và fanpage (05/11): danh sách đề xuất ẩn (riêng tư), không xoá.
 

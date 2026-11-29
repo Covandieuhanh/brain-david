@@ -46,7 +46,7 @@ PY
   muc "Tên trong ~/Movies" ten_con "$HOME/Movies"
   muc "Tên trong ~/Documents" ten_con "$HOME/Documents" --skip brain-david --skip bo-nao-david --skip ChatGPT --skip Codex --skip Zoom
   if source "$R/skills/video-production/edit-video-by-style/scripts/drive-shared.sh" 2>/dev/null && tim_drive; then
-    muc "Tên trên Drive (deliverables, source-footage, tài liệu gốc)" ten_con "$G" --skip "Làng Taiga" --skip mac-backup --skip claude-backup-2026-11-07
+    muc "Tên trên Drive (videos, tài liệu gốc)" ten_con "$G" --skip "Làng Taiga" --skip mac-backup --skip claude-backup-2026-11-07
   else
     echo "- · Drive: không có trên máy này, bỏ qua"
   fi

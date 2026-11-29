@@ -19,9 +19,9 @@ Nguồn của luật: `skills/video-production/overview.md`. Ghi nhớ này lưu
 
 David chốt 06/11/2026: bộ bản chuẩn gồm đúng 5 video, được dựng bằng skill sau khi thêm luật chuyển động. Video ngắn và video dài sau này được làm theo các bản này.
 
-- 3 clip: `~/Movies/episode-becoming-a-trainer/3-highlights/clip-A|B|C`, kế hoạch nằm ở `~/Movies/episode-becoming-a-trainer/3-highlights`.
-- Video dài "Đi trainer cho người làm trainer": `~/Movies/episode-becoming-a-trainer/2-full-version`.
-- Video dài "Mục tiêu và sứ mệnh": `~/Movies/episode-goals-and-mission/2-full-version`.
+- 3 clip: `videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-A|B|C`, kế hoạch nằm ở `videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights`.
+- Video dài "Đi trainer cho người làm trainer": `videos/dji-16-0511/2026-11-05-becoming-a-trainer/2-full-version`.
+- Video dài "Mục tiêu và sứ mệnh": `videos/dji-11-0511/2026-11-05-goals-and-mission/2-full-version`.
 
 Các dự án cũ (vlog, highlight Haruku, podcast năng lực, Miếu Bà Cam, VF3...) đã được chuyển vào Thùng rác cùng ngày; bản hoàn thành của Miếu Bà Cam và VF3 vẫn còn ở Drive `deliverables/vlog/`; nội dung bài đăng cũ đã bị bỏ khỏi repo ngày 07/11/2026 (repo chỉ lưu bộ não), bản sao nằm ở Drive `mac-backup/` (tra cứu [drive-storage.md](../../projects/drive-storage.md)).
 

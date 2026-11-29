@@ -37,7 +37,7 @@ Luật chung về video ở `../shared-rules.md` (chữ nguyên văn, không c�
 - **Thanh thời gian** nằm ở đáy vùng an toàn (thời gian đã chạy · "còn m:ss") suốt video, trên mọi cảnh — trừ podcast dọc trích ngắn: không có thanh thời gian, không có thẻ cuối (`asset-library/shared-identity.md` mục 1).
 - **Màn chốt** `cta` cuối video: ô câu chốt giữa sân khấu là **nguyên văn câu David nói cuối tập** (shared-rules 1). "Vấn đề / Kết quả"
   chỉ dùng ở bài đăng; "gỡ" chỉ đưa lên video khi David nói trong tập.
-- Claude không làm bản cho app chỉnh sửa (CapCut/DaVinci); sau khi David chốt: bản cuối vào `~/Movies/ready-to-post/<tập>/` + `ready-to-post.sh send <tập>`, dọn file tạm rồi đưa dự án lên Drive (`clean-episode.py` rồi `save-to-drive.sh`, khối 17).
+- Claude không làm bản cho app chỉnh sửa (CapCut/DaVinci); sau khi David chốt: bản cuối vào `<tập>/ready-to-post/` + `ready-to-post.sh send <tên tập>`, dọn file tạm rồi đưa dự án lên Drive (`clean-episode.py` rồi `save-to-drive.sh`, khối 17).
 - **Học nhịp từ 50 video Hieu Nguyen** (`references/learn-from-hieu-nguyen-50.md` — học nhịp và cách trình bày; lời là của David, không
   thêm lời, không dùng lời mẫu):
   - **Mật độ hình:** hình phủ **khoảng 30% thời lượng** (`phu_hinh_muc_tieu`), không cố định: đoạn khó hiểu hoặc quan trọng thì dày
@@ -73,7 +73,7 @@ Luật chung về video ở `../shared-rules.md` (chữ nguyên văn, không c�
 ### 1. Môi trường + dự án
 ```bash
 zsh $BASE/scripts/check-environment.sh
-zsh $SKILL/scripts/create-podcast.sh "<file tiếng hoặc video>" <tên-ngắn> [doc|ngang]   # → ~/Movies/episode-<tên>/2-full-version (gốc vào episode-<tên>/1-source), dòng cuối = $P
+zsh $SKILL/scripts/create-podcast.sh "<file tiếng hoặc video>" <tên-ngắn> [doc|ngang]   # → ~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version (gốc vào <mã video gốc>/source/), dòng cuối = $P
 ```
 Script lấy phần âm thanh (bỏ hình), giữ nguyên toàn bộ (`trim-excess` ở tham số 4 mới cắt khoảng lặng đầu/cuối, chỉ dùng cho clip highlight; ghi `checks/source-trim.txt`),
 tạo `media/audio.wav` + `audio.m4a`, chép template của skill gốc, `projects.js` có `podcast: true`, khung theo nguồn (hoặc theo tham số 3).
@@ -140,7 +140,7 @@ cảnh + TOPICS theo mốc, `image-credits.txt` nếu có ảnh, đã kiểm gì
 
 ## Cấu trúc dự án
 ```
-~/Movies/episode-<tên>/2-full-version/
+~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version/
 ├── media/   nguon.* (file gốc) · audio.wav/.m4a (tiếng giữ nguyên) · background.mp4 (sân khấu) · source-video.mp4 (sân khấu + tiếng)
 │                    <id>.mov (cảnh, nền trong suốt) · captions.mov (phụ đề + thanh thời gian)
 ├── motion/src/      scenes.js (STAGE, TOPICS, SCENES) · captions.js · speakers.js · audio-envelope.js · podcast-frame.js · theme.js

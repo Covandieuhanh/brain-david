@@ -1,5 +1,5 @@
 ---
-description: "Kho Google Drive: bộ não, video gốc (source-footage), thành phẩm video; Mac chỉ lưu dữ liệu của việc đang làm."
+description: "Kho Google Drive: bộ não, thư mục videos/ gom theo video gốc (video gốc, dự án, thành phẩm); Mac chỉ lưu dữ liệu của việc đang làm."
 ---
 
 # Kho Drive: bộ não, video gốc, thành phẩm video
@@ -11,10 +11,11 @@ Drive `covandieuhanh@gmail.com` › `Drive của tôi`. Mac chỉ lưu dữ li�
 
 | Thư mục | Chứa |
 |---|---|
-| `source-footage/` | Video, ghi âm gốc David gửi lên. Tệp gốc của video đang làm: `source-footage/<tập>/` |
-| `deliverables/<tập>/long-version`, `highlight/` | Thành phẩm để David tải về điện thoại và đăng: bản dài, bản xem dung lượng nhỏ, clip, ảnh thu nhỏ, bài đăng, chương, số liệu — mọi sản phẩm làm ra đều được tải lên đầy đủ (25/11/2026) |
-| `deliverables/_session-<buổi>/` | Kết quả chung của một buổi tách theo hướng: `read-first.md` (hướng nào ra sản phẩm gì, ở đâu), phân hướng, bản chép lời cả buổi, nhật ký ba hướng, lỗi kỹ năng — nội bộ, không đăng |
-| `mac-backup/video/<tập>/` | Toàn bộ dự án dựng: `1-source/` (tệp gốc), final-video (mọi bản, đạt hay không), kịch bản, phụ đề, kế hoạch cắt, `publishing/`. File tạm (check, davinci, public, node_modules) đã bỏ: dựng lại được từ tệp gốc + kịch bản |
+| `videos/<mã video gốc>/source/` | Video, ghi âm gốc. Gom theo video gốc (David xác nhận hai lần ngày 29/11/2026): mọi kết quả từ cùng một video gốc nằm chung `videos/<mã video gốc>/`, cùng đường dẫn với `~/Movies/videos/` trên máy. Luật: `skills/video-production/shared-rules.md` mục 8 |
+| `videos/<mã video gốc>/<ngày>-<tên>/` | Một lần dựng (tập): dự án dựng (`2-full-version/`, `3-highlights/`, kịch bản, phụ đề, kế hoạch cắt, `publishing/`; file tạm đã bỏ, dựng lại được từ video gốc + kịch bản) |
+| `videos/<mã video gốc>/<ngày>-<tên>/ready-to-post/` | Thành phẩm để David tải về điện thoại và đăng: `long-version/`, `highlight/`, bản xem dung lượng nhỏ, ảnh thu nhỏ, bài đăng, chương, số liệu — mọi sản phẩm làm ra đều được tải lên đầy đủ (25/11/2026). Tập phân hướng của một buổi (`<ngày>-session`) giữ kết quả chung: `read-first.md`, phân hướng, bản chép lời cả buổi, nhật ký ba hướng — nội bộ, không đăng |
+| `videos/<tên sản phẩm>/` | Video ghép từ nhiều video gốc (ví dụ `effect-library/`, `vlog/`), danh sách video gốc ở `sources.md` |
+| `videos/_tests-and-samples/` | Bản thử, mẫu skill, bộ thử thiết bị (`machine-test-set/`) |
 | `mac-backup/downloads/` | File tải về chưa thuộc tập nào |
 | `mac-backup/documents/` | `1-career`, `2-personal`, `9-archive` (gồm sổ sắp xếp file 07/11), `Obsidian` |
 | `mac-backup/brain/` | `brain-david` (repo bộ não, cả `.git`) + `bo-nho-claude-tam/` (ghi nhớ Claude theo từng thư mục dự án). Bản gốc bộ não vẫn là GitHub |
@@ -25,15 +26,15 @@ Từ 11/11 chỉ đồng bộ bộ não, video gốc, thành phẩm video. `mac-
 "Các video nguồn mà đã có đủ các bản video kết quả theo các hướng rồi thì hoàn toàn có thể xóa các file gốc đi vì không dùng tới nữa;
 file gốc chủ yếu để ghi lại toàn bộ nội dung và ý tưởng, còn khi đăng thì chỉ cần các bản đã phù hợp với từng hướng."
 - Claude được xoá tệp gốc khi đủ cả ba điều kiện: `direction-split.md` của tập đã phân đủ 3 hướng · nhật ký nội dung có mục ở từng hướng có ý · **mọi bản theo hướng
-  ghi trong `direction-split.md` đã có trong Drive `deliverables/<tập>/`** (hướng "không ra bản" thì không cần).
-- Nếu thiếu một bản theo hướng (còn "chờ dựng", chưa lên `deliverables/`) thì Claude giữ tệp gốc.
+  ghi trong `direction-split.md` đã có trong Drive `videos/<mã video gốc>/<ngày>-<tên>/ready-to-post/`** (hướng "không ra bản" thì không cần).
+- Nếu thiếu một bản theo hướng (còn "chờ dựng", chưa lên `ready-to-post/` trên Drive) thì Claude giữ tệp gốc.
 - **Chủ động xoá** (lời David 25/11/2026: "chủ động xóa file gốc video đi nếu đã render ra đủ các video cho các hướng rồi" — nói về
-  file gốc **trên Drive**): khi đủ điều kiện thì Claude tự xoá tệp gốc trong Drive `source-footage/`, không chờ nhắc; báo cáo đã xoá những gì. **Không áp dụng cho file
+  file gốc **trên Drive**): khi đủ điều kiện thì Claude tự xoá tệp gốc trong Drive `videos/<mã video gốc>/source/`, không chờ nhắc; báo cáo đã xoá những gì. **Không áp dụng cho file
   trên máy** (ổ D, WSL): xoá file trên máy vẫn phải hỏi David trước (25/11 đã xoá nhầm tệp gốc buổi 22–23/11 trên máy vì hiểu luật này quá rộng).
 - Tệp gốc chưa lên Drive mà đã đủ ba điều kiện trên thì không tải lên nữa. Xoá qua ổ Drive trên máy thì file vào thùng rác Drive (vẫn chiếm dung lượng 30 ngày);
   dọn thùng rác là xoá vĩnh viễn — David tự làm.
 
-## Phân loại từng tập (`mac-backup/video/`)
+## Phân loại từng tập (trước ngày 29/11/2026 nằm ở `mac-backup/video/`, nay ở `videos/<mã video gốc>/`)
 
 Trạng thái chi tiết, lịch đăng: sổ [content-catalog.md](content-catalog.md).
 
@@ -57,7 +58,7 @@ Trạng thái chi tiết, lịch đăng: sổ [content-catalog.md](content-catal
 **Giữ đăng nhập Google Drive, không đồng bộ về máy** (David 26/11/2026; lời nói sau cùng: "cứ để đăng nhập drive nhưng không đồng bộ về máy này là được, đơn giản nhất"; trước đó: "drive chỉ đóng vai trò là chủ động tải về video gốc hoặc tải lên thôi"). Mục này là nguồn duy nhất của luật cho máy này.
 - Google Drive cho máy tính chạy ở chế độ để tệp trên mây, tự mở khi đăng nhập Windows. Ổ Drive hiện trong Windows chỉ là cửa vào kho trên mây (David đã đồng ý). **Không** bật đồng bộ hai chiều, không thêm thư mục nào của máy vào đồng bộ, không đánh dấu dùng ngoại tuyến, không tải cả thư mục Drive về, không gắn ổ đó vào Ubuntu.
 - **Tải về:** video gốc bằng link David gửi (`gdown`, quy trình `skills/video-production/multichannel-distribution/references/receive-resources.md`); chỉ lấy từ ổ Drive đúng tệp đang cần.
-- **Tải lên:** `ready-to-post.sh send|buoi|lay|xong` và `save-to-drive.sh` tự chép bằng robocopy từ phía Windows vào `deliverables/` và `mac-backup/video/` như trước, rồi so lại. Ổ Drive chưa hiện thì mở ứng dụng; vẫn chưa được thì giữ ở `D:\video-david\wsl-tap\ready-to-post\<tập>` và báo rõ "chưa lên Drive".
+- **Tải lên:** `ready-to-post.sh send|buoi|lay|xong` và `save-to-drive.sh` tự chép bằng robocopy từ phía Windows vào `videos/<mã video gốc>/<ngày>-<tên>/` (gom theo video gốc, cùng đường dẫn với máy), rồi so lại. Ổ Drive chưa hiện thì mở ứng dụng; vẫn chưa được thì giữ ở thư mục tập trên máy (`~/Movies/videos/<mã video gốc>/<ngày>-<tên>/ready-to-post/` trong WSL) và báo rõ "chưa lên Drive".
 - **Chỉ báo "đã lên mây" khi công cụ xác nhận:** sau khi chép, `drive-upload.py` đợi và kiểm từng tệp (mã thật trên mây, dung lượng, mã MD5; đo 26/11/2026 với tệp 150 MB). Công cụ đọc cơ sở dữ liệu nội bộ của ứng dụng Drive (Google không công bố): trả lỗi "không kiểm được" thì báo đúng như vậy, tệp quan trọng thì David mở trên điện thoại.
 - Máy này không tự xoá bản gốc hay thành phẩm trên máy.
 - **Làm việc từ xa** (kiểm 26/11/2026): máy cắm điện không tự ngủ; **không** tự đăng nhập Windows sau khi khởi động lại và ứng dụng Claude **không** nằm trong mục tự mở (đang tắt) → máy khởi động lại (mất điện, Windows Update ngoài giờ hoạt động 6–23 giờ) thì phải có người đăng nhập, mở Claude. Google Drive tự mở sau khi đăng nhập. Quyền trên Drive đã thử thật: tạo, ghi, thay tệp, đổi tên, lấy về trong `deliverables/`, `source-footage/`, `mac-backup/video/`; **quyền xoá chưa thử** trong lần kiểm này.
@@ -69,7 +70,7 @@ Khi chép file dung lượng lớn từ WSL sang `/mnt/d` thường bị báo th
 
 ## Sổ dọn Mac
 
-**Mac chỉ lưu bản cuối chưa đăng** ở `~/Movies/ready-to-post/<tập>/` (giống hệt `deliverables/<tập>/`, script `ready-to-post.sh get|gui|xong`); khi đăng xong thì Drive `deliverables/<tập>/posted.txt` ghi ngày.
+**Mac chỉ lưu bản cuối chưa đăng** ở `<tập>/ready-to-post/` (giống hệt Drive cùng đường dẫn, script `ready-to-post.sh get|send|done`); khi đăng xong thì `posted.txt` trong `ready-to-post/` trên Drive ghi ngày.
 Kiểm trước khi dọn: `localhost:8765/mac` hoặc `python3 automation/check-mac-videos.py` (tập nào ✅ an toàn, thiếu file nào, xoá được bao nhiêu dung lượng).
 
 - **20/11/2026:** đưa 5 tập (may đo giải pháp AI, giao dịch hàng hoá, bận cả ngày, cuộc gọi hợp tác, marketing) lên `mac-backup/video/` bằng `save-to-drive.sh`, xoá ba thư mục thử (`episode-thu-tai-ban-3`, `thu-doi-goc`, `thu-tu-chon`). Dung lượng trống của Mac tăng từ 2 GB lên 52 GB.

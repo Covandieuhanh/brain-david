@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Tạo dự án cắt highlight: create-highlights.sh <video dài | thư mục dự án gốc> <tên ngắn> [phụ đề .srt/.vtt]
-# → ~/Movies/episode-<tên>/3-highlights/ : source-media.mp4 + checks/source/ (transcript.srt, word-timestamps.srt, frame-sheet.jpg, frame-0X.jpg) + type.txt
+# → <tập>/3-highlights/ (tập tìm theo tên trong ~/Movies/videos, xem storage-location.sh; chưa có thì tạo theo mã video gốc) : source-media.mp4 + checks/source/ (transcript.srt, word-timestamps.srt, frame-sheet.jpg, frame-0X.jpg) + type.txt
 #   - Tham số 1 là THƯ MỤC dự án gốc (edit-podcast / edit-video-by-style, có motion/src/captions.js):
 #     lấy media/source-video.mp4 (bản không bìa — mốc khớp phụ đề; có source-video-raw.* cùng độ dài thì hình từ bản thô, tiếng bản cân), chép checks/source/{transcript,words}.srt và
 #     captions.js đã sửa chính tả (checks/source/captions-source.js), scenes.js (checks/source/scenes-source.js) — không chép lời lại.
@@ -13,7 +13,10 @@ set -e
 export PATH=/opt/homebrew/bin:$PATH
 BASE=${0:A:h:h:h}/edit-video-by-style   # cùng bộ video-production
 SRC=${1:?thiếu video dài hoặc dự án gốc}; NAME=${2:?thiếu tên ngắn}; SUB=${3:-}
-P=~/Movies/episode-$NAME/3-highlights   # cùng thư mục tập với bản dài; clip sau đó đặt tên highlight-$NAME-<id>
+source "$BASE/scripts/storage-location.sh"
+if [ -d "$SRC" ] && [[ ${SRC:A} == $VIDEOS/*/*/2-full-version ]]; then T=${SRC:A:h}   # dự án gốc nằm trong một tập: clip vào cùng tập
+else T=$(tim_tap "$NAME") || T=$(tap_moi "$SRC" "$NAME"); fi
+P=$T/3-highlights   # cùng thư mục tập với bản dài; clip sau đó đặt tên highlight-<tên tập không có ngày>-<id>
 source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
 mkdir -p "$P"/{checks/source,cat}

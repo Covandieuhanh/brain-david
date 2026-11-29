@@ -6,10 +6,10 @@ set -e
 export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 SKILL=${0:A:h:h}
 SRC=${1:?thiếu video gốc}; REF=${2:-}; NAME=${3:-$(date +%Y%m%d-%H%M)}
-source "$SKILL/scripts/storage-location.sh"; P=$(noi_luu "$NAME")   # ~/Movies/episode-<tên>/2-full-version (xem storage-location.sh)
+source "$SKILL/scripts/storage-location.sh"; P=$(noi_luu "$NAME" "$SRC") || exit 1   # ~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version (xem storage-location.sh)
 source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
-mkdir -p "${P:h}"; luu_goc "$SRC" "$NAME"
+mkdir -p "${P:h}"; luu_goc "$SRC" "$NAME" "$P"
 mkdir -p "$P"/{references,checks,images,media}
 mkdir -p "$P/added-images"; cp "$SKILL/assets/project-template/request.md" "$P/request.md"   # yêu cầu + ảnh của người dùng (layout-design/selection-guide.md bước 0b)
 EXT=${SRC:e:l}   # đuôi chữ thường: Mac coi .MP4 = .mp4, Windows/WSL2 và Linux thì không (script sau đọc source-video.mp4)

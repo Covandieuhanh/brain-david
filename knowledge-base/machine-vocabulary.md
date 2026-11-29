@@ -24,7 +24,7 @@ cached calculator call calm camera candidates canvas caption captions capture ca
 d data date david davids day days deck delete deliverables delivery depth design details detect development device devices diagnosis diagram diff digest dir direction directions disconnected display distribution do document documents docx doing done downloads draft drive dry duration
 easy eating edit edited editing effect effects eight element emphasis encoding end ending ensure entry env envelope environment episode error errors every evidence example excess exclude execute exercises expense experts expired explore export
 face facebook faces facts fake fancy feature feedback feeling few file files filmed filter final finance find first fit fix fixed flow fly folder folders fonts footage for force form format forward four frame frames framing free fresh from full fund funnel
-gate gathering gemini git github gitignore global glossary goals grade graphics grid groups guide guidelines
+gate gathering gemini git github gitignore global glossary goals grade graphics grid group groups guide guidelines
 habits hallucinated handoff handover hard haruku has have head health heartbeat height help hieu highlight highlights history hold hook hooks horizontal hours how html huynh hyperframes
 i icons id idea ideas identity if illustration image images import improve improvement in inbox independence index input install installed instructions interface interpretation interrupted interviews into intro introduction is italic
 joseph jpg js json jsx jump just

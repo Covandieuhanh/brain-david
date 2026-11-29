@@ -17,9 +17,9 @@ thiết bị khác thì chỉ cần chép cả thư mục `video-production/`. L
 | `analyze-reference-video/` — **học mẫu** | Gửi video mẫu, nói "học cái này" | Phiếu học để duyệt, rồi thêm vào kho trình bày |
 | `multichannel-distribution/` — **trọn gói** | Gửi tài nguyên mới (thường không kèm yêu cầu) | Lọc → dựng → gói đăng (David tự đăng) → số liệu |
 
-Mọi thứ của một tập nằm chung `~/Movies/episode-<tên>/` (xem `edit-video-by-style/scripts/storage-location.sh`): gốc ở `1-source/`, bản dài ở
+Mọi kết quả của cùng một video gốc nằm chung `~/Movies/videos/<mã video gốc>/` (xem `edit-video-by-style/scripts/storage-location.sh`; Drive cùng đường dẫn): gốc ở `source/`, mỗi lần dựng là một tập `<ngày>-<tên>/`, bản cuối để đăng ở `<tập>/ready-to-post/`, bản dài ở
 `2-full-version/final-video.mp4`, highlight: chọn câu ở `3-highlights/`, bản cuối mỗi clip ở `3-highlights/clip-A/`, `clip-B/`…; vlog ở
-`~/Movies/vlog/<tên>/`. Bản dài và highlight của cùng tập phải dùng **cùng một `<tên>`**. Tiêu đề và thumbnail ở `publishing/` của dự
+`~/Movies/videos/vlog/<tên>/`. Bản dài và highlight của cùng tập phải dùng **cùng một `<tên>`**. Tiêu đề và thumbnail ở `publishing/` của dự
 án. David muốn thêm gì thì nói kèm: "xuất ngang/dọc", "không dùng ảnh", "thêm ảnh", "giữ ngập ngừng". Bộ skill không làm bản cho CapCut/DaVinci. David
 chốt bản cuối thì Claude giao, dọn và lưu Drive theo `shared-rules.md` mục 8 (dòng cuối).
 

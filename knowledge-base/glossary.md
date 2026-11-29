@@ -71,8 +71,8 @@ tiếng Anh chuẩn thì dùng đúng cột "Tên dùng"; chưa có thì thêm m
 | Journal | Nhật ký | `work-log` |
 | Content Journal | Nhật ký nội dung (theo hướng nghề) | `content-log` |
 | Direction Mapping | Phân hướng (từng đoạn theo hướng nghề) | `direction-split` |
-| Raw Footage | Tư liệu gốc | `source-footage` |
-| Final Deliverables | Thành phẩm | `deliverables` |
+| Raw Footage | Tư liệu gốc | `source` (trong thư mục video gốc `videos/<mã video gốc>/`) |
+| Final Deliverables | Thành phẩm | `ready-to-post` (trong thư mục tập) |
 | Episode | Tập | `tap` |
 | Standard Samples | Mẫu chuẩn | `standard-samples` |
 | Asset Library | Thư viện tài nguyên | `asset-library` |
@@ -149,11 +149,12 @@ tiếng Anh chuẩn thì dùng đúng cột "Tên dùng"; chưa có thì thêm m
 | Setup Guide | `setup-guide` |
 | Entry Point | `entry` |
 
-## Cấu trúc một dự án video (`~/Movies/episode-<tên>/`)
+## Cấu trúc một tập video (`~/Movies/videos/<mã video gốc>/<ngày>-<tên>/`, Drive cùng đường dẫn)
 
 | Tiếng Anh | Tên dùng |
 |---|---|
-| Raw Footage | `1-source/` |
+| Raw Footage | `../source/` (thư mục video gốc, dùng chung cho mọi tập) |
+| Final Deliverables | `ready-to-post/` (`long-version/`, `highlight/`, bài đăng) |
 | Full Version / Highlights | `2-full-version/` · `3-highlights/` |
 | Editing Media | `media/` (`source-video.mp4`, `source-video-raw.*`, `<cảnh>.mov`, `captions.mov`, `end-card.mp4`) |
 | Motion Graphics project (Remotion) | `motion/` (`src/scenes.js`, `src/components/`, `src/library/`, `public/images/`, `public/video-segments/`) |

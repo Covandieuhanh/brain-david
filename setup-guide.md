@@ -33,7 +33,7 @@ Trên Mac chính, skill, hồ sơ, luật và bộ nhớ trong `~/.claude` là l
 
 **App xem, in, sửa tài liệu (Mở Tài Liệu):** `brew install --cask libreoffice` (bộ dàn trang cho Bản in và lưu Word) rồi `bash automation/document-viewer/build.sh` (xem `automation/document-viewer/README.md`).
 
-**Phòng khi thiết bị này hỏng:** repo này giữ bộ não và skill; Drive `deliverables` giữ thành phẩm; Drive `claude-backup-2026-11-07/video-project` giữ âm thanh gốc và kịch bản từng dự án (bỏ `node_modules` và file render, dựng lại được). Giải nén vào `~/Movies`, chạy `npm install` trong `motion/`, rồi render lại. File `.env` của App notion, `~/Documents/mk.csv`, hồ sơ đăng nhập Chrome và lịch sử chat chỉ có trên máy này, cố ý không đưa lên mạng.
+**Phòng khi thiết bị này hỏng:** repo này giữ bộ não và skill; Drive `videos/` giữ video gốc, dự án và thành phẩm, gom theo video gốc; Drive `claude-backup-2026-11-07/video-project` giữ âm thanh gốc và kịch bản từng dự án (bỏ `node_modules` và file render, dựng lại được). Giải nén vào `~/Movies`, chạy `npm install` trong `motion/`, rồi render lại. File `.env` của App notion, `~/Documents/mk.csv`, hồ sơ đăng nhập Chrome và lịch sử chat chỉ có trên máy này, cố ý không đưa lên mạng.
 
 ## 2. Claude Code trên máy Mac mới
 
@@ -77,7 +77,7 @@ Windows chạy skill qua **WSL2**, tức một Ubuntu chạy bên trong Windows.
 
 1. Mở PowerShell bằng quyền quản trị (nhấp chuột phải rồi chọn Run as administrator), chạy `wsl --install -d Ubuntu-24.04`, khởi động lại máy. Mở "Ubuntu" từ menu Start, đặt tên và mật khẩu cho Ubuntu.
 2. Cài **Google Drive cho máy tính** (bản Windows), đăng nhập tài khoản của David, để chế độ tệp trên mây; không thêm thư mục nào của máy vào đồng bộ và **không gắn ổ Drive vào Ubuntu** (`projects/drive-storage.md` mục "Máy Windows").
-   Để chạy `check-device.sh`: tải thư mục `source-footage/_machine-test-set` bằng link David gửi (`gdown --folder <link>`) rồi chạy `BO_THU=<thư mục đó> zsh .../check-device.sh`; chưa chạy đạt thì **chưa tính là cài xong**.
+   Để chạy `check-device.sh`: tải thư mục `videos/_tests-and-samples/machine-test-set` bằng link David gửi (`gdown --folder <link>`) rồi chạy `BO_THU=<thư mục đó> zsh .../check-device.sh`; chưa chạy đạt thì **chưa tính là cài xong**.
    **Không dựng bằng bản repo clone phía Windows** (Git cho Windows chuyển liên kết thư viện hình thành file văn bản): chỉ dùng bản trong Ubuntu `~/Documents/brain-david`.
 
 **Trong cửa sổ Ubuntu**, chạy lần lượt:
@@ -116,7 +116,7 @@ zsh ~/Documents/brain-david/automation/other-devices/check-device.sh
 
 - `install-brain.sh` thấy máy không phải Mac thì tự cài kiểu "chỉ dựng video".
 - `install-video-tools.sh` cài đúng phiên bản Mac đang dùng: ffmpeg, whisper.cpp kèm mô hình 1,5 GB, Node, pyannote, công cụ phát hiện khuôn mặt. Script hỏi mật khẩu Ubuntu một lần. Trên Windows script tự đặt `PYTHONUTF8=1` để Python phía Windows không lỗi chữ Việt. Script cũng in các bước để David tự lấy token Hugging Face cho phần tách người nói podcast (một lần).
-- `check-device.sh` dựng thử 20 giây bằng đúng script của skill rồi so với bản chuẩn của Mac. Bộ dữ liệu thử nằm trên Drive `source-footage/_machine-test-set/` (tải bằng link, đặt `BO_THU`). Kết quả phải là **"MÁY NÀY DỰNG GIỐNG MAC CHÍNH"**.
+- `check-device.sh` dựng thử 20 giây bằng đúng script của skill rồi so với bản chuẩn của Mac. Bộ dữ liệu thử nằm trên Drive `videos/_tests-and-samples/machine-test-set/` (tải bằng link, đặt `BO_THU`). Kết quả phải là **"MÁY NÀY DỰNG GIỐNG MAC CHÍNH"**.
 
 **Dùng hằng ngày:** mở Ubuntu, `cd ~/Documents/brain-david && claude`, rồi làm như trên Mac: gửi video, gọi skill.
 - Video gốc: David gửi link, Claude tải về bằng `gdown`.
@@ -165,7 +165,7 @@ Ví dụ: cùng một video gốc, yêu cầu và phiên bản quy trình, Mac v
 | Tín hiệu tự học (`~/.claude/continuous-learning/`) | Có nội dung trò chuyện nên giữ lại trên thiết bị; thiết bị mới tự ghi lại từ đầu (hook do install-brain.sh cài) |
 | `playwright-cli` | Cài qua npm toàn cục, kiểm tra bằng `playwright-cli --help` |
 | Đăng nhập YouTube, Facebook, TikTok | David tự đăng nhập lại. Hồ sơ Chrome đăng bài ở `~/.cache/david-mxh-chrome` |
-| Google Drive (`source-footage`, `deliverables`) | Cài Google Drive cho máy tính, đăng nhập tài khoản của David; máy Windows xem thêm `projects/drive-storage.md` mục "Máy Windows" |
+| Google Drive (thư mục `videos/`, gom theo video gốc) | Cài Google Drive cho máy tính, đăng nhập tài khoản của David; máy Windows xem thêm `projects/drive-storage.md` mục "Máy Windows" |
 | Trình duyệt và kết nối của Claude | Bật lại trong ứng dụng Claude |
 | Video gốc, thành phẩm, kịch bản, bài đăng từng dự án | Ở Drive và `~/Movies` của máy làm, không nằm trong repo. Repo chỉ ghi trạng thái ở `status-report.md` và `projects/content-catalog.md` |
 

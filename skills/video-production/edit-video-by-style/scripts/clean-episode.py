@@ -3,19 +3,20 @@
 
   python3 -I clean-episode.py --delete <dự án> [...]    David chốt bản cuối → Claude chạy thẳng, KHÔNG gửi danh sách hỏi duyệt
   python3 -I clean-episode.py <dự án> [...]          chỉ LIỆT KÊ (xem trước khi cần), không đụng gì
-  <dự án> = ~/Movies/episode-<tên> hoặc ~/Movies/vlog/<tên> (vlog ghép: bản cuối nằm ngay ở gốc thư mục).
+  <dự án> = thư mục tập ~/Movies/videos/<mã video gốc>/<ngày>-<tên> hoặc ~/Movies/videos/vlog/<tên> (vlog ghép: bản cuối nằm ngay ở gốc thư mục).
 
 VIỆC ĐANG DỞ → tự bỏ qua, báo ⏸ để Claude hỏi David riêng phần đó (chỉ lúc này mới hỏi):
   · có tiến trình (render, node, ffmpeg…) đang chạy trong dự án — thường là phiên khác đang làm;
   · có file kịch bản (cut-list.js, scenes.js, captions.js, projects.js, plan.json, cut-points.json) sửa SAU final-video.mp4 (chưa render lại = đang làm lại);
   · chưa có final-video.mp4.
 
-Giữ:  1-source/ · final-video*.mp4 ở gốc mỗi dự án (2-full-version/, clip-X/; trừ bản -khong-teaser) · mọi thứ trong publishing/ · mọi file chữ
+Giữ:  ready-to-post/ · final-video*.mp4 ở gốc mỗi dự án (2-full-version/, clip-X/; trừ bản -khong-teaser) · mọi thứ trong publishing/ · mọi file chữ
       (kịch bản, phụ đề, kế hoạch cắt, bài đăng, số liệu, canh.js…).
 Bỏ:   node_modules, .remotion, .cache → xoá hẳn (cài lại được).
       Mọi file hình / tiếng / video còn lại (media, motion/public, source-media.mp4, src/, cat/, checks/, bản cũ…)
       → xoá hẳn (file tạm, dựng lại được từ gốc + kịch bản).
-Xong mà không có phần ⏸ → chạy nền: zsh save-to-drive.sh <dự án> (lên Drive mac-backup/video, kiểm khớp, xoá trên Mac).
+Video gốc nằm ở <mã video gốc>/source/ ngoài thư mục tập: công cụ này không đụng.
+Xong mà không có phần ⏸ → chạy nền: zsh save-to-drive.sh <dự án> (lên Drive videos/<mã video gốc>/, kiểm khớp, xoá trên Mac).
 """
 import os, shutil, subprocess, sys, time
 
@@ -23,7 +24,8 @@ MEDIA = {'.mp4', '.mov', '.m4a', '.wav', '.aac', '.mp3', '.mkv', '.webm', '.mxf'
          '.gif', '.heic', '.tif', '.tiff', '.psd', '.ttf', '.otf', '.woff', '.woff2', '.pack'}
 XOA_HAN = {'node_modules', '.remotion', '.cache'}
 MOVIES = os.path.realpath(os.path.expanduser('~/Movies'))
-VLOG = os.path.join(MOVIES, 'vlog')
+VIDEOS = os.path.realpath(os.environ.get('VIDEOS_GOC') or os.path.join(MOVIES, 'videos'))   # gom theo video gốc (storage-location.sh)
+VLOG = os.path.join(VIDEOS, 'vlog')
 KICH_BAN = {'cut-list.js', 'scenes.js', 'captions.js', 'projects.js', 'plan.json', 'cut-points.json'}   # sửa sau bản cuối mà chưa render = đang làm lại
 GOC_VLOG = set()   # gốc các dự án vlog ghép (bản cuối nằm ngay ở gốc)
 
@@ -87,8 +89,8 @@ def quet(T):
         for d in list(ds):
             if d in XOA_HAN:
                 xoa_han.append(os.path.join(r, d)); ds.remove(d)
-        if r == os.path.join(T, '1-source') or r.startswith(os.path.join(T, '1-source') + os.sep):
-            ds[:] = []; continue
+        if r == os.path.join(T, 'ready-to-post') or r.startswith(os.path.join(T, 'ready-to-post') + os.sep):
+            ds[:] = []; continue   # bản cuối để đăng: giữ nguyên
         if 'publishing' in os.path.relpath(r, T).split(os.sep):
             continue
         for f in fs:
@@ -108,10 +110,10 @@ def main():
     tong = 0
     for T in taps:
         ten = os.path.basename(T)
-        la_tap = os.path.dirname(T) == MOVIES and ten.startswith('episode-')
         la_vlog = os.path.dirname(T) == VLOG
+        la_tap = os.path.dirname(os.path.dirname(T)) == VIDEOS and not la_vlog and ten != 'source'
         if not (la_tap or la_vlog) or not os.path.isdir(T):
-            print(f'✗ {T}: chỉ dọn ~/Movies/episode-<tên> hoặc ~/Movies/vlog/<tên> — bỏ qua'); continue
+            print(f'✗ {T}: chỉ dọn ~/Movies/videos/<mã video gốc>/<ngày>-<tên> hoặc ~/Movies/videos/vlog/<tên> — bỏ qua'); continue
         if la_vlog: GOC_VLOG.add(T)
         ch = dang_chay(T)
         if ch:

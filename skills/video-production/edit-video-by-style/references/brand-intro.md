@@ -5,10 +5,10 @@ description: "Quy trình dựng đoạn mở đầu thương hiệu (mã B14): d
 # Intro thương hiệu DAVID TRẦN (cây quy trình lá B14)
 
 **Khi nào dùng:** David muốn một đoạn intro riêng đặt đầu video dài (chèn được vào bất kỳ video nào), hoặc David gửi thêm cảnh mới để thay.
-Bản hiện hành được làm ngày 23/11/2026 (việc #41, bản 7, 12,7 giây): `~/Movies/ready-to-post/episode-intro-david-tran-2311/long-version/intro-david-tran.mp4`,
-bản trên Drive `deliverables/` cùng tên. Mẫu code: `assets/intro-template/`.
+Bản hiện hành được làm ngày 23/11/2026 (việc #41, bản 7, 12,7 giây): `videos/intro-david-tran/2026-11-23-intro-david-tran/ready-to-post/long-version/intro-david-tran.mp4`,
+bản trên Drive cùng đường dẫn. Mẫu code: `assets/intro-template/`.
 
-**Đầu vào:** album Google Photos / thư mục Drive (lá B2 tải về `~/Movies/episode-<tên>/1-source/`) · chữ trên intro (mặc định chỉ tên
+**Đầu vào:** album Google Photos / thư mục Drive (quy trình nhận liên kết hoặc tệp, mã B2, tải về `~/Movies/videos/intro-david-tran/source/`) · chữ trên intro (mặc định chỉ tên
 **DAVID TRẦN**: chữ trên video chỉ lấy từ David).
 
 ## Lời David (23/11/2026, theo thứ tự; lời sau thắng lời trước)
@@ -63,23 +63,23 @@ Hình mẫu đã học và nhật ký: `knowledge-base/role-models/1-personal-im
    - Cắt: `ffmpeg -ss <đầu câu> -t <dài> -i <bài> -af "afade=t=in:d=0.06,afade=t=out:st=<cuối câu − đầu câu>:d=2" -ar 48000
      public/intro-music.wav`, `<dài>` = cuối câu − đầu câu + 2 giây.
    - Ghi câu ghi nguồn vào `music-credits.txt` cạnh bản cuối; mọi video dùng intro phải ghi câu đó ở mô tả.
-4. **Cắt đoạn:** `bash assets/intro-template/scene-cut.sh <thư mục 1-source> <scene-list.txt> <dự án>/public/scenes` (màu điện ảnh chung nằm
+4. **Cắt đoạn:** `bash assets/intro-template/scene-cut.sh <thư mục source của video gốc> <scene-list.txt> <dự án>/public/scenes` (màu điện ảnh chung nằm
    trong script).
-5. **Dự án dựng:** chép `assets/intro-template/` vào `~/Movies/episode-<tên>/3-du-an/`, `npm ci`, chép `sound-effects/sting.wav` vào
+5. **Dự án dựng:** chép `assets/intro-template/` vào `~/Movies/videos/intro-david-tran/<ngày>-<tên>/3-du-an/`, `npm ci`, chép `sound-effects/sting.wav` vào
    `public/`. Đổi bài hay số cảnh thì sửa `TONG`, `TEN`, bảng `CANH` trong `src/Intro.jsx`.
 6. **Chụp thử ngay giữa từng lần chuyển** (khung = phách cắt × 11,493 − 1) rồi tự soát: `npx remotion still src/index.jsx IntroNgang
    <ra.jpg> --frame=<n> --scale=0.33`.
 7. **Xuất và cân âm:** `npx remotion render src/index.jsx IntroNgang <thô.mp4> --codec=h264 --crf=16`, rồi
    `ffmpeg -i <thô.mp4> -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 256k -movflags +faststart <final>.mp4`.
    Đo âm lượng 3 giây cuối: phải giảm đều (bản 7: −11 xuống dưới −29 dB trong 2 giây).
-8. **Giao:** chép vào `~/Movies/ready-to-post/<tập>/long-version/` (kèm `music-credits.txt`), `zsh scripts/ready-to-post.sh send <tập>`, gửi file cho
+8. **Giao:** chép vào `<tập>/ready-to-post/long-version/` (kèm `music-credits.txt`), `zsh scripts/ready-to-post.sh send <tên tập>`, gửi file cho
    David. Học theo mẫu xong thì xoá video mẫu đã tải.
 
 ## Điểm duyệt
 Không có Đ1: chữ, độ dài, khung, logo, nguồn nhạc theo mặc định ở trên, ghi trong tin giao. Góp ý của David sau khi giao là lời duyệt cho chính thay đổi đó (lá B13), trừ góp ý đổi màu chủ đạo hay chữ ký nhận diện (Đ3) và góp ý làm khác quy trình (Đ4).
 
 ## Xong khi
-- Bản cuối 1920×1080, 10–13 giây kể cả đuôi nhạc, khoảng −14 LUFS, nằm ở thư mục Chờ đăng và trên Drive `deliverables/` đã đồng bộ lên đám mây, kèm `music-credits.txt`.
+- Bản cuối 1920×1080, 10–13 giây kể cả đuôi nhạc, khoảng −14 LUFS, nằm ở `<tập>/ready-to-post/` và trên Drive cùng đường dẫn, đã đồng bộ lên đám mây, kèm `music-credits.txt`.
 - Nhạc là một câu trọn vẹn, đuôi nhỏ dần khoảng 2 giây; tên hiện đúng chữ then chốt của lời bài hát.
 - Đã soát ảnh chụp giữa mọi lần chuyển và 16 khung rải đều: David là trung tâm, không lộ logo của tổ chức khác, không có mảng đen hay khung trống lúc chuyển.
 

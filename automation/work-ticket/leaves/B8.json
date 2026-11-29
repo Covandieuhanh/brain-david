@@ -46,7 +46,7 @@
   {
    "id": "build-clips",
    "ten": "Dựng từng clip trong dự án riêng, mỗi phiếu clip đạt",
-   "ghi": "đường dẫn thư mục chứa các dự án clip (ví dụ ~/Movies/episode-<tên>/3-highlights)",
+   "ghi": "đường dẫn thư mục chứa các dự án clip (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/3-highlights)",
    "kiem": [
     "python3 -I {REPO}/automation/work-ticket/check-children.py \"{GHI}\""
    ]
@@ -67,10 +67,10 @@
    "id": "deliver",
    "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
    "sau_dat": true,
-   "lenh": "chép final-video.mp4 của từng clip vào ~/Movies/ready-to-post/<tập>/highlight/ → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
-   "ghi": "tên tập trong ~/Movies/ready-to-post (chỉ tên thư mục)",
+   "lenh": "chép final-video.mp4 của từng clip vào <tập>/ready-to-post/highlight/ (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
+   "ghi": "đường dẫn đầy đủ của thư mục ready-to-post trong tập (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/ready-to-post)",
    "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"$HOME/Movies/ready-to-post/{GHI}\""
+    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"{GHI}\""
    ],
    "ghi_min": 1
   },

@@ -9,10 +9,10 @@ export PATH=/opt/homebrew/bin:$PATH
 export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 BASE=${0:A:h:h:h}/edit-video-by-style   # cùng bộ video-production
 SRC=${1:?thiếu file nguồn}; NAME=${2:-$(date +%Y%m%d-%H%M)}
-source "$BASE/scripts/storage-location.sh"; P=$(noi_luu "$NAME")   # episode-<tên>/2-full-version · highlight-<tên>-<id> → episode-<tên>/3-highlights/clip-<id>
+source "$BASE/scripts/storage-location.sh"; P=$(noi_luu "$NAME" "$SRC") || exit 1   # videos/<mã video gốc>/<ngày>-<tên>/2-full-version · highlight-<tên>-<id> → <tập>/3-highlights/clip-<id>
 source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
-mkdir -p "${P:h}"; luu_goc "$SRC" "$NAME"
+mkdir -p "${P:h}"; luu_goc "$SRC" "$NAME" "$P"
 mkdir -p "$P"/{references,checks/source,images,media}
 M="$P/media"
 cp "$SRC" "$M/source-media.${SRC:e:l}"

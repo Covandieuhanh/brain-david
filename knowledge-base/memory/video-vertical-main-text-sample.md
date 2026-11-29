@@ -9,8 +9,8 @@ Podcast đồ hoạ dọc trích từ video dài dùng mẫu của bản `clip1-
 thấp hơn giọng khoảng 23 dB ([[video-music-by-track]]); không ghép câu kêu gọi hành động, kết thúc ở câu then chốt. Không có màn hình cuối, không có thanh
 thời gian ([[video-shared-identity]], video dọc ngắn). Câu hỏi "Vấn đề" / "Kết quả" và lời dẫn về bản đầy đủ được đặt ở mô tả và bình luận ghim.
 
-**Mẫu David duyệt 06/11/2026:** cả 3 clip "Đi trainer" (`~/Movies/episode-becoming-a-trainer/3-highlights/clip-A|B|C`, Drive
-`deliverables/episode-becoming-a-trainer/highlight/clip-a|b|c.mp4`). Các video dọc dựng sau này phải giống 3 clip này (trừ màn hình cuối đã bị bỏ).
+**Mẫu David duyệt 06/11/2026:** cả 3 clip "Đi trainer" (`videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-A|B|C`, Drive
+Drive `videos/dji-16-0511/2026-11-05-becoming-a-trainer/ready-to-post/highlight/clip-a|b|c.mp4`). Các video dọc dựng sau này phải giống 3 clip này (trừ màn hình cuối đã bị bỏ).
 
 **Why:** David thấy phụ đề chồng lên đồ hoạ gây rối trên màn hình dọc; nhạc phải nghe được để dẫn dắt cảm xúc nhưng không che lời nói (ở mức 30 dB thì nhạc mất
 hẳn, ở mức gần giọng thì nhạc che từ); câu kêu gọi hành động ghép vào thì tạo cảm giác ép buộc, làm mất tính trọn vẹn. Bản 06/11 có màn hình cuối 3 giây "Bản đầy đủ trên kênh

@@ -9,7 +9,7 @@ Với podcast chỉ có tiếng, hình ảnh phủ khoảng 30% thời lượng,
 
 **Why:** David xem 3–4 phút đầu và thấy gần như không có hình; kết quả đo cho thấy hình chỉ phủ 12%, đoạn đầu trống 2:44. Khi xem trên YouTube, người xem muốn có hình mô tả lời nói.
 
-**How to apply:** Claude lập danh sách cảnh theo mốc lời nói, chụp thử tất cả, tự rà soát (khối 17) rồi render, không chờ David chốt (11/11, [[rule-suggestions-for-david-to-choose]]). Mẫu: `~/Movies/episode-becoming-a-trainer/2-full-version`. Liên quan [[rule-suggestions-for-david-to-choose]], [[video-storytelling-graphics]].
+**How to apply:** Claude lập danh sách cảnh theo mốc lời nói, chụp thử tất cả, tự rà soát (khối 17) rồi render, không chờ David chốt (11/11, [[rule-suggestions-for-david-to-choose]]). Mẫu: `videos/dji-16-0511/2026-11-05-becoming-a-trainer/2-full-version`. Liên quan [[rule-suggestions-for-david-to-choose]], [[video-storytelling-graphics]].
 
 Nguồn của luật: `skills/video-production/edit-podcast/SKILL.md` (mật độ hình, `phu_hinh_muc_tieu`). Ghi nhớ này lưu ngày, lời David và lý do.
 

@@ -8,15 +8,15 @@ description: "Quy trình dựng bản xem kho hiệu ứng (mã B15): dựng b�
 "kiểm kho hiệu ứng đã học đúng chưa". Đây là trường hợp riêng của [tái dựng theo đúng video mẫu](README.md#4a-tái-dựng-theo-đúng-video-mẫu).
 
 **Đầu vào:** kho hiệu ứng (`layout.md`, bảng 4c của `selection-guide.md`, `reference-sources/`, `custom/` của khung Remotion) và các video gốc
-David được phép dùng (trên máy và Drive `mac-backup/video/<tập>/1-source/`, `source-footage/`).
+David được phép dùng (trên máy và Drive `videos/<mã video gốc>/source/`).
 
 ## Các bước
 
 1. **Kiểm kê kho:** chỉ tính hiệu ứng có hình mẫu (bỏ các loại trong `archived-effects.json`, David 28/11/2026). Liệt kê mọi kiểu có code (`bocuc` các `kieu`, `diagram`/`illus` các `mode`, `nhan`, `phong`, `custom/` mọi cảnh trong
    `entry.js`) và mọi cách "chưa code" ở `layout.md`. Mỗi kiểu ghi dấu hiệu bắt buộc lấy từ bảng 4c.
-2. **Gom nguồn:** chép video gốc về `~/Movies/episode-effect-library-<ngày>/1-source/` (quy trình nhận liên kết hoặc tệp, mã B2). Ưu tiên video David nói một mình, có liệt kê, con số,
+2. **Gom nguồn:** chép video gốc về `~/Movies/videos/effect-library/source/` và ghi danh sách mã video gốc vào `~/Movies/videos/effect-library/sources.md` (video ghép từ nhiều video gốc) (quy trình nhận liên kết hoặc tệp, mã B2). Ưu tiên video David nói một mình, có liệt kê, con số,
    so sánh, quy trình. Ổ Drive chưa tải tệp về thì đọc bằng `cat <tệp> > <đích>` có thử lại (lệnh `cp` dễ hết thời gian chờ với tệp lớn).
-3. **Chép lời** từng nguồn chưa có lời: `zsh $SKILL/scripts/analyze-video.sh <video> ~/Movies/episode-effect-library-<ngày>/speech/<tên>`.
+3. **Chép lời** từng nguồn chưa có lời: `zsh $SKILL/scripts/analyze-video.sh <video> ~/Movies/videos/effect-library/<ngày>-<tên lần dựng>/speech/<tên>`.
 4. **Nội dung chọn hiệu ứng, không phải hiệu ứng đi tìm đoạn** (David 28/11/2026: điều quan trọng nhất là nhận diện được nội dung này nên dùng
    hiệu ứng nào cho hợp lý; bản đầu đặt tám hiệu ứng lên cùng một đoạn lời nên phần lớn là gượng).
    - Đọc lời từng nguồn theo mạch, cắt thành các ý trọn. Với mỗi ý, hỏi như khi dựng video thật (`selection-guide.md` bước 4): cái khó của người xem
@@ -26,7 +26,7 @@ David được phép dùng (trên máy và Drive `mac-backup/video/<tập>/1-sou
      chồng nhau để người dựng xem lại.
    - Hiệu ứng phải khớp đúng dấu hiệu của ý (ví dụ "không phải A mà là B" cho thẻ gạch chữ, đếm "thứ nhất…" ít nhất 3 mục cho số thứ tự to, hai con số
      cùng đơn vị cho cột) và đúng vai trò của nó trong hình mẫu gốc (`reference-sources/`). Khớp gượng ("gần giống", phải đổi lời, phải chế chữ) thì không dùng.
-   - Sau khi đi hết các nguồn, hiệu ứng nào chưa có ý nào chọn nó thì tìm thêm nguồn (Drive `mac-backup/video/`); vẫn không có thì ghi
+   - Sau khi đi hết các nguồn, hiệu ứng nào chưa có ý nào chọn nó thì tìm thêm nguồn (Drive `videos/`); vẫn không có thì ghi
      "chưa có cảnh đủ điều kiện" kèm dấu hiệu cần tìm. Một bản xem thiếu vài hiệu ứng mà cảnh nào cũng đúng tốt hơn bản đủ mà có cảnh gượng.
    - Bỏ đoạn chạm lằn ranh (`david.md` mục 4.7). Ghi vào `effect-montage-plan.md` của tập: ý · nguồn · mốc · lời · cái khó · hiệu ứng chọn ·
      ứng viên đã loại và vì sao.
@@ -44,7 +44,7 @@ David được phép dùng (trên máy và Drive `mac-backup/video/<tập>/1-sou
    trên hình; tên hiệu ứng nằm ở `timestamp-table.md` và chương. Trước khi xuất, `match-text-to-speech.py <scenes.js> checks/source/word-timestamps.srt` phải
    báo 0 mục lệch, 0 mục không thấy trong lời; `check-effects-have-models.py <scenes.js>` báo 0 hiệu ứng không có mẫu.
 8. **Giao:** bản dựng + `timestamp-table.md` (hiệu ứng · nguồn · mốc gốc · mốc trong bản xem) + danh sách hiệu ứng chưa có cảnh hoặc chưa có code.
-   Đây là bản nội bộ để David xem, không đăng; lưu trên máy và Drive `deliverables/episode-effect-library-<ngày>/`.
+   Đây là bản nội bộ để David xem, không đăng; lưu trên máy và Drive `videos/effect-library/<ngày>-<tên lần dựng>/ready-to-post/`.
 
 ## Điểm duyệt
 Không có điểm duyệt kế hoạch bốn phần (đã có quy trình). điểm duyệt thông tin về David khi một hiệu ứng mới đụng màu chủ đạo hay chữ ký nhận diện của kênh (bản tái dựng giữ màu mẫu, không đổi nhận diện kênh).

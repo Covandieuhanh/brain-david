@@ -239,7 +239,7 @@ người nói chưa từng chạy với dấu góc. Lỗi không do bài học v
 ## Khung chủ thể (frames.js) và cảnh có sẵn
 - `nhan` có chữ / biểu tượng: emphasis.jsx đặt cạnh mặt trong khung gốc thì với khung chủ thể chữ rơi vào khe giữa khung và cột, bị cắt
   (episode-busy-all-day). `bocuc side-card` không có chỗ thì tự chuyển `person-box` với thẻ trống. Dùng cảnh tự vẽ đặt vào cột trống: chữ nhấn
-  `custom/chu-cot.jsx`, ảnh thật `custom/anh-canh.jsx` (cùng công thức bangO) — mẫu ở `~/Movies/episode-busy-all-day/2-full-version/motion/src/custom/`.
+  `custom/chu-cot.jsx`, ảnh thật `custom/anh-canh.jsx` (cùng công thức bangO) — mẫu ở `videos/dji-0015-1211/2026-11-12-busy-all-day/2-full-version/motion/src/custom/`.
 - `montage` khung ngang (MontageL) tràn ảnh xuống vùng phụ đề / vùng đỏ, mất nhãn thì không dùng; nhiều ảnh nối nhau dùng `AnhCanh` (items).
 - Công cụ kiểm tra báo P2 "cùng kiểu ve liền nhau" cả khi hai component khác nhau (ảnh / chữ) — Claude ghi lý do ở scene-plan.md.
 
