@@ -53,17 +53,17 @@ buoc "hai lớp ngôn ngữ (--all)" python3 -I automation/check-two-layer-langu
 buoc "ngôn từ chuẩn" python3 -I automation/check-wording.py
 buoc "quét bí mật" python3 -I automation/scan-secrets.py "$R"
 buoc "bài kiểm toàn bộ não (đáp án mẫu đủ điểm)" bash -c "python3 -I knowledge-base/quiz/grade.py --answer-key > '$TAM/k1.json' && python3 -I knowledge-base/quiz/grade.py '$TAM/k1.json' | grep -q ĐẠT"
-buoc "bài kiểm bố cục video (đáp án mẫu đủ điểm)" bash -c "python3 -I skills/video-production/layout-design/quiz/grade.py --answer-key > '$TAM/k2.json' && python3 -I skills/video-production/layout-design/quiz/grade.py '$TAM/k2.json' | grep -qi đạt"
-buoc "cú pháp mọi script bash" bash -c 'for f in $(git ls-files "*.sh"); do head -1 "$f" | grep -q zsh && continue; bash -n "$f" || exit 1; done'
-buoc "cú pháp mọi script zsh" bash -c 'command -v zsh >/dev/null || { echo "máy chưa có zsh (install-video-tools.sh cài)"; exit 0; }; for f in $(git ls-files "*.sh"); do head -1 "$f" | grep -q zsh || continue; zsh -n "$f" || exit 1; done'
+buoc "bài kiểm bố cục video (đáp án mẫu đủ điểm)" bash -c "python3 -I skills/video-production/layout-design/quiz/grade.py --answer-key > '$TAM/k2.json' && python3 -I skills/video-production/layout-design/quiz/grade.py '$TAM/k2.json' | grep -q 'Đạt\|ĐẠT'"
+buoc "cú pháp mọi script bash" bash -c 'for f in $(git ls-files "*.sh"); do head -1 "$f" | grep -q zsh && continue; head -1 "$f" | grep -q "^#!" || continue; bash -n "$f" || exit 1; done'
+buoc "cú pháp mọi script zsh và tệp nạp chung" bash -c 'command -v zsh >/dev/null || { echo "máy chưa có zsh (install-video-tools.sh cài)"; exit 0; }; for f in $(git ls-files "*.sh"); do if head -1 "$f" | grep -q zsh; then zsh -n "$f" || exit 1; elif ! head -1 "$f" | grep -q "^#!"; then bash -n "$f" 2>/dev/null || zsh -n "$f" || exit 1; fi; done'
 buoc "biên dịch mọi script Python" python3 -I -c "
-import py_compile, subprocess, sys
+import subprocess, sys
 fs = [f for f in subprocess.run(['git', 'ls-files', '*.py'], capture_output=True, text=True).stdout.split() if 'node_modules' not in f]
 bad = []
 for f in fs:
-    try: py_compile.compile(f, doraise=True, cfile='/dev/null' if sys.platform != 'win32' else None)
-    except Exception as e: bad.append(f'{f}: {e}')
-print('\n'.join(bad)); sys.exit(1 if bad else 0)"
+    try: compile(open(f, encoding='utf-8').read(), f, 'exec')
+    except SyntaxError as e: bad.append(f'{f}: {e}')
+print('\\n'.join(bad)); sys.exit(1 if bad else 0)"
 
 echo "Kết quả: $DAT bước đạt, $HONG bước hỏng."
 [ $HONG = 0 ] && echo "✅ MÁY SẠCH ĐẠT trên $(uname -s)" || { echo "⛔ MÁY SẠCH CHƯA ĐẠT trên $(uname -s)"; exit 1; }

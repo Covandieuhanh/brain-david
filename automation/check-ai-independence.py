@@ -25,6 +25,7 @@ RIENG_AI = {   # bộ cài, hook, cấu hình của từng AI: được phép n�
     'automation/continuous-learning/propose-reductions.py', 'automation/links/check-links.py', 'automation/check-ai-independence.py',
     'knowledge-base/global-instructions.md', 'CLAUDE.md', 'setup-guide.md', 'knowledge-base/glossary.md',
     'AGENTS.md', 'knowledge-base/index-catalog.md', 'automation/rename/rename.py', 'automation/rename/migrate-device.sh', 'automation/rename/README.md', 'automation/codex/AGENTS.template.md',
+    'automation/portability/clean-install-test.sh', 'automation/portability/test-ai.sh',
 }
 BO_QUA = ('/.git/', '/node_modules/', '/archive/', '/memory/', 'changelog', 'content-log', '/projects/', '/research/',
           '/references/', '/maps/', '__pycache__', 'common-errors.md', 'evidence-log')
