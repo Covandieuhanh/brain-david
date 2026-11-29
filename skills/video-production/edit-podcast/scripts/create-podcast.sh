@@ -56,5 +56,5 @@ export default {fpsNum: 30, fpsDen: 1, width: $FW, height: $FH, duration: $D2, s
 JS
 ( cd "$P/motion" && npm install --no-fund --no-audit >/dev/null 2>&1 && npm approve-scripts esbuild >/dev/null 2>&1 || true )
 echo "$(cat "$P/checks/source-trim.txt") · nguồn ${W:-chỉ tiếng}${H:+×$H} → xuất $([ $LAND = 1 ] && echo 'ngang 1920×1080' || echo 'dọc 1080×1920')"
-pv_mo quy trình dựng podcast thành video đồ hoạ (mã B7) "$P"
+pv_mo B7 "$P"   # quy trình dựng podcast thành video đồ hoạ (mã B7)
 echo "$P"

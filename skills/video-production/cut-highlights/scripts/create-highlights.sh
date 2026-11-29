@@ -59,5 +59,5 @@ ffmpeg -v error -i "$P/checks/source/a16.wav" -af "asetnsamples=800,astats=metad
 rm -f "$P/checks/source/a16.wav"
 read W H <<< $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of default=nw=1:nk=1 "$V" | tr '\n' ' ')
 echo "Khung nguồn: ${W}x${H} · loại: $(cat "$P/type.txt")"
-pv_mo quy trình cắt đoạn nổi bật (mã B8) "$P"
+pv_mo B8 "$P"   # quy trình cắt đoạn nổi bật (mã B8)
 echo "$P"

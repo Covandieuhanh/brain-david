@@ -30,5 +30,5 @@ JS
 ( cd "$P/motion" && npm install --no-fund --no-audit >/dev/null 2>&1 && npm approve-scripts esbuild >/dev/null 2>&1 || true )
 echo "Video gốc: ${W}x${H}, ${FN}/${FD} fps, ${DUR}s"
 python3 -I "$SKILL/scripts/check-source.py" "$P" || echo "⚠ kiểm nguồn chưa đạt: xem checks/source-media.json trước khi làm tiếp"
-pv_mo quy trình dựng video tự quay (mã B6) "$P"   # dự án nào cũng có phiếu việc (quy trình phiếu việc, mã A10)
+pv_mo B6 "$P"   # quy trình dựng video tự quay (mã B6); dự án nào cũng có phiếu việc (quy trình phiếu việc, mã A10)
 echo "$P"

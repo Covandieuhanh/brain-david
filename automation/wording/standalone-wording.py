@@ -46,6 +46,7 @@ THU_MUC_SO = ('/archive/', 'references/', 'research/', 'projects/upgrades/', 'pr
 TEP_LUAT = ('AGENTS.md', 'knowledge-base/global-instructions.md', 'knowledge-base/david.md', 'process-tree.md',
             'skills/working-standards.md', 'knowledge-base/knowledge-axis.md', 'skills/shared-operating-procedure.md')
 RE_LA_MA = re.compile(r'(?<![\w/.-])(?:quy trình|lá) ([A-H]\d{1,2})\b(?!\.)')
+MA_NGUON = ('.py', '.sh', '.mjs', '.js', '.swift')
 DUOI = ('.md', '.json', '.py', '.sh', '.mjs', '.html', '.txt')
 MA = '|'.join(sorted(QUY_TRINH, key=len, reverse=True))
 RE_MA = re.compile(r'(?<![\w/.<"\'-])(?<!mã )(?:(lá|quy trình) )?(' + MA + r')(?![\w"\'-]|\.json|\.md)')
@@ -65,6 +66,9 @@ def thay_dong(d, p):
     o = re.match(r'(\s*\| (?:' + MA + r') \|)(.*)', d)   # cột mã đầu bảng: giữ ô mã, các ô sau vẫn gọi đủ tên
     if o:
         return o.group(1) + thay_dong(o.group(2), p)
+    if p.endswith(MA_NGUON):   # script: chỉ sửa chú thích và chuỗi chữ, không bao giờ đụng lệnh (bài học: "pv_mo B6" bị thay thành tên dài, 29/11/2026)
+        phan = re.split(r'(#.*$|//.*$|"[^"\n]*"|\'[^\'\n]*\')', d)
+        return ''.join(thay_doan(x, p) if x[:1] in '#/"\'' else x for x in phan)
     mau = r'(`[^`]*`|"[^"]*")' if p.endswith('.json') else r'(`[^`]*`)'   # JSON: giữ giá trị trong ngoặc kép
     phan = re.split(mau, d)
     return ''.join(x if x[:1] in '`"' and x[-1:] == x[:1] and len(x) > 1 else thay_doan(x, p) for x in phan)
