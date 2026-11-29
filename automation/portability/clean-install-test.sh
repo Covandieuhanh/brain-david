@@ -14,7 +14,7 @@ R="$TAM/brain-david"
 DAT=0; HONG=0
 buoc() {   # buoc <tên bước> <lệnh…>: chạy, in đạt hoặc hỏng kèm 15 dòng cuối khi hỏng
   local ten="$1"; shift
-  if out=$("$@" 2>&1); then DAT=$((DAT+1)); echo "✓ $ten"
+  if out=$("$@" 2>&1 < /dev/null); then DAT=$((DAT+1)); echo "✓ $ten"
   else HONG=$((HONG+1)); echo "✗ $ten"; printf '%s\n' "$out" | tail -15 | sed 's/^/    /'; fi
 }
 echo "Hệ điều hành: $(uname -s) $(uname -m) · Python $(python3 -c 'import platform;print(platform.python_version())') · nguồn: $NGUON"
@@ -23,7 +23,7 @@ buoc "kéo bộ não về (git clone)" git clone -q "$NGUON" "$R"
 cd "$R" || exit 1
 buoc "cài bộ não cho Claude Code (install-brain.sh --video-only)" bash automation/install-brain.sh "$R" --video-only
 buoc "lối tắt ~/.claude/david.md trỏ vào repo" test "$(readlink "$HOME/.claude/david.md")" = "$R/knowledge-base/david.md"
-buoc "hook trong ~/.claude/settings.json chỉ trỏ vào tệp có thật" python3 -I - "$HOME/.claude/settings.json" "$R" <<'PY'
+cat > "$TAM/check-hooks.py" <<'PY'
 import json, os, re, sys
 d = json.load(open(sys.argv[1])); hook = json.dumps(d.get('hooks', {}))
 duong = re.findall(r'(/[^\s"\\]+\.(?:py|sh))', hook)
@@ -32,7 +32,8 @@ thieu = [p for p in duong if not os.path.exists(p)]
 assert not thieu, f'hook trỏ vào tệp không có: {thieu}'
 assert all(p.startswith(sys.argv[2]) or not p.startswith('/Users') for p in duong), 'hook trỏ ra ngoài repo vừa cài'
 PY
-buoc "hook đầu phiên chạy được (load-brain.sh)" bash automation/load-brain.sh
+buoc "hook trong ~/.claude/settings.json chỉ trỏ vào tệp có thật" python3 -I "$TAM/check-hooks.py" "$HOME/.claude/settings.json" "$R"
+buoc "hook đầu phiên chạy được (load-brain.sh)" bash -c "echo {} | bash automation/load-brain.sh | grep -q \"$R\""
 buoc "cài bộ não cho Codex (install-codex.py)" python3 -I automation/codex/install-codex.py
 buoc "Codex có skill dùng chung (~/.agents/skills)" test -e "$HOME/.agents/skills/edit-video-by-style/SKILL.md"
 buoc "Codex có chỉ dẫn toàn cục trỏ vào repo" grep -q "$R" "$HOME/.codex/AGENTS.md"
