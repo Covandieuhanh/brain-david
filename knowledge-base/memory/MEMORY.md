@@ -63,5 +63,5 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 
 ## Chỉ máy Mac chính (file không lên GitHub)
 
-- [Bố cục thư mục máy này](device-bo-cuc-thu-muc.md) — bo-nao-david (lối tắt David.Claude), 1-nghe-nghiep, 2-ca-nhan; hợp đồng và giấy tờ ở 2-ca-nhan/legal (15/11); Mac chỉ giữ việc đang làm; dọn 07/11 bỏ App notion (07/11, 11/11; gộp 14/11)
+- [Bố cục thư mục máy này](device-bo-cuc-thu-muc.md) — brain-david (lối tắt David.Claude), 1-nghe-nghiep, 2-ca-nhan; hợp đồng và giấy tờ ở 2-ca-nhan/legal (15/11); Mac chỉ giữ việc đang làm; dọn 07/11 bỏ App notion (07/11, 11/11; gộp 14/11)
 - [Xoá phiên app Claude](device-xoa-phien-app-claude.md) — thoát app, chuyển local_*.json đi sao lưu, ghi deleted_<id>, mở lại app (20/11)

@@ -17,7 +17,7 @@ python3 -I automation/work-log/install.py codex
 
 Bộ cài Claude Code đầy đủ đã gọi trình cài này. Thiết bị Claude Code đã có móc đồng bộ bộ não sẽ nhận cấu hình ghi sau lần kéo bản mới; mở phiên mới để ứng dụng nạp cấu hình. Với Codex, xem và tin cậy các móc đã cài trong ứng dụng trước khi sử dụng. Lệnh cài chỉ thêm cấu hình nhật ký và giữ các móc hiện có. Chỉ cài ở hồ sơ ứng dụng dành cho David hoặc nơi việc ghi đã được người dùng cho phép, vì móc chạy toàn hồ sơ ứng dụng.
 
-Mặc định, kho trên thiết bị ở `~/.bo-nao-david/nhat-ky`. Có thể cài với `--store "/đường/dẫn/kho-riêng"` để chọn cùng một thư mục do David đồng bộ hoặc sao lưu trên các thiết bị. Mỗi máy có mã lưu riêng ở `~/.bo-nao-david/thiet-bi`; để máy mới sinh mã của nó. Thư mục nhật ký phải nằm ngoài kho Git. Chỉ chương trình và tài liệu hướng dẫn lên GitHub.
+Mặc định, kho trên thiết bị ở `~/.brain-david/work-log`. Có thể cài với `--store "/đường/dẫn/kho-riêng"` để chọn cùng một thư mục do David đồng bộ hoặc sao lưu trên các thiết bị. Mỗi máy có mã lưu riêng ở `~/.brain-david/thiet-bi`; để máy mới sinh mã của nó. Thư mục nhật ký phải nằm ngoài kho Git. Chỉ chương trình và tài liệu hướng dẫn lên GitHub.
 
 ## Nguồn hỗ trợ
 
@@ -26,8 +26,8 @@ Mặc định, kho trên thiết bị ở `~/.bo-nao-david/nhat-ky`. Có thể c
 - **Ứng dụng web, thiết bị hoặc người khác:** khi có tệp xuất hay nhật ký văn bản, nhập tệp với mã nguồn và mã phiên. Mỗi bản xuất giữ mã nội dung riêng. Nhập lại cùng tệp trên cùng máy và cùng mã nguồn, mã phiên chỉ giữ một bản; các bản xuất khác nhau được lưu riêng để đối chiếu.
 
 ```bash
-python3 -I automation/work-log/record.py nhap "/đường/dẫn/history.jsonl" --source ung-dung --session cong-viec-01
-python3 -I automation/work-log/record.py nhap "/đường/dẫn/work-log.md" --source nguoi-ghi --session cong-viec-01 --text
+python3 -I automation/work-log/record.py import "/đường/dẫn/history.jsonl" --source app --session work-01
+python3 -I automation/work-log/record.py import "/đường/dẫn/work-log.md" --source manual-note --session work-01 --text
 ```
 
 Mở repo bằng trình duyệt chỉ cho phép đọc chỉ dẫn. Việc tự ghi cần ứng dụng nạp móc hoặc một bản xuất về sau. Khi đang ghi, mỗi lần gọi móc lưu những dòng hoàn chỉnh đã có trong lịch sử và một bản ghi về chính sự kiện ứng dụng. Nếu ứng dụng ngừng đột ngột, dữ liệu đã ghi vẫn còn. Phần cuối chưa được ứng dụng chuyển đến có thể cần nhập từ bản xuất hoặc lịch sử nguồn. Bản ghi `moc_ghi` cho biết có đọc được lịch sử hay chỉ ghi được sự kiện móc.

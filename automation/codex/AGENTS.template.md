@@ -4,7 +4,7 @@ description: "Mẫu chỉ dẫn toàn cục cho Codex (luật phiếu việc, c�
 
 # Chỉ dẫn toàn cục của David cho Codex
 
-Bộ não chính thức của David nằm ở `{REPO}`. Tự tra bộ não trong mọi phiên, kể cả phiên ngoài repo hoặc không có dự án. David không cần nhắc đọc bộ não. Mã kiểm cấu hình toàn cục: `david-brain-global-v2` (bản này do `automation/codex/install-codex.py` ghi từ `automation/codex/AGENTS.mau.md`; sửa ở repo, không sửa thủ công file đã cài).
+Bộ não chính thức của David nằm ở `{REPO}`. Tự tra bộ não trong mọi phiên, kể cả phiên ngoài repo hoặc không có dự án. David không cần nhắc đọc bộ não. Mã kiểm cấu hình toàn cục: `david-brain-global-v2` (bản này do `automation/codex/install-codex.py` ghi từ `automation/codex/AGENTS.template.md`; sửa ở repo, không sửa thủ công file đã cài).
 
 ## Phiếu việc: bắt buộc, không có ngoại lệ
 

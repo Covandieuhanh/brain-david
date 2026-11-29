@@ -26,7 +26,7 @@ Lá của việc (tra ở [cây quy trình](../../process-tree.md)) và thư m�
 
 **Máy tự bắt:** nhảy bước · thiếu bằng chứng · lệnh kiểm chưa đạt · bỏ bước bắt buộc · bằng chứng đổi sau khi đánh dấu (đổi điểm cắt thì khung, phụ đề, cảnh, render, soát hết hiệu lực) · bản cuối không do lệnh xuất của repo làm ra (`checks/export-stamp.json`) hoặc bị sửa sau khi xuất · cảnh trong `scenes.js` không có trong bản xuất · kế hoạch cảnh thiếu chẩn đoán hay lập luận (`review-scenes.mjs --official`, chạy cả trong lệnh xuất chính thức) · video giao không qua phiếu.
 
-**Cài cho Codex:** `bash automation/install-brain.sh --codex` (gọi `automation/codex/install-codex.py`): liên kết mọi skill dùng chung vào `~/.agents/skills/`, ghi chỉ dẫn toàn cục `~/.codex/AGENTS.md` từ [mẫu chỉ dẫn](../codex/AGENTS.mau.md), gộp hook đầu phiên và đầu lượt. Claude Code nhận cùng hook đầu lượt qua `automation/install-hooks.py`. AI không có hook thì tự chạy `work-ticket.py open-list`.
+**Cài cho Codex:** `bash automation/install-brain.sh --codex` (gọi `automation/codex/install-codex.py`): liên kết mọi skill dùng chung vào `~/.agents/skills/`, ghi chỉ dẫn toàn cục `~/.codex/AGENTS.md` từ [mẫu chỉ dẫn](../codex/AGENTS.template.md), gộp hook đầu phiên và đầu lượt. Claude Code nhận cùng hook đầu lượt qua `automation/install-hooks.py`. AI không có hook thì tự chạy `work-ticket.py open-list`.
 
 ## Điểm duyệt
 

@@ -18,7 +18,7 @@ const FULL_RENDER = only.size === 0;
   // tìm ở mọi nơi cài skill (Claude, Codex, repo bộ não), không ghi cố định một AI
   const SOAT = process.env.SOAT_CANH || [process.env.SKILL_DUNG_VIDEO,
     ...['.claude/skills', '.codex/skills', '.agents/skills'].map((d) => path.join(process.env.HOME || '', d, 'edit-video-by-style')),
-    path.join(process.env.HOME || '', 'Documents/bo-nao-david/skills/video-production/edit-video-by-style')]
+    path.join(process.env.HOME || '', 'Documents/brain-david/skills/video-production/edit-video-by-style')]
     .filter(Boolean).map((d) => path.join(d, 'scripts/review-scenes.mjs')).find((p) => fs.existsSync(p));
   if (FULL_RENDER && !process.env.BO_QUA_SOAT) {
     if (!SOAT || !fs.existsSync(SOAT)) {

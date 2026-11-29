@@ -14,7 +14,7 @@ const FULL_RENDER = a === undefined;
 // Thư mục skill edit-video-by-style: tìm ở mọi nơi cài (Claude, Codex, repo bộ não), không ghi cố định một AI
 const SKILL_DIR = [process.env.SKILL_DUNG_VIDEO,
   ...['.claude/skills', '.codex/skills', '.agents/skills'].map((d) => path.join(process.env.HOME || '', d, 'edit-video-by-style')),
-  path.join(process.env.HOME || '', 'Documents/bo-nao-david/skills/video-production/edit-video-by-style')]
+  path.join(process.env.HOME || '', 'Documents/brain-david/skills/video-production/edit-video-by-style')]
   .find((d) => d && fs.existsSync(path.join(d, 'scripts/review-scenes.mjs')));
 if (!SKILL_DIR) { console.error('DỪNG: không tìm thấy skill edit-video-by-style (đặt SKILL_DUNG_VIDEO tới thư mục skill trong repo).'); process.exit(1); }
 // CỔNG TỰ CHỌN (19/11/2026, David: "mọi lựa chọn đều phải được tự động setup phù hợp với nội dung của tài nguyên nguồn"):

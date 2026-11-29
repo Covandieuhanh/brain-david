@@ -1029,3 +1029,5 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | chi-video | video-only | máy chỉ dựng video |
 | so-tay-canh | notebook-bot-watchdog | phiên canh bot Sổ nhớ |
 | bo-qua | skipped | danh sách bỏ qua |
+| AGENTS.mau.md | AGENTS.template.md | mẫu chỉ dẫn toàn cục cho Codex |
+| bot-rules.moi.md | bot-rules.draft.md | bản nháp luật bot Sổ nhớ cho bộ nhận tin mới |

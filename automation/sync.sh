@@ -4,7 +4,7 @@
 # nên máy và repo là một bản. Lệnh này chỉ còn việc kéo bản mới từ GitHub về và đẩy thay đổi trên máy lên.
 #
 # HAI REPO, MỘT THƯ MỤC (David 20/11/2026: "trên github chỉ còn những cái có thể dùng chung"):
-#   - bo-nao-david (công khai, .git): phần dùng chung — mọi máy kéo / đẩy.
+#   - brain-david (công khai, .git): phần dùng chung — mọi máy kéo / đẩy.
 #   - bo-nao-david-mac (riêng tư, .git-mac, chỉ Mac chính): đúng các đường dẫn trong automation/mac-only-list.txt
 #     (bot Telegram, lịch tự chạy, trang xem kết quả, lưu trữ…). File vẫn nằm đúng chỗ cũ, nên bot và lịch không phải cài lại.
 #   Máy không có .git-mac (máy chỉ dựng video) chỉ đồng bộ repo công khai.
@@ -93,7 +93,7 @@ case "$CHE_DO" in
     # Bot Sổ nhớ (có TELEGRAM_STATE_DIR) không dùng nội dung repo và tự dọn phiên 10 phút một lần: không kéo, không báo đồng bộ.
     [ -n "${TELEGRAM_STATE_DIR:-}" ] && exit 0
     [ -s "$XUNG_DOT" ] && { echo "⛔ Lần đồng bộ trước bị xung đột, bộ não máy này CHƯA lên GitHub:"; cat "$XUNG_DOT"; }
-    keo gc bo-nao-david
+    keo gc brain-david
     [ $CO_RIENG = 1 ] && keo gr bo-nao-david-mac
     if [ -f "$REPO/automation/work-log/install.py" ]; then
       python3 -I "$REPO/automation/work-log/install.py" claude-code --if-brain-installed ||
@@ -118,7 +118,7 @@ case "$CHE_DO" in
     # Chốt chặn: phần riêng không bao giờ lên repo công khai (kể cả khi .git/info/exclude bị mất)
     lot=$(gc diff --cached --name-only --diff-filter=ACMRT | grep -E "^($(printf '%s|' "${RIENG[@]}" | sed 's/|$//; s/\./\\./g'))(/|$)" || true)
     if [ -n "$lot" ]; then gc reset -q -- $lot; echo "⚠ Đã chặn phần riêng Mac khỏi repo công khai: $(echo $lot | head -c 200)"; fi
-    day gc bo-nao-david "Cập nhật bộ não"
+    day gc brain-david "Cập nhật bộ não"
     if [ $CO_RIENG = 1 ]; then
       co=(); for p in "${RIENG[@]}"; do { [ -e "$p" ] || [ -n "$(gr ls-files -- "$p" | head -1)" ]; } && co+=("$p"); done
       [ ${#co[@]} -gt 0 ] && gr add -A -- "${co[@]}"

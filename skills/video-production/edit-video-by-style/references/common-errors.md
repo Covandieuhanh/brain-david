@@ -167,7 +167,7 @@ description: "Lỗi thường gặp khi dựng video (ffmpeg, Remotion, Whisper�
 
 ## Highlight (dùng chung template với cut-highlights)
 - `motion/src/highlights.js` = null ở mọi dự án thường; có dữ liệu (apply-highlights.py) thì phụ đề hiện thanh tập gốc và hiệu ứng tua
-  (transition.jsx, chỉ khi bật `--tua`) và export-final.py trộn `assets/sound-effects/transition.wav`. Sửa Captions/Timeline thì chụp thử cả dự án thường lẫn highlight.
+  (transition.jsx, chỉ khi bật `--jump-style`) và export-final.py trộn `assets/sound-effects/transition.wav`. Sửa Captions/Timeline thì chụp thử cả dự án thường lẫn highlight.
 - export-final.py: chỉ số đầu vào của màn nguồn ảnh phải đếm sau mọi tiếng hiệu ứng (trước đây cố định n + 1 thì sai khi có ting).
 - Highlight ở video người nói: phụ đề lên 40 px nhường thanh tập gốc thì dải lớp phủ phải dừng sớm 40 px (CAP_H = 180 trong layout.js
   + face-position.py khi highlights.js có dữ liệu), không thì ô chữ (hook) chạm phụ đề 2 dòng (gặp ở IMG_3196). Sửa CAP_H ở một nơi thì sửa cả hai.

@@ -21,7 +21,7 @@ for n, m in meta.items():
     for i, s in enumerate(m["presentation-pages"], 1):
         sl = prs.slides.add_slide(blank)
         sl.shapes.add_picture(str(png / f"bai-{n}-{i:02d}.png"), 0, 0, prs.slide_width, prs.slide_height)
-        continue  # khong ghi chu: Quick Look treo khi co notes
+        continue  # không ghi chú: Quick Look treo khi co notes
         if s["note"]: notes.append(s["note"])
         notes.append("Nội dung slide:\n" + s["text"])
         sl.notes_slide.notes_text_frame.text = "\n\n".join(notes)

@@ -13,7 +13,7 @@ import socket
 import sys
 import uuid
 
-HOME_STATE = Path.home() / ".bo-nao-david"
+HOME_STATE = Path.home() / ".brain-david"
 REPO = Path(__file__).resolve().parents[2]
 # Chỉ lọc các dạng nhận diện được. Nhật ký vẫn là dữ liệu của tài khoản.
 SECRET = re.compile(
@@ -194,7 +194,7 @@ def main():
     commands = cli.add_subparsers(dest="action", required=True)
     hook = commands.add_parser("hook")
     hook.add_argument("source", choices=HOOKS)
-    ingest = commands.add_parser("nhap")
+    ingest = commands.add_parser("import")
     ingest.add_argument("file", type=Path)
     ingest.add_argument("--source", dest='nguon', required=True)
     ingest.add_argument("--session", dest='phien', required=True)

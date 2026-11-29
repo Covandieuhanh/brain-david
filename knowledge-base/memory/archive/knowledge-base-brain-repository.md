@@ -1,6 +1,6 @@
 ---
 name: co-so-tri-thuc-repo-david-claude
-description: "Repo riêng tư Covandieuhanh/bo-nao-david là bộ não dùng chung cho mọi AI; bản trên máy ở ~/Documents/bo-nao-david; \"cập nhật não\" = chạy automation/sync.sh --push"
+description: "Repo riêng tư Covandieuhanh/brain-david là bộ não dùng chung cho mọi AI; bản trên máy ở ~/Documents/brain-david; \"cập nhật não\" = chạy automation/sync.sh --push"
 metadata:
   node_type: memory
   type: reference
@@ -8,11 +8,11 @@ metadata:
   modified: 2026-11-07T00:20:41.155Z
 ---
 
-Bộ não dùng chung: https://github.com/Covandieuhanh/bo-nao-david (Private), bản trên máy `~/Documents/bo-nao-david`. Lập 05/11/2026.
+Bộ não dùng chung: https://github.com/Covandieuhanh/brain-david (Private), bản trên máy `~/Documents/brain-david`. Lập 05/11/2026.
 
 **Phạm vi David chốt:** bộ não = thấu hiểu David là gì, làm việc thế nào, skill, tài liệu tham chiếu và việc đang làm. Hồ sơ CCL đã đưa lên `references/ccl/` ngày 07/11/2026 (đổi quyết định cũ). Sản phẩm thì không.
 
-**Khi David nói "cập nhật não":** sửa `status-report.md` nếu trạng thái đổi, rồi chạy `bash ~/Documents/bo-nao-david/automation/sync.sh --push`. Script quét bí mật, commit, kéo bản mới từ GitHub về rồi đẩy lên (2 chiều). Không còn bước chép vì trên máy các file não là lối tắt vào repo (do `automation/install-brain.sh` tạo).
+**Khi David nói "cập nhật não":** sửa `status-report.md` nếu trạng thái đổi, rồi chạy `bash ~/Documents/brain-david/automation/sync.sh --push`. Script quét bí mật, commit, kéo bản mới từ GitHub về rồi đẩy lên (2 chiều). Không còn bước chép vì trên máy các file não là lối tắt vào repo (do `automation/install-brain.sh` tạo).
 
 **Hồ sơ thấu hiểu bản thân:** David chốt 06/11/2026 đưa lên `knowledge-base/personal-profile.md` bản bỏ số nợ và khoản chi hằng tháng; không đưa các con số đó lên repo.  Bản gốc có số ở Drive `claude-backup-2026-11-07/tai-lieu-claude-ai/ho-so-ca-nhan-ban-goc/`.
 

@@ -67,7 +67,7 @@ và chuỗi "sửa thì chạy lại" của từng công thức · giải thích
   thêm 3 mục từ `shared-rules`; khối 08 thêm câu Mời "số hoá" từ `david-brand-voice`), không thêm luật mới.
 - **Công cụ đo:** mọi bộ đều "Chưa cần tái bản" (video 3 · 0 · 0 · 16/30; hỏi 0; não 4 · 0 · 0 · 2/6).
 - **Liên kết:** `check-links.py` cho kết quả link gãy 0.
-- **Bài kiểm suy luận:** `grade.py --mau` cho kết quả công cụ chấm 10/10. Nội dung tư duy không đổi (chỉ gộp đoạn "Học thêm"), nên chưa làm lại bài.
+- **Bài kiểm suy luận:** `grade.py --answer-key` cho kết quả công cụ chấm 10/10. Nội dung tư duy không đổi (chỉ gộp đoạn "Học thêm"), nên chưa làm lại bài.
 - **Hình ảnh giữ nguyên:** không đổi dòng code dựng nào (chỉ `.md` + công cụ đo). `check-sample.py` **không chạy được**: 5 dự án mẫu trong `samples.json`
   không còn trên Mac (đã chuyển lên Drive). Kiểm cảnh dự án cũ `episode-gan-ket-bang-cong-viec`: P0 "chưa chẩn đoán" như dự kiến với
   kế hoạch cảnh cũ (công cụ kiểm cảnh không đổi).

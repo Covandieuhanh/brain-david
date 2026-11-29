@@ -1,4 +1,4 @@
-# bo-nao-david — bộ não dùng chung của David Trần
+# brain-david — bộ não dùng chung của David Trần
 
 Repo công khai chỉ giữ phần dùng chung (luật, hồ sơ, skill, script, mẫu); phần chỉ dùng trên Mac chính nằm ở repo riêng tư `bo-nao-david-mac`. Bất kỳ AI nào, tài khoản nào đọc xong cũng nhận đúng vai trò, đúng cách làm việc với David và biết việc đang làm chưa xong.
 
@@ -8,7 +8,7 @@ Repo công khai chỉ giữ phần dùng chung (luật, hồ sơ, skill, script,
 
 ## Câu mở đầu dán cho AI mới
 
-> Đọc trọn file AGENTS.md trong repo Covandieuhanh/bo-nao-david rồi đọc tiếp theo đúng thứ tự trong đó. Sau khi đọc, tóm tắt tôi là ai, bạn sẽ làm việc với tôi thế nào và việc đang dở là gì. Khi tôi giao việc cần đầu ra, đi theo phiếu việc (mục "Bắt buộc với mọi AI" trong AGENTS.md) từng bước theo thứ tự; không chạy được lệnh thì ghi bảng tiến độ từng bước của lá trong câu trả lời và nói rõ bước nào không làm được. Kiểm tra khả năng thực thi theo hướng dẫn cài đặt trước khi bắt đầu.
+> Đọc trọn file AGENTS.md trong repo Covandieuhanh/brain-david rồi đọc tiếp theo đúng thứ tự trong đó. Sau khi đọc, tóm tắt tôi là ai, bạn sẽ làm việc với tôi thế nào và việc đang dở là gì. Khi tôi giao việc cần đầu ra, đi theo phiếu việc (mục "Bắt buộc với mọi AI" trong AGENTS.md) từng bước theo thứ tự; không chạy được lệnh thì ghi bảng tiến độ từng bước của lá trong câu trả lời và nói rõ bước nào không làm được. Kiểm tra khả năng thực thi theo hướng dẫn cài đặt trước khi bắt đầu.
 
 ## Muốn tìm… thì mở…
 

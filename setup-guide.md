@@ -7,7 +7,7 @@ description: "Hướng dẫn cài đặt bộ não lên thiết bị mới / nơ
 **Nguyên tắc:** GitHub chỉ giữ **bộ não**: hồ sơ, luật, bộ nhớ, skill, việc làm chưa xong, và file mẫu (nằm trong skill, ví dụ `skills/video-production/standard-samples/`). Thành quả và thư mục sản phẩm (dự án video, bài đăng, tài liệu đã làm xong) ở lại thiết bị đang lưu chúng, cùng bản trên Drive. Thiết bị mới chỉ cần bộ não; thư mục làm việc được tạo tự động theo từng thiết bị.
 
 **Hai repo** (David chốt 20/11/2026):
-- `bo-nao-david` (công khai): phần dùng chung, mọi thiết bị pull về.
+- `brain-david` (công khai): phần dùng chung, mọi thiết bị pull về.
 - `bo-nao-david-mac` (riêng tư): phần chỉ Mac chính, gồm bot Telegram, lịch tự chạy, trang xem kết quả, app Mở Tài Liệu, lưu trữ cũ. Danh sách ở `automation/mac-only-list.txt`. Repo này nằm cùng thư mục với repo công khai, chỉ Mac chính có.
 
 Các dòng dưới đây nhắc tới bot, lịch, trang xem là việc của Mac chính.
@@ -18,10 +18,10 @@ Trên Mac chính, skill, hồ sơ, luật và bộ nhớ trong `~/.claude` là l
 
 **Các bước sau khi đăng nhập tài khoản mới:**
 
-1. Trong ứng dụng Claude, mở đúng thư mục `~/Documents/bo-nao-david` để Claude Code nhận bộ nhớ (bộ nhớ gắn theo đường dẫn thư mục).
+1. Trong ứng dụng Claude, mở đúng thư mục `~/Documents/brain-david` để Claude Code nhận bộ nhớ (bộ nhớ gắn theo đường dẫn thư mục).
 2. Dán câu này vào phiên đầu tiên:
 
-> Đọc ~/Documents/bo-nao-david/AGENTS.md rồi đọc tiếp theo đúng thứ tự trong đó. Xong thì tóm tắt 3 dòng: tôi là ai, bạn sẽ làm việc với tôi thế nào, việc đang dở là gì. Sau đó hỏi tôi các câu còn mở trong status-report.md.
+> Đọc ~/Documents/brain-david/AGENTS.md rồi đọc tiếp theo đúng thứ tự trong đó. Xong thì tóm tắt 3 dòng: tôi là ai, bạn sẽ làm việc với tôi thế nào, việc đang dở là gì. Sau đó hỏi tôi các câu còn mở trong status-report.md.
 
 3. Thiết bị tự làm khi phát hiện app đổi tài khoản: mở Terminal chạy `claude auth login` (David chọn đúng tài khoản mới, bấm cho phép; bot, giao việc, lịch thu thập/đóng gói dùng đăng nhập này) (lịch tự chạy dùng chính đăng nhập này, không phải cài lại). Kiểm tra: `bash automation/check-accounts.sh`.
 4. Bật lại trong ứng dụng: tiện ích Claude in Chrome đăng nhập đúng tài khoản mới (tổng hợp tin đọc Zalo, Messenger, Telegram qua đây), kết nối Claude Docs nếu cần viết tài liệu. Đăng nhập YouTube, Facebook, TikTok nằm ở hồ sơ Chrome trên máy, không gắn với tài khoản Claude.
@@ -44,11 +44,11 @@ brew install gh && gh auth login
 ```
 
 ```bash
-gh repo clone Covandieuhanh/bo-nao-david ~/Documents/bo-nao-david
+gh repo clone Covandieuhanh/brain-david ~/Documents/brain-david
 ```
 
 ```bash
-bash ~/Documents/bo-nao-david/automation/install-brain.sh ~/Documents/bo-nao-david
+bash ~/Documents/brain-david/automation/install-brain.sh ~/Documents/brain-david
 ```
 
 `install-brain.sh` thay `~/.claude/david.md`, `CLAUDE.md`, các skill, thư mục bộ nhớ và sổ danh mục bằng **lối tắt trỏ vào repo** (bản cũ sao lưu vào `~/.claude/backups/`), rồi cài hook đồng bộ 2 chiều: đầu phiên pull từ GitHub về, cuối phiên push lên. Từ đó thiết bị và GitHub luôn là một bộ não. **Mọi phiên mới ở mọi thư mục đều làm theo bộ não** (David 28/11/2026): `~/.claude/brain` là lối tắt tới repo; `CLAUDE.md` toàn máy nạp sẵn luật chung, `AGENTS.md` (sáu luật), `goals.md`, `david.md` (khoảng 8 nghìn token); hook đầu phiên `automation/load-brain.sh` đưa vào bảng chỉ đường bằng đường dẫn đầy đủ và trạng thái việc, phần dài (tư duy gốc, chuẩn mực, cây quy trình, ghi nhớ) đọc theo việc. Bot Sổ nhớ bỏ qua phần này (luật riêng, tiết kiệm token). Kiểm: mở phiên ở một thư mục bất kỳ, hỏi "bạn thấy những file hướng dẫn nào". Khi cài **Mac chính** (không có `--video-only`), script tự tải luôn repo riêng tư `bo-nao-david-mac` vào cùng thư mục, nên `gh auth login` phải đăng nhập đúng tài khoản David. Sau đó cài bot, lịch, trang xem theo mục 5.
@@ -58,17 +58,17 @@ Bộ nhớ của Claude Code gắn theo thư mục dự án. Tham số cuối l�
 **Mac chỉ dựng video** (không phải Mac chính): thêm `--video-only` vào lệnh cài ở trên. Thiết bị đó vẫn đồng bộ 2 chiều nhưng không cài bot Telegram, không cài lịch tự chạy. Sau đó người dùng cài công cụ dựng đúng phiên bản và để thiết bị tự kiểm tra:
 
 ```bash
-bash ~/Documents/bo-nao-david/automation/other-devices/install-video-tools.sh
+bash ~/Documents/brain-david/automation/other-devices/install-video-tools.sh
 ```
 
 ```bash
-zsh ~/Documents/bo-nao-david/automation/other-devices/check-device.sh
+zsh ~/Documents/brain-david/automation/other-devices/check-device.sh
 ```
 
 Đồng bộ thủ công bất cứ lúc nào:
 
 ```bash
-bash ~/Documents/bo-nao-david/automation/sync.sh
+bash ~/Documents/brain-david/automation/sync.sh
 ```
 
 ## 3. Máy Windows (chỉ dựng video)
@@ -80,7 +80,7 @@ Windows chạy skill qua **WSL2**, tức một Ubuntu chạy bên trong Windows.
 1. Mở PowerShell bằng quyền quản trị (nhấp chuột phải rồi chọn Run as administrator), chạy `wsl --install -d Ubuntu-24.04`, khởi động lại máy. Mở "Ubuntu" từ menu Start, đặt tên và mật khẩu cho Ubuntu.
 2. Cài **Google Drive cho máy tính** (bản Windows), đăng nhập tài khoản của David, để chế độ tệp trên mây; không thêm thư mục nào của máy vào đồng bộ và **không gắn ổ Drive vào Ubuntu** (`projects/drive-storage.md` mục "Máy Windows").
    Để chạy `check-device.sh`: tải thư mục `source-footage/_bo-thu-may` bằng link David gửi (`gdown --folder <link>`) rồi chạy `BO_THU=<thư mục đó> zsh .../check-device.sh`; chưa chạy đạt thì **chưa tính là cài xong**.
-   **Không dựng bằng bản repo clone phía Windows** (Git cho Windows chuyển liên kết thư viện hình thành file văn bản): chỉ dùng bản trong Ubuntu `~/Documents/bo-nao-david`.
+   **Không dựng bằng bản repo clone phía Windows** (Git cho Windows chuyển liên kết thư viện hình thành file văn bản): chỉ dùng bản trong Ubuntu `~/Documents/brain-david`.
 
 **Trong cửa sổ Ubuntu**, chạy lần lượt:
 
@@ -97,15 +97,15 @@ git config --global user.name "David Trần" && git config --global user.email "
 ```
 
 ```bash
-gh repo clone Covandieuhanh/bo-nao-david ~/Documents/bo-nao-david
+gh repo clone Covandieuhanh/brain-david ~/Documents/brain-david
 ```
 
 ```bash
-bash ~/Documents/bo-nao-david/automation/install-brain.sh ~/Documents/bo-nao-david
+bash ~/Documents/brain-david/automation/install-brain.sh ~/Documents/brain-david
 ```
 
 ```bash
-bash ~/Documents/bo-nao-david/automation/other-devices/install-video-tools.sh
+bash ~/Documents/brain-david/automation/other-devices/install-video-tools.sh
 ```
 
 ```bash
@@ -113,14 +113,14 @@ curl -fsSL https://claude.ai/install.sh | bash
 ```
 
 ```bash
-zsh ~/Documents/bo-nao-david/automation/other-devices/check-device.sh
+zsh ~/Documents/brain-david/automation/other-devices/check-device.sh
 ```
 
 - `install-brain.sh` thấy máy không phải Mac thì tự cài kiểu "chỉ dựng video".
 - `install-video-tools.sh` cài đúng phiên bản Mac đang dùng: ffmpeg, whisper.cpp kèm mô hình 1,5 GB, Node, pyannote, công cụ phát hiện khuôn mặt. Script hỏi mật khẩu Ubuntu một lần. Trên Windows script tự đặt `PYTHONUTF8=1` để Python phía Windows không lỗi chữ Việt. Script cũng in các bước để David tự lấy token Hugging Face cho phần tách người nói podcast (một lần).
 - `check-device.sh` dựng thử 20 giây bằng đúng script của skill rồi so với bản chuẩn của Mac. Bộ dữ liệu thử nằm trên Drive `source-footage/_bo-thu-may/` (tải bằng link, đặt `BO_THU`). Kết quả phải là **"MÁY NÀY DỰNG GIỐNG MAC CHÍNH"**.
 
-**Dùng hằng ngày:** mở Ubuntu, `cd ~/Documents/bo-nao-david && claude`, rồi làm như trên Mac: gửi video, gọi skill.
+**Dùng hằng ngày:** mở Ubuntu, `cd ~/Documents/brain-david && claude`, rồi làm như trên Mac: gửi video, gọi skill.
 - Video gốc: David gửi link, Claude tải về bằng `gdown`.
 - Dự án dựng nằm ở `~/Movies` của Ubuntu. Mở bằng Windows Explorer: gõ `explorer.exe ~/Movies` trong Ubuntu, hoặc vào `\\wsl$\Ubuntu-24.04\home\<tên>\Movies`.
 - Thành phẩm lên Drive bằng `ready-to-post.sh send` / `save-to-drive.sh` (tự chép từ phía Windows). Khác Mac: không hỏi được từng tệp đã lên mây chưa và không tự xoá bản trên máy.
@@ -128,7 +128,7 @@ zsh ~/Documents/bo-nao-david/automation/other-devices/check-device.sh
 
 ## 4. AI khác hoặc Claude bản web
 
-- Có kết nối GitHub: cấp quyền cho repo `Covandieuhanh/bo-nao-david`, rồi dán câu mở đầu trong `README.md`.
+- Có kết nối GitHub: cấp quyền cho repo `Covandieuhanh/brain-david`, rồi dán câu mở đầu trong `README.md`.
 - Không có kết nối GitHub: tải ZIP của repo, hoặc tải riêng `AGENTS.md`, `knowledge-base/david.md`, `status-report.md`, `skills/requirements-gathering/SKILL.md`.
 - AI bản web không chạy được lệnh trên máy: làm được phần lọc, kế hoạch, viết bài; không dựng được video.
 
@@ -172,7 +172,7 @@ Ví dụ: cùng một video gốc, yêu cầu và phiên bản quy trình, Mac v
 Hook cũ trên máy đó trỏ vào thư mục `tu-dong-hoa/` đã bỏ, nên phiên mới không tự kéo được bản mới. Chạy một lần trên máy đó (Windows thì trong WSL), rồi mở phiên mới: <!-- keep-old-name -->
 
 ```bash
-cd ~/Documents/bo-nao-david && git pull --rebase && bash automation/rename/migrate-device.sh
+cd ~/Documents/brain-david && git pull --rebase && bash automation/rename/migrate-device.sh
 ```
 
 Script kéo bản mới, đổi tên thư mục trạng thái, bộ nhớ đệm, dự án `~/Movies`, kho phiếu theo bảng đổi tên, rồi cài lại hook, lối tắt skill, Codex. Máy chỉ dựng video tự nhận ra (máy không phải Mac) hoặc thêm `--video-only`.

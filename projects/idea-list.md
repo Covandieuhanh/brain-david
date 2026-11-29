@@ -23,7 +23,7 @@ Sổ gốc ghi lời nguyên văn: `~/Documents/2-ca-nhan/so-tay/ideas.md` và `
 
 **Đối chiếu định hướng:**
 - Khớp: david.md 4.1 (12/11) đã mở nhiều kênh, bỏ giới hạn "không kinh doanh". Giá trị cốt lõi vẫn là đào tạo — đúng thế mạnh "con người" của David; công cụ chỉ là điểm tiếp cận ban đầu.
-- Tài nguyên có sẵn: chính bộ não bo-nao-david (skill, bot Telegram, sổ ghi nhớ, cơ chế tự học) là một "OS cá nhân" đang vận hành thực tế — có thể dùng làm bản mẫu đầu tiên. David đã có người lập trình dựng hạ tầng.
+- Tài nguyên có sẵn: chính bộ não brain-david (skill, bot Telegram, sổ ghi nhớ, cơ chế tự học) là một "OS cá nhân" đang vận hành thực tế — có thể dùng làm bản mẫu đầu tiên. David đã có người lập trình dựng hạ tầng.
 - Điểm lệch và rủi ro: David tự nhận không mạnh kinh doanh; Giai đoạn 1 (1–3 trường hợp thực tế) vẫn là ưu tiên số một; sản phẩm phần mềm cần bảo trì và hỗ trợ khách hàng — tốn năng lượng (luật 4 tiếng/ngày).
 
 **Câu hỏi cần chốt:**

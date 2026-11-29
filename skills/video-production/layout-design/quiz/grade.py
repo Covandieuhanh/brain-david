@@ -1,6 +1,6 @@
 # Chấm bài kiểm suy luận dựng video (layout-design/quiz/README.md).
 #   python3 -I grade.py <answer-sheet.json>        — bài làm: [{"id": "d01", "can": "Chia đoạn", "lam": "diagram chuoi, bước đang nói sáng"}, …]
-#   python3 -I grade.py --mau                 — in bài làm mẫu (đáp án) để thử công cụ chấm
+#   python3 -I grade.py --answer-key                 — in bài làm mẫu (đáp án) để thử công cụ chấm
 # Một đoạn ĐẠT khi: (1) "can" có ít nhất một nguyên lý trong dap_an.can; (2) "lam" chạm ít nhất một cách trong dap_an.lam_duoc
 # (so theo từ khoá); (3) "lam" không chạm cách nào trong dap_an.khong_lam. Đạt ≥ 8/10 → máy này lập luận được. Đoạn lệch in ra để David chấm.
 import json, re, sys, unicodedata
@@ -33,11 +33,11 @@ def cham_doan(d, bl):
     return ok_can and ok_lam and not pham and not sai_ten, lido
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] == '--mau':
+    if len(sys.argv) > 1 and sys.argv[1] == '--answer-key':
         print(json.dumps([{'id': d['id'], 'can': d['dap_an']['can'][0], 'lam': d['dap_an']['lam_duoc'][0].replace('+', ' ')} for d in DE['doan']], ensure_ascii=False, indent=1))
         return
     if len(sys.argv) < 2:
-        print(__doc__ if __doc__ else 'cách dùng: grade.py <answer-sheet.json> | --mau'); sys.exit(2)
+        print(__doc__ if __doc__ else 'cách dùng: grade.py <answer-sheet.json> | --answer-key'); sys.exit(2)
     bai = {b['id']: b for b in json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))}
     dat = 0
     for d in DE['doan']:

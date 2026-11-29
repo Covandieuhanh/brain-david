@@ -2,7 +2,7 @@
 
 > File này giúp Claude (Claude Code, Claude chat) hiểu David là ai và làm việc với David đúng cách.
 > Đặt file vào thư mục hay mở Claude Code, hoặc nhập vào `CLAUDE.md` bằng dòng `@david.md`.
-> Cập nhật lần cuối: 20/11/2026. Bản này là **mục lục**: mục 1–3 luôn cần nên giữ ở đây; mục 4–9 nằm ở file riêng trong `~/Documents/bo-nao-david/knowledge-base/`, đọc khi việc cần.
+> Cập nhật lần cuối: 20/11/2026. Bản này là **mục lục**: mục 1–3 luôn cần nên giữ ở đây; mục 4–9 nằm ở file riêng trong `~/Documents/brain-david/knowledge-base/`, đọc khi việc cần.
 
 ---
 

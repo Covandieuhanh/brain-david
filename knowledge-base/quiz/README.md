@@ -32,4 +32,4 @@ Dùng [các trường hợp thực hành](practice.md) để kiểm đầu ra kh
 Lỗi nào David phải sửa (nhắc lại, chỉnh lời, đổi cách làm) thì thêm một câu từ chính tình huống đó: câu hỏi vào `questions.json`; đáp án, nguồn duy nhất của luật và
 lời David vào `answers.json` (trục mục 4). Không bỏ câu cũ khi chưa ghi lý do vào sổ. Đổi số câu thì ngưỡng đạt tự điều chỉnh theo (số câu trừ 1).
 
-Thử công cụ chấm: `python3 -I grade.py --mau > /tmp/samples.json && python3 -I grade.py /tmp/samples.json` phải ra đúng hết.
+Thử công cụ chấm: `python3 -I grade.py --answer-key > /tmp/samples.json && python3 -I grade.py /tmp/samples.json` phải ra đúng hết.

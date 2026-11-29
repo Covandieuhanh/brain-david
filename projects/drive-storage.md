@@ -17,7 +17,7 @@ Drive `covandieuhanh@gmail.com` › `Drive của tôi`. Mac chỉ lưu dữ li�
 | `mac-backup/video/<tập>/` | Toàn bộ dự án dựng: `1-source/` (tệp gốc), final-video (mọi bản, đạt hay không), kịch bản, phụ đề, kế hoạch cắt, `publishing/`. File tạm (check, davinci, public, node_modules) đã bỏ: dựng lại được từ tệp gốc + kịch bản |
 | `mac-backup/downloads/` | File tải về chưa thuộc tập nào |
 | `mac-backup/documents/` | `1-nghe-nghiep`, `2-ca-nhan`, `9-luu-tru` (gồm sổ sắp xếp file 07/11), `Obsidian` |
-| `mac-backup/brain/` | `bo-nao-david` (repo bộ não, cả `.git`) + `bo-nho-claude-tam/` (ghi nhớ Claude theo từng thư mục dự án). Bản gốc bộ não vẫn là GitHub |
+| `mac-backup/brain/` | `brain-david` (repo bộ não, cả `.git`) + `bo-nho-claude-tam/` (ghi nhớ Claude theo từng thư mục dự án). Bản gốc bộ não vẫn là GitHub |
 
 Từ 11/11 chỉ đồng bộ bộ não, video gốc, thành phẩm video. `mac-backup/downloads` và `Documents` là đợt chuyển một lần ngày 11/11, không cập nhật tiếp. Không tải lên: mật khẩu, lịch sử chat chưa xử lý, bộ nhớ đệm, dữ liệu app, dữ liệu cá nhân.
 

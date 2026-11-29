@@ -9,7 +9,7 @@
 #   - gộp hai câu liền nhau trong nguồn khi khoảng giữa ≤ 0,6 s (giữ nguyên nhịp nói); > 0,6 s thì cắt bỏ khoảng lặng
 #     (không gộp câu có zoom hoặc có 1 s lặng — chúng luôn là đoạn riêng)
 #   - CẮT CỨNG ở mỗi mối nhảy (David chốt 2026-11-04: "sao chép chuẩn kênh lớn" — clip DOAC/Hormozi giấu mối cắt, không chip
-#     tua). --tua bật lại kiểu cũ: chèn 0,4 s giữ khung + nhoè dọc ở mối nhảy (chip ⏩ + thanh tập gốc do bước dựng thêm).
+#     tua). --jump-style bật lại kiểu cũ: chèn 0,4 s giữ khung + nhoè dọc ở mối nhảy (chip ⏩ + thanh tập gốc do bước dựng thêm).
 #   - cắt khoảng lặng ≥ 0,45 s BÊN TRONG câu còn 0,24 s (silences.py) — trừ câu có zoom (cú chốt giữ nhịp)
 #   - fade âm 15/30 ms ở mỗi mối (chống tiếng "tách"), mọi nhánh tiếng về fltp 48 kHz stereo trước concat
 #   - mã hoá phần cứng theo máy — ma_hoa_h264() (libx264 chậm ~10×)
@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..
 _H = hoso.load('highlights')
 PRE, POST, ZOOM = 0.15, hoso.get(_H, 'cat_lang.bien_cau_s', 0.25), 0.12
 JOIN, TAIL = hoso.get(_H, 'cat_lang.gop_cau_lien_s', 0.6), hoso.get(_H, 'cat_lang.lang_sau_cau_hoi_s', 1.0)
-HALF = 0.2 if "--tua" in sys.argv else 0.0   # nửa khoảng chuyển cảnh kiểu cũ (0,4 s mỗi mối nhảy)
+HALF = 0.2 if "--jump-style" in sys.argv else 0.0   # nửa khoảng chuyển cảnh kiểu cũ (0,4 s mỗi mối nhảy)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importlib.util as _iu
 _spec = _iu.spec_from_file_location("pauses", os.path.join(os.path.dirname(os.path.abspath(__file__)), "silences.py"))  # file tên có gạch nối (chuẩn hoá tên 14/11) nên nạp theo đường dẫn

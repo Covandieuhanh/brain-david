@@ -3,7 +3,7 @@
 # <E>/motion/public/video-segments/c1.mp4 = video gốc (create-montage.sh <tên> <H>/source-media.*). Mỗi câu có thể có:
 #   "tone": "lang" | "soi" (mặc định soi) · "zoom": true (dồn khung chậm suốt câu — cú chốt) · "cta": true (câu dùng cho màn chốt)
 # Ghi <E>/motion/src/cut-list.js: RAW = các câu CẮT CỨNG (David chốt 2026-11-04, chuẩn kênh lớn), khoảng lặng trong câu rút còn
-# 0,24 s (silences.py), không phóng xen kẽ (phong_xen_ke = 1.0); --tua = kiểu cũ có đoạn `jump` 0,4 s chip ⏩ + thanh tập gốc.
+# 0,24 s (silences.py), không phóng xen kẽ (phong_xen_ke = 1.0); --jump-style = kiểu cũ có đoạn `jump` 0,4 s chip ⏩ + thanh tập gốc.
 # SUBS = phụ đề (giây timeline) theo đúng chữ
 # của câu (chia dòng ≤ 7 chữ, ngắt ở dấu phẩy; mốc lấy từ word-timestamps.srt đã bù độ lệch Whisper), TONE + MUSIC.tracks theo tông,
 # CTA = câu kêu gọi cuối (nguyên văn), HL = {src_duration}, ENDCARD = thẻ cuối dẫn về bản đầy đủ khi options.json có
@@ -101,7 +101,7 @@ def sub_lines(p):
         out.append((a, max(a + 0.4, b), ' '.join(toks[k] for k in ln).rstrip(',')))
     return out
 
-TUA = '--tua' in sys.argv                            # kiểu cũ: đoạn jump 0,4 s có chip ⏩ + thanh tập gốc
+TUA = '--jump-style' in sys.argv                            # kiểu cũ: đoạn jump 0,4 s có chip ⏩ + thanh tập gốc
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importlib.util as _iu
 _spec = _iu.spec_from_file_location("pauses", os.path.join(os.path.dirname(os.path.abspath(__file__)), "silences.py"))  # file tên có gạch nối (chuẩn hoá tên 14/11) nên nạp theo đường dẫn
@@ -222,7 +222,7 @@ export const MUSIC = {{base: {M_BASE}, duck: {M_DUCK}, loud: 0.3, loudRanges: []
 // Màn chốt: câu kêu gọi NGUYÊN VĂN của người nói (luật highlight). kind: 'comment' | 'save' | 'follow' | 'share'
 export const CTA = {('{text: ' + json.dumps(cta.get('cta_text') or cta['text'], ensure_ascii=False) + ", kind: 'save'}") if cta else 'null'};
 
-export const HL = {{src_duration: {dur:.2f}, bar: {'true' if TUA else 'false'}}};   // bar: thanh của cả tập gốc (chỉ kiểu --tua)
+export const HL = {{src_duration: {dur:.2f}, bar: {'true' if TUA else 'false'}}};   // bar: thanh của cả tập gốc (chỉ kiểu --jump-style)
 
 // Thẻ cuối ~1,8 s sau màn chốt: "Bản đầy đủ trên kênh …" + tên tập gốc + người nói gốc — không nút phát, không chữ tự viết
 export const ENDCARD = {endcard};

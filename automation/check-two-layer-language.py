@@ -20,7 +20,7 @@ import os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 BANG = os.path.join(R, 'knowledge-base', 'rename-table.md')
 TU_VUNG = os.path.join(R, 'knowledge-base', 'machine-vocabulary.md')
-BO_QUA = ('references/', 'research/', 'archive/', 'hermes/', 'mac-only/', '.claude-plugin/')  # keep-old-name
+BO_QUA = ('references/', 'research/', 'archive/', 'hermes/', '.claude-plugin/')  # keep-old-name
 BO_QUA_TEP = ('knowledge-base/rename-table.md', 'knowledge-base/machine-vocabulary.md', 'automation/rename/rename.py', 'automation/check-two-layer-language.py')
 TIEN_TO_NOI_DUNG = ('episode-', 'preview-', 'highlight-', 'device-', '_session-', '_buoi-')   # keep-old-name
 # Từ tiếng Việt viết không dấu hay gặp trong câu văn (không trùng từ tiếng Anh thông dụng)
@@ -57,9 +57,29 @@ def tu_cua(ten):
             if t and not re.fullmatch(r'\d+[a-z]{0,2}|[0-9a-f]{8,}|\d+x\d+|v\d+', t)]
 
 
+GIT = ['git', '-C', R]   # repo đang kiểm: công khai (.git), rồi riêng tư (.git-mac) nếu máy có
+
+
 def git(*a):
-    r = subprocess.run(['git', '-C', R, *a], capture_output=True, text=True)
+    r = subprocess.run([*GIT, *a], capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else ''
+
+
+def phan_rieng():
+    """Đường dẫn trong automation/mac-only-list.txt: repo riêng chỉ theo dõi các đường dẫn này."""
+    try:
+        return tuple(l.strip() for l in open(os.path.join(R, 'automation', 'mac-only-list.txt'), encoding='utf-8')
+                     if l.strip() and not l.startswith('#'))
+    except OSError:
+        return ()
+
+
+def chua_theo_doi(*mau):
+    ds = git('ls-files', '--others', '--exclude-standard', '--', *mau).splitlines()
+    if '.git-mac' in ' '.join(GIT):                   # repo riêng: tệp chưa theo dõi chỉ tính trong phần riêng
+        rieng = phan_rieng()
+        ds = [t for t in ds if any(t == r.rstrip('/') or t.startswith(r if r.endswith('/') else r + '/') for r in rieng)]
+    return ds
 
 
 def bo_qua(p):
@@ -74,9 +94,9 @@ def moc():
 
 def tep_doi(tat_ca):
     if tat_ca:
-        return [l for l in git('ls-files').splitlines()]
+        return [l for l in git('ls-files').splitlines() if os.path.exists(os.path.join(R, l))]
     doi = git('diff', '--name-only', '--diff-filter=AR', moc()).splitlines()
-    return doi + git('ls-files', '--others', '--exclude-standard').splitlines()
+    return doi + chua_theo_doi()
 
 
 def dong_moi(mau=('*.md',)):
@@ -89,7 +109,7 @@ def dong_moi(mau=('*.md',)):
             so = int(re.search(r'\+(\d+)', d).group(1)) - 1
         elif d.startswith('+') and tep:
             so += 1; ra.setdefault(tep, []).append((so, d[1:]))
-    for t in git('ls-files', '--others', '--exclude-standard', '--', *mau).splitlines():
+    for t in chua_theo_doi(*mau):
         try:
             ra[t] = list(enumerate(open(os.path.join(R, t), encoding='utf-8').read().splitlines(), 1))
         except (OSError, UnicodeDecodeError):
@@ -105,10 +125,24 @@ def bo_ma(d):
 
 
 def main():
+    global GIT
     tat_ca = '--all' in sys.argv
     viet = tu_viet()
     loi = []
     vung = tu_vung()
+    kho = [['git', '-C', R]]
+    if os.path.isdir(os.path.join(R, '.git-mac')):
+        kho.append(['git', '-C', R, '--git-dir=' + os.path.join(R, '.git-mac'), '--work-tree=' + R])
+    for GIT in kho:
+        kiem(tat_ca, viet, vung, loi)
+    if loi:
+        print(f'⛔ Hai lớp ngôn ngữ: {len(loi)} chỗ chưa đúng:')
+        print('\n'.join('  ' + x for x in loi[:60]))
+        sys.exit(1)
+    print('✓ Hai lớp ngôn ngữ: tên máy đọc bằng tiếng Anh, văn bản người đọc tiếng Việt có dấu, không viết tắt')
+
+
+def kiem(tat_ca, viet, vung, loi):
     for p in tep_doi(tat_ca):
         if bo_qua(p):
             continue
@@ -127,7 +161,7 @@ def main():
         for so, d in ds:
             if 'keep-old-name' in d:
                 continue
-            for m in re.finditer(r'(?<![\w:(-])--([a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?!\s*:)', d):   # bỏ biến CSS (--bg: …, var(--bg))
+            for m in re.finditer(r'(?<![\w:(-])--([a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?![a-z0-9-])(?!\s*:)', d):   # bỏ biến CSS (--bg: …, var(--bg))
                 la = [t for t in tu_cua(m.group(1)) if t not in vung]
                 if la:
                     loi.append(f'{p}:{so}: cờ "--{m.group(1)}" có từ chưa có trong từ vựng ({", ".join(la)}): dùng từ tiếng Anh đủ chữ, thêm vào knowledge-base/machine-vocabulary.md nếu cần')
@@ -147,11 +181,6 @@ def main():
             m = VIET_TAT.search(van)
             if m:
                 loi.append(f'{p}:{so}: chữ viết tắt "{m.group(1)}" → viết đủ chữ (AGENTS.md luật 1) · {d.strip()[:100]}')
-    if loi:
-        print(f'⛔ Hai lớp ngôn ngữ: {len(loi)} chỗ chưa đúng:')
-        print('\n'.join('  ' + x for x in loi[:60]))
-        sys.exit(1)
-    print('✓ Hai lớp ngôn ngữ: tên máy đọc bằng tiếng Anh, văn bản người đọc tiếng Việt có dấu, không viết tắt')
 
 
 if __name__ == '__main__':

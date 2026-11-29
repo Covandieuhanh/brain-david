@@ -3,7 +3,7 @@
 Chạy lại nhiều lần không trùng. Làm ba việc, để Codex đi cùng quy trình như Claude:
   1. Liên kết MỌI skill dùng chung của repo vào ~/.agents/skills/<tên skill> (Codex tự nhận skill theo mô tả). Bí danh cũ
      (video-style-edit, podcast-style-edit) chuyển vào thư mục sao lưu để không có hai bản cùng một skill.
-  2. Ghi ~/.codex/AGENTS.md từ automation/codex/AGENTS.mau.md (thay {REPO} bằng đường dẫn repo trên máy này; bản cũ sao lưu).
+  2. Ghi ~/.codex/AGENTS.md từ automation/codex/AGENTS.template.md (thay {REPO} bằng đường dẫn repo trên máy này; bản cũ sao lưu).
   3. Gộp hook vào ~/.codex/hooks.json: SessionStart (session-start-load.py: commit bộ não) và UserPromptSubmit (ticket-reminder.py: luật
      phiếu việc, phiếu đang mở). Codex hỏi tin cậy hook mới một lần: mở /hooks trong Codex và chọn Trust.
 """
@@ -51,7 +51,7 @@ for p in SK.iterdir():   # bí danh cũ trỏ vào repo dưới tên khác: bỏ
 
 # 2. AGENTS.md toàn cục
 import re
-mau = (REPO / 'automation/codex/AGENTS.mau.md').read_text(encoding='utf-8')
+mau = (REPO / 'automation/codex/AGENTS.template.md').read_text(encoding='utf-8')
 mau = re.sub(r'\A---\n.*?\n---\n+', '', mau, flags=re.S).replace('{REPO}', str(REPO))   # bỏ phần mô tả đầu file
 ag = CX / 'AGENTS.md'
 CX.mkdir(exist_ok=True)

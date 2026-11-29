@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Chấm bài kiểm toàn bộ não (knowledge-base/quiz/README.md).
   python3 -I grade.py <answer-sheet.json>   — bài làm: [{"id": "c01", "chon": "A", "vi": "<lý do, nêu file đã dựa vào>"}, …]
-  python3 -I grade.py --mau            — in bài làm đúng (đáp án) để thử công cụ chấm
+  python3 -I grade.py --answer-key            — in bài làm đúng (đáp án) để thử công cụ chấm
 Một câu ĐẠT khi "chon" trùng đáp án. Đạt khi đúng ít nhất (số câu trừ 1). Câu sai in ra kèm file là nguồn của luật để sửa."""
 import json, sys
 from pathlib import Path
@@ -13,7 +13,7 @@ NGUONG = len(DE) - 1
 
 if len(sys.argv) < 2:
     print(__doc__); sys.exit(2)
-if sys.argv[1] == '--mau':
+if sys.argv[1] == '--answer-key':
     print(json.dumps([{'id': k, 'chon': v['dung'], 'vi': v['nha']} for k, v in DA.items()], ensure_ascii=False, indent=1)); sys.exit(0)
 
 bai = {b['id']: b for b in json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))}

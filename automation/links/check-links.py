@@ -36,7 +36,7 @@ MIEN_MO_TA = {
     "knowledge-base/global-instructions.md": "Luật chung của David cho mọi phiên Claude (bản gốc của ~/.claude/CLAUDE.md), nạp hồ sơ david.md.",
     "knowledge-base/david.md": "Hồ sơ David Trần cho Claude: là ai, cách làm việc, luật cá nhân, bảng tra mục 4–9 (nghề, nội dung, CCL, huyền học).",
     "knowledge-base/personal-profile.md": "Hồ sơ thấu hiểu bản thân David: tính cách, điểm mạnh, điểm cần cải thiện, nguyên tắc, động cơ.",
-    "README.md": "Trang đầu repo bo-nao-david trên GitHub: bộ não dùng chung của David, cấu trúc, cách dùng.",
+    "README.md": "Trang đầu repo brain-david trên GitHub: bộ não dùng chung của David, cấu trúc, cách dùng.",
     "automation/notebook-bot/bot-rules.md": "Luật bot Sổ nhớ Telegram (chép thành CLAUDE.md của bot): ghi gì, trả lời thế nào, tin nhắn tổng hợp.",
     "knowledge-base/memory/MEMORY.md": "Mục lục bộ nhớ Claude Code: mỗi ghi nhớ một dòng, nhóm quy tắc / bộ não / video / thiết bị.",
 }

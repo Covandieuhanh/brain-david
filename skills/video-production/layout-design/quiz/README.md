@@ -21,4 +21,4 @@ hình mẫu ở [solved-cases.md](../solved-cases.md) (không trùng các trư�
 5. **Bộ kiểm mở rộng dần:** với lỗi dựng nào David phải sửa (sai nguyên lý, sai cách thể hiện), AI thêm một đoạn vào `questions.json` từ chính trường hợp đó
    (trục `knowledge-base/knowledge-axis.md` mục 4). Không bỏ đoạn cũ khi chưa ghi lý do vào sổ.
 
-Thử công cụ chấm: `python3 -I grade.py --mau > /tmp/samples.json && python3 -I grade.py /tmp/samples.json` phải cho kết quả 10/10.
+Thử công cụ chấm: `python3 -I grade.py --answer-key > /tmp/samples.json && python3 -I grade.py /tmp/samples.json` phải cho kết quả 10/10.

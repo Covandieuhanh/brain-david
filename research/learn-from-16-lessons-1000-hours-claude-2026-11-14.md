@@ -24,4 +24,4 @@ Nguồn: https://nhatanh.ai/1000-gio/ (bài viết đi kèm video YouTube của 
 | 13 | `/goal` để làm tới khi đạt điều kiện | "Xong khi" có trong mọi skill | Dùng `/goal` cho việc dài nhiều lượt khi cần |
 | 14 | Đánh giá (eval): luôn kiểm tra kết quả, 4 nấc | Báo cáo "đã kiểm / chưa kiểm" | **Đã thêm** "tự soát trước khi báo xong" 4 nấc (chuẩn mực làm việc, mục 4); bài học 14/11: dựng thử đã phát hiện 5 lỗi đổi tên |
 | 15 | Chạy Claude Code 24/7 trên VPS | Bot chạy trên Mac (gập máy thì dừng) | **Chưa cần** (David 14/11: để trên máy này, chưa lên VPS) |
-| 16 | Bộ não trên GitHub, AGENTS.md cho mọi AI | Đã có (`bo-nao-david`) | — |
+| 16 | Bộ não trên GitHub, AGENTS.md cho mọi AI | Đã có (`brain-david`) | — |

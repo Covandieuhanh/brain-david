@@ -6,7 +6,7 @@ Phần DÙNG CHUNG (skill, quy trình, phiếu việc, luật) phải chạy đ�
 AI khác đọc thiếu hoặc làm sai:
   1. Lệnh, script trong phần dùng chung trỏ vào thư mục riêng của một AI (`~/.claude/...`, `~/.codex/...`) mà không có đường
      tìm thay thế trên cùng dòng (ví dụ danh sách nhiều nơi cài). Skill phải dùng đường dẫn tính từ repo.
-  2. Script trong phần dùng chung ghi cố định thư mục của một máy (`/Users/<tên>`, `~/Documents/bo-nao-david`). Script tính repo
+  2. Script trong phần dùng chung ghi cố định thư mục của một máy (`/Users/<tên>`, `~/Documents/brain-david`). Script tính repo
      từ vị trí của chính nó.
   3. Skill nhắc tên công cụ riêng của Claude mà bảng "Công cụ riêng của từng AI" trong AGENTS.md chưa có cách tương đương.
 Không kiểm: phần riêng Mac chính (automation/mac-only-list.txt), bộ cài và hook của từng AI (danh sách RIENG_AI), sổ, nhật ký,
@@ -21,7 +21,7 @@ RIENG_AI = {   # bộ cài, hook, cấu hình của từng AI: được phép n�
     'automation/continuous-learning/other-ai-signals.py', 'automation/continuous-learning/count-skills.py', 'automation/continuous-learning/promotion.py',
     'automation/continuous-learning/propose-reductions.py', 'automation/links/check-links.py', 'automation/check-ai-independence.py',
     'knowledge-base/global-instructions.md', 'CLAUDE.md', 'setup-guide.md', 'knowledge-base/glossary.md',
-    'AGENTS.md', 'knowledge-base/index-catalog.md', 'automation/rename/rename.py', 'automation/rename/migrate-device.sh', 'automation/rename/README.md', 'automation/codex/AGENTS.mau.md',
+    'AGENTS.md', 'knowledge-base/index-catalog.md', 'automation/rename/rename.py', 'automation/rename/migrate-device.sh', 'automation/rename/README.md', 'automation/codex/AGENTS.template.md',
 }
 BO_QUA = ('/.git/', '/node_modules/', '/archive/', '/memory/', 'changelog', 'content-log', '/projects/', '/research/',
           '/references/', '/hermes/', '/maps/', '/mac-only/', '__pycache__', 'common-errors.md', 'evidence-log')
@@ -29,7 +29,7 @@ DUOI = ('.md', '.py', '.sh', '.mjs', '.js', '.jsx', '.json', '.swift')
 SCRIPT = ('.py', '.sh', '.mjs', '.js', '.jsx', '.swift')
 THU_MUC_AI = re.compile(r'(~|\$HOME|process\.env\.HOME[^\n]{0,20}|os\.path\.expanduser\(["\']~)[/"\', ]*\.(claude|codex)/')
 THAY_THE = re.compile(r'\.agents/skills|\.codex/skills.*\.claude|\.claude.*\.codex|<repo|chỉ Claude|riêng Claude|cho Claude|Claude Code đọc|mọi AI')
-MAY = re.compile(r'/Users/[a-z]+/|~/Documents/bo-nao-david|\$HOME/Documents/bo-nao-david')
+MAY = re.compile(r'/Users/[a-z]+/|~/Documents/brain-david|\$HOME/Documents/brain-david')
 CONG_CU = re.compile(r'\b(SendUserFile|AskUserQuestion|TaskCreate|TodoWrite|SendToProject|ToolSearch|EnterPlanMode|mcp__[A-Za-z_]+)')
 
 
@@ -60,7 +60,7 @@ def main():
             for i, d in enumerate(dong, 1):
                 if THU_MUC_AI.search(d) and not THAY_THE.search(d):
                     loi.append(f'{rel}:{i}: trỏ vào thư mục riêng của một AI → dùng đường dẫn tính từ repo · {d.strip()[:110]}')
-                if la_script and MAY.search(d) and not d.lstrip().startswith(('#', '//')) and 'bo-nao-david/skills/video-production/edit-video-by-style' not in d:
+                if la_script and MAY.search(d) and not d.lstrip().startswith(('#', '//')) and 'brain-david/skills/video-production/edit-video-by-style' not in d:
                     loi.append(f'{rel}:{i}: ghi cố định thư mục của một máy → tính repo từ vị trí script · {d.strip()[:110]}')
                 if f.endswith('.md'):
                     for m in CONG_CU.finditer(d):

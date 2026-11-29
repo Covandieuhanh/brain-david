@@ -134,13 +134,13 @@ tiếng Anh chuẩn thì dùng đúng cột "Tên dùng"; chưa có thì thêm m
 | `~/.claude/` và các thư mục bên trong (`skills`, `projects`, `channels`, `backups`) | Claude Code đọc đúng tên này | Cấu hình Claude | — |
 | Tên sản phẩm: Google Drive, Hermes, Remotion, Telegram… | Tên riêng | — | — |
 | Khoá `description:` ở đầu file `.md` | Claude Code đọc đúng tên này (ghi nhớ, skill); mọi ghi chú dùng chung một khoá cho một kiểu | Mô tả | — |
-| `~/Documents/David.Claude` | Lối tắt cũ trỏ tới `bo-nao-david`, để phiên cũ trong app và lịch app vẫn mở được | — | xoá khi không còn phiên cũ cần mở |
+| `~/Documents/David.Claude` | Lối tắt cũ trỏ tới `brain-david`, để phiên cũ trong app và lịch app vẫn mở được | — | xoá khi không còn phiên cũ cần mở |
 
-## Cấu trúc thư mục bộ não (`~/Documents/bo-nao-david`)
+## Cấu trúc thư mục bộ não (`~/Documents/brain-david`)
 
 | Tiếng Anh | Tên dùng |
 |---|---|
-| Second Brain (repo) | `bo-nao-david` |
+| Second Brain (repo) | `brain-david` |
 | Templates | `khuon-...` (`remotion-template`, `montage-template`, `thumbnail-template`) |
 | Components | `components` |
 | Fonts | `fonts` |

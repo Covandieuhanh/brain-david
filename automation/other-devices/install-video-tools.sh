@@ -1,6 +1,6 @@
 #!/bin/bash
 # CÀI CÔNG CỤ DỰNG VIDEO ĐÚNG PHIÊN BẢN KHOÁ (versions.env) — mọi máy: Mac, Windows (qua WSL2 Ubuntu), Linux.
-#   bash ~/Documents/bo-nao-david/automation/other-devices/install-video-tools.sh
+#   bash ~/Documents/brain-david/automation/other-devices/install-video-tools.sh
 # Chạy lại nhiều lần không sao: cái gì đúng bản rồi thì bỏ qua. Cần mạng; Linux cần mật khẩu máy (sudo apt) — David tự gõ.
 # Cài: ffmpeg, whisper.cpp + mô hình Whisper (1,5 GB), Node qua nvm, uv, Pillow, môi trường podcast (numpy), pyannote
 # (tách người nói), dò mặt (máy không phải Mac: YuNet + MediaPipe thay Vision). Xong thì chạy check-device.sh để so với Mac chính.

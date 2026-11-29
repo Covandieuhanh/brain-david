@@ -16,8 +16,8 @@ chay "Quét bí mật" python3 -I automation/scan-secrets.py "$REPO"
 echo "== Ngôn từ"; python3 -I automation/check-wording.py | head -5
 echo "== Chồng chéo bản luật"; python3 -I skills/restructure/measure-overlap.py | tail -1
 echo "== Bài kiểm (đáp án mẫu phải đủ điểm)"
-python3 -I knowledge-base/quiz/grade.py --mau > /tmp/_mau1.json && python3 -I knowledge-base/quiz/grade.py /tmp/_mau1.json | tail -1
-python3 -I skills/video-production/layout-design/quiz/grade.py --mau > /tmp/_mau2.json && python3 -I skills/video-production/layout-design/quiz/grade.py /tmp/_mau2.json | tail -1
+python3 -I knowledge-base/quiz/grade.py --answer-key > /tmp/answer-key-1.json && python3 -I knowledge-base/quiz/grade.py /tmp/answer-key-1.json | tail -1
+python3 -I skills/video-production/layout-design/quiz/grade.py --answer-key > /tmp/answer-key-2.json && python3 -I skills/video-production/layout-design/quiz/grade.py /tmp/answer-key-2.json | tail -1
 echo "== Cú pháp mã của file vừa đổi"
 for f in $( (git diff --name-only HEAD; git diff --cached --name-only) | sort -u ); do
   [ -f "$f" ] || continue

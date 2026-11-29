@@ -25,7 +25,7 @@ r3 = lambda x: round(x, 3)
 hl = dict(src_duration=m["src_duration"],
           segs=[dict(s, clip_start=r3(conv(s["clip_start"])), clip_end=r3(conv(s["clip_end"]))) for s in m["segs"]],   # khoá "segs" do cut-highlights.py ghi; khuôn đọc HL.segs
           jumps=[dict(j, at=r3(conv(j["at"]))) for j in m["jumps"]])
-# Thanh của cả tập gốc chỉ khi cắt kiểu cũ có chuyển cảnh tua (--tua); mặc định (2026-11-04) cắt cứng → thanh thường của clip
+# Thanh của cả tập gốc chỉ khi cắt kiểu cũ có chuyển cảnh tua (--jump-style); mặc định (2026-11-04) cắt cứng → thanh thường của clip
 hl["bar"] = bool(m["jumps"])
 # Podcast đồ hoạ dọc: chữ đang nói LÀ đồ hoạ, không dải phụ đề, không dòng chủ đề (David chốt 2026-11-06)
 hl["chu_chinh"] = True

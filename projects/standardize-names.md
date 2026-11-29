@@ -165,7 +165,7 @@ giữ nguyên ý, chỉ sửa từ nào lệch thuật ngữ (ví dụ `knowledg
 Đã đổi thêm: 142 file mã nguồn (kể cả trong các dự án video ở `~/Movies`), 2 skill ngoài (`browser-control`, `scroll-page-design`),
 file viết hoa (`status-report.md`, `setup-guide.md`, `overview.md`, `david.md`), thư mục tiếng Anh (`components`, `fonts`, `remotion-template`…),
 17 tên giấy tờ cá nhân, tên file sổ tay (`contacts`, `assigned-tasks`, `quy-tac-phien-chinh`, `bot-rules`), thư mục Drive về chữ thường,
-thư mục bộ não và repo GitHub thành `bo-nao-david`. Chỉ giữ nguyên tên bắt buộc của công cụ: xem bảng cuối `knowledge-base/glossary.md`.
+thư mục bộ não và repo GitHub thành `brain-david`. Chỉ giữ nguyên tên bắt buộc của công cụ: xem bảng cuối `knowledge-base/glossary.md`.
 
 ## 8. Đợt 3 (14/11): bên trong dự án video
 

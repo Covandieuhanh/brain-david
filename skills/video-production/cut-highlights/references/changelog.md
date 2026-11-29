@@ -108,7 +108,7 @@ Sau bản đánh giá đối chiếu với kênh lớn (thể loại nói trư�
   khoảnh khắc khác nhau thì có, chuẩn DOAC/Hormozi). options.json nhiều `options`; dự án dựng `edit-hl-<tên>-<id>`.
 - **Thẻ tít mở đầu viết như tít báo** đúng ý người nói (ngoại lệ duy nhất của luật nguyên văn; chuẩn DOAC).
 - **Bỏ chip tua ⏩ + thanh tập gốc** (luật 8 ngày 03/11): cắt cứng + phóng xen kẽ 1,08× (giấu điểm nối như clip kênh lớn); khoảng lặng
-  ít nhất 0,45 s trong câu rút còn 0,24 s (`silences.py`, dùng chung cut-highlights.py + highlight-cut-list.py). Kiểu cũ: `--tua`.
+  ít nhất 0,45 s trong câu rút còn 0,24 s (`silences.py`, dùng chung cut-highlights.py + highlight-cut-list.py). Kiểu cũ: `--jump-style`.
   highlight-cut-list.py xuất `SUBS` theo giây timeline + `TS(src)`; thử trên highlight-img3196: 8 câu thành 17 đoạn, chụp thử thấy phụ đề nhịp chữ.
 
 ## 2026-11-04 (học 80 video Việt)
