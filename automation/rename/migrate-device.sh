@@ -9,6 +9,21 @@ set -uo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 VAI=""; [ "${1:-}" = "--video-only" ] && VAI="--video-only"
 [ "$(uname)" = Darwin ] || VAI="--video-only"
+# Kho nhật ký phiên trên máy: chuyển TRƯỚC khi kéo bản mới, vì hook nhật ký chạy mã mới ngay và tự tạo kho mới với mã máy mới.
+# Đã có cả hai kho thì gộp: giữ mã máy cũ, chép nhật ký cũ sang, kho cũ vào Thùng rác (máy không có Thùng rác thì cất trong kho mới, thư mục old-state-<ngày giờ>).
+CU_TT="$HOME/.bo-nao-david"; MOI_TT="$HOME/.brain-david"  # keep-old-name
+if [ -d "$CU_TT" ]; then
+  if [ ! -e "$MOI_TT" ]; then mv "$CU_TT" "$MOI_TT"
+  else
+    mkdir -p "$MOI_TT/work-log"
+    for d in "$CU_TT"/work-log/*; do [ -e "$d" ] || continue
+      if [ -e "$MOI_TT/work-log/$(basename "$d")" ]; then cp -Rn "$d/" "$MOI_TT/work-log/$(basename "$d")/"; else mv "$d" "$MOI_TT/work-log/"; fi
+    done
+    [ -f "$CU_TT/device" ] && cp "$CU_TT/device" "$MOI_TT/device"
+    if [ -d "$HOME/.Trash" ]; then mv "$CU_TT" "$HOME/.Trash/bo-nao-david-state-$(date +%Y%m%d%H%M%S)"; else mv "$CU_TT" "$MOI_TT/old-state-$(date +%Y%m%d%H%M%S)"; fi  # keep-old-name
+  fi
+  echo "  kho nhật ký phiên → $MOI_TT"
+fi
 cd "$REPO" && git pull -q --rebase --autostash origin main || echo "⚠ Chưa kéo được bản mới, vẫn đổi tên trên máy theo bản đang có"
 
 doi() {   # doi <tên cũ> <tên mới>: đổi khi tên cũ còn và tên mới chưa có
@@ -36,8 +51,8 @@ python3 -I "$REPO/automation/rename/migrate-tickets.py"   # mã lá, mã bước
 if [ "$(basename "$REPO")" = bo-nao-david ] && [ ! -e "$(dirname "$REPO")/brain-david" ]; then  # keep-old-name
   mv "$REPO" "$(dirname "$REPO")/brain-david" && REPO="$(dirname "$REPO")/brain-david" && cd "$REPO" && echo "  thư mục repo → $REPO"
 fi
-git -C "$REPO" remote get-url origin | grep -q "/bo-nao-david\.git$" && git ls-remote -q https://github.com/Covandieuhanh/brain-david.git HEAD >/dev/null 2>&1 && git -C "$REPO" remote set-url origin https://github.com/Covandieuhanh/brain-david.git  # keep-old-name
-doi "$HOME/.bo-nao-david" "$HOME/.brain-david"  # keep-old-name
+CU_URL="$(git -C "$REPO" remote get-url origin 2>/dev/null)"; MOI_URL="$(printf '%s' "$CU_URL" | sed -E 's#([/:]Covandieuhanh/)bo-nao-david(\.git)?$#\1brain-david.git#')"  # keep-old-name
+[ "$MOI_URL" != "$CU_URL" ] && git ls-remote -q https://github.com/Covandieuhanh/brain-david.git HEAD >/dev/null 2>&1 && git -C "$REPO" remote set-url origin "$MOI_URL" && echo "  địa chỉ GitHub → $MOI_URL"
 
 echo "Cài lại hook, lối tắt skill, bộ nhớ:"
 bash "$REPO/automation/install-brain.sh" "$REPO" $VAI | tail -3

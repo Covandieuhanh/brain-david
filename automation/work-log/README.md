@@ -17,7 +17,7 @@ python3 -I automation/work-log/install.py codex
 
 Bộ cài Claude Code đầy đủ đã gọi trình cài này. Thiết bị Claude Code đã có móc đồng bộ bộ não sẽ nhận cấu hình ghi sau lần kéo bản mới; mở phiên mới để ứng dụng nạp cấu hình. Với Codex, xem và tin cậy các móc đã cài trong ứng dụng trước khi sử dụng. Lệnh cài chỉ thêm cấu hình nhật ký và giữ các móc hiện có. Chỉ cài ở hồ sơ ứng dụng dành cho David hoặc nơi việc ghi đã được người dùng cho phép, vì móc chạy toàn hồ sơ ứng dụng.
 
-Mặc định, kho trên thiết bị ở `~/.brain-david/work-log`. Có thể cài với `--store "/đường/dẫn/kho-riêng"` để chọn cùng một thư mục do David đồng bộ hoặc sao lưu trên các thiết bị. Mỗi máy có mã lưu riêng ở `~/.brain-david/thiet-bi`; để máy mới sinh mã của nó. Thư mục nhật ký phải nằm ngoài kho Git. Chỉ chương trình và tài liệu hướng dẫn lên GitHub.
+Mặc định, kho trên thiết bị ở `~/.brain-david/work-log`. Có thể cài với `--store "/đường/dẫn/kho-riêng"` để chọn cùng một thư mục do David đồng bộ hoặc sao lưu trên các thiết bị. Mỗi máy có mã lưu riêng ở `~/.brain-david/device`; để máy mới sinh mã của nó. Thư mục nhật ký phải nằm ngoài kho Git. Chỉ chương trình và tài liệu hướng dẫn lên GitHub.
 
 ## Nguồn hỗ trợ
 

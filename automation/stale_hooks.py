@@ -23,7 +23,7 @@ def bo_hook_gay(hooks, repo):
                 c = h.get('command', '')
                 khoa = (g.get('matcher', ''), c)
                 duong = [m.group(0) for m in mau.finditer(c) if '*' not in m.group(0) and '$' not in m.group(0)]
-                if any(not os.path.exists(x) for x in duong) or khoa in da_co:
+                if any(not os.path.exists(x) for x in duong) or (c and khoa in da_co):
                     continue
                 da_co.add(khoa); giu.append(h)
             g['hooks'] = giu
