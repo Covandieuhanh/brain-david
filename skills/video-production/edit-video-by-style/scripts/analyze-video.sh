@@ -16,7 +16,7 @@ STEP=$(python3 -c "print(max(0.5, $DUR / 24))")
 ffmpeg -v error -y -i "$V" -map 0:v:0 -vf "fps=1/$STEP,scale=270:-2,tile=6x4:padding=4:color=white" -frames:v 1 "$O/frame-sheet.jpg"
 for i in 1 2 3 4 5 6 7 8; do
   t=$(python3 -c "print($DUR * ($i - 0.5) / 8)")
-  ffmpeg -v error -y -ss $t -i "$V" -map 0:v:0 -frames:v 1 -vf "scale='min(1080,iw)':-2" "$O/khung-0$i.jpg"
+  ffmpeg -v error -y -ss $t -i "$V" -map 0:v:0 -frames:v 1 -vf "scale='min(1080,iw)':-2" "$O/frame-0$i.jpg"
 done
 rm -f "$O/audio-16k.wav"
 echo "Thời lượng ${DUR}s · transcript: $(grep -c -- '-->' "$O/transcript.srt") đoạn · $O"

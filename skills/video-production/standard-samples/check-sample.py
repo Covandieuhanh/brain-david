@@ -27,7 +27,7 @@ def sheet(imgs, out, w=360):
 res = []
 for m in json.load(open(os.path.join(HERE, "samples.json"), encoding="utf-8")):
     if args and m["ten"] not in args: continue
-    P = os.path.expanduser(m["du_an"]); W = tempfile.mkdtemp(prefix=f"mau-{m['ten']}-"); M = os.path.join(W, "motion")
+    P = os.path.expanduser(m["du_an"]); W = tempfile.mkdtemp(prefix=f"sample-{m['ten']}-"); M = os.path.join(W, "motion")
     shutil.copytree(TPL[m["khung"]], M, symlinks=False)          # bản thật thư viện hình (src/lib)
     for f in DATA[m["khung"]]:
         s = os.path.join(P, "motion/src", f)

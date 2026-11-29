@@ -37,7 +37,7 @@ Lý do: mọi AI (Claude, Codex, Gemini, Antigravity…) đọc tên tiếng Anh
 2. Xem trước: `python3 -I automation/rename/rename.py knowledge-base/rename-table.md <thư mục>`; sửa bảng tới khi `trùng tên: 0` và mẫu đúng nghĩa.
 3. **Dừng bot và lịch** dùng tệp sắp đổi (`launchctl bootout gui/$(id -u)/com.david.<tên>`), vì script đang chạy sẽ ghi lại tên cũ.
 4. `--apply` trên repo, rồi đổi dữ liệu ngoài repo cho khớp: `~/Movies` (tên và nội dung), Drive `deliverables`, `source-footage`, `mac-backup` và tệp trạng thái của bot (chỉ tên: `--names-only`), kho phiếu `~/.local/share/work-ticket`, tín hiệu `~/.claude/continuous-learning`, bộ nhớ đệm `~/.cache/edit-video-by-style`.
-5. Tìm phần công cụ không tự làm: tên một từ ghép bằng mã (`os.path.join(TT, "duyet")`, `Path(...) / 'la'`), cờ argparse (giữ thuộc tính cũ bằng `dest=`), chuỗi so khớp (`startswith('het')`), mã bước và mã lá một từ, nhãn `com.david.*`, tên phiên `screen`.
+5. Tìm phần công cụ không tự làm: tên một từ ghép bằng mã (`os.path.join(TT, "duyet")`, `Path(...) / 'la'`), tên ghép với biến (`"khung-0$i.jpg"`, `f"mau-{ten}"`), cờ argparse (giữ thuộc tính cũ bằng `dest=`), chuỗi so khớp (`startswith('het')`), mã bước và mã lá một từ, nhãn `com.david.*`, tên phiên `screen`.
 6. Cài lại: `install-brain.sh` (hook, lối tắt skill, bộ nhớ), `codex/install-codex.py`, bot (`notebook-bot/install.sh`, `install-viewer-page.sh`, plist bot Điều hành). Bộ cài tự bỏ hook trỏ vào tệp không còn trong repo (`automation/stale_hooks.py`) và gộp lệnh trùng.
 7. Không để lại lối tắt, bí danh lệnh cũ hay bản sao: dữ liệu cũ thì chuyển hẳn sang tên mới; tệp thừa chuyển vào Thùng rác.
 8. Kiểm theo mục "Xong khi", rồi `bash automation/sync.sh --push`. Máy khác chạy một lần `bash automation/rename/migrate-device.sh` (xem [setup-guide.md](../../setup-guide.md)).
@@ -54,5 +54,7 @@ Lý do: mọi AI (Claude, Codex, Gemini, Antigravity…) đọc tên tiếng Anh
 - Hook trỏ vào tệp đã đổi tên chặn mọi công cụ của AI; từ nay bộ cài tự bỏ hook gãy, và việc đổi tên cài lại hook ngay sau `--apply`.
 - Công cụ đổi tên đã sửa cả chính bảng và mã của nó: hai tệp này cùng từ vựng luôn được bỏ qua khi sửa nội dung.
 - Mã đổi tên nhưng dữ liệu trên máy không đổi theo (bộ nhớ đệm dò mặt, kho nhật ký, tệp trạng thái bot, tệp có hậu tố ngày) làm hỏng ngầm: bước 4 và 5 phải làm đủ, kiểm bằng cách chạy thật.
+- Tên ghép với biến (`khung-0$i.jpg`) lọt qua công cụ và sinh lại tên cũ ở dự án mới: sau khi đổi, tạo thử một dự án rồi chạy `rename.py` trên `~/Movies` phải ra 0.  <!-- keep-old-name -->
+- Đổi tên thư mục repo (`bo-nao-david` thành `brain-david`): hook, plist bot, lối tắt skill của Codex, liên kết bộ nhớ, chợ plugin trong `~/.claude/settings.json` đều ghi đường dẫn tuyệt đối; `migrate-device.sh` chuyển thư mục rồi cài lại, và chỉ đổi địa chỉ GitHub khi địa chỉ mới trả lời.  <!-- keep-old-name -->
 - Tên một từ cạnh dấu `/` có thể là câu văn ("đọc/ghi"): cụm có chữ có dấu thì không thay.
 - Hook đồng bộ cuối phiên tự đẩy bản giữa chừng khi phiên dừng: không hỏng, nhưng phải làm tiếp tới khi nhất quán rồi đẩy lại.

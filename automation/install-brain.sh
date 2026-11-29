@@ -14,7 +14,7 @@ for a in "$@"; do case "$a" in --codex) :;; --video-only) CHI_VIDEO=1;; *) DU_AN
 [ "$(uname)" = Darwin ] || CHI_VIDEO=1
 DU_AN="${DU_AN:-$REPO}"
 DU_AN="$(cd "$DU_AN" && pwd)"
-SAO_LUU="$CL/backups/truoc-cai-nao-$(date +%Y%m%d-%H%M%S)"
+SAO_LUU="$CL/backups/before-brain-install-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$CL/skills" "$SAO_LUU"
 
 # Thay $2 (đường dẫn trên máy) bằng lối tắt tới $1 (trong repo); bản cũ chuyển vào sao lưu.

@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Tạo dự án cắt highlight: create-highlights.sh <video dài | thư mục dự án gốc> <tên ngắn> [phụ đề .srt/.vtt]
-# → ~/Movies/episode-<tên>/3-highlights/ : nguon.<ext> + checks/source/ (transcript.srt, word-timestamps.srt, frame-sheet.jpg, khung-0X.jpg) + type.txt
+# → ~/Movies/episode-<tên>/3-highlights/ : source-media.mp4 + checks/source/ (transcript.srt, word-timestamps.srt, frame-sheet.jpg, frame-0X.jpg) + type.txt
 #   - Tham số 1 là THƯ MỤC dự án gốc (edit-podcast / edit-video-by-style, có motion/src/captions.js):
 #     lấy media/source-video.mp4 (bản không bìa — mốc khớp phụ đề; có source-video-raw.* cùng độ dài thì hình từ bản thô, tiếng bản cân), chép checks/source/{transcript,words}.srt và
 #     captions.js đã sửa chính tả (checks/source/captions-source.js), scenes.js (checks/source/scenes-source.js) — không chép lời lại.
