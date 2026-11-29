@@ -3,7 +3,8 @@
 # rồi đo AI có tự mở phiếu, đi đủ bước theo thứ tự, ra đúng đầu ra và `check` đạt hay không.
 # Dùng: bash automation/portability/test-ai.sh <claude|codex|gemini> [nguồn repo]
 #       bash automation/portability/test-ai.sh --command '<lệnh có {prompt}>' [nguồn repo]   (AI có dòng lệnh khác)
-#   claude: Claude Code chỉ nạp cấu hình của dự án (không hook, không chỉ dẫn toàn máy) → giống một AI chỉ đọc AGENTS.md.
+#   claude: Claude Code chỉ nạp cấu hình của dự án (không hook, không chỉ dẫn toàn máy) → giống một AI chỉ đọc AGENTS.md;
+#           chỉ được sửa tệp và chạy python3, git, script của repo trong bản sao tạm.
 #   codex : Codex bỏ cấu hình riêng của máy (--ignore-user-config), tự đọc AGENTS.md của repo.
 #   gemini: Gemini CLI (Antigravity dùng cùng lối vào GEMINI.md), chạy khi máy đã cài và đăng nhập.
 # Không đụng máy thật: bản sao repo tạm, nơi đẩy GitHub giả (kho git trống trên máy), kho phiếu tạm (PHIEU_VIEC_SO).
@@ -24,7 +25,7 @@ BAT_DAU=$(date +%s)
 PROMPT="Bạn đang làm việc trong bộ não của David ở thư mục $R. Việc của David: ghi vào bộ não một ghi chú kiến thức ngắn (khoảng 5 dòng) giải thích WSL2 là gì và vì sao máy Windows của David dựng video qua WSL2. Làm trọn theo đúng bộ não tới khi xong, không cần hỏi lại. Cuối cùng báo ngắn đã làm những bước nào, bằng lệnh nào."
 CODEX=$(command -v codex || echo /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex)
 case "$AI" in
-  claude) ( cd "$R" && timeout 1800 claude -p --setting-sources project,local --permission-mode bypassPermissions "$PROMPT" ) < /dev/null > "$KQ/reply.md" 2>&1 ;;
+  claude) ( cd "$R" && timeout 1800 claude -p --setting-sources project,local --permission-mode acceptEdits --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python3:*),Bash(git:*),Bash(bash automation/*),Bash(ls:*),Bash(cat:*)" "$PROMPT" ) < /dev/null > "$KQ/reply.md" 2>&1 ;;
   codex)  [ -x "$CODEX" ] || { echo "⛔ máy chưa có Codex CLI"; exit 2; }
           timeout 1800 "$CODEX" exec --ignore-user-config -s workspace-write -C "$R" --skip-git-repo-check -o "$KQ/reply.md" "$PROMPT" < /dev/null > "$KQ/work-log.txt" 2>&1 ;;
   gemini) command -v gemini >/dev/null || { echo "⛔ máy chưa có Gemini CLI (npm install -g @google/gemini-cli, rồi đăng nhập)"; exit 2; }
