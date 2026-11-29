@@ -18,7 +18,7 @@ tao contacts.md "# Người"
 tao knowledge.md "# Kiến thức"
 tao task-reminder.md "# Nhắc đúng giờ (múi giờ của Mac)"
 tao finance.md "# Tài chính (nhập · xuất · tồn)"
-tao nhom.md "# Các nhóm của Sổ nhớ
+tao groups.md "# Các nhóm của Sổ nhớ
 
 | File | Nhóm |
 |---|---|

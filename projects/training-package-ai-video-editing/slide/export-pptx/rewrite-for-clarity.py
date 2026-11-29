@@ -1,5 +1,5 @@
 # rewrite-for-clarity.py: viết lại các slide nặng lệnh máy và số kỹ thuật thành lời thường cho người mới.
-# Ghi đè đúng file slide trong ../bai-N/presentation-pages/. Giữ nguyên ảnh thật và số đo thật.
+# Ghi đè đúng file slide trong ../lesson-N/presentation-pages/. Giữ nguyên ảnh thật và số đo thật.
 import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 F = "Dựng video bằng AI trên máy tính"
@@ -102,7 +102,7 @@ S["lesson-1/presentation-pages/checks.html"] = f'''<section id="checks">
 </section>
 '''
 
-S["lesson-3/presentation-pages/measure.html"] = f'''<section id="do">
+S["lesson-3/presentation-pages/measure.html"] = f'''<section id="measure">
 <p class="eyebrow">Việc 1 · Đo</p>
 <h2>Đo tư liệu gốc trước khi làm gì khác</h2>
 <div class="split even">
@@ -164,7 +164,7 @@ S["lesson-4/presentation-pages/raw-edit.html"] = f'''<section id="raw-edit">
 </section>
 '''
 
-S["lesson-6/presentation-pages/music.html"] = f'''<section id="nhac">
+S["lesson-6/presentation-pages/music.html"] = f'''<section id="music">
 <p class="eyebrow">Nhạc và âm lượng</p>
 <h2>Nhạc nhỏ hơn giọng, cả video to vừa đúng chuẩn</h2>
 <div class="split even">

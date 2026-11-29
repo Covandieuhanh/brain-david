@@ -8,9 +8,9 @@ description: "Cách xuất slide gói dựng video bằng AI ra PowerPoint (pptx
 
 | File ra | Từ đâu | Sửa chữ được |
 |---|---|---|
-| `lesson-1…8-*.pptx` | mã gốc `../bai-N/` → bản xem `slide-preview/bai-N.html` (`build-viewer.py`) → chụp (`screenshot.mjs`) → `export-pptx.py` | không (mỗi slide là ảnh) |
-| `ghi-chu-trainer-8-bai.docx` | ghi chú trainer của 8 bài (`export-docx.py`) | có |
-| `bai-0-tong-quan-goi.pptx` | `1-process.md`, `2-roadmap.md`, `4-survey-and-acceptance-form.md` (`build-additions.py`) | có |
+| `lesson-1…8-*.pptx` | mã gốc `../lesson-N/` → bản xem `slide-preview/lesson-N.html` (`build-viewer.py`) → chụp (`screenshot.mjs`) → `export-pptx.py` | không (mỗi slide là ảnh) |
+| `trainer-notes-8-lessons.docx` | ghi chú trainer của 8 bài (`export-docx.py`) | có |
+| `lesson-0-package-overview.pptx` | `1-process.md`, `2-roadmap.md`, `4-survey-and-acceptance-form.md` (`build-additions.py`) | có |
 | `form-set.pptx` | `form-set/01…04` (`build-additions.py`) | có |
 
 **Cho người chưa biết gì về công nghệ** (David chốt 13/11/2026): mỗi bài có slide "Hiểu bằng chuyện đời thường" (chuyện quen thuộc nối sang việc trên máy) và "Từ mới của bài" (thuật ngữ + nghĩa một câu), ngay sau slide mục tiêu; bài 1 có thêm "Mở cửa sổ lệnh". Nội dung ở `add-slide.py`. Slide nào có lệnh máy thì mỗi dòng lệnh kèm dòng "→ nghĩa là" hoặc thay bằng lời AI báo lại, chữ tiếng Anh dịch nghĩa (`rewrite-for-clarity.py`, kiểu `.mean`, `.say`, `.fact` trong `slide-interface.css`); bài 0 có hình tổng quan, 8 bước bằng hình, từ điển nhỏ (`build-additions.py`). Biểu tượng Lucide; trong pptx sửa được, biểu tượng là ảnh PNG do `icons.mjs` vẽ (`pic()` trong `slide_library.py`).
@@ -41,5 +41,5 @@ venv/bin/python export-docx.py png ~/Documents/1-career/training-package-ai-vide
 venv/bin/python build-additions.py ~/Documents/1-career/training-package-ai-video-editing/slide-pptx
 ```
 Kiểm hiển thị từng slide như Quick Look thấy: `bash checks.sh <file.pptx> <thư mục ra>` rồi xem `sheet-*.png`.
-Sửa slide 8 bài: sửa `../bai-N/presentation-pages/*.html` (thứ tự ở `slide-deck.json`, kiểu ở `../slide-interface.css`), ảnh thật ánh xạ ở `blob-image.json`.
+Sửa slide 8 bài: sửa `../lesson-N/presentation-pages/*.html` (thứ tự ở `slide-deck.json`, kiểu ở `../slide-interface.css`), ảnh thật ánh xạ ở `blob-image.json`.
 Khi sửa nội dung `1-process.md`, `2-roadmap.md`, phiếu hay biểu mẫu, người làm sửa cả `build-additions.py` cho khớp rồi xuất lại.

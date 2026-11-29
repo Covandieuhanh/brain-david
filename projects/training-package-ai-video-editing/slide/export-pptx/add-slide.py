@@ -187,13 +187,13 @@ D = {
 }
 
 for n, d in D.items():
-    sd = os.path.join(ROOT, f"bai-{n}", "presentation-pages")
+    sd = os.path.join(ROOT, f"lesson-{n}", "presentation-pages")
     files = {"easy-to-understand": ana_slide(n, d["title"], d["rows"], d["note"]),
              "new-words": gloss_slide(n, d["gloss"], d["gnote"])}
     if n == 1: files["open-command-window"] = MO_LENH
     for k, v in files.items():
         open(os.path.join(sd, k + ".html"), "w").write(v)
-    dj = os.path.join(ROOT, f"bai-{n}", "slide-deck.json"); deck = json.load(open(dj))
+    dj = os.path.join(ROOT, f"lesson-{n}", "slide-deck.json"); deck = json.load(open(dj))
     o = deck["order"]
     for k in ("new-words", "easy-to-understand"):  # chèn ngược để ra thứ tự: mục tiêu → hiểu dễ → từ mới
         if k not in o: o.insert(o.index(d["after"]) + 1, k)

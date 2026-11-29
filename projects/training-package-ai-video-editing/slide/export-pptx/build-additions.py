@@ -168,7 +168,7 @@ items = ["Bộ biểu mẫu: thiết lập hệ thống, SOP, hướng dẫn cô
          "Học viên thử đầu tiên"]
 checks(s, 0.9, 2.2, 11.5, items, size=18, gap=0.68, done=[True, False, False, False, False, False])
 foot(s, "Lộ trình")
-d.save(f"{OUT}/bai-0-tong-quan-goi.pptx")
+d.save(f"{OUT}/lesson-0-package-overview.pptx")
 
 # ---------------- Bộ biểu mẫu ----------------
 d = Deck("Bộ biểu mẫu cho học viên")

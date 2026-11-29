@@ -22,7 +22,7 @@ done
 TIN="$*"
 [ -z "$TIN" ] && { echo "Thiếu nội dung báo cáo"; exit 1; }
 KENH="$HOME/.claude/channels/so-tay"
-SO="$HOME/Documents/2-personal/notebook-bot/bao-cao-claude.md"
+SO="$HOME/Documents/2-personal/notebook-bot/claude-report.md"
 LUC=$(date "+%Y-%m-%d %H:%M")
 
 if [ "$GHI" = 1 ]; then

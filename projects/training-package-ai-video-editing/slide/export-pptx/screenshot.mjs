@@ -8,7 +8,7 @@ const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 const meta = {};
 for (let n = 1; n <= 8; n++) {
-  await page.goto('file://' + SRC + `/bai-${n}.html`, { waitUntil: 'networkidle' });
+  await page.goto('file://' + SRC + `/lesson-${n}.html`, { waitUntil: 'networkidle' });
   await page.addStyleTag({ content: `.wrap{zoom:1!important;margin:0!important} *{animation:none!important;transition:none!important} x-icon{background:none!important;opacity:1!important} x-icon svg{width:100%;height:100%}` });
   await page.addScriptTag({ url: 'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js' }).catch(() => {});
   const missing = await page.evaluate(() => {
@@ -29,7 +29,7 @@ for (let n = 1; n <= 8; n++) {
   const title = await page.title();
   const secs = await page.$$('section');
   for (let i = 0; i < secs.length; i++) {
-    await secs[i].screenshot({ path: `${OUT}/bai-${n}-${String(i + 1).padStart(2, '0')}.png` });
+    await secs[i].screenshot({ path: `${OUT}/lesson-${n}-${String(i + 1).padStart(2, '0')}.png` });
   }
   meta[n] = { title, slides: info };
   console.log(n, title, secs.length, 'missing icons:', [...new Set(missing)].join(','));

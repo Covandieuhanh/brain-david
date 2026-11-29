@@ -18,5 +18,5 @@ for n, m in meta.items():
         r = p.add_run(f"Slide {i} · {head}"); r.bold = True; r.font.color.rgb = RGBColor(0xB0, 0x4A, 0x12)
         note = s["note"].replace("Ghi chú trainer:", "").strip()
         d.add_paragraph(note if note else "(không có ghi chú)")
-f = out / "ghi-chu-trainer-8-bai.docx"
+f = out / "trainer-notes-8-lessons.docx"
 d.save(f); print(f)

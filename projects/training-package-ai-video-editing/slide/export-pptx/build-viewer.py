@@ -1,6 +1,6 @@
 # build-viewer.py <thư mục slide-preview>
 # Dựng lại lesson-1…8.html (bản xem trên máy, nguồn để chụp ra pptx) từ mã gốc trong repo:
-# slide-interface.css + bai-N/slide-deck.json (thứ tự) + bai-N/presentation-pages/*.html. Ảnh /_blob/… đổi sang anh/… theo blob-image.json.
+# slide-interface.css + lesson-N/slide-deck.json (thứ tự) + lesson-N/presentation-pages/*.html. Ảnh /_blob/… đổi sang images/… theo blob-image.json.
 # Lần đầu (chưa có blob-image.json) thì dò ánh xạ từ bản xem cũ.
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
@@ -9,15 +9,15 @@ SEC = re.compile(r'<section id="([^"]+)".*?</section>', re.S)
 SRC = re.compile(r'src="([^"]+)"')
 
 def repo_slides(n):
-    deck = json.load(open(f"{ROOT}/bai-{n}/slide-deck.json"))
-    return deck, [(sid, open(f"{ROOT}/bai-{n}/presentation-pages/{sid}.html").read()) for sid in deck["order"]]
+    deck = json.load(open(f"{ROOT}/lesson-{n}/slide-deck.json"))
+    return deck, [(sid, open(f"{ROOT}/lesson-{n}/presentation-pages/{sid}.html").read()) for sid in deck["order"]]
 
 if os.path.exists(MAPF):
     amap = json.load(open(MAPF))
 else:
     amap = {}
     for n in range(1, 9):
-        old = open(f"{OUT}/bai-{n}.html").read()
+        old = open(f"{OUT}/lesson-{n}.html").read()
         olds = {m.group(1): m.group(0) for m in SEC.finditer(old)}
         for sid, h in repo_slides(n)[1]:
             if sid in olds:
@@ -40,5 +40,5 @@ for n in range(1, 9):
         h = re.sub(r"<aside>.*?</aside>\s*", "", h, flags=re.S)
         h = SRC.sub(lambda m: f'src="{amap.get(m.group(1), m.group(1))}"', h)
         parts.append(f'<div class="wrap">{h.strip()}\n<p class="ghichu"><b>Ghi chú trainer:</b> {note}</p></div>')
-    open(f"{OUT}/bai-{n}.html", "w").write(HEAD.format(t=deck["title"]) + css + TAIL + "".join(parts) + "</body></html>")
+    open(f"{OUT}/lesson-{n}.html", "w").write(HEAD.format(t=deck["title"]) + css + TAIL + "".join(parts) + "</body></html>")
     print(n, len(slides))

@@ -9,8 +9,9 @@ Bảng (knowledge-base/rename-table.md): mỗi dòng `| tên cũ | tên mới | 
   · Tên một từ (không gạch nối): chỉ thay khi đứng trong đường dẫn (cạnh dấu /) hoặc trước đuôi file (.js, .py, …), để không đụng câu văn.
   · Tên tệp có hậu tố số (anh-bia-228.jpg): đổi phần trước hậu tố theo bảng; trong nội dung chỉ đổi khi hậu tố là ngày đủ (tong-hop-2026-11-14).
   · Dòng có dấu / ở cột tên cũ: đổi riêng một đường dẫn (ưu tiên hơn đổi theo từng phần).
-  · Dòng có chữ keep-old-name: giữ nguyên (cố ý giữ tên cũ, ví dụ bí danh lệnh cũ, thư mục sổ nhớ so-tay).
-  · Tiền tố: tap- → episode-, xem-nhanh- → preview-, hl- → highlight- (tên tập là tên nội dung của David, chỉ đổi tiền tố);
+  · Dòng có chữ keep-old-name: giữ nguyên (cố ý nói tới tên cũ, ví dụ lệnh chuyển máy cũ).
+  · Tiền tố: tap- → episode-, xem-nhanh- → preview-, hl- → highlight-, buoi-tap- → session-; phần tên tập sau tiền tố cũng dịch
+    theo bảng (kèm hậu tố ngày, số, mã clip -A);
     thiet-bi- → device- (ghi nhớ chỉ đúng cho một thiết bị).
 Vùng được bảo vệ (không đổi): tên repo trên GitHub, nhãn lịch launchd (com.david.*), thư mục trạng thái của bot và của từng AI (~/.claude/…, ~/.local/share/…, channels/…).
 Chỉ dùng thư viện chuẩn của Python.
@@ -27,7 +28,7 @@ BO_QUA_THU_MUC = {'.git', 'node_modules', '__pycache__', '.venv', 'DaVinci Resol
 BAO_VE = re.compile(r"com\.david\.[a-z0-9.-]+|channels/[a-z0-9-]+"
                     r"|\.(?:bo-nao|brain)-david/[^\s'\"`)]*|\.claude/(?:channels|projects|backups)[^\s'\"`)]*"
                     r"|bo-nao-\((?:david|veltrix)[^)]*\)|(?:bo-nao-david|brain-david)(?:-mac)?|Covandieuhanh/[A-Za-z0-9._-]+|https?://(?!github\.com/Covandieuhanh/(?:bo-nao|brain)-david)[^\s)\]>'\"`]+")
-TIEN_TO = [('xem-nhanh-', 'preview-'), ('tap-', 'episode-'), ('hl-', 'highlight-'), ('thiet-bi-', 'device-'), ('buoi-tap-', 'session-')]
+TIEN_TO = [('xem-nhanh-', 'preview-'), ('tap-', 'episode-'), ('hl-', 'highlight-'), ('thiet-bi-', 'device-'), ('buoi-tap-', 'session-'), ('buoi-episode-', 'session-')]   # keep-old-name
 # Tiền tố tên tập (đã là tiếng Anh): phần tên tập phía sau cũng dịch theo bảng (David 29/11/2026: mọi tên máy chạm tới đều tiếng Anh)
 TIEN_TO_TAP = ('episode-', 'preview-', 'highlight-', 'session-')
 BO_QUA_DUONG = ('/automation/rename/', 'check-two-layer-language.py')   # tài liệu về chính việc đổi tên: nói tới tên cũ có chủ đích
@@ -69,7 +70,7 @@ def tao_thay(tu):
                 con = t[len(tt):]
                 if con in tu:
                     return tt + tu[con]
-                m = re.fullmatch(r'(.+?)((?:-[0-9a-z]*\d[0-9a-z]*)+)', con)   # hậu tố ngày, số (-2511, -2026-11-14, -v2)
+                m = re.fullmatch(r'(.+?)((?:-[0-9a-z]*\d[0-9a-z]*|-[A-Z])+)', con)   # hậu tố ngày, số, mã clip (-2511, -2026-11-14, -v2, -A)
                 if m and m.group(1) in tu:
                     return tt + tu[m.group(1)] + m.group(2)
         return t

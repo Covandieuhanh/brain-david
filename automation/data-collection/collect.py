@@ -126,7 +126,7 @@ if phien_txt:
     muc.append(("Lời David trong các phiên Claude", cat("\n\n".join(phien_txt), 40000)))
 
 # 2. Sổ nhớ (bot Telegram ghi): phần mới thêm.
-for ten in ["task-list.md", "ideas.md", "knowledge.md", "appointments.md", "nhom.md", "assigned-tasks.md", "bao-cao-claude.md"]:
+for ten in ["task-list.md", "ideas.md", "knowledge.md", "appointments.md", "groups.md", "assigned-tasks.md", "claude-report.md"]:
     p = f"{SN}/{ten}"
     if doi(p):
         t = dong_them(p)

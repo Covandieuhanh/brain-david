@@ -83,9 +83,9 @@ def scan_project(t, root, rel):
             for g in ls(os.path.join(hb, f)):
                 if g.lower().endswith(VID): t.add(t.clip(m.group(1))["vid"], root, os.path.join(r, g))
         elif f.lower().endswith((".md",)): t.add(t.hl_txt, root, r)
-    for f in ls(os.path.join(hb, "cat")):
+    for f in ls(os.path.join(hb, "cuts")):
         m = re.match(r"([A-Z])\.md$", f)
-        if m: t.add(t.clip(m.group(1))["txt"], root, os.path.join(hl, "cat", f))
+        if m: t.add(t.clip(m.group(1))["txt"], root, os.path.join(hl, "cuts", f))
 
 def scan_xong(t, rel):
     t.src.append(ROOTS["xong"][1]); base = os.path.join(ROOTS["xong"][0], rel)
@@ -128,15 +128,15 @@ def tap_all():
     for root in ("mac", "luu"):
         R = ROOTS[root][0]
         for d in ls(R):
-            if d.startswith("episode-") and os.path.isdir(os.path.join(R, d)): scan_project(get(d[4:]), root, d)
-            elif d == "edit-cong-viec-dien-thoai-chuan-skill": scan_project(get(d), root, d)
+            if d.startswith("episode-") and os.path.isdir(os.path.join(R, d)): scan_project(get(d.removeprefix("episode-")), root, d)
+            elif d == "edit-phone-work-standard-skill": scan_project(get(d), root, d)
         for v in ls(os.path.join(R, "vlog")):
             p = os.path.join(R, "vlog", v)
             if os.path.isdir(p) and not v.startswith("_") and re.fullmatch(r"[a-z0-9-]+", v) and (isf(os.path.join(p, "final-video.mp4")) or os.path.isdir(os.path.join(p, "publishing"))):
                 scan_project(get("vlog-" + v), root, os.path.join("vlog", v))
     X = ROOTS["xong"][0]
     for d in ls(X):
-        if d.startswith("episode-"): scan_xong(get(d[4:]), d)
+        if d.startswith("episode-"): scan_xong(get(d.removeprefix("episode-")), d)
         elif d in ("vlog", "self-filmed-video"):
             for f in ls(os.path.join(X, d)):
                 if f.lower().endswith(VID): scan_xong(get((d + "-" if d == "vlog" else "self-filmed-") + os.path.splitext(f)[0]), os.path.join(d, f))

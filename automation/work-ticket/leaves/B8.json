@@ -39,7 +39,7 @@
    "ten": "Cắt thử, kiểm lời từng clip",
    "lenh": "python3 -I {SKILL}/scripts/cut-highlights.py {P}",
    "bang_chung": [
-    "cat/*.mp4"
+    "cuts/*.mp4"
    ],
    "mat": "nghe từng clip cắt thử: câu đầu, câu cuối trọn, không mất ý"
   },
