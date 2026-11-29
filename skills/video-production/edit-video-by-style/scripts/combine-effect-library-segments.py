@@ -2,9 +2,9 @@
 """Ghép các đoạn đã chọn từ nhiều video gốc thành MỘT video gốc chung cho bản xem đủ kho hiệu ứng
 (layout-design/README.md mục 4a, quy trình layout-design/effect-library-from-source-videos.md).
 
-  python3 -I combine-effect-library-segments.py <doan.json> <thư mục ra> [--vertical] [--transcribe] [--scenes-js <scenes.js của dự án>]
+  python3 -I combine-effect-library-segments.py <segments.json> <thư mục ra> [--vertical] [--transcribe] [--scenes-js <scenes.js của dự án>]
 
-doan.json: {"nguon": {"A": "/đường/dẫn/a.mp4", ...},
+segments.json: {"nguon": {"A": "/đường/dẫn/a.mp4", ...},
             "doan": [{"id": "side-card", "nguon": "A", "tu": 70.2, "den": 80.4, "hieu_ung": "side-card", "ghi_chu": "..."}, ...]}
 Ra:  <ra>/source-video.mp4 (khung 1920x1080 hoặc 1080x1920 với --vertical, 30 fps, tiếng 48 kHz, nối liền theo thứ tự)
      <ra>/timestamp-table.json  — mỗi đoạn: mốc bắt đầu / kết thúc trong video ghép + mốc gốc, để đổi mốc lời gốc sang mốc ghép
@@ -12,10 +12,10 @@ Ra:  <ra>/source-video.mp4 (khung 1920x1080 hoặc 1080x1920 với --vertical, 3
      --transcribe: chép lời TỪNG ĐOẠN ngay sau khi cắt (whisper-cli), ghi <ra>/speech/word-timestamps.srt và transcript.srt theo mốc video ghép.
        Đoạn ngắn cho mốc từ đúng; chép một lượt cả video ghép dài làm mốc trôi tới hơn 1 giây (đo 28/11/2026). Mô hình: biến WHISPER_MODEL
        hoặc ~/whisper-models/ggml-large-v3-turbo.bin.
-     --write-back-segments <scenes.js>: chỉ ghi ngược cảnh đã sửa thủ công trong scenes.js (mốc ghép) về doan.json (mốc gốc) theo <ra>/timestamp-table.json — dùng khi
-       đã sửa thẳng scenes.js, để doan.json vẫn là nguồn duy nhất. Không cắt, không ghép lại.
-     --scenes-js: thay SCENES và CHAPTERS (mỗi đoạn một chương, tên = hieu_ung) trong scenes.js bằng cảnh đã đổi mốc — doan.json là nguồn
-       duy nhất của cảnh, sửa cảnh thì sửa ở doan.json rồi chạy lại.
+     --write-back-segments <scenes.js>: chỉ ghi ngược cảnh đã sửa thủ công trong scenes.js (mốc ghép) về segments.json (mốc gốc) theo <ra>/timestamp-table.json — dùng khi
+       đã sửa thẳng scenes.js, để segments.json vẫn là nguồn duy nhất. Không cắt, không ghép lại.
+     --scenes-js: thay SCENES và CHAPTERS (mỗi đoạn một chương, tên = hieu_ung) trong scenes.js bằng cảnh đã đổi mốc — segments.json là nguồn
+       duy nhất của cảnh, sửa cảnh thì sửa ở segments.json rồi chạy lại.
 Cắt từng đoạn bằng -ss trước -i (nhanh trên nguồn dài, khối 02), mã hoá lại để điểm nối khớp khung; video xoay (điện thoại) được ffmpeg tự xoay.
 Khung khác tỉ lệ được thu vừa và thêm viền tối, không cắt mất người.
 """
@@ -113,7 +113,7 @@ def doi_moc(x, lech, tu, den):
     return x
 
 def ve_doan(cau_hinh, bang, cj, p_doan):
-    """Ghi cảnh của scenes.js (mốc video ghép) ngược về từng đoạn của doan.json (mốc gốc)."""
+    """Ghi cảnh của scenes.js (mốc video ghép) ngược về từng đoạn của segments.json (mốc gốc)."""
     js = open(cj, encoding='utf-8').read()
     khoi = re.search(r'export const SCENES = (\[.*?\n\]);', js, flags=re.S).group(1)
     try:
@@ -174,7 +174,7 @@ def main():
             loi_cau += c; loi_tu += t
         bang.append({**d, 'file': ten_nguon(src), 'bat_dau': round(moc, 3), 'ket_thuc': round(moc + that, 3), 'lech': round(moc - d['tu'], 3)})
         moc += that
-    noi = os.path.join(tam, 'noi.txt')
+    noi = os.path.join(tam, 'concat.txt')
     with open(noi, 'w') as fh:
         fh.writelines(f"file '{p}'\n" for p in danh_sach)
     chay(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', noi, '-c', 'copy', '-movflags', '+faststart',
@@ -208,7 +208,7 @@ def main():
         open(cj, 'w', encoding='utf-8').write(js)
         print(f"Đã ghi {len(canh)} cảnh, {len(chuong)} chương vào {cj}")
         if co_loi:
-            # chữ trên hình về đúng lúc nói (match-text-to-speech.py), rồi ghi mốc đã khớp ngược về doan.json để doan.json vẫn là nguồn duy nhất
+            # chữ trên hình về đúng lúc nói (match-text-to-speech.py), rồi ghi mốc đã khớp ngược về segments.json để segments.json vẫn là nguồn duy nhất
             subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'match-text-to-speech.py'),
                             cj, os.path.join(ra, 'speech', 'word-timestamps.srt'), '--fix'])
             ve_doan(cau_hinh, bang, cj, sys.argv[1])

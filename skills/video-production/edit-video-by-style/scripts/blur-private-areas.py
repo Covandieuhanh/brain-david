@@ -5,8 +5,8 @@ Bám mặt phẳng màn hình bằng đặc trưng SIFT + phép biến đổi ph
 khi máy rung, phóng gần, ra xa. Chỉ làm mờ đúng vùng khai báo; tiếng giữ nguyên.
 
 Dùng (Python của ~/.cache/edit-video-by-style/face-venv, có OpenCV):
-  python -I blur-private-areas.py <video-vào> <video-ra> <vung.json>
-vung.json:
+  python -I blur-private-areas.py <video-vào> <video-ra> <regions.json>
+regions.json:
   {"khoang": [12.5, 56.5],                       # chỉ xử lý trong khoảng giây này của video vào
    "mau": [{"t": 17.2, "vung": [{"ten": "list", "diem": [[165,640],[525,640],[535,1079],[110,1079]]}]}, …]}
   t = giây của khung mẫu (trong video vào); diem = 4 góc (điểm ảnh) của vùng cần che trên khung mẫu đó.

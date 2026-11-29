@@ -141,7 +141,7 @@ cảnh + TOPICS theo mốc, `image-credits.txt` nếu có ảnh, đã kiểm gì
 ## Cấu trúc dự án
 ```
 ~/Movies/episode-<tên>/2-full-version/
-├── media/   nguon.* (file gốc) · audio.wav/.m4a (tiếng giữ nguyên) · nen.mp4 (sân khấu) · source-video.mp4 (sân khấu + tiếng)
+├── media/   nguon.* (file gốc) · audio.wav/.m4a (tiếng giữ nguyên) · background.mp4 (sân khấu) · source-video.mp4 (sân khấu + tiếng)
 │                    <id>.mov (cảnh, nền trong suốt) · captions.mov (phụ đề + thanh thời gian)
 ├── motion/src/      scenes.js (STAGE, TOPICS, SCENES) · captions.js · speakers.js · audio-envelope.js · podcast-frame.js · theme.js
 ├── checks/           source-trim.txt (chỉ khi trim-excess) · source/ (transcript, words) · speakers.md · stills.jpg · contact-sheet.jpg

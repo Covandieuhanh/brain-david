@@ -111,11 +111,11 @@ tiếng Anh chuẩn thì dùng đúng cột "Tên dùng"; chưa có thì thêm m
 | Analytics | Phân tích số liệu | `phan-tich-so-lieu` |
 | Quality Control | Kiểm soát chất lượng | `kiem-soat-chat-luong` |
 
-## Tên bắt buộc của công cụ (giữ tên gốc, có lối tắt tên chuẩn)
+## Tên bắt buộc của công cụ (giữ tên gốc, không tạo lối tắt)
 
-Đổi những tên này thì công cụ ngừng chạy. Tìm bằng tên chuẩn qua lối tắt.
+Đổi những tên này thì công cụ ngừng chạy. Các tên này đã là tiếng Anh nên giữ nguyên, không tạo lối tắt hay bản sao tên khác.
 
-| Tên gốc | Vì sao bắt buộc | Nghĩa | Lối tắt |
+| Tên gốc | Vì sao bắt buộc | Nghĩa | Ghi chú |
 |---|---|---|---|
 | `README.md` | GitHub hiện file này ở trang repo | Giới thiệu | giữ nguyên tên, không có bản sao tiếng Việt |
 | `AGENTS.md` | AI khác (Codex…) đọc đúng tên này | Hướng dẫn cho AI | giữ nguyên tên, không có bản sao tiếng Việt |

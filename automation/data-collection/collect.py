@@ -13,8 +13,8 @@ from datetime import datetime
 HOME = os.path.expanduser("~")
 SN = f"{HOME}/Documents/2-personal/notebook-bot"
 KHO = f"{SN}/data-store"
-MOC = f"{KHO}/.moc.json"
-BAN_SAO = f"{KHO}/.ban-sao"
+MOC = f"{KHO}/.milestone.json"
+BAN_SAO = f"{KHO}/.backup-copy"
 GIOI_HAN_MUC = 15000      # ký tự tối đa mỗi mục trong file ngày
 GIOI_HAN_TIN = 700        # ký tự tối đa mỗi lời David trong phiên
 

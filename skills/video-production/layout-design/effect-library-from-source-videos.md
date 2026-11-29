@@ -32,12 +32,12 @@ David được phép dùng (trên máy và Drive `mac-backup/video/<tập>/1-sou
      ứng viên đã loại và vì sao.
 5. **Viết code cho cách còn thiếu, đúng như mẫu (không thêm, không phối lại):** đo mẫu (bảng khung 0,67 giây ở đúng mốc, mã gốc của tác giả nếu có), thêm vào `custom/` (một file mẫu
    dùng lại, đăng ký trong `entry.js`), kiểm cú pháp bằng `esbuild`.
-6. **Ghép nguồn thành một video gốc:** viết `doan.json` (thứ tự theo nhóm của `layout.md`; cảnh của từng đoạn ở khoá `canh`, mốc theo nguồn).
-   `doan.json` là nguồn duy nhất của cảnh: sửa cảnh thì sửa ở đây rồi chạy lại, không sửa thủ công `scenes.js`. Chạy
-   `python3 -I $SKILL/scripts/combine-effect-library-segments.py doan.json <thư mục> --transcribe --scenes-js <dự án>/motion/src/scenes.js`
+6. **Ghép nguồn thành một video gốc:** viết `segments.json` (thứ tự theo nhóm của `layout.md`; cảnh của từng đoạn ở khoá `canh`, mốc theo nguồn).
+   `segments.json` là nguồn duy nhất của cảnh: sửa cảnh thì sửa ở đây rồi chạy lại, không sửa thủ công `scenes.js`. Chạy
+   `python3 -I $SKILL/scripts/combine-effect-library-segments.py segments.json <thư mục> --transcribe --scenes-js <dự án>/motion/src/scenes.js`
    (thêm `--vertical` cho nhóm chỉ dùng khung dọc). Script cắt và nối đoạn, chép lời **từng đoạn** (mốc từ đúng; chép một lượt cả video ghép dài
    làm mốc trôi hơn 1 giây), ghi cảnh và chương vào `scenes.js`, chạy `match-text-to-speech.py --fix` để mọi chữ trên hình hiện đúng lúc nói,
-   rồi ghi mốc đã khớp ngược về `doan.json`. Ra `source-video.mp4`, `timestamp-table.json`, `timestamp-table.md`, `loi/`.
+   rồi ghi mốc đã khớp ngược về `segments.json`. Ra `source-video.mp4`, `timestamp-table.json`, `timestamp-table.md`, `speech/`.
 7. **Dựng như một video thường:** `create-project.sh <source-video.mp4> "" effect-library-<ngày>` → chép `<thư mục>/speech/*.srt` vào
    `checks/source/` (thay bản `analyze-video.sh`) → `captions.py` → `scene-plan.md` (Chẩn đoán đủ dòng) → `face-position.sh` →
    `preview-stills.mjs` (chụp đầu / giữa / cuối từng cảnh mới) → `render-layers.mjs` → `export-final.py`. Không có thẻ tiêu đề hay chữ ghi chú

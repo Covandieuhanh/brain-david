@@ -313,7 +313,7 @@ def lenh_kiem(P):
     (P / 'checks/ticket-passed.json').write_text(json.dumps(ban, ensure_ascii=False, indent=1), encoding='utf-8')
     try:
         SO.mkdir(parents=True, exist_ok=True)
-        with open(SO / 'dat.jsonl', 'a', encoding='utf-8') as x:
+        with open(SO / 'passed.jsonl', 'a', encoding='utf-8') as x:
             for ten, h in dau_ra.items():
                 x.write(json.dumps({'sha256': h, 'file': ten, 'P': str(P), 'la': la['la'], 'luc': ban['luc'],
                                     'la_thu': LA_DIR != LA_GOC}, ensure_ascii=False) + '\n')
@@ -335,7 +335,7 @@ def lenh_giao_kiem(D):
     lúc giao (sửa scenes.js, phụ đề sau khi đạt mà không làm lại thì chặn). Bản xem nhẹ preview-X chỉ được khi bản dài X qua cổng."""
     if not D.is_dir():
         thoat(f'⛔ không có thư mục giao {D}')
-    so, ghi_so = SO / 'dat.jsonl', {}
+    so, ghi_so = SO / 'passed.jsonl', {}
     if so.exists():
         for l in so.read_text(encoding='utf-8').splitlines():
             try:

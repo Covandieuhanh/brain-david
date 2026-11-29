@@ -61,7 +61,7 @@ Khi chủ thể cần xem (màn hình điện thoại hoặc laptop, bảng, v�
 chủ thể thành **khung bo góc viền cam trên nền kênh**; phần khung còn lại dành cho phụ đề, bảng ghi chú chạy, cảnh đặt cạnh chủ thể. Khung xuất
 giữ nguyên. Chạy sau bước làm sạch, trước `face-position.sh`:
 ```bash
-python3 -I $SKILL/scripts/subject-frame.py "$P" luoi [giây …]   # → checks/frames/luoi.jpg (lưới 10 %) — đọc toạ độ chủ thể
+python3 -I $SKILL/scripts/subject-frame.py "$P" luoi [giây …]   # → checks/frames/grid.jpg (lưới 10 %) — đọc toạ độ chủ thể
 # ghi checks/frames.json: {"phia": "trai", "vung": [{"tu": 0, "x": 312, "y": 45, "w": 700, "h": 990}, {"tu": 271.8, "x": 442, "y": 45}]}
 python3 -I $SKILL/scripts/subject-frame.py "$P" apply           # → source-video.mp4 mới (bản trước: source-video-before-reframe.mp4) + motion/src/frames.js
 ```

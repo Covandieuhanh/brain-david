@@ -65,7 +65,7 @@ tham_my = [f"giọng: {tone} ({len(cx)} câu cảm xúc, {mat_do:.0f} chữ/phú
            f"khung {'dọc' if H > W else 'ngang'}, dài {fmt(D)} → {'mỗi lúc một điểm nhìn, chữ to' if H > W else 'có chỗ cho người + ý cùng lúc'}"]
 
 # 3. Tờ 6 khung gốc (bản chưa khung chủ thể nếu có)
-src = next((os.path.join(M, f) for f in ("source-video-before-reframe.mp4", "video-goc-truoc-cat-khung.mp4", pr["source"]) if os.path.exists(os.path.join(M, f))), None)
+src = next((os.path.join(M, f) for f in ("source-video-before-reframe.mp4", "source-video-before-reframe.mp4", pr["source"]) if os.path.exists(os.path.join(M, f))), None)
 jpg = os.path.join(P, "checks/diagnosis.jpg")
 if src and D:
     tmp = os.path.join(P, "checks/chan-doan-tam"); os.makedirs(tmp, exist_ok=True)

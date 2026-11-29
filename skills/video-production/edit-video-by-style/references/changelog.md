@@ -39,7 +39,7 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 - Giao diện đổi được cả font: `HEAD` / `BODY` là liên kết sống, `apDungGiaoDien` gọi `datChu`. Thêm Playfair Display 700 đứng (chữ có chân đậm của Ali).
 - Cảnh tự vẽ và cảnh chưa đo mẫu (thẻ đánh số, chữ nhấn, ô tròn, trên dưới, thẻ câu hỏi, thẻ ý) mượn giao diện mẫu gần nhất qua `MAU_CUA`; quầng sáng cam viết cứng trong thành phần hiệu ứng đổi sang `C.accentRgb`.
 - Thẻ lật: tít một dòng vừa tấm, từ 4 ý xếp lưới 2 cột. Hình cạnh người: chuỗi ngắn không bị thu nhỏ, mảng tối mềm hình bầu dục.
-- `combine-effect-library-segments.py --ve-doan <scenes.js>`: ghi ngược cảnh sửa tay về `doan.json`.
+- `combine-effect-library-segments.py --ve-doan <scenes.js>`: ghi ngược cảnh sửa tay về `segments.json`.
 - Giao diện `doac` (thẻ tên chữ trắng không nền, dòng khách vàng; câu đắt hộp trắng chữ đen) đo từ short The Diary Of A CEO.
 - Màu từ nhấn `*từ*` tính lúc vẽ (`nhanStyle()` trong `library/word-reveal.jsx`), trước đây luôn là cam do tính lúc nạp mã.
 - Bỏ mảng tối giả dưới hình cạnh người (David: "motion màu xanh … hiển thị trên vết loang màu đen khá xấu"): `beside-person` chỉ dùng khi chỗ trống cạnh người vốn đã tối; nền sáng thì dùng `person-box`.
@@ -51,7 +51,7 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
   lần dùng một đoạn; `combine-effect-library-segments.py` chỉ cảnh báo đoạn dùng chung.
 - Đo thấy chữ hiện sớm hơn lời 1–5 giây ở gần mọi cảnh (mốc theo đầu câu; bản chép lời cả video ghép trôi khoảng 1,3 giây; bản chép lời
   nguồn đã làm sạch lệch 1 giây). Thêm `scripts/match-text-to-speech.py` (dò và dời mốc về lúc nói, đọc cả `scenes.js` viết tay, giữ chú thích) và
-  `combine-effect-library-segments.py --transcribe --canh-js` (chép lời từng đoạn, ghi cảnh, khớp lời, ghi ngược về `doan.json`).
+  `combine-effect-library-segments.py --transcribe --canh-js` (chép lời từng đoạn, ghi cảnh, khớp lời, ghi ngược về `segments.json`).
 - David (cùng ngày): hiệu ứng giữ nguyên mẫu nền sáng thì chuẩn, hiệu ứng phối lại đen cam thì lỗi thẩm mỹ và che mặt; chọn "giữ nguyên mẫu".
   Luật viết lại ở `asset-library/shared-identity.md` mục 0 (nhận diện kênh nằm ở thành phần cố định; hiệu ứng học từ mẫu giữ thẩm mỹ của mẫu).
   Mã: `design-tokens.js` `GIAO_DIEN` (`kenh`, `sang-huynh-sang`, `sang-huynh-toi`, màu đo từ khung hình gốc) + `MAU_CUA`; `theme.js`
@@ -184,7 +184,7 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 - Template dùng chung với skill mới **edit-podcast** (Stage, Timeline, podframe, FullScreenLand); chỉ bật khi `project.podcast`.
 - **Chữ to tiếng Việt đủ dấu, không chồng dòng** (`VN` trong podcast-frame.js) bật cho cả skill gốc: giãn dòng 1,14, chừa chỗ dấu
   theo cỡ chữ, chữ to tối đa 120 px, hook tối đa 118 px. Đã thử trên IMG_0499: vẫn gọn trong dải lớp phủ.
-- `export-final.py` ghép `bia.mp4` (nếu có) trước video; dùng cho bìa podcast (`COVER`, `cover-image.jsx`).
+- `export-final.py` ghép `cover.mp4` (nếu có) trước video; dùng cho bìa podcast (`COVER`, `cover-image.jsx`).
 - **Chữ to sau một dòng khác chừa chỗ dấu** (`aboveGap` = 0,4 cỡ chữ) và chữ không đặt sát khung ảnh; người dùng chỉ ra
   "GỐC RỄ" đè dòng "Phải nuôi đến cả năm trời", dòng đó chạm ảnh. Áp dụng cho montage (dọc + ngang), tên người nói, "BƯỚC n".
 - **Lớp phủ không bao giờ đè/nằm dưới phụ đề**: mép chặn bắt buộc ở đỉnh dải phụ đề trong `Place` (người dùng chỉ ra ô bị phụ đề đè).

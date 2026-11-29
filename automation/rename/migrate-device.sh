@@ -32,6 +32,7 @@ doi() {   # doi <tên cũ> <tên mới>: đổi khi tên cũ còn và tên mới
 }
 echo "Đổi tên trạng thái trên máy:"
 doi "$HOME/.local/share/phieu-viec" "$HOME/.local/share/work-ticket"
+doi "$HOME/.local/share/work-ticket/dat.jsonl" "$HOME/.local/share/work-ticket/passed.jsonl"   # keep-old-name
 doi "$HOME/.claude/hoc-lien-tuc" "$HOME/.claude/continuous-learning"
 doi "$HOME/.claude/vai-may" "$HOME/.claude/machine-role"
 doi "$HOME/.cache/dung-video-theo-phong-cach" "$HOME/.cache/edit-video-by-style"

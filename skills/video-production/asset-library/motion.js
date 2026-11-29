@@ -29,7 +29,7 @@ export const tien = (f, a, dai, e = EASE.vao) => interpolate(f, [a, a + Math.max
 // Lò xo theo ζ (độ tắt dần) thay vì số damping trần: cau_hinh(0.8) → {damping, stiffness, mass} cho spring() của Remotion.
 export const loXo = (zeta = 0.8, stiffness = 140, mass = 0.7) => ({damping: 2 * zeta * Math.sqrt(stiffness * mass), stiffness, mass});
 
-// VÀO + RA của một khối: trả {opacity, filter, scale} cho style. vao/ra tính bằng khung. kieu: 'mo' (mờ nhoè → nét) · 'phong' (hơi to → vừa).
+// VÀO + RA của một khối: trả {opacity, filter, scale} cho style. hai khoá vao, ra tính bằng khung. kieu: 'mo' (mờ nhoè → nét) · 'phong' (hơi to → vừa).
 export const vaoRa = (f, d, {vao = 9, ra = 5, mo = 10, kieu = 'mo'} = {}) => {
   const i = tien(f, 0, vao), o = 1 - tien(f, d - ra, ra, EASE.ra);
   const blur = mo * (1 - i) + mo * 0.8 * (1 - o);

@@ -60,11 +60,11 @@ if (caps.length && (!only.size || only.has('captions'))) {
     imageFormat: 'png', concurrency: 4, timeoutInMilliseconds: 240000, muted: true, outputLocation: path.join(out, 'captions.mov')});
   console.log(`captions ${composition.durationInFrames} khung ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 }
-// Màn hình bìa (COVER) 1 s, nền đặc → bia.mp4; export-final.py ghép trước video
+// Màn hình bìa (COVER) 1 s, nền đặc → cover.mp4; export-final.py ghép trước video
 const {COVER} = await import('./src/scenes.js');
 if (COVER && (!only.size || only.has('bia'))) {
   const composition = await selectComposition({serveUrl, id: 'bia'});
-  await renderMedia({serveUrl, composition, codec: 'h264', crf: 14, concurrency: 4, timeoutInMilliseconds: 240000, muted: true, outputLocation: path.join(out, 'bia.mp4')});
+  await renderMedia({serveUrl, composition, codec: 'h264', crf: 14, concurrency: 4, timeoutInMilliseconds: 240000, muted: true, outputLocation: path.join(out, 'cover.mp4')});
   console.log(`bia ${composition.durationInFrames} khung`);
 }
 // Highlight podcast: thẻ cuối (highlights.js → endcard), nền đặc → end-card.mp4; export-final.py ghép SAU video
@@ -82,7 +82,7 @@ if (project.podcast && (!only.size || only.has('nen'))) {
   const composition = await selectComposition({serveUrl, id: 'nen'});
   const t0 = Date.now();
   await renderMedia({serveUrl, composition, codec: 'h264', crf: 18, concurrency: 4, timeoutInMilliseconds: 240000, muted: true,
-    outputLocation: path.join(out, 'nen.mp4')});
+    outputLocation: path.join(out, 'background.mp4')});
   console.log(`nen ${composition.durationInFrames} khung ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 }
 // Chế độ pillar: hai bên khung chạy suốt video, nền đặc → H.264 (nhẹ, không cần alpha); column-background.py ghép video vào giữa

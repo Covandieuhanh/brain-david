@@ -18,9 +18,9 @@ D="$P/checks/stills-temporary"; rm -rf "${D:?}"; mkdir -p "$D"; i=0
 SW=270; MAXC=7; grep -q "width: 1920" "$P/motion/src/projects.js" && { SW=640; MAXC=3; }   # khung ngang: ảnh to hơn
 for a in "$@"; do
   t=${a##*@}; id=${a%@*}
-  IN=(-i "$C/nen@$t.png"); FL="[0:v]null[b0]"; k=1; prev=b0
+  IN=(-i "$C/background@$t.png"); FL="[0:v]null[b0]"; k=1; prev=b0
   for f in "$C/$id@$t.png" "$C/captions@$t.png" "$G"; do
-    [ "$id" = nen ] && [ "$f" = "$C/nen@$t.png" ] && continue
+    [ "$id" = nen ] && [ "$f" = "$C/background@$t.png" ] && continue
     [ -f "$f" ] || continue
     IN+=(-i "$f"); FL="$FL;[$prev][$k:v]overlay[b$k]"; prev=b$k; k=$((k+1))
   done

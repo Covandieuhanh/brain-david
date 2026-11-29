@@ -3,7 +3,7 @@
 thành một khung bo góc đặt trên nền kênh — mọi rác xung quanh (bàn, tường, sổ…) biến mất; phần khung còn lại dành cho bảng ghi chú
 chạy (captions.jsx `GHI_CHU`), phụ đề và cảnh minh hoạ. Khác "cắt khung rồi phóng" (vẫn còn rác quanh chủ thể).
 
-  subject-frame.py <dự án> luoi [giây …]   → checks/frames/luoi.jpg: khung gốc có lưới 10 % (vạch dày ở 50 %) để đọc toạ độ chủ thể
+  subject-frame.py <dự án> luoi [giây …]   → checks/frames/grid.jpg: khung gốc có lưới 10 % (vạch dày ở 50 %) để đọc toạ độ chủ thể
   subject-frame.py <dự án> apply --dry-run <giây> → chỉ một khung checks/frames/thu.jpg (soát trước khi dựng ~10 phút)
   subject-frame.py <dự án> apply           → đọc checks/frames.json, dựng lại media/source-video.mp4 (bản trước: source-video-before-reframe.mp4,
                                               mỗi lần apply luôn dựng từ bản này) + ghi motion/src/frames.js (vị trí khung trên hình xuất)
@@ -35,8 +35,8 @@ if MODE == "luoi":
     ins = sum([["-i", f"{CK}/l{i}.jpg"] for i in range(n)], [])
     lay = "|".join(f"{'+'.join(['w0'] * (i % cols)) or '0'}_{'+'.join(['h0'] * (i // cols)) or '0'}" for i in range(n))
     run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", f"xstack=inputs={n}:layout={lay}:fill=black" if n > 1 else "null",
-         f"{CK}/luoi.jpg"])
-    print(f"{CK}/luoi.jpg  (lưới 10 %, vạch cam = giữa khung; khung gốc {W}×{H}; mốc: {', '.join(f'{t:.1f}' for t in ts)})")
+         f"{CK}/grid.jpg"])
+    print(f"{CK}/grid.jpg  (lưới 10 %, vạch cam = giữa khung; khung gốc {W}×{H}; mốc: {', '.join(f'{t:.1f}' for t in ts)})")
     sys.exit(0)
 
 cfg = json.load(open(os.path.join(P, "checks/frames.json"), encoding="utf-8"))
@@ -57,7 +57,7 @@ R, B = 28, 4   # bo góc, viền cam
 
 # Nền kênh: nền tối C.bg + quầng cam rất nhẹ sau khung + viền cam mảnh quanh khung (một ảnh tĩnh, nhanh)
 gx, gy, sg = PX + PW / 2, PY + PH / 2, W * 0.32
-bg, mask = f"{CK}/nen.png", f"{CK}/mask.png"
+bg, mask = f"{CK}/background.png", f"{CK}/mask.png"
 rr = lambda w, h, r: f"lte(hypot(max(0,abs(X-{w}/2)-({w}/2-{r})),max(0,abs(Y-{h}/2)-({h}/2-{r}))),{r})"
 q = f"exp(-((X-{gx})*(X-{gx})+(Y-{gy})*(Y-{gy}))/(2*{sg}*{sg}))"
 run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=black:s={W}x{H}:d=1",

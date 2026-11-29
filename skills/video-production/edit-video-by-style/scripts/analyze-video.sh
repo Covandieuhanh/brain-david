@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Phân tích một video: analyze-video.sh <video> <thư mục ra> [ngôn ngữ, mặc định vi]
-# Ra: transcript.srt (lời nói có mốc thời gian), word-timestamps.srt (mốc từng từ), frame-sheet.jpg (24 khung trải đều), khung-XX.jpg (8 khung lớn)
+# Ra: transcript.srt (lời nói có mốc thời gian), word-timestamps.srt (mốc từng từ), frame-sheet.jpg (24 khung trải đều), frame-0X.jpg (8 khung lớn)
 set -e
 export PATH=/opt/homebrew/bin:$PATH
 V=${1:?thiếu video}; O=${2:?thiếu thư mục ra}; LANG_=${3:-vi}

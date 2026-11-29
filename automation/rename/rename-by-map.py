@@ -92,6 +92,9 @@ def main():
             gb, db = os.path.splitext(b)
             if da and da == db:
                 cap.setdefault(ga, gb)
+        # liên kết Obsidian [[tên ghi chú]]: chỉ đổi theo ghi chú .md đã đổi tên thật trong lần quét này (ghi chú bị trùng thì không)
+        lien = {os.path.splitext(os.path.basename(c))[0]: os.path.splitext(os.path.basename(mo))[0]
+                for c, mo in doi if c.endswith('.md')}
         # liên kết kiểu Obsidian trong ghi chú
         for g, thu_muc, tep in os.walk(goc_quet):
             thu_muc[:] = [d for d in thu_muc if unicodedata.normalize('NFC', d) not in bo]
@@ -104,7 +107,7 @@ def main():
                     s = open(p, encoding='utf-8').read()
                 except (OSError, UnicodeDecodeError):
                     continue
-                n = re.sub(r'\[\[([^\]|#]+)', lambda m: '[[' + bang.get(m.group(1).strip(), m.group(1)), s) if la_md else s
+                n = re.sub(r'\[\[([^\]|#]+)', lambda m: '[[' + lien.get(m.group(1).strip(), m.group(1)), s) if la_md else s
                 if sua_noi_dung and cap:
                     n = '\n'.join(l if 'keep-old-name' in l else doi_dong(l, cap) for l in n.split('\n'))
                 if n != s:

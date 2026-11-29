@@ -242,7 +242,7 @@ def single():
         subprocess.run(['cp', str(src), str(v)], check=True)
         print('không cần nâng: giữ khung (quyết định ghi trong kế hoạch)')
     else:
-        tam = v.with_suffix('.tam.mp4')
+        tam = v.with_suffix('.temporary.mp4')
         fc = (f"[0:v]split[a][b];[a]scale={W}:{H},boxblur=30:2,eq=brightness=-0.08[bg];"
               f"[bg][b]overlay=x=0:y='-({expr})':eval=frame,format=yuv420p[v]")
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-filter_complex', fc, '-map', '[v]', '-map', '0:a?',

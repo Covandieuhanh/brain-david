@@ -7,15 +7,15 @@
 # perfectly. Dense keyframes cost file size and buy responsiveness. That trade
 # is the entire point of this script.
 #
-#   ./video-encoding.sh vao.mp4 ra.mp4            desktop master  (1080p, -g 8, crf 20)
-#   ./video-encoding.sh vao.mp4 out-m.mp4 mobile   phone variant   (720p,  -g 4, crf 24)
+#   ./video-encoding.sh input.mp4 ra.mp4            desktop master  (1080p, -g 8, crf 20)
+#   ./video-encoding.sh input.mp4 out-m.mp4 mobile   phone variant   (720p,  -g 4, crf 24)
 #
 # CRF override, for the grain-heavy worlds resources.md warns about (marine snow,
 # bioluminescence, smoke, film grain). A dense GOP doubles the cost of grain, so
 # a world like that wants 22-23 rather than the default 20:
 #
-#   ./video-encoding.sh vao.mp4 ra.mp4 desktop 23        fourth positional argument
-#   SCROLLCRAFT_CRF=23 ./video-encoding.sh vao.mp4 ra.mp4    or the env var
+#   ./video-encoding.sh input.mp4 ra.mp4 desktop 23        fourth positional argument
+#   SCROLLCRAFT_CRF=23 ./video-encoding.sh input.mp4 ra.mp4    or the env var
 #
 # The positional argument wins over the env var; with neither, the defaults
 # below are unchanged.

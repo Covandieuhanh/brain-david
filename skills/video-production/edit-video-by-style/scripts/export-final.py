@@ -186,7 +186,7 @@ if os.path.exists(endc):
               f"[vp2][ap2][ve][ae]concat=n=2:v=1:a=1[v][a]")
 # Màn hình bìa (COVER, ~1 s) ghép TRƯỚC video để mạng xã hội lấy làm ảnh bìa: khung đầu = bìa sạch, không phụ đề.
 # Tiếng câm ép float 48 kHz (anullsrc mặc định u8 → cả bài bị hạ 8-bit, xem gotchas).
-bia = os.path.join(M, "bia.mp4")
+bia = os.path.join(M, "cover.mp4")
 if os.path.exists(bia):
     k = len([a for a in args if a == "-i"])
     args += ["-i", bia, "-f", "lavfi", "-t", "1", "-i", "anullsrc=r=48000:cl=stereo"]
@@ -195,7 +195,7 @@ if os.path.exists(bia):
     fl.append(f"[{k}:v]format=yuv420p,setsar=1,fps={FPS}[vb];[{k + 1}:a]{AF}[ab];[amain]{AF}[am2];"
               f"[vb][ab][vmain][am2]concat=n=2:v=1:a=1[v][a]")
 out_cuoi = os.path.join(P, "final-video.mp4")
-out = os.path.join(P, "final-video.tam.mp4")   # ghi ra file tạm; chỉ thay bản cuối sau khi giải mã và đo đạt
+out = os.path.join(P, "final-video.temporary.mp4")   # ghi ra file tạm; chỉ thay bản cuối sau khi giải mã và đo đạt
 # Độ to đăng mạng xã hội chung cho cả 4 loại: −14 LUFS, đỉnh −1,5 dB (như export-show.mjs của chế độ ghép)
 fl.append("[a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
 args += ["-filter_complex", ";".join(fl), "-map", "[v]", "-map", "[aout]", "-r", FPS, "-c:v", "libx264", "-preset", "medium",

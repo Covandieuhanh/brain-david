@@ -106,17 +106,17 @@ class PhieuViec(unittest.TestCase):
         giao = self.lam_dat()
         (giao / 'preview-ban.mp4').write_text('nhẹ')
         self.assertEqual(self.pv('delivery-check', giao).returncode, 0)
-        (giao / 'preview-khac.mp4').write_text('nhẹ')
+        (giao / 'preview-other.mp4').write_text('nhẹ')
         self.assertEqual(self.pv('delivery-check', giao).returncode, 1)
-        (giao / 'preview-khac.mp4').unlink(); (giao / '.an.mov').write_text('ẩn')
+        (giao / 'preview-other.mp4').unlink(); (giao / '.an.mov').write_text('ẩn')
         self.assertEqual(self.pv('delivery-check', giao).returncode, 1)                      # file ẩn cũng bị kiểm
 
     def test_doi_la_phai_co_ly_do(self):
-        la2 = dict(LA, la='NGAN', buoc=[{'id': 'x', 'ten': 'một bước'}])
-        (Path(self.t.name) / 'leaves/NGAN.json').write_text(json.dumps(la2), encoding='utf-8')
+        la2 = dict(LA, la='SHORT', buoc=[{'id': 'x', 'ten': 'một bước'}])
+        (Path(self.t.name) / 'leaves/SHORT.json').write_text(json.dumps(la2), encoding='utf-8')
         self.pv('open', 'THU', self.P)
-        self.assertEqual(self.pv('open', 'NGAN', self.P, '--fresh').returncode, 1)
-        self.assertEqual(self.pv('open', 'NGAN', self.P, '--fresh', '--change-leaf', 'mở nhầm lá, việc này là lá ngắn').returncode, 0)
+        self.assertEqual(self.pv('open', 'SHORT', self.P, '--fresh').returncode, 1)
+        self.assertEqual(self.pv('open', 'SHORT', self.P, '--fresh', '--change-leaf', 'mở nhầm lá, việc này là lá ngắn').returncode, 0)
 
     def test_la_thu_khong_qua_cong_that(self):
         env = {k: v for k, v in self.env.items() if k != 'PHIEU_VIEC_THU'}

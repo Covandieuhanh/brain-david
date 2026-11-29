@@ -1091,3 +1091,16 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | bia-clip | cover-clip | ảnh bìa của clip |
 | loi-gon | compact-transcript | lời chép gọn |
 | phu-de-ban | captions-version | phụ đề theo bản |
+| sync-nao | sync-brain | nhật ký đồng bộ bộ não |
+| ai-noi | speakers | ai đang nói (`checks/ai-noi.json`) |
+| video-hoan-chinh-dien-thoai | complete-video-phone | video hoàn chỉnh khung điện thoại |
+| video-goc-truoc-cat-khung | source-video-before-reframe | video gốc trước khi cắt khung |
+| vung | regions | vùng che riêng tư (`vung.json`) |
+| doan | segments | các đoạn (`doan.json`) |
+| luoi | grid | lưới ảnh |
+| tho | raw | bản thô |
+| vao | input | tệp vào |
+| nen | background | nền |
+| bia | cover | ảnh, đoạn bìa |
+| loi | speech | lời (thư mục, tệp lời) |
+| tam | temporary | tệp, thư mục tạm |

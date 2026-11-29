@@ -21,6 +21,7 @@ Lớp máy đọc áp dụng **mọi nơi làm việc** (David 29/11/2026: "ph�
 **Giữ nguyên, không đổi** (ngoại lệ có chủ đích, bộ kiểm không chặn):
 - Tên biến, khoá và giá trị dữ liệu bên trong mã cũ (`buoc`, `tieu_de`, kiểu cảnh `nguoi-mo`): dữ liệu đã lưu dùng chúng. Tệp sinh theo mã cảnh của dự án video cũ (`media/<mã cảnh>.mov`, `checks/motion/<mã cảnh>@<giây>.png`) giữ theo mã. Mã mới đặt tên tiếng Anh.
 - Tên riêng (người, địa danh, kênh, sản phẩm như `van-phong-shop`, bài hát, kinh), mã băm, tên tệp của máy quay (`DJI_0031`).
+- Nội dung bài giảng bán cho khách (`projects/training-package-ai-video-editing/slide/lesson-*`, `form-set/`): ví dụ cây thư mục trong trang là chữ của bài, không phải tên trên máy.
 - Thư mục của ứng dụng ngoài (`~/Documents/ChatGPT`, `Codex`, `Zoom`) và dữ liệu Làng Taiga trên Drive (khoảng 138 nghìn mục của đơn vị khác).
 - Thư mục chứa khoá bot (`~/.claude/channels/so-tay`, `~/.claude/channels/dieu-hanh`; công cụ tự giữ), hồ sơ trình duyệt có đăng nhập (`~/.cache/david-mxh-chrome`), thư mục riêng của Claude và Codex (`~/.claude/projects/…`).
 - Tên repo trên GitHub (`brain-david`, `veltrix`).

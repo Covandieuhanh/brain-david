@@ -14,7 +14,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 const [cmd, arg] = process.argv.slice(2);
 const P = path.resolve((arg || '').replace(/^~/, process.env.HOME));
 const SRC = path.join(P, 'motion/src');
-const F = {scenes: path.join(SRC, 'scenes.js'), caps: path.join(SRC, 'captions.js'), sheet: path.join(P, 'on-screen-text.txt'), base: path.join(P, '.on-screen-text.json'), cho: path.join(P, '.on-screen-text.cho.json')};
+const F = {scenes: path.join(SRC, 'scenes.js'), caps: path.join(SRC, 'captions.js'), sheet: path.join(P, 'on-screen-text.txt'), base: path.join(P, '.on-screen-text.json'), cho: path.join(P, '.on-screen-text.pending.json')};
 if (!['xuat', 'ap'].includes(cmd) || !arg || !fs.existsSync(F.scenes)) {
   console.error('cách dùng: on-screen-text.mjs xuat|ap <dự án> [--render] (dự án có motion/src/scenes.js)');
   process.exit(2);

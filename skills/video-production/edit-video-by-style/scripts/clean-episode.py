@@ -93,7 +93,7 @@ def quet(T):
             continue
         for f in fs:
             p = os.path.join(r, f)
-            if la_du_an(r) and f.startswith('final-video') and f.endswith('.mp4') and 'khong-teaser' not in f:   # vd. video-hoan-chinh-dien-thoai.mp4
+            if la_du_an(r) and f.startswith('final-video') and f.endswith('.mp4') and 'khong-teaser' not in f:   # vd. complete-video-phone.mp4
                 continue
             if os.path.splitext(f)[1].lower() in MEDIA or f.endswith('_tmp'):
                 rac.append(p)

@@ -6,7 +6,7 @@ description: "Khối 12 sân khấu podcast: tên tập, ý đang bàn, sóng â
 
 **Dùng trong:** podcast, highlight từ podcast
 **Đầu vào:** audio.wav, captions.js
-**Đầu ra:** speakers.js, audio-envelope.js, STAGE/TOPICS trong scenes.js → nen.mp4
+**Đầu ra:** speakers.js, audio-envelope.js, STAGE/TOPICS trong scenes.js → background.mp4
 **Tham số hồ sơ:** podcast: *
 **Sửa khối này thì chạy lại:** 17 (render lại nen → podcast-background.py → export-final.py)
 
