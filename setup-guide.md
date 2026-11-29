@@ -124,6 +124,10 @@ zsh ~/Documents/brain-david/automation/other-devices/check-device.sh
 - Thành phẩm lên Drive bằng `ready-to-post.sh send` / `save-to-drive.sh` (tự chép từ phía Windows). Khác Mac: không hỏi được từng tệp đã lên mây chưa và không tự xoá bản trên máy.
 - Máy có card NVIDIA cài CUDA trong WSL thì Whisper chạy nhanh hơn nhiều (script tự dùng). Không có thì chạy bằng CPU: chậm hơn Mac nhưng ra cùng kết quả.
 
+## Thiết bị và AI bất kỳ
+
+Bảng hỗ trợ, cách thử máy sạch và thử một AI: [lá A12](automation/portability/README.md). GitHub tự chạy bài thử máy sạch trên Ubuntu (giống Windows qua WSL2) và macOS mỗi lần đẩy.
+
 ## 4. AI khác hoặc Claude bản web
 
 - Có kết nối GitHub: cấp quyền cho repo `Covandieuhanh/brain-david`, rồi dán câu mở đầu trong `README.md`.

@@ -37,7 +37,7 @@ Không có Đ1 (đây là cách làm của mọi lá). Đ2, Đ3 giữ nguyên th
 - `python3 -I automation/work-ticket/test_work_ticket.py` và `python3 -I skills/video-production/edit-video-by-style/tests/test_lift_frame.py` đạt.
 - Việc vừa làm có `checks/ticket-passed.json` mới hơn mọi bằng chứng, các bước sau khi đạt đã đánh dấu.
 - Video giao qua `ready-to-post.sh send` không bị cổng giao chặn.
-- Thử một AI khác có đi theo phiếu không (không nhắc phiếu trong lời giao): `zsh automation/work-ticket/test-codex.sh <dự án có phiếu> [bước dừng]`; đạt khi phiếu tiến tới bước dừng, không có bước hết hiệu lực.
+- Thử một AI có đi theo phiếu không (không nhắc phiếu trong lời giao): `bash automation/portability/test-ai.sh <claude|codex|gemini>` (lá A12).
 
 ## Lỗi hay gặp
 

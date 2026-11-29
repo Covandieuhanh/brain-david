@@ -13,7 +13,7 @@ description: Chỉ mục tự sinh của bộ não — mỗi file .md một dòn
 - [GEMINI.md](../GEMINI.md) — tầng 2 · Lối vào cho Gemini và Antigravity: trỏ về AGENTS.md, luật phiếu việc. · ←1
 - [README.md](../README.md) — tầng 2 · Trang đầu repo brain-david trên GitHub: bộ não dùng chung của David, cấu trúc, cách dùng. · ←1
 - [process-tree.md](../process-tree.md) — tầng 2 · Cây quy trình của bộ não — việc gì cũng đi từ quy trình gốc, xuống nhánh, tới quy trình lá; bảng tra duy nhất: câu David hay nói, quy trình, điểm duyệt, xong khi. · ←6
-- [setup-guide.md](../setup-guide.md) — tầng 2 · Hướng dẫn cài đặt bộ não lên thiết bị mới / nơi khác từ GitHub: Mac chính, Mac khác và Windows chỉ dựng video (khoá phiên bản, thiết bị tự kiểm tra), lối tắt, bot, lịch, những gì không đưa lên GitHub. · ←10
+- [setup-guide.md](../setup-guide.md) — tầng 2 · Hướng dẫn cài đặt bộ não lên thiết bị mới / nơi khác từ GitHub: Mac chính, Mac khác và Windows chỉ dựng video (khoá phiên bản, thiết bị tự kiểm tra), lối tắt, bot, lịch, những gì không đưa lên GitHub. · ←11
 - [status-report.md](../status-report.md) — tầng 3 · Báo cáo trạng thái: chỉ ghi việc còn mở (đang làm chưa xong, chờ David quyết định, câu hỏi mở), mỗi dòng có ngày và bước tiếp theo; việc xong chuyển sang projects/packaged/. Cập nhật cuối mỗi việc. · ←5
 
 ## agents
@@ -32,6 +32,7 @@ description: Chỉ mục tự sinh của bộ não — mỗi file .md một dòn
 - [automation/notebook-bot/bot-rules/task-reminder.md](../automation/notebook-bot/bot-rules/task-reminder.md) — tầng 2 · Bot Sổ nhớ: cách viết dòng nhắc trong task-reminder.md (một lần, lặp, dời, dừng, kèm việc chưa xong, thẻ máy). · ←1
 - [automation/operations-bot/README.md](../automation/operations-bot/README.md) — tầng 2 · Bot Điều hành trên Telegram: trạm điều khiển các phiên Claude trên Mac (giao việc, nhắn tiếp #N, đóng phiên, duyệt 🔐 ❓ bằng nút bấm, báo cáo, cảnh báo máy); chạy bằng script, không tốn token; cài đặt, cách dùng. · ←2
 - [automation/other-devices/README.md](../automation/other-devices/README.md) — tầng 2 · Thiết bị khác dựng video giống Mac chính (Windows qua WSL2, Mac khác): khoá phiên bản công cụ, cài một lệnh, thiết bị tự kiểm tra so với bản chuẩn của Mac. · ←4
+- [automation/portability/README.md](../automation/portability/README.md) — tầng 2 · Lá A12: brain-david chạy như nhau trên mọi thiết bị (Mac, Windows qua WSL2, Linux) và với mọi AI (Claude, Codex, Gemini, Antigravity, Copilot, Cursor, AI trên web); bộ kiểm độc lập máy và AI, bài thử máy sạch GitHub tự chạy, kịch bản thử AI. · ←2
 - [automation/rename/README.md](../automation/rename/README.md) — tầng 2 · Lá A11: hai lớp ngôn ngữ của bộ não (tên máy đọc tiếng Anh đủ chữ theo từ vựng, văn bản người đọc tiếng Việt có dấu), cách đặt tên mới, quy trình đổi tên an toàn bằng rename.py, chuyển máy cũ, bài học đợt đổi tên 29/11/2026. · ←2
 - [automation/schedule/assignment-prompts/message-digest.md](../automation/schedule/assignment-prompts/message-digest.md) — tầng 2 · Đọc Zalo, Messenger, Telegram của David, tổng hợp việc cần làm và gửi về bot Telegram Sổ nhớ. · ←1
 - [automation/schedule/assignment-prompts/nightly-collect-and-classify.md](../automation/schedule/assignment-prompts/nightly-collect-and-classify.md) — tầng 2 · Gom phần mới ở mọi nguồn của David và phân loại theo ba hướng nghề (skill productize, Việc 1). · ←1
