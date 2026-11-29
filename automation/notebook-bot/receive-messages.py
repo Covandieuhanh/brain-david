@@ -19,7 +19,7 @@ from datetime import datetime, timedelta
 
 SO_TAY = os.path.dirname(os.path.abspath(__file__))
 NAO = os.path.dirname(os.path.dirname(SO_TAY))
-DATA = os.path.expanduser("~/Documents/2-ca-nhan/so-tay")
+DATA = os.path.expanduser("~/Documents/2-personal/notebook-bot")
 TT = os.path.join(DATA, ".status")
 KENH = os.path.expanduser("~/.claude/channels/so-tay")
 HANG = os.path.join(TT, "notebook-queue")
@@ -140,7 +140,7 @@ def nhan(u):
             loi = chay(["bash", os.path.join(SO_TAY, "voice-messages.sh"), noi])
             chu = (f"🎤 {loi}" if loi and not loi.startswith("LOI") else f"[tin thoại chưa nghe được: {noi}]") + (f" · {chu}" if chu else "")
         elif m.get("photo"):
-            chu = f"[ảnh {tai(m['photo'][-1]['file_id'], 'anh.jpg')}]" + (f" {chu}" if chu else "")
+            chu = f"[ảnh {tai(m['photo'][-1]['file_id'], 'image.jpg')}]" + (f" {chu}" if chu else "")
         elif m.get("document"):
             d = m["document"]
             chu = f"[tệp {tai(d['file_id'], d.get('file_name', ''))}]" + (f" {chu}" if chu else "")

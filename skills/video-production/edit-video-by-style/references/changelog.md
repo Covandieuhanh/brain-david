@@ -4,6 +4,15 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 29/11/2026 — Dùng cụm nhấn cam để đặt chuyển động
+- David xác nhận phụ đề đã chọn được trọng tâm. Nối từng cụm nhấn với cảnh đúng mốc và so tác dụng trên bản cuối.
+
+## 29/11/2026 — So giao diện mẫu khi duyệt cảnh
+- Ca DJI 0056: đúng tên mẫu DOAC nhưng hộp đặt lệch và chữ ép xuống dòng. Bổ sung đối chiếu trực tiếp bố cục mẫu và chặn xuống dòng thủ công.
+
+## 29/11/2026 — Duyệt chuyển động theo nội dung
+- Bổ sung bản đồ ý và biên bản phát MP4 liền mạch ở phiếu B6 sau phản hồi về tập DJI 0056.
+
 ## 29/11/2026: phiếu việc, mọi AI đi cùng một quy trình (lá A10)
 
 - David: "dù là ai nào sử dụng bộ não thì mục tiêu cũng phải là chạy được theo toàn bộ quy trình giống nhau". Nguyên nhân gốc (nhật ký phiên Codex 27–28/11, tập DJI 0057): luật chỉ là chữ, AI đọc từng mẩu skill, tự viết script thay lệnh xuất và lệnh chuẩn âm, sửa trên bản dựng cũ thay vì làm từ gốc; công cụ chặn chỉ có `review-scenes.mjs` và chỉ chạy khi render cả video.
@@ -86,7 +95,7 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 - Cách làm (dùng lại được): đọc lời cả buổi theo khối 20 giây, rồi gán mỗi đoạn vào một hướng (`david.md` mục 1: tài chính · trainer con
   người · giải pháp công nghệ AI; buổi này không có tài chính), rồi cắt theo mốc phụ đề đã soát, đệm 0,12 s, fade âm 50 ms, mỗi video là một dự án,
   phụ đề dời theo đoạn cắt (không chép lời lại); `scenes.js` viết mốc theo video gốc, hàm `g()` đổi sang mốc đã cắt.
-  Kết quả ra 3 video: `episode-may-do-giai-phap` 5:31 · `episode-ket-noi-doanh-nhan` 4:19 · `episode-hanh-trinh-david` 2:19.
+  Kết quả ra 3 video: `episode-tailored-solution` 5:31 · `episode-connecting-business-owners` 4:19 · `episode-david-journey` 2:19.
 - Kho bổ sung 5 dạng trong `custom/stitch-line.jsx` (mỗi dạng ghi nguồn): câu then chốt (The Diary Of A CEO trường hợp 1), lời nhắc gửi AI dạng bong bóng
   (Sang Huỳnh #5), khuôn áo và mảnh ghép (vẽ đúng vật — Ali Abdaal trường hợp 13), thẻ tên và vai trò (The Diary Of A CEO trường hợp 10).
 
@@ -156,7 +165,7 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 ## Tái bản 1 — 10/11/2026: bản luật viết lại từ bảng projects/upgrades/restructure-video-1.md
 - Gom bản luật cả bộ video: mỗi luật một nguồn duy nhất, bỏ dấu ngày và câu "thay luật cũ"; luật cũ đã bị thay (hook mặc định, câu chốt tự viết, con số mật độ, nhạc 20/30 LU, chép màu/font từ mẫu, nút phát ở thẻ cuối) bỏ hẳn khỏi bản luật.
-- David trả lời 5 câu: "Đồng ý cả 5", nên: (1) mọi video có điểm nhấn nhưng chỉ vài kiểu hợp nội dung, bỏ "trộn nhiều loại" và ví dụ "khoảng 3 illus + khoảng 4 nhan"; (3) vlog: thẻ tiêu đề chỉ tên chương trình / tên nơi / lời nguyên văn, bỏ "TẬP NÀY CÓ GÌ?" và lời mời tự viết ở kết; (4) analyze-reference-video "Xong khi" 2 là chữ ký nhận diện không đổi; (5) việc thật được chấm bằng một đoạn ngắn từ episode-5-nguyen-tac-tien.
+- David trả lời 5 câu: "Đồng ý cả 5", nên: (1) mọi video có điểm nhấn nhưng chỉ vài kiểu hợp nội dung, bỏ "trộn nhiều loại" và ví dụ "khoảng 3 illus + khoảng 4 nhan"; (3) vlog: thẻ tiêu đề chỉ tên chương trình / tên nơi / lời nguyên văn, bỏ "TẬP NÀY CÓ GÌ?" và lời mời tự viết ở kết; (4) analyze-reference-video "Xong khi" 2 là chữ ký nhận diện không đổi; (5) việc thật được chấm bằng một đoạn ngắn từ episode-five-money-principles.
 - Claude tự phân xử theo ngày / mẫu đã duyệt: hashtag 2–3; bình luận ghim theo kiểu dẫn dắt (bỏ mẫu "Làm thử trong 48 giờ"); không hỏi câu chốt ở lần hỏi đầu.
 
 ## 2026-11-01
@@ -345,8 +354,8 @@ Sau bản đánh giá đối chiếu với kênh lớn (thể loại nói trư�
 - Lý do: video dễ giống nhau và thiếu một khoảnh khắc người xem nhớ; bộ skill mới kiểm kỹ thuật, chưa kiểm cảm nhận.
 - `shared-rules.md` mục 2: **đường cảm xúc và một đỉnh** cho mọi loại video (video dài vẫn không cắt; vlog ghép bỏ đoạn trùng cảm xúc liền nhau; highlight giữ 4 câu).
 - Khối 07: cách viết đường cảm xúc trong `scene-plan.md`; **không hai cảnh cùng kiểu liền nhau**, không con số tối thiểu, ngoại lệ vẽ tiếp `tu_buoc`.
-- Khối 17: **kiểm cảm nhận** (Claude tự làm, xem với góc nhìn mới rồi so đường dự định, lệch thì sửa cảnh), ghi `checks/cam-nhan.md`.
-- `review-scenes.mjs`: thêm P2 "cùng kiểu với cảnh liền trước". Thử trên episode-5-nguyen-tac-tien (4), episode-di-trainer (16), vlog the-view-vung-tau (1); công cụ báo đúng.
+- Khối 17: **kiểm cảm nhận** (Claude tự làm, xem với góc nhìn mới rồi so đường dự định, lệch thì sửa cảnh), ghi `checks/impression-check.md`.
+- `review-scenes.mjs`: thêm P2 "cùng kiểu với cảnh liền trước". Thử trên episode-five-money-principles (4), episode-becoming-a-trainer (16), vlog the-view-vung-tau (1); công cụ báo đúng.
 - Không lấy: tạo ảnh AI, phỏng vấn 8 câu, con số "ít nhất 4 kiểu" (mâu thuẫn với "bố cục tự cân").
 
 ## 2026-11-10 · Thẩm mỹ chỉ giữ chữ ký nhận diện + học Ali Abdaal / Joseph Video Editing (David chốt)
@@ -370,8 +379,8 @@ Sau bản đánh giá đối chiếu với kênh lớn (thể loại nói trư�
 - `normalize-loudness.py` ra −14,8 LUFS khi render_preview tự gọi: bộ chặn đỉnh làm bài nhỏ đi sau khi kéo mức. Nay công cụ đo lại bản ra, bù phần thiếu, xuất lại TỪ BẢN TRƯỚC KHI CHỈNH (không nén AAC chồng), tối đa 3 lượt.
 - Thử trên `episode-thu-tai-ban-video-1/2-full-version`: render-layers.mjs chạy trọn (có end-card), bản cuối từ −17,2 lên −14,2 LUFS, đỉnh −1,5 dBTP, 2 lượt, ngay lần đầu.
 - 2026-11-12 · David góp ý video giao dịch hàng hoá: "nhân vật chiếm rất ít không gian, đây là video chia sẻ thông tin kiến thức… nên đưa nhân vật vào khung và phần còn lại để bảng hiển thị nội dung thông tin và các hình ảnh"; "bạn vẫn chưa chọn được thể loại phù hợp với nội dung". Claude đã giữ khung gốc dù công cụ báo DÀY THÔNG TIN (215 chữ/phút). Claude sửa `layout-design/selection-guide.md` bước 2–3 (video kiến thức có người chiếm dưới khoảng 50 % khung thì dùng khung chủ thể quanh người kèm bảng; công cụ báo dày thì không tự bỏ bảng) và gợi ý trong `diagnosis.py`. Cùng lần: bỏ mọi nền đen mờ sau chữ (thẻ cạnh người, chữ nhấn `nhan`, phụ đề, thanh thời gian, dải tối sau lớp phủ) nên dùng nền sẫm đặc `C.card` / `C.nen`; dấu góc DAVID có ô nền sẫm đặc (David: "chữ trắng trên nền sáng thì đâu có thấy").
-- 2026-11-13 · David xem bản render 2 episode-giao-dich-hang-hoa: "bỏ hiệu ứng zoom ra zoom vào, không thẩm mỹ" nên bỏ zoom ở mọi loại video (export-final.py, emphasis.jsx, vlog-cut-list.py, montage show.jsx, highlight-cut-list.py, cut-highlights.py; tài liệu khối 07, scene-design, layout, shared-rules, cat-highlight). "Ảnh vuông mà khung chữ nhật thừa ra ngoài" nên màn chốt (Cta, action.jsx) có khung chủ thể thì chỉ cắt đúng ô người, cùng tỉ lệ, ô trượt từ chỗ cũ vào giữa.
-- 2026-11-13 · David: "nhiều hình ảnh để mô tả hơn, chỉ lấy tại Việt Nam, liên quan người Việt Nam" nên Claude sửa shared-rules (ảnh thật nhiều hơn, chỉ ảnh Việt Nam, không có thì biểu tượng vẽ); `openverse-image-library.py` tự thêm "Vietnam" vào từ khoá; thêm biểu tượng `thoi` (thỏi kim loại); bỏ zoom chậm trên ảnh (Diagram `kb`). Bỏ cổng 1, cổng 2: làm liên tục tới hết, có góp ý thì render lại toàn bộ; trang xem kết quả `automation/results-viewer.py` (localhost:8765, chỉ đọc Drive deliverables). `cut-highlights.py` tự tạo thư mục `cat/`.
+- 2026-11-13 · David xem bản render 2 episode-commodity-trading: "bỏ hiệu ứng zoom ra zoom vào, không thẩm mỹ" nên bỏ zoom ở mọi loại video (export-final.py, emphasis.jsx, vlog-cut-list.py, montage show.jsx, highlight-cut-list.py, cut-highlights.py; tài liệu khối 07, scene-design, layout, shared-rules, cat-highlight). "Ảnh vuông mà khung chữ nhật thừa ra ngoài" nên màn chốt (Cta, action.jsx) có khung chủ thể thì chỉ cắt đúng ô người, cùng tỉ lệ, ô trượt từ chỗ cũ vào giữa.
+- 2026-11-13 · David: "nhiều hình ảnh để mô tả hơn, chỉ lấy tại Việt Nam, liên quan người Việt Nam" nên Claude sửa shared-rules (ảnh thật nhiều hơn, chỉ ảnh Việt Nam, không có thì biểu tượng vẽ); `openverse-image-library.py` tự thêm "Vietnam" vào từ khoá; thêm biểu tượng `thoi` (thỏi kim loại); bỏ zoom chậm trên ảnh (Diagram `kb`). Bỏ cổng 1, cổng 2: làm liên tục tới hết, có góp ý thì render lại toàn bộ; trang xem kết quả `automation/results-viewer.py` (localhost:8765, chỉ đọc Drive deliverables). `cut-highlights.py` tự tạo thư mục `cuts/`.
 - 2026-11-19 · David: video nào cũng một kiểu thẩm mỹ, bố cục; "mọi lựa chọn đều phải được tự động setup phù hợp với nội dung của tài nguyên nguồn" (duyệt đường A) nên chọn mẫu theo nguồn (nhiều file cùng buổi nói thì nối, mẫu 1 video); selection-guide.md bước 0 và 2b (thẩm mỹ); cổng chặn render trong render-layers.mjs / export-show.mjs (review-scenes: chưa chẩn đoán, chỉ một kiểu thì là P0); diagnosis.py đọc mẫu ghép + tín hiệu so sánh, nhân quả, thẩm mỹ; highlight-cut-list.py ghi style-suggestions.md; mẫu ghép có nền `phong: 'hat'`; sửa review-scenes tính sai độ dài mẫu ghép (chia FPS hai lần).
 - 2026-11-19 · Lỗi đợt marketing: phụ đề lệch tới 14 s nên dùng `check-caption-sync.py` trước render (khối 03, 17) · whisper ảo giác ở quán ồn nên chép theo phân đoạn, bản gốc trước (khối 01) · điểm cắt theo mốc từ cụt chữ nên dùng `break-points.py` (khối 02, 13) · đoán người nói sai khi hai người ngồi xa nên dùng khung cố định + follow (khối 04) · `trim=` trên nguồn dài chậm nên dùng `-ss` từng đoạn (khối 02) · stills.mjs lỗi để lại thư mục tạm nên dùng try/finally, bỏ mốc quá độ dài · bảng thời gian render thật (khối 17).
 - 2026-11-20 · Học kênh MagentX (David duyệt "đồng ý hết"): `bocuc` thêm `right-or-wrong`, `top-bottom`, `circle-box`, `question`, `side-card` `so`; phụ đề dọc ngắn `hl` "^" là từ khoá to; `review-scenes.mjs` báo P1 khi kiểu học mới thiếu dấu hiệu trong Chẩn đoán. Kiểm tra: phần cũ SSIM 1,000 (10/10) cả hai khung.

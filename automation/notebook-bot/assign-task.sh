@@ -6,7 +6,7 @@
 #       bash assign-task.sh --stop <số>                           → đóng phiên đó
 #       bash assign-task.sh --status <số> "<trạng thái>"      → ghi trạng thái (report.sh gọi khi phiên báo xong/hỏi)
 NAO="$HOME/Documents/brain-david"
-DATA="$HOME/Documents/2-ca-nhan/so-tay"
+DATA="$HOME/Documents/2-personal/notebook-bot"
 TT="$DATA/.status"
 SO="$DATA/assigned-tasks.md"
 mkdir -p "$TT"

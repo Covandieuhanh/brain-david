@@ -6,7 +6,7 @@ description: "Danh sách ý tưởng nghề đang cân nhắc (chưa chốt): Co
 
 Tài liệu này lưu các ý tưởng và góp ý về nghề mà David muốn tiếp tục làm cùng Claude. Mỗi ý tưởng gồm: nguồn, nội dung gốc, đối chiếu định hướng, câu hỏi cần chốt, bước nhỏ nhất. Chưa ý tưởng nào là quyết định: khi đã chốt, Claude chuyển ý tưởng vào `knowledge-base/david.md` (hỏi David trước) và đánh dấu ✅ tại đây.
 
-Sổ gốc ghi lời nguyên văn: `~/Documents/2-ca-nhan/so-tay/ideas.md` và `contacts.md` (mục anh Phú Ông), chỉ lưu trên máy.
+Sổ gốc ghi lời nguyên văn: `~/Documents/2-personal/notebook-bot/ideas.md` và `contacts.md` (mục anh Phú Ông), chỉ lưu trên máy.
 
 | # | Ý tưởng | Nguồn | Ngày | Trạng thái |
 |---|---|---|---|---|

@@ -4,7 +4,7 @@
 [ "$1" = "--short" ] && export GON=1
 # Nguồn: tiến trình Claude đang sống (app Claude, terminal, việc giao qua Telegram) + tiến trình con (render, ffmpeg…)
 #        + dữ liệu phiên của app Claude (tên, tóm tắt lượt cuối) + đoạn Claude viết gần nhất trong phiên.
-DATA="$HOME/Documents/2-ca-nhan/so-tay"
+DATA="$HOME/Documents/2-personal/notebook-bot"
 python3 -I - "$DATA" <<'PY'
 import json, glob, os, re, subprocess, sys, time
 

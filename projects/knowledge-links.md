@@ -40,6 +40,6 @@ description: "Dự án liên kết tri thức (14/11): chuyển bộ não thành
 
 ## 4. Còn lại
 
-- [x] Sổ tay riêng `~/Documents/2-ca-nhan/so-tay/` đã được liên kết (David: "nối sổ tay đi", 14/11): `maps.md` chứa mô tả từng sổ, `index-catalog.md` tự sinh, 21 file · gãy 0 · mồ côi 0; bot thêm dòng bản đồ khi tạo nhóm mới; không đưa lên GitHub.
+- [x] Sổ tay riêng `~/Documents/2-personal/notebook-bot/` đã được liên kết (David: "nối sổ tay đi", 14/11): `maps.md` chứa mô tả từng sổ, `index-catalog.md` tự sinh, 21 file · gãy 0 · mồ côi 0; bot thêm dòng bản đồ khi tạo nhóm mới; không đưa lên GitHub.
 - [ ] Câu 4 (luật bot Sổ nhớ) vẫn trả lời sai vì nhiều file cùng nói về bot: tiếp tục theo dõi, không chỉnh mô tả chỉ để "ăn" bài đo.
 - [ ] Đo lại khi kho tăng thêm nhiều; khi đạt khoảng 1.000 ghi chú hoặc tỉ lệ đúng dưới 8/10 thì cân nhắc tìm kiếm theo nghĩa (script chỉ mục theo nghĩa chạy trực tiếp trên file).

@@ -74,7 +74,7 @@ export const Montage = ({start, eyebrow, items, total = Math.max(...items.map((i
               opacity: Math.min(1, p * 1.5) * (1 - leaving),
               transform: `translateX(${(1 - p) * 260 - leaving * 160}px) rotate(${(1 - p) * 4}deg) scale(${0.92 + 0.08 * p})`}}>
               {it.icon ? <Pictogram name={it.icon} w={SAFE_W} h={570} at={at[i]} />   // không ảnh: biểu tượng vẽ dần
-                : <Img src={staticFile(`anh/${it.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover',
+                : <Img src={staticFile(`images/${it.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover',
                 transform: `scale(${1.15 - ease(lf, 0, 90) * 0.1})`}} />}
               <AbsoluteFill style={{background: 'linear-gradient(transparent 55%, rgba(0,0,0,0.55))'}} />
             </div>

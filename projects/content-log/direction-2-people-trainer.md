@@ -6,7 +6,7 @@ description: "Nhật ký nội dung hướng 2 trainer con người (chỉ phát
 
 Luật ghi và khung mục: [README.md](README.md). Lằn ranh hướng này: David không trị liệu / chẩn đoán, không nhắc vai coach, không nói giá trên video.
 
-## 19/11/2026 · episode-marketing-noi-dau-nhu-cau · buổi 1:1 ở quán cà phê với một chị đang vận hành quán
+## 19/11/2026 · episode-marketing-pain-points-and-needs · buổi 1:1 ở quán cà phê với một chị đang vận hành quán
 Bản theo hướng: bản dài YouTube trainer khoảng 38 phút (S1–S3, S5–S6, S10–S16) · Trạng thái: chờ dựng
 Mốc: giây trên `long-source.mp4` của tập (đã bỏ phần số học).
 
@@ -27,7 +27,7 @@ Mốc: giây trên `long-source.mp4` của tập (đã bỏ phần số học).
 | Trả lời mỗi 2 câu hỏi | "Trả lời mỗi 2 câu hỏi, nỗi đau và nhu cầu. Tại sao tao phải đến quán này và đến quán này để làm gì?" | 3067 (51:07) | — | khung cốt lõi | câu chốt bài |
 | Khơi gợi nỗi đau và nhu cầu | "có thêm một cái nữa nó là khơi gợi nỗi đau và nhu cầu" | 3210 (53:30) | — | bài tiếp theo của chuỗi | ví dụ cốc nước – da sạm |
 
-## 19/11/2026 · episode-may-do-giai-phap-ai · tối ngồi ghế đá với một anh đàn anh làm doanh nghiệp
+## 19/11/2026 · episode-tailored-ai-solution · tối ngồi ghế đá với một anh đàn anh làm doanh nghiệp
 Bản theo hướng: clip dọc D 64 s (50:29–51:41), không ra bản dài · Trạng thái: đã dựng 19/11, chờ đăng
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
@@ -40,7 +40,7 @@ Bản theo hướng: clip dọc D 64 s (50:29–51:41), không ra bản dài · 
 | Bán gói coaching qua hội doanh nghiệp khó: người tham gia chủ yếu tìm khách | "nhu cầu lớn nhất của họ… là đa phần của họ nhu cầu Hunter" | 4800–4870 (80:00) | — | bỏ kênh bán đó | bài học kênh bán |
 
 
-## 20/11/2026 · episode-gan-ket-bang-cong-viec · chiều trò chuyện ở văn phòng một anh đàn anh làm giao dịch hàng hoá
+## 20/11/2026 · episode-bonding-through-work · chiều trò chuyện ở văn phòng một anh đàn anh làm giao dịch hàng hoá
 Bản theo hướng: bản dài ngang khoảng 17 phút (S1, S3, S5, S7, S9, S11, S16) + clip A, B, C · Trạng thái: đang dựng
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Bản theo hướng: bản dài ngang khoảng 17 phút (S1, S3, S5, S7, S9, S11
 | (anh đàn anh) phễu: KOL/KOC dẫn khách về, quy trình chuyển đổi; online nhân bản được, offline thì không | "offline thì nó mạnh nhưng nó bị một cái là anh không nhân bản được" | 2052–2449 (34:12) | làm chủ thị trường | — | ý tham khảo |
 
 ## 22/11/2026 · episode-dji0022-2111 · cà phê ở Hà Nội với hai đối tác (một anh điều hành hệ thống bán hàng, một chị trợ lý doanh nghiệp)
-Bản theo hướng: bản ngang 4:19 `episode-ket-noi-doanh-nhan` · Trạng thái: đã dựng 22/11, chờ đăng · Kho 100: ⚠️ chưa thấy ý khớp
+Bản theo hướng: bản ngang 4:19 `episode-connecting-business-owners` · Trạng thái: đã dựng 22/11, chờ đăng · Kho 100: ⚠️ chưa thấy ý khớp
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | Mỗi người là một mảnh ghép, nhận đúng vai thì hay hơn | "Tại vì mỗi người là một mảnh ghép mà" | 378–390 (6:18) | làm hết một mình | — | câu đứng lớp về vai trò |
@@ -70,7 +70,7 @@ Bản theo hướng: bản ngang 4:19 `episode-ket-noi-doanh-nhan` · Trạng th
 | Trước đây kết nối chỉ có tình cảm, không thu nhập; có công nghệ mới thành nghề | "nếu như không có công nghệ thì em không làm điều này được" | 2050–2111 (34:10) | kết nối không tạo ra thu nhập | — | câu chuyện của trainer |
 
 ## 23/11/2026 · episode-dji0028-2311 · chiều cà phê ngoài trời với một anh chủ doanh nghiệp du lịch
-Bản theo hướng: bản ngang 10:57 `episode-dan-doi-bang-quy-trinh` · Trạng thái: đã dựng 24/11 (chế độ tự chạy), chờ đăng · Kho 100: khớp #62
+Bản theo hướng: bản ngang 10:57 `episode-lead-the-team-with-processes` · Trạng thái: đã dựng 24/11 (chế độ tự chạy), chờ đăng · Kho 100: khớp #62
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | Đội chỉ cần hai thứ: kết quả và vấn đề; có kết quả thì đóng thành quy trình, có vấn đề thì bóc tách | "làm thì sẽ có vấn đề hoặc có kết quả" | 670–721 (11:10) | nhân sự làm mà không ra kết quả | buổi riêng chủ doanh nghiệp | khung họp ngày |
@@ -84,7 +84,7 @@ Bản theo hướng: bản ngang 10:57 `episode-dan-doi-bang-quy-trinh` · Trạ
 | Tư duy đi trước, công cụ đi sau | "Tư duy đi trước công cụ đi sau" | 5026 (83:46) | — | — | câu chốt |
 
 ## 22/11/2026 · episode-dji0025-2211 · sáng cà phê ngoài trời với một anh làm quan hệ đối tác
-Bản theo hướng: bản ngang 12:05 `episode-hoc-de-biet-vi-sao-gay` · Trạng thái: đã dựng 25/11 (chế độ tự chạy), chờ đăng · Kho 100: khớp #10
+Bản theo hướng: bản ngang 12:05 `episode-learn-why-things-break` · Trạng thái: đã dựng 25/11 (chế độ tự chạy), chờ đăng · Kho 100: khớp #10
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | Đưa việc của mình ra cho nhiều người góp ý mới thấy điểm khuyết | "phải nhìn thấy điểm khuyết, chứ còn đừng nhìn vào những cái đã làm được" | 1276–1292 (21:16) | làm tốt mà không thấy lỗi | buổi riêng | bài tập xin góp ý |
@@ -96,7 +96,7 @@ Bản theo hướng: bản ngang 12:05 `episode-hoc-de-biet-vi-sao-gay` · Trạ
 | Nghe hay rồi quên; trải nghiệm mới biến thành kiến thức | "bây giờ em biến nó thành kiến thức và tri thức của em rồi" | 4258–4294 (70:58) | học nhiều không thấm | lớp thực hành | câu định vị trainer thực hành |
 
 ## 25/11/2026 · episode-dji0031-2511 · buổi trò chuyện trong văn phòng, hai người
-Bản theo hướng: bản ngang 12:18 `episode-tap-trung-mot-duong` · Trạng thái: đã dựng 25/11 (chế độ tự chạy), chờ đăng · Kho 100: ý #15 (khớp gần)
+Bản theo hướng: bản ngang 12:18 `episode-focus-on-one-path` · Trạng thái: đã dựng 25/11 (chế độ tự chạy), chờ đăng · Kho 100: ý #15 (khớp gần)
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | Người với người gắn kết bằng công việc, không bằng tình cảm (tình cảm lên xuống) | "Người với người quan hệ với nhau bằng công việc" | 141–148 (2:21) | không biết giữ quan hệ bằng gì | trainer | khung "quan hệ" nhánh phụ |

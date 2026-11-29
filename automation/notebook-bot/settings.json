@@ -1,8 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Read(~/Documents/2-ca-nhan/so-tay/**)",
-      "Edit(~/Documents/2-ca-nhan/so-tay/**)",
+      "Read(~/Documents/2-personal/notebook-bot/**)",
+      "Edit(~/Documents/2-personal/notebook-bot/**)",
       "Read(~/.claude/channels/so-tay/inbox/**)",
       "Read(~/.claude/channels/so-tay/access.json)",
       "Read(~/Documents/brain-david/**)",

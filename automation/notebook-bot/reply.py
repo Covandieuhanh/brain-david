@@ -7,7 +7,7 @@ Chỉ gửi cho David (allowFrom của Sổ nhớ). Gửi được thì chạm .
 import json, os, sys, urllib.parse, urllib.request
 
 KENH = os.path.expanduser("~/.claude/channels/so-tay")
-TT = os.path.expanduser("~/Documents/2-ca-nhan/so-tay/.status")
+TT = os.path.expanduser("~/Documents/2-personal/notebook-bot/.status")
 
 
 def main():

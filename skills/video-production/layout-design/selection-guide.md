@@ -41,7 +41,7 @@ Cách làm:
 1. **Thứ tự ưu tiên:** luật bắt buộc (`viewer-needs.md` mục 0) > yêu cầu người dùng > tự chọn. Yêu cầu trái luật bắt buộc thì người dựng không làm và ghi lý do.
 2. **Ảnh mẫu:** người dựng xem ảnh, gọi tên cái khó mà ảnh đó giải (nguyên lý), rồi chọn cách thể hiện gần nhất trong kho; kho không có thì tự vẽ (`ve`)
    và ghi `can-code.md`. Hiệu ứng học từ ảnh mẫu giữ trọn thẩm mỹ của mẫu (màu, font, tỉ lệ, khoảng trống); phần cố định của kênh giữ nguyên (`asset-library/shared-identity.md` mục 0).
-3. **Ảnh chèn:** người dựng chép vào `motion/public/anh/`, dùng qua `photo: '<tên>'` (`diagram anh`, `right-or-wrong`, `top-bottom`, `circle-box`…) đúng lúc lời nói nhắc tới.
+3. **Ảnh chèn:** người dựng chép vào `motion/public/images/`, dùng qua `photo: '<tên>'` (`diagram anh`, `right-or-wrong`, `top-bottom`, `circle-box`…) đúng lúc lời nói nhắc tới.
 4. Người dựng ghi vào Chẩn đoán: `Yêu cầu: <tóm tắt> → làm ở <cảnh> · bỏ <…> vì <…>` (yêu cầu trống thì `Yêu cầu: không`).
 
 ## Bước 1 — Đo (bằng công cụ) và nhìn
@@ -141,7 +141,7 @@ Mỗi cảnh nội dung đã chọn cần một dòng trong mục Chẩn đoán:
 - kenh-lien-he · Lựa chọn: DuongMay:the · Ứng viên khác: hai nút nối · Vì sao chọn: hai kênh độc lập, mỗi kênh xuất hiện đúng khi được nhắc
 ```
 
-`Lựa chọn` là mã thực tế trong phần **Cách thể hiện trong mã** của `checks/soat.md` (ví dụ `nhan:text`, `bocuc:side-card`, `DuongMay:the`). Khi đổi cảnh phải cập nhật lý do và nguồn. Bộ soát đối chiếu mã khi kế hoạch đã ghi lựa chọn cụ thể. Xem bản thử ở tỷ lệ phát hành để xác nhận các lựa chọn có thật trên hình, đúng lời, có một điểm nhìn và không che chủ thể. Chỉ đánh giá lịch sử các tập trước khi người dùng yêu cầu đối chiếu.
+`Lựa chọn` là mã thực tế trong phần **Cách thể hiện trong mã** của `checks/scene-review.md` (ví dụ `nhan:text`, `bocuc:side-card`, `DuongMay:the`). Khi đổi cảnh phải cập nhật lý do và nguồn. Bộ soát đối chiếu mã khi kế hoạch đã ghi lựa chọn cụ thể. Xem bản thử ở tỷ lệ phát hành để xác nhận các lựa chọn có thật trên hình, đúng lời, có một điểm nhìn và không che chủ thể. Chỉ đánh giá lịch sử các tập trước khi người dùng yêu cầu đối chiếu.
 
 Tiếng nhẹ (`props.tieng`: `ting` lúc thẻ / chữ lớn hiện, `tua` lúc nối cảnh) chỉ ở
 chỗ hình thật sự đổi. Người dựng ghi ở Chẩn đoán dòng `Nguồn kho: <cảnh> ← <nguồn, mã ca>; …` và thêm nguồn vào chú thích từng cảnh trong `scenes.js`.

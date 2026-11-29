@@ -64,7 +64,7 @@ if not CHI_VIDEO:   # máy chỉ dựng video không có lịch thứ 6 → đ�
 cfg["remoteControlAtStartup"] = True
 print("Mọi phiên tự bật Remote Control (hiện trong app)")
 # Bộ não công ty (Veltrix, kho private riêng): mọi phiên đọc/ghi được, để tự xếp nội dung công ty sang đó (David 18/11/2026)
-cty = os.path.expanduser("~/Documents/bo-nao-veltrix")
+cty = os.path.expanduser("~/Documents/brain-veltrix")
 if os.path.isdir(cty):
     ad = cfg.setdefault("permissions", {}).setdefault("additionalDirectories", [])
     if cty not in ad: ad.append(cty)

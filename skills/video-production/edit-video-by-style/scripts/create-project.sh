@@ -17,7 +17,7 @@ cp "$SRC" "$P/media/source-video.$EXT"
 [ -n "$REF" ] && cp "$REF" "$P/references/samples.${REF:e}"
 cp -RL "$SKILL/assets/remotion-template" "$P/motion"   # -L: chép BẢN THẬT thư viện hình (src/lib)
 python3 -I "$SKILL/../modules/brand_profile.py" talking-video "$P/motion/src/profile.json" >/dev/null   # hồ sơ tham số cho khung dựng
-mkdir -p "$P/motion/public/anh"
+mkdir -p "$P/motion/public/images"
 # Thông số video gốc (dùng kích thước hiển thị, tính cả xoay)
 read W H FR ROT <<< $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate:stream_side_data=rotation -of default=nw=1:nk=1 "$SRC" | tr '\n' ' ')
 case "${ROT:-0}" in 90|-90|270|-270) T=$W; W=$H; H=$T;; esac

@@ -69,6 +69,6 @@ và chuỗi "sửa thì chạy lại" của từng công thức · giải thích
 - **Liên kết:** `check-links.py` cho kết quả link gãy 0.
 - **Bài kiểm suy luận:** `grade.py --answer-key` cho kết quả công cụ chấm 10/10. Nội dung tư duy không đổi (chỉ gộp đoạn "Học thêm"), nên chưa làm lại bài.
 - **Hình ảnh giữ nguyên:** không đổi dòng code dựng nào (chỉ `.md` + công cụ đo). `check-sample.py` **không chạy được**: 5 dự án mẫu trong `samples.json`
-  không còn trên Mac (đã chuyển lên Drive). Kiểm cảnh dự án cũ `episode-gan-ket-bang-cong-viec`: P0 "chưa chẩn đoán" như dự kiến với
+  không còn trên Mac (đã chuyển lên Drive). Kiểm cảnh dự án cũ `episode-bonding-through-work`: P0 "chưa chẩn đoán" như dự kiến với
   kế hoạch cảnh cũ (công cụ kiểm cảnh không đổi).
 - **Việc thực tế:** chưa làm — chờ David chấm một clip ngắn trọn một ý. Tag `tai-ban-4` được gắn sau khi David chấm đạt.

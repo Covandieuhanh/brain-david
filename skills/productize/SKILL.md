@@ -13,14 +13,14 @@ description: Máy gom và đóng gói của David — mỗi đêm gom phần m�
 
 | Thứ | Ở đâu | GitHub |
 |---|---|---|
-| Kho thô mỗi ngày (script ghi) | `~/Documents/2-ca-nhan/so-tay/data-store/ngay/<ngày>.md` | không |
+| Kho thô mỗi ngày (script ghi) | `~/Documents/2-personal/notebook-bot/data-store/days/<ngày>.md` | không |
 | Nguyên liệu đã phân loại | `…/data-store/raw-materials.md` | không |
 | Sổ nỗi đau (đếm lặp) | `…/data-store/pain-points.md` | không |
 | Bài phễu nháp (sản phẩm) | `…/data-store/funnel-post/<ngày>-<ten>.md` | không |
 | Phiếu tuần (đã ẩn danh) | `projects/packaged/<ngày thứ 6>.md` | có |
 | Bổ sung gói đang chạy | thư mục gói, ví dụ `projects/training-package-ai-video-editing/` | có |
 
-Gọi tắt `KG/` = `~/Documents/2-ca-nhan/so-tay/data-store/`.
+Gọi tắt `KG/` = `~/Documents/2-personal/notebook-bot/data-store/`.
 
 ## Luật cứng
 - **Ẩn danh khi ra khỏi `KG/`:** không tên khách, không người quen, không số điện thoại, số tài khoản, địa chỉ, sức khoẻ. Chỉ chuyện thật; chuyện người khác thì "một học viên", "một người bạn".

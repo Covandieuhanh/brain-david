@@ -9,7 +9,7 @@ try:
     vao = json.load(sys.stdin)
 except Exception:
     vao = {}
-if str(vao.get('cwd', '')).startswith(os.path.expanduser('~/Documents/2-ca-nhan/so-tay')) or os.environ.get('TELEGRAM_STATE_DIR'):
+if str(vao.get('cwd', '')).startswith(os.path.expanduser('~/Documents/2-personal/notebook-bot')) or os.environ.get('TELEGRAM_STATE_DIR'):
     sys.exit(0)   # phiên bot Sổ nhớ: luật riêng, tiết kiệm token
 mo = subprocess.run([sys.executable, '-I', str(PV), 'open-list'], capture_output=True, text=True).stdout.strip().splitlines()[:5]
 chu = (f'LUẬT PHIẾU VIỆC (bắt buộc với mọi AI dùng bộ não David): việc cần đầu ra thì mở phiếu trước khi làm '

@@ -7,7 +7,7 @@ lên Telegram qua bot Điều hành (automation/operations-bot/bot.py, có nút 
 Cài: python3 -I automation/install-hooks.py <repo> (thêm hook này). Thử: DUYET_THU=1 để coi như David vắng."""
 import json, os, random, string, subprocess, sys, time, glob
 
-DATA = os.path.expanduser("~/Documents/2-ca-nhan/so-tay")
+DATA = os.path.expanduser("~/Documents/2-personal/notebook-bot")
 TT = os.path.join(DATA, ".status")
 HANG = os.path.join(TT, "approvals")
 GOC = os.path.dirname(os.path.realpath(__file__))
@@ -181,7 +181,7 @@ def main():
     except Exception:
         ra()
     cwd = v.get("cwd", "")
-    if cwd.rstrip("/").endswith("so-tay"):  # keep-old-name: thư mục sổ nhớ của David giữ tên so-tay
+    if cwd.rstrip("/").endswith("notebook-bot"):
         ra()  # chính bot: không hỏi vòng
     if not os.path.exists(os.path.expanduser("~/.claude/channels/so-tay/.env")):
         ra()

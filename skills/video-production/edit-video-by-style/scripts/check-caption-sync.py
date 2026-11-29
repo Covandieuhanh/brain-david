@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SOÁT PHỤ ĐỀ KHỚP TIẾNG (khối 03 + 17, 19/11/2026) — trước render, đo mỗi dòng phụ đề có hiện đúng lúc người nói nói câu đó không.
   check-caption-sync.py <video|tiếng> <captions.json> [--from GIÂY] [--to GIÂY] [--fix <ra.json>]
-captions.json = [[vào, ra, chữ], …] cùng trục giây với file tiếng. Ghi <captions>.khop.md (bảng lệch) + mã thoát 1 nếu có dòng lệch > 3 s.
+captions.json = [[vào, ra, chữ], …] cùng trục giây với file tiếng. Ghi <captions>.sync-check.md (bảng lệch) + mã thoát 1 nếu có dòng lệch > 3 s.
 --fix: ghi bản mốc mới (giữ nguyên chữ) — chỉ thay dòng lệch > 3 s, còn lại giữ (mốc chép lời cũng sai ±1–2 s, không tốt hơn bản đã soát).
 
 Vì sao: tập "Marketing là nỗi đau và nhu cầu" (18–19/11) — phụ đề đã soát chữ kỹ nhưng lệch tới 14 s ở chỗ lời người kia chen vào mà
@@ -67,7 +67,7 @@ md = [f'# Phụ đề khớp tiếng — {os.path.basename(A.phude)} ({a0:.0f}�
       f'lệch 1,5–3 s: {sum(1 for r in rows if 1.5 < abs(r[3]) <= 3)} (sai số chép lời, nghe lại nếu dồn một chỗ) · **lệch > 3 s: {len(lech)}**', '',
       '| giây phụ đề | giây nghe được | lệch | chữ |', '|---|---|---|---|']
 md += [f'| {a:.2f} | {s:.2f} | {d:+.2f} | {t} |' for _, a, s, d, t in rows if abs(d) > 1.5]
-out = os.path.splitext(A.phude)[0] + '.khop.md'
+out = os.path.splitext(A.phude)[0] + '.sync-check.md'
 open(out, 'w', encoding='utf-8').write('\n'.join(md) + '\n'); print('\n'.join(md[:3])); print(out)
 if A.sua:
     N = [list(x) for x in S]

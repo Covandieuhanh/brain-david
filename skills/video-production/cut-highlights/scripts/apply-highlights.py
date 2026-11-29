@@ -1,5 +1,5 @@
 # Đưa mốc nhảy đoạn + thanh tập gốc vào dự án dựng: apply-highlights.py <dự án highlight $P> <mã phương án> <dự án dựng $E>
-# Đọc $P/cat/<id>-map.json (cut-highlights.py) → ghi $E/motion/src/highlights.js: hiệu ứng tua (transition.jsx) ở mỗi mối nhảy, thanh
+# Đọc $P/cuts/<id>-map.json (cut-highlights.py) → ghi $E/motion/src/highlights.js: hiệu ứng tua (transition.jsx) ở mỗi mối nhảy, thanh
 # thời gian của CẢ tập gốc (timeline.jsx), tiếng "vút tua" (export-final.py). Chạy sau bước làm sạch / create-podcast.sh vì mốc
 # của $E có thể lệch so với clip cắt:
 #   - podcast ($E/checks/source-trim.txt "Cắt thừa: đầu Xs") → trừ X
@@ -8,7 +8,7 @@
 import json, os, re, sys
 
 P, ID, E = (os.path.expanduser(a) for a in sys.argv[1:4])
-m = json.load(open(os.path.join(P, "cat", f"{ID}-map.json")))
+m = json.load(open(os.path.join(P, "cuts", f"{ID}-map.json")))
 tr = os.path.join(E, "checks/source-trim.txt")
 segf = os.path.join(E, "checks/cleanup/segments.json")
 if os.path.exists(segf):

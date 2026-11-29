@@ -97,7 +97,7 @@ case "$CHE_DO" in
     VT=$(ls "$REPO/projects/continuous-learning/" 2>/dev/null | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort | tail -1 | cut -c1-10)
     if [ -n "$VT" ] && [ $(( ( $(date +%s) - $(date -d "$VT" +%s 2>/dev/null || date -j -f %Y-%m-%d "$VT" +%s) ) / 86400 )) -gt 7 ]; then echo "⚠ Vòng tuần gần nhất $VT, đã quá 7 ngày: chạy bash automation/continuous-learning/weekly-cycle.sh"; fi
     # Sổ tay riêng (chỉ trên máy, không lên GitHub): kiểm + sinh chỉ mục, không chặn đẩy.
-    [ -d "$HOME/Documents/2-ca-nhan/so-tay" ] && { python3 -I "$REPO/automation/links/check-links.py" --root "$HOME/Documents/2-ca-nhan/so-tay" || true; }
+    [ -d "$HOME/Documents/2-personal/notebook-bot" ] && { python3 -I "$REPO/automation/links/check-links.py" --root "$HOME/Documents/2-personal/notebook-bot" || true; }
     gc add -A
     day gc brain-david "Cập nhật bộ não"
     rm -f "$XUNG_DOT" ;;

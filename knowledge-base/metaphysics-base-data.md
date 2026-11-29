@@ -19,7 +19,7 @@ description: "Từ trường số (david.md mục 7: nội dung theo hướng tr
 
 ## 9. Dữ liệu nền huyền học (thông tin nền, tách khỏi nghề)
 
-- **Bản chuẩn:** `~/Documents/2-ca-nhan/ho-so-huyen-hoc-ban-gop-2026-11-07.pdf`. Hai file .md cũ (ghi "chữa lành thông qua luận sim số" và "hiện sống TP.HCM") đã lỗi thời: **không dùng**.
+- **Bản chuẩn:** `~/Documents/2-personal/ho-so-huyen-hoc-ban-gop-2026-11-07.pdf`. Hai file .md cũ (ghi "chữa lành thông qua luận sim số" và "hiện sống TP.HCM") đã lỗi thời: **không dùng**.
 - **Bát tự:** Ất Hợi · Giáp Thân · Kỷ Hợi · Giáp Tý; nhật chủ Kỷ Thổ; mệnh nạp âm Sơn đầu hoả; đại vận hiện tại Tân Tỵ (11/2024–11/2034).
 - **Tử vi:** Âm nam, Thuỷ nhị cục; Mệnh Ất Dậu vô chính diệu, Thân cư Mệnh; Thiên Di (Mão) Thái Dương–Thiên Lương; Quan Lộc (Sửu) Thiên Đồng–Cự Môn.
 - **Thần số:** đường đời 11/2 · sứ mệnh 6 · linh hồn 4 · nhân cách 11 · ngày sinh 5 · thái độ 5.

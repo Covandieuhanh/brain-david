@@ -16,7 +16,7 @@ Drive `covandieuhanh@gmail.com` › `Drive của tôi`. Mac chỉ lưu dữ li�
 | `deliverables/_session-<buổi>/` | Kết quả chung của một buổi tách theo hướng: `read-first.md` (hướng nào ra sản phẩm gì, ở đâu), phân hướng, bản chép lời cả buổi, nhật ký ba hướng, lỗi kỹ năng — nội bộ, không đăng |
 | `mac-backup/video/<tập>/` | Toàn bộ dự án dựng: `1-source/` (tệp gốc), final-video (mọi bản, đạt hay không), kịch bản, phụ đề, kế hoạch cắt, `publishing/`. File tạm (check, davinci, public, node_modules) đã bỏ: dựng lại được từ tệp gốc + kịch bản |
 | `mac-backup/downloads/` | File tải về chưa thuộc tập nào |
-| `mac-backup/documents/` | `1-nghe-nghiep`, `2-ca-nhan`, `9-luu-tru` (gồm sổ sắp xếp file 07/11), `Obsidian` |
+| `mac-backup/documents/` | `1-career`, `2-personal`, `9-archive` (gồm sổ sắp xếp file 07/11), `Obsidian` |
 | `mac-backup/brain/` | `brain-david` (repo bộ não, cả `.git`) + `bo-nho-claude-tam/` (ghi nhớ Claude theo từng thư mục dự án). Bản gốc bộ não vẫn là GitHub |
 
 Từ 11/11 chỉ đồng bộ bộ não, video gốc, thành phẩm video. `mac-backup/downloads` và `Documents` là đợt chuyển một lần ngày 11/11, không cập nhật tiếp. Không tải lên: mật khẩu, lịch sử chat chưa xử lý, bộ nhớ đệm, dữ liệu app, dữ liệu cá nhân.
@@ -39,10 +39,10 @@ Trạng thái chi tiết, lịch đăng: sổ [content-catalog.md](content-catal
 
 | Loại | Tập |
 |---|---|
-| ✅ **Đạt, David đã duyệt** | `episode-di-trainer` (bản dài + 3 clip) · `episode-muc-tieu-su-menh` (bản dài + clip) · `episode-di-bo-hang-ngay` (bản 4) · `vlog/the-view-vung-tau` (bản 2) · `episode-img-2888` · `episode-su-tap-trung-video-ngan-da-khien-chung-t` (highlight) · `self-filmed-video/img3196`, `img3199` · `vlog/nhan-xe-vf3`, `vlog/mieu ba cam` (Facebook cá nhân) |
-| ⏳ **Dựng xong, chờ David xem/duyệt** | `episode-may-do-giai-phap-ai` (bản dài H3 + 4 clip; **mất tệp gốc DJI_0030** khi dọn Mac 20/11, xem phía dưới) · `episode-giao-dich-hang-hoa` (bản dài + clip A; tệp gốc chưa có trên Drive, đang ở Thùng rác Mac) · `episode-marketing-noi-dau-nhu-cau` (highlight ngang + dọc, bản hướng 3, 3 clip dọc) · `episode-ban-ca-ngay` · `episode-cuoc-goi-hop-tac` (dừng 11/11, tệp gốc ở `source-footage/`) · `episode-thoi-quen-nho` (cổng 2) · `episode-thi-lai-dai-hoc` · `episode-cuoc-song-giau-co` · `episode-dung-mua-nhung-thu-ma-ban-thich` (3 video cũ làm lại + clip) · `episode-vong-dong-xu` (bản riêng) |
-| ⛔ **Không đạt / không đăng, giữ làm tư liệu** | `episode-5-nguyen-tac-tien` (bản thử phỏng vấn, 2/10, lằn ranh tiền bạc) · `episode-zoom-trainer` (họp riêng, chỉ giữ biên bản + tiếng gốc) · `episode-spa-thuy-moc-huong` (lằn ranh) · `edit-cong-viec-dien-thoai-chuan-skill` (bản Codex 10/11 của cuộc gọi hợp tác, chưa qua lọc) |
-| 🧪 **Bản thử skill** | `episode-thu-hl-moi` · `episode-thu-hl-nguon` · `episode-thu-pod-moi` · `episode-thu-skill` · `episode-thu-tai-ban-video-1` · `vlog/thu-vlog-moi` · `_thu-nguon` · `episode-mau-1` · `episode-goi-video-2026-11-10` · `mau-skill-video-2026-11-04` (ảnh mẫu chuẩn) |
+| ✅ **Đạt, David đã duyệt** | `episode-becoming-a-trainer` (bản dài + 3 clip) · `episode-goals-and-mission` (bản dài + clip) · `episode-daily-walking` (bản 4) · `vlog/the-view-vung-tau` (bản 2) · `episode-img-2888` · `episode-su-tap-trung-video-ngan-da-khien-chung-t` (highlight) · `self-filmed-video/img3196`, `img3199` · `vlog/nhan-xe-vf3`, `vlog/mieu ba cam` (Facebook cá nhân) |
+| ⏳ **Dựng xong, chờ David xem/duyệt** | `episode-tailored-ai-solution` (bản dài H3 + 4 clip; **mất tệp gốc DJI_0030** khi dọn Mac 20/11, xem phía dưới) · `episode-commodity-trading` (bản dài + clip A; tệp gốc chưa có trên Drive, đang ở Thùng rác Mac) · `episode-marketing-pain-points-and-needs` (highlight ngang + dọc, bản hướng 3, 3 clip dọc) · `episode-busy-all-day` · `episode-partnership-call` (dừng 11/11, tệp gốc ở `source-footage/`) · `episode-small-habits` (cổng 2) · `episode-retaking-university-exam` · `episode-wealthy-life` · `episode-dung-mua-nhung-thu-ma-ban-thich` (3 video cũ làm lại + clip) · `episode-coin-cycle` (bản riêng) |
+| ⛔ **Không đạt / không đăng, giữ làm tư liệu** | `episode-five-money-principles` (bản thử phỏng vấn, 2/10, lằn ranh tiền bạc) · `episode-zoom-trainer` (họp riêng, chỉ giữ biên bản + tiếng gốc) · `episode-spa-thuy-moc-huong` (lằn ranh) · `edit-cong-viec-dien-thoai-chuan-skill` (bản Codex 10/11 của cuộc gọi hợp tác, chưa qua lọc) |
+| 🧪 **Bản thử skill** | `episode-thu-hl-moi` · `episode-thu-hl-nguon` · `episode-thu-pod-moi` · `episode-thu-skill` · `episode-thu-tai-ban-video-1` · `vlog/thu-vlog-moi` · `_thu-nguon` · `episode-samples-1` · `episode-goi-video-2026-11-10` · `mau-skill-video-2026-11-04` (ảnh mẫu chuẩn) |
 | 🎞 **Tư liệu gốc chưa dựng** | `vlog/_cho-xac-nhan` · `vlog/Vlog Nui ong Ket` · `vlog/Vlog phuc long Biên hoà` · `vlog/vlog tham quan singapore` · `vlog/Photos-1-001*` · `vlog/vlog sinh nhat Hue.zip` · `episode-nang-luc` (ghi âm "Phương pháp tìm năng lực" + thumbnail) · Downloads: `Photos-1-001`, `Vlog tham quan ba den tay ninh`, video kênh cũ "Sự tập trung", "Đừng mua những thứ mà bạn thích" |
 | 📚 **Kho tài liệu** | `_luu-tu-repo` (kho 100 video PDF, tài liệu claude.ai cũ) |
 
@@ -50,7 +50,7 @@ Trạng thái chi tiết, lịch đăng: sổ [content-catalog.md](content-catal
 
 | Tập | Tệp gốc trên Drive | Trên Mac |
 |---|---|---|
-| Cuộc gọi hợp tác (dji_mimo_20261110, 12:46) | `source-footage/episode-cuoc-goi-hop-tac/` | `~/Downloads/dji_mimo_20261110_…MP4`, chờ David chốt phiếu lọc |
+| Cuộc gọi hợp tác (dji_mimo_20261110, 12:46) | `source-footage/episode-partnership-call/` | `~/Downloads/dji_mimo_20261110_…MP4`, chờ David chốt phiếu lọc |
 
 ## Máy Windows (từ 25/11/2026)
 
@@ -75,9 +75,9 @@ Kiểm trước khi dọn: `localhost:8765/mac` hoặc `python3 automation/check
 - **20/11/2026:** đưa 5 tập (may đo giải pháp AI, giao dịch hàng hoá, bận cả ngày, cuộc gọi hợp tác, marketing) lên `mac-backup/video/` bằng `save-to-drive.sh`, xoá ba thư mục thử (`episode-thu-tai-ban-3`, `thu-doi-goc`, `thu-tu-chon`). Dung lượng trống của Mac tăng từ 2 GB lên 52 GB.
   Sự cố: lệnh `find … -delete` (chạy trước `save-to-drive.sh`) xoá luôn `1-source/` của hai tập nên **mất tệp gốc DJI_0030** (tập may đo giải pháp AI, không còn bản nào trên Mac, có thể còn trên máy quay / app DJI Mimo); tệp gốc giao dịch hàng hoá (`dji_mimo_20261111_204848…`) còn trong Thùng rác. Luật mới ở `skills/working-standards.md` mục 4.
 - **25/11/2026 (máy Windows):** chuyển các dự án trong `~/Movies` sang `D:\video-david\wsl-tap`, so khớp từng file rồi mới tạo đường dẫn tắt.
-  Đưa lên `deliverables/` ba bản của buổi 21/11 (`episode-may-do-giai-phap` hướng 3, `episode-ket-noi-doanh-nhan` hướng 2, `episode-hanh-trinh-david` nhân hiệu),
-  rồi xoá tệp gốc DJI_0022 trong `source-footage/` (vào thùng rác Drive). Phần dung lượng nhỏ của `episode-dji0022-2111`, `episode-tham-quan-doi-cong-nghe`,
-  `episode-may-do-giai-phap`, `episode-ket-noi-doanh-nhan`, `episode-hanh-trinh-david`, `episode-thu-tham-my`, `ready-to-post` được đưa lên `mac-backup/video/`
+  Đưa lên `deliverables/` ba bản của buổi 21/11 (`episode-tailored-solution` hướng 3, `episode-connecting-business-owners` hướng 2, `episode-david-journey` nhân hiệu),
+  rồi xoá tệp gốc DJI_0022 trong `source-footage/` (vào thùng rác Drive). Phần dung lượng nhỏ của `episode-dji0022-2111`, `episode-technology-team-visit`,
+  `episode-tailored-solution`, `episode-connecting-business-owners`, `episode-david-journey`, `episode-thu-tham-my`, `ready-to-post` được đưa lên `mac-backup/video/`
   (file dưới 50 MB; Drive còn ít dung lượng nên bản video trung gian dung lượng lớn chỉ lưu ở ổ D).
   Sự cố: cùng ngày Claude xoá nhầm vĩnh viễn tệp gốc buổi 22–23/11 trên máy (DJI_0025, 0026, 0028, 0029 và bản làm sạch), xem mục "Khi nào xoá video gốc".
 

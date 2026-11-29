@@ -30,9 +30,9 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 
 ## Bộ não và GitHub
 
-- [Quy ước đặt tên](knowledge-base-naming-convention.md) — tên đi từ thuật ngữ kinh doanh tiếng Anh chuẩn, dịch đúng nghĩa sang tiếng Việt không dấu, tra bảng thuật ngữ (14/11)
+- [Quy ước đặt tên](knowledge-base-naming-convention.md) — hai lớp ngôn ngữ ở mọi nơi: tên máy đọc tiếng Anh đủ chữ theo từ vựng, chữ bên trong tiếng Việt có dấu
 - [Liên kết tri thức](knowledge-base-knowledge-links.md) — bộ não là mạng lưới file nối nhau: mô tả đầu file, chỉ mục tự sinh, maps/, knowledge/, công cụ kiểm tra liên kết; không dùng app Obsidian (14/11)
-- [Bộ não công ty riêng](knowledge-base-company-brain.md) — việc của Veltrix làm ở ~/Documents/bo-nao-veltrix (kho riêng tư veltrix), không ghi vào bộ não cá nhân; Văn Phòng Shop đã chuyển vào đó (18/11)
+- [Bộ não công ty riêng](knowledge-base-company-brain.md) — việc của Veltrix làm ở ~/Documents/brain-veltrix (kho riêng tư veltrix), không ghi vào bộ não cá nhân; Văn Phòng Shop đã chuyển vào đó (18/11)
 - [GitHub là bản gốc bộ não](knowledge-base-github-source-of-truth.md) — bắt buộc đẩy ngay; "cập nhật não" nghĩa là chạy sync.sh --push; một repo công khai brain-david giữ toàn bộ, kể cả bot và lịch của Mac chính (07/11, 29/11)
 - [Nhiều máy dựng video](knowledge-base-multiple-devices.md) — Mac và Windows (WSL2) cùng dùng một bộ não, máy nào cũng đẩy được, máy khác chỉ làm video; khoá phiên bản, check-device.sh so với Mac (20/11)
 - [Hồ sơ David và bộ lọc nội dung](knowledge-base-profile-and-filter.md) — ba hướng nghề (13/11), trainer hai lĩnh vực và đội đối tác công nghệ (17/11), hệ 135 và từ trường số thuộc hướng trainer (20/11), mô hình kinh doanh, khối 00 phân hướng và bán được gì, channel.json, sổ danh mục
@@ -63,5 +63,5 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 
 ## Chỉ máy Mac chính (file không lên GitHub)
 
-- [Bố cục thư mục máy này](device-bo-cuc-thu-muc.md) — brain-david (lối tắt David.Claude), 1-nghe-nghiep, 2-ca-nhan; hợp đồng và giấy tờ ở 2-ca-nhan/legal (15/11); Mac chỉ giữ việc đang làm; dọn 07/11 bỏ App notion (07/11, 11/11; gộp 14/11)
+- [Bố cục thư mục máy này](device-bo-cuc-thu-muc.md) — brain-david (lối tắt David.Claude), 1-career, 2-personal; hợp đồng và giấy tờ ở 2-personal/legal (15/11); Mac chỉ giữ việc đang làm; dọn 07/11 bỏ App notion (07/11, 11/11; gộp 14/11)
 - [Xoá phiên app Claude](device-xoa-phien-app-claude.md) — thoát app, chuyển local_*.json đi sao lưu, ghi deleted_<id>, mở lại app (20/11)

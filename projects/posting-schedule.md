@@ -6,7 +6,7 @@ description: "Hệ thống lịch đăng bài Facebook cá nhân: 4 bài viết 
 
 Hồ sơ hình ảnh (định vị, 4 trụ, 5 kiểu bài nền, luật ảnh): [personal-facebook-image.md](personal-facebook-image.md) · khung lịch: `channel.json` → `lich.facebook_ca_nhan`.
 **Trang đăng bài: http://localhost:8765/post** (cùng máy chủ với trang Kết quả video `automation/results-viewer.py`; tự bật khi mở máy bằng launchd `com.david.results-viewer`, cài đặt bằng `bash automation/install-viewer-page.sh`): mỗi bài là một thẻ có giờ đăng, chữ đăng + nút **Chép bài**, ảnh hoặc video + nút **Tải**, nút **Đã đăng** (ghi `.posted` trong thư mục ngày).
-**Bài và ảnh** (sản phẩm, không đưa lên GitHub): `~/Documents/1-nghe-nghiep/bai-dang/` — mỗi ngày đăng là một thư mục `YYYY-MM-DD/` (`bai.md`, `anh.png`, `.posted` khi đã đăng: trang sẽ ẩn bài đó), video sẵn ở `ready-video/<tên>/`, kho ở `kho-bai-nen/`, bản tóm tắt tuần `tuan-YYYY-MM-DD.md`.
+**Bài và ảnh** (sản phẩm, không đưa lên GitHub): `~/Documents/1-career/posts/` — mỗi ngày đăng là một thư mục `YYYY-MM-DD/` (`post.md`, `image.png`, `.posted` khi đã đăng: trang sẽ ẩn bài đó), video sẵn ở `ready-video/<tên>/`, kho ở `base-post-bank/`, bản tóm tắt tuần `tuan-YYYY-MM-DD.md`.
 
 ## Mục tiêu
 Không tuần nào trống: **4 bài viết kèm ảnh/tuần** (Chủ nhật · T3 · T5 · T6, 20:00 giờ Việt Nam), luôn có sẵn **30 ngày** phía trước. Video không chiếm ô trong lịch: video nằm ở mục **Video sẵn** cuối trang, David đăng thêm khi muốn. Chỉ số đo: số tuần đủ bài, số người kể câu chuyện của họ (bình luận, tin nhắn).
@@ -21,8 +21,8 @@ Không tuần nào trống: **4 bài viết kèm ảnh/tuần** (Chủ nhật ·
 | Đóng gói tuần | skill `productize` | đếm người bình luận kể chuyện, nhắn tin riêng; ghi lại câu chuyện nào thu hút được người kể |
 
 **Chọn bài cho từng ô:**
-- **Video:** không chiếm ô. Video David đã duyệt mà chưa đăng lên Facebook cá nhân được đặt ở `post/ready-video/<tên>/bai.md` (chữ nguyên văn lời David, luật 3; dòng `Tệp:` trỏ tới video), hiển thị ở mục Video sẵn cuối trang; sau khi đăng và bấm Đã đăng thì video được ẩn.
-- **Mọi ô (Chủ nhật, thứ 3, thứ 5, thứ 6) là bài viết kèm ảnh:** Claude soạn mới từ lời David trong tuần qua (`~/Documents/2-ca-nhan/so-tay/data-store/`, sổ nhớ) đúng trụ của ngày; nếu chưa đủ dữ liệu đầu vào thì dùng bài nền từ kho.
+- **Video:** không chiếm ô. Video David đã duyệt mà chưa đăng lên Facebook cá nhân được đặt ở `post/ready-video/<tên>/post.md` (chữ nguyên văn lời David, luật 3; dòng `Tệp:` trỏ tới video), hiển thị ở mục Video sẵn cuối trang; sau khi đăng và bấm Đã đăng thì video được ẩn.
+- **Mọi ô (Chủ nhật, thứ 3, thứ 5, thứ 6) là bài viết kèm ảnh:** Claude soạn mới từ lời David trong tuần qua (`~/Documents/2-personal/notebook-bot/data-store/`, sổ nhớ) đúng trụ của ngày; nếu chưa đủ dữ liệu đầu vào thì dùng bài nền từ kho.
 - **Kho bài nền:** luôn có **8 bài đã soạn**, đủ 5 kiểu (hồ sơ mục 4); lấy ra bao nhiêu bài thì soạn bổ sung bấy nhiêu bài. Bài nền đã dùng được chuyển sang thư mục ngày đăng.
 - **Ảnh:** theo hồ sơ mục 5 (ưu tiên ảnh của David, dùng ChatGPT trên Chrome khi không có ảnh nào).
 
@@ -32,7 +32,7 @@ Không tuần nào trống: **4 bài viết kèm ảnh/tuần** (Chủ nhật ·
   - **Trùng hoàn toàn** (cùng video, hoặc cùng câu chuyện / cảnh mở bài): với bài video thì ghi `.posted` nội dung "David tự đăng <ngày>"; với bài viết thì không trả về kho cũ được, nên Claude bỏ thư mục ngày đó và lấy bài khác cùng trụ từ kho vào thay (kho được soạn bổ sung).
   - **Trùng ý** (cùng nỗi đau, khác cách kể): viết lại theo góc nhìn khác, hoặc dời lịch cách bài David đã đăng ít nhất 2 tuần.
   - **Không trùng:** giữ nguyên.
-- Ghi kết quả vào `post/loc-trung.md` (lần lọc, bài David đã đăng: ngày · tóm tắt một dòng · trùng với bài nào · đã xử lý gì) và vào dòng `Lọc:` đầu `bai.md` của bài liên quan; trang đăng bài hiển thị nhãn lọc. Bài David tự đăng được ghi vào Sổ lịch (nguồn "David tự đăng") và là dữ liệu đầu vào cho bài sau.
+- Ghi kết quả vào `posts/duplicate-check.md` (lần lọc, bài David đã đăng: ngày · tóm tắt một dòng · trùng với bài nào · đã xử lý gì) và vào dòng `Lọc:` đầu `post.md` của bài liên quan; trang đăng bài hiển thị nhãn lọc. Bài David tự đăng được ghi vào Sổ lịch (nguồn "David tự đăng") và là dữ liệu đầu vào cho bài sau.
 - Giới hạn: chỉ so sánh bằng chữ trong bài và nội dung chính của video, không so sánh từng khung hình.
 
 ## Sổ lịch

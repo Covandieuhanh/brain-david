@@ -28,7 +28,7 @@ caption và bình luận ghim. Video ngang và video dọc dài giữ thanh th�
 
 ## Gộp từ `video-shared-identity` (15/11/2026, vòng tự học hằng tuần: giảm số ghi nhớ xuống 40)
 
-Ngày 13/11/2026, ở clip A "Quy chuẩn, hợp pháp" (episode-giao-dich-hang-hoa), David nhận xét: "không thích phần chữ mô tả bị dính vào mặt của nhân vật và lại còn có nền đen mờ, rất mất thẩm mỹ, chuyển hẳn sang kiểu khác".
+Ngày 13/11/2026, ở clip A "Quy chuẩn, hợp pháp" (episode-commodity-trading), David nhận xét: "không thích phần chữ mô tả bị dính vào mặt của nhân vật và lại còn có nền đen mờ, rất mất thẩm mỹ, chuyển hẳn sang kiểu khác".
 
 **Why:** kiểu chữ to cũ (`pow`) căn đáy trên dải phụ đề nên hai dòng chữ cỡ 150 chạm tới cằm, kèm dải tối mờ (Scrim) phủ nửa khung hình.
 

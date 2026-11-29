@@ -17,7 +17,7 @@ import glob, json, os, re, subprocess, sys, time, unicodedata, urllib.parse, url
 
 NAO = os.path.expanduser("~/Documents/brain-david")
 SO_TAY = os.path.join(NAO, "automation", "notebook-bot")
-DATA = os.path.expanduser("~/Documents/2-ca-nhan/so-tay")
+DATA = os.path.expanduser("~/Documents/2-personal/notebook-bot")
 TT = os.path.join(DATA, ".status")
 DUYET = os.path.join(TT, "approvals")
 KENH = os.path.expanduser("~/.claude/channels/dieu-hanh")

@@ -6,14 +6,14 @@ description: "Nhật ký nội dung hướng 1 tài chính (giao dịch hàng ho
 
 Luật ghi và khung mục: [README.md](README.md). Lằn ranh hướng này: David không cam kết lợi nhuận, không gọi lệnh, luôn nói rủi ro.
 
-## 19/11/2026 · episode-may-do-giai-phap-ai · tối ngồi ghế đá với một anh đàn anh làm doanh nghiệp
+## 19/11/2026 · episode-tailored-ai-solution · tối ngồi ghế đá với một anh đàn anh làm doanh nghiệp
 Bản theo hướng: không ra bản — phần cho vay, cầm đồ là việc của anh đối diện, chạm lằn ranh; David chốt không làm video tài chính · Trạng thái: chỉ ghi ý
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | Hành trình hiểu tài chính: từ chứng khoán, forex thời Covid tới hiểu tài chính là dòng tiền, lãi suất | "mãi về sau mình mới hiểu à tài chính là dòng tiền, lãi suất" | 3720–3790 (62:00) | không biết bắt đầu học tài chính từ đâu | nội dung hành trình kênh David Trần Official | câu chuyện mở một video hành trình |
 
 
-## 20/11/2026 · episode-gan-ket-bang-cong-viec · chiều ở văn phòng một anh đàn anh làm giao dịch hàng hoá
+## 20/11/2026 · episode-bonding-through-work · chiều ở văn phòng một anh đàn anh làm giao dịch hàng hoá
 Bản theo hướng: không ra bản — lời chủ yếu của anh đàn anh, nêu tên đơn vị, câu "99%" chạm cam kết lợi nhuận
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
@@ -23,14 +23,14 @@ Bản theo hướng: không ra bản — lời chủ yếu của anh đàn anh, 
 | Sản phẩm hàng hoá hợp pháp, tiềm năng nhất thời điểm này (David) | "sản phẩm hàng hóa là sản phẩm rất hợp, hợp lý, hợp pháp" | 1818–1830 (30:18) | — | hợp tác môi giới | hành trình David |
 
 ## 23/11/2026 · episode-dji0028-2311 · chiều cà phê ngoài trời với một anh chủ doanh nghiệp du lịch
-Bản theo hướng: không ra bản — chỉ khoảng 30 giây nói dòng tiền doanh nghiệp, đã ghép làm chương cuối `episode-dan-doi-bang-quy-trinh` · Trạng thái: chỉ ghi ý
+Bản theo hướng: không ra bản — chỉ khoảng 30 giây nói dòng tiền doanh nghiệp, đã ghép làm chương cuối `episode-lead-the-team-with-processes` · Trạng thái: chỉ ghi ý
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | Có lên có xuống: lên biết đủ, xuống biết cắt lỗ, đừng cố giữ lệnh lỗ để giữ thể diện | "Còn khi mình xuống mình có biết cắt lỗ không" | 5036–5082 (83:56) | cố giữ lệnh lỗ | — | câu mở bài kỷ luật cắt lỗ |
 | Tài chính chỉ là nhập xuất tồn: nhập là doanh thu, xuất là chi phí, tồn là lãi; giữ phần đang tạo ra tiền | "Tài chính nó chỉ có nhập xuất tồn hết" | 5340–5370 (89:00) | báo cáo khó hiểu, không thấy dòng tiền | — | giải thích dễ hiểu cho chủ doanh nghiệp |
 
 ## 25/11/2026 · episode-dji0031-2511 · buổi trò chuyện trong văn phòng với một anh làm hàng hóa (hai người, một người thứ ba xuất hiện trong khung hình)
-Bản theo hướng: bản ngang 4:48 `episode-hang-hoa-thi-truong-moi` · Trạng thái: đã dựng 25/11 (chế độ tự chạy), chờ đăng. Phần lớn lời hàng hóa là của người đối diện, lời David chỉ ở 1815–1831 s.
+Bản theo hướng: bản ngang 4:48 `episode-commodities-new-market` · Trạng thái: đã dựng 25/11 (chế độ tự chạy), chờ đăng. Phần lớn lời hàng hóa là của người đối diện, lời David chỉ ở 1815–1831 s.
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | Thị trường Việt Nam đã trải qua nhiều chu kỳ (chứng khoán, bất động sản, hàng hóa); người đi đầu thường thắng | "Ví dụ chu kỳ chứng khoán" | 353–361 (5:53) | không biết nên vào thị trường nào, lúc nào | hợp tác môi giới | câu mở nói chuyện thị trường |

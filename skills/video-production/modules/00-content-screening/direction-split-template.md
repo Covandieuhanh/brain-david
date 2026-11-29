@@ -5,7 +5,7 @@ description: "Mẫu direction-split.md của một tập: chia đoạn theo ý, 
 # Mẫu `direction-split.md` (khối 00 mục 0b)
 
 Claude chép khung dưới vào `<thư mục tập>/direction-split.md`. Phiên dựng sau đọc file này và bản lời là cắt được, không cần hỏi lại.
-Mẫu đã làm: `~/Movies/episode-marketing-noi-dau-nhu-cau/direction-split.md` (chỉ có ở máy tính của David).
+Mẫu đã làm: `~/Movies/episode-marketing-pain-points-and-needs/direction-split.md` (chỉ có ở máy tính của David).
 
 ```markdown
 # Phân hướng — <tên tập>

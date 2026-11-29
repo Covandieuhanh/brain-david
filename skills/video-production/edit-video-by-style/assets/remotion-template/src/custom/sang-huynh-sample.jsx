@@ -48,7 +48,7 @@ const Goc = ({start, tu, style}) => <OffthreadVideo src={staticFile('source.mp4'
   style={{width: '100%', height: '100%', objectFit: 'cover', ...style}} />;
 const Hinh = ({nguon, start}) => {
   if (!nguon) return null;
-  if (nguon.photo) return <Img src={staticFile(`anh/${nguon.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: nguon.pos || '50% 50%'}} />;
+  if (nguon.photo) return <Img src={staticFile(`images/${nguon.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: nguon.pos || '50% 50%'}} />;
   if (nguon.video) return <Goc start={start} tu={nguon.tu} style={{objectPosition: nguon.pos || '50% 50%'}} />;
   return null;
 };

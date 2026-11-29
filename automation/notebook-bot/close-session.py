@@ -19,7 +19,7 @@ In mỗi phiên đã đóng một dòng: <screen><TAB><lý do>
 """
 import glob, json, os, re, subprocess, sys, time
 
-DATA = os.path.expanduser("~/Documents/2-ca-nhan/so-tay")
+DATA = os.path.expanduser("~/Documents/2-personal/notebook-bot")
 TT = os.path.join(DATA, ".status")
 DU_AN = os.path.expanduser("~/.claude/projects/-Users-moon-Documents-brain-david")
 NGAN, DAI = 20 * 60, 12 * 3600

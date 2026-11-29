@@ -42,6 +42,13 @@ gui_drive() { [ $KHONG_DRIVE = 1 ] && return 0
   [ $QUA_WIN = 1 ] && { tai_len "$CD" "deliverables/${CD:t}" /XF .DS_Store posted.txt || exit 1; return 0; }
   mkdir -p "$TP"; rsync -a $EX "$CD/" "$TP/" || exit 1; cho_len "$TP" || exit 1
   khop "$CD" "$TP" || { echo "✗ Drive chưa khớp bản trên máy"; exit 1; }; }
+ten_anh() {   # HAI LỚP NGÔN NGỮ (lá A11): tên tệp giao lên Drive là tiếng Anh đủ chữ; tên riêng (địa danh, người) thì chạy lại với ALLOW_PROPER_NAMES=1
+  [ "${ALLOW_PROPER_NAMES:-}" = 1 ] && return 0
+  python3 -I "$BO_NAO/automation/rename/find-old-names.py" "$1" >/dev/null && return 0
+  python3 -I "$BO_NAO/automation/rename/find-old-names.py" "$1" | sed 's/^/  /'
+  echo "✗ còn tên tiếng Việt: đổi sang tiếng Anh đủ chữ (automation/rename/README.md) rồi gửi lại; nếu chỉ là tên riêng thì thêm ALLOW_PROPER_NAMES=1"
+  return 1
+}
 case $V in
   get)
     [ $QUA_WIN = 1 ] && { tai_ve "deliverables/$TAP" "$CD" /XF posted.txt || { echo "✗ chép về chưa khớp"; exit 1; }; echo "✓ $TAP: bản cuối đã ở ~/Movies/ready-to-post/$TAP"; exit 0; }
@@ -52,6 +59,7 @@ case $V in
     [ -d "$CD" ] || { echo "✗ không có $CD"; exit 1; }
     # CỔNG GIAO (lá A10): mọi video trong nơi giao phải là đầu ra của một phiếu việc đã đạt (đủ bước, đúng file đã kiểm)
     python3 -I "$BO_NAO/automation/work-ticket/work-ticket.py" delivery-check "$CD" || exit 1
+    ten_anh "$CD" || exit 1
     xem_nhe "$CD" || exit 1
     gui_drive
     [ $QUA_WIN = 1 ] && { echo "✓ $TAP: đã đưa lên Drive deliverables/$TAP ($LUU_Y_MAY)"; exit 0; }
@@ -68,6 +76,7 @@ case $V in
       node --no-warnings -e 'import(process.argv[1]).then(m=>{const f=s=>[s/3600,s%3600/60,s%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":");
         require("fs").writeFileSync(process.argv[2],"# Bản chép lời cả buổi (nội bộ, không đăng)\n\n"+m.default.map(c=>`[${f(c.start)}] ${c.text.replace(/\n/g," ")}`).join("\n")+"\n")})' $PD $CD/session-transcript.txt || exit 1
     elif [ -f $SRT ]; then cp $SRT $CD/session-transcript.srt; fi
+    ten_anh "$CD" || exit 1
     gui_drive
     [ $QUA_WIN = 1 ] && { echo "✓ _session-${TAP#episode-}: đã đưa lên Drive deliverables/_session-${TAP#episode-} ($LUU_Y_MAY)"; exit 0; }
     [ $KHONG_DRIVE = 1 ] && { print -r -- "✓ _session-${TAP#episode-}: kết quả chung ở $(o_dau "$CD") — CHƯA lên Drive (Google Drive chưa chạy)"; exit 0; }

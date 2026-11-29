@@ -9,8 +9,8 @@ Dùng: measure-bot.py [--days 7]
 import glob, json, os, re, statistics, subprocess, sys, time
 from datetime import date, datetime
 
-THU_MUC = os.path.expanduser("~/.claude/projects/-Users-moon-Documents-2-ca-nhan-so-tay")
-DSV = os.path.expanduser("~/Documents/2-ca-nhan/so-tay/task-list.md")
+THU_MUC = os.path.expanduser("~/.claude/projects/") + re.sub(r"[^A-Za-z0-9]", "-", os.path.expanduser("~/Documents/2-personal/notebook-bot"))   # thư mục phiên Claude của bot: đường dẫn bot đổi ký tự lạ thành "-"
+DSV = os.path.expanduser("~/Documents/2-personal/notebook-bot/task-list.md")
 
 
 def main():

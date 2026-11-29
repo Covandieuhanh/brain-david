@@ -16,4 +16,4 @@ khung(1080, 1920, 0.5, sys.argv[1] + '/person-vertical.jpg'); khung(1920, 1080, 
 for i, (a, b) in enumerate([((42, 111, 151), (255, 183, 3)), ((33, 158, 188), (2, 48, 71))]):
     im = Image.new('RGB', (1280, 960), a); d = ImageDraw.Draw(im)
     d.rounded_rectangle([160, 160, 1120, 800], 60, fill=b); d.ellipse([480, 300, 800, 620], fill=a)
-    im.save(f'{sys.argv[1]}/anh{i + 1}.jpg', quality=90)
+    im.save(f'{sys.argv[1]}/image{i + 1}.jpg', quality=90)

@@ -28,7 +28,7 @@ if (!SKILL_DIR) { console.error('DỪNG: không tìm thấy skill edit-video-by-
       process.exit(1);
     }
     const r = spawnSync(process.execPath, [SOAT, path.resolve('..'), '--official'], {stdio: 'inherit'});
-    if (r.status !== 0) { console.error('DỪNG: bước soát cảnh chưa đạt hoặc chưa chạy được. Xem ../checks/soat.md và thông báo ở trên.'); process.exit(1); }
+    if (r.status !== 0) { console.error('DỪNG: bước soát cảnh chưa đạt hoặc chưa chạy được. Xem ../checks/scene-review.md và thông báo ở trên.'); process.exit(1); }
   }
 }
 const serveUrl = await bundleNhe('src/entry.jsx');   // không chép video vào thư mục tạm (bundle-light.mjs)

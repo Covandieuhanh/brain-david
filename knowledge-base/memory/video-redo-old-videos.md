@@ -16,7 +16,7 @@ Lời kết chung không nhắc tên kênh ("hẹn gặp lại các bạn…") t
 
 **Why:** kênh hiện tại là "David Trần - Trainer định hướng"; mọi dấu vết của kênh cũ và hướng kinh doanh phải được loại bỏ khỏi video.
 
-**How to apply:** đây là ngoại lệ của luật "video dài không cắt" ([[video-long-no-cut]]): Claude chỉ cắt đúng các đoạn kể trên. Cách làm được ghi trong `modules/02-cleanup` và `skills/video-production/edit-video-by-style/references/common-errors.md`. Dự án nằm ở `~/Movies/episode-{thi-lai-dai-hoc, su-tap-trung, cuoc-song-giau-co, dung-mua-thu-ban-thich}`. Liên quan [[video-self-balancing-layout]].
+**How to apply:** đây là ngoại lệ của luật "video dài không cắt" ([[video-long-no-cut]]): Claude chỉ cắt đúng các đoạn kể trên. Cách làm được ghi trong `modules/02-cleanup` và `skills/video-production/edit-video-by-style/references/common-errors.md`. Dự án nằm ở `~/Movies/episode-{retaking-university-exam, focus, wealthy-life, dont-buy-what-you-like}`. Liên quan [[video-self-balancing-layout]].
 
 Nguồn của luật: `skills/video-production/modules/02-cleanup/README.md` ("Làm lại video cũ"). Ghi nhớ này lưu ngày, lời David và lý do.
 

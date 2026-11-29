@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SOÁT CẢNH TRƯỚC KHI RENDER (khối 17, 2026-11-06): đọc kịch bản, báo lỗi đo được — không sửa gì, không render.
-//   node review-scenes.mjs <dự án>     → in ra + ghi checks/soat.md · mã thoát 1 nếu có P0
+//   node review-scenes.mjs <dự án>     → in ra + ghi checks/scene-review.md · mã thoát 1 nếu có P0
 // Mỗi lỗi một dòng: t=… · cảnh · vấn đề → cách sửa.
 //   P0 hỏng hình / sai nội dung — phải sửa · P1 làm yếu video — nên sửa · P2 tinh chỉnh, giữ có chủ đích được
 // Không thay việc xem bằng mắt (checks/stills.jpg, checks/contact-sheet.jpg): chỉ bắt trước những lỗi đo được.
@@ -193,6 +193,26 @@ for (let i = 1; i < chuoi.length; i++) {
     for (const c of caps) if ((c.hl || []).filter((h) => h.startsWith('^')).length > 1)
       bao('P1', c.start, 'captions', `dòng "${c.text.slice(0, 40)}…" có ${(c.hl || []).filter((h) => h.startsWith('^')).length} từ khoá to`, 'mỗi dòng tối đa một mục "^"');
   }
+  // Cụm nhấn cam của B6 là đầu vào thiết kế cảnh. Một cụm lặp lại cần khớp cả mốc lời.
+  if (CO_NGUOI && fs.existsSync(path.join(P, 'checks/motion-plan.json'))) {
+    const caps = (await imp('captions.js')).default || [];
+    const normalize = (value) => value.normalize('NFC').toLocaleLowerCase('vi').trim().replace(/\s+/g, ' ');
+    for (const caption of caps) {
+      for (const mark of caption.hl || []) {
+        if (/^[+-]/.test(mark)) continue;
+        const phrase = normalize(mark.replace(/^\^/, ''));
+        if (!phrase || !normalize(caption.text).includes(phrase)) continue;
+        const scene = list.find(({start, end, props}) =>
+          start < caption.end && end > caption.start &&
+          Array.isArray(props?.captionFocus) &&
+          props.captionFocus.some((focus) => normalize(focus) === phrase));
+        if (!scene)
+          bao(CHINH_THUC ? 'P0' : 'P1', caption.start, 'captions',
+            `cụm nhấn cam “${phrase}” chưa có cảnh chuyển động cùng mốc`,
+            'chọn chuyển động hợp ý và ghi cụm nguyên văn vào props.captionFocus của cảnh');
+      }
+    }
+  }
   // LẬP LUẬN THEO NGƯỜI XEM (layout-design/viewer-needs.md): "Loại:" cho cả video + mỗi cảnh nội dung một dòng
   // "- <id> · Cần: <nguyên lý> · Vì: … · Làm: …". Tên hợp lệ đọc từ layout-design/principles.json (một nguồn cho người và máy).
   {
@@ -226,10 +246,10 @@ for (let i = 1; i < chuoi.length; i++) {
     let yc = ''; try { yc = fs.readFileSync(path.join(P, 'request.md'), 'utf8'); } catch {}
     const ycThat = yc.replace(/<!--[\s\S]*?-->/g, '').split('\n').filter((l) => l.trim() && !/^\s*[#>]/.test(l)).length;
     if (ycThat && !/^\s*Yêu cầu:/m.test(cd)) bao('P1', 0, 'scene-plan.md', 'request.md có yêu cầu mà Chẩn đoán chưa có dòng "Yêu cầu:"', 'selection-guide.md bước 0b');
-    // ảnh được gọi phải có trong public/anh (thiếu là hỏng hình)
+    // ảnh được gọi phải có trong public/images (thiếu là hỏng hình)
     const anh = new Set(); const tim = (o) => { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (k === 'photo' && typeof v === 'string') anh.add(v); else tim(v); } };
     tim(list);
-    for (const a of anh) if (!fs.existsSync(path.join(P, 'motion/public/anh', a))) bao('P0', 0, 'ảnh', `"${a}" không có trong motion/public/anh`, 'chép ảnh (added-images/) vào public/anh hoặc sửa tên');
+    for (const a of anh) if (!fs.existsSync(path.join(P, 'motion/public/images', a))) bao('P0', 0, 'ảnh', `"${a}" không có trong motion/public/images`, 'chép ảnh (added-images/) vào public/images hoặc sửa tên');
   }
   // Đối chiếu lịch sử khi phiên dựng có yêu cầu. Không lấy độ mới làm tiêu chí chọn cảnh.
   // TẬN DỤNG KHO, ĐỔI HIỆU ỨNG (David 22/11/2026: "học nhiều mà không thấy ứng dụng được thì phí quá" — rồi: không cần luật cố định,
@@ -261,6 +281,6 @@ if (noiDungThiGiac.length) out.push('\n## Cách thể hiện trong mã', ...noiD
   `- ${s.id} · ${cachDung(s)} · nhóm hình: ${nhomThiGiac(s)}`));
 if (!tong) out.push('Không thấy lỗi đo được. Vẫn cần xem checks/stills.jpg bằng mắt.');
 fs.mkdirSync(path.join(P, 'checks'), {recursive: true});
-fs.writeFileSync(path.join(P, 'checks/soat.md'), out.join('\n') + '\n');
+fs.writeFileSync(path.join(P, 'checks/scene-review.md'), out.join('\n') + '\n');
 console.log(out.join('\n'));
 process.exitCode = lines.P0.length ? 1 : 0;

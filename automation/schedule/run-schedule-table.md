@@ -7,7 +7,7 @@ description: "Lịch việc tự chạy trên Mac: giờ chạy, tên việc, l�
 Máy canh bot (`automation/notebook-bot/bot-watchdog.sh`) đọc file này mỗi phút. Tới giờ thì chạy `automation/schedule/run-schedule.sh <tên>`: mở **một phiên Claude Code hiện trong app Claude**
 (Remote Control, tên "Lịch · <tên> · dd/mm", có Claude in Chrome), giao lời ở `assignment-prompts/<tên>.md`. Anh mở app là thấy phiên đang chạy, xem và gõ tiếp được.
 Tài khoản nào đang đăng nhập Claude cũng chạy (đổi tài khoản thì máy canh bot mở sẵn Terminal để đăng nhập lại). Không dùng lịch trong app (Scheduled tasks): app chỉ đọc lịch lúc khởi động, lại gắn theo tài khoản.
-Phiên lần trước của cùng việc được đóng khi lần mới bắt đầu. Sổ chạy: `~/Documents/2-ca-nhan/so-tay/.status/bot-watchdog.log` (dòng `chay lich`).
+Phiên lần trước của cùng việc được đóng khi lần mới bắt đầu. Sổ chạy: `~/Documents/2-personal/notebook-bot/.status/bot-watchdog.log` (dòng `chay lich`).
 
 **Chạy bù khi lỡ giờ** (Mac gập máy ngủ, mất mạng; gặp 15–16/11): đuôi `· bù <N>h` cho việc lỡ còn chạy tới N giờ sau giờ hẹn (tổng hợp tin tới 23:00 cùng ngày, gom đêm tới 12:00 hôm sau, đóng gói tuần 48 giờ). Máy chỉ mở phiên lịch khi **có mạng và Mac đã thức hẳn** (hai vòng kiểm liền nhau), chưa đủ thì chờ, không đánh dấu đã chạy. Phiên chạy bù nhận thêm câu báo giờ gốc để làm cho đúng ngày của lịch. Có mạng lại sau ≥ 10 phút thì máy nhắn David một tin 📶 kể việc đã chạy bù và tin đã gửi lại.
 
@@ -16,9 +16,9 @@ Phiên lần trước của cùng việc được đóng khi lần mới bắt �
 - `kiem: <file>` (`{ngay}` = ngày của lịch) — 90 phút sau khi mở phiên, file chưa có, chưa mới, hay còn dòng `UNREADABLE` thì tự chạy lại một lần (cần Chrome thì chờ Chrome nối); lần 2 vẫn chưa được thì nhắn David.
 - `nap-gon: co` — phiên không nạp mục lục bộ nhớ và kết nối claude.ai (Claude Docs), đỡ token; chỉ dùng cho việc không cần luật trong bộ nhớ.
 
-**Không để phiên lịch kẹt** (19/11: từ khi thêm `--add-dir bo-nao-veltrix`, mọi phiên lịch kẹt ở hộp hỏi "tin cậy thư mục", tổng hợp tin 19/11 và gom đêm 18/11 không chạy):
+**Không để phiên lịch kẹt** (19/11: từ khi thêm `--add-dir brain-veltrix`, mọi phiên lịch kẹt ở hộp hỏi "tin cậy thư mục", tổng hợp tin 19/11 và gom đêm 18/11 không chạy):
 - Thư mục thêm vào phiên lịch phải được đánh dấu tin cậy sẵn (`~/.claude.json` → `projects["<thư mục>"].hasTrustDialogAccepted: true`).
-- **Canh sớm:** 3 phút sau khi mở phiên lịch, máy canh bot chụp màn hình phiên. Gặp hộp hỏi tin cậy thư mục của chính bộ não (`brain-david`, `bo-nao-veltrix`) thì tự chọn "Yes"; hộp lạ thì nhắn David ngay kèm màn hình.
+- **Canh sớm:** 3 phút sau khi mở phiên lịch, máy canh bot chụp màn hình phiên. Gặp hộp hỏi tin cậy thư mục của chính bộ não (`brain-david`, `brain-veltrix`) thì tự chọn "Yes"; hộp lạ thì nhắn David ngay kèm màn hình.
 - **Tự thử khi sửa:** `run-schedule.sh` đổi thì máy canh bot tự chạy `test-open-session.sh` (mở một phiên y hệt với lời giao vô hại `assignment-prompts/test-open-session.md`, chờ trả lời). Hỏng thì nhắn David ngay, không đợi tới giờ lịch. Chạy tay: `bash automation/schedule/test-open-session.sh`.
 - **Mac tự thức 06:55 mỗi ngày** (`sudo pmset repeat wakeorpoweron MTWRFSU 06:55:00`, đặt một lần trên máy; xem `pmset -g sched`). Gập máy chạy pin thì Mac có thể không giữ mạng: cắm sạc để lịch 07:00 chạy đúng giờ.
 

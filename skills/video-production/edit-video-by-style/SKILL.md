@@ -132,6 +132,12 @@ Script tạo `~/Movies/episode-<tên>/2-full-version/` (gốc tự đặt vào `
 - Màn chốt nguyên văn + thẻ cuối (video dọc ngắn: màn chốt trên hình, không thẻ cuối, không thanh thời gian — `../asset-library/shared-identity.md` mục 1) · (YouTube video dài) màn kết, chương, teaser · thumbnail nếu xuất ngang · publishing.md + metrics.md
 - Âm lượng theo chuẩn chung, tiếng rè không tăng so với nguồn; thời lượng đúng
 
+## Điều kiện duyệt chuyển động
+
+Lập bản đồ từ toàn bộ mạch lời trước khi chọn cảnh. Mỗi đoạn ý cần chỉ ra người xem cần hiểu, nhớ hoặc kiểm chứng điều gì, và hình hoặc chuyển động giúp gì ở đúng thời điểm. Có thể giữ người nói và phụ đề khi ánh mắt, cử chỉ hoặc chính câu nói đủ truyền ý. Giải thích lựa chọn đó theo từng đoạn. Mật độ cảnh theo nội dung. Thẻ nhận diện, phụ đề và màn chốt phục vụ vai trò riêng của chúng.
+
+Phiếu B6 yêu cầu bản đồ ý trước khi xuất và biên bản phát liền mạch trên chính MP4 cuối. Dùng định dạng ở [khối 17](../modules/17-quality-control/README.md#kiểm-cảm-nhận).
+
 ## Sửa theo góp ý
 
 David thường góp ý kiểu "cảnh 2:08 chữ to quá", "đổi hình thợ hồ", "bỏ cảnh AI". Claude sửa đúng chỗ trong `scenes.js`/component/ảnh;
@@ -146,7 +152,7 @@ cảnh đó, rồi chạy `export-final.py`.
 ```
 ~/Movies/episode-<tên>/2-full-version/
 ├── media/           # source-video.mp4 (bản sạch), source-video-raw.*, <id>.mov (ProRes 4444 alpha), safe-area.png
-├── motion/                  # dự án Remotion (src/scenes.js, theme.js, fonts.js, components/, public/anh/)
+├── motion/                  # dự án Remotion (src/scenes.js, theme.js, fonts.js, components/, public/images/)
 ├── images/                  # search-keywords.json, candidates.json, small-images/, contact-sheet/, chosen-images.json, credits.tsv
 ├── references/                     # video mẫu + phân tích
 ├── checks/                   # khung kiểm tra; reframe/ = plan.json, camera-shots.jpg; cleanup/ = cut-points.json, cut-points.md, segments.json

@@ -19,7 +19,7 @@ BO_QUA_SOAT = bool(os.environ.get("BO_QUA_SOAT"))
 _soat = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "review-scenes.mjs"), P, "--official"],
                        capture_output=True, text=True, env=node_env()) if not BO_QUA_SOAT else None
 if _soat and _soat.returncode:
-    print(_soat.stdout[-2500:]); sys.exit("⛔ soát cảnh chưa đạt (checks/soat.md): sửa kế hoạch và cảnh rồi xuất lại")
+    print(_soat.stdout[-2500:]); sys.exit("⛔ soát cảnh chưa đạt (checks/scene-review.md): sửa kế hoạch và cảnh rồi xuất lại")
 _thieu = [s["id"] for s in scenes if not os.path.exists(os.path.join(M, s["id"] + ".mov"))]
 if _thieu: sys.exit("thiếu lớp chưa render: " + ", ".join(_thieu))
 FPS = f'{pr["fpsNum"]}/{pr["fpsDen"]}'

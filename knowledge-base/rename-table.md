@@ -747,7 +747,7 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | so-lieu-mau | metrics-template | mẫu số liệu |
 | so-lieu-tong | metrics-summary | số liệu tổng |
 | so-sanh | comparison | so sánh |
-| so-tay | notebook-bot | sổ nhớ của bot Sổ nhớ (thư mục khoá bot `~/.claude/channels/so-tay` giữ tên) |
+| so-tay | notebook-bot | sổ nhớ của bot Sổ nhớ (thư mục khoá bot `channels/so-tay` của Claude giữ tên) |
 | so-viec | task-count | số việc |
 | soat-ban-cuoi | final-check | soát bản cuối |
 | soat-canh | review-scenes | soát cảnh |
@@ -1083,3 +1083,11 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | cuoc-goi-hop-tac | partnership-call | tên tập video (đổi sang tiếng Anh 29/11/2026) |
 | hdbank-cong-bo-ipo | hdbank-ipo-announcement | tên tập video (đổi sang tiếng Anh 29/11/2026) |
 | ngay | days | thư mục kho thô theo ngày (data-store) |
+| anh | images | thư mục ảnh của dự án (`motion/public/anh`) |
+| soat | scene-review | bản soát cảnh (`checks/soat.md`) |
+| cam-nhan | impression-check | bản kiểm cảm nhận (`checks/cam-nhan.md`) |
+| ghep | montage | thư mục ghép đoạn |
+| xuat | export | nhật ký xuất video |
+| bia-clip | cover-clip | ảnh bìa của clip |
+| loi-gon | compact-transcript | lời chép gọn |
+| phu-de-ban | captions-version | phụ đề theo bản |

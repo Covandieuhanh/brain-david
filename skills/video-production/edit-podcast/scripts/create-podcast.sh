@@ -49,7 +49,7 @@ D2=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$M/audio.wav")
 echo "Cắt thừa: đầu ${A}s, cuối từ ${B}s / ${DUR}s (ngưỡng ${TH} dB)" > "$P/checks/source-trim.txt"
 cp -RL "$BASE/assets/remotion-template" "$P/motion"   # -L: bản thật thư viện hình
 python3 -I "$BASE/../modules/brand_profile.py" podcast "$P/motion/src/profile.json" >/dev/null
-mkdir -p "$P/motion/public/anh"
+mkdir -p "$P/motion/public/images"
 cat > "$P/motion/src/projects.js" <<JS
 // Dự án PODCAST — tự điền bởi edit-podcast/scripts/create-podcast.sh. source = sân khấu nền + tiếng (podcast-background.py)
 export default {fpsNum: 30, fpsDen: 1, width: $FW, height: $FH, duration: $D2, source: 'source-video.mp4', podcast: true};

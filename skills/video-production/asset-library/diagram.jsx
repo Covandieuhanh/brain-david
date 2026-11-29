@@ -15,7 +15,7 @@
 //             trước chạy tới (chấm sáng ở đầu dây chỉ hướng), bước đang nói viền cam, bước đã qua mờ. Dọc: cột trên → dưới · ngang: hàng
 //             trái → phải (lồng trong bố cục thì luôn cột dọc). items: [{at, label (1–3 chữ nguyên văn), icon?}]
 // mot_diem: true (tang, cot) — chỉ mục đang nói sáng cam, mục khác nhạt (nguyên lý "một chỗ sáng", selection-guide.md bước 4a). Mặc định tắt.
-//   'anh'     ảnh thật trong khung bo góc: {photo: 'x.jpg' (motion/public/anh/), label, sub?, credit: 'Tác giả · CC BY-SA', ratio?: 3/4, pos?: '50% 30%'}
+//   'anh'     ảnh thật trong khung bo góc: {photo: 'x.jpg' (motion/public/images/), label, sub?, credit: 'Tác giả · CC BY-SA', ratio?: 3/4, pos?: '50% 30%'}
 //             — chỉ ảnh giấy phép mở dùng thương mại (Wikimedia/Openverse) hoặc ảnh David gửi; ghi nguồn vào mô tả (image-credits.txt)
 // Vùng vẽ như Illus: dọc 10–56% chiều cao · ngang 12–80% (chừa phụ đề + thanh thời gian).
 import React from 'react';
@@ -310,7 +310,7 @@ export const Diagram = ({mode = 'tang', items = [], label = '', total = 0, start
       <>
         <div style={{position: 'absolute', left: x, top: 0, width: pw, height: ph, borderRadius: M * 0.035, overflow: 'hidden',
           boxShadow: `0 30px 80px rgba(${C.bongRgb},0.55), 0 0 0 3px ${C.accent}55`, opacity: Math.min(1, p * 1.3), transform: `scale(${0.92 + 0.08 * p})`}}>
-          {it.photo && <Img src={staticFile(`anh/${it.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: it.pos || '50% 35%', transform: `scale(${kb})`}} />}
+          {it.photo && <Img src={staticFile(`images/${it.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: it.pos || '50% 35%', transform: `scale(${kb})`}} />}
           {it.credit && <div style={{position: 'absolute', right: 12, bottom: 10, fontFamily: BODY, fontSize: M * 0.016, color: 'rgba(255,255,255,0.75)',
             textShadow: `0 1px 4px rgba(${C.bongRgb},0.8)`}}>{it.credit}</div>}
         </div>

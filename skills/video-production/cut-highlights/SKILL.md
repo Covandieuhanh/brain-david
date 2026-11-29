@@ -94,7 +94,7 @@ Chỉ có phụ đề, không có video thì làm bước 2–5, trả bảng c�
 
 ### 7A. Dựng — nguồn có người nói (`edit-video-by-style` chế độ ghép clip, `references/multi-segment-video.md`)
 Hai lệnh `lift-frame.py` và `protect-overlay.py` dưới đây **chỉ dùng cho khung dọc**; khung ngang theo mục "Highlight ngang".
-Làm lần lượt cho từng clip `<id>` (A, B…). `cat/<id>.mp4` của bước 6 chỉ để **kiểm lời**; bản dựng đọc trực tiếp video gốc theo mốc trong options.json (mỗi câu thêm
+Làm lần lượt cho từng clip `<id>` (A, B…). `cuts/<id>.mp4` của bước 6 chỉ để **kiểm lời**; bản dựng đọc trực tiếp video gốc theo mốc trong options.json (mỗi câu thêm
 `"tone": "lang"|"soi"`, câu dùng cho màn chốt thêm `"cta": true`):
 ```bash
 LOI_SAN="$P/checks/source" zsh $BASE/scripts/create-montage.sh highlight-<tên>-<id> "$P/source-media.<ext>"   # chạy nền → ~/Movies/episode-<tên>/3-highlights/clip-<id> = $E (c1 = video gốc; LOI_SAN = dùng lại lời đã chép, không chép lại cả video cho mỗi clip)
@@ -130,13 +130,13 @@ không chạy song song vì tốn RAM). Không có bước duyệt kế hoạch 
 - **Đoạn ghép mở đầu (intro)** khi David yêu cầu: thêm vào đầu `RAW` các đoạn `m1…` (câu then chốt giữ tiếng ≈ 3 s, rồi cảnh câm thật sự khác nhau
   2 phách bài `intro-lively`/`intro-calm`), `D = segStart('p1')`; phụ đề phần chính cộng `D`, `TS()` bỏ qua đoạn `m`; thẻ `title` `over` trên dải
   cảnh câm, chữ nguyên văn; nhạc `tracks` gồm bài intro và bài phần chính, `loudRanges` là dải cảnh câm. Luật chọn cảnh ở `multi-segment-video.md` mục 2d.1.
-  Mẫu: `~/Movies/episode-marketing-noi-dau-nhu-cau/3-highlights/clip-A`.
+  Mẫu: `~/Movies/episode-marketing-pain-points-and-needs/3-highlights/clip-A`.
 - **Thêm bản dọc từ nguồn ngang (chỉ khi David yêu cầu)**: không cắt thẳng mà đổi khung `source-media.mp4` bám theo người nói (`analyze-reframe.sh` và `reframe-plan.py`
   trong dự án phụ `clip-<id>-doc/rekhung`, `media/source-video.mp4` là liên kết cứng tới c1; mọi câu bám người đang nói, cảnh intro đặt `cx` riêng,
   cảnh có người đi ngang hoặc thấy cả quán thì dùng `wide`), rồi chép `motion` của bản ngang, c1 là bản dọc (cùng thời lượng nên giữ nguyên mốc),
   `W = 1080`, `H = 1920`, bỏ `pow.x`; người ngồi cả thân lấp giữa khung thì `pow` đặt `y` vào dải trống trên đầu (đỉnh đầu khoảng 650 px thì đặt `y: 300`);
   thẻ `title` trên intro thêm `keep: true` để không thành toàn màn hình che hết cảnh câm. Rồi chạy `lift-frame.py`, rồi `protect-overlay.py`, rồi chụp thử như 7A.
-  Mẫu: `~/Movies/episode-marketing-noi-dau-nhu-cau/3-highlights/clip-B-doc`.
+  Mẫu: `~/Movies/episode-marketing-pain-points-and-needs/3-highlights/clip-B-doc`.
 
 ### Nguồn đã làm sạch từ video tối đa 3 phút — dựng bằng mẫu 1 video
 Bản sạch của video tối đa 3 phút đã rút khoảng lặng rồi, nên **không rút lặng lần hai** (lần hai dễ cắt mất chữ nói nhỏ): ghép các đoạn trọn
@@ -145,7 +145,7 @@ câu bằng `ffmpeg` (`trim` + `concat`, mờ tiếng 15–30 ms ở mỗi đầ
 
 ### 7B. Dựng — nguồn podcast / toàn đồ hoạ (`edit-podcast`; khung theo nguồn, lệnh dưới là ví dụ khung dọc)
 ```bash
-zsh $POD/scripts/create-podcast.sh "$P/cat/<id>.mp4" highlight-<tên>-<id> "" trim-excess   # mỗi clip → ~/Movies/episode-<tên>/3-highlights/clip-<id> = $E (chỉ lấy tiếng)
+zsh $POD/scripts/create-podcast.sh "$P/cuts/<id>.mp4" highlight-<tên>-<id> "" trim-excess   # mỗi clip → ~/Movies/episode-<tên>/3-highlights/clip-<id> = $E (chỉ lấy tiếng)
 zsh $POD/scripts/transcribe.sh "$E"
 python3 -I $BASE/scripts/captions.py "$E"                         # rồi sửa chữ theo captions-source.js của $P (đã sửa chính tả)
 PY=$(zsh $POD/scripts/install-python.sh); $PY $POD/scripts/split-speaker-turns.py "$E"; $PY $POD/scripts/audio-envelope.py "$E"
@@ -164,7 +164,7 @@ PY=$(zsh $POD/scripts/install-python.sh); $PY $POD/scripts/split-speaker-turns.p
   rồi `check-frames.sh` như bước 7–9 của `$POD/SKILL.md`.
 
 ### Kịch bản đoạn nổi bật podcast (7B) — mẫu chuẩn 3 clip "Đi trainer", MỌI chữ nguyên văn lời trong clip
-Mẫu: `~/Movies/episode-di-trainer/3-highlights/clip-{A,B,C}`, thành phẩm ở Drive `deliverables/episode-di-trainer/highlight/clip-a|b|c.mp4`, lời và kịch bản ở `projects/video-di-trainer/`.
+Mẫu: `~/Movies/episode-becoming-a-trainer/3-highlights/clip-{A,B,C}`, thành phẩm ở Drive `deliverables/episode-becoming-a-trainer/highlight/clip-a|b|c.mp4`, lời và kịch bản ở `projects/video-di-trainer/`.
 - **Chữ chính thay phụ đề** (`apply-highlights.py` tự bật `chu_chinh`): không có dải phụ đề, không có dòng chủ đề, không `kinetic`; mỗi dòng `captions.js` là một câu trọn ý (tối đa 3 dòng, khoảng 55 ký tự), có từ khoá `hl`. Cảnh đồ hoạ dùng `illus` `single` `compact: true`, không `label`, để chỉ có một lớp chữ.
 - **Hoàn cảnh:** thiếu thì đưa câu nguyên văn nêu hoàn cảnh lên đầu clip.
 - `hook` mở đầu: **thẻ tiêu đề** nguyên văn (luật 7), `eyebrow` trích lời hoặc bỏ trống.
@@ -186,7 +186,7 @@ Mẫu: `~/Movies/episode-di-trainer/3-highlights/clip-{A,B,C}`, thành phẩm �
 |---|---|
 | options.json (câu, mốc, tit, react, tone) | cut-highlights.py (kiểm lời) → highlight-cut-list.py → lift-frame.py → protect-overlay.py → stills → render |
 | cut-list.js sửa thủ công (OVERLAYS, SUBS) | protect-overlay.py → stills → export-show.mjs |
-| 7B: cat/<id>.mp4 | create-podcast.sh … → apply-highlights.py → render-layers.mjs → podcast-background.py → export-final.py |
+| 7B: cuts/<id>.mp4 | create-podcast.sh … → apply-highlights.py → render-layers.mjs → podcast-background.py → export-final.py |
 | hồ sơ highlights | highlight-cut-list.py / cut-highlights.py chạy lại |
 
 ## Tiêu chí đạt
@@ -208,7 +208,7 @@ Mẫu: `~/Movies/episode-di-trainer/3-highlights/clip-{A,B,C}`, thành phẩm �
 ├── nguon.<ext> · type.txt          # video nguồn (bản không bìa nếu lấy từ dự án) · loại video gốc
 ├── checks/source/                      # transcript.srt · word-timestamps.srt · loudness-005s.txt · frame-sheet.jpg · captions-source.js · scenes-source.js · youtube-captions.srt
 ├── options.json                  # các clip (A, B, C…), chon_y + câu theo thứ tự phát (Claude viết)
-├── cat/<id>.mp4 · <id>.md · <id>-map.json · <id>-kiem.txt
+├── cuts/<id>.mp4 · <id>.md · <id>-map.json · <id>-check.txt
 ├── cut-plan.md · posting.md · metrics.md
 ~/Movies/episode-<tên>/3-highlights/clip-<id>/   → final-video.mp4 (BẢN CUỐI mỗi clip, cùng khung video gốc)
 $SKILL/assets/music/               # soi-*.mp3 · lang-*.mp3 — kho nhạc kênh
@@ -227,4 +227,4 @@ $SKILL/assets/music/               # soi-*.mp3 · lang-*.mp3 — kho nhạc kên
 ## Tài liệu kèm (chỉ đọc khi bước cần, cân nhắc đổi luật hoặc gỡ lỗi)
 - `references/changelog.md` — quyết định theo ngày kèm lý do.
 - `references/learn-from-20-vietnamese-highlights.md` — 20 đoạn nổi bật Việt đã phân tích (nguồn của luật 13).
-- Ví dụ thật (bản chuẩn): `~/Movies/episode-di-trainer/3-highlights/clip-A|B|C`. Nguồn có người nói chưa có ví dụ đang giữ trên máy.
+- Ví dụ thật (bản chuẩn): `~/Movies/episode-becoming-a-trainer/3-highlights/clip-A|B|C`. Nguồn có người nói chưa có ví dụ đang giữ trên máy.

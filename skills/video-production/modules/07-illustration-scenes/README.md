@@ -117,7 +117,7 @@ Khi câu nói có CẤU TRÚC, AI vẽ chính cấu trúc đó (mọi chữ trí
 | việc đi từ người này sang người kia | `handoff` (items[0] bên giao, giữa = các việc `{icon, label, at}`, cuối = bên nhận) | "báo cáo tuần … xếp lịch … giao lại cho đội" |
 | người / nơi / tổ chức có thật | `anh` (ảnh giấy phép mở hoặc ảnh David gửi, khung bo góc + nhãn + nguồn) | "CCL", "Hưng Yên", "Bác Hồ" |
 `tang`, `cot` thêm `mot_diem: true` khi các mục được nói lần lượt: chỉ mục đang nói được sáng (nguyên lý Báo hiệu, `layout-design/selection-guide.md` bước 4b).
-Ảnh (chỉ ảnh Việt Nam, `shared-rules.md` mục 4): tìm và tải bằng `openverse-image-library.py search/fetch` (giấy phép CC0 / PD / CC BY / CC BY-SA, được dùng thương mại) rồi chép vào `motion/public/anh/`, ghi `credit` trên ảnh +
+Ảnh (chỉ ảnh Việt Nam, `shared-rules.md` mục 4): tìm và tải bằng `openverse-image-library.py search/fetch` (giấy phép CC0 / PD / CC BY / CC BY-SA, được dùng thương mại) rồi chép vào `motion/public/images/`, ghi `credit` trên ảnh +
 `image-credits.txt` cho phần mô tả. Không có ảnh đúng (chỉ có logo thương hiệu, ảnh mơ hồ) thì dùng sơ đồ, không cố dùng ảnh. Podcast dài: ưu tiên `diagram`
 hơn `illus`. Vlog (`plan.json` fx): `{"type": "diagram", "c", "at", "len", "mode", "label", "items": [{"at": giây clip, …}]}`.
 
@@ -151,7 +151,7 @@ khác vào search-keywords.json và chạy search lại (chỉ cho các key đó
 ```bash
 python3 -I $SKILL/scripts/openverse-image-library.py fetch "$P" "$P/images/chosen-images.json"
 ```
-Ảnh được chép vào `motion/public/anh/<key>.jpg`; dùng trong scenes.js qua `photo: '<key>.jpg'`.
+Ảnh được chép vào `motion/public/images/<key>.jpg`; dùng trong scenes.js qua `photo: '<key>.jpg'`.
 
 **Giữ cảnh sau chữ cuối:** hình hoặc chữ chạy theo lời không tắt ngay khi chữ cuối vừa hiện: cảnh kết thúc sớm nhất tại mốc phần tử cuối + 0,5 s hiện
 vào + `giu_sau_s` (hồ sơ chung) + 0,3 s mờ ra (+`giu_moi_chu_s` cho mỗi chữ nhãn vượt quá 3), tối đa 6 s tính từ đầu cảnh, không lấn sang lớp kế tiếp hay

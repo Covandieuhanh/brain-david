@@ -156,7 +156,7 @@ tiếng Anh chuẩn thì dùng đúng cột "Tên dùng"; chưa có thì thêm m
 | Raw Footage | `1-source/` |
 | Full Version / Highlights | `2-full-version/` · `3-highlights/` |
 | Editing Media | `media/` (`source-video.mp4`, `source-video-raw.*`, `<cảnh>.mov`, `captions.mov`, `end-card.mp4`) |
-| Motion Graphics project (Remotion) | `motion/` (`src/scenes.js`, `src/components/`, `src/library/`, `public/anh/`, `public/video-segments/`) |
+| Motion Graphics project (Remotion) | `motion/` (`src/scenes.js`, `src/components/`, `src/library/`, `public/images/`, `public/video-segments/`) |
 | QA / Checks | `checks/` (`source/`, `cleanup/`, `faces/`, `reframe/`, `stills/`, `contact-sheet.jpg`) |
 | Images | `images/` (`small-images/`, `contact-sheet/`, `chosen-images.json`, `credits.tsv`) |
 | References | `references/` |

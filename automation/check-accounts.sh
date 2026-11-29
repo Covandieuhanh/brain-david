@@ -2,7 +2,7 @@
 # Kiểm tra sau khi đổi tài khoản Claude (hoặc cài máy mới): mọi thứ tự chạy có còn chạy không.
 # Dùng: bash automation/check-accounts.sh   → mỗi dòng ✅ / ❌ kèm cách sửa.
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-NAO="$(cd "$(dirname "$0")/.." && pwd)"; TT="$HOME/Documents/2-ca-nhan/so-tay/.status"; LOI=0
+NAO="$(cd "$(dirname "$0")/.." && pwd)"; TT="$HOME/Documents/2-personal/notebook-bot/.status"; LOI=0
 ok() { echo "✅ $1"; }; hong() { echo "❌ $1 → $2"; LOI=1; }
 
 TK=$(claude auth status 2>/dev/null | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('email','') if d.get('loggedIn') else '')" 2>/dev/null)

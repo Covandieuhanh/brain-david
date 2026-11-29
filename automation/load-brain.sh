@@ -10,7 +10,7 @@ VAO=$(cat 2>/dev/null)
 CWD=$(printf '%s' "$VAO" | python3 -c "import json,sys
 try: print(json.load(sys.stdin).get('cwd',''))
 except Exception: print('')" 2>/dev/null)
-case "$CWD" in "$HOME/Documents/2-ca-nhan/so-tay"*) exit 0;; esac
+case "$CWD" in "$HOME/Documents/2-personal/notebook-bot"*) exit 0;; esac
 [ -n "${TELEGRAM_STATE_DIR:-}" ] && exit 0
 
 cat <<EOF
@@ -24,7 +24,7 @@ Trước việc đầu tiên David giao (không áp dụng cho câu hỏi nhanh,
 5. $REPO/knowledge-base/memory/MEMORY.md — mục lục bài học, quyết định: mở file liên quan
 6. $REPO/knowledge-base/role-models/README.md — làm việc gì cũng học từ hình mẫu đã thành công
 Tìm nhanh: grep -i "<từ khoá>" $REPO/knowledge-base/index-catalog.md rồi mở đúng file. Thuật ngữ: $REPO/knowledge-base/glossary.md
-Việc công ty Veltrix: ~/Documents/bo-nao-veltrix/AGENTS.md. Cuối việc: cập nhật bộ não và đẩy lên GitHub theo luật 6.
+Việc công ty Veltrix: ~/Documents/brain-veltrix/AGENTS.md. Cuối việc: cập nhật bộ não và đẩy lên GitHub theo luật 6.
 EOF
 
 # Trạng thái hiện tại: dòng việc của ba mục đầu status-report.md (gọn, tối đa khoảng 1.500 chữ)

@@ -315,4 +315,4 @@ Khi các file gốc là một buổi liền (máy quay tự tách file, cùng g�
 - Video dài YouTube: `THE_CUOI = true`, `ENDCARD = {…, play: false, yt: 21.6, len: 21.6}` (thẻ nhận diện 1,6 s + màn kết YouTube 20 s).
 - Render tốn dung lượng ổ đĩa: mẫu dùng `bundle-light.mjs` (video > 50 MB liên kết cứng vào bản bundle, không chép). Bản thô + bản cuối ≈ 2 × (9 Mbps × thời lượng)
   — đo trước bằng render thử 40 s (`node export-show.mjs 0 40 thu.mp4`), thiếu chỗ thì nén thêm (crf 20). M1 8 GB: khoảng 3,3× thời lượng.
-- Mẫu: `~/Movies/episode-marketing-noi-dau-nhu-cau/2-full-version` (`cut-plan.md`, `checks/dung-phu-de.py`).
+- Mẫu: `~/Movies/episode-marketing-pain-points-and-needs/2-full-version` (`cut-plan.md`, `checks/dung-phu-de.py`).

@@ -12,8 +12,7 @@ Bảng (knowledge-base/rename-table.md): mỗi dòng `| tên cũ | tên mới | 
   · Dòng có chữ keep-old-name: giữ nguyên (cố ý giữ tên cũ, ví dụ bí danh lệnh cũ, thư mục sổ nhớ so-tay).
   · Tiền tố: tap- → episode-, xem-nhanh- → preview-, hl- → highlight- (tên tập là tên nội dung của David, chỉ đổi tiền tố);
     thiet-bi- → device- (ghi nhớ chỉ đúng cho một thiết bị).
-Vùng được bảo vệ (không đổi): thư mục riêng của David (Documents/1-nghe-nghiep, Documents/2-ca-nhan, luật 4), tên repo trên
-GitHub, nhãn lịch launchd (com.david.*), thư mục trạng thái của bot và của từng AI (~/.claude/…, ~/.local/share/…, channels/…).
+Vùng được bảo vệ (không đổi): tên repo trên GitHub, nhãn lịch launchd (com.david.*), thư mục trạng thái của bot và của từng AI (~/.claude/…, ~/.local/share/…, channels/…).
 Chỉ dùng thư viện chuẩn của Python.
 """
 import os, re, sys

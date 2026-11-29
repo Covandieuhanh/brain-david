@@ -12,7 +12,7 @@ Hai vai:
 """
 import json, os, re, subprocess, sys, time, glob
 
-DATA = os.path.expanduser("~/Documents/2-ca-nhan/so-tay")
+DATA = os.path.expanduser("~/Documents/2-personal/notebook-bot")
 HOP = os.path.join(DATA, ".status", "session-inbox")
 APP = os.path.expanduser("~/Library/Application Support/Claude/claude-code-sessions")
 GOC = os.path.dirname(os.path.realpath(__file__))

@@ -39,7 +39,7 @@ David duyệt: "ok học đầy đủ đi, càng nhiều tài nguyên để tu�
 - Cảnh màn hình ứng dụng gõ chữ giả lập (Ali (2)): chữ trên màn hình phải là lời David, không dựng lời giả.
 - Số liệu lớn tự đặt ("4.5 billion tokens"): chỉ dùng số David nói.
 
-## 4. Đối chiếu chặn cũ (đã chụp thử ngang `episode-5-nguyen-tac-tien` + dọc `episode-thoi-quen-nho`, bản sao tạm)
+## 4. Đối chiếu chặn cũ (đã chụp thử ngang `episode-five-money-principles` + dọc `episode-small-habits`, bản sao tạm)
 | Thành phần | Mặt | Phụ đề | Dấu góc | Thanh thời gian | Vùng an toàn | Ngang | Dọc |
 |---|---|---|---|---|---|---|---|
 | `contents` | người trong ô | — | đạt | ô người chạm sát thanh (giống `person-box` cũ) | trong | đạt | đạt |

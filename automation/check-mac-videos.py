@@ -17,7 +17,7 @@ MOV = os.environ.get("KIEM_MOVIES") or os.path.join(H0, "Movies")   # KIEM_MOVIE
 DRIVE = os.path.join(H0, "Library/CloudStorage/GoogleDrive-covandieuhanh@gmail.com/Drive của tôi")
 VID = (".mp4", ".mov", ".m4v", ".mkv")
 # thư mục trung gian khi dựng: bản chép nguồn, khung tạm, bản thử — dựng lại được, không tính là "bản render"
-TRUNG_GIAN = {"motion", "public", "media", "tam", "checks", "cat", "src", "rekhung", "node_modules", "xem-nhe", "9-luu-cu"}
+TRUNG_GIAN = {"motion", "public", "media", "tam", "temporary", "checks", "cat", "cuts", "src", "rekhung", "node_modules", "xem-nhe", "9-luu-cu"}   # keep-old-name: dự án cũ còn tên thư mục trung gian cũ
 NGUON = ("nguon", "source-video", "goc", "raw-render", "raw-export")   # tên file là bản chép nguồn / bản xuất thô
 
 

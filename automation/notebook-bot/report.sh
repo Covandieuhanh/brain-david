@@ -22,7 +22,7 @@ done
 TIN="$*"
 [ -z "$TIN" ] && { echo "Thiếu nội dung báo cáo"; exit 1; }
 KENH="$HOME/.claude/channels/so-tay"
-SO="$HOME/Documents/2-ca-nhan/so-tay/bao-cao-claude.md"
+SO="$HOME/Documents/2-personal/notebook-bot/bao-cao-claude.md"
 LUC=$(date "+%Y-%m-%d %H:%M")
 
 if [ "$GHI" = 1 ]; then
@@ -69,7 +69,7 @@ for LAN in 1 2 3; do
   [ "$LAN" -lt 3 ] && sleep 5
 done
 if [ "${BAO_CAO_KHONG_CHO:-0}" != 1 ]; then
-  CHO="$HOME/Documents/2-ca-nhan/so-tay/.status/send-queue"; mkdir -p "$CHO"
+  CHO="$HOME/Documents/2-personal/notebook-bot/.status/send-queue"; mkdir -p "$CHO"
   DUOI=""; [ "$BOT" = "notebook-bot" ] && DUOI=".notebook-bot"
   printf '%s\n%s' "$LUC" "$TIN" > "$CHO/$(date +%s)-$$$DUOI.txt"
   echo "Gửi Telegram lỗi: đã vào hàng chờ, có mạng máy tự gửi lại"; exit 1

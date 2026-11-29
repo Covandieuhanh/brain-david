@@ -65,7 +65,7 @@ Khi có lỗi, người dựng sửa cảnh đó, chạy `node render-layers.mjs
 ## Rà soát cảnh tự động
 Chạy **trước bước chụp thử** và sau mỗi lần sửa mốc / chữ:
 ```bash
-node $SKILL/scripts/review-scenes.mjs "$P"     # in ra + ghi checks/soat.md; có P0 thì mã thoát 1. Không sửa gì, không render
+node $SKILL/scripts/review-scenes.mjs "$P"     # in ra + ghi checks/scene-review.md; có P0 thì mã thoát 1. Không sửa gì, không render
 ```
 Công cụ đọc từ `scenes.js` hoặc `cut-list.js` và báo mỗi lỗi một dòng `t=… · cảnh · vấn đề → cách sửa`:
 - **P0 (phải sửa):** kiểu cảnh hoặc biểu tượng không tồn tại, phần tử hiện ngoài cảnh, mốc sai hoặc tài nguyên thiếu. Render đầy đủ tự chạy bước soát và dừng khi còn P0.
@@ -78,11 +78,24 @@ Khi xem bản thử, kiểm xem chuyển động có hướng mắt tới đúng
 ## Kiểm cảm nhận
 Claude tự làm, hai lần: sau bước chụp thử và sau bản cuối. Không gửi David chấm.
 1. **Xem như người xem mới trước:** xem tờ ảnh theo thứ tự thời gian (bản cuối: thêm vài đoạn video quanh đỉnh), chưa mở `scene-plan.md`. Ghi một
-   từ cho cảm xúc mỗi đoạn vào `checks/cam-nhan.md`.
+   từ cho cảm xúc mỗi đoạn vào `checks/impression-check.md`.
 2. **Rồi mới so** với "Đường cảm xúc" trong `scene-plan.md` (khối 07): bảng ba cột `đoạn · dự định · cảm thấy`.
 3. **Khi lệch thì video sai, không phải đường cảm xúc sai:** Claude sửa cảnh (đổi kiểu, bỏ bớt hình, phóng lớn hình ở đỉnh) rồi chụp lại. Đồng thời rà soát:
    đỉnh có phải chỗ đổi hình lớn nhất không · đoạn trước đỉnh có lặng hơn không · màn cuối có khép lại (không tắt dần) không.
 4. Báo cáo David chỉ thêm một dòng: "Cảm nhận: khớp N/M đoạn; đã sửa <đoạn>".
+
+### Đối chiếu giao diện mẫu trước khi duyệt cảnh
+
+Với mỗi cảnh học mẫu, mở hình mẫu hoặc phiếu đo đúng ca cạnh ảnh cảnh xuất. So vị trí so với mặt, tỷ lệ hộp và chữ, xuống dòng, màu và nhịp vào/ra. Ghi sai lệch cụ thể và sửa trước khi duyệt. Khác khung thì chỉ chuyển thể nếu giữ được tác dụng và cấu tạo đã đo. Nếu không, chọn mẫu phù hợp câu nói hoặc để người nói cùng phụ đề.
+
+Với câu then chốt kiểu The Diary Of A CEO, kiểm riêng hộp ôm sát chữ, chữ đậm bản rộng và vị trí dưới mặt. Cụm chữ phải tự mang ý đáng nhấn. Công cụ chặn xuống dòng thủ công và đổi giao diện; vị trí và tính đáng nhấn phải được xác nhận trên hình xuất.
+
+### Bằng chứng duyệt chuyển động (lá B6)
+
+- Trước khi xuất, ghi `checks/motion-plan.json` là mảng các đoạn ý phủ từ giây 0 đến hết phần nội dung. Mỗi đoạn có `id`, `start`, `end` (giây), `idea` (ý đang truyền), `viewer_need`, `treatment` và `reason`. Nếu giữ hình người nói và phụ đề, ghi lý do cụ thể. Với cảnh có chuyển động, ghi mốc kích hoạt và tác dụng lên ý đang nói trong cách thể hiện hoặc trong kế hoạch cảnh. So lại các khoảng giữa cảnh, nhất là khi lời đổi chủ đề.
+- Khi duyệt, đối chiếu các cụm cam đã nối với cảnh theo [khối 03](../03-captions/README.md#từ-cụm-nhấn-cam-đến-chuyển-động-b6). Kiểm chuyển động xuất hiện đúng nhịp lời và chỉ có một điểm đọc.
+- Phát chính MP4 cuối liền mạch với tiếng. Kiểm điểm vào, diễn biến, điểm ra và phần nối giữa các cảnh. Chuyển động phải đúng nhịp lời, giữ rõ thông tin cần nhìn và giúp người xem hiểu, nhớ hoặc kiểm chứng ý. Nếu mục nào chưa đạt, sửa và xem lại bản xuất mới.
+- Ghi `checks/final/motion-review.json` với `playback: "continuous"`, `sha256` lấy từ `checks/final/final.json` và `segments` là đối tượng có khóa trùng từng mã trong bản đồ ý. Mỗi mục có `status: "pass"` và `observation` nêu mốc, điều đã thấy và tác dụng. Chỉ ghi đạt sau khi thực tế phát và soát. Ảnh tĩnh phục vụ kiểm bố cục, vùng an toàn và khả năng đọc. Biên bản có thêm `model_checks`, khóa khớp từng mã cảnh ghi trong dòng `Nguồn kho:`. Mỗi cảnh ghi `status: "pass"` và `observation` nêu hình mẫu, chi tiết đã so và cách xử lý khác biệt. Công cụ kiểm cấu trúc và vân tay tệp. Người duyệt chịu trách nhiệm về đánh giá hình ảnh.
 
 ## Dọn file tạm và đưa tập lên Drive khi David chốt bản cuối
 

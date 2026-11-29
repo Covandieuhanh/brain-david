@@ -12,16 +12,18 @@ David duyệt ngày 29/11/2026: "đổi luôn, đã chuẩn là chuẩn giống 
 |---|---|---|
 | Máy đọc | mọi tên nằm trên đĩa hoặc máy gọi tới: file, thư mục, script, tệp trạng thái và tệp do script tạo ra, tên trên Drive, tên skill, mã lá, mã bước, lệnh và cờ dòng lệnh, tên phiên `screen`, nhãn lịch `com.david.*` | tiếng Anh chuẩn, viết đủ chữ, chữ thường, gạch nối |
 | Người đọc | luật, skill, hồ sơ, báo cáo, chú thích trong mã, lệnh David gõ cho bot Telegram (`/viec`, `/vang`) | tiếng Việt có dấu, đủ chữ, không viết tắt (AGENTS.md luật 1) |
-| Nội dung | lời video, phụ đề, bài đăng, tên tập (`episode-<tên tập>`) | tiếng Việt, giữ nguyên |
+| Nội dung | lời video, phụ đề, bài đăng, chữ bên trong tài liệu | tiếng Việt, giữ nguyên |
 
 Lý do: mọi AI (Claude, Codex, Gemini, Antigravity…) đọc tên tiếng Anh đủ chữ đúng nghĩa ngay; tên tiếng Việt không dấu bị đọc sai và bị viết tắt thêm.
 
+Lớp máy đọc áp dụng **mọi nơi làm việc** (David 29/11/2026: "phần nào có thể sẽ tương tác với máy đều là tiếng anh đầy đủ … Tôi muốn mọi nơi làm việc đều phải chuẩn như vậy"): repo, `~/Documents` (`1-career`, `2-personal`, sổ nhớ `notebook-bot`, Obsidian, tệp lẻ), `~/Movies` (cả tên tập sau `episode-`), Drive (cả tên tài liệu Google), bộ não Veltrix `~/Documents/brain-veltrix`.
+
 **Giữ nguyên, không đổi** (ngoại lệ có chủ đích, bộ kiểm không chặn):
-- Tên biến, khoá và giá trị dữ liệu bên trong mã cũ (`buoc`, `tieu_de`, kiểu cảnh `nguoi-mo`): dữ liệu đã lưu dùng chúng. Mã mới đặt tên tiếng Anh.
-- Tên tập sau tiền tố `episode-`, `preview-`, `highlight-`; ghi nhớ riêng máy sau tiền tố `device-`; tên riêng (người, kênh, sản phẩm).
-- Thư mục riêng của David: `~/Documents/1-…`, `~/Documents/2-…` và mọi thứ bên trong, trừ tên tệp mà bot tạo ra trong sổ nhớ `2-ca-nhan/so-tay` (thư mục `so-tay` giữ tên). Thư mục `bai-dang/video-san` của David cũng giữ tên.
-- Thư mục chứa khoá bot (`~/.claude/channels/so-tay`, `~/.claude/channels/dieu-hanh`), hồ sơ trình duyệt có đăng nhập (`~/.cache/david-mxh-chrome`), thư mục riêng của Claude và Codex (`~/.claude/projects/…`).
-- Tên trong repo khác (bộ não công ty Veltrix: `bo-nao-veltrix/dong-bo.sh`) và tên repo trên GitHub.
+- Tên biến, khoá và giá trị dữ liệu bên trong mã cũ (`buoc`, `tieu_de`, kiểu cảnh `nguoi-mo`): dữ liệu đã lưu dùng chúng. Tệp sinh theo mã cảnh của dự án video cũ (`media/<mã cảnh>.mov`, `checks/motion/<mã cảnh>@<giây>.png`) giữ theo mã. Mã mới đặt tên tiếng Anh.
+- Tên riêng (người, địa danh, kênh, sản phẩm như `van-phong-shop`, bài hát, kinh), mã băm, tên tệp của máy quay (`DJI_0031`).
+- Thư mục của ứng dụng ngoài (`~/Documents/ChatGPT`, `Codex`, `Zoom`) và dữ liệu Làng Taiga trên Drive (khoảng 138 nghìn mục của đơn vị khác).
+- Thư mục chứa khoá bot (`~/.claude/channels/so-tay`, `~/.claude/channels/dieu-hanh`; công cụ tự giữ), hồ sơ trình duyệt có đăng nhập (`~/.cache/david-mxh-chrome`), thư mục riêng của Claude và Codex (`~/.claude/projects/…`).
+- Tên repo trên GitHub (`brain-david`, `veltrix`).
 - Dòng có chữ `keep-old-name`: cố ý nói tới tên cũ (ví dụ thư mục của David); công cụ đổi tên và bộ kiểm bỏ qua dòng đó.
 
 ## 2. Đặt một tên mới (việc hằng ngày)
@@ -35,6 +37,8 @@ Lý do: mọi AI (Claude, Codex, Gemini, Antigravity…) đọc tên tiếng Anh
 
 1. Thêm dòng vào [bảng đổi tên](../../knowledge-base/rename-table.md): tên cũ, tên mới, nghĩa tiếng Việt. Tên có gạch nối thay ở mọi chỗ; tên một từ chỉ thay trong đường dẫn; tên tệp có hậu tố số (`anh-bia-228.jpg`) đổi phần trước hậu tố; trong nội dung chỉ đổi khi hậu tố là ngày đủ.
 2. Xem trước: `python3 -I automation/rename/rename.py knowledge-base/rename-table.md <thư mục>`; sửa bảng tới khi `trùng tên: 0` và mẫu đúng nghĩa.
+   Tên do người đặt (thư mục riêng, Drive, Obsidian, bộ não Veltrix: có dấu cách, dấu, chữ hoa) dùng `automation/rename/rename-by-map.py <bảng.json> <thư mục> --content [--skip <tên>]`: bảng tên đầy đủ để ngoài repo vì có tên người (`~/.local/share/rename-personal/map.json`, bảng cho `~/Movies`: `movies-map.json`). Thử trên bản sao trước (`cp -R` vào thư mục tạm, `git init`, chạy `--apply`, xem `git diff`).
+   Tìm tên còn sót mà bảng chưa có: `python3 -I automation/rename/find-old-names.py <thư mục> [--skip <tên>]`; đặt tên tiếng Anh cho từng tên rồi chạy lại tới khi chỉ còn ngoại lệ.
 3. **Dừng bot và lịch** dùng tệp sắp đổi (`launchctl bootout gui/$(id -u)/com.david.<tên>`), vì script đang chạy sẽ ghi lại tên cũ.
 4. `--apply` trên repo, rồi đổi dữ liệu ngoài repo cho khớp: `~/Movies` (tên và nội dung), Drive `deliverables`, `source-footage`, `mac-backup` và tệp trạng thái của bot (chỉ tên: `--names-only`), kho phiếu `~/.local/share/work-ticket`, tín hiệu `~/.claude/continuous-learning`, bộ nhớ đệm `~/.cache/edit-video-by-style`.
 5. Tìm phần công cụ không tự làm: tên một từ ghép bằng mã (`os.path.join(TT, "duyet")`, `Path(...) / 'la'`), tên ghép với biến (`"khung-0$i.jpg"`, `f"mau-{ten}"`), cờ argparse (giữ thuộc tính cũ bằng `dest=`), chuỗi so khớp (`startswith('het')`), mã bước và mã lá một từ, nhãn `com.david.*`, tên phiên `screen`.

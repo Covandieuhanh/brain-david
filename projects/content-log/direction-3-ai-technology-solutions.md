@@ -7,7 +7,7 @@ description: "Nhật ký nội dung hướng 3 giải pháp công nghệ AI (s�
 Luật ghi và khung mục: [README.md](README.md). Lằn ranh hướng này: David chỉ hứa kết quả làm ra được thật, không nêu tên đơn vị phía sau ("đội của mình" thì được),
 tên khách doanh nghiệp được ẩn trừ khi khách đồng ý.
 
-## 19/11/2026 · episode-marketing-noi-dau-nhu-cau · buổi 1:1 ở quán cà phê với một chị đang vận hành quán
+## 19/11/2026 · episode-marketing-pain-points-and-needs · buổi 1:1 ở quán cà phê với một chị đang vận hành quán
 Bản theo hướng: bản vừa 11:45 (S4, S7–S9) + clip dọc · Trạng thái: đã dựng 19/11 (`4-ban-huong-3/video-huong-3.mp4`), 3 clip dọc đã dựng 19/11 (`5-clip-doc-huong-3/`), chưa đăng
 Mốc: giây trên `long-source.mp4` của tập (đã bỏ phần số học).
 
@@ -27,7 +27,7 @@ Mốc: giây trên `long-source.mp4` của tập (đã bỏ phần số học).
 | Muốn hợp tác: khách viết ra nỗi đau, nhu cầu, định nghĩa "ok" bằng số (50 khách, 4,5 sao) | "chị viết ra các nỗi đau của chị, nhu cầu của chị trước… ok là ở đây nó phải có 50 khách" | 2024–2070 (33:44) | mục tiêu mơ hồ | phiếu đầu vào giải pháp | bước đầu phễu: phiếu nỗi đau + mục tiêu đo được |
 | Câu mở dùng lại từ hướng 2: phép thử nỗi đau | "không giải quyết được bất kỳ nỗi đau và nhu cầu nào thì đấy không phải marketing" | 2798 (46:38) | — | — | câu mở tư vấn |
 
-## 19/11/2026 · episode-may-do-giai-phap-ai · tối ngồi ghế đá với một anh đàn anh làm doanh nghiệp
+## 19/11/2026 · episode-tailored-ai-solution · tối ngồi ghế đá với một anh đàn anh làm doanh nghiệp
 Bản theo hướng: bản dài ngang 15:24 (Facebook cá nhân, fanpage) + 3 clip dọc A, B, C · Trạng thái: đã dựng 19/11, chờ đăng
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
@@ -46,8 +46,8 @@ Bản theo hướng: bản dài ngang 15:24 (Facebook cá nhân, fanpage) + 3 cl
 | Muốn giá trị chất lượng thì phải bỏ tiền nhiều hơn | "Ông muốn tạo ra giá trị chất lượng thì ông phải bỏ tiền nhiều hơn" | 2180–2189 (36:20) | — | — | câu chốt |
 
 
-## 20/11/2026 · episode-gan-ket-bang-cong-viec · chiều trò chuyện ở văn phòng một anh đàn anh
-Bản theo hướng: clip dọc D (1940–2052) · Trạng thái: đang dựng (trùng chủ đề episode-may-do-giai-phap-ai, đăng sau bộ đó)
+## 20/11/2026 · episode-bonding-through-work · chiều trò chuyện ở văn phòng một anh đàn anh
+Bản theo hướng: clip dọc D (1940–2052) · Trạng thái: đang dựng (trùng chủ đề episode-tailored-ai-solution, đăng sau bộ đó)
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | AI chỉ xử lý việc lặp đi lặp lại, không thay việc của con người | "chỉ dùng công nghệ AI để xử lý những tác vụ lặp đi lặp lại thôi" | 1940 (32:20) | sợ AI thay người / dùng sai chỗ | gói công nghệ | câu mở tư vấn |
@@ -55,7 +55,7 @@ Bản theo hướng: clip dọc D (1940–2052) · Trạng thái: đang dựng (
 | Mua công cụ về không biết dùng cũng không hơn gì; ngồi làm cùng người có kinh nghiệm rồi thì dễ dàng | "mua dạy nhờ khi không biết sử dụng là nó cũng không có gì hơn" | 1889 (31:29) | tự tìm hiểu một mình | gói kèm đào tạo | lý do cần trainer |
 
 ## 22/11/2026 · episode-dji0022-2111 · cà phê ở Hà Nội với hai đối tác (một anh điều hành hệ thống bán hàng, một chị trợ lý doanh nghiệp)
-Bản theo hướng: bản ngang 5:31 `episode-may-do-giai-phap` · Trạng thái: đã dựng 22/11, chờ đăng
+Bản theo hướng: bản ngang 5:31 `episode-tailored-solution` · Trạng thái: đã dựng 22/11, chờ đăng
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | Tự động làm video chỉ là giải pháp rất nhỏ; chính ngạch là giải nỗi đau và nhu cầu | "Còn cái chính ngạch của bọn em là bọn em giải quyết được nỗi đau và nhu cầu" | 683–690 (11:23) | — | định vị gói | câu mở tư vấn |
@@ -67,7 +67,7 @@ Bản theo hướng: bản ngang 5:31 `episode-may-do-giai-phap` · Trạng thá
 | Cùng công cụ nhưng mỗi người dùng khác; quan trọng là dùng được | "Quan trọng là anh phải dùng được" | 1339–1352 (22:19) | mua về không dùng | gói kèm đào tạo | câu chốt |
 
 ## 23/11/2026 · episode-dji0028-2311 · chiều cà phê ngoài trời với một anh chủ doanh nghiệp du lịch
-Bản theo hướng: bản ngang 3:47 `episode-quy-trinh-cho-ai` · Trạng thái: đã dựng 24/11 (chế độ tự chạy), chờ đăng
+Bản theo hướng: bản ngang 3:47 `episode-processes-for-ai` · Trạng thái: đã dựng 24/11 (chế độ tự chạy), chờ đăng
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | Gom người cùng một nỗi đau, làm demo trước, cho họ tự hỗ trợ nhau — chưa cần nói giải pháp | "20 ông đã hỗ trợ nhau được rồi" | 1380–1427 (23:00) | hội thảo khó mời | hội thảo theo nỗi đau | kịch bản mời hội thảo |
@@ -77,7 +77,7 @@ Bản theo hướng: bản ngang 3:47 `episode-quy-trinh-cho-ai` · Trạng thá
 | Nhật ký của nhân viên đưa AI đọc để lấy kiến thức của người này cho người kia | "Cho AI vào đọc hết" | 1938–1980 (32:18) | kiến thức nằm trong đầu từng người | gói công nghệ + đào tạo | ví dụ |
 
 ## 22/11/2026 · episode-dji0025-2211 · sáng cà phê ngoài trời với một anh làm quan hệ đối tác
-Bản theo hướng: bản ngang 5:42 `episode-ung-dung-ai-doc-gu-khach` · Trạng thái: đã dựng 25/11 (chế độ tự chạy), chờ đăng
+Bản theo hướng: bản ngang 5:42 `episode-ai-reading-customer-taste` · Trạng thái: đã dựng 25/11 (chế độ tự chạy), chờ đăng
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | May đo giải pháp video theo từng người: cách nói, nội dung, nền tảng khác nhau | "bọn em sẽ may đo cái giải pháp làm video" | 1790–1816 (29:50) | làm video theo mẫu chung không trúng | gói video may đo | câu định vị |
@@ -88,7 +88,7 @@ Bản theo hướng: bản ngang 5:42 `episode-ung-dung-ai-doc-gu-khach` · Tr�
 | LinkedIn: tìm theo chức danh (Head of partnership, CEO), kết bạn đều mỗi ngày, đăng bài chuyên môn (ý của anh đối diện, chưa dựng) | "Ở đây có một kênh để xây là LinkedIn" | 2390–3070 (39:40) | khó tìm người ra quyết định | — | kênh tìm khách doanh nghiệp |
 
 ## 25/11/2026 · episode-dji0031-2511 · buổi trò chuyện trong văn phòng, hai người
-Bản theo hướng: bản ngang 3:17 `episode-ai-may-do-cho-khach` · Trạng thái: đã dựng 25/11 (chế độ tự chạy), chờ đăng. Bản ngắn vì phần còn lại của bản chép lời bị nhiễu.
+Bản theo hướng: bản ngang 3:17 `episode-ai-tailored-for-customers` · Trạng thái: đã dựng 25/11 (chế độ tự chạy), chờ đăng. Bản ngắn vì phần còn lại của bản chép lời bị nhiễu.
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|
 | Người làm công nghệ: ngồi nói 4–5 tiếng, tách một video 30 phút về một mảng | "Em bóc tách ra một cái khung về hàng hóa chẳng hạn" | 52–63 (0:52) | có nhiều tư liệu nhưng không làm thành nội dung | gói video | ví dụ mở đầu |
@@ -96,9 +96,9 @@ Bản theo hướng: bản ngang 3:17 `episode-ai-may-do-cho-khach` · Trạng t
 | Làm may đo, không sản xuất số lượng lớn; khoá học đại trà học xong không phù hợp | "bọn em thuộc dạng may đo, bọn em không thuộc dạng sản xuất số lượng lớn" | 1966–1969 (32:46) | mua đồ đại trà không vừa | gói may đo | câu định vị chính |
 | Mỗi người nội dung, người xem, thẩm mỹ khác nhau nên phải tuỳ chỉnh theo khách | "mình sẽ custom cho khách" | 1991–2008 (33:11) | video làm theo mẫu chung không trúng | gói video may đo | giải thích khác biệt |
 | Mua áo đại trà về mặc không vừa, sửa xong thành lỗi | "mua áo này rộng về mặc không vừa đâu" | 2018–2024 (33:38) | — | — | ví dụ so sánh |
-| Chốt được quy trình rồi thì dần dần đóng lại | "Chốt được rồi thì mình lần lần đóng lại quy trình đấy" | 2246–2252 (37:26) | quy trình mỗi lần một cách | gói quy trình cho AI | ý nối với `episode-quy-trinh-cho-ai` |
+| Chốt được quy trình rồi thì dần dần đóng lại | "Chốt được rồi thì mình lần lần đóng lại quy trình đấy" | 2246–2252 (37:26) | quy trình mỗi lần một cách | gói quy trình cho AI | ý nối với `episode-processes-for-ai` |
 
-## 26/11/2026 · episode-ai-san-xuat-video · quay một mình ở văn phòng, cho xem trên máy tính
+## 26/11/2026 · episode-ai-video-production · quay một mình ở văn phòng, cho xem trên máy tính
 Bản theo hướng: bản ngang 2:20 và clip ngắn ngang 53 giây · Trạng thái: đã dựng 26/11, chờ đăng
 | Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
 |---|---|---|---|---|---|

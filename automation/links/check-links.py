@@ -19,7 +19,7 @@ Link tới ghi nhớ riêng máy (device-*, không lên GitHub) thiếu thì b�
 
 Dùng:
   python3 automation/links/check-links.py                      kiểm bộ não + sinh chỉ mục
-  python3 automation/links/check-links.py --root ~/Documents/2-ca-nhan/so-tay
+  python3 automation/links/check-links.py --root ~/Documents/2-personal/notebook-bot
   thêm --details để liệt kê từng file mồ côi / thiếu mô tả
 """
 import os, re, sys, glob
@@ -41,7 +41,7 @@ MIEN_MO_TA = {
 }
 BO_QUA = ("/node_modules/", "/assets/")
 # Dữ liệu thô chép lại từ nơi khác (kho gom theo ngày): không kiểm link bên trong.
-THO = ("data-store/ngay/",)
+THO = ("data-store/days/",)
 
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 WIKI = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")

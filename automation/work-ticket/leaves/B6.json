@@ -123,15 +123,18 @@
    "doc": [
     "{REPO}/skills/video-production/layout-design/layout.md",
     "{REPO}/skills/video-production/modules/07-illustration-scenes/README.md",
-    "{REPO}/skills/video-production/modules/08-ending/README.md"
+    "{REPO}/skills/video-production/modules/08-ending/README.md",
+    "{REPO}/skills/video-production/modules/17-quality-control/README.md"
    ],
    "bang_chung": [
     "scene-plan.md",
-    "motion/src/scenes.js"
+    "motion/src/scenes.js",
+    "checks/motion-plan.json"
    ],
    "kiem": [
     "node {SKILL}/scripts/review-scenes.mjs {P} --official",
-    "python3 -I {SKILL}/scripts/check-effects-have-models.py {P}/motion/src/scenes.js"
+    "python3 -I {SKILL}/scripts/check-effects-have-models.py {P}/motion/src/scenes.js",
+    "python3 -I {SKILL}/scripts/check-motion-review.py {P} plan"
    ]
   },
   {
@@ -175,13 +178,15 @@
    "lenh": "python3 -I {SKILL}/scripts/check-final.py {P}",
    "bang_chung": [
     "checks/final/final.json",
-    "checks/final/contact-sheet.jpg"
+    "checks/final/contact-sheet.jpg",
+    "checks/final/motion-review.json"
    ],
    "kiem": [
-    "python3 -I {SKILL}/scripts/check-final.py {P}"
+    "python3 -I {SKILL}/scripts/check-final.py {P}",
+    "python3 -I {SKILL}/scripts/check-motion-review.py {P} final"
    ],
    "kiem_lai": true,
-   "mat": "mở checks/final/contact-sheet.jpg: từng mốc quanh điểm cắt, điểm đổi khung, đầu · giữa · cuối mỗi cảnh, màn chốt; nghe các chỗ nối và câu phủ định, số liệu"
+   "mat": "phát MP4 cuối liền mạch với tiếng, đối chiếu từng đoạn ý, ghi mốc và tác dụng chuyển động; xem bảng ảnh để rà mặt, chữ và điểm nối"
   },
   {
    "id": "publishing",

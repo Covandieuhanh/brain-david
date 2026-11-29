@@ -14,7 +14,7 @@ if [ -n "$2" ]; then # chạy bù: báo phiên giờ gốc để làm cho đúng
 $LOI"; TEN="Lịch · $ID · $(date -j -f %F "${2:0:10}" +%d/%m 2>/dev/null || date +%d/%m) (bù)"
 fi
 # Bộ não công ty (Veltrix): cho phiên lịch ghi được vào đó (mục 🏢 của tổng hợp tin).
-THEM=""; [ -d "$HOME/Documents/bo-nao-veltrix" ] && THEM="--add-dir $HOME/Documents/bo-nao-veltrix"
+THEM=""; [ -d "$HOME/Documents/brain-veltrix" ] && THEM="--add-dir $HOME/Documents/brain-veltrix"
 # Đóng phiên lần trước của cùng việc nếu còn sót (bình thường notebook-bot/close-session.py đã đóng khi xong).
 for s in $(screen -ls 2>/dev/null | awk -v t=".schedule-$ID" '$1 ~ t"$" {print $1}'); do screen -S "$s" -X quit; done
 screen -dmS "schedule-$ID" -h 3000 bash -c "cd '$NAO' && for v in \$(env | grep -o '^CLAUDE[A-Z_]*'); do unset \$v; done; unset TELEGRAM_STATE_DIR ENABLE_TOOL_SEARCH ENABLE_CLAUDEAI_MCP_SERVERS CLAUDE_CODE_DISABLE_AUTO_MEMORY TELEGRAM_VIEC; exec env $GON claude $THEM --chrome --remote-control=\"\$1\" --permission-mode auto \"\$0\"" "$LOI" "$TEN"

@@ -4,11 +4,11 @@ description: "Cách xuất slide gói dựng video bằng AI ra PowerPoint (pptx
 
 # Xuất slide ra PowerPoint (mở được bằng app Mở Tài Liệu, Keynote, PowerPoint)
 
-Đầu ra: `~/Documents/1-nghe-nghiep/goi-dao-tao-dung-video-ai/slide-pptx/` (không lên GitHub).
+Đầu ra: `~/Documents/1-career/training-package-ai-video-editing/slide-pptx/` (không lên GitHub).
 
 | File ra | Từ đâu | Sửa chữ được |
 |---|---|---|
-| `bai-1…8-*.pptx` | mã gốc `../bai-N/` → bản xem `slide-ban-xem/bai-N.html` (`build-viewer.py`) → chụp (`screenshot.mjs`) → `export-pptx.py` | không (mỗi slide là ảnh) |
+| `lesson-1…8-*.pptx` | mã gốc `../bai-N/` → bản xem `slide-preview/bai-N.html` (`build-viewer.py`) → chụp (`screenshot.mjs`) → `export-pptx.py` | không (mỗi slide là ảnh) |
 | `ghi-chu-trainer-8-bai.docx` | ghi chú trainer của 8 bài (`export-docx.py`) | có |
 | `bai-0-tong-quan-goi.pptx` | `1-process.md`, `2-roadmap.md`, `4-survey-and-acceptance-form.md` (`build-additions.py`) | có |
 | `form-set.pptx` | `form-set/01…04` (`build-additions.py`) | có |
@@ -26,19 +26,19 @@ description: "Cách xuất slide gói dựng video bằng AI ra PowerPoint (pptx
 python3 -m venv venv && venv/bin/pip install python-pptx python-docx pillow
 ```
 ```bash
-python3 add-slide.py && python3 build-viewer.py ~/Documents/1-nghe-nghiep/goi-dao-tao-dung-video-ai/slide-ban-xem
+python3 add-slide.py && python3 build-viewer.py ~/Documents/1-career/training-package-ai-video-editing/slide-preview
 ```
 ```bash
-node screenshot.mjs ~/Documents/1-nghe-nghiep/goi-dao-tao-dung-video-ai/slide-ban-xem png
+node screenshot.mjs ~/Documents/1-career/training-package-ai-video-editing/slide-preview png
 ```
 ```bash
-venv/bin/python export-pptx.py png ~/Documents/1-nghe-nghiep/goi-dao-tao-dung-video-ai/slide-pptx
+venv/bin/python export-pptx.py png ~/Documents/1-career/training-package-ai-video-editing/slide-pptx
 ```
 ```bash
-venv/bin/python export-docx.py png ~/Documents/1-nghe-nghiep/goi-dao-tao-dung-video-ai/slide-pptx
+venv/bin/python export-docx.py png ~/Documents/1-career/training-package-ai-video-editing/slide-pptx
 ```
 ```bash
-venv/bin/python build-additions.py ~/Documents/1-nghe-nghiep/goi-dao-tao-dung-video-ai/slide-pptx
+venv/bin/python build-additions.py ~/Documents/1-career/training-package-ai-video-editing/slide-pptx
 ```
 Kiểm hiển thị từng slide như Quick Look thấy: `bash checks.sh <file.pptx> <thư mục ra>` rồi xem `sheet-*.png`.
 Sửa slide 8 bài: sửa `../bai-N/presentation-pages/*.html` (thứ tự ở `slide-deck.json`, kiểu ở `../slide-interface.css`), ảnh thật ánh xạ ở `blob-image.json`.

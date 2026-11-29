@@ -14,13 +14,13 @@ các bước để trainer lại**.
 ## Kế hoạch
 | Nhịp | Làm gì | Ra gì |
 |---|---|---|
-| **Mỗi đêm 23:00** | Script gom phần mới (không tốn token) → Claude phân loại | `data-store/ngay/<ngày>.md`, thêm dòng vào `raw-materials.md`, cộng `pain-points.md` |
+| **Mỗi đêm 23:00** | Script gom phần mới (không tốn token) → Claude phân loại | `data-store/days/<ngày>.md`, thêm dòng vào `raw-materials.md`, cộng `pain-points.md` |
 | **Sáng thứ 6 06:30** (ngày tổng kết tuần) | Claude đóng gói từ nguyên liệu tuần | bổ sung gói đang chạy, bài phễu nháp, đề xuất gói mới khi ít nhất 5 người cùng gặp một nỗi đau, phiếu tuần, tin Telegram |
 
 David chốt 14/11/2026: nhịp đêm + tuần; gói đang chạy tự bổ sung, gói mới chỉ đề xuất khi ít nhất 5 người cùng gặp một nỗi đau (khớp mốc phễu); kho thô chỉ ở máy.
 
 ## Quy trình
-1. **Gom** (`collect.py`): script đọc phần mới kể từ lần trước ở mọi nguồn, ghi một file ngày trong `~/Documents/2-ca-nhan/so-tay/data-store/`.
+1. **Gom** (`collect.py`): script đọc phần mới kể từ lần trước ở mọi nguồn, ghi một file ngày trong `~/Documents/2-personal/notebook-bot/data-store/`.
 2. **Phân loại** (skill, việc 1): Claude ghi mỗi ý một dòng: hướng · tầng / mục tiêu · nỗi đau · bán được gì · dạng sản phẩm.
 3. **Đếm nỗi đau**: Claude gộp cùng một nỗi đau vào một dòng, đếm số người khác nhau gặp nó.
 4. **Đóng gói** (skill, việc 2): nguyên liệu thuộc gói đang chạy thì bổ sung bài học, ví dụ, câu hỏi thường gặp; nguyên liệu kể chuyện thật thì thành bài phễu nháp; nỗi đau có ít nhất 5 người thì thành phiếu đề xuất gói mới.

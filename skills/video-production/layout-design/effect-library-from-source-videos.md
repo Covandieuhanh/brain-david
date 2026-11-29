@@ -14,9 +14,9 @@ David được phép dùng (trên máy và Drive `mac-backup/video/<tập>/1-sou
 
 1. **Kiểm kê kho:** chỉ tính hiệu ứng có hình mẫu (bỏ các loại trong `archived-effects.json`, David 28/11/2026). Liệt kê mọi kiểu có code (`bocuc` các `kieu`, `diagram`/`illus` các `mode`, `nhan`, `phong`, `custom/` mọi cảnh trong
    `entry.js`) và mọi cách "chưa code" ở `layout.md`. Mỗi kiểu ghi dấu hiệu bắt buộc lấy từ bảng 4c.
-2. **Gom nguồn:** chép video gốc về `~/Movies/episode-kho-hieu-ung-<ngày>/1-source/` (lá B2). Ưu tiên video David nói một mình, có liệt kê, con số,
+2. **Gom nguồn:** chép video gốc về `~/Movies/episode-effect-library-<ngày>/1-source/` (lá B2). Ưu tiên video David nói một mình, có liệt kê, con số,
    so sánh, quy trình. Ổ Drive chưa tải tệp về thì đọc bằng `cat <tệp> > <đích>` có thử lại (lệnh `cp` dễ hết thời gian chờ với tệp lớn).
-3. **Chép lời** từng nguồn chưa có lời: `zsh $SKILL/scripts/analyze-video.sh <video> ~/Movies/episode-kho-hieu-ung-<ngày>/loi/<tên>`.
+3. **Chép lời** từng nguồn chưa có lời: `zsh $SKILL/scripts/analyze-video.sh <video> ~/Movies/episode-effect-library-<ngày>/speech/<tên>`.
 4. **Nội dung chọn hiệu ứng, không phải hiệu ứng đi tìm đoạn** (David 28/11/2026: điều quan trọng nhất là nhận diện được nội dung này nên dùng
    hiệu ứng nào cho hợp lý; bản đầu đặt tám hiệu ứng lên cùng một đoạn lời nên phần lớn là gượng).
    - Đọc lời từng nguồn theo mạch, cắt thành các ý trọn. Với mỗi ý, hỏi như khi dựng video thật (`selection-guide.md` bước 4): cái khó của người xem
@@ -38,13 +38,13 @@ David được phép dùng (trên máy và Drive `mac-backup/video/<tập>/1-sou
    (thêm `--vertical` cho nhóm chỉ dùng khung dọc). Script cắt và nối đoạn, chép lời **từng đoạn** (mốc từ đúng; chép một lượt cả video ghép dài
    làm mốc trôi hơn 1 giây), ghi cảnh và chương vào `scenes.js`, chạy `match-text-to-speech.py --fix` để mọi chữ trên hình hiện đúng lúc nói,
    rồi ghi mốc đã khớp ngược về `doan.json`. Ra `source-video.mp4`, `timestamp-table.json`, `timestamp-table.md`, `loi/`.
-7. **Dựng như một video thường:** `create-project.sh <source-video.mp4> "" kho-hieu-ung-<ngày>` → chép `<thư mục>/loi/*.srt` vào
+7. **Dựng như một video thường:** `create-project.sh <source-video.mp4> "" effect-library-<ngày>` → chép `<thư mục>/speech/*.srt` vào
    `checks/source/` (thay bản `analyze-video.sh`) → `captions.py` → `scene-plan.md` (Chẩn đoán đủ dòng) → `face-position.sh` →
    `preview-stills.mjs` (chụp đầu / giữa / cuối từng cảnh mới) → `render-layers.mjs` → `export-final.py`. Không có thẻ tiêu đề hay chữ ghi chú
    trên hình; tên hiệu ứng nằm ở `timestamp-table.md` và chương. Trước khi xuất, `match-text-to-speech.py <scenes.js> checks/source/word-timestamps.srt` phải
    báo 0 mục lệch, 0 mục không thấy trong lời; `check-effects-have-models.py <scenes.js>` báo 0 hiệu ứng không có mẫu.
 8. **Giao:** bản dựng + `timestamp-table.md` (hiệu ứng · nguồn · mốc gốc · mốc trong bản xem) + danh sách hiệu ứng chưa có cảnh hoặc chưa có code.
-   Đây là bản nội bộ để David xem, không đăng; lưu trên máy và Drive `deliverables/episode-kho-hieu-ung-<ngày>/`.
+   Đây là bản nội bộ để David xem, không đăng; lưu trên máy và Drive `deliverables/episode-effect-library-<ngày>/`.
 
 ## Điểm duyệt
 Không có Đ1 (đã có lá). Đ3 khi một hiệu ứng mới đụng màu chủ đạo hay chữ ký nhận diện của kênh (bản tái dựng giữ màu mẫu, không đổi nhận diện kênh).

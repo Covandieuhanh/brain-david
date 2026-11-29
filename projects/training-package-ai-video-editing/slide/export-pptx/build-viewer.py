@@ -1,5 +1,5 @@
-# build-viewer.py <thư mục slide-ban-xem>
-# Dựng lại bai-1…8.html (bản xem trên máy, nguồn để chụp ra pptx) từ mã gốc trong repo:
+# build-viewer.py <thư mục slide-preview>
+# Dựng lại lesson-1…8.html (bản xem trên máy, nguồn để chụp ra pptx) từ mã gốc trong repo:
 # slide-interface.css + bai-N/slide-deck.json (thứ tự) + bai-N/presentation-pages/*.html. Ảnh /_blob/… đổi sang anh/… theo blob-image.json.
 # Lần đầu (chưa có blob-image.json) thì dò ánh xạ từ bản xem cũ.
 import json, os, re, sys

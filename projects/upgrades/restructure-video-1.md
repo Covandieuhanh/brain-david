@@ -213,7 +213,7 @@ A8, A9, A15, A20, A23, A28, A48, A56, A60 (hashtag 2–3), B16, B21, B26, B32, B
    ➡️ Đề xuất: giữ đoạn ghép mở đầu; thẻ tiêu đề chỉ ghi tên chương trình / tên nơi (nhãn cố định) hoặc lời nguyên văn; bỏ "TẬP NÀY CÓ GÌ?" và lời mời tự viết. · Khác: giữ nguyên mẫu vlog như cũ.
 4. **Học video mẫu — "Xong khi" số 2** còn ghi "màu, font, nét vẽ, chuyển động, nhạc kênh không đổi", trái với "thẩm mỹ chỉ giữ chữ ký".
    ➡️ Đề xuất: sửa thành *"chữ ký nhận diện (cam, hai font, thành phần cố định) không đổi"*. · Khác: giữ nguyên.
-5. **Việc thật để chấm (bước 5):** ➡️ Đề xuất: làm một đoạn khoảng 30–60 s trọn một ý từ `episode-5-nguyen-tac-tien` (video người nói ngang, đã có dự án) theo bản luật mới, chỉ render khi David đồng ý. · Khác: một clip highlight dọc.
+5. **Việc thật để chấm (bước 5):** ➡️ Đề xuất: làm một đoạn khoảng 30–60 s trọn một ý từ `episode-five-money-principles` (video người nói ngang, đã có dự án) theo bản luật mới, chỉ render khi David đồng ý. · Khác: một clip highlight dọc.
 
 ## Trả lời của David
 David trả lời "Đồng ý cả 5"; Claude áp dụng đúng 5 đề xuất ở trên.
@@ -235,9 +235,9 @@ Claude thêm "## Tái bản 1" vào đầu 3 nhật ký thay đổi (edit-video-
 - **Công cụ đo sau tái bản:** dấu ngày 165 thành 3 (2 trong file mẫu đã chuyển kho, 1 là tên file nguồn học) · trùng 5 thành 0 · dòng 3292 thành 3236.
   "Câu ghi đè" 81 thành 33, nhưng **cả 33 là chữ "thay" thường** ("chữ chính thay phụ đề", "nói thay lời"): regex `\bTHAY\b` trong
   `measure-overlap.py` chạy với `re.I` nên khớp mọi chữ "thay". Số câu ghi đè thật là 0. Cần sửa công cụ đo (ngoài phạm vi tái bản bộ video).
-- **Mẫu chuẩn:** `check-sample.py` 5/5 ✓ giữ nguyên (SSIM 0,982–0,990); node_modules được liên kết tạm từ episode-5-nguyen-tac-tien rồi đã gỡ.
+- **Mẫu chuẩn:** `check-sample.py` 5/5 ✓ giữ nguyên (SSIM 0,982–0,990); node_modules được liên kết tạm từ episode-five-money-principles rồi đã gỡ.
 - **Việc thật:** David đồng ý nên Claude dựng `~/Movies/episode-thu-tai-ban-video-1/2-full-version/final-video.mp4` (43,3 s, ngang) từ bản sạch
-  `episode-5-nguyen-tac-tien` 4:10–4:56 theo bản luật mới: không thẻ tiêu đề, 3 kiểu (nhan · diagram from-to ở đỉnh · cta nguyên văn), đường
+  `episode-five-money-principles` 4:10–4:56 theo bản luật mới: không thẻ tiêu đề, 3 kiểu (nhan · diagram from-to ở đỉnh · cta nguyên văn), đường
   cảm xúc trong `scene-plan.md`. Soát cảnh P0/P1/P2 = 0; âm −14,2 LUFS, đỉnh −1,9 dB, rè +0,3 dB. **Chờ David chấm.**
   Claude gặp 2 lỗi code có sẵn (không do tái bản): (a) `render-layers.mjs` dừng ở bước thẻ cuối trên Node 24 vì `end-screen.js → progress-bar.js` import
   `profile.json` không có `with {type: 'json'}` — Claude đã render tạm thẻ cuối bằng script riêng trong dự án thử; (b) `normalize-loudness.py` tự chạy

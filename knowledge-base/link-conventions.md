@@ -35,10 +35,10 @@ Kiến thức đáng giữ từ trao đổi với David (kể cả phần Claude
 
 ## Sổ tay riêng (chỉ trên máy)
 
-`~/Documents/2-ca-nhan/so-tay/` (danh bạ, việc, nhắc, tài chính, tin nhắn, kho gom) theo cùng quy ước nhưng **không đưa lên GitHub**, sao lưu lên Drive. Bot Sổ nhớ ghi các sổ, nên không thêm khối mô tả vào file của bot: mô tả nằm ở dòng của file đó trong `notebook-bot/maps.md` (chữ sau " — "); liên kết tới thư mục (sổ theo tháng, theo ngày) được tính là liên kết tới mọi file trong đó. Chỉ mục `notebook-bot/index-catalog.md` do công cụ tự sinh. Bộ não không liên kết vào sổ tay (thiết bị khác không có), chỉ ghi đường dẫn trong dấu `` ` ``. Tra: `grep -i "<từ khoá>" ~/Documents/2-ca-nhan/so-tay/index-catalog.md`.
+`~/Documents/2-personal/notebook-bot/` (danh bạ, việc, nhắc, tài chính, tin nhắn, kho gom) theo cùng quy ước nhưng **không đưa lên GitHub**, sao lưu lên Drive. Bot Sổ nhớ ghi các sổ, nên không thêm khối mô tả vào file của bot: mô tả nằm ở dòng của file đó trong `notebook-bot/maps.md` (chữ sau " — "); liên kết tới thư mục (sổ theo tháng, theo ngày) được tính là liên kết tới mọi file trong đó. Chỉ mục `notebook-bot/index-catalog.md` do công cụ tự sinh. Bộ não không liên kết vào sổ tay (thiết bị khác không có), chỉ ghi đường dẫn trong dấu `` ` ``. Tra: `grep -i "<từ khoá>" ~/Documents/2-personal/notebook-bot/index-catalog.md`.
 
 ## Công cụ kiểm tra
 
 - `python3 automation/links/check-links.py`: báo liên kết gãy, file mồ côi, file thiếu mô tả; sinh lại `index-catalog.md`. Có liên kết gãy thì công cụ trả lỗi.
-- Chạy tự động trong `automation/sync.sh` trước khi push lên GitHub: có liên kết gãy trong bộ não thì không push; sổ tay riêng (`--root ~/Documents/2-ca-nhan/so-tay`) chỉ kiểm và sinh chỉ mục, không chặn.
+- Chạy tự động trong `automation/sync.sh` trước khi push lên GitHub: có liên kết gãy trong bộ não thì không push; sổ tay riêng (`--root ~/Documents/2-personal/notebook-bot`) chỉ kiểm và sinh chỉ mục, không chặn.
 - `python3 automation/links/measure-retrieval.py`: đo 10 câu hỏi thử (`test-questions.json`), so sánh cách tìm toàn văn với cách tìm qua chỉ mục. Chạy lại khi kho tăng thêm nhiều để biết lúc nào cần tìm theo nghĩa.

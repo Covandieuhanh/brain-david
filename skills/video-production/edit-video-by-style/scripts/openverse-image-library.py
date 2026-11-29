@@ -2,7 +2,7 @@
 #   search <dự án> <search-keywords.json>   search-keywords.json = [{"key": "02", "q": "waiter restaurant"}, ...]
 #       → images/candidates.json + images/small-images/<key>_<i>.jpg + images/contact-sheet/<key>.jpg (8 ảnh/hàng, đánh số 0–7 từ trái)
 #   fetch <dự án> <chosen-images.json>       chosen-images.json = {"02": 5, "05": 0, ...}  (key → số thứ tự ảnh trong hàng)
-#       → motion/public/anh/<key>.jpg + images/credits.tsv
+#       → motion/public/images/<key>.jpg + images/credits.tsv
 # Openverse chậm (10–30 s/lượt) nên chạy tuần tự; lượt lỗi tự thử lại. Openverse không trả lời (đã gặp: quá giờ cả
 # loạt) → tự chuyển sang tìm thẳng trên Wikimedia Commons (chỉ giữ CC0 / PD / CC BY / CC BY-SA — dùng thương mại được).
 import json, os, re, subprocess, sys, time, urllib.parse, urllib.request
@@ -76,7 +76,7 @@ def search(project, qfile):
 def fetch(project, pfile):
     img = os.path.join(project, "images")
     res = json.load(open(os.path.join(img, "candidates.json")))
-    photos = os.path.join(project, "motion/public/anh")
+    photos = os.path.join(project, "motion/public/images")
     os.makedirs(photos, exist_ok=True)
     cpath = os.path.join(img, "credits.tsv")
     credits = {}

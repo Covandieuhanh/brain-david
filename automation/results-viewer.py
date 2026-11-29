@@ -15,18 +15,18 @@ ROOTS = {  # id → (thư mục, nhãn)
     "mac": (os.path.join(H0, "Movies"), "Mac · đang làm"),
     "luu": (os.path.join(DRIVE, "mac-backup/video"), "Drive · dự án"),
     "xong": (os.path.join(DRIVE, "deliverables"), "Drive · deliverables"),
-    "bai": (os.path.join(H0, "Documents/1-nghe-nghiep/bai-dang"), "Bài đăng Facebook cá nhân"),
+    "post": (os.path.join(H0, "Documents/1-career/posts"), "Bài đăng Facebook cá nhân"),
 }
 DANH_MUC = os.path.join(H0, "Movies/_content-catalog/content-catalog.md")
 PORT = int(os.environ.get("PORT", 8765))
 VID, IMG = (".mp4", ".mov", ".m4v"), (".jpg", ".jpeg", ".png", ".webp")
-ALIAS = {"dung-mua-nhung-thu-ma-ban-thich": "dung-mua-thu-ban-thich"}   # cùng một tập, hai tên thư mục
+ALIAS = {}   # tên cũ → tên mới của cùng một tập (để trống: mọi nơi đã cùng tên)
 TEN = {  # tên hiển thị gọn
-    "ban-ca-ngay": "Bận cả ngày mà không ra kết quả", "marketing-noi-dau-nhu-cau": "Marketing là nỗi đau và nhu cầu", "may-do-giai-phap-ai": "May đo giải pháp AI", "cuoc-goi-hop-tac": "Cuộc gọi hợp tác", "giao-dich-hang-hoa": "Lý do chọn giao dịch hàng hoá",
-    "di-trainer": "Trainer cho người làm trainer", "muc-tieu-su-menh": "Mục tiêu và sứ mệnh", "thi-lai-dai-hoc": "Thi lại 4 lần đại học",
-    "su-tap-trung": "Sự tập trung", "cuoc-song-giau-co": "Cuộc sống giàu có", "dung-mua-thu-ban-thich": "Đừng mua những thứ bạn thích",
-    "5-nguyen-tac-tien": "5 nguyên tắc quản lý tiền", "di-bo-hang-ngay": "Đi bộ hằng ngày", "thoi-quen-nho": "Thói quen nhỏ (phơi nắng)",
-    "vong-dong-xu": "Vòng đồng xu cổ", "nang-luc": "Năng lực (thumbnail)", "vlog-the-view-vung-tau": "Vlog The View Vũng Tàu",
+    "busy-all-day": "Bận cả ngày mà không ra kết quả", "marketing-pain-points-and-needs": "Marketing là nỗi đau và nhu cầu", "tailored-ai-solution": "May đo giải pháp AI", "partnership-call": "Cuộc gọi hợp tác", "commodity-trading": "Lý do chọn giao dịch hàng hoá",
+    "becoming-a-trainer": "Trainer cho người làm trainer", "goals-and-mission": "Mục tiêu và sứ mệnh", "retaking-university-exam": "Thi lại 4 lần đại học",
+    "focus": "Sự tập trung", "wealthy-life": "Cuộc sống giàu có", "dont-buy-what-you-like": "Đừng mua những thứ bạn thích",
+    "five-money-principles": "5 nguyên tắc quản lý tiền", "daily-walking": "Đi bộ hằng ngày", "small-habits": "Thói quen nhỏ (phơi nắng)",
+    "coin-cycle": "Vòng đồng xu cổ", "nang-luc": "Năng lực (thumbnail)", "vlog-the-view-vung-tau": "Vlog The View Vũng Tàu",
     "vlog-nhan-xe-vf3": "Vlog nhận xe VF3", "vlog-mieu-ba-cam": "Vlog Miếu Bà Cam",
 }
 BO = {"checks", "motion", "images", "src", "node_modules", "references", "media", "1-source", "9-luu-cu", "contact-sheet", "small-images", "public"}
@@ -381,20 +381,20 @@ def _mac_html(inner):
             f"<main>{inner}</main></html>")
 
 # ---------- trang bài đăng (David 17/11/2026: "tạo riêng 1 trang … với đầy đủ mọi thứ trong 1 bài đăng để tôi lên copy nội dung và tự tải ảnh") ----------
-# Đọc ~/Documents/1-nghe-nghiep/bai-dang/YYYY-MM-DD/bai.md (đầu file: "# tiêu đề", các dòng ghi chú, "Tệp: <đường dẫn video>" nếu có; sau "---" là chữ đăng)
-# + anh.png. Nút Đã đăng ghi file .posted trong thư mục ngày. Hệ thống lịch: projects/posting-schedule.md.
-MA_BAI = r"(\d{4}-\d{2}-\d{2}|video-san/[a-z0-9-]+)"   # bài theo ngày, hoặc video sẵn (không thuộc lịch)  # keep-old-name: thư mục bài đăng trong Documents/1-nghe-nghiep giữ tên của David
+# Đọc ~/Documents/1-career/posts/YYYY-MM-DD/post.md (đầu file: "# tiêu đề", các dòng ghi chú, "Tệp: <đường dẫn video>" nếu có; sau "---" là chữ đăng)
+# + image.png. Nút Đã đăng ghi file .posted trong thư mục ngày. Hệ thống lịch: projects/posting-schedule.md.
+MA_BAI = r"(\d{4}-\d{2}-\d{2}|ready-video/[a-z0-9-]+)"   # bài theo ngày, hoặc video sẵn (không thuộc lịch)
 THU = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật"]
 
 def bai_doc(ngay):
-    d = os.path.join(ROOTS["bai"][0], ngay); txt = read("bai", f"{ngay}/bai.md")
+    d = os.path.join(ROOTS["post"][0], ngay); txt = read("post", f"{ngay}/post.md")
     dau, _, than = txt.partition("\n---\n")
     dong = dau.strip().splitlines(); tieu = dong[0].lstrip("# ").strip() if dong else ngay
     ghi = [l for l in dong[1:] if l.strip() and not l.startswith(("Tệp:", "Lọc:"))]
     loc = next((l[4:].strip() for l in dong if l.startswith("Lọc:")), "")   # dòng lọc trùng do lịch thứ 6 ghi
     da = os.path.join(d, ".posted"); da_txt = open(da, encoding="utf-8").read().strip() if isf(da) else ""
     tep = next((os.path.expanduser(l[4:].strip()) for l in dong if l.startswith("Tệp:")), "")
-    return {"ngay": ngay, "tieu": tieu, "ghi": ghi, "than": than.strip(), "anh": isf(os.path.join(d, "anh.png")),
+    return {"ngay": ngay, "tieu": tieu, "ghi": ghi, "than": than.strip(), "anh": isf(os.path.join(d, "image.png")),
             "video": tep if isf(tep) else "", "video_thieu": bool(tep) and not isf(tep), "da": isf(da), "tu_dang": "tự đăng" in da_txt, "loc": loc}
 
 def bai_the(b):
@@ -408,8 +408,8 @@ def bai_the(b):
         media = (f'<div class=bm><video controls preload=metadata playsinline src="/bv/{n}"></video>'
                  f'<a class=f href="/bv/{n}" download="video-{k}.mp4">Tải video</a></div>')
     elif b["anh"]:
-        media = (f'<div class=bm><img src="/f/bai/{n}/anh.png" alt="Ảnh bài {n}" onclick="anh(this.src)">'
-                 f'<a class=f href="/f/bai/{n}/anh.png" download="anh-{k}.png">Tải ảnh</a></div>')
+        media = (f'<div class=bm><img src="/f/post/{n}/image.png" alt="Ảnh bài {n}" onclick="anh(this.src)">'
+                 f'<a class=f href="/f/post/{n}/image.png" download="image-{k}.png">Tải ảnh</a></div>')
     else:
         media = f'<div class="bm cho"><div>{"Không thấy tệp video" if b["video_thieu"] else "Chưa có ảnh"}</div></div>'
     ghi = "".join(f"<div>{esc(g)}</div>" for g in b["ghi"])
@@ -420,12 +420,12 @@ def bai_the(b):
             f'{f"<details><summary>Ghi chú soạn</summary>{ghi}</details>" if ghi else ""}</div></div></section>')
 
 def page_bai():
-    goc = ROOTS["bai"][0]
-    ngay = [d for d in ls(goc) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) and isf(os.path.join(goc, d, "bai.md"))]
+    goc = ROOTS["post"][0]
+    ngay = [d for d in ls(goc) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) and isf(os.path.join(goc, d, "post.md"))]
     bai = [bai_doc(d) for d in ngay]; cho = [b for b in bai if not b["da"]]; xong = [b for b in bai if b["da"]]   # đã đăng: ẩn, chỉ đếm (David 17/11)
-    vs = [bai_doc("video-san/" + d) for d in ls(os.path.join(goc, "video-san")) if isf(os.path.join(goc, "video-san", d, "bai.md"))]  # keep-old-name: thư mục bài đăng trong Documents/1-nghe-nghiep giữ tên của David
+    vs = [bai_doc("ready-video/" + d) for d in ls(os.path.join(goc, "ready-video")) if isf(os.path.join(goc, "ready-video", d, "post.md"))]
     vs = [b for b in vs if not b["da"]]
-    kho = [f for f in ls(os.path.join(goc, "kho-bai-nen")) if f.endswith(".md")]
+    kho = [f for f in ls(os.path.join(goc, "base-post-bank")) if f.endswith(".md")]
     than = (f'<header><h1>Bài đăng Facebook cá nhân</h1><a class=nav href=/>← Kết quả video</a>'
             f'<span class=dem>{len(cho)} bài chờ đăng · đã đăng {len(xong)} (ẩn) · kho bài nền {len(kho)}</span></header>'
             '<p class=huong>Mỗi bài: bấm <b>Chép bài</b> → dán vào Facebook · <b>Tải ảnh</b> (hay video) → đính kèm · đăng xong bấm <b>Đã đăng</b>.</p>'
@@ -491,7 +491,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             except Exception as e: b = f"<pre>Lỗi đọc bài đăng: {esc(e)}</pre>".encode()
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", len(b)); self.end_headers()
             return self.wfile.write(b)
-        if u.path.startswith("/bv/"):   # /bv/<ngày> hoặc /bv/video-san/<tên>   # video của bài: đường dẫn lấy từ dòng "Tệp:" trong bai.md, không nhận đường dẫn từ ngoài  # keep-old-name: thư mục bài đăng trong Documents/1-nghe-nghiep giữ tên của David
+        if u.path.startswith("/bv/"):   # /bv/<ngày> hoặc /bv/ready-video/<tên>   # video của bài: đường dẫn lấy từ dòng "Tệp:" trong post.md, không nhận đường dẫn từ ngoài
             n = urllib.parse.unquote(u.path[4:])
             if not re.fullmatch(MA_BAI, n): return self.send_error(404)
             v = bai_doc(n)["video"]
@@ -513,7 +513,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):   # nút "Finder": hiện file trong Finder (máy chủ chỉ nghe 127.0.0.1)
         u = urllib.parse.urlparse(self.path)
         if u.path.startswith("/posted/"):   # bật / tắt dấu đã đăng của một bài
-            n = urllib.parse.unquote(u.path[9:]); d = os.path.join(ROOTS["bai"][0], n)
+            n = urllib.parse.unquote(u.path[len("/posted/"):]); d = os.path.join(ROOTS["post"][0], n)
             if not re.fullmatch(MA_BAI, n) or not os.path.isdir(d): return self.send_error(404)
             m = os.path.join(d, ".posted")
             if isf(m): os.remove(m)

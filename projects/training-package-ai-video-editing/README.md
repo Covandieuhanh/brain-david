@@ -17,7 +17,7 @@ description: "Gói 1 trainer dựng video bằng AI trên máy tính (hướng 3
 | [3-curriculum.md](3-curriculum.md) | 8 bài |
 | [4-survey-and-acceptance-form.md](4-survey-and-acceptance-form.md) | phiếu khảo sát đầu vào, trước/sau, nghiệm thu |
 | [slide/](slide/) | Mã nguồn 8 bộ slide (mỗi bài một bộ, liên kết xem ở bảng trong `3-curriculum.md`), dùng chung `slide/slide-interface.css`. Hình minh hoạ là khung thật từ tập “Lý do chọn giao dịch hàng hoá” (13/11/2026), lưu trong từng slide, không lưu ở repo |
-| [slide/export-pptx/](slide/export-pptx/README.md) | Xuất đủ bộ slide PowerPoint (bài 0 tổng quan, bài 1–8, bộ biểu mẫu, ghi chú trainer) ra `~/Documents/1-nghe-nghiep/goi-dao-tao-dung-video-ai/slide-pptx/` |
+| [slide/export-pptx/](slide/export-pptx/README.md) | Xuất đủ bộ slide PowerPoint (bài 0 tổng quan, bài 1–8, bộ biểu mẫu, ghi chú trainer) ra `~/Documents/1-career/training-package-ai-video-editing/slide-pptx/` |
 | [form-set/](form-set/README.md) | 4 biểu mẫu: hướng dẫn thiết lập hệ thống, quy trình vận hành chuẩn (SOP), hướng dẫn công việc, danh sách kiểm soát chất lượng |
 
 ## Thuật ngữ dùng thống nhất trong gói

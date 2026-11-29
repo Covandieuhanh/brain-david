@@ -5,7 +5,7 @@ Lỗi gặp 25–27/11/2026: hết hạn mức tuần, plugin Telegram vẫn nh�
 "You've hit your weekly limit"; bot-watchdog /clear rồi mở phiên mới nên tin cũ không bao giờ được làm lại
 (5 tin tài chính, 1 tin thói quen, 1 yêu cầu viết quy trình bị mất).
 
-Cách dò (đọc lịch sử phiên bot, ~/.claude/projects/-Users-moon-Documents-2-ca-nhan-so-tay/*.jsonl):
+Cách dò (đọc lịch sử phiên bot, ~/.claude/projects/<đường dẫn sổ nhớ, ký tự lạ thành "-">/*.jsonl):
 - mỗi tin là một lượt user có khối <channel source="plugin:telegram:telegram" ... message_id="N" ts="...">;
 - tin **sót** khi lượt assistant ngay sau nó là lỗi (isApiErrorMessage) hoặc không có lượt assistant nào sau nó
   trong file (phiên tắt) và file đã nghỉ quá 10 phút;
@@ -19,7 +19,7 @@ Lệnh:
 import glob, json, os, re, sys, time
 from datetime import datetime, timezone
 
-THU_MUC = os.path.expanduser("~/.claude/projects/-Users-moon-Documents-2-ca-nhan-so-tay")
+THU_MUC = os.path.expanduser("~/.claude/projects/") + re.sub(r"[^A-Za-z0-9]", "-", os.path.expanduser("~/Documents/2-personal/notebook-bot"))   # thư mục phiên Claude của bot: đường dẫn bot đổi ký tự lạ thành "-"
 KENH = re.compile(r'<channel source="plugin:telegram:telegram"[^>]*message_id="(\d+)"[^>]*ts="([^"]+)"[^>]*>\n?(.*?)\n?</channel>', re.S)
 
 

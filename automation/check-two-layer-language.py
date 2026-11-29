@@ -9,7 +9,7 @@ Hai lớp:
 Công cụ chặn ba kiểu lỗi, chỉ ở phần vừa đổi (so với commit gần nhất; --all thì kiểm tên của mọi tệp):
   1. Tên tệp, thư mục mới, hoặc cờ dòng lệnh mới trong mã (--ten-co), có từ chưa nằm trong từ vựng tên máy đọc
      (knowledge-base/machine-vocabulary.md). Từ tiếng Việt không dấu (cột tên cũ của bảng đổi tên) báo riêng để đặt tên tiếng Anh.
-     Tên nội dung của David được giữ: phần sau tiền tố episode-, preview-, highlight-, device-.
+     Tên ghi nhớ riêng một thiết bị (tiền tố device-) không lên repo nên không kiểm phần sau tiền tố.
   2. Dòng văn bản mới trong tệp .md viết tiếng Việt không dấu (từ bốn từ quen thuộc trở lên, không có chữ có dấu).
   3. Dòng văn bản mới trong tệp .md dùng chữ viết tắt thường ngày ("vd.", "ko", "TB", "đc", "ntn").
 Không kiểm: bảng đổi tên và công cụ đổi tên; câu văn trong tài liệu tham khảo và nghiên cứu (trích nguồn bên ngoài; tên tệp vẫn kiểm);
@@ -22,7 +22,7 @@ BANG = os.path.join(R, 'knowledge-base', 'rename-table.md')
 TU_VUNG = os.path.join(R, 'knowledge-base', 'machine-vocabulary.md')
 BO_QUA = ('references/', 'research/')   # chỉ khi kiểm câu văn: trích nguồn bên ngoài; tên tệp thì kiểm mọi nơi
 BO_QUA_TEP = ('knowledge-base/rename-table.md', 'knowledge-base/machine-vocabulary.md', 'automation/rename/rename.py', 'automation/check-two-layer-language.py')
-TIEN_TO_NOI_DUNG = ('episode-', 'preview-', 'highlight-', 'device-', '_session-', '_buoi-')   # keep-old-name
+TIEN_TO_NOI_DUNG = ('device-',)   # tên tập sau episode- cũng là tiếng Anh từ 29/11/2026
 # Từ tiếng Việt viết không dấu hay gặp trong câu văn (không trùng từ tiếng Anh thông dụng)
 KHONG_DAU = set('khong duoc nhung cua mot nguoi viec lam voi trong nay khi thi cac nhieu phai nen dang bang chua cung '
                 'nhu sau truoc hoac neu vao ra theo tung moi rieng chung dung xong giao duyet kiem tao sua them bot '

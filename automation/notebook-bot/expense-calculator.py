@@ -10,7 +10,7 @@ Dùng:
 """
 import os, re, sys
 
-SO = os.path.expanduser("~/Documents/2-ca-nhan/so-tay/finance.md")
+SO = os.path.expanduser("~/Documents/2-personal/notebook-bot/finance.md")
 DONG = re.compile(r"^- (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) · (NHẬP|XUẤT|TỒN) · (.*)$")
 
 

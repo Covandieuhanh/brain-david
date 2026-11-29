@@ -12,9 +12,9 @@ metadata:
 
 David chốt 06/11/2026: bản chuẩn gồm đúng 5 video, dựng bằng skill sau khi thêm luật chuyển động. Video ngắn và video dài sau này làm theo các bản này.
 
-- 3 clip: `~/Movies/episode-di-trainer/3-highlights/clip-A|B|C`, kế hoạch ở `~/Movies/episode-di-trainer/3-highlights`.
-- Video dài "Đi trainer cho người làm trainer": `~/Movies/episode-di-trainer/2-full-version`.
-- Video dài "Mục tiêu và sứ mệnh": `~/Movies/episode-muc-tieu-su-menh/2-full-version`.
+- 3 clip: `~/Movies/episode-becoming-a-trainer/3-highlights/clip-A|B|C`, kế hoạch ở `~/Movies/episode-becoming-a-trainer/3-highlights`.
+- Video dài "Đi trainer cho người làm trainer": `~/Movies/episode-becoming-a-trainer/2-full-version`.
+- Video dài "Mục tiêu và sứ mệnh": `~/Movies/episode-goals-and-mission/2-full-version`.
 
 Các dự án cũ (vlog, highlight Haruku, podcast năng lực, Miếu Bà Cam, VF3...) đã chuyển vào Thùng rác cùng ngày; bản xong của Miếu Bà Cam và VF3 còn ở Drive `deliverables/vlog/`, chữ bài đăng cũ đã bỏ khỏi repo 07/11/2026 (repo chỉ giữ não), bản sao ở Drive `mac-backup/` (tra [drive-storage.md](../../../projects/drive-storage.md)).
 

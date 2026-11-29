@@ -10,7 +10,7 @@ các câu công cụ đo còn phát hiện, và các chỗ bộ video sao chép 
 
 **Công cụ đo bộ video:** trước `dau_ngay 1 · ghi_de 5 · trung 0 · dong 3081`, sau `dau_ngay 0 · ghi_de 0 · trung 0 · dong 3079`.
 **check-sample.py:** 5/5 ✓ (SSIM 0,982–0,990). 5 dự án mẫu thiếu `motion/node_modules` nên người làm xử lý như lần 1: tạo liên kết tạm (symlink) từ
-`~/Movies/episode-5-nguyen-tac-tien/2-full-version/motion/node_modules` vào `motion/node_modules` của từng dự án, chạy kiểm tra, rồi gỡ ngay.
+`~/Movies/episode-five-money-principles/2-full-version/motion/node_modules` vào `motion/node_modules` của từng dự án, chạy kiểm tra, rồi gỡ ngay.
 
 ## Bảng luật hiện hành (chỉ dòng đổi / mới)
 

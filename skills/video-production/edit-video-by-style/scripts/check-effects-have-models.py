@@ -35,6 +35,12 @@ def main():
             loi.append(f"{c['id']}: cảnh tự vẽ '{p['ve']}' không có mẫu")
         elif t == 've' and p.get('ve') == 'DuongMay' and not (p.get('ten_the') or p.get('cau')):
             loi.append(f"{c['id']}: DuongMay chỉ còn thẻ tên và câu đắt (mẫu The Diary Of A CEO); kiểu này tự chế")
+        if t == 've' and p.get('ve') == 'DuongMay' and p.get('cau'):
+            quote = p['cau'].get('text', '')
+            if not quote.strip() or '\n' in quote or '\r' in quote:
+                loi.append(f"{c['id']}: câu đắt DOAC phải để theo nhịp chữ tự nhiên, không ép xuống dòng")
+            if p.get('giao_dien', 'doac') != 'doac':
+                loi.append(f"{c['id']}: câu đắt DOAC phải dùng đúng giao diện mẫu")
         if t == 'bocuc' and isinstance(p.get('noi_dung'), dict) and p['noi_dung'].get('type') in LUU['loai']:
             loi.append(f"{c['id']}: nội dung lồng '{p['noi_dung']['type']}' tự chế, không có mẫu")
         if t == 'bocuc' and p.get('kieu') in LUU.get('bocuc_kieu', {}):

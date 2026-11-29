@@ -13,7 +13,7 @@ Nguyên tắc khi có mâu thuẫn: lời David mới nhất thắng (theo ngày
 - **N4:** chữ trên video chỉ lấy những gì David nói chính xác trong video, không sáng tạo thêm. Chữ "Gỡ" chỉ được đưa lên video khi David nói câu đó.
 - **N15:** lịch phát hành chỉ được ghi khi David đưa cho đúng video đó.
 - **C6:** tên trang Facebook, TikTok để sau; giữ nguyên trong `channel.json`.
-- **Đối chiếu sản phẩm mới nhất** (`~/Movies/episode-cuoc-song-giau-co`, render 08/11 13:40): bản dài không có thẻ tiêu đề; màn chốt nguyên văn ("Bạn cứ chia sẻ với mình nhá"); bố cục `bocuc` / `nhan` / `the` (không có 2 trạng thái); nhạc theo tuyến (`tam_su`). Clip highlight: tiêu đề nguyên văn ("Tại sao anh vẫn còn đi làm" có trong lời), câu kêu gọi nguyên văn, phụ đề `SHORT`, nhạc trong kho `soi` / `lang`, thẻ cuối không có nút phát. Nếu **sản phẩm khớp mọi đề xuất bên dưới** thì mọi dòng N, T, C được coi như đã duyệt theo đề xuất.
+- **Đối chiếu sản phẩm mới nhất** (`~/Movies/episode-wealthy-life`, render 08/11 13:40): bản dài không có thẻ tiêu đề; màn chốt nguyên văn ("Bạn cứ chia sẻ với mình nhá"); bố cục `bocuc` / `nhan` / `the` (không có 2 trạng thái); nhạc theo tuyến (`tam_su`). Clip highlight: tiêu đề nguyên văn ("Tại sao anh vẫn còn đi làm" có trong lời), câu kêu gọi nguyên văn, phụ đề `SHORT`, nhạc trong kho `soi` / `lang`, thẻ cuối không có nút phát. Nếu **sản phẩm khớp mọi đề xuất bên dưới** thì mọi dòng N, T, C được coi như đã duyệt theo đề xuất.
 
 ## A. Mâu thuẫn nhau (cần David chốt)
 

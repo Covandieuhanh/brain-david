@@ -36,6 +36,12 @@ Lớp motion graphic có chữ đang hiện thì phụ đề ẩn đúng khoản
 Phụ đề nằm trong dải 140 px ở **đáy vùng an toàn**; cảnh toàn màn hình chừa trống dải này (vị trí lớp phủ: khối 05). Render tự động
 (`captions` xuất ra `captions.mov`, đè trên cùng ở bản cuối).
 
+## Từ cụm nhấn cam đến chuyển động (B6)
+
+Các cụm tô cam trong `hl` là điểm nội dung cần nhấn bằng hình. Chọn cụm đáng nhớ, rồi dùng mốc lời của từng lần xuất hiện để chọn hiệu ứng hoặc chuyển động giúp người xem nhận ra ý. Ghi cụm nguyên văn trong `props.captionFocus` của cảnh, ví dụ `captionFocus: ['giải quyết nỗi đau']`. Một cảnh có thể dẫn mắt qua nhiều cụm liên quan nếu các nhịp vào bám đúng từng mốc lời. So tác dụng ở mỗi mốc khi phát MP4 cuối theo khối 17.
+
+Giữ một điểm đọc. Nếu chuyển động đã mang cụm chữ lên hình, phụ đề nhường theo quy tắc chung. Với chuyển động bằng hình không có chữ, giữ phụ đề nhấn cam để hình và lời bổ sung nhau. Chọn kiểu theo ý, hình nguồn và mẫu đã đo.
+
 ## Bảng tự sửa chữ (David tự sửa chữ, không tốn lượt Claude)
 Áp dụng dự án có `motion/src/scenes.js` (làm video, podcast, clip podcast dọc). Dự án ghép (`cut-list.js`) chưa có: sửa qua Claude.
 ```bash

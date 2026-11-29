@@ -2,7 +2,7 @@
 # Cài bot Sổ nhớ (chạy lại bao nhiêu lần cũng được, không ghi đè dữ liệu).
 set -e
 GOC="$(cd "$(dirname "$0")" && pwd)"
-DATA="$HOME/Documents/2-ca-nhan/so-tay"
+DATA="$HOME/Documents/2-personal/notebook-bot"
 NHAN="com.david.notebook-bot"
 PLIST="$HOME/Library/LaunchAgents/$NHAN.plist"
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Máy gom: đọc phần MỚI kể từ lần trước ở mọi nguồn của David, ghi một file ngày.
 
-Không gọi AI, không tốn token. Dữ liệu ra chỉ ở máy (~/Documents/2-ca-nhan/so-tay/data-store/), không lên GitHub.
+Không gọi AI, không tốn token. Dữ liệu ra chỉ ở máy (~/Documents/2-personal/notebook-bot/data-store/), không lên GitHub.
 Chạy:  python3 -I automation/data-collection/collect.py [--first-of-day N] [--dry-run]
   --first-of-day N  lần đầu (chưa có mốc) lấy N ngày gần nhất (mặc định 7)
   --dry-run             in ra màn hình, không ghi file, không dời mốc
@@ -11,7 +11,7 @@ import difflib, glob, hashlib, json, os, re, sys, time
 from datetime import datetime
 
 HOME = os.path.expanduser("~")
-SN = f"{HOME}/Documents/2-ca-nhan/so-tay"
+SN = f"{HOME}/Documents/2-personal/notebook-bot"
 KHO = f"{SN}/data-store"
 MOC = f"{KHO}/.moc.json"
 BAN_SAO = f"{KHO}/.ban-sao"
@@ -74,7 +74,7 @@ def cat(s, n=GIOI_HAN_MUC):
 muc = []  # (tiêu đề, nội dung)
 
 # 1. Phiên Claude: chỉ lời David (người dùng gõ), bỏ thông báo máy và phiên bot Sổ nhớ (nội dung bot đã ghi vào sổ nhớ).
-BO_DU_AN = ("so-tay", "so-nho", "scratch-workspaces", "-private-tmp", "-private-var")  # tmp: lời máy nhờ Haiku viết lại yêu cầu duyệt  # keep-old-name
+BO_DU_AN = ("notebook-bot", "so-tay", "so-nho", "scratch-workspaces", "-private-tmp", "-private-var")  # tmp: lời máy nhờ Haiku viết lại yêu cầu duyệt  # keep-old-name: dự án cũ của Claude mang tên thư mục cũ
 BO_LOI = ("<", "This session is being continued", "[Request interrupted", "Làm việc trong thư mục", "[TOM-TAT", "[HOI-THOI", "[CHO-DUYET", "[TU-HOC", "Caveat:")
 phien_txt = []
 for f in sorted(glob.glob(f"{HOME}/.claude/projects/*/*.jsonl"), key=os.path.getmtime):
@@ -180,8 +180,8 @@ if THU:
     print(ra[:6000]); print("\n".join(f"  · {t} ({len(n)} ký tự)" for t, n in muc)); print(f"\n[thử] {len(muc)} mục, {len(ra)} ký tự, không ghi.")
     sys.exit(0)
 
-os.makedirs(f"{KHO}/ngay", exist_ok=True); os.makedirs(BAN_SAO, exist_ok=True)
-out = f"{KHO}/ngay/{ngay}.md"
+os.makedirs(f"{KHO}/days", exist_ok=True); os.makedirs(BAN_SAO, exist_ok=True)
+out = f"{KHO}/days/{ngay}.md"
 if muc:
     if os.path.exists(out):                   # chạy lần hai trong ngày: nối thêm
         ra = doc(out) + f"\n---\n\nThêm lúc {datetime.now():%H:%M}\n" + than

@@ -2,7 +2,7 @@
 # Tự thử lệnh mở phiên lịch: mở một phiên qua chính run-schedule.sh (cùng cờ, cùng thư mục thêm) với lời giao vô hại,
 # chờ tối đa 3 phút. Trả lời được THU-MO-PHIEN-OK → thoát 0. Vướng hộp hỏi / không trả lời → in màn hình, thoát 1.
 # Máy canh bot tự chạy mỗi khi run-schedule.sh bị sửa; chạy tay: bash automation/schedule/test-open-session.sh
-GOC="$(cd "$(dirname "$0")" && pwd)"; TT="$HOME/Documents/2-ca-nhan/so-tay/.status"; MH="$TT/test-open-session.txt"
+GOC="$(cd "$(dirname "$0")" && pwd)"; TT="$HOME/Documents/2-personal/notebook-bot/.status"; MH="$TT/test-open-session.txt"
 bash "$GOC/run-schedule.sh" test-open-session >/dev/null || { echo "run-schedule.sh lỗi"; exit 1; }
 KQ=1
 for i in $(seq 1 36); do

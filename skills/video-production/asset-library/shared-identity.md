@@ -75,13 +75,13 @@ trắng), căn đáy theo đáy dải phụ đề (lúc này phụ đề nhườ
 ## 3. Sửa bộ nhận diện
 
 1. Sửa đúng một chỗ trong thư mục này (không viết số vị trí riêng trong mẫu dựng).
-2. Chụp kiểm cả khung ngang lẫn dọc, mỗi loại một dự án đã duyệt: podcast ngang (`episode-di-trainer/2-full-version`), clip podcast dọc
-   (`episode-di-trainer/3-highlights/clip-A`), video người nói ngang (`episode-su-tap-trung/2-full-version`, `episode-di-bo-hang-ngay/2-full-version`),
+2. Chụp kiểm cả khung ngang lẫn dọc, mỗi loại một dự án đã duyệt: podcast ngang (`episode-becoming-a-trainer/2-full-version`), clip podcast dọc
+   (`episode-becoming-a-trainer/3-highlights/clip-A`), video người nói ngang (`episode-focus/2-full-version`, `episode-daily-walking/2-full-version`),
    clip người nói dọc (`episode-*/3-highlights/clip-A` của 4 video cũ).
 3. Push lên GitHub.
 
 ## 4. Còn thiếu (ghi lại để không quên)
 
 - **Mẫu ghép khung ngang:** vùng an toàn, dấu góc, thanh thời gian, phụ đề, màn chốt (ô video 50 % bề ngang), `pow` (`x`) và thẻ `title`
-  `over` đã kiểm ở highlight ngang `episode-marketing-noi-dau-nhu-cau`. Thẻ địa điểm, thẻ tên, thẻ cuối vẫn đặt số theo khung dọc, chưa kiểm;
+  `over` đã kiểm ở highlight ngang `episode-marketing-pain-points-and-needs`. Thẻ địa điểm, thẻ tên, thẻ cuối vẫn đặt số theo khung dọc, chưa kiểm;
   khi làm vlog ngang đầu tiên thì chụp kiểm kỹ và sửa các thành phần đó theo `khung()`.

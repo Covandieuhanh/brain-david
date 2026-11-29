@@ -38,7 +38,7 @@
 //  'question'  THẺ CÂU HỎI (phỏng vấn, lời chứng): câu người hỏi hiện thành thẻ có vạch màu nhấn dưới mặt người; câu trả lời sau
 //             đó người xem biết trả lời cho câu gì. Tên + vai trò người trả lời: dùng cảnh 'lower' có sẵn. props: cau, at?, nhan?
 //  'side-card' thêm props so? — số thứ tự to làm mốc cạnh thẻ ("1 khuôn mặt", "4 đôi mắt"), khi lời đếm ≥ 3 mục.
-//  NGUON = {photo: 'ten.jpg'} (public/anh) · {video: 'goc', tu?: giây} (video gốc) · {video: 'ten.mp4', tu?} (public) · {text: '…'}
+//  NGUON = {photo: 'ten.jpg'} (public/images) · {video: 'goc', tu?: giây} (video gốc) · {video: 'ten.mp4', tu?} (public) · {text: '…'}
 // Chữ trong thẻ / chương là NGUYÊN VĂN lời người nói (luật chữ trên màn hình).
 import React from 'react';
 import {AbsoluteFill, Easing, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -348,9 +348,9 @@ const Chuong = ({sceneId, start, so, nhan, ten = ''}) => {
 };
 
 // ===== Thêm 20/11/2026 (học kênh MagentX) =====
-// Một nguồn hình: ảnh (public/anh), video gốc từ giây `tu`, video khác trong public, hoặc ô chữ
+// Một nguồn hình: ảnh (public/images), video gốc từ giây `tu`, video khác trong public, hoặc ô chữ
 const Hinh = ({nguon = {}, start, fit = 'cover', fs = 40}) => {
-  if (nguon.photo) return <Img src={staticFile(`anh/${nguon.photo}`)} style={{width: '100%', height: '100%', objectFit: fit, objectPosition: nguon.pos || '50% 50%'}} />;
+  if (nguon.photo) return <Img src={staticFile(`images/${nguon.photo}`)} style={{width: '100%', height: '100%', objectFit: fit, objectPosition: nguon.pos || '50% 50%'}} />;
   if (nguon.video) return <OffthreadVideo src={staticFile(nguon.video === 'goc' ? 'source.mp4' : nguon.video)} trimBefore={fr(nguon.tu ?? start)} muted
     style={{width: '100%', height: '100%', objectFit: fit, objectPosition: nguon.pos || '50% 50%'}} />;
   return <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: fs * 0.5, boxSizing: 'border-box',

@@ -7,6 +7,8 @@ description: "Lỗi thường gặp khi dựng video (ffmpeg, Remotion, Whisper�
 ## Quy trình
 - **AI làm thiếu bước dù đã đọc skill** (Codex, tập DJI 0057, 27–28/11/2026: sửa trên bản dựng cũ, tự viết script ghép và chuẩn âm, video không có hiệu ứng mới): đi theo phiếu việc (`automation/work-ticket/README.md`); lệnh tạo dự án tự mở phiếu, cổng giao chặn video chưa qua phiếu, bản cuối không có dấu xuất chính thức bị `check-final.py` chặn.
 
+- **Bản đủ phiếu nhưng chuyển động quá thưa (DJI 0056):** kế hoạch chỉ nêu những cảnh đã chọn, bỏ sót các đoạn ý còn lại. Duyệt bằng ảnh tĩnh đã xác nhận bố cục nhưng bỏ lọt nhịp chuyển động khi phát. Phiếu B6 yêu cầu bản đồ ý và biên bản phát liền mạch theo khối 17.
+
 ## Công cụ
 - **ffmpeg của Homebrew không có `drawtext`** (không có freetype) nên không viết chữ bằng ffmpeg được; mọi chữ được làm trong
   Remotion hoặc Pillow.
@@ -236,8 +238,8 @@ người nói chưa từng chạy với dấu góc. Lỗi không do bài học v
 
 ## Khung chủ thể (frames.js) và cảnh có sẵn
 - `nhan` có chữ / biểu tượng: emphasis.jsx đặt cạnh mặt trong khung gốc thì với khung chủ thể chữ rơi vào khe giữa khung và cột, bị cắt
-  (episode-ban-ca-ngay). `bocuc side-card` không có chỗ thì tự chuyển `person-box` với thẻ trống. Dùng cảnh tự vẽ đặt vào cột trống: chữ nhấn
-  `custom/chu-cot.jsx`, ảnh thật `custom/anh-canh.jsx` (cùng công thức bangO) — mẫu ở `~/Movies/episode-ban-ca-ngay/2-full-version/motion/src/custom/`.
+  (episode-busy-all-day). `bocuc side-card` không có chỗ thì tự chuyển `person-box` với thẻ trống. Dùng cảnh tự vẽ đặt vào cột trống: chữ nhấn
+  `custom/chu-cot.jsx`, ảnh thật `custom/anh-canh.jsx` (cùng công thức bangO) — mẫu ở `~/Movies/episode-busy-all-day/2-full-version/motion/src/custom/`.
 - `montage` khung ngang (MontageL) tràn ảnh xuống vùng phụ đề / vùng đỏ, mất nhãn thì không dùng; nhiều ảnh nối nhau dùng `AnhCanh` (items).
 - Công cụ kiểm tra báo P2 "cùng kiểu ve liền nhau" cả khi hai component khác nhau (ảnh / chữ) — Claude ghi lý do ở scene-plan.md.
 

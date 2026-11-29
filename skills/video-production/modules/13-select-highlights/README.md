@@ -6,7 +6,7 @@ description: "Khối 13 chọn khoảnh khắc highlight: lập bản đồ toà
 
 **Dùng trong:** highlight
 **Đầu vào:** video dài / dự án gốc
-**Đầu ra:** options.json, cat/<id>.mp4 + map + kiểm lời, cut-plan.md
+**Đầu ra:** options.json, cuts/<id>.mp4 + map + kiểm lời, cut-plan.md
 **Tham số hồ sơ:** highlight: *
 **Sửa khối này thì chạy lại:** 11 (highlight-cut-list.py viết lại cut-list.js) → 05 → 17
 
@@ -126,8 +126,8 @@ nối ("Nhưng…") nếu câu vẫn đúng nghĩa, rồi để bước kiểm l
 ```bash
 python3 -I $SKILL/scripts/cut-highlights.py "$P"          # cắt bản kiểm lời cat/A.mp4, cat/B.mp4… (chạy nền)
 ```
-Kết quả: `cat/<id>.mp4` (khung như nguồn) + `cat/<id>.md` (4 câu, lời đọc nối, mốc đoạn ghép, bảng cắt, tổng thời lượng, **kiểm lời**) + `cat/<id>-map.json`
-+ `cat/<id>-kiem.txt`. Thiếu `chon_y` thì script dừng. Script tự: lùi 0,15 s / thêm 0,25 s · gộp câu liền nhau (tối đa 0,6 s) · cắt lặng > 0,6 s giữa câu · **chèn** 1 s lặng
+Kết quả: `cuts/<id>.mp4` (khung như nguồn) + `cuts/<id>.md` (4 câu, lời đọc nối, mốc đoạn ghép, bảng cắt, tổng thời lượng, **kiểm lời**) + `cuts/<id>-map.json`
++ `cuts/<id>-check.txt`. Thiếu `chon_y` thì script dừng. Script tự: lùi 0,15 s / thêm 0,25 s · gộp câu liền nhau (tối đa 0,6 s) · cắt lặng > 0,6 s giữa câu · **chèn** 1 s lặng
 (giữ khung cuối) sau KEUGOI kết bằng "?" và sau KEUGOI cuối clip — không lấy tiếng nguồn phía sau vì câu kế có thể nói liền ·
 `zoom: true` giữ nguyên câu, không dồn khung · **cắt cứng** ở mỗi điểm nối + **rút khoảng lặng ít nhất 0,45 s trong câu** (`silences.py`, trừ câu
 `zoom`) · fade âm ở điểm nối · tiếng fltp 48 kHz stereo · **chép lời lại bản cắt** và so với `text`.

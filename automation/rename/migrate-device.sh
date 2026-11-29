@@ -3,8 +3,9 @@
 # (Windows thì trong WSL), chạy lại nhiều lần không sao:
 #   bash automation/rename/migrate-device.sh [--video-only]
 # Việc làm: kéo bản mới; đổi tên thư mục trạng thái và bộ nhớ đệm trên máy; đổi tên dự án trong ~/Movies và kho phiếu việc theo
-# knowledge-base/rename-table.md; cài lại hook, lối tắt skill, bộ nhớ (install-brain.sh) và Codex nếu có. Không đụng thư mục riêng
-# của David (~/Documents/1-…, ~/Documents/2-…) và thư mục khoá bot (~/.claude/channels/).
+# knowledge-base/rename-table.md; đổi tên hai thư mục riêng của David nếu máy có (1-career, 2-personal, sổ nhớ notebook-bot; tên bên
+# trong do bảng riêng trên Mac chính lo); cài lại hook, lối tắt skill, bộ nhớ (install-brain.sh) và Codex nếu có. Không đụng thư mục
+# khoá bot (~/.claude/channels/).
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 VAI=""; [ "${1:-}" = "--video-only" ] && VAI="--video-only"
@@ -38,6 +39,10 @@ doi "$HOME/.cache/edit-video-by-style/mat-venv" "$HOME/.cache/edit-video-by-styl
 doi "$HOME/.cache/edit-video-by-style/khuon-mat" "$HOME/.cache/edit-video-by-style/faces"
 doi "$HOME/Movies/cho-dang" "$HOME/Movies/ready-to-post"
 doi "$HOME/Movies/tai-ve" "$HOME/Movies/downloads"
+doi "$HOME/Documents/1-nghe-nghiep" "$HOME/Documents/1-career"   # keep-old-name
+doi "$HOME/Documents/2-ca-nhan" "$HOME/Documents/2-personal"   # keep-old-name
+doi "$HOME/Documents/2-personal/so-tay" "$HOME/Documents/2-personal/notebook-bot"   # keep-old-name
+doi "$HOME/Documents/bo-nao-veltrix" "$HOME/Documents/brain-veltrix"   # keep-old-name
 [ -f "$HOME/.claude/machine-role" ] && sed -i.bak -e 's/^chi-video$/video-only/' -e 's/^chinh$/main/' "$HOME/.claude/machine-role" && rm -f "$HOME/.claude/machine-role.bak"
 grep -qx video-only "$HOME/.claude/machine-role" 2>/dev/null && VAI="--video-only"   # máy đã ghi vai chỉ dựng video thì giữ vai đó
 

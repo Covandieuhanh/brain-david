@@ -137,7 +137,7 @@ Mô-đun dựng video (giữ số thứ tự):
 | `projects/content-catalog.md` | Content Inventory | `projects/content-catalog.md` |
 | `projects/idea-list.md` | Idea Backlog | `projects/idea-list.md` |
 | `projects/productize.md` | Productization Plan | `projects/productize.md` |
-| `projects/training-package-ai-video-editing/` | Training Package | `projects/training-package-ai-video-editing/` (`slide/bai-1` → `slide/lesson-1`) |
+| `projects/training-package-ai-video-editing/` | Training Package | `projects/training-package-ai-video-editing/` (`slide/lesson-1` → `slide/lesson-1`) |
 | `projects/training-package-channel-content/` | Training Package | `projects/training-package-channel-content/` |
 | `projects/republish-*.md`, `ra-soat-*.md`, `standardize-skills.md` | Refactoring / Audit | `projects/restructure-*.md`, `review-*.md`, `standardize-skills.md` |
 | `references/ccl/ccl-profile-vietnamese.*` | Reference | `references/ccl/ccl-profile-vietnamese.*` (giữ tên file) |
@@ -153,8 +153,8 @@ giữ nguyên ý, chỉ sửa từ nào lệch thuật ngữ (ví dụ `knowledg
 
 | Cũ | Tiếng Anh | Mới |
 |---|---|---|
-| `~/Documents/1-nghe-nghiep/` | Career | `~/Documents/1-nghe-nghiep/` (file bên trong: đổi về không dấu, đúng thuật ngữ) |
-| `~/Documents/2-ca-nhan/so-tay/` | Notebook | `~/Documents/2-ca-nhan/so-tay/` (`task-list.md` → `task-list.md`, `data-store/` → `data-store/`, `messages/` giữ) |
+| `~/Documents/1-career/` | Career | `~/Documents/1-career/` (file bên trong: đổi về không dấu, đúng thuật ngữ) |
+| `~/Documents/2-personal/notebook-bot/` | Notebook | `~/Documents/2-personal/notebook-bot/` (`task-list.md` → `task-list.md`, `data-store/` → `data-store/`, `messages/` giữ) |
 | `~/Movies/_content-catalog/` | Content Inventory | `~/Movies/_content-catalog/` |
 | `~/Movies/episode-*` | Episode | giữ `episode-`; trong tập: `2-full-version` → `2-full-version`, `3-highlights` → `3-highlights` |
 | Drive `source-footage` / `deliverables` | Raw Footage / Final Deliverables | `source-footage` / `deliverables` |
@@ -164,7 +164,7 @@ giữ nguyên ý, chỉ sửa từ nào lệch thuật ngữ (ví dụ `knowledg
 
 Đã đổi thêm: 142 file mã nguồn (kể cả trong các dự án video ở `~/Movies`), 2 skill ngoài (`browser-control`, `scroll-page-design`),
 file viết hoa (`status-report.md`, `setup-guide.md`, `overview.md`, `david.md`), thư mục tiếng Anh (`components`, `fonts`, `remotion-template`…),
-17 tên giấy tờ cá nhân, tên file sổ tay (`contacts`, `assigned-tasks`, `quy-tac-phien-chinh`, `bot-rules`), thư mục Drive về chữ thường,
+17 tên giấy tờ cá nhân, tên file sổ tay (`contacts`, `assigned-tasks`, `main-session-rules`, `bot-rules`), thư mục Drive về chữ thường,
 thư mục bộ não và repo GitHub thành `brain-david`. Chỉ giữ nguyên tên bắt buộc của công cụ: xem bảng cuối `knowledge-base/glossary.md`.
 
 ## 8. Đợt 3 (14/11): bên trong dự án video

@@ -73,9 +73,9 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 - [rule-ask-yourself-when-unclear](../knowledge-base/memory/rule-ask-yourself-when-unclear.md) — Tự nhận diện lúc cần hỏi David (câu mơ hồ / đọc chính tả lệch, mâu thuẫn luật, việc tốn kém khó đảo ngược…) — không tự đoán rồi làm
 - [knowledge-base-github-source-of-truth](../knowledge-base/memory/knowledge-base-github-source-of-truth.md) — GitHub brain-david là bản gốc của bộ não — có gì mới cho skill/não thì ĐẨY NGAY (bắt buộc); chỉ giữ mẫu, form, luật, hồ sơ; sản phẩm ở lại máy/tài khoản làm ra nó
 - [knowledge-base-profile-and-filter](../knowledge-base/memory/knowledge-base-profile-and-filter.md) — Hồ sơ David ở ~/.claude/david.md (ba hướng nghề, mô hình kinh doanh); mọi tài nguyên phải qua bộ lọc khối 00 trước khi dựng; luật kênh ở brand-profiles/channel.json
-- [knowledge-base-naming-convention](../knowledge-base/memory/knowledge-base-naming-convention.md) — Mọi tên file, thư mục, skill, ghi nhớ đi từ thuật ngữ kinh doanh tiếng Anh chuẩn, dịch đúng nghĩa sang tiếng Việt không dấu; tra bảng thuật ngữ
+- [knowledge-base-naming-convention](../knowledge-base/memory/knowledge-base-naming-convention.md) — Hai lớp ngôn ngữ ở mọi nơi làm việc: tên máy đọc tiếng Anh đủ chữ, chữ bên trong tiếng Việt có dấu
 - [device-bo-cuc-thu-muc](../knowledge-base/memory/device-bo-cuc-thu-muc.md) — Bố cục thư mục trên MacBook của David (dọn 07/11 và 11/11/2026, đổi tên 14/11) — Mac chỉ giữ việc đang làm, còn lại ở Drive; App notion đã bỏ (chỉ máy này, khôn…
-- [knowledge-base-company-brain](../knowledge-base/memory/knowledge-base-company-brain.md) — việc công ty Veltrix làm ở bộ não riêng ~/Documents/bo-nao-veltrix (kho private veltrix), Văn Phòng Shop đã chuyển vào
+- [knowledge-base-company-brain](../knowledge-base/memory/knowledge-base-company-brain.md) — việc công ty Veltrix làm ở bộ não riêng ~/Documents/brain-veltrix (kho private veltrix), Văn Phòng Shop đã chuyển vào
 
 ## Cài đặt, đồng bộ, GitHub
 - [](../README.md) — Trang đầu repo trên GitHub.

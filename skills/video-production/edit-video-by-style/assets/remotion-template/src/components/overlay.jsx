@@ -208,7 +208,7 @@ export const Card = ({start, ...p}) => {
       <div style={{display: 'flex', gap: 32, alignItems: 'center'}}>
         <div style={{width: 300, height: 300, borderRadius: 24, overflow: 'hidden', flexShrink: 0}}>
           {p.icon ? <Pictogram name={p.icon} w={300} h={300} at={4} />   // không ảnh: biểu tượng vẽ dần
-            : <Img src={staticFile(`anh/${p.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover',
+            : <Img src={staticFile(`images/${p.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover',
             transform: `scale(${1.12 - ease(f, 0, 120) * 0.08})`}} />}
         </div>
         <div>

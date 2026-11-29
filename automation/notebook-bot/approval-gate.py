@@ -45,7 +45,7 @@ DUONG_CAU_HINH = [
 ]
 CONG_CU_RUI_RO = r"(send|post|publish|delete|remove|purchase|pay|transfer|share|invite|archive|trash)"
 CONG_CU_PHAI_HOI = r"(send|post|publish|purchase|pay|transfer|share|invite)"  # gửi/đăng/tốn tiền: vẫn hỏi
-SO_TU_DUYET = os.path.expanduser("~/Documents/2-ca-nhan/so-tay/.status/self-approve.log")
+SO_TU_DUYET = os.path.expanduser("~/Documents/2-personal/notebook-bot/.status/self-approve.log")
 
 
 def danh_gia(ten, vao):

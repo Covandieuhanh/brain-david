@@ -13,9 +13,9 @@
 #   - cắt khoảng lặng ≥ 0,45 s BÊN TRONG câu còn 0,24 s (silences.py) — trừ câu có zoom (cú chốt giữ nhịp)
 #   - fade âm 15/30 ms ở mỗi mối (chống tiếng "tách"), mọi nhánh tiếng về fltp 48 kHz stereo trước concat
 #   - mã hoá phần cứng theo máy — ma_hoa_h264() (libx264 chậm ~10×)
-# Ra cat/<id>.mp4 (khung như nguồn) + cat/<id>-map.json (mốc clip ↔ mốc nguồn) + bảng ở cat/<id>.md.
+# Ra cuts/<id>.mp4 (khung như nguồn) + cuts/<id>-map.json (mốc clip ↔ mốc nguồn) + bảng ở cuts/<id>.md.
 # Tự kiểm: chép lời lại bản cắt (whisper.cpp) → so với "text" đã chọn; chữ thừa (tràn từ câu bên cạnh) / chữ thiếu (bị cụt)
-# in ra và ghi cuối cat/<id>.md. Bỏ kiểm bằng --no-check.
+# in ra và ghi cuối cuts/<id>.md. Bỏ kiểm bằng --no-check.
 import difflib, json, os, re, subprocess, sys
 import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.realpath(__file__)), '../../edit-video-by-style/scripts'))
 from _shared import ma_hoa_h264   # bộ mã hoá theo máy (Mac / NVIDIA / CPU)
@@ -37,7 +37,7 @@ norm = lambda s: re.sub(r"[^\w\s]", " ", s.lower()).split()
 
 def verify(clip, expected):
     """Chép lời bản cắt, so từng từ với lời đã chọn → (độ khớp, chữ thừa, chữ thiếu)."""
-    w = clip[:-4] + "-kiem"
+    w = clip[:-4] + "-check"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", clip, "-vn", "-ac", "1", "-ar", "16000", w + ".wav"], check=True, env=env)
     subprocess.run(["whisper-cli", "-m", MODEL, "-l", "vi", "-f", w + ".wav", "-otxt", "-of", w, "-np"],
                    check=True, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -105,7 +105,7 @@ for opt in plan["options"]:
         fc.append(f"[{i}:a:0]asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
                   f"afade=t=in:d=0.015,afade=t=out:st={max(0, d - 0.03):.4f}:d=0.03{ap}[a{i}]")
     fc.append("".join(f"[v{i}][a{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[v][a]")
-    out = os.path.join(P, "cat", f"{opt['id']}.mp4"); os.makedirs(os.path.dirname(out), exist_ok=True)
+    out = os.path.join(P, "cuts", f"{opt['id']}.mp4"); os.makedirs(os.path.dirname(out), exist_ok=True)
     args += ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
              *ma_hoa_h264('20M'), "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out]
     subprocess.run(args, check=True, env=env)
@@ -120,7 +120,7 @@ for opt in plan["options"]:
             jumps.append(dict(at=round(t, 3), dur=round(s["h1"] + HALF, 3), src_from=round(s["b"], 3), src_to=round(segs[j + 1]["a"] + PRE, 3)))
         t += s["h1"]
     json.dump(dict(src_duration=round(dur, 3), clip_duration=round(t, 3), segs=mp, jumps=jumps),
-              open(os.path.join(P, "cat", f"{opt['id']}-map.json"), "w"), indent=1)
+              open(os.path.join(P, "cuts", f"{opt['id']}-map.json"), "w"), indent=1)
     warn = ""   # độ dài theo ý, không có số cố định (David chốt 2026-11-07)
     _ghep = [f"{fmt(a['end'])} → {fmt(b['start'])}" for a, b in zip(pcs, pcs[1:]) if b["start"] - a["end"] > 30 or b["start"] < a["end"]]
     _chon = ["## Bốn câu chọn ý", *[f"- **{k}:** {_cy[k]}" for k in ("boi_canh", "y_tron", "mang_ve", "chua_lai")], "",
@@ -134,6 +134,6 @@ for opt in plan["options"]:
         md += ["", f"## Kiểm lời (chép lại bản cắt) — khớp {r:.0%}{'' if ok else ' ⚠'}",
                f"- Chữ thừa (lọt từ câu bên cạnh / Whisper nghe khác): {', '.join(extra) or 'không'}",
                f"- Chữ thiếu (bị cụt / Whisper nghe khác): {', '.join(miss) or 'không'}",
-               f"- Lời chép lại: cat/{opt['id']}-kiem.txt"]
+               f"- Lời chép lại: cuts/{opt['id']}-check.txt"]
         print(f"   kiểm lời: khớp {r:.0%} · thừa: {extra or '—'} · thiếu: {miss or '—'}")
-    open(os.path.join(P, "cat", f"{opt['id']}.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    open(os.path.join(P, "cuts", f"{opt['id']}.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")

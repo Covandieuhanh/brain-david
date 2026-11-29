@@ -11,7 +11,7 @@ export PATH="$HOME/.bun/bin:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/u
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 
 GOC="$(cd "$(dirname "$0")" && pwd)"
-DATA="$HOME/Documents/2-ca-nhan/so-tay"
+DATA="$HOME/Documents/2-personal/notebook-bot"
 TT="$DATA/.status"
 TEN="notebook-bot"
 KENH="$HOME/.claude/channels/so-tay"   # thư mục riêng: phiên Claude khác không thấy token nên không giành bot
@@ -52,7 +52,7 @@ gui() { # gõ một tin vào phiên bot; lỗi nếu bot chưa sẵn sàng
   screen -S "$(sid)" -p 0 -X readbuf -e utf8 "$TT/typed-message.txt" && screen -S "$(sid)" -p 0 -X paste . || return 1
   sleep 2; screen -S "$(sid)" -p 0 -X stuff $'\r'
 }
-LS_BOT="$HOME/.claude/projects/-Users-moon-Documents-2-ca-nhan-so-tay"
+LS_BOT="$HOME/.claude/projects/$(printf %s "$HOME/Documents/2-personal/notebook-bot" | tr -c 'A-Za-z0-9' -)"   # thư mục phiên Claude của bot
 da_nhan() { # $1 nội dung, $2 khoá: tin thẻ máy đã vào lịch sử phiên bot chưa (dòng có đầu tin + giờ khung ở cuối)
   find "$LS_BOT" -name '*.jsonl' -mmin -120 -print0 2>/dev/null | xargs -0 grep -hF -- "${1:0:24}" 2>/dev/null | grep -qF -- " ${2:0:16}\""; }
 xoa_cho() { [ -f "$TT/bot-waiting" ] && { grep -vF -- "$1" "$TT/bot-waiting" > "$TT/bot-waiting.tmp"; mv "$TT/bot-waiting.tmp" "$TT/bot-waiting"; }; }
@@ -205,7 +205,7 @@ while true; do
           fi
         fi
         # 7. Gọn ngữ cảnh (đỡ token): bot nghỉ quá 10 phút thì /clear (22/11/2026: từ 30 xuống 10 phút, ngữ cảnh luôn nhỏ), tin sau bắt đầu sạch (mọi thứ đã nằm trong file).
-        NHAT=$(ls -t "$HOME/.claude/projects/-Users-moon-Documents-2-ca-nhan-so-tay/"*.jsonl 2>/dev/null | head -1)
+        NHAT=$(ls -t "$LS_BOT/"*.jsonl 2>/dev/null | head -1)
         if [ -n "$NHAT" ]; then
           DAU="$NHAT $(stat -f %m "$NHAT")"
           if [ $(( BAY - $(stat -f %m "$NHAT") )) -gt 600 ] && [ "$DAU" != "$(cat "$TT/cleaned" 2>/dev/null)" ]; then
@@ -328,7 +328,7 @@ while true; do
   done
 
   # Canh sớm (19/11: phiên lịch kẹt ở hộp hỏi "tin cậy thư mục" suốt 3 tiếng): 3 phút sau khi mở phiên lịch, chụp màn hình.
-  # Hộp hỏi tin cậy thư mục của chính bộ não (brain-david, bo-nao-veltrix) thì tự chọn "Yes"; hộp lạ thì nhắn David ngay kèm màn hình.
+  # Hộp hỏi tin cậy thư mục của chính bộ não (brain-david, brain-veltrix) thì tự chọn "Yes"; hộp lạ thì nhắn David ngay kèm màn hình.
   if [ -s "$TT/open-schedule" ]; then
     : > "$TT/open-schedule.tmp"
     while IFS='|' read -r MLUC MID MLAN; do

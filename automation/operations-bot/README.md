@@ -34,4 +34,4 @@ Vì sao tách theo **cách dùng**, không theo ba hướng nghề: ba hướng 
 2. `bash automation/operations-bot/install.sh "<token>"`: lưu token vào `~/.claude/channels/dieu-hanh/.env` (chmod 600, không lên GitHub), kiểm token, đăng ký launchd `com.david.operations-bot` (KeepAlive), chép luật mới cho Sổ nhớ, khởi động lại phiên Sổ nhớ và máy canh.
 3. Mở bot trên Telegram, bấm Start (bot gửi trả lời được cho David chỉ sau khi David nhắn bot trước).
 
-Thử không cần Telegram: `python3 -I automation/operations-bot/bot.py --dry-run "/viec"` (in ra thay vì gửi; tin giao việc vẫn giao thật, đừng thử bằng câu giao việc). Nhật ký: `~/Documents/2-ca-nhan/so-tay/.status/operations-bot.log`.
+Thử không cần Telegram: `python3 -I automation/operations-bot/bot.py --dry-run "/viec"` (in ra thay vì gửi; tin giao việc vẫn giao thật, đừng thử bằng câu giao việc). Nhật ký: `~/Documents/2-personal/notebook-bot/.status/operations-bot.log`.

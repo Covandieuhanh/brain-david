@@ -57,7 +57,7 @@ Mỗi video ra `~/Movies/episode-<tên>/2-full-version` có sẵn video gốc đ
 - Giao theo cây quy trình lá A6, **đủ hết lên Drive** (lời David: "khi quy trình đã làm ra sản phẩm gì thì đều tải lên drive đầy đủ hết"): mỗi video `ready-to-post.sh send <tập>` (tự làm bản xem
   nhẹ); kết quả chung của buổi viết `~/Movies/<buổi>/read-first.md` rồi `ready-to-post.sh session <buổi>` đưa lên Drive `deliverables/_session-<buổi>/`.
   `read-first.md` là bảng ba dòng (Hướng · Kết quả · Ở đâu), **kể cả hướng không ra bản** và lý do; một dòng nói thư mục video có gì; một
-  dòng nói thư mục buổi có gì (nội bộ, không đăng); chỗ để video gốc (không tải lên khi file dung lượng quá lớn). Mẫu: Drive `deliverables/_buoi-tap-dji0028-2311/`.
+  dòng nói thư mục buổi có gì (nội bộ, không đăng); chỗ để video gốc (không tải lên khi file dung lượng quá lớn). Mẫu: Drive `deliverables/_session-dji0028-2311/`.
 
 ## Điểm duyệt
 - Không có Đ1 (đã có quy trình): sau bước 2 Claude cắt và dựng luôn theo mặc định, bảng video theo hướng ghi trong báo cáo.

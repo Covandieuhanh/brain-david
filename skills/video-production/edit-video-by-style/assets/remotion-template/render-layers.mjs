@@ -26,7 +26,7 @@ const FULL_RENDER = only.size === 0;
       process.exit(1);
     }
     const r = spawnSync(process.execPath, [SOAT, path.resolve('..')], {stdio: 'inherit'});
-    if (r.status !== 0) { console.error('DỪNG: bước soát cảnh chưa đạt hoặc chưa chạy được. Xem ../checks/soat.md và thông báo ở trên.'); process.exit(1); }
+    if (r.status !== 0) { console.error('DỪNG: bước soát cảnh chưa đạt hoặc chưa chạy được. Xem ../checks/scene-review.md và thông báo ở trên.'); process.exit(1); }
   }
 }
 // KHOÁ RENDER (11/11/2026: ghép bản cuối lúc the_cuoi còn đang render → video mất màn kết 20 s): export-final.py thấy khoá thì dừng
