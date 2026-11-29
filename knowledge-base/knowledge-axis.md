@@ -28,7 +28,7 @@ người chưa biết gì về công nghệ — nên mọi file viết đủ t�
 | **Bộ đánh giá** (Evals) | bài kiểm cố định, chạy trước khi ra bản, **lỗi nào cũng thành một câu kiểm** | bài kiểm từng bộ, mẫu chuẩn, phép thử người đọc mới |
 | **Ra bản có số hiệu** (Versioned Release) | chỉ ra bản khi bản mới bằng hoặc tốt hơn; kém hơn thì quay lại bản trước | mốc `upgrades-<n>`, quay về `upgrades-<n>-truoc` |
 | **Cửa sổ ngữ cảnh + truy xuất** (Context Window, Retrieval) | khi làm việc chỉ nạp phần cốt lõi, phần còn lại tra cứu khi cần | luôn đọc tầng 0 + skill đúng việc; tra tầng 3 qua `index-catalog.md` |
-| **Quên có chọn lọc** (Pruning) | bỏ phần không hữu ích để phần hữu ích rõ hơn | cắt giảm: phần lâu không dùng / số liệu cho thấy vô ích → lưu trữ vào `archive/` |
+| **Quên có chọn lọc** (Pruning) | bỏ phần không hữu ích để phần hữu ích rõ hơn | cắt giảm: phần lâu không dùng / số liệu cho thấy vô ích → lưu trữ vào thư mục `archive/` cạnh tệp đó (`knowledge-base/archive/`, `knowledge-base/memory/archive/`) |
 
 ## 2. Bốn tầng — tầng càng cao càng ít đổi, muốn đổi phải có bằng chứng càng mạnh
 
@@ -65,7 +65,7 @@ Khi nguồn mới có thuật ngữ trùng tên, khác tên hoặc có thể đ�
   (trường hợp 25/11/2026: năm luật được đưa vào tầng 1 trong một ngày).
 - **Lỗi nào David phải sửa cũng thành một câu kiểm** của bộ đó (video: `skills/video-production/layout-design/quiz/questions.json`), để
   bản sau không lặp lại. Bộ kiểm chỉ tăng thêm, không bỏ câu khi chưa có lý do ghi sổ.
-- Chiều ngược lại cũng có luật: luật tầng 1–2 lâu không dùng hoặc số liệu cho thấy không hữu ích thì AI tự cắt giảm: chuyển vào `archive/` (không xoá), báo David sau.
+- Chiều ngược lại cũng có luật: luật tầng 1–2 lâu không dùng hoặc số liệu cho thấy không hữu ích thì AI tự cắt giảm: chuyển vào thư mục `archive/` cạnh tệp đó, ví dụ `knowledge-base/memory/archive/` (không xoá), báo David sau.
 
 ## 5. Ba vòng học (cùng một trục, khác nhịp)
 | Vòng | Như AI | Khi | Làm | Ở đâu |

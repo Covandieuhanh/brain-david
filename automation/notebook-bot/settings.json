@@ -1,10 +1,4 @@
 {
-  "enabledPlugins": {
-    "collision-guard@nateherk-mods": false,
-    "goal-meter@nateherk-mods": false,
-    "savvy-progress@claude-kit": false,
-    "task-count@david-claude": false
-  },
   "permissions": {
     "allow": [
       "Read(~/Documents/2-ca-nhan/so-tay/**)",

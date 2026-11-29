@@ -9,7 +9,7 @@ Claude không cài, không dùng mod giao diện trong Claude Code (bảng, than
 
 **Why:** 13/11/2026 David nói "gỡ cho tôi toàn bộ các mod giao diện ở trên claude này đi".
 
-**How to apply:** Claude đã gỡ savvy-progress, collision-guard, goal-meter, task-count và hai kho plugin (marketplace) claude-kit, nateherk-mods; `automation/install-brain.sh` chỉ cài Telegram. Mã nguồn Sổ việc vẫn còn ở `archive/interface-mods/task-count` nhưng không cài. Khi muốn dùng mod mới, Claude hỏi David trước.
+**How to apply:** Claude đã gỡ savvy-progress, collision-guard, goal-meter, task-count và hai kho plugin (marketplace) claude-kit, nateherk-mods; `automation/install-brain.sh` chỉ cài Telegram. Mã nguồn Sổ việc đã gỡ khỏi repo ngày 29/11/2026, bản cũ còn trong lịch sử git. Khi muốn dùng mod mới, Claude hỏi David trước.
 
 Nguồn của luật: `automation/install-brain.sh` (chỉ cài Telegram) và `skills/working-standards.md`. Ghi nhớ này giữ ngày, lời David, lý do.
 
