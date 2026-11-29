@@ -41,21 +41,20 @@ David chốt 23/11/2026: *"trong kinh doanh và trong công việc liên quan th
 Mọi thứ liên quan đến kinh doanh lấy chín mục này làm gốc. Khi trao đổi, Claude vẫn dùng đánh giá và thuật ngữ thông dụng của xã hội, nhưng dần chuẩn hoá về
 chín mục (gặp một khái niệm xã hội mới thì Claude ghi khái niệm đó thuộc số nào). David sẽ bổ sung dần từng mục; mục nào chưa có nội dung thêm thì để nguyên.
 
-Cả chín số thuộc bộ môn [Từ trường số](metaphysics-base-data.md). Mỗi số có một tên đại diện, các nhánh bên trong và một vị trí trong ba hạng mục. Vị trí đó xác định cách xếp số trong bộ môn. Khi phân tích một việc thuộc số đó, vẫn có thể xét đủ cả ba phạm trù.
+Khi phân tích vấn đề kinh doanh, dùng chín kỹ năng và ngành nghề để gọi tên chức năng đang xét rồi bóc tách bằng Tài chính, Thị trường và Con người. Phạm vi định hướng kinh doanh cá nhân và cách luận số nằm trong [dữ liệu gốc Từ trường số](metaphysics-base-data.md#7-từ-trường-số-nội-dung-hướng-trainer-và-công-cụ-số-học).
 
-| Số | Tên đại diện | Các nhánh bên trong | Hạng mục và ý nghĩa | Bản chất đề xuất |
-|---|---|---|---|---|
-| 1 | Kết nối | Kết nối tài chính, kết nối thị trường, kết nối con người | Tài chính: tiền ngắn hạn, cơ hội mới | tạo và duy trì quan hệ với đúng người; mọi cơ hội bắt đầu từ việc người gặp người |
-| 2 | Đàm phán | Chia sẻ | Con người: giữ người | thống nhất điều kiện, đóng góp và lợi ích giữa các bên |
-| 3 | Marketing | Marketing, ngôn ngữ | Thị trường: dịch vụ | làm cho đúng người biết, hiểu và tin giá trị mình có, bằng ngôn ngữ của họ |
-| 4 | Bán hàng | Xây dựng nền tảng | Tài chính: dòng tiền, nền tảng | giúp người đã tin ra quyết định trao đổi tiền lấy giá trị |
-| 5 | Nghiên cứu và phát triển | Tính logic, kiên định. Đối tượng nghiên cứu có thể gồm thị trường, sản phẩm, dịch vụ và quy trình. | Thị trường: sản phẩm dịch vụ, như quán cà phê hoặc quán ăn có địa điểm kinh doanh cố định | phân tích, nghiên cứu và đối chiếu để hiểu nguyên lý, phát triển giải pháp rồi kiểm chứng kết quả |
-| 6 | Điều hành | Quy trình, văn hoá, điều hành và đối tác. Khi làm việc với đối tác, cần làm rõ quyền lợi và lợi ích của các bên. | Con người: chăm người | biến kế hoạch thành công việc vận hành đều đặn qua quy trình, văn hoá, người điều hành và đối tác |
-| 7 | Tài chính | Thường liên quan đến bất động sản | Tài chính: đầu tư, dài hạn, cơ hội xa | duy trì dòng giá trị vào và ra đủ để tồn tại và tăng trưởng |
-| 8 | Kinh doanh | Hệ thống, chính sách, chiến lược, cố vấn chiến lược | Thị trường: sản phẩm | thiết kế cả hệ thống (chính sách, chiến lược) để tám kỹ năng kia vận hành cùng một hướng |
-| 9 | Chăm sóc khách hàng | Đào tạo, vai trò người thầy | Con người: kéo người | giữ cho người đã mua thành công với sản phẩm đã mua, để họ ở lại và giới thiệu người khác |
+| Số | Kỹ năng, ngành nghề | Gồm (lời David) | Bản chất (Claude đề xuất 23/11, David sửa dần) |
+|---|---|---|---|
+| 1 | Kết nối | | tạo và duy trì quan hệ với đúng người; mọi cơ hội bắt đầu từ việc người gặp người |
+| 2 | Đàm phán | Có thể dùng “chia sẻ” khi muốn diễn đạt nhẹ nhàng trong trao đổi. | thống nhất điều kiện, đóng góp và lợi ích giữa các bên |
+| 3 | Marketing | ngôn ngữ, dịch vụ | làm cho đúng người biết, hiểu và tin giá trị mình có, bằng ngôn ngữ của họ |
+| 4 | Bán hàng | | giúp người đã tin ra quyết định trao đổi tiền lấy giá trị |
+| 5 | R&D (Nghiên cứu và phát triển) | thị trường, sản phẩm, dịch vụ, quy trình và các đối tượng cần cải tiến | phân tích, nghiên cứu và đối chiếu để hiểu nguyên lý, phát triển giải pháp rồi kiểm chứng kết quả |
+| 6 | Điều hành | quy trình, văn hoá, điều hành; **đối tác**: những người cần làm rõ quyền lợi và lợi ích khi làm việc cùng | biến kế hoạch thành công việc vận hành đều đặn qua quy trình, văn hoá, người điều hành và đối tác |
+| 7 | Tài chính | | duy trì dòng giá trị vào và ra đủ để tồn tại và tăng trưởng |
+| 8 | Kinh doanh | hệ thống, chính sách, chiến lược | thiết kế cả hệ thống (chính sách, chiến lược) để tám kỹ năng kia vận hành cùng một hướng |
+| 9 | Chăm sóc khách hàng | | giữ cho người đã mua thành công với sản phẩm đã mua, để họ ở lại và giới thiệu người khác |
 
-Dùng chức năng kinh doanh của từng thông tin để gọi tên và gắn với kỹ năng, ngành nghề tương ứng. Khi xét ví dụ về độ thân thiết với đối tác, thứ tự giảm dần là Đàm phán (số 2, giữ người) → Điều hành (số 6, chăm người) → Chăm sóc khách hàng (số 9, kéo người).
 Hình mẫu thành công của từng kỹ năng: `role-models/7-business-9-skills.md`.
 
 ## 4. Bốn bước thành công (triển khai mọi việc)
@@ -67,7 +66,7 @@ Khi có mục tiêu: chọn kỹ năng (trong chín) → bóc tách bằng Tài 
 
 - **Tài chính, Thị trường và Con người** giúp bóc tách bất kỳ điều gì, từ toàn cảnh đến từng phần nhỏ.
 - **Mục tiêu, Kế hoạch, Quy trình và Thực thi** giúp tổ chức bất kỳ hành động nào. Sau thực thi, đối chiếu với mục tiêu để xác định Kết quả hoặc Vấn đề.
-- **Chín kỹ năng và ngành nghề trong Từ trường số** giúp gọi tên dữ liệu và thông tin theo chức năng kinh doanh.
+- **Chín kỹ năng và ngành nghề** giúp gọi tên dữ liệu và thông tin theo chức năng kinh doanh.
 
 Chọn và ghép các phần phù hợp với tình huống. Một tình huống có thể nối nhiều số khi có nhiều chức năng kinh doanh cùng tham gia. Ví dụ, chia sẻ để thống nhất cách chia doanh thu thuộc Đàm phán (số 2). Trong cuộc trao đổi đó, tỷ lệ chia là góc Tài chính, nhóm khách được tính là góc Thị trường, người chịu trách nhiệm đối soát là góc Con người. Có thể dùng bốn bước để tổ chức cuộc đàm phán. Nếu sau khi thống nhất mà việc đối soát liên tục chậm, có thể xét phần việc đó ở Điều hành (số 6), nhánh Quy trình, rồi bóc tách tiếp bằng ba phạm trù.
 

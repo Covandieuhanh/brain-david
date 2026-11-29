@@ -13,9 +13,65 @@ description: "Từ trường số (david.md mục 7: nội dung theo hướng tr
 - **Cách tính (David 23/11/2026):** cùng cách tính với thần số học (nhân số học), từ họ tên và ngày tháng năm sinh, nhưng gọi khác:
   - **Mệnh** = kết quả của ngày tháng năm sinh, tính như **số đường đời** của thần số học.
   - **Vận** = kết quả của họ và tên đầy đủ, tính như **số sứ mệnh** của thần số học.
-  - Từ trường số có cả **đạo** và **đời**; David cập nhật dần ở mục này. Phần ghi thêm được liên kết với khối tương ứng của `root-thinking.md` (mục 6).
-  - Tên đại diện, nhánh bên trong và cách xếp ba hạng mục của chín số Từ trường số nằm ở [Chín kỹ năng và ngành nghề](business-model.md#3-chín-kỹ-năng-và-ngành-nghề-khung-gốc-của-mọi-việc-kinh-doanh).
 - Xem số cho một người cụ thể: chỉ trong buổi riêng, khi người đó đồng ý, dùng như một lăng kính để tự quan sát bản thân; trò chuyện trước, xem số sau; không dùng làm căn cứ cho quyết định lớn; không áp dụng với người dưới 18 tuổi; không đề xuất đổi tên hoặc đổi số; không hỏi hay ghi số căn cước.
+
+### Phạm vi, Đời và Đạo
+
+David dùng Từ trường số để định hướng mô hình kinh doanh cá nhân. **Đời** là phần liên quan đến kinh doanh cá nhân. **Đạo** là phần liên quan đến tâm linh. Khi bóc tách một vấn đề của doanh nghiệp, công ty hoặc tập đoàn, dùng [chín kỹ năng và ngành nghề](business-model.md#3-chín-kỹ-năng-và-ngành-nghề-khung-gốc-của-mọi-việc-kinh-doanh) theo chức năng kinh doanh. Mệnh, Vận và các nhánh luận số cá nhân chỉ dùng trong phạm vi của bộ môn.
+
+Theo cách David diễn giải, **Mệnh là nghiệp**. Mệnh biểu thị bài học người đó vẫn sẽ đi qua để thấu hiểu và buông bỏ. Thời điểm hiểu ra tùy từng người. **Vận là phước**. David xem Vận là hướng phát huy để tạo phước, đạt kết quả tốt nhất và giữ kết quả đến cùng. David gọi việc tiếp tục đi theo Mệnh là “nghiệp chồng nghiệp”.
+
+### Phần Đời theo từng số
+
+| Số | Tên đại diện | Các nhánh bên trong | Hạng mục và ý nghĩa |
+|---|---|---|---|
+| 1 | Kết nối | Kết nối tài chính, kết nối thị trường, kết nối con người | Tài chính: tiền ngắn hạn, cơ hội mới |
+| 2 | Đàm phán | Chia sẻ | Con người: giữ người |
+| 3 | Marketing | Marketing, ngôn ngữ | Thị trường: dịch vụ |
+| 4 | Bán hàng | Xây dựng nền tảng | Tài chính: dòng tiền, nền tảng |
+| 5 | Nghiên cứu và phát triển | Tính logic, kiên định. Đối tượng nghiên cứu có thể gồm thị trường, sản phẩm, dịch vụ và quy trình. | Thị trường: sản phẩm dịch vụ, như quán cà phê hoặc quán ăn có địa điểm kinh doanh cố định |
+| 6 | Điều hành | Quy trình, văn hoá, điều hành và đối tác. Khi làm việc với đối tác, cần làm rõ quyền lợi và lợi ích của các bên. | Con người: chăm người |
+| 7 | Tài chính | Thường liên quan đến bất động sản | Tài chính: đầu tư, dài hạn, cơ hội xa |
+| 8 | Kinh doanh | Hệ thống, chính sách, chiến lược, cố vấn chiến lược | Thị trường: sản phẩm |
+| 9 | Chăm sóc khách hàng | Đào tạo, vai trò người thầy | Con người: kéo người |
+
+Trong ví dụ xét độ thân thiết với đối tác, thứ tự giảm dần là Đàm phán (số 2, giữ người) → Điều hành (số 6, chăm người) → Chăm sóc khách hàng (số 9, kéo người).
+
+### Nhận biết, Thấu hiểu và Vận dụng
+
+- **Nhận biết** gồm các số 1, 2 và 3.
+- **Thấu hiểu** gồm các số 4, 5 và 6.
+- **Vận dụng** gồm các số 7, 8 và 9.
+
+### Hình và bóng
+
+Theo cách David mô tả, hai số trong một cặp bù trừ cho nhau theo cả hai chiều.
+
+| Cặp hình và bóng | Bước để đối chiếu |
+|---|---|
+| 0 ↔ 5 | |
+| 1 ↔ 6 | Số 1 là Mục tiêu, định hướng |
+| 2 ↔ 7 | Số 2 là Kế hoạch |
+| 3 ↔ 8 | Số 3 là Quy trình |
+| 4 ↔ 9 | Số 4 là Thực thi |
+
+Bốn bước ở các số 1, 2, 3 và 4 lần lượt đối chiếu qua bóng với các số 6, 7, 8 và 9.
+
+### Phần Đạo theo từng số
+
+Các nhóm dưới đây ghi theo hệ liên hệ do David mô tả.
+
+| Nhóm | Số | Vị trí | Ý nghĩa |
+|---|---|---|---|
+| Địa · Năng lượng · Đạo Mẫu Việt Nam | 1 | Địa của Địa | Mộ, thổ địa, phần dưới đất, các thần |
+| Địa · Năng lượng · Đạo Mẫu Việt Nam | 4 | Nhân của Địa | Gia tiên, các cảnh cùng sống với con người |
+| Địa · Năng lượng · Đạo Mẫu Việt Nam | 7 | Thiên của Địa | Các thánh nhân, các vị thánh được thờ |
+| Nhân · Tần số · Đạo Phật | 2 | Địa của Nhân | Tâm địa, phần sâu bên trong con người, tu Kim Cang thừa, tự tu tâm |
+| Nhân · Tần số · Đạo Phật | 6 | Nhân của Nhân | Tu Tiểu thừa, các chú, Chú Đại Bi |
+| Nhân · Tần số · Đạo Phật | 9 | Thiên của Nhân | Hưởng phước các thánh nhân, tu Đại thừa |
+| Thiên · Từ trường · Đạo Lão Tử | 3 | Địa của Thiên | Từ trường thuộc Thiên có thể xử lý những việc liên quan đến Địa |
+| Thiên · Từ trường · Đạo Lão Tử | 5 | Nhân của Thiên | Từ trường đặc biệt, hội tụ và định |
+| Thiên · Từ trường · Đạo Lão Tử | 8 | Thiên của Thiên | Từ trường cho kinh doanh |
 
 ## 9. Dữ liệu nền huyền học (thông tin nền, tách khỏi nghề)
 

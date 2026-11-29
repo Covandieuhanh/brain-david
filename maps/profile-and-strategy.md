@@ -9,12 +9,12 @@ Gốc: [bản đồ bộ não](README.md). AI sửa các file hồ sơ phải h�
 ## Hồ sơ David
 - [david.md](../knowledge-base/david.md) — hồ sơ gốc nạp mỗi phiên: David là ai, luật cá nhân, cách làm việc với David, bảng tra mục 4–9.
 - [personal-profile.md](../knowledge-base/personal-profile.md) — tính cách, động cơ; phần định hướng nghề đã cũ, nếu lệch thì theo david.md.
-- [metaphysics-base-data.md](../knowledge-base/metaphysics-base-data.md) — từ trường số là nội dung hướng trainer (xem số cá nhân chỉ buổi riêng), nhịp làm việc.
+- [metaphysics-base-data.md](../knowledge-base/metaphysics-base-data.md) — dữ liệu gốc Từ trường số cho kinh doanh cá nhân, gồm Đời, Đạo, Mệnh, Vận và quan hệ hình và bóng.
 
 ## Nghề và kinh doanh
 - [career-strategy.md](../knowledge-base/career-strategy.md) — ba hướng nghề, bảng giá, lằn ranh nghề: mở khi việc liên quan tới khách, giá, sản phẩm.
 - [role-models/README.md](../knowledge-base/role-models/README.md) — bản đồ hình mẫu: cây từ mục lớn xuống mục nhỏ rồi tới hình mẫu đã thành công; tra trước mọi việc, nhật ký nghiên cứu.
-- [business-model.md](../knowledge-base/business-model.md) — ba bộ khung tư duy và cách ghép, bóc tách nhiều cấp, tên và nhánh của chín số Từ trường số, vòng giải quyết vấn đề, đào tạo · áp dụng · thay đổi; xương sống của [root-thinking.md](../knowledge-base/root-thinking.md).
+- [business-model.md](../knowledge-base/business-model.md) — ba bộ khung tư duy và cách ghép, bóc tách nhiều cấp, chín kỹ năng và ngành nghề để phân tích vấn đề kinh doanh, vòng giải quyết vấn đề, đào tạo · áp dụng · thay đổi; xương sống của [root-thinking.md](../knowledge-base/root-thinking.md).
 - [content-strategy.md](../knowledge-base/content-strategy.md) — kênh video và bộ lọc nội dung; chi tiết sản xuất ở [Sản xuất video](video-production.md).
 - [idea-list.md](../projects/idea-list.md) — ý tưởng chưa chốt (Company OS, talkshow hai đầu, Telegram cho thành viên).
 - [interviews/2026-11-20-video-editing-thinking.md](../projects/interviews/2026-11-20-video-editing-thinking.md) — phỏng vấn thiết kế: dạy tư duy dựng video thành file để AI nào ở máy nào cũng dựng được (đợt 1 xong, đợt 2 gồm trường hợp đã giải và bài kiểm).
