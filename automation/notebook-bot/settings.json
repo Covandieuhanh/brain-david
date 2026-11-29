@@ -1,0 +1,47 @@
+{
+  "enabledPlugins": {
+    "collision-guard@nateherk-mods": false,
+    "goal-meter@nateherk-mods": false,
+    "savvy-progress@claude-kit": false,
+    "task-count@david-claude": false
+  },
+  "permissions": {
+    "allow": [
+      "Read(~/Documents/2-ca-nhan/so-tay/**)",
+      "Edit(~/Documents/2-ca-nhan/so-tay/**)",
+      "Read(~/.claude/channels/so-tay/inbox/**)",
+      "Read(~/.claude/channels/so-tay/access.json)",
+      "Read(~/Documents/brain-david/**)",
+      "Glob",
+      "Grep",
+      "mcp__plugin_telegram_telegram",
+      "Bash(bash /Users/moon/Documents/brain-david/automation/notebook-bot/add-row.sh:*)",
+      "Bash(bash /Users/moon/Documents/brain-david/automation/notebook-bot/voice-messages.sh:*)",
+      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/find-session.py:*)",
+      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/expense-calculator.py:*)",
+      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/measure-bot.py:*)",
+      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/expense-calculator.py)",
+      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/measure-bot.py)",
+      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/reply.py:*)",
+      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/operations-bot/bot.py --forward:*)"
+    ],
+    "deny": [
+      "WebFetch",
+      "Edit(~/.claude/**)",
+      "CronCreate",
+      "ScheduleWakeup"
+    ]
+  },
+  "env": {
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "60"
+  },
+  "claudeMdExcludes": [
+    "/Users/moon/.claude/CLAUDE.md",
+    "/Users/moon/Documents/brain-david/knowledge-base/david.md",
+    "/Users/moon/.claude/brain/AGENTS.md",
+    "/Users/moon/.claude/brain/knowledge-base/goals.md",
+    "/Users/moon/Documents/brain-david/AGENTS.md",
+    "/Users/moon/Documents/brain-david/knowledge-base/goals.md",
+    "/Users/moon/.claude/david.md"
+  ]
+}

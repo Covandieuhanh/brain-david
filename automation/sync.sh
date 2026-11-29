@@ -3,11 +3,8 @@
 # Trên máy đã cài (install-brain.sh), ~/.claude/david.md, CLAUDE.md, skills, bộ nhớ và sổ danh mục là LỐI TẮT trỏ vào repo này,
 # nên máy và repo là một bản. Lệnh này chỉ còn việc kéo bản mới từ GitHub về và đẩy thay đổi trên máy lên.
 #
-# HAI REPO, MỘT THƯ MỤC (David 20/11/2026: "trên github chỉ còn những cái có thể dùng chung"):
-#   - brain-david (công khai, .git): phần dùng chung — mọi máy kéo / đẩy.
-#   - bo-nao-david-mac (riêng tư, .git-mac, chỉ Mac chính): đúng các đường dẫn trong automation/mac-only-list.txt
-#     (bot Telegram, lịch tự chạy, trang xem kết quả, lưu trữ…). File vẫn nằm đúng chỗ cũ, nên bot và lịch không phải cài lại.
-#   Máy không có .git-mac (máy chỉ dựng video) chỉ đồng bộ repo công khai.
+# MỘT REPO (David 29/11/2026: "gộp hết mọi thứ vào link github công khai brain-david"): mọi phần của bộ não, kể cả bot Telegram,
+# lịch tự chạy, trang xem kết quả của Mac chính, nằm trong repo công khai brain-david. Máy chỉ dựng video có các thư mục đó nhưng không chạy.
 #
 # Dùng:
 #   bash automation/sync.sh          kéo về rồi đẩy lên (2 chiều) — mặc định
@@ -17,22 +14,11 @@ set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO"
 CHE_DO="${1:---push}"
-DS_RIENG="$REPO/automation/mac-only-list.txt"
-RIENG=(); while IFS= read -r l; do RIENG+=("$l"); done < <(grep -v '^#' "$DS_RIENG" 2>/dev/null | sed '/^[[:space:]]*$/d; s|/$||')   # bash 3 của Mac không có mapfile
-CO_RIENG=0; [ -d "$REPO/.git-mac" ] && CO_RIENG=1
-gr() { git --git-dir="$REPO/.git-mac" --work-tree="$REPO" "$@"; }   # lệnh git cho repo riêng
-gc() { git "$@"; }                                                   # lệnh git cho repo công khai
+gc() { git "$@"; }
 
-# Repo công khai luôn bỏ qua phần riêng (ghi vào .git/info/exclude — chỉ trên máy, không lên GitHub)
-loai_tru_rieng() {
-  local ex="$REPO/.git/info/exclude" tam
-  mkdir -p "$(dirname "$ex")"; tam=$(mktemp)
-  sed '/# >>> mac-only-list/,/# <<< mac-only-list/d' "$ex" 2>/dev/null > "$tam"
-  { echo "# >>> mac-only-list (tự sinh từ automation/mac-only-list.txt — không sửa thủ công)"
-    for p in "${RIENG[@]}"; do echo "/$p"; done
-    echo "# <<< mac-only-list"; } >> "$tam"
-  mv "$tam" "$ex"
-}
+# Bỏ khối loại trừ phần riêng cũ trong .git/info/exclude (chế độ hai repo trước 29/11/2026)
+ex="$REPO/.git/info/exclude"
+[ -f "$ex" ] && grep -q '# >>> mac-only-list' "$ex" && sed -i.bak '/# >>> mac-only-list/,/# <<< mac-only-list/d' "$ex" && rm -f "$ex.bak"
 
 kiem_loi_tat() {
   local CL="$HOME/.claude" thieu=0
@@ -45,7 +31,7 @@ kiem_loi_tat() {
 # Nhiều máy cùng đẩy (Mac + các máy dựng video, 20/11/2026): kéo về trước, git tự gộp khi hai máy sửa khác chỗ.
 # Hai máy sửa trùng một dòng → huỷ lần gộp (repo về nguyên trạng, không mất bản nào), ghi sổ XUNG_DOT; đầu phiên sau Claude thấy và báo David.
 XUNG_DOT="$HOME/.claude/logs/brain-conflict.txt"
-keo() {   # keo <gc|gr> <tên repo>
+keo() {   # keo <lệnh git> <tên repo>
   local G=$1 TEN=$2 tep
   $G fetch -q origin || { echo "⚠ Không kết nối được GitHub ($TEN), bỏ qua bước kéo."; return 0; }
   local loi
@@ -61,7 +47,7 @@ keo() {   # keo <gc|gr> <tên repo>
       $G rebase --abort >/dev/null 2>&1
       if [ -z "$tep" ]; then
         mkdir -p "$(dirname "$XUNG_DOT")"
-        echo "$(date '+%F %H:%M') kéo $TEN chưa được (không phải xung đột): $(printf '%s' "$loi" | tr '\n' ' ' | cut -c1-200)" >> "$(dirname "$XUNG_DOT")/keo-chua-duoc.txt"
+        echo "$(date '+%F %H:%M') kéo $TEN chưa được (không phải xung đột): $(printf '%s' "$loi" | tr '\n' ' ' | cut -c1-200)" >> "$(dirname "$XUNG_DOT")/pull-failed.txt"
         echo "⚠ Chưa kéo được bản mới của $TEN (git đang bận, không phải xung đột); lần sau tự kéo lại."
         return 0
       fi
@@ -73,7 +59,7 @@ keo() {   # keo <gc|gr> <tên repo>
   fi
 }
 
-day() {   # day <gc|gr> <tên repo> <thông điệp>
+day() {   # day <lệnh git> <tên repo> <thông điệp>
   local G=$1 TEN=$2
   if ! $G diff --cached --quiet; then
     $G status --short | grep -v '^??' | tail -30
@@ -87,14 +73,12 @@ day() {   # day <gc|gr> <tên repo> <thông điệp>
   fi
 }
 
-loai_tru_rieng
 case "$CHE_DO" in
   --pull)
     # Bot Sổ nhớ (có TELEGRAM_STATE_DIR) không dùng nội dung repo và tự dọn phiên 10 phút một lần: không kéo, không báo đồng bộ.
     [ -n "${TELEGRAM_STATE_DIR:-}" ] && exit 0
     [ -s "$XUNG_DOT" ] && { echo "⛔ Lần đồng bộ trước bị xung đột, bộ não máy này CHƯA lên GitHub:"; cat "$XUNG_DOT"; }
     keo gc brain-david
-    [ $CO_RIENG = 1 ] && keo gr bo-nao-david-mac
     if [ -f "$REPO/automation/work-log/install.py" ]; then
       python3 -I "$REPO/automation/work-log/install.py" claude-code --if-brain-installed ||
         echo "⚠ Chưa cài được nhật ký phiên Claude Code."
@@ -115,15 +99,7 @@ case "$CHE_DO" in
     # Sổ tay riêng (chỉ trên máy, không lên GitHub): kiểm + sinh chỉ mục, không chặn đẩy.
     [ -d "$HOME/Documents/2-ca-nhan/so-tay" ] && { python3 -I "$REPO/automation/links/check-links.py" --root "$HOME/Documents/2-ca-nhan/so-tay" || true; }
     gc add -A
-    # Chốt chặn: phần riêng không bao giờ lên repo công khai (kể cả khi .git/info/exclude bị mất)
-    lot=$(gc diff --cached --name-only --diff-filter=ACMRT | grep -E "^($(printf '%s|' "${RIENG[@]}" | sed 's/|$//; s/\./\\./g'))(/|$)" || true)
-    if [ -n "$lot" ]; then gc reset -q -- $lot; echo "⚠ Đã chặn phần riêng Mac khỏi repo công khai: $(echo $lot | head -c 200)"; fi
     day gc brain-david "Cập nhật bộ não"
-    if [ $CO_RIENG = 1 ]; then
-      co=(); for p in "${RIENG[@]}"; do { [ -e "$p" ] || [ -n "$(gr ls-files -- "$p" | head -1)" ]; } && co+=("$p"); done
-      [ ${#co[@]} -gt 0 ] && gr add -A -- "${co[@]}"
-      day gr bo-nao-david-mac "Cập nhật phần riêng Mac"
-    fi
     rm -f "$XUNG_DOT" ;;
   *)
     echo "⛔ sync.sh: cờ lạ \"$CHE_DO\" (dùng --pull hoặc --push). Máy cài trước 29/11/2026: chạy bash automation/rename/migrate-device.sh"; exit 2 ;;

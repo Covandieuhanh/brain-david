@@ -1,0 +1,3 @@
+{
+  "extends": "./.claude-plugin/data-types/tsconfig.json"
+}
