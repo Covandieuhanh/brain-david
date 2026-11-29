@@ -11,9 +11,9 @@
 import html, http.server, os, re, socketserver, sys, time, urllib.parse, webbrowser
 
 H0 = os.path.expanduser("~")
-DRIVE = os.path.join(H0, "Library/CloudStorage/GoogleDrive-covandieuhanh@gmail.com/Drive của tôi")
+DRIVE = os.environ.get("DRIVE_GOC") or os.path.join(H0, "Library/CloudStorage/GoogleDrive-covandieuhanh@gmail.com/Drive của tôi")   # cùng biến với drive-shared.sh
 ROOTS = {  # id → (thư mục, nhãn)
-    "mac": (os.path.join(H0, "Movies/videos"), "Mac · đang làm"),
+    "mac": (os.environ.get("VIDEOS_GOC") or os.path.join(H0, "Movies/videos"), "Mac · đang làm"),   # cùng biến với storage-location.sh
     "luu": (os.path.join(DRIVE, "videos"), "Drive · dự án"),
     "post": (os.path.join(H0, "Documents/1-career/posts"), "Bài đăng Facebook cá nhân"),
 }

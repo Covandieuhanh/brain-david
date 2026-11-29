@@ -15,7 +15,8 @@ BASE=${0:A:h:h:h}/edit-video-by-style   # cùng bộ video-production
 SRC=${1:?thiếu video dài hoặc dự án gốc}; NAME=${2:?thiếu tên ngắn}; SUB=${3:-}
 source "$BASE/scripts/storage-location.sh"
 if [ -d "$SRC" ] && [[ ${SRC:A} == $VIDEOS/*/*/2-full-version ]]; then T=${SRC:A:h}   # dự án gốc nằm trong một tập: clip vào cùng tập
-else T=$(tim_tap "$NAME") || T=$(tap_moi "$SRC" "$NAME"); fi
+  N2=${T:t}; N2=${N2#<->-<->-<->-}; [ "$N2" = "$NAME" ] || { echo "Tên tập lấy theo dự án gốc: $N2 (clip đặt tên highlight-$N2-<id>)"; NAME=$N2; }
+else T=$(tim_tap "$NAME"); m=$?; (( m == 2 )) && exit 1; (( m == 1 )) && T=$(tap_moi "$SRC" "$NAME"); fi
 P=$T/3-highlights   # cùng thư mục tập với bản dài; clip sau đó đặt tên highlight-<tên tập không có ngày>-<id>
 source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }

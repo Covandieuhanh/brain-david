@@ -29,8 +29,11 @@ fi
 o_dau() { command -v wslpath >/dev/null && wslpath -w "$(realpath "$1")" || echo "$1"; }
 source ${0:A:h}/storage-location.sh   # $VIDEOS, tim_tap, duong_drive (gom theo video gốc)
 if ! B=$(tim_tap "$2"); then
-  kq=( "$G"/videos/*/<->-<->-<->-${TAP#episode-}(N/) )   # get: tập chỉ còn trên Drive
-  [ $V = get ] && (( ${#kq} == 1 )) && B=$VIDEOS/${kq[1]#$G/videos/} || { echo "✗ không thấy tập \"$TAP\" trong $VIDEOS"; exit 1; }
+  if [[ ${2:A} == $VIDEOS/* ]]; then B=${2:A}   # get với đường dẫn đầy đủ của tập đã dọn khỏi máy
+  else
+    kq=( "$G"/videos/*/<->-<->-<->-${TAP#episode-}(N/) "$G"/videos/vlog/${TAP}(N/) )   # get: tập chỉ còn trên Drive (máy Windows: ghi đường dẫn đầy đủ)
+    [ $V = get ] && (( ${#kq} == 1 )) && B=$VIDEOS/${kq[1]#$G/videos/} || { echo "✗ không thấy tập \"$TAP\" trong $VIDEOS (trùng tên thì ghi đường dẫn đầy đủ)"; exit 1; }
+  fi
 fi
 TAP=${B:t} DD=$(duong_drive "$B")/ready-to-post
 TP="$G/$DD" CD="$B/ready-to-post"

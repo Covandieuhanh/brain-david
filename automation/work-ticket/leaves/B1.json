@@ -54,7 +54,7 @@
     "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md"
    ],
    "bang_chung": [
-    "**/publishing/publishing.md"
+    "../**/publishing/publishing.md"
    ]
   },
   {

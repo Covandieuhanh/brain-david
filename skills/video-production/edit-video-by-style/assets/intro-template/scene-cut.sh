@@ -1,5 +1,5 @@
 #!/bin/bash
-# scene-cut.sh <thư mục 1-source> <scene-list.txt> <thư mục ra public/scenes>
+# scene-cut.sh <thư mục source của video gốc> <scene-list.txt> <thư mục ra public/scenes>
 # Cắt từng đoạn: tự xoay đúng chiều, chỉ lấy luồng hình đầu (file DJI có nhiều luồng), 1920×1080, 30 khung/giây,
 # màu điện ảnh chung cho mọi đoạn (học từ intro diễn giả 23/11: tối, ấm, ít màu, viền tối nhẹ) để các cảnh liền một khối.
 set -euo pipefail

@@ -10,7 +10,7 @@ Bảng ánh xạ: [{"from": "<đường dẫn trên Drive, hoặc ~/… trên m�
   python3 -I automation/videos/group-by-source.py <bảng.json> --verify   mọi tệp cần giữ của mục trên máy đã có trên Drive (cùng tên, cùng kích thước); mã thoát 1 khi thiếu
 Xoá bản trên máy là bước riêng, chỉ sau khi --verify đạt (quy trình dọn trong skills/video-production/modules/17-quality-control/README.md).
 """
-import json, os, shutil, subprocess, sys
+import hashlib, json, os, shutil, subprocess, sys
 
 BO_THU_MUC = {'node_modules', '.remotion', '.cache', '__pycache__'}
 BO_TEP = {'.DS_Store'}
@@ -37,6 +37,26 @@ def can_giu(rel):
 
 
 CO_TREN_DRIVE = set()   # kích thước các video đã có trong videos/ trên Drive: video gốc trùng thì không chép lần nữa
+
+
+NGUONG_BAM = 64 * 1024 * 1024   # tệp nhỏ hơn thì so mã băm; tệp lớn trên Drive chỉ so tên + kích thước (băm thì phải tải cả tệp về)
+
+
+def giong_nhau(a, b):
+    if os.path.getsize(a) != os.path.getsize(b):
+        return False
+    if os.path.getsize(a) > NGUONG_BAM:
+        return True
+    bam = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+    return bam(a) == bam(b)
+
+
+def ten_moi(dich, nhan):
+    goc, duoi = os.path.splitext(dich)
+    moi, i = f'{goc}-from-{nhan}{duoi}', 2
+    while os.path.exists(moi):
+        moi, i = f'{goc}-from-{nhan}-{i}{duoi}', i + 1
+    return moi
 
 
 def la_video(f):
@@ -72,24 +92,29 @@ def gop_trong_drive(nguon, dich, lam):
         if lam and not [x for x in os.listdir(nguon) if x not in BO_TEP]:
             shutil.rmtree(nguon)
         return
-    if os.path.isfile(nguon) and os.path.isfile(dich) and os.path.getsize(nguon) == os.path.getsize(dich):
-        print(f'  trùng   {nguon} (đã có ở đích, bỏ bản thừa)')
+    if os.path.isfile(nguon) and os.path.isfile(dich) and giong_nhau(nguon, dich):
+        print(f'  trùng   {nguon} (đã có y hệt ở đích, bỏ bản thừa)')
         if lam:
             os.remove(nguon)
         return
-    goc, duoi = os.path.splitext(dich)
-    moi = f'{goc}-from-{os.path.basename(os.path.dirname(nguon))}{duoi}'
+    moi = ten_moi(dich, os.path.basename(os.path.dirname(nguon)))
     print(f'  khác    {nguon} → {moi} (trùng tên, khác nội dung: giữ cả hai)')
     if lam:
         shutil.move(nguon, moi)
 
 
+def dich_cua(goc, noi, rel):
+    return noi if os.path.isfile(goc) else os.path.join(noi, rel)   # ánh xạ một tệp: đích là đúng đường dẫn ghi trong bảng
+
+
 def chep_len_drive(goc, dich, lam):
     so = 0
     for rel, p in tep_cua(goc):
-        d = os.path.join(dich, rel)
-        if os.path.exists(d) and os.path.getsize(d) == os.path.getsize(p):
+        d = dich_cua(goc, dich, rel)
+        if os.path.exists(d) and giong_nhau(p, d):
             continue
+        if os.path.exists(d):
+            d = ten_moi(d, 'local')   # đích đã có tệp khác nội dung: giữ cả hai, không ghi đè
         if '1-source/' in rel and la_video(p) and os.path.getsize(p) in CO_TREN_DRIVE:
             continue   # video gốc đã có trên Drive
         so += 1
@@ -101,8 +126,8 @@ def chep_len_drive(goc, dich, lam):
 
 def thieu(goc, dich):
     return [rel for rel, p in tep_cua(goc)
-            if not (os.path.exists(os.path.join(dich, rel)) and os.path.getsize(os.path.join(dich, rel)) == os.path.getsize(p))
-            and not (la_video(p) and os.path.getsize(p) in CO_TREN_DRIVE)]
+            if not (os.path.exists(dich_cua(goc, dich, rel)) and os.path.getsize(dich_cua(goc, dich, rel)) == os.path.getsize(p))
+            and not ('1-source/' in rel and la_video(p) and os.path.getsize(p) in CO_TREN_DRIVE)]   # chỉ video gốc mới được coi là đã có ở chỗ khác
 
 
 def nap_co_tren_drive(G):
@@ -135,10 +160,18 @@ def main():
             dich = os.path.join(G, toi)
             nguon = os.path.expanduser(tu) if tren_may else os.path.join(G, tu)
             if not os.path.exists(nguon):
-                if not kiem:
+                if kiem and not os.path.exists(dich):
+                    loi = 1
+                    print(f'⛔ {tu}: chỗ cũ không còn mà đích {toi} cũng không có')
+                elif not kiem:
                     print(f'  · không còn {tu}, bỏ qua')
                 continue
-            noi = dich if os.path.isdir(nguon) else os.path.dirname(dich)
+            if os.path.realpath(nguon) == os.path.realpath(dich) or os.path.realpath(dich).startswith(os.path.realpath(nguon) + os.sep) \
+                    or os.path.realpath(nguon).startswith(os.path.realpath(dich) + os.sep):
+                sys.exit(f'⛔ nguồn và đích trùng hoặc lồng nhau: {tu} → {toi}')
+            if '..' in toi.split('/'):
+                sys.exit(f'⛔ đích thoát khỏi videos/: {toi}')
+            noi = dich
             if kiem:
                 if tren_may:
                     t = thieu(nguon, noi)

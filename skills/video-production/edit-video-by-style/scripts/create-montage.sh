@@ -20,11 +20,19 @@ while (( $# )); do
   esac
 done
 (( ${#CLIPS} >= 1 )) || { echo "Cần ít nhất 1 clip"; exit 1; }
-source "$SKILL/scripts/storage-location.sh"; P=$(noi_luu "$NAME" "${CLIPS[1]}") || exit 1   # highlight-<tên>-<id> → <tập>/3-highlights/clip-<id>; vlog-<tên> → videos/vlog/<tên>; tên khác → videos/<mã clip đầu>/<ngày>-<tên>/2-full-version
+source "$SKILL/scripts/storage-location.sh"
+# Ghép từ nhiều video gốc khác mã (không phải clip, không phải vlog): thư mục theo tên sản phẩm, ghi sources.md (shared-rules.md mục 8)
+NHIEU_GOC=0
+if [[ $NAME != highlight-* && $NAME != vlog-* && -z ${MA_GOC:-} ]]; then
+  typeset -U MAS; MAS=(); for f in "${CLIPS[@]}"; do MAS+=$(ma_video_goc "$f"); done
+  (( ${#MAS} > 1 )) && { export MA_GOC=${NAME#episode-}; NHIEU_GOC=1; }
+fi
+P=$(noi_luu "$NAME" "${CLIPS[1]}") || exit 1   # highlight-<tên>-<id> → <tập>/3-highlights/clip-<id>; vlog-<tên> → videos/vlog/<tên>; một video gốc → videos/<mã>/<ngày>-<tên>/2-full-version
 source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
 mkdir -p "${P:h}"
 mkdir -p "$P"/{src,checks,references}
+if (( NHIEU_GOC )); then { echo "# Video gốc của $NAME"; echo; for f in "${CLIPS[@]}"; do echo "- \`$(ma_video_goc "$f")\` · ${f:t}"; done; } > "${P:h:h}/sources.md"; fi
 mkdir -p "$P/added-images"; cp "$SKILL/assets/project-template/request.md" "$P/request.md"   # yêu cầu + ảnh của người dùng (layout-design/selection-guide.md bước 0b)
 cp -RL "$SKILL/assets/montage-template" "$P/motion"   # -L: chép BẢN THẬT thư viện hình (src/lib — phụ đề, nhận diện, màn chốt, biểu tượng, màn kết, minh hoạ)
 python3 -I "$SKILL/../modules/brand_profile.py" vlog-montage "$P/motion/src/profile.json" >/dev/null   # hồ sơ tham số (highlight: highlight-cut-list.py ghi đè)

@@ -1,9 +1,9 @@
 # Danh sách đoạn cho intro DAVID TRẦN (bản 7, 23/11/2026): intro ngắn theo hình mẫu (thẻ thương hiệu kênh lớn 4–11 giây), chỉ 9 cảnh
 # đẹp và ấn tượng nhất (David: "không phải là cần cố để nhét hết tất cả các cái cảnh"). Cảnh thay được về sau: đổi dòng ở đây
 # (giữ tên đoạn) rồi cắt lại, không cần sửa code. e06 là cảnh nhấn (quay chậm, lóe sáng, đẩy vào).
-# Mỗi dòng: tên-đoạn  file-gốc (tính từ 1-source/)  giây-bắt-đầu  độ-dài  [khung]
+# Mỗi dòng: tên-đoạn  file-gốc (tính từ thư mục source/ của video gốc)  giây-bắt-đầu  độ-dài  [khung]
 # khung: bo-logo = cắt 10 % mép trái (logo DFS) · phai = 2/3 bên phải · trai = 5/6 bên trái · horizontal-from-vertical:R = khung ngang trong video dọc
-# google-photos/ = album "Intro david" 01–16; source-footage/ = thư mục Drive đầu.
+# Thư mục gốc truyền cho scene-cut.sh là videos/intro-david-tran/source/: google-photos/ = album "Intro david" 01–16; source-footage/ = bản chép video gốc từ Drive (tên thư mục con giữ như lúc dựng).
 e01 google-photos/07.mp4 1.0 2.4
 e02 source-footage/*0027*_video_original.mp4 50.0 1.6
 e03 google-photos/03.mp4 53.6 1.6

@@ -13,8 +13,8 @@
 import os, subprocess, sys
 
 H0 = os.path.expanduser("~")
-MOV = os.environ.get("KIEM_MOVIES") or os.path.join(H0, "Movies/videos")   # KIEM_MOVIES: chỉ để thử script
-DRIVE = os.path.join(H0, "Library/CloudStorage/GoogleDrive-covandieuhanh@gmail.com/Drive của tôi")
+MOV = os.environ.get("KIEM_MOVIES") or os.environ.get("VIDEOS_GOC") or os.path.join(H0, "Movies/videos")   # cùng biến với storage-location.sh
+DRIVE = os.environ.get("DRIVE_GOC") or os.path.join(H0, "Library/CloudStorage/GoogleDrive-covandieuhanh@gmail.com/Drive của tôi")
 VID = (".mp4", ".mov", ".m4v", ".mkv")
 # thư mục trung gian khi dựng: bản chép nguồn, khung tạm, bản thử — dựng lại được, không tính là "bản render"
 TRUNG_GIAN = {"ready-to-post", "motion", "public", "media", "tam", "temporary", "checks", "cat", "cuts", "src", "rekhung", "node_modules", "xem-nhe", "9-luu-cu"}   # keep-old-name: dự án cũ còn tên thư mục trung gian cũ
@@ -69,6 +69,7 @@ def tim(p, idx):
 
 def phan_loai(tap):
     goc, render = [], []
+    la_nguon = os.path.basename(tap) == "source"   # <mã video gốc>/source: mọi video trong đó là video gốc
     for r, ds, fs in os.walk(tap):
         rel = os.path.relpath(r, tap).split(os.sep)
         ds[:] = [d for d in ds if d not in TRUNG_GIAN]
@@ -76,7 +77,7 @@ def phan_loai(tap):
             if not f.lower().endswith(VID): continue
             p = os.path.join(r, f)
             if os.path.getsize(p) < 1e6: continue
-            if rel[0] == "source": goc.append(p)
+            if la_nguon or rel[0] == "source": goc.append(p)
             elif not os.path.splitext(f)[0].lower().startswith(NGUON): render.append(p)
     return goc, render
 
@@ -96,7 +97,7 @@ def kiem():
     for rel in cac_tap():
         tap = os.path.join(MOV, rel); ten = os.path.basename(rel)
         size = du(tap); goc, render = phan_loai(tap)
-        idx = chi_muc([f"videos/{os.path.dirname(rel)}"]) if co_drive else ({}, {})
+        idx = chi_muc([f"videos/{rel}"] + ([f"videos/{os.path.dirname(rel)}/source"] if os.path.basename(rel) != "source" else [])) if co_drive else ({}, {})   # đúng thư mục tương ứng trên Drive (và video gốc của nhóm)
         def an_toan(p):
             d = tim(p, idx); return bool(d) and len_may(d)
         r_ok = [p for p in render if an_toan(p)]; g_ok = [p for p in goc if an_toan(p)]

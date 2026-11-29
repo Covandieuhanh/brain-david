@@ -6,7 +6,7 @@
 # Mỗi video: cắt + nối các đoạn (đệm `dem` giây, fade âm 50 ms ở điểm nối) → create-project.sh <tên> → ghi projects.js (topic, tuyen, ytEnd),
 # captions.js (lấy từ phụ đề gốc, dời mốc theo đoạn cắt — không chép lời lại), scenes.js khung sẵn hàm g() (viết mốc theo video GỐC, g() đổi
 # sang mốc video đã cắt), scene-plan.md khung, checks/split-video.json (lưu lại đúng kế hoạch đã dùng).
-import json, os, re, subprocess, sys, time
+import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 from _shared import ma_hoa_h264, node_env
 
@@ -75,10 +75,10 @@ for ten, v in KH['video'].items():
     # gom theo video gốc: tập mới nằm cùng thư mục video gốc với tập phân hướng (storage-location.sh)
     VIDEOS = os.environ.get('VIDEOS_GOC') or os.path.expanduser('~/Movies/videos')
     ma = os.environ.get('MA_GOC') or os.path.basename(os.path.dirname(os.path.dirname(os.path.realpath(P0))))   # …/videos/<mã>/<tập>/2-full-version
-    P = os.path.join(VIDEOS, ma, time.strftime('%Y-%m-%d') + '-' + ten, '2-full-version')
-    if os.path.exists(P):
-        sys.exit(f'{P} đã có — đổi tên video hoặc tự xoá dự án cũ trước (không tự xoá dự án của David)')
-    subprocess.run(['zsh', os.path.join(SKILL, 'scripts/create-project.sh'), mp4, '', ten], check=True, env={**node_env(), 'MA_GOC': ma}, stdout=subprocess.DEVNULL)
+    if [d for d in (os.listdir(os.path.join(VIDEOS, ma)) if os.path.isdir(os.path.join(VIDEOS, ma)) else []) if re.fullmatch(r'\d{4}-\d{2}-\d{2}-' + re.escape(ten), d)]:
+        sys.exit(f'{VIDEOS}/{ma} đã có tập "{ten}" — đổi tên video hoặc tự xoá dự án cũ trước (không tự xoá dự án của David)')
+    ra = subprocess.run(['zsh', os.path.join(SKILL, 'scripts/create-project.sh'), mp4, '', ten], check=True, env={**node_env(), 'MA_GOC': ma, 'SKIP_SOURCE': '1'}, capture_output=True, text=True)
+    P = ra.stdout.strip().splitlines()[-1]   # đường dẫn dự án do create-project.sh in ở dòng cuối (một nguồn đường dẫn: storage-location.sh)
     src = os.path.join(P, 'motion/src')
     dur = re.search(r'duration: ([\d.]+)', open(os.path.join(src, 'projects.js'), encoding='utf-8').read()).group(1)
     them = ''.join(f", {k}: {json.dumps(v[k], ensure_ascii=False)}" for k in ('topic', 'tuyen', 'ytEnd') if k in v)

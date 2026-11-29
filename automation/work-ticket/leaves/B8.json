@@ -67,7 +67,7 @@
    "id": "deliver",
    "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
    "sau_dat": true,
-   "lenh": "chép final-video.mp4 của từng clip vào <tập>/ready-to-post/highlight/ (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
+   "lenh": "chép final-video.mp4 của từng clip vào <tập>/ready-to-post/highlight/ với tên clip-<id>.mp4 (mỗi clip một tên, không ghi đè) (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
    "ghi": "đường dẫn đầy đủ của thư mục ready-to-post trong tập (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/ready-to-post)",
    "kiem": [
     "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"{GHI}\""

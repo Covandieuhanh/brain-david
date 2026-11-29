@@ -9,7 +9,7 @@ SRC=${1:?thiếu video gốc}; REF=${2:-}; NAME=${3:-$(date +%Y%m%d-%H%M)}
 source "$SKILL/scripts/storage-location.sh"; P=$(noi_luu "$NAME" "$SRC") || exit 1   # ~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version (xem storage-location.sh)
 source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
-mkdir -p "${P:h}"; luu_goc "$SRC" "$NAME" "$P"
+mkdir -p "${P:h}"; [ -n "${SKIP_SOURCE:-}" ] || luu_goc "$SRC" "$NAME" "$P"   # SKIP_SOURCE=1: đầu vào là đoạn đã cắt từ video gốc (split-video.py), không đưa vào source/
 mkdir -p "$P"/{references,checks,images,media}
 mkdir -p "$P/added-images"; cp "$SKILL/assets/project-template/request.md" "$P/request.md"   # yêu cầu + ảnh của người dùng (layout-design/selection-guide.md bước 0b)
 EXT=${SRC:e:l}   # đuôi chữ thường: Mac coi .MP4 = .mp4, Windows/WSL2 và Linux thì không (script sau đọc source-video.mp4)
