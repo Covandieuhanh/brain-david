@@ -5,7 +5,7 @@ description: "Sổ danh mục nội dung: mọi video/tài nguyên đã lọc, �
 # Sổ danh mục nội dung — David Trần
 
 Luật: `~/.claude/skills/video-production/modules/00-content-screening/README.md` · hồ sơ `~/.claude/david.md` · kênh `~/.claude/skills/video-production/brand-profiles/channel.json`.
-Dự án đã hoàn thành nằm trên Drive `mac-backup/video/<tập>` (đường dẫn `~/Movies/…` dưới đây là vị trí cũ), phân loại được ghi ở [drive-storage.md](drive-storage.md).
+Từ ngày 29/11/2026 mọi dự án và thành phẩm nằm trên Drive `videos/<mã video gốc>/<ngày>-<tên>/` (gom theo video gốc; đường dẫn `~/Movies/episode-…`, `deliverables/`, `mac-backup/video/` trong các dòng dưới là vị trí cũ, bảng đổi chỗ ở `~/.local/share/rename-personal/videos-map.json` trên Mac chính), phân loại được ghi ở [drive-storage.md](drive-storage.md).
 Trạng thái: lọc · dựng · chờ đăng · đã đăng · kho · bỏ. Dẫn dắt: Không / Gợi mở / Mời (tỉ lệ 4 · 4 · 2).
 
 | Ngày | Tài nguyên | Kết luận | Điểm | Nhánh | Kênh đề xuất | Dẫn dắt | Trạng thái |
