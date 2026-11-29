@@ -126,12 +126,6 @@ while true; do
   [ "$(wc -l < "$LOG" 2>/dev/null || echo 0)" -gt 3000 ] && tail -1500 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
   [ -f "$TT/open-count" ] && tail -50 "$TT/open-count" > "$TT/open-count.tmp" && mv "$TT/open-count.tmp" "$TT/open-count"
 
-  # Bot chính là Hermes (.status/main-bot ghi "hermes"): không giữ phiên bot Sổ nhớ nữa, chỉ còn nhắc giờ, sao lưu, đóng phiên việc.
-  # Tóm tắt sáng và nhắc có thẻ máy ([HOI-THOI-QUEN]…) là việc của lịch Hermes. Quay về bot cũ: xoá file main-bot.
-  HERMES=0; [ "$(cat "$TT/main-bot" 2>/dev/null)" = "hermes" ] && HERMES=1
-  if [ "$HERMES" = 1 ]; then
-    dang_chay && { tat_bot; ghi "bot chính là Hermes: tắt phiên bot Sổ nhớ"; }
-  else
   if [ ! -s "$TOKEN_FILE" ]; then ghi "chưa có token"; sleep 300; continue; fi
   TK=$(tai_khoan_bot)
   if [ -z "$TK" ]; then
@@ -222,11 +216,10 @@ while true; do
       fi
     fi
   fi
-  fi  # hết phần giữ phiên bot Sổ nhớ
 
   # Tóm tắt sáng: chỉ đánh dấu đã gửi khi gửi được (bot chưa sẵn sàng thì thử lại phút sau, tới 12h).
-  if [ "$HERMES" != 1 ] && [ "$GIO" -ge 7 ] && [ "$GIO" -lt 12 ] && [ "$(cat "$TT/summary" 2>/dev/null)" != "$NGAY" ]; then
-    HOM_QUA=$(grep -c "^$(date -v-1d +%F).*mo phien bot" "$LOG")
+  if [ "$GIO" -ge 7 ] && [ "$GIO" -lt 12 ] && [ "$(cat "$TT/summary" 2>/dev/null)" != "$NGAY" ]; then
+    HOM_QUA=$(grep -c "^$(date -v-1d +%F).*mở phiên bot" "$LOG")
     gui "[TOM-TAT-SANG] Gửi David tóm tắt hôm nay $NGAY. Cuối tin thêm một dòng: bot tự mở lại $HOM_QUA lần hôm qua." \
       && echo "$NGAY" > "$TT/summary" && ghi "gửi tóm tắt"
   fi
@@ -244,10 +237,6 @@ while true; do
   # Nhắc lặp: "- mỗi ngày / mỗi thứ 2, thứ 5 / mỗi ngày 15 HH:MM · nội dung" (repeat-reminder.py tính lần tới giờ).
   # Dòng kết bằng "+ việc chưa xong" thì tin kèm việc [ ] trong task-list.md (kể cả việc không hạn).
   python3 -I "$GOC/repeat-reminder.py" --catch-up 720 "$DATA/task-reminder.md" "$TT/repeat-reminded" "$DATA/task-list.md" 2>>"$LOG" | while IFS=$'\t' read -r khoa nd; do
-    if [[ "$nd" == \[* ]] && [ "$HERMES" = 1 ]; then
-      # Bot chính là Hermes: nhắc có thẻ máy do lịch Hermes tự soạn và gửi, ở đây chỉ đánh dấu để không gửi trùng.
-      echo "$khoa" >> "$TT/repeat-reminded"; continue
-    fi
     if [[ "$nd" == "[CHUAN-BI-HEN]"* ]]; then
       # Phiếu chuẩn bị buổi hẹn ngày mai (hình mẫu Bonnie Low-Kramen, 28/11/2026): không có hẹn thì không gõ vào bot (đỡ một lượt token).
       MAI=$(date -v+1d +%F)
@@ -398,7 +387,7 @@ $(echo "$KQ" | tail -12 | cut -c1-120)"; fi ) &
   # Hàng chờ gửi lại: tin report.sh gửi hỏng (mất mạng) được gửi lại khi có mạng, kèm giờ gốc.
   if [ "$MANG" = 1 ]; then
     for f in $(ls "$TT/send-queue/"*.txt 2>/dev/null | sort); do
-      LUC0=$(head -1 "$f"); NOI=$(tail -n +2 "$f"); SN=""; [[ "$f" == *.so-nho.txt ]] && SN="--notebook"
+      LUC0=$(head -1 "$f"); NOI=$(tail -n +2 "$f"); SN=""; [[ "$f" == *.notebook-bot.txt ]] && SN="--notebook"
       if BAO_CAO_KHONG_CHO=1 bash "$GOC/report.sh" --send-only $SN "↻ Gửi lại tin lúc ${LUC0:11:5} ${LUC0:8:2}/${LUC0:5:2} (lúc đó mất mạng):
 $NOI" >/dev/null 2>&1; then
         rm -f "$f"; ghi "gửi lại tin $LUC0"; echo "$LUC0" >> "$TT/resend-this-run"
@@ -410,7 +399,7 @@ $NOI" >/dev/null 2>&1; then
   if [ -f "$TT/just-restated" ] && [ "$SAN_SANG" = 1 ] && [ $(( BAY - $(cat "$TT/reconnected-at") )) -ge 180 ]; then
     read -r TU_LUC GD < "$TT/just-restated"
     GD_CHU="$(( GD / 3600 )) giờ $(( GD % 3600 / 60 )) phút"
-    if [ "$HERMES" != 1 ] && [ ! -f "$TT/typed-after-offline" ]; then
+    if [ ! -f "$TT/typed-after-offline" ]; then
       gui "[SAU-MAT-MANG] Mac vừa có mạng lại sau $GD_CHU (từ $(date -r "$TU_LUC" '+%H:%M %d/%m')). Rà tin David nhắn trong lúc đó còn chưa xử lý thì xử lý ngay." && touch "$TT/typed-after-offline"
     fi
     BU=$(paste -sd ',' "$TT/catch-up-this-run" 2>/dev/null | sed 's/,/, /g'); GL=$(wc -l < "$TT/resend-this-run" 2>/dev/null | tr -d ' ')

@@ -6,9 +6,7 @@ description: "Hướng dẫn cài đặt bộ não lên thiết bị mới / nơ
 
 **Nguyên tắc:** GitHub chỉ giữ **bộ não**: hồ sơ, luật, bộ nhớ, skill, việc làm chưa xong, và file mẫu (nằm trong skill, ví dụ `skills/video-production/standard-samples/`). Thành quả và thư mục sản phẩm (dự án video, bài đăng, tài liệu đã làm xong) ở lại thiết bị đang lưu chúng, cùng bản trên Drive. Thiết bị mới chỉ cần bộ não; thư mục làm việc được tạo tự động theo từng thiết bị.
 
-**Hai repo** (David chốt 20/11/2026):
-- `brain-david` (công khai): phần dùng chung, mọi thiết bị pull về.
-- `bo-nao-david-mac` (riêng tư): phần chỉ Mac chính, gồm bot Telegram, lịch tự chạy, trang xem kết quả, app Mở Tài Liệu, lưu trữ cũ. Danh sách ở `automation/mac-only-list.txt`. Repo này nằm cùng thư mục với repo công khai, chỉ Mac chính có.
+**Một repo** (David chốt 29/11/2026): `brain-david` (công khai) giữ toàn bộ bộ não, kể cả phần chỉ chạy trên Mac chính (bot Telegram, lịch tự chạy, trang xem kết quả, app Mở Tài Liệu; danh sách ở `automation/mac-only-list.txt`). Mọi thiết bị kéo cùng một repo; thiết bị khác có các tệp đó nhưng không chạy.
 
 Các dòng dưới đây nhắc tới bot, lịch, trang xem là việc của Mac chính.
 
@@ -51,7 +49,7 @@ gh repo clone Covandieuhanh/brain-david ~/Documents/brain-david
 bash ~/Documents/brain-david/automation/install-brain.sh ~/Documents/brain-david
 ```
 
-`install-brain.sh` thay `~/.claude/david.md`, `CLAUDE.md`, các skill, thư mục bộ nhớ và sổ danh mục bằng **lối tắt trỏ vào repo** (bản cũ sao lưu vào `~/.claude/backups/`), rồi cài hook đồng bộ 2 chiều: đầu phiên pull từ GitHub về, cuối phiên push lên. Từ đó thiết bị và GitHub luôn là một bộ não. **Mọi phiên mới ở mọi thư mục đều làm theo bộ não** (David 28/11/2026): `~/.claude/brain` là lối tắt tới repo; `CLAUDE.md` toàn máy nạp sẵn luật chung, `AGENTS.md` (sáu luật), `goals.md`, `david.md` (khoảng 8 nghìn token); hook đầu phiên `automation/load-brain.sh` đưa vào bảng chỉ đường bằng đường dẫn đầy đủ và trạng thái việc, phần dài (tư duy gốc, chuẩn mực, cây quy trình, ghi nhớ) đọc theo việc. Bot Sổ nhớ bỏ qua phần này (luật riêng, tiết kiệm token). Kiểm: mở phiên ở một thư mục bất kỳ, hỏi "bạn thấy những file hướng dẫn nào". Khi cài **Mac chính** (không có `--video-only`), script tự tải luôn repo riêng tư `bo-nao-david-mac` vào cùng thư mục, nên `gh auth login` phải đăng nhập đúng tài khoản David. Sau đó cài bot, lịch, trang xem theo mục 5.
+`install-brain.sh` thay `~/.claude/david.md`, `CLAUDE.md`, các skill, thư mục bộ nhớ và sổ danh mục bằng **lối tắt trỏ vào repo** (bản cũ sao lưu vào `~/.claude/backups/`), rồi cài hook đồng bộ 2 chiều: đầu phiên pull từ GitHub về, cuối phiên push lên. Từ đó thiết bị và GitHub luôn là một bộ não. **Mọi phiên mới ở mọi thư mục đều làm theo bộ não** (David 28/11/2026): `~/.claude/brain` là lối tắt tới repo; `CLAUDE.md` toàn máy nạp sẵn luật chung, `AGENTS.md` (sáu luật), `goals.md`, `david.md` (khoảng 8 nghìn token); hook đầu phiên `automation/load-brain.sh` đưa vào bảng chỉ đường bằng đường dẫn đầy đủ và trạng thái việc, phần dài (tư duy gốc, chuẩn mực, cây quy trình, ghi nhớ) đọc theo việc. Bot Sổ nhớ bỏ qua phần này (luật riêng, tiết kiệm token). Kiểm: mở phiên ở một thư mục bất kỳ, hỏi "bạn thấy những file hướng dẫn nào". Sau đó cài bot, lịch, trang xem theo mục 5.
 
 Bộ nhớ của Claude Code gắn theo thư mục dự án. Tham số cuối là thư mục bạn sẽ mở Claude Code (mặc định là chính repo). Muốn dùng ở thư mục khác thì chạy lại với thư mục đó.
 
@@ -172,7 +170,7 @@ Ví dụ: cùng một video gốc, yêu cầu và phiên bản quy trình, Mac v
 Hook cũ trên máy đó trỏ vào thư mục `tu-dong-hoa/` đã bỏ, nên phiên mới không tự kéo được bản mới. Chạy một lần trên máy đó (Windows thì trong WSL), rồi mở phiên mới: <!-- keep-old-name -->
 
 ```bash
-cd ~/Documents/brain-david && git pull --rebase && bash automation/rename/migrate-device.sh
+cd ~/Documents/bo-nao-david 2>/dev/null || cd ~/Documents/brain-david; git pull --rebase && bash automation/rename/migrate-device.sh  # keep-old-name
 ```
 
 Script kéo bản mới, đổi tên thư mục trạng thái, bộ nhớ đệm, dự án `~/Movies`, kho phiếu theo bảng đổi tên, rồi cài lại hook, lối tắt skill, Codex. Máy chỉ dựng video tự nhận ra (máy không phải Mac) hoặc thêm `--video-only`.

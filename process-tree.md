@@ -109,6 +109,11 @@ ghi cố định công cụ chỉ một thiết bị có) · **Điểm duyệt**
 ### D. Hướng tài chính
 Nhánh này chưa có việc nào. Việc đầu tiên đi theo mục 2 (chưa có lá nên làm theo gốc, qua Đ1, xong thì viết thành lá D1 để lần sau tự động).
 
-### Chỉ Mac chính (repo riêng `bo-nao-david-mac`, không có ở thiết bị khác)
-Gom và đóng thành sản phẩm (`skills/productize/SKILL.md`) · tổng hợp tin nhắn 7:00 sáng (`skills/message-digest/SKILL.md`) ·
-bot Telegram, lịch tự chạy (`automation/notebook-bot/`, `automation/schedule/`).
+### E. Chạy trên Mac chính (bot Telegram, lịch tự chạy)
+Các lá dưới chỉ chạy trên Mac chính (có bot và lịch); thiết bị khác có đủ tệp trong repo nhưng không chạy.
+
+| Lá | Việc (David hay nói) | Quy trình | Điểm duyệt | Xong khi |
+|---|---|---|---|---|
+| E1 | "tổng hợp tin", "hôm nay ai nhắn gì", lịch 7:00 sáng | [message-digest](skills/message-digest/SKILL.md) | không có Đ1; chỉ đọc tin, không gửi tin thay David (Đ2) | theo mục "Xong khi" của skill |
+| E2 | "gom", "đóng gói", lịch 23:00 mỗi đêm và 06:30 thứ 6 | [productize](skills/productize/SKILL.md) | không có Đ1; đề xuất gói mới chờ David chọn | theo mục "Xong khi" của skill |
+| E3 | bot Sổ nhớ, bot Điều hành, lịch tự chạy, trang xem kết quả: cài, sửa, khởi động lại | [bản đồ Mac chính](maps/main-mac.md) · [notebook-bot/README.md](automation/notebook-bot/README.md) | Đ2 trước khi gửi tin thay David | `launchctl list \| grep com.david` đủ ba nhãn, nhật ký bot không có lỗi mới |

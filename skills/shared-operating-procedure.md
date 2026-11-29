@@ -4,7 +4,7 @@ description: "Quy trình vận hành chung (tầng 2, cách làm từng bước 
 
 # Quy trình vận hành chung (cách làm từng bước)
 
-Nguyên lý ở [working-standards.md](working-standards.md), cùng số mục. File này là tầng 2: đổi theo góp ý có dẫn chứng; mỗi bước có lệnh hoặc mẫu cụ thể. Phần ghi "Mac chính" là của bộ tự động hoá trên Mac chính (repo riêng tư); máy khác bỏ qua.
+Nguyên lý ở [working-standards.md](working-standards.md), cùng số mục. File này là tầng 2: đổi theo góp ý có dẫn chứng; mỗi bước có lệnh hoặc mẫu cụ thể. Phần ghi "Mac chính" là của bộ tự động hoá chỉ chạy trên Mac chính (`automation/mac-only-list.txt`); máy khác bỏ qua.
 
 ## 1. Đầu việc
 

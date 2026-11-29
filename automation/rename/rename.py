@@ -22,7 +22,7 @@ from pathlib import Path
 DUOI = 'js|jsx|mjs|ts|tsx|py|sh|json|md|txt|html|css|png|jpg|jpeg|webp|svg|mp3|wav|m4a|mp4|mov|srt|vtt|swift|env|toml|yml|yaml|pdf|docx|pptx|tsv|csv|gif'
 VAN_BAN = {'.md', '.py', '.sh', '.mjs', '.js', '.jsx', '.ts', '.tsx', '.json', '.txt', '.html', '.css', '.swift', '.env',
            '.toml', '.yml', '.yaml', '.plist', '.srt', '.vtt', '.tsv', '.csv', '.gitignore', ''}
-BO_QUA_THU_MUC = {'.git', '.git-mac', 'node_modules', '__pycache__', '.venv', 'DaVinci Resolve', 'TV', '.Trash'}
+BO_QUA_THU_MUC = {'.git', 'node_modules', '__pycache__', '.venv', 'DaVinci Resolve', 'TV', '.Trash'}
 BAO_VE = re.compile(r"Documents/[12]-[a-z-]+/(?!so-tay(?![a-z0-9-]))[^\s'\"`)\]>]*|Documents/[12]-[a-z-]+(?:/so-tay(?![a-z0-9-]))?|com\.david\.[a-z0-9.-]+|channels/[a-z0-9-]+"
                     r"|\.(?:bo-nao|brain)-david/[^\s'\"`)]*|\.claude/(?:channels|projects|backups)[^\s'\"`)]*"
                     r"|bo-nao-veltrix/[^\s'\"`)\]>]*|bo-nao-\((?:david|veltrix)[^)]*\)|(?:bo-nao-(?:david|veltrix)|brain-david)(?:-mac)?|Covandieuhanh/[A-Za-z0-9._-]+|https?://(?!github\.com/Covandieuhanh/(?:bo-nao|brain)-david)[^\s)\]>'\"`]+")

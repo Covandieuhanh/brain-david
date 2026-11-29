@@ -57,7 +57,7 @@ def tu_cua(ten):
             if t and not re.fullmatch(r'\d+[a-z]{0,2}|[0-9a-f]{8,}|\d+x\d+|v\d+', t)]
 
 
-GIT = ['git', '-C', R]   # repo đang kiểm: công khai (.git), rồi riêng tư (.git-mac) nếu máy có
+GIT = ['git', '-C', R]
 
 
 def git(*a):
@@ -65,21 +65,8 @@ def git(*a):
     return r.stdout if r.returncode == 0 else ''
 
 
-def phan_rieng():
-    """Đường dẫn trong automation/mac-only-list.txt: repo riêng chỉ theo dõi các đường dẫn này."""
-    try:
-        return tuple(l.strip() for l in open(os.path.join(R, 'automation', 'mac-only-list.txt'), encoding='utf-8')
-                     if l.strip() and not l.startswith('#'))
-    except OSError:
-        return ()
-
-
 def chua_theo_doi(*mau):
-    ds = git('ls-files', '--others', '--exclude-standard', '--', *mau).splitlines()
-    if '.git-mac' in ' '.join(GIT):                   # repo riêng: tệp chưa theo dõi chỉ tính trong phần riêng
-        rieng = phan_rieng()
-        ds = [t for t in ds if any(t == r.rstrip('/') or t.startswith(r if r.endswith('/') else r + '/') for r in rieng)]
-    return ds
+    return git('ls-files', '--others', '--exclude-standard', '--', *mau).splitlines()
 
 
 def bo_qua_ten(p):
@@ -129,16 +116,11 @@ def bo_ma(d):
 
 
 def main():
-    global GIT
     tat_ca = '--all' in sys.argv
     viet = tu_viet()
     loi = []
     vung = tu_vung()
-    kho = [['git', '-C', R]]
-    if os.path.isdir(os.path.join(R, '.git-mac')):
-        kho.append(['git', '-C', R, '--git-dir=' + os.path.join(R, '.git-mac'), '--work-tree=' + R])
-    for GIT in kho:
-        kiem(tat_ca, viet, vung, loi)
+    kiem(tat_ca, viet, vung, loi)
     if loi:
         print(f'⛔ Hai lớp ngôn ngữ: {len(loi)} chỗ chưa đúng:')
         print('\n'.join('  ' + x for x in loi[:60]))

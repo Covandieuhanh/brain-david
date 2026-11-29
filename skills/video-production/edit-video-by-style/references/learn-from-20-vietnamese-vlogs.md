@@ -50,7 +50,7 @@ chuẩn Jessie Luong đã chốt (multi-segment-video.md 2d); Jessie Luong có t
 10. **Nhân vật và nhóm** là động lực chính (Bà Tân, Mixi và bạn bè, Tony team, Quang Linh và Team Châu Phi); giữ người khác trong khung đúng
     như luật 2c đã chốt.
 
-## 3. Đề xuất sửa skill (chờ duyệt; số thứ tự khớp `archive/video-skill-proposal-2026-11-04.md` trong repo brain-david, đã áp dụng xong)
+## 3. Đề xuất sửa skill (chờ duyệt; số thứ tự khớp bảng tổng đề xuất 04/11, đã áp dụng xong; bản lưu trữ bỏ 29/11/2026, còn trong lịch sử git)
 
 - **VL-1 Màn kết YouTube 15–20 s** cho vlog ngang đăng YouTube (như TH-3): chừa 2 ô video và nút đăng ký; màn chốt CTA đặt trước màn kết.
 - **VL-2 Cảnh mở đầu ghép nhanh hơn**: mỗi cảnh câm dài 1,0–1,9 s (1 phách nhạc nhanh) thay cho 2 phách cố định khi nhạc intro chậm.

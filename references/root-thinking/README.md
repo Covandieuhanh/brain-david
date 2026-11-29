@@ -12,7 +12,7 @@ description: "Tài liệu nguồn của bộ tư duy gốc: mục lục 17 phi�
 
 Xương sống của bộ tư duy gốc là khung David học từ **cố vấn chiến lược của David** (ba phạm trù, bốn bước, chín kỹ năng, vòng kết quả
 hoặc vấn đề, ba bước đào tạo · áp dụng · thay đổi): nhà duy nhất là [`business-model.md`](../../knowledge-base/business-model.md).
-Tên thật của người cố vấn chỉ ghi ở phần riêng của Mac chính (`mac-only/root-thinking-sources.md`, repo riêng tư), không ghi ở repo công khai
+Tên thật của người cố vấn ghi ở [root-thinking-sources.md](../../knowledge-base/root-thinking-sources.md)
 (David chốt 23/11/2026).
 
 ## Thuật ngữ tư duy (mỗi thuật ngữ một bản dịch, dùng thống nhất ở mọi file)

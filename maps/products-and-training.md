@@ -33,4 +33,4 @@ Gốc: [bản đồ bộ não](README.md). Định hướng: [career-strategy.md
 - Lời giao lịch: nightly-collect-and-classify (`automation/schedule/assignment-prompts/nightly-collect-and-classify.md`, chỉ Mac chính) · weekly-packaging (`automation/schedule/assignment-prompts/weekly-packaging.md`, chỉ Mac chính)
 
 ## Phần riêng Mac chính
-- Bot Telegram, lịch tự chạy, trang xem kết quả, công cụ chỉ Mac, lưu trữ cũ: bản đồ `mac-only/maps.md` (chỉ có trên Mac chính, repo riêng tư `bo-nao-david-mac`).
+- Bot Telegram, lịch tự chạy, trang xem kết quả, công cụ chỉ chạy trên Mac: [bản đồ Mac chính](main-mac.md).

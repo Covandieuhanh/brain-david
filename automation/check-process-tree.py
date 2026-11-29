@@ -36,16 +36,10 @@ for dong in s.splitlines():
                 if not co_muc(p, ten):
                     loi.append(f'{la}: file quy trình thiếu mục "{ten}" — {link}')
 
-rieng = set()
-pr = os.path.join(R, 'automation/mac-only-list.txt')
-if os.path.exists(pr):
-    rieng = {l.strip().rstrip('/') for l in open(pr, encoding='utf-8') if l.strip() and not l.startswith('#')}
 for goc, _, files in os.walk(os.path.join(R, 'skills')):
     if 'node_modules' in goc or 'SKILL.md' not in files:
         continue
     p = os.path.join(goc, 'SKILL.md'); rel = os.path.relpath(p, R)
-    if any(rel.startswith(x) for x in rieng):
-        continue
     if not co_muc(p, 'Xong khi'):
         loi.append(f'{rel}: thiếu mục "Xong khi"')
     if os.path.normpath(p) not in trong_cay:

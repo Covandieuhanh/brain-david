@@ -56,5 +56,6 @@ Lý do: mọi AI (Claude, Codex, Gemini, Antigravity…) đọc tên tiếng Anh
 - Mã đổi tên nhưng dữ liệu trên máy không đổi theo (bộ nhớ đệm dò mặt, kho nhật ký, tệp trạng thái bot, tệp có hậu tố ngày) làm hỏng ngầm: bước 4 và 5 phải làm đủ, kiểm bằng cách chạy thật.
 - Tên ghép với biến (`khung-0$i.jpg`) lọt qua công cụ và sinh lại tên cũ ở dự án mới: sau khi đổi, tạo thử một dự án rồi chạy `rename.py` trên `~/Movies` phải ra 0.  <!-- keep-old-name -->
 - Đổi tên thư mục repo (`bo-nao-david` thành `brain-david`): hook, plist bot, lối tắt skill của Codex, liên kết bộ nhớ, chợ plugin trong `~/.claude/settings.json` đều ghi đường dẫn tuyệt đối; `migrate-device.sh` chuyển thư mục rồi cài lại, và chỉ đổi địa chỉ GitHub khi địa chỉ mới trả lời.  <!-- keep-old-name -->
+- Tên tiếng Việt do script tự tạo ngoài repo (tệp nhật ký `keo-chua-duoc.txt`, đuôi hàng chờ `.so-nho.txt`, giá trị trong tệp trạng thái) không có trong bảng đổi tên nên lọt: quét mọi chuỗi có gạch nối trong mã (bước 5), không chỉ tên tệp.  <!-- keep-old-name -->
 - Tên một từ cạnh dấu `/` có thể là câu văn ("đọc/ghi"): cụm có chữ có dấu thì không thay.
 - Hook đồng bộ cuối phiên tự đẩy bản giữa chừng khi phiên dừng: không hỏng, nhưng phải làm tiếp tới khi nhất quán rồi đẩy lại.

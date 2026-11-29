@@ -21,6 +21,6 @@ David chốt 07/11/2026: GitHub là bộ não để dùng với bất kỳ tài 
 
 Nguồn của luật: `AGENTS.md` luật 6 và `setup-guide.md`. Ghi nhớ này giữ ngày, lời David, lý do.
 
-**Hai repo (David 20/11/2026: "trên github chỉ còn những cái có thể dùng chung thôi chứ những cái riêng như là bot telegram ở máy này thì không cần đưa lên github nữa để tránh loạn"; chọn "Repo riêng tư mới"):** phần chỉ Mac chính (`automation/mac-only-list.txt`) lên repo riêng tư https://github.com/Covandieuhanh/bo-nao-david-mac, cùng thư mục `~/Documents/brain-david` (thư mục git `.git-mac`), đường dẫn giữ nguyên nên bot và lịch không phải cài lại. `sync.sh` đẩy cả hai; máy khác chỉ có repo công khai. Phần riêng cũ vẫn còn trong lịch sử repo công khai (không có bí mật nên không viết lại lịch sử). Liên quan [[knowledge-base-multiple-devices]].
+**Một repo (David 29/11/2026: "gộp hết mọi thứ vào link github công khai brain-david … mọi nơi dùng chung 1 github thôi"):** toàn bộ bộ não, kể cả phần chỉ chạy trên Mac chính (bot, lịch, trang xem kết quả; `automation/mac-only-list.txt`), nằm trong repo công khai brain-david. Repo riêng tư bo-nao-david-mac (tách ngày 20/11) đã gộp lại ở commit a1937ba, nội dung 71 tệp giống hệt. Liên quan [[knowledge-base-multiple-devices]].
 
 Gốc: khối 1 (Bóc tách) của root-thinking.md — bộ não chỉ có một bản gốc trên GitHub, mỗi thứ nằm đúng một chỗ, nên máy nào, tài khoản nào đọc cũng ra cùng một chuẩn.

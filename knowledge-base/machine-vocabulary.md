@@ -13,7 +13,7 @@ Thêm từ mới: chỉ thêm khi đó là **từ tiếng Anh chuẩn, viết đ
 [bảng đổi tên](rename-table.md). Không được tự chế từ viết tắt (`cfg`, `tmp-x`, `hl`): dùng từ đủ (`configuration` hay `config` theo thói quen chung của công cụ, `highlight`).
 
 Không thuộc danh sách này (giữ nguyên, không kiểm): tên tập sau tiền tố `episode-`, `preview-`, `highlight-`, ghi nhớ sau tiền tố `device-` (nội dung
-của David); số, ngày; tài liệu tham khảo và nghiên cứu (`references/`, `research/`: tên nguồn bên ngoài); lưu trữ (`archive/`).
+của David); số, ngày. Tên tệp trong tài liệu tham khảo và nghiên cứu (`references/`, `research/`) vẫn theo từ vựng; chỉ câu văn trích nguồn bên ngoài bên trong không kiểm.
 
 ```text
 005s
@@ -23,9 +23,9 @@ b1 b6 b7 b8 back background backup balancing bank bar bare base basic before bes
 cached calculator call calm camera candidates canvas caption captions capture card career cases catalog catch ccl centered chain change changelog channel channels chapter chapters check checklist checks children chill choose chosen chrome chunks circle clarity classify claude clean cleaned cleanup clear climbing clip clips close code codex coefficients collect collection column columns combine command commands common company comparison competence complete components config conflict consecutive contact contacts content contents continue continuous control convention conventions conversations copilot copyright corner count cover coverage covering create credits crop cross css cuong curriculum custom cut cycle
 d data date david davids day days deck delete deliverables delivery depth design details detect development device devices diagnosis diagram diff digest dir direction directions disconnected display distribution do document documents docx doing done downloads draft drive dry duration
 easy eating edit edited editing effect effects eight element emphasis encoding end ending ensure entry env envelope environment episode error errors every evidence example excess exclude execute exercises expense experts expired explore export
-face facebook faces facts fake fancy feature feedback feeling few file files filmed filter final finance find first fit fix fixed flow fly folder folders fonts footage for force form format four frame frames framing free fresh from full fund funnel
+face facebook faces facts fake fancy feature feedback feeling few file files filmed filter final finance find first fit fix fixed flow fly folder folders fonts footage for force form format forward four frame frames framing free fresh from full fund funnel
 gate gathering gemini git github gitignore global glossary goals grade graphics grid groups guide guidelines
-habits hallucinated handoff handover hard haruku has have head health heartbeat height help hermes hieu highlight highlights history hold hook hooks horizontal hours how html huynh hyperframes
+habits hallucinated handoff handover hard haruku has have head health heartbeat height help hieu highlight highlights history hold hook hooks horizontal hours how html huynh hyperframes
 i icons id idea ideas identity if illustration image images import improve improvement in inbox independence index input install installed instructions interface interpretation interrupted interviews into intro introduction is italic
 joseph jpg js json jsx jump just
 keep keeps key keyword keywords kie kinds kit knowledge

@@ -9,7 +9,7 @@ AI khác đọc thiếu hoặc làm sai:
   2. Script trong phần dùng chung ghi cố định thư mục của một máy (`/Users/<tên>`, `~/Documents/brain-david`). Script tính repo
      từ vị trí của chính nó.
   3. Skill nhắc tên công cụ riêng của Claude mà bảng "Công cụ riêng của từng AI" trong AGENTS.md chưa có cách tương đương.
-Không kiểm: phần riêng Mac chính (automation/mac-only-list.txt), bộ cài và hook của từng AI (danh sách RIENG_AI), sổ, nhật ký,
+Không kiểm: phần chỉ chạy trên Mac chính (automation/mac-only-list.txt), bộ cài và hook của từng AI (danh sách RIENG_AI), sổ, nhật ký,
 lưu trữ. Dòng có chữ "chỉ Claude" hoặc "riêng Claude" là lời giải thích có chủ đích, không tính.
 """
 import os, re, sys
@@ -24,7 +24,7 @@ RIENG_AI = {   # bộ cài, hook, cấu hình của từng AI: được phép n�
     'AGENTS.md', 'knowledge-base/index-catalog.md', 'automation/rename/rename.py', 'automation/rename/migrate-device.sh', 'automation/rename/README.md', 'automation/codex/AGENTS.template.md',
 }
 BO_QUA = ('/.git/', '/node_modules/', '/archive/', '/memory/', 'changelog', 'content-log', '/projects/', '/research/',
-          '/references/', '/hermes/', '/maps/', '/mac-only/', '__pycache__', 'common-errors.md', 'evidence-log')
+          '/references/', '/maps/', '__pycache__', 'common-errors.md', 'evidence-log')
 DUOI = ('.md', '.py', '.sh', '.mjs', '.js', '.jsx', '.json', '.swift')
 SCRIPT = ('.py', '.sh', '.mjs', '.js', '.jsx', '.swift')
 THU_MUC_AI = re.compile(r'(~|\$HOME|process\.env\.HOME[^\n]{0,20}|os\.path\.expanduser\(["\']~)[/"\', ]*\.(claude|codex)/')
@@ -46,7 +46,7 @@ def main():
     bang = bang.split('**Công cụ riêng của từng AI:**')[1].split('**Không chạy được lệnh**')[0] if '**Công cụ riêng của từng AI:**' in bang else ''
     loi, canh = [], []
     for goc, ds, fs in os.walk(R):
-        ds[:] = [d for d in ds if d not in ('.git', 'node_modules', '__pycache__', '.git-mac')]
+        ds[:] = [d for d in ds if d not in ('.git', 'node_modules', '__pycache__')]
         for f in fs:
             p = os.path.join(goc, f)
             rel = os.path.relpath(p, R)

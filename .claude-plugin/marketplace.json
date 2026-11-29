@@ -1,7 +1,0 @@
-{
-  "name": "david-claude",
-  "owner": { "name": "David Trần" },
-  "plugins": [
-    { "name": "task-count", "source": "./archive/interface-mods/task-count", "description": "Sổ việc: thời gian và token từng việc ở mọi phiên, thanh tiến độ, /report" }
-  ]
-}

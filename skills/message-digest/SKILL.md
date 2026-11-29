@@ -67,6 +67,12 @@ Kết quả bị cắt thì in theo từng đoạn (`.slice(20)`…). `navigate`
 7. Gửi bản gọn về bot Sổ nhớ (David trả lời "1 xong", gộp người… ở đó): `bash automation/notebook-bot/report.sh --send-only --notebook "<tin>"` (chạy ở thư mục bộ não). Tin ≤ 3.500 ký tự, chữ thường không markdown.
 8. Báo cuối phiên một dòng: số cuộc đã đọc, số việc, số việc máy tự đánh dấu xong / số việc hỏi, số dòng ghi danh bạ / số trùng, gửi bot được hay lỗi.
 
+## Xong khi
+
+- Có `TN/digest-YYYY-MM-DD.md` của hôm nay theo đúng mẫu dưới, không còn dòng `UNREADABLE` (máy canh bot kiểm 90 phút sau khi mở phiên).
+- Việc rõ đã xong được đánh dấu ở `task-list.md` và `notes.md` kèm bằng chứng; hẹn đã nhận lời có trong `appointments.md`; danh bạ chỉ thêm dòng mới, không trùng.
+- Bản gọn đã gửi về bot Sổ nhớ, dòng báo cuối phiên ghi đủ số liệu ở bước 8.
+
 ## Mẫu file
 
 ```

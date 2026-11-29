@@ -1,6 +1,6 @@
 # brain-david — bộ não dùng chung của David Trần
 
-Repo công khai chỉ giữ phần dùng chung (luật, hồ sơ, skill, script, mẫu); phần chỉ dùng trên Mac chính nằm ở repo riêng tư `bo-nao-david-mac`. Bất kỳ AI nào, tài khoản nào đọc xong cũng nhận đúng vai trò, đúng cách làm việc với David và biết việc đang làm chưa xong.
+Một repo công khai duy nhất giữ toàn bộ bộ não: luật, hồ sơ, skill, script, mẫu, và cả bot Telegram, lịch tự chạy của Mac chính ([bản đồ Mac chính](maps/main-mac.md)). Bất kỳ AI nào, tài khoản nào đọc xong cũng nhận đúng vai trò, đúng cách làm việc với David và biết việc đang làm chưa xong.
 
 **GitHub là bản gốc của bộ não.** Có gì mới cho skill hoặc bộ não thì AI đẩy lên GitHub ngay. Bộ não có đủ mọi dữ liệu dùng chung: hồ sơ, luật, bộ nhớ, skill, mẫu, biểu mẫu, tài liệu tham khảo, việc làm chưa xong. Chỉ **sản phẩm** (video, bài viết, bài đăng… làm ra từ bộ não) ở lại máy và tài khoản đã làm ra nó.
 
@@ -32,7 +32,6 @@ Repo công khai chỉ giữ phần dùng chung (luật, hồ sơ, skill, script,
 | Biểu mẫu ghi số liệu sau khi đăng | [skills/video-production/modules/16-metrics-analysis/metrics-form.md](skills/video-production/modules/16-metrics-analysis/metrics-form.md) |
 | Hồ sơ CCL, hình mẫu chuẩn (kèm bảng thuật ngữ Anh – Việt) | [references/ccl/ccl-profile-vietnamese.md](references/ccl/ccl-profile-vietnamese.md) |
 | Nghiên cứu kênh, video mẫu | [research/](research/) |
-| Bản cũ đã thay, đã bỏ (không làm theo) | `archive/`, chỉ ở repo riêng tư của Mac chính |
 | Cài đặt máy mới, đổi tài khoản | [setup-guide.md](setup-guide.md) |
 
 ## Cấu trúc

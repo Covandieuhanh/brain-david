@@ -143,4 +143,4 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 - [video-emphasis-label-text](../knowledge-base/memory/archive/video-emphasis-label-text.md) — Lưu trữ: đã gộp vào video-shared-identity.
 
 ## Phần riêng Mac chính
-- Bot Telegram, lịch tự chạy, trang xem kết quả, công cụ chỉ Mac, lưu trữ cũ: bản đồ `mac-only/maps.md` (chỉ có trên Mac chính, repo riêng tư `bo-nao-david-mac`).
+- Bot Telegram, lịch tự chạy, trang xem kết quả, công cụ chỉ chạy trên Mac: [bản đồ Mac chính](main-mac.md).

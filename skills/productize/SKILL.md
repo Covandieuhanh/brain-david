@@ -69,5 +69,10 @@ trùng và thư mục `thu-…`; tập đã có mục trong nhật ký nội dun
 6. Báo bot (≤ 8 dòng): `bash automation/notebook-bot/report.sh "📦 Đóng gói tuần: … · Bài phễu: N nháp ở data-store/funnel-post · Chờ anh: …"`.
 7. Cuối việc theo `working-standards.md` mục 4 (đẩy GitHub phiếu tuần và phần sửa gói: `bash automation/sync.sh --push`).
 
+## Xong khi
+
+- Việc 1: `KG/raw-materials.md` và `KG/pain-points.md` có dòng của đêm đó (hoặc `collect.py` in "Không có gì mới"); không chép chuyện riêng của David và gia đình.
+- Việc 2: có phiếu tuần `projects/packaged/<ngày>.md` đủ sáu mục, phần bổ sung nằm trong đúng file của gói, tin báo đã gửi bot, đã đẩy GitHub.
+
 ## Lịch
 Nằm trong repo, không gắn tài khoản: `automation/schedule/run-schedule-table.md` (gom 23:00 mỗi đêm, đóng gói 06:30 thứ 6), lời giao ở `automation/schedule/assignment-prompts/`. Tới giờ máy canh bot mở phiên "Lịch · <tên>" hiện trong app Claude; đổi giờ thì sửa đúng file đó.

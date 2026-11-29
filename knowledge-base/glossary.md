@@ -130,7 +130,6 @@ tiếng Anh chuẩn thì dùng đúng cột "Tên dùng"; chưa có thì thêm m
 | Thư mục app: ChatGPT, Codex, Obsidian, Zoom, DaVinci Resolve, TV | App tự tạo, đổi thì app tạo lại hoặc lỗi | — | — |
 | Lệnh `playwright-cli` và thư mục `.playwright-cli/` nó tự tạo, tên gói npm | Tên chương trình do nhà phát triển đặt | — | — |
 | Module Python được import (`_chung.py`, `brand_profile.py`, `slide_library.py`) | Python cấm gạch nối trong tên module, dùng gạch dưới | — | — |
-| `.claude-plugin/`, `hooks/` trong mod đã lưu trữ | Định dạng plugin của Claude | Khai báo plugin / móc lệnh | — |
 | `~/.claude/` và các thư mục bên trong (`skills`, `projects`, `channels`, `backups`) | Claude Code đọc đúng tên này | Cấu hình Claude | — |
 | Tên sản phẩm: Google Drive, Hermes, Remotion, Telegram… | Tên riêng | — | — |
 | Khoá `description:` ở đầu file `.md` | Claude Code đọc đúng tên này (ghi nhớ, skill); mọi ghi chú dùng chung một khoá cho một kiểu | Mô tả | — |

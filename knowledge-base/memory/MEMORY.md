@@ -6,7 +6,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 ## Luật làm việc với David
 
 - [Viết đủ từ, không viết tắt](rule-write-full-words.md) — bộ não và mọi thứ gửi David đều viết đủ từ, đủ nghĩa; bất kỳ ai đọc cũng hiểu (20/11)
-- [Tư duy gốc](rule-root-thinking.md) — cách nghĩ cho mọi việc ở `root-thinking.md` (bốn khối); khung của cố vấn chiến lược làm xương sống, những bộ óc hàng đầu thế giới chỉ bổ sung; tên thật của cố vấn chỉ ở repo riêng tư (23/11)
+- [Tư duy gốc](rule-root-thinking.md) — cách nghĩ cho mọi việc ở `root-thinking.md` (bốn khối); khung của cố vấn chiến lược làm xương sống, những bộ óc hàng đầu thế giới chỉ bổ sung; tên thật của cố vấn ở `root-thinking-sources.md` (công khai từ 29/11)
 - [Trục tri thức cố định](rule-knowledge-axis.md) — mọi việc học, sửa, lưu đều đi qua `knowledge-axis.md` (bốn tầng, sáu câu, luật thăng cấp, lỗi thì thành câu kiểm), không đổi cách mỗi lần học (20/11)
 - [Công cụ đã cài thì đưa vào skill](rule-installed-tools-into-skills.md) — công cụ David cài (pyannote…) giúp việc tốt hơn thì tích hợp vào skill, giữ cách cũ làm dự phòng (07/11)
 - [Không dùng mod giao diện](rule-no-interface-mods.md) — đã gỡ hết savvy-progress, collision-guard, goal-meter, Sổ việc; chỉ giữ Telegram (13/11)
@@ -33,7 +33,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 - [Quy ước đặt tên](knowledge-base-naming-convention.md) — tên đi từ thuật ngữ kinh doanh tiếng Anh chuẩn, dịch đúng nghĩa sang tiếng Việt không dấu, tra bảng thuật ngữ (14/11)
 - [Liên kết tri thức](knowledge-base-knowledge-links.md) — bộ não là mạng lưới file nối nhau: mô tả đầu file, chỉ mục tự sinh, maps/, knowledge/, công cụ kiểm tra liên kết; không dùng app Obsidian (14/11)
 - [Bộ não công ty riêng](knowledge-base-company-brain.md) — việc của Veltrix làm ở ~/Documents/bo-nao-veltrix (kho riêng tư veltrix), không ghi vào bộ não cá nhân; Văn Phòng Shop đã chuyển vào đó (18/11)
-- [GitHub là bản gốc bộ não](knowledge-base-github-source-of-truth.md) — bắt buộc đẩy ngay; "cập nhật não" nghĩa là chạy sync.sh --push; repo công khai giữ phần dùng chung, repo riêng tư bo-nao-david-mac giữ phần chỉ Mac chính (07/11, 20/11)
+- [GitHub là bản gốc bộ não](knowledge-base-github-source-of-truth.md) — bắt buộc đẩy ngay; "cập nhật não" nghĩa là chạy sync.sh --push; một repo công khai brain-david giữ toàn bộ, kể cả bot và lịch của Mac chính (07/11, 29/11)
 - [Nhiều máy dựng video](knowledge-base-multiple-devices.md) — Mac và Windows (WSL2) cùng dùng một bộ não, máy nào cũng đẩy được, máy khác chỉ làm video; khoá phiên bản, check-device.sh so với Mac (20/11)
 - [Hồ sơ David và bộ lọc nội dung](knowledge-base-profile-and-filter.md) — ba hướng nghề (13/11), trainer hai lĩnh vực và đội đối tác công nghệ (17/11), hệ 135 và từ trường số thuộc hướng trainer (20/11), mô hình kinh doanh, khối 00 phân hướng và bán được gì, channel.json, sổ danh mục
 

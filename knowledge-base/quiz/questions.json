@@ -30,9 +30,9 @@
     "id": "c04",
     "tinh_huong": "Thư mục dự án video vừa làm xong (video gốc, bản dựng) có nên đẩy lên GitHub không?",
     "lua_chon": {
-      "A": "Không. GitHub chỉ giữ phần dùng chung (luật, hồ sơ, skill, script, mẫu); sản phẩm làm ra ở lại máy và Drive.",
+      "A": "Không. GitHub giữ bộ não (luật, hồ sơ, skill, script, mẫu, bot); sản phẩm làm ra ở lại máy và Drive.",
       "B": "Đẩy hết lên để không mất.",
-      "C": "Đẩy lên repo riêng tư bo-nao-david-mac."
+      "C": "Đẩy lên GitHub cùng bộ não vì repo là bản sao lưu đầy đủ."
     }
   },
   {

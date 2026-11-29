@@ -129,4 +129,4 @@ Gốc: [bản đồ bộ não](README.md). Chiến lược kênh: [content-strat
 - [video-self-select-by-content](../knowledge-base/memory/video-self-select-by-content.md) — Skill dựng phải tự chẩn đoán video rồi chọn bố cục / lớp thông tin / kiểu cảnh trong kho; video 10 phút khoảng 1 giờ
 
 ## Phần riêng Mac chính
-- Bot Telegram, lịch tự chạy, trang xem kết quả, công cụ chỉ Mac, lưu trữ cũ: bản đồ `mac-only/maps.md` (chỉ có trên Mac chính, repo riêng tư `bo-nao-david-mac`).
+- Bot Telegram, lịch tự chạy, trang xem kết quả, công cụ chỉ chạy trên Mac: [bản đồ Mac chính](main-mac.md).

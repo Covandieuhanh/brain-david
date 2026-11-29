@@ -1,6 +1,7 @@
-# PHẦN RIÊNG CỦA MAC CHÍNH — chỉ lên repo riêng tư bo-nao-david-mac, KHÔNG lên repo công khai brain-david (David 20/11/2026).
-# Máy khác (chỉ dựng video) không có các đường dẫn này. Mỗi dòng một đường dẫn tính từ gốc repo; thư mục kết thúc bằng /.
-# sync.sh đọc file này: repo công khai bỏ qua các đường dẫn dưới, repo riêng chỉ theo dõi các đường dẫn dưới.
+# PHẦN CHỈ CHẠY TRÊN MAC CHÍNH (bot Telegram, lịch tự chạy, trang xem kết quả, công cụ chỉ macOS).
+# Mọi tệp đều nằm trong repo công khai brain-david (David 29/11/2026: một GitHub duy nhất); thiết bị khác có tệp nhưng không chạy.
+# Ai đọc: check-ai-independence.py (cho phép đường dẫn và công cụ riêng của Mac), codex/install-codex.py (không liên kết các skill này cho Codex).
+# Mỗi dòng một đường dẫn tính từ gốc repo; thư mục kết thúc bằng /.
 automation/notebook-bot/
 automation/operations-bot/
 automation/schedule/
@@ -13,7 +14,3 @@ automation/check-accounts.sh
 automation/find-session.py
 skills/message-digest/
 skills/productize/
-hermes/
-archive/
-mac-only/
-.claude-plugin/

@@ -14,8 +14,7 @@ Mô tả một file lấy theo thứ tự: khối `description:` đầu file →
 bản đồ nối tới file đó (hoặc tới thư mục chứa nó) → tiêu đề đầu tiên (tính là thiếu mô tả).
 Link tới một thư mục tính là nối tới mọi file .md nằm thẳng trong thư mục đó (dùng cho sổ theo tháng, theo ngày).
 
-Phần riêng Mac chính (automation/mac-only-list.txt, repo riêng tư; David 20/11/2026): không vào chỉ mục, không tính vào đồ thị
-chung (để chỉ mục giống nhau ở mọi máy); file chung KHÔNG được link vào phần riêng (máy khác sẽ gãy) — ghi bằng chữ `đường/dẫn`.
+Mọi tệp trong repo (kể cả phần chỉ chạy trên Mac chính, gộp vào một repo 29/11/2026) vào chỉ mục và đồ thị như nhau.
 Link tới ghi nhớ riêng máy (device-*, không lên GitHub) thiếu thì bỏ qua.
 
 Dùng:
@@ -60,13 +59,6 @@ def cau_hinh():
     return goc, "index-catalog.md", lambda f: f == "maps.md", {}, {"CLAUDE.md", "maps.md"}
 
 
-def doc_rieng(goc):
-    p = os.path.join(goc, "automation", "mac-only-list.txt")
-    if not os.path.exists(p):
-        return ()
-    return tuple(l.strip() for l in open(p, encoding="utf-8") if l.strip() and not l.startswith("#"))
-
-
 def ds_file(goc):
     out = []
     for f in glob.glob(f"{goc}/**/*.md", recursive=True):
@@ -108,13 +100,11 @@ def main():
     goc, chi_muc, la_ban_do, mien, goc_vao = cau_hinh()
     goc_vao = goc_vao | {chi_muc}
     chi_tiet = "--details" in sys.argv
-    RIENG = doc_rieng(goc) if goc == NAO else ()
-    # phần riêng Mac + ghi nhớ riêng máy (device-*, không lên GitHub): ngoài chỉ mục để chỉ mục ở mọi máy giống hệt nhau
-    la_rieng = lambda f: (goc == NAO and os.path.basename(f).startswith("device-")) or \
-        any(f == r.rstrip("/") or (r.endswith("/") and f.startswith(r)) for r in RIENG)
+    # ghi nhớ riêng máy (device-*, không lên GitHub): ngoài chỉ mục để chỉ mục ở mọi máy giống hệt nhau
+    la_rieng = lambda f: goc == NAO and os.path.basename(f).startswith("device-")
     tat_ca = [f for f in ds_file(goc) if f != chi_muc]
-    files = [f for f in tat_ca if not la_rieng(f)]          # phần chung: vào chỉ mục, đồ thị
-    rieng = [f for f in tat_ca if la_rieng(f)]              # phần riêng (chỉ có trên Mac chính): chỉ kiểm link gãy
+    files = [f for f in tat_ca if not la_rieng(f)]          # vào chỉ mục, đồ thị
+    rieng = [f for f in tat_ca if la_rieng(f)]              # ghi nhớ riêng máy: chỉ kiểm link gãy
     fset = set(files)
     stem = {}
     for f in files:
@@ -145,12 +135,10 @@ def main():
                 duong = os.path.join(goc, dich)
                 if os.path.basename(dich).startswith("device-"):
                     continue                                    # ghi nhớ riêng máy: máy khác không có là đúng, không tính
-                elif chung and (la_rieng(dich) or la_rieng(dich + "/")):
-                    gay.append((f, t + "  (phần riêng Mac — ghi bằng chữ `…`, đừng link)"))
                 elif not os.path.exists(duong):
                     gay.append((f, t))
                 elif not chung:
-                    continue                                    # link từ phần riêng: chỉ cần không gãy
+                    continue                                    # link từ ghi nhớ riêng máy: chỉ cần không gãy
                 elif os.path.isdir(duong):
                     con = [c for c in fset if os.path.dirname(c) == dich]
                     for cand in ("README.md", "SKILL.md"):

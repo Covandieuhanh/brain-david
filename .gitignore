@@ -26,5 +26,3 @@ knowledge-base/memory/device-*
 knowledge-base/memory/archive/device-*
 
 
-# Repo riêng của Mac chính (bo-nao-david-mac) nằm cùng thư mục; phần riêng liệt kê ở automation/mac-only-list.txt
-.git-mac/
