@@ -100,6 +100,13 @@ def _pick_music():
         # cố định theo hai cấp thư mục cuối của dự án (tập/bản, ví dụ "2026-11-30-big-groups-ai/2-full-version": render lại và máy khác vẫn
         # cùng bài), các dự án khác nhau rải đều trên mọi bài của tuyến.
         _ok = [x for x in row["bai"] if os.path.exists(os.path.join(MUSDIR, x + ".mp3"))] or row["bai"]
+        # Ưu tiên bài dài hơn video để nhạc không lặp lại giữa chừng (bài ngắn chỉ dùng khi cả tuyến không có bài đủ dài).
+        _vd = float(pr.get("duration") or 0)
+        def _md(x):
+            try: return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                              os.path.join(MUSDIR, x + ".mp3")], capture_output=True, text=True).stdout)
+            except ValueError: return 0
+        _ok = [x for x in _ok if _md(x) >= _vd + 3] or _ok
         _key = "/".join(os.path.normpath(P).split(os.sep)[-2:])
         return _ok[__import__("zlib").crc32(_key.encode()) % len(_ok)]
     print(f"⚠ tuyến '{t}' chưa có bài riêng — tạm dùng {row['tam']} (chờ David tải bài)"); return row["tam"]
