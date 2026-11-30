@@ -17,6 +17,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 - [Có quy trình thì tự động hoàn toàn](rule-four-part-plan-approval.md) — có quy trình thì tự làm trọn, cần đổi thì sửa quy trình, không xin duyệt (26/11); chưa có quy trình thì duyệt bốn phần trước; việc tự chạy hiện thành phiên trong app (14/11)
 - [Đổi quy trình phải xác nhận hai lần](rule-double-confirm-process-change.md) — yêu cầu khác quy trình (thường do thói quen) thì hỏi hai lần rồi mới sửa quy trình (29/11)
 - [Chỉ giao kết quả cuối cùng](rule-deliver-final-result-only.md) — các lượt soát do đội AI tự soát lẫn nhau tới khi hết lỗi nghiêm trọng, không hỏi David có soát thêm không (30/11)
+- [Giữ đúng phạm vi đã chốt, không tự thêm quy tắc](rule-keep-approved-scope-no-added-rules.md) — cập nhật tài liệu hay quy trình đã chốt thì chỉ làm đúng phần được giao, tinh gọn, câu bản gốc chưa nói thì hỏi David (30/11)
 - [Lời văn tự đủ nghĩa](rule-standalone-wording.md) — từng câu đứng riêng vẫn hiểu; gọi đủ tên thay cho mã, số luật, số tầng (29/11)
 - [Tài nguyên vào, kết quả ra](rule-suggestions-for-david-to-choose.md) — đã có quy trình nên tự làm một mạch theo mặc định của skill, ghi "đã chọn X vì Y" (11/11, sửa 26/11)
 - [Học là bổ sung](rule-learning-is-additive.md) — học mẫu chỉ thêm, giữ các quy tắc chặn cũ; học nguyên lý để cải tiến cái đang có, không sao chép từng hiệu ứng rời (20/11); khung mới thì chụp đủ lớp trước khi render (08/11)
