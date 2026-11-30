@@ -9,6 +9,7 @@ David xác nhận hai lần ngày 29/11/2026: "ok làm và sửa quy trình gom 
 ## Khi nào dùng
 
 - David nói "sắp xếp lại thư mục video", "gom video theo gốc", "dọn máy cho nhẹ", "cái gì có trên Drive rồi thì xoá trên máy".
+- Ổ máy trống dưới 30 GB (`df -h /System/Volumes/Data`): Google Drive cho máy tính báo "Failure writing output to destination" trong nhật ký `~/Library/Application Support/Google/DriveFS/Logs/` và tải rất chậm. Thường chiếm chỗ là thư mục dựng cũ đã bị thay và bản chép video gốc trong dự án (video gốc đã có trên Drive). Liệt kê, hỏi David rồi xoá (David 30/11/2026: "cần xử lý cho xong drive để các luồng quy trình không bị ảnh hưởng tốc độ").
 - Trên máy hoặc Drive còn thư mục kiểu cũ (trước ngày 29/11/2026): `~/Movies/episode-*`, `~/Movies/ready-to-post/`, Drive `deliverables/`, `mac-backup/video/`, `source-footage/`. Lệnh `automation/rename/migrate-device.sh` báo khi thấy.
 - Tập mới không cần quy trình này: các script tạo dự án tự đặt vào `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/`.
 

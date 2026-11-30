@@ -39,5 +39,7 @@ Không có: đây là phần chuẩn bị của việc chính (`process-tree.md`
 - Video nhiều tạp âm (tiếng ồn ở quán) vẫn nghe được giọng David; nếu không nghe được thì Claude báo David trước khi làm tiếp.
 
 ## Lỗi thường gặp
+- `gdown` báo lỗi 401 với thư mục Drive của chính David: thư mục đã có trong Drive đồng bộ trên Mac chính. Tìm theo mã thư mục (phần sau `/folders/` trong link): `find ~/Library/CloudStorage/GoogleDrive-*/* -maxdepth 5 -type d` rồi so `xattr -p 'com.google.drivefs.item-id#S' <thư mục>` với mã đó, chép thẳng từ đó.
+- Drive tải chậm hay lỗi khi chép: kiểm ổ trống trước (`df -h /System/Volumes/Data`); dưới 30 GB thì dọn theo quy trình gom video theo video gốc và dọn máy (mã B16).
 - `gdown` báo quá lượt tải của Drive: thử lại sau, hoặc nhờ David tải về thiết bị rồi gửi file.
 - Lệnh từ Claude Windows chạy vào WSL: viết lệnh vào file `.sh` rồi `wsl.exe -d Ubuntu-24.04 -- bash <file>` (nếu truyền chuỗi trực tiếp thì biến bị khai triển ở phía Windows).
