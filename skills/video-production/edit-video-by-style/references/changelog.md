@@ -4,6 +4,14 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 30/11/2026 — Khung ba đoạn cho mọi video: mở đầu đại diện, intro riêng, nội dung chính; nhạc nền xoay vòng
+- David (xác nhận hai lần): "dù là video nào thì … mở đầu phải là những gì đắt giá và ấn tượng nhất của cả video đó … và tôi cũng muốn các video đều có intro cho chính video đó"; intro "chữ thì có thể hiện thị TRAINER DAVID CƯỜNG"; lần hai "Xác nhận (Recommended)".
+- Câu quy trình mới ở khối 06: mọi video theo khung ba đoạn (mở đầu đại diện cùng tông, nguyên văn, chiếu lặp, 2–4 / 5–10 / 15–30 giây theo độ dài video → intro riêng 3–6 giây từ ba đến năm cảnh đẹp nhất của chính video, chữ câu đắt nguyên văn và TRAINER DAVID CƯỜNG → nội dung chính); clip dưới 1 phút chỉ có mở đầu đại diện; intro thương hiệu chung DAVID TRẦN không còn chèn vào video.
+- Thay luật cũ "không có thẻ tiêu đề mở đầu trừ khi David yêu cầu" ở edit-video-by-style, edit-podcast, cut-highlights; quy trình dựng đoạn mở đầu thương hiệu (mã B14) chỉ còn dùng cho intro đứng riêng.
+- Mã: `export-final.py` đọc `project.intro = {a, b}` và tăng nhạc khoảng 10 dB trong cửa sổ intro; chọn bài theo tuyến bằng xoay vòng cố định theo hai cấp thư mục cuối của dự án thay cho luôn lấy bài đầu (David: "trước giờ tôi thấy toàn dùng có mỗi một loại nhạc nền").
+- Kho nhạc thêm 14 bài Kevin MacLeod (incompetech.com, CC BY 4.0, David cho phép tải 30/11/2026), ghi nguồn bắt buộc trong mô tả video.
+- Mẫu thử: video HDBank "Tập đoàn lớn tập trung vào AI" (mở đầu đại diện 8,5 giây câu "vừa đam mê mà lại vừa đang làm", intro 4,8 giây bốn cảnh sân khấu).
+
 ## 30/11/2026 — Một bộ nhận diện cho cả kho hiệu ứng, lấy từ hình mẫu Sang Huỳnh; xoá bộ nhận diện và hiệu ứng thừa
 - David (xác nhận hai lần): "duyệt, quy chuẩn phối lại hết theo bộ nhận diện của sang huỳnh, rồi xoá những bộ nhận diện, thẩm mỹ, hiệu ứng, motion thừa đi". Câu quy trình mới: mọi hiệu ứng trong kho dùng chung một bộ nhận diện lấy từ hình mẫu Sang Huỳnh (màu, font, nét, bo góc, bóng, nền); học từ hình mẫu khác chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp, viết lại một lần ở kho, chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng; khi dựng, AI chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh.
 - Gốc vấn đề: luật giữ trọn thẩm mỹ của từng mẫu (28/11/2026) làm mỗi video chỉ dùng được hiệu ứng của một hai kênh, vì ghép nhiều kênh thì vỡ thẩm mỹ; nhiều hiệu ứng còn bị chặn vì chưa đo màu của mẫu.

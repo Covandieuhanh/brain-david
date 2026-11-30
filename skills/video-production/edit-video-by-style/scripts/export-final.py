@@ -97,9 +97,11 @@ def _pick_music():
     row = NH["tuyen"].get(t) or sys.exit(f"⛔ project.tuyen = '{t}' không có trong bảng hồ sơ chung nhac.tuyen")
     if row["bai"]:
         # Xoay vòng bài trong tuyến (David 30/11/2026: "trước giờ tôi thấy toàn dùng có mỗi một loại nhạc nền"): mỗi dự án nhận một bài
-        # cố định theo tên thư mục dự án (render lại vẫn cùng bài), các dự án khác nhau rải đều trên mọi bài của tuyến.
+        # cố định theo hai cấp thư mục cuối của dự án (tập/bản, ví dụ "2026-11-30-big-groups-ai/2-full-version": render lại và máy khác vẫn
+        # cùng bài), các dự án khác nhau rải đều trên mọi bài của tuyến.
         _ok = [x for x in row["bai"] if os.path.exists(os.path.join(MUSDIR, x + ".mp3"))] or row["bai"]
-        return _ok[__import__("zlib").crc32(os.path.basename(os.path.normpath(P)).encode()) % len(_ok)]
+        _key = "/".join(os.path.normpath(P).split(os.sep)[-2:])
+        return _ok[__import__("zlib").crc32(_key.encode()) % len(_ok)]
     print(f"⚠ tuyến '{t}' chưa có bài riêng — tạm dùng {row['tam']} (chờ David tải bài)"); return row["tam"]
 _f = None if _mus else _pick_music()
 if _mus:
