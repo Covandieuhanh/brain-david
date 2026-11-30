@@ -21,7 +21,7 @@ GEMINI="${GEMINI_BIN:-$(command -v gemini 2>/dev/null)}"
 
 # 2. Đăng nhập: khoá API trong biến môi trường, hoặc phiên đăng nhập Google đã lưu của Gemini CLI. Không đọc nội dung tệp khoá.
 GHOME="${GEMINI_CLI_HOME:-$HOME}/.gemini"
-if [ -z "${GEMINI_API_KEY:-}" ] && [ ! -s "$GHOME/oauth_creds.json" ] && [ ! -s "$GHOME/google_accounts.json" ]; then
+if [ -z "${GEMINI_API_KEY:-}" ] && [ ! -s "$GHOME/oauth_creds.json" ] && ! grep -q '"active": *"[^"]' "$GHOME/google_accounts.json" 2>/dev/null; then
   echo "TRẠNG THÁI: Gemini CLI chưa đăng nhập → David mở Terminal, chạy: gemini, chọn \"Sign in with Google\" bằng tài khoản Google AI Plus"; exit 4
 fi
 
@@ -29,7 +29,10 @@ fi
 RAW="$OUT/gemini-raw.$$.json"; RUN_LOG="$OUT/gemini-log.$$.txt"; MARK="$OUT/.gemini-start.$$"; rm -f "$RAW" "$RUN_LOG"; touch "$MARK"
 ( cd "$DIR" && exec "$GEMINI" --approval-mode plan --skip-trust -o json -p "$(cat "$PROMPT_FILE")" < /dev/null > "$RAW" 2> "$RUN_LOG" ) &
 PID=$!; TIMED_OUT=0
+AUTH_PROMPT=0
 while kill -0 "$PID" 2>/dev/null; do
+  # Gemini hỏi mở trang đăng nhập nghĩa là phiên đăng nhập chưa lưu: dừng ngay, không chờ hết giờ.
+  if grep -qi "authentication page" "$RUN_LOG" "$RAW" 2>/dev/null; then AUTH_PROMPT=1; pkill -TERM -P "$PID" 2>/dev/null; kill -TERM "$PID" 2>/dev/null; break; fi
   if [ $(( $(date +%s) - START )) -ge "$LIMIT" ]; then TIMED_OUT=1; pkill -TERM -P "$PID" 2>/dev/null; kill -TERM "$PID" 2>/dev/null; sleep 3; kill -KILL "$PID" 2>/dev/null; break; fi
   sleep 1
 done
@@ -61,7 +64,8 @@ PY
 CHANGED=$(find "$DIR" -type f -newer "$MARK" -not -path "*/.git/*" -not -path "$OUT/*" 2>/dev/null | head -5)
 rm -f "$MARK"
 
-if [ "$TIMED_OUT" = 1 ]; then STATUS="quá giờ ($LIMIT giây)"; EXIT=6; HINT="chia nhỏ yêu cầu hoặc chạy lại với số giây lớn hơn"
+if [ "$AUTH_PROMPT" = 1 ]; then STATUS="chưa đăng nhập"; EXIT=4; HINT="phiên đăng nhập Google chưa lưu: David chạy gemini trong Terminal, đăng nhập tới khi thấy ô nhập câu hỏi, rồi gõ /quit"
+elif [ "$TIMED_OUT" = 1 ]; then STATUS="quá giờ ($LIMIT giây)"; EXIT=6; HINT="chia nhỏ yêu cầu hoặc chạy lại với số giây lớn hơn"
 elif [ -n "$CHANGED" ]; then STATUS="Gemini đã sửa tệp dù chạy chỉ đọc"; EXIT=7; HINT="Claude xem và hoàn tác bằng git: $(echo $CHANGED)"
 elif [ "$CODE" -eq 0 ] && [ -s "$OUT/gemini-answer.$$.md" ]; then
   if [ -d "$OUT/gemini-answer.md" ] || ! mv -f "$OUT/gemini-answer.$$.md" "$OUT/gemini-answer.md"; then STATUS="lỗi ghi câu trả lời"; EXIT=7; HINT="xem $OUT"

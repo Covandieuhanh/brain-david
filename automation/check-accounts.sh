@@ -22,7 +22,7 @@ elif "$CX" login status 2>&1 | grep -qi "not logged in"; then hong "Codex chưa 
 else ok "Codex đã đăng nhập (đội AI giao soát qua automation/ai-team/codex-review.sh)"; fi
 GM="$(command -v gemini 2>/dev/null)"; [ -z "$GM" ] && GM="$(ls "$HOME"/.nvm/versions/node/*/bin/gemini 2>/dev/null | tail -1)"
 if [ -z "$GM" ]; then echo "⚪ Chưa có Gemini CLI → npm install -g @google/gemini-cli (quy trình đội AI, automation/ai-team/README.md)"
-elif [ -n "${GEMINI_API_KEY:-}" ] || [ -s "${GEMINI_CLI_HOME:-$HOME}/.gemini/oauth_creds.json" ] || [ -s "${GEMINI_CLI_HOME:-$HOME}/.gemini/google_accounts.json" ]; then ok "Gemini CLI đã đăng nhập (đội AI giao nghiên cứu qua automation/ai-team/gemini-research.sh)"
+elif [ -n "${GEMINI_API_KEY:-}" ] || [ -s "${GEMINI_CLI_HOME:-$HOME}/.gemini/oauth_creds.json" ] || grep -q '"active": *"[^"]' "${GEMINI_CLI_HOME:-$HOME}/.gemini/google_accounts.json" 2>/dev/null; then ok "Gemini CLI đã đăng nhập (đội AI giao nghiên cứu qua automation/ai-team/gemini-research.sh)"
 else hong "Gemini CLI chưa đăng nhập" "David mở Terminal, chạy: gemini, chọn Sign in with Google bằng tài khoản Google AI Plus"; fi
 echo "Còn phải tự làm trong app (máy không kiểm được): tiện ích Claude in Chrome đăng nhập đúng tài khoản; ChatGPT, Gemini, NotebookLM trong Chrome còn đăng nhập; Zalo/Messenger/Telegram Web trong Chrome còn đăng nhập."
 exit $LOI
