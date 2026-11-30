@@ -17,8 +17,8 @@ Mac, thiết bị mới chưa được cài công cụ tải link, hai bảng ch
 
 Cùng ngày, David chốt điểm duyệt: *"Phần nào đến bước duyệt thì vẫn phải chờ duyệt… những yêu cầu đặc biệt giống như là tự động làm video
 cho đến khi ra kết quả luôn và bỏ qua các bước duyệt thì mới bỏ qua thôi, chứ còn không có trường hợp nào mà chạy lệch quy trình cả"*, từ đó có
-bốn điểm duyệt: điểm duyệt kế hoạch bốn phần · điểm duyệt gửi tin, tài khoản và xoá (đăng, gửi, xoá, tài khoản — không bao giờ bỏ) · điểm duyệt thông tin về David (thông tin về David) · điểm xác nhận hai lần khi yêu cầu khác quy trình (yêu cầu khác quy trình: hỏi xác nhận hai lần); chế độ tự chạy chỉ bỏ điểm duyệt kế hoạch bốn phần khi lời
-David nói rõ; mỗi quy trình ghi điểm duyệt (`process-tree.md` mục 1, 3). Từ 26/11/2026: việc đã có quy trình thì tự chạy là mặc định, không có điểm duyệt kế hoạch bốn phần; Claude không đăng bài (điểm duyệt gửi tin, tài khoản và xoá còn gửi tin, tài khoản); cần đổi thì sửa quy trình ([[rule-four-part-plan-approval]]).
+bốn điểm duyệt: điểm duyệt kế hoạch bốn phần · điểm chặn gửi tin, tài khoản và xoá (đăng, gửi, xoá, tài khoản — không bao giờ bỏ) · điểm duyệt thông tin về David (thông tin về David) · điểm xác nhận hai lần khi yêu cầu khác quy trình (yêu cầu khác quy trình: hỏi xác nhận hai lần); chế độ tự chạy chỉ bỏ điểm duyệt kế hoạch bốn phần khi lời
+David nói rõ; mỗi quy trình ghi điểm duyệt (`process-tree.md` mục 1, 3). Từ 26/11/2026: việc đã có quy trình thì tự chạy là mặc định, không có điểm duyệt kế hoạch bốn phần; Claude không đăng bài (điểm chặn gửi tin, tài khoản và xoá còn gửi tin, tài khoản); cần đổi thì sửa quy trình ([[rule-four-part-plan-approval]]).
 
 **How to apply:** khi bắt đầu việc, Claude tra `process-tree.md`; khi kết thúc việc, Claude tự rà soát bằng câu "một phiên mới chỉ đọc GitHub có làm ra đúng kết quả này không?"
 (`working-standards.md` mục 4). Công cụ kiểm tra `automation/check-process-tree.py` chặn việc đẩy lên GitHub khi quy trình thiếu file / "Tiêu chí nghiệm thu" hoặc skill

@@ -13,7 +13,7 @@ nền tảng, Claude làm chậm, chụp từng bước và sửa README này th
 
 ## Luật an toàn (không ngoại lệ)
 - **Chỉ đăng khi David nói "đăng"**, đúng bản trên trang xem kết quả (video, chữ, kênh, giờ). Nếu đổi bất cứ điều gì sau khi duyệt thì Claude hỏi lại.
-  Chữ "đăng" nói trước khi có bản cuối (ví dụ "xong thì đăng") chưa được tính: Claude bàn giao bản cuối kèm gói đăng, không hỏi; chờ David nói "đăng" (`process-tree.md` mục 1, điểm duyệt gửi tin, tài khoản và xoá).
+  Chữ "đăng" nói trước khi có bản cuối (ví dụ "xong thì đăng") chưa được tính: Claude bàn giao bản cuối kèm gói đăng, không hỏi; chờ David nói "đăng" (`process-tree.md` mục 1, điểm chặn gửi tin, tài khoản và xoá).
 - **Không bao giờ nhập mật khẩu**, không đổi cài đặt tài khoản (tên, ảnh, bio, quyền) khi David chưa duyệt riêng việc đó.
 - **Ưu tiên hẹn giờ** (thứ Ba / thứ Sáu 20:00 giờ Việt Nam) bằng chức năng có sẵn của nền tảng để David huỷ được trước giờ bài lên; thiết bị không cần bật lúc bài lên.
 - **Facebook cá nhân:** Claude soạn câu, **David tự bấm chia sẻ** (tự động hoá tài khoản cá nhân dễ bị khoá).
@@ -25,7 +25,7 @@ nền tảng, Claude làm chậm, chụp từng bước và sửa README này th
 - **TikTok chỉ hẹn được trong 10 ngày:** với clip xa hơn, Claude đặt việc tự chạy (scheduled task) khi ngày đăng đã nằm trong giới hạn đó; việc này cần thiết bị bật và ứng dụng Claude mở.
 - **Bình luận ghim không hẹn được trước:** Claude đặt việc tự chạy ngay sau giờ bài lên, đăng đúng chữ đã duyệt.
 - **Link trong mô tả TikTok không bấm được:** ghi tên kênh, không dán link. Shorts gắn "Video liên quan" về video dài.
-- Gói đăng: chữ từng bài nằm chung một file; David nói "đăng" một lần cho cả đợt (điểm duyệt gửi tin, tài khoản và xoá). Mẫu: [posting-plan-template.md](posting-plan-template.md) (đợt Đi trainer).
+- Gói đăng: chữ từng bài nằm chung một file; David nói "đăng" một lần cho cả đợt (điểm chặn gửi tin, tài khoản và xoá). Mẫu: [posting-plan-template.md](posting-plan-template.md) (đợt Đi trainer).
 
 ## Trình duyệt
 - **Đọc / soạn / kiểm** (không cần tải file): trình duyệt riêng trong app (`mcp__Claude_Browser__*`) — David đã đăng nhập 3 nền tảng.

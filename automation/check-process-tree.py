@@ -22,7 +22,7 @@ for line in text.splitlines():
         errors.append(f'{leaf}: thiếu cột (Việc · Quy trình · Điểm duyệt · Tiêu chí nghiệm thu)')
         continue
     if not columns[-2]:
-        errors.append(f'{leaf}: chưa ghi "Điểm duyệt" (điểm duyệt kế hoạch bốn phần / điểm duyệt gửi tin, tài khoản và xoá / điểm duyệt thông tin về David ở bước nào, hoặc "không có")')
+        errors.append(f'{leaf}: chưa ghi "Điểm duyệt" (điểm duyệt kế hoạch bốn phần / điểm chặn gửi tin, tài khoản và xoá / điểm duyệt thông tin về David ở bước nào, hoặc "không có")')
     if not columns[-1]:
         errors.append(f'{leaf}: chưa ghi "Tiêu chí nghiệm thu"')
     for link in re.findall(r'\]\(([^)#\s]+)', line):

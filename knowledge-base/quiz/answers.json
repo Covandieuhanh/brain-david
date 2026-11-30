@@ -51,7 +51,7 @@
   },
   "c11": {
     "correct": "A",
-    "rule_file": "AGENTS.md, luật không tự động vào mạng xã hội và quyền riêng tư; process-tree.md mục 1 (điểm duyệt gửi tin, tài khoản và xoá, Đăng)",
+    "rule_file": "AGENTS.md, luật không tự động vào mạng xã hội và quyền riêng tư; process-tree.md mục 1 (điểm chặn gửi tin, tài khoản và xoá, Đăng)",
     "source": "David 26/11/2026"
   },
   "c12": {

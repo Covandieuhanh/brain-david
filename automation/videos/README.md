@@ -38,7 +38,7 @@ David xác nhận hai lần ngày 29/11/2026: "ok làm và sửa quy trình gom 
 
 ## Điểm duyệt
 
-Điểm duyệt gửi tin, tài khoản và xoá: xoá dữ liệu trên máy chỉ khi David đã nói đúng việc đó trong yêu cầu (ví dụ "những gì có trên Drive rồi thì xoá trên máy"); không có lời đó thì liệt kê và hỏi trước. Không có điểm duyệt kế hoạch bốn phần.
+Điểm chặn gửi tin, tài khoản và xoá: xoá dữ liệu trên máy chỉ khi David đã nói đúng việc đó trong yêu cầu (ví dụ "những gì có trên Drive rồi thì xoá trên máy"); không có lời đó thì liệt kê và hỏi trước. Không có điểm duyệt kế hoạch bốn phần.
 
 ## Tiêu chí nghiệm thu
 

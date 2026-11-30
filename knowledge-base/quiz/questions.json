@@ -406,11 +406,11 @@
   },
   {
     "id": "c46",
-    "scenario": "AI viết một dòng luật mới về việc dừng hỏi trước khi gửi tin. Cách viết nào đúng chuẩn lời văn của bộ não?",
+    "scenario": "AI viết một dòng luật mới về việc gửi tin nhắn cho người khác. Cách viết nào đúng chuẩn lời văn của bộ não?",
     "options": {
-      "A": "“Giữ điểm duyệt số hai (xem mục 1).”",
-      "B": "“Trước khi gửi tin nhắn hay trả lời bình luận thay David, AI dừng lại và hỏi David (điểm duyệt gửi tin, tài khoản và xoá trong cây quy trình).”",
-      "C": "“Như trên, gửi tin thì hỏi.”"
+      "A": "“Giữ điểm chặn số hai (xem mục 1).”",
+      "B": "“AI không gửi tin nhắn hay trả lời bình luận cho người khác, kể cả khi David đã duyệt câu chữ; AI đưa phương án kèm câu soạn sẵn, David tự gửi (điểm chặn gửi tin, tài khoản và xoá trong cây quy trình).”",
+      "C": "“Như trên, gửi tin thì không.”"
     }
   }
 ]

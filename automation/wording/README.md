@@ -25,7 +25,7 @@ Nguồn duy nhất là phần đầu `automation/wording/standalone-wording.py` 
 
 | Cách viết tắt cũ | Viết đủ |
 |---|---|
-| mã điểm duyệt thứ nhất tới thứ tư | điểm duyệt kế hoạch bốn phần · điểm duyệt gửi tin, tài khoản và xoá · điểm duyệt thông tin về David · điểm xác nhận hai lần khi yêu cầu khác quy trình |
+| mã điểm duyệt thứ nhất tới thứ tư | điểm duyệt kế hoạch bốn phần · điểm chặn gửi tin, tài khoản và xoá · điểm duyệt thông tin về David · điểm xác nhận hai lần khi yêu cầu khác quy trình |
 | mã quy trình đứng một mình | tên quy trình, mã trong ngoặc: quy trình phiếu việc (mã A10) |
 | số luật của `AGENTS.md` | luật ngôn ngữ chuẩn · luật bốn bước làm việc · luật video đúng nguyên văn lời David · luật không tự động vào mạng xã hội và quyền riêng tư · luật xác nhận hai lần trước khi đổi quy trình · luật một GitHub công khai giữ toàn bộ bộ não |
 | số tầng của trục tri thức | tầng 0 (trục) · tầng 1 (nguyên lý) · tầng 2 (quy trình) · tầng 3 (dữ liệu) |

@@ -30,7 +30,7 @@ Quy trình của việc (tra ở [cây quy trình](../../process-tree.md)) và t
 
 ## Điểm duyệt
 
-Không có điểm duyệt kế hoạch bốn phần (đây là cách làm của mọi quy trình). điểm duyệt gửi tin, tài khoản và xoá, điểm duyệt thông tin về David giữ nguyên theo quy trình của việc; điểm xác nhận hai lần khi yêu cầu khác quy trình (yêu cầu khác quy trình: hỏi xác nhận hai lần) áp dụng cho mọi phiếu. Quy trình ROOT có bước `approval`: việc chưa có quy trình thì đây là điểm duyệt kế hoạch bốn phần, ghi nguyên văn lời duyệt của David.
+Không có điểm duyệt kế hoạch bốn phần (đây là cách làm của mọi quy trình). điểm chặn gửi tin, tài khoản và xoá, điểm duyệt thông tin về David giữ nguyên theo quy trình của việc; điểm xác nhận hai lần khi yêu cầu khác quy trình (yêu cầu khác quy trình: hỏi xác nhận hai lần) áp dụng cho mọi phiếu. Quy trình ROOT có bước `approval`: việc chưa có quy trình thì đây là điểm duyệt kế hoạch bốn phần, ghi nguyên văn lời duyệt của David.
 
 ## Tiêu chí nghiệm thu
 

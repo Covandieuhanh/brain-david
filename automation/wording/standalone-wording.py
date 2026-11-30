@@ -30,7 +30,7 @@ PROCESS_NAMES = {
     'C1': 'quy trình làm trang cuộn', 'C2': 'quy trình điều khiển trình duyệt',
     'E1': 'quy trình tổng hợp tin nhắn', 'E2': 'quy trình gom và đóng gói sản phẩm', 'E3': 'quy trình vận hành bot và lịch tự chạy',
 }
-APPROVAL_POINTS = {'Đ1': 'điểm duyệt kế hoạch bốn phần', 'Đ2': 'điểm duyệt gửi tin, tài khoản và xoá',
+APPROVAL_POINTS = {'Đ1': 'điểm duyệt kế hoạch bốn phần', 'Đ2': 'điểm chặn gửi tin, tài khoản và xoá',
         'Đ3': 'điểm duyệt thông tin về David', 'Đ4': 'điểm xác nhận hai lần khi yêu cầu khác quy trình'}
 RULES = {'1': 'luật ngôn ngữ chuẩn', '2': 'luật bốn bước làm việc', '3': 'luật video đúng nguyên văn lời David',
         '4': 'luật không tự động vào mạng xã hội và quyền riêng tư', '5': 'luật xác nhận hai lần trước khi đổi quy trình',

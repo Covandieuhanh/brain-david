@@ -84,7 +84,7 @@ Nguồn duy nhất của các bước: [setup-guide.md](../../setup-guide.md), m
 
 ## Điểm duyệt
 
-- Điểm duyệt gửi tin, tài khoản và xoá: đăng nhập, đổi gói, bật quyền tài khoản cho bất kỳ AI nào thì David tự làm; đề xuất phát sinh phí thì David chốt.
+- Điểm chặn gửi tin, tài khoản và xoá: đăng nhập, đổi gói, bật quyền tài khoản cho bất kỳ AI nào thì David tự làm; đề xuất phát sinh phí thì David chốt.
 - Giao Codex quyền ghi tệp (`--sandbox workspace-write`) lần đầu: David duyệt riêng.
 - Không có điểm duyệt kế hoạch bốn phần cho lượt soát chỉ đọc.
 

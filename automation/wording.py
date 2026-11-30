@@ -33,7 +33,7 @@ REPLACEMENTS = [
  ('lọt từ câu bên cạnh', 'tràn từ câu bên cạnh'), ('lọt chữ', 'tràn chữ'), ('lọt vùng đỏ', 'tràn vào vùng đỏ'),
  ('ca thật', 'trường hợp thực tế'), ('Ca thật', 'Trường hợp thực tế'), ('ca mẫu', 'trường hợp mẫu'), ('Ca mẫu', 'Trường hợp mẫu'), ('ca khách', 'trường hợp khách'), ('Ca khách', 'Trường hợp khách'), ('ca cùng gốc', 'trường hợp cùng gốc'),
  ('số cứng', 'số cố định'), ('Số cứng', 'Số cố định'), ('lịch cứng', 'lịch cố định'), ('Lịch cứng', 'Lịch cố định'), ('Kẹt ', 'Vướng '), ('mốc cứng', 'mốc cố định'), ('giới hạn cứng', 'giới hạn cố định'),
- ('báo xong khi', 'báo hoàn thành khi'), ('Báo xong khi', 'Báo hoàn thành khi'), ('## Xong khi', '## Tiêu chí nghiệm thu'), ('**Xong khi', '**Tiêu chí nghiệm thu'), ('| Xong khi |', '| Tiêu chí nghiệm thu |'), ('Xong khi:', 'Tiêu chí nghiệm thu:'), ('Xong khi', 'Hoàn thành khi'), ('xong khi', 'hoàn thành khi'),
+ ('báo xong khi', 'báo hoàn thành khi'), ('Báo xong khi', 'Báo hoàn thành khi'), ('## Xong khi', '## Tiêu chí nghiệm thu'), ('**Xong khi', '**Tiêu chí nghiệm thu'), ('| Xong khi |', '| Tiêu chí nghiệm thu |'), ('Xong khi:', 'Tiêu chí nghiệm thu:'), ('Xong khi', 'Hoàn thành khi'), ('xong khi', 'hoàn thành khi'), ('điểm duyệt gửi tin, tài khoản và xoá', 'điểm chặn gửi tin, tài khoản và xoá'), ('Điểm duyệt gửi tin, tài khoản và xoá', 'Điểm chặn gửi tin, tài khoản và xoá'),
  ('bắt chước', 'học theo'), ('Bắt chước', 'Học theo'), ('mối nối', 'điểm nối'), ('Mối nối', 'Điểm nối'), ('Nhà luật', 'Nguồn luật'), ('Câu then chốt nhất', 'Câu then chốt'), ('câu then chốt nhất', 'câu then chốt'),
 ]
 REGEX_REPLACEMENTS = [
