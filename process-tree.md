@@ -115,6 +115,6 @@ Các quy trình dưới chỉ chạy trên Mac chính (có bot và lịch); thi�
 
 | Mã | Việc (David hay nói) | Tệp quy trình | Điểm duyệt | Xong khi |
 |---|---|---|---|---|
-| E1 | "tổng hợp tin", "hôm nay ai nhắn gì", lịch 7:00 sáng | [message-digest](skills/message-digest/SKILL.md) | không có điểm duyệt kế hoạch bốn phần; chỉ đọc tin, không gửi tin thay David (điểm duyệt gửi tin, tài khoản và xoá) | theo mục "Xong khi" của skill |
+| E1 | "tổng hợp tin", "hôm nay ai nhắn gì", lịch 7:00 sáng | [message-digest](skills/message-digest/SKILL.md) | không có điểm duyệt kế hoạch bốn phần; đọc tin, không tự gửi tin thay David, chỉ gửi nguyên văn câu David đã duyệt từng tin bằng "duyệt <số>" (điểm duyệt gửi tin, tài khoản và xoá) | theo mục "Xong khi" của skill |
 | E2 | "gom", "đóng gói", lịch 23:00 mỗi đêm và 06:30 thứ 6 | [productize](skills/productize/SKILL.md) | không có điểm duyệt kế hoạch bốn phần; đề xuất gói mới chờ David chọn | theo mục "Xong khi" của skill |
 | E3 | bot Sổ nhớ (bot Telegram duy nhất), lịch tự chạy, trang xem kết quả: cài, sửa, khởi động lại | [bản đồ Mac chính](maps/main-mac.md) · [notebook-bot/README.md](automation/notebook-bot/README.md) | điểm duyệt gửi tin, tài khoản và xoá trước khi gửi tin thay David | `launchctl list \| grep com.david` có `com.david.notebook-bot` và `com.david.results-viewer`, `CLAUDE.md` của bot trùng `bot-rules.md`, nhật ký bot không có lỗi mới |
