@@ -4,6 +4,11 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 30/11/2026 — Học 12 kênh video dọc giải thích để chọn hiệu ứng theo nội dung
+- David: "mục tiêu của tôi luôn là làm sao để người xem dễ hiểu ý nhất, số liệu, hình ảnh, minh chứng hay motion đều chỉ là 1 trong số các lựa chọn phù hợp với chính nội dung đang nói đến".
+- Lý do: video dọc lặp một kiểu hiệu ứng vì luật 28/11 lưu trữ hiệu ứng không có hình mẫu thật.
+- Thay đổi: phiếu học `layout-design/reference-sources/vertical-models-2026-11-30.md` (16 cách có dấu hiệu nội dung); `selection-guide.md` bước 4a và bảng bước 4c thêm tín hiệu chọn; `diagram`, `illus`, `card` chuyển từ lưu trữ sang "chưa đo mẫu" (có mẫu, chờ viết lại mã theo số đo); `check-effects-have-models.py` kiểm cả loại cảnh chưa đo mẫu và nội dung lồng.
+
 ## 30/11/2026 — Một quy trình, một khuôn dựng cho mọi video
 - David duyệt: mọi video (bản dài, clip nổi bật, vlog ghép, podcast) đi qua một quy trình dựng và một khuôn dựng duy nhất có đủ kho hiệu ứng; các video chỉ khác nhau ở tham số (khung, thời lượng, số đoạn ghép, có hình người nói hay chỉ có tiếng).
 - Lý do: hai khuôn song song làm hiệu ứng mới học được chỉ vào bản dài, clip nổi bật và vlog vẫn dùng hiệu ứng cũ.

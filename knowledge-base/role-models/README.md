@@ -30,7 +30,7 @@ Bóc tách từ `knowledge-base/david.md`, `career-strategy.md` (ba hướng ngh
 | Mục lớn | Mục nhỏ (trạng thái) | File |
 |---|---|---|
 | 1. Hình tượng cá nhân, nhân hiệu | định vị trainer hai lĩnh vực ⬜ · intro thương hiệu ✅ · nhận diện hình ảnh video ✅ · giọng văn 🟡 · ảnh đại diện, ảnh bìa, trang giới thiệu ⬜ | [1-personal-image.md](1-personal-image.md) |
-| 2. Nội dung video | mở đầu 3 giây ✅ · video dài nói trước camera ✅ · vlog ✅ · podcast, talk show ✅ · clip ngắn, highlight ✅ · minh hoạ, motion graphics ✅ · thumbnail, tiêu đề ✅ · nhạc nền 🟡 · độ dài thẻ thương hiệu ✅ | [2-video-content.md](2-video-content.md) |
+| 2. Nội dung video | mở đầu 3 giây ✅ · video dài nói trước camera ✅ · vlog ✅ · podcast, talk show ✅ · clip ngắn, highlight ✅ · minh hoạ, motion graphics ✅ (thêm 12 kênh video dọc giải thích 30/11) · thumbnail, tiêu đề ✅ · nhạc nền 🟡 · độ dài thẻ thương hiệu ✅ | [2-video-content.md](2-video-content.md) |
 | 3. Bài đăng mạng xã hội | bài kể chuyện Facebook cá nhân ⬜ · caption video, bình luận ghim 🟡 · lịch, nhịp đăng ⬜ · TikTok, Reels ⬜ | [3-social-media-posts.md](3-social-media-posts.md) |
 | 4. Trainer con người | khung phương pháp ba tầng làm chủ ✅ · chương trình cho người lần đầu dẫn người 🟡 · quy trình một trường hợp, coach chuẩn ICF ⬜ · bảng giá gói ⬜ · lớp nhóm, đứng lớp, sân khấu ⬜ · lời chứng, trường hợp mẫu ⬜ | [4-people-trainer.md](4-people-trainer.md) |
 | 5. Giải pháp công nghệ AI | nội dung dạy dùng AI ✅ · gói đào tạo kỹ năng AI ⬜ · giải pháp số hoá cho doanh nghiệp nhỏ ⬜ | [5-ai-technology-solutions.md](5-ai-technology-solutions.md) |

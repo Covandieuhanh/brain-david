@@ -32,7 +32,7 @@ Hướng dẫn này áp dụng cho mọi skill dựng (`edit-video-by-style`, `e
 | số đoạn ghép nhiều hay ít | `create-video.sh <tên ngắn> <danh sách đoạn .tsv>` nối các đoạn thành một nguồn |
 | nguồn có hình người nói hay chỉ có tiếng | nguồn chỉ có tiếng thì `create-video.sh` mở sân khấu podcast |
 
-Kho có mẫu (chọn được cho video mới): `bocuc` (side-card, beside-person, person-box, chuong, contents, progress, top-bottom, circle-box), `GHI_CHU`, `CHAPTERS`, cảnh tự vẽ `ve` (`DuongMay` câu đắt, thẻ tên, thẻ lật, chương lớn; ToaNhanh, HoiTu, SoVang, SoiSang, GoLenh, HangThe, HaiThe, TheChao, NguoiTrongThe, TheDocToi). Kiểu tự chế chưa có mẫu nằm ở `archived-effects.json`, `check-effects-have-models.py` chặn.
+Kho có mẫu (chọn được cho video mới): `bocuc` (side-card, beside-person, person-box, chuong, contents, progress, top-bottom, circle-box), `GHI_CHU`, `CHAPTERS`, cảnh tự vẽ `ve` (`DuongMay` câu then chốt, thẻ tên, thẻ lật, chương lớn; ToaNhanh, HoiTu, SoVang, SoiSang, GoLenh, HangThe, HaiThe, TheChao, NguoiTrongThe, TheDocToi). Kiểu tự chế chưa có mẫu nằm ở `archived-effects.json`, `check-effects-have-models.py` chặn.
 
 ## Bước 0b — Yêu cầu của người dùng (`request.md`, `added-images/`)
 
@@ -111,6 +111,8 @@ con số, `at` là lúc nói. Mỗi phút khoảng 2–4 ý. **Lằn ranh** (s�
 
 **4a. Đoạn nào cần hình:** đọc cả mạch và xác định hiệu ứng có thể giúp người xem hiểu, cảm nhận hoặc nhớ gì. Chọn mật độ và thời lượng
   theo lời, hình gốc và nhịp. Video có thể giữ một ngôn ngữ hình xuyên suốt hoặc đổi bố cục theo các điểm chuyển ý.
+  Số liệu, hình ảnh, minh chứng hay motion đều chỉ là một lựa chọn để người xem dễ hiểu ý đang nói (David 30/11/2026: *"mục tiêu của tôi luôn là làm sao để người xem dễ hiểu ý nhất"*).
+  12 kênh dọc giải thích thành công đều theo cách này: hình chỉ hiện khi câu mang con số, so sánh, bước, bằng chứng hoặc độ lớn; câu không có các ý đó thì giữ người nói và phụ đề (`reference-sources/vertical-models-2026-11-30.md`).
 
 **4b. Mỗi hình phải đạt:** Đúng lúc (`at` là lúc nói, không hiện hết một lúc) · Chia đoạn (ý nối nhau thì giữ một hình lớn dần: `chuoi`,
 `build-layers`, `contents`, `visual-thread.js` `tu_buoc`) · Báo hiệu (một chỗ sáng cam, phần đã qua mờ; `tang`, `cot` bật `mot_diem: true`) · Lời kèm hình
@@ -125,7 +127,8 @@ nhưng phải đưa vào cho phù hợp với nội dung, chứ không phải nh
 nhẹ nhàng"*). Với mỗi ý đã qua 4a (cần hình), người dựng đọc lại các cách đã học và chọn cách **hợp với ý đó nhất**:
 - `solved-cases.md` — 19 trường hợp của 8 kênh hình mẫu (mở đầu, chia đoạn, báo hiệu, lời kèm hình, tin, khi nào không dựng gì).
 - `reference-sources/` — Ali Abdaal và Joseph (14 cách), MagentX (A–G, có dấu hiệu nhận ra), Sang Huỳnh (8 bố cục, nhịp, âm thanh),
-  Cường Mê AI (6 nguyên lý); `edit-podcast/references/learn-from-hieu-nguyen-50.md` cho podcast.
+  Cường Mê AI (6 nguyên lý), 12 kênh video dọc giải thích (16 cách A–P, có dấu hiệu nhận ra và số đo giao diện);
+  `edit-podcast/references/learn-from-hieu-nguyen-50.md` cho podcast.
 - Mẫu khung nhiều người, chỗ trống thật (`custom/stitch-line.jsx`): chương lớn, gạch thay, chuỗi nút, thẻ lật, số mốc, câu then chốt, lời nhắc gửi
   AI, thẻ tên và vai trò, vẽ đúng vật (bộ vét, khuôn áo, mảnh ghép).
 
@@ -186,6 +189,11 @@ Trước khi xuất, xem liên tiếp các đoạn nhấn ở kích thước ph�
 | Chia đoạn | 3 mục cùng cấp, mỗi mục có hình thật | `ve` `HangThe` (toàn màn hình) · `ve` `TheDocToi` (giữ người) | toàn màn hình / cạnh người |
 | Gần chỗ | hai cách / hai thời kỳ cùng một việc ("ngày trước… ngày hôm nay…") | `ve` `HaiThe` | toàn màn hình |
 | Giọng trò chuyện | câu chào, câu hẹn gặp lại cuối video | `ve` `TheChao` | cạnh người |
+| Chia đoạn | ít nhất 3 mục cùng loại được xếp nhóm hoặc chấm điểm ("cuốn này bỏ qua, cuốn này nên đọc") | bảng cộng dồn: `GHI_CHU` hoặc `bocuc progress` (mẫu Ali Abdaal, Mrwhosetheboss) | dọc: bảng ở phần trên, người dưới |
+| Báo hiệu | tên riêng hoặc con số người xem cần nhớ, người nói vẫn trên hình | `side-card` chữ ngắn, thẻ sau chồng thẻ trước (mẫu Humphrey Yang) | cạnh đầu, trên phụ đề |
+| Tin | dẫn lời một người hoặc tổ chức có thật | `ve` `DuongMay` câu then chốt (mẫu The Diary Of A CEO, Matt Wolfe) | giữa khung |
+| Tin · Đúng lúc | quay màn hình qua nhiều bước, nói đúng chữ đang hiện | `ve` `SoiSang` khung đúng chỗ + nhãn bước ở trên (mẫu Duy Thẩm) | trên hình màn hình |
+| Lời kèm hình | ít nhất 2 con số nối bằng phép tính · so đếm được (12/12) · 2–4 số cùng đơn vị · gom ba thành một · hai chặng · số đổi theo thời gian | đã có mẫu (Humphrey Yang, Jeff Su, Mark Tilbury) nhưng `card`, `diagram` chưa viết lại theo số đo: công cụ kiểm tra chặn; video này dùng `ve SoVang` cho một con số, `ve HoiTu` cho hai đầu vào, hoặc người và phụ đề | — |
 | bất kỳ | ý riêng không kiểu nào khớp | cảnh tự vẽ `ve` theo đúng nguyên lý (khối 07 mục 1) | tuỳ |
 
 **Có khung chủ thể và bảng ghi chú:** người dựng ưu tiên cảnh **cạnh chủ thể** (thay chỗ bảng trong vài giây) để chủ thể luôn được thấy; toàn màn hình chỉ

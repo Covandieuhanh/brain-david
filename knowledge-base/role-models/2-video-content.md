@@ -39,6 +39,24 @@ báo cáo: `../../skills/video-production/cut-highlights/references/learn-from-2
 ## 2.6 Minh hoạ, motion graphics ✅
 Cường Mê AI (20/11, nguyên lý dễ hiểu, tinh gọn) và các mẫu ở 2.1. Luật: `../../skills/video-production/layout-design/selection-guide.md` bước 4a.
 
+### Video dọc giải thích: hiệu ứng và motion giúp hiểu (30/11/2026)
+Số đo ngày 30/11/2026 bằng yt-dlp: người theo dõi · lượt xem Short đã xem · trung vị 12 Shorts gần nhất. Phiếu học đầy đủ: `../../skills/video-production/layout-design/reference-sources/vertical-models-2026-11-30.md`.
+
+| Hình mẫu | Bằng chứng | Học được | Đã dùng |
+|---|---|---|---|
+| Mrwhosetheboss (quốc tế, youtube.com/@Mrwhosetheboss) | 23,1 triệu theo dõi · 46,5 triệu lượt · trung vị 6,25 triệu | bảng điểm cộng dồn cho danh sách được chấm điểm; màn hình thật làm bằng chứng | tín hiệu chọn ở `selection-guide.md` bước 4c |
+| Mark Tilbury (quốc tế, youtube.com/@marktilbury) | 9,5 triệu · 10,5 triệu · trung vị 4,0 triệu | chuỗi phép tính, mỗi con số được nói một cảnh | bước 4c (chờ viết lại mã `card`) |
+| Cleo Abram (quốc tế, youtube.com/@CleoAbram) | 9,12 triệu · 3,1 triệu · trung vị 1,0 triệu | so độ lớn với vật quen; nhãn trên bộ phận | bước 4c (chờ viết lại mã `illus`) |
+| Varun Mayya (quốc tế, youtube.com/@VarunMayya) | 1,19 triệu · 253 nghìn · trung vị 144 nghìn | nền đen trơn, số đếm to, nút hành động sáng lần lượt | bước 4c |
+| Jeff Su (quốc tế, youtube.com/@JeffSu) | 1,96 triệu · 236 nghìn · trung vị 49 nghìn | sơ đồ tối: lưới dấu đúng và sai, thanh so sánh, ba thành một, hai chặng | bước 4c (chờ viết lại mã `diagram`) |
+| Humphrey Yang (quốc tế, youtube.com/@humphrey) | 2,1 triệu · 191 nghìn · trung vị 52 nghìn | thẻ phép tính kiểu hoá đơn, thẻ giá trước và sau, biểu đồ đường tự vẽ, thẻ cạnh đầu, mở rộng chữ viết tắt | bước 4c |
+| Ali Abdaal (quốc tế, youtube.com/@aliabdaal) | 6,71 triệu · 104 nghìn · trung vị 21,5 nghìn | bảng phân loại đứng yên, mỗi mục bay vào cột | bước 4c (`GHI_CHU`, `bocuc progress`) |
+| Alex Hormozi (quốc tế, youtube.com/@AlexHormozi) | 4,68 triệu · 156 nghìn · trung vị 16,5 nghìn | lời giải nhỏ cho thuật ngữ ngay dưới phụ đề | bước 4c |
+| Codie Sanchez (quốc tế, youtube.com/@Codie_Sanchez) | 2,28 triệu · 148 nghìn · trung vị 17 nghìn | phần lớn chỉ người nói: hình chỉ thêm khi có ý cần thấy | nguyên lý ở bước 4c |
+| Matt Wolfe (quốc tế, youtube.com/@mreflow) | 1,04 triệu · 57 nghìn · trung vị 16 nghìn | thẻ trích bài đăng có tô sáng làm bằng chứng; danh sách việc đánh dấu | bước 4c |
+| Duy Thẩm (Việt Nam, youtube.com/@duytham) | 2,22 triệu · 121 nghìn · trung vị 109 nghìn | màn hình thật có nhãn bước và khung đỏ đúng chỗ | bước 4c (`ve SoiSang`) |
+| Cường Mê AI (Việt Nam, youtube.com/@cuongmeai) | 10,8 nghìn · 47 nghìn | con số hoặc từ khoá gõ to ở trên, một chữ tô màu trong phụ đề | bước 4c (`hl`, `ve SoVang`) |
+
 ## 2.7 Thumbnail, tiêu đề ✅
 10/10 video dài Việt đã học: mặt có cảm xúc + tối đa 8 chữ, 3 tầng (`../../skills/video-production/brand-profiles/shared.json` mục `thumbnail`).
 

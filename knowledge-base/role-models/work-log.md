@@ -13,6 +13,12 @@ Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số 
   Đo bot 7 ngày (21–28/11): 30 tin, trả lời trung vị 16 giây; 6 tin mất vì hết hạn mức (đã sửa), 15 lần bị từ chối quyền ghi (đã sửa luật).
 - Áp dụng (David duyệt 28/11): `../../automation/notebook-bot/bot-rules.md` (gõ lệnh đúng dạng, "Anh cần quyết", thẻ nhìn lại tuần và chuẩn bị hẹn), `missed-messages.py`, `expense-calculator.py`, `measure-bot.py`, tài liệu sở thích trong sổ nhớ.
 
+## 30/11/2026 — 2.6 video dọc giải thích: hiệu ứng và motion giúp hiểu
+- Câu hỏi (David 30/11): video dọc lặp một kiểu hiệu ứng; kênh dọc thành công dùng hình, số liệu, bằng chứng, motion thế nào để người xem dễ hiểu ý nhất.
+- Mẫu: 12 kênh đo bằng yt-dlp (Mrwhosetheboss, Mark Tilbury, Cleo Abram, Varun Mayya, Jeff Su, Humphrey Yang, Ali Abdaal, Alex Hormozi, Codie Sanchez, Matt Wolfe; Duy Thẩm, Cường Mê AI). Gemini gợi ý ứng viên, Claude đo lại. Xem 60 giây đầu của Short đứng đầu mỗi kênh, lưới một khung mỗi giây.
+- Kết luận: hình chỉ hiện khi mang đúng ý đang nói (con số, so sánh, bước, bằng chứng, độ lớn); 16 cách kèm dấu hiệu nội dung.
+- Áp dụng: `selection-guide.md` bước 4c; `diagram`, `illus`, `card` chuyển sang "chưa đo mẫu" (có mẫu, chờ viết lại mã theo số đo). Chưa nghe âm thanh từng video; mẫu Việt Nam dọc mới có hai kênh.
+
 ## 23/11/2026 — 8.3 tư duy gốc (việc #41)
 - Câu hỏi: các bộ óc hàng đầu thế giới suy nghĩ, học, giải quyết vấn đề thế nào; khung của cố vấn chiến lược của David đúng tới đâu.
 - Mẫu: 17 (Aristotle, Descartes, Musk, Feynman, Luhmann, Pólya, Toyota, Munger, Dalio, Kahneman, Popper, Meadows, Deming, Boyd, Argyris,

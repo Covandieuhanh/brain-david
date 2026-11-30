@@ -43,9 +43,11 @@ def main():
                 loi.append(f"{c['id']}: câu đắt DOAC phải dùng đúng giao diện mẫu")
         if t == 'bocuc' and isinstance(p.get('noi_dung'), dict) and p['noi_dung'].get('type') in LUU['loai']:
             loi.append(f"{c['id']}: nội dung lồng '{p['noi_dung']['type']}' tự chế, không có mẫu")
+        if t == 'bocuc' and isinstance(p.get('noi_dung'), dict) and p['noi_dung'].get('type') in LUU['chua_do_mau']:
+            bao.append(f"{c['id']}: nội dung lồng '{p['noi_dung']['type']}' chưa đo giao diện mẫu ({LUU['chua_do_mau'][p['noi_dung']['type']]})")
         if t == 'bocuc' and p.get('kieu') in LUU.get('bocuc_kieu', {}):
             loi.append(f"{c['id']}: bocuc '{p['kieu']}' lưu trữ ({LUU['bocuc_kieu'][p['kieu']]})")
-        k = f"{t}:{p.get('kieu', 'person-box')}" if t == 'bocuc' else ''
+        k = f"{t}:{p.get('kieu', 'person-box')}" if t == 'bocuc' else t   # loại có mẫu nhưng mã chưa viết lại theo số đo
         if k in LUU['chua_do_mau']:
             bao.append(f"{c['id']}: {k} chưa đo giao diện mẫu ({LUU['chua_do_mau'][k]})")
     for x in loi:
