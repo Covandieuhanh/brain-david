@@ -449,10 +449,12 @@ const TrenDuoi = ({start, tren = {}, duoi = {}}) => {
 
 // Hình toàn khung + người nói trong ô tròn (MagentX reel 964 nghìn lượt, đo 28/11/2026): hình tràn khung, không lớp tối; ô tròn không viền,
 // không bóng, đường kính 0,352 bề ngang, tâm giữa ngang ở y 0,72 (dọc); phụ đề nằm trên ô. Ngang: mẫu không có — góc dưới phải cùng kiểu.
-const OTron = ({sceneId, start, hinh, noi_dung}) => {
+const OTron = ({sceneId, start, hinh, noi_dung, giuPhuDe}) => {
   const m = MAT[sceneId] || {cx: 0.5, cy: 0.42, w: 0.18, h: 0.3};
   const D = LAND ? H * 0.34 : W * 0.352;
-  const cx = LAND ? W - SAFE.right - D / 2 : W / 2, cy = LAND ? H - SAFE.left - D / 2 - H * 0.08 : H * 0.72;
+  // Cảnh giữ phụ đề (giuPhuDe) ở khung dọc: ô tròn dời lên trên vùng phụ đề, lệch trái, để phụ đề không đè mặt trong ô.
+  const cx = LAND ? W - SAFE.right - D / 2 : giuPhuDe ? BIEN * 2 + D / 2 : W / 2;
+  const cy = LAND ? H - SAFE.left - D / 2 - H * 0.08 : giuPhuDe ? H * 0.66 - D / 2 - H * 0.04 : H * 0.72;
   const s = Math.max(m.h * H, m.w * W) * 2.3, sc = D / s;   // ô = mặt + tóc + vai
   const Comp = noi_dung && NOI[noi_dung.type];
   return (

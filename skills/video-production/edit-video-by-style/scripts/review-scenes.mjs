@@ -302,6 +302,14 @@ for (let i = 1; i < chuoi.length; i++) {
   if (CO_NGUOI && fs.existsSync(path.join(P, 'checks/motion-plan.json'))) {
     const caps = (await imp('captions.js')).default || [];
     const normalize = (value) => value.normalize('NFC').toLocaleLowerCase('vi').trim().replace(/\s+/g, ' ');
+    // Bắt buộc chọn cụm nhấn (David duyệt 30/11/2026): video người nói không có cụm nhấn cam nào thì người xem không thấy điểm cần
+    // chú ý; tối thiểu khoảng 2 cụm mỗi phút lời (03-captions/README.md mục "Chọn cụm nhấn là bước bắt buộc").
+    const soCum = caps.reduce((n, c) => n + (c.hl || []).filter((h) => !/^[+-]/.test(h)).length, 0);
+    const canIt = Math.max(1, Math.floor((duration || 0) / 60 * 2));
+    if (soCum < canIt)
+      bao(CHINH_THUC ? 'P0' : 'P1', 0, 'captions',
+        `phụ đề mới có ${soCum} cụm nhấn cam, cần ít nhất ${canIt} (khoảng 2 cụm mỗi phút lời)`,
+        'đọc lại cả lời, chọn cụm then chốt (con số, so sánh, kết quả, câu chốt ý) ghi vào hl của dòng phụ đề, rồi gắn hiệu ứng qua props.captionFocus');
     for (const caption of caps) {
       for (const mark of caption.hl || []) {
         if (/^[+-]/.test(mark)) continue;
