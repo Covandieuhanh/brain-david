@@ -23,6 +23,8 @@ Theo cách David diễn giải, **Mệnh là nghiệp**. Mệnh biểu thị bà
 
 **Lưu ý về phúc báo và duyên lành (theo cách David diễn giải):** quan hệ tình dục đột ngột với người khác phái sau khi uống rượu, quan hệ tình dục không có tình cảm, và thói quen tình dục riêng tư như thủ dâm cũng có thể ảnh hưởng tới phúc báo và duyên lành của bản thân. Lưu ý này thuộc phần Đạo, gắn với Vận là phước. Khi dùng trong định hướng hay nội dung hướng trainer: nói đây là quan điểm của bộ môn Từ trường số, không phán xét người nghe, không trình bày như chẩn đoán hay lời khuyên sức khoẻ (lằn ranh hướng 2 ở `career-strategy.md` mục 4.7).
 
+**Lưu gì ở phần Đạo:** chỉ lưu điều tâm linh đến từ trải nghiệm của chính David (David kể, ghi trong nhật ký, hoặc David nói thẳng cần lưu). Khái niệm tâm linh nghe hay đọc được từ nguồn khác mà David chưa trải nghiệm thì không lưu vào bộ não. Góc nhìn chung của David về Đạo và Đời: [hồ sơ thấu hiểu con người](personal-profile.md), mục Niềm tin tâm linh.
+
 ### Trở ngại, Đỉnh thành công và Nhân bản
 
 - **Số Trở ngại** biểu thị điều cần bổ sung để hoàn thiện. Công thức `Trở ngại = |Mệnh - Vận|`. Kết quả bằng 0 khi Mệnh và Vận bằng nhau.

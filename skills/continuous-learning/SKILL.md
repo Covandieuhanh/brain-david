@@ -39,6 +39,7 @@ Hệ thống tự động đã ghi sẵn tín hiệu cuối mỗi phiên Claude 
    lại thì cập nhật `david-brand-voice.md` (ví dụ nguyên văn ngắn kèm ngày).
 5. **Dọn:** skill 30 ngày không dùng thì đề xuất gộp hoặc chuyển vào `archive/` (không xoá). Ghi nhớ trùng hoặc quá dài trong `knowledge-base/memory/` thì
    gộp lại phần chữ (giữ nguyên ý David đã chốt), cập nhật `MEMORY.md`.
+5b. **Hiểu David dần dần (quen càng lâu càng biết rõ):** đọc nhật ký (`~/Documents/2-personal/notebook-bot/work-log/<YYYY-MM>.md`) và hộp thư (`inbox/<YYYY-MM>.md`) của bot Sổ nhớ trong 7 ngày qua; gom điều mới về con người David mà hồ sơ (`knowledge-base/personal-profile.md`) chưa có: thói quen, niềm tin, giá trị, cách nghĩ, trải nghiệm tâm linh của chính David. Viết mỗi điều thành một câu đề xuất ghi vào đúng mục của hồ sơ, kèm ngày và nguồn, đưa vào mục cần David duyệt của phiếu tuần; chỉ ghi vào hồ sơ sau khi David duyệt (điểm duyệt thông tin về David). Hồ sơ nằm trên GitHub công khai, nên câu đề xuất không chứa chi tiết sức khoẻ, tiền, tên người thật hay chuyện riêng của người khác; phần đó giữ trong sổ nhớ.
 6. Ghi phiếu tuần `projects/continuous-learning/<YYYY-MM-DD>.md` (không chép nguyên nội dung trò chuyện thô): điều lặp · đã sửa gì · số liệu kênh tuần · việc tuần sau.
    Sửa xong thì ghi "đã sửa gì" vào phiếu, báo `📈 Tự học tuần: …`; điều cần David duyệt (điểm duyệt thông tin về David) ghi riêng một mục.
 

@@ -23,3 +23,5 @@ description: "Nhật ký thay đổi skill continuous-learning và công cụ đ
 - **26/11/2026** · Mở rộng bảng thuật ngữ thành hệ định nghĩa dùng chung từ tư duy gốc tới chuyên môn. Bước học từ nguồn mới đối chiếu nghĩa trước khi rút bài học hoặc đề xuất thay đổi.
 
 - **26/11/2026** · David chốt mục tiêu và bốn khối tư duy. Đồng bộ thuật ngữ Tài chính, Đàm phán, R&D, Giải pháp. Bổ sung câu kiểm c40–c44 và ca thực hành về trao đổi, lập kế hoạch và việc nhỏ trong việc lớn.
+
+- **01/12/2026** · Thêm bước 5b vào Việc 1 (nhìn lại tuần): đọc nhật ký và hộp thư của bot Sổ nhớ, gom điều mới về con người David thành câu đề xuất cho hồ sơ, chỉ ghi sau khi David duyệt. Vì David nói: "có bot telegram và nhật ký được ghi hàng ngày thì cũng là những nơi mà bạn có thể dần dần tổng hợp thêm về tôi giống như kiểu quen càng lâu thì càng biết rõ về tôi".

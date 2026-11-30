@@ -82,6 +82,12 @@ Sáu hành động này biến câu trả lời ở trên thành việc làm nga
 - Chỉ hỗ trợ khi người khác mong muốn được hỗ trợ.
 - Ưu tiên kết quả, không đánh đổi đạo đức.
 
+### 07. Niềm tin tâm linh
+
+- David có niềm tin mạnh vào tâm linh, như luật nhân quả, phúc báo và duyên lành; niềm tin này là nền của phần Đạo trong bộ môn Từ trường số.
+- Góc nhìn của David: tâm linh là Đạo; Đạo và Đời là hai phần âm dương song hành của cuộc sống. Dương linh và huyền học cùng tồn tại, cùng với khí vận và các khái niệm tâm linh khác.
+- David chỉ cho lưu những điều tâm linh đến từ trải nghiệm của chính David, không lưu mọi khái niệm nghe được (luật lưu ở [dữ liệu Từ trường số](metaphysics-base-data.md#phạm-vi-đời-và-đạo)).
+
 ## Định hướng phát triển
 
 Đích đến nghề nghiệp là "David Trần – Nhà đào tạo thực hành"; đích đến cuộc sống là nuôi được gia đình và mốc tự do tài chính 50 tỷ đồng.
@@ -112,7 +118,7 @@ Hồ sơ trả lời rõ nhất câu 4 (danh tính); câu 3 (hành vi hằng ng�
 | Câu hỏi | Hồ sơ đã trả lời | Còn trống | Mức độ |
 | --- | --- | --- | --- |
 | 1. Môi trường và con người | Làm việc trong du lịch, dịch vụ, spa, sức khỏe, làm đẹp; phối hợp với chủ cơ sở, khách hàng, kỹ thuật viên; Rex (định hướng), Elin (quản trị, điều phối); gia đình có vợ và con | Đang sống ở đâu; những người gặp nhiều nhất mỗi tuần là ai, họ thuộc kiểu người nào trong hành động 2 | Một phần |
-| 2. Niềm tin và giá trị | 4 nguyên tắc (mục 06); ước mơ "làng không biên giới" trên nền niềm tin – biết ơn – biết đủ | Niềm tin về tiền, về thành công, về chính mình; điều sâu thẳm nhất mong muốn khi không ai nhìn thấy | Một phần |
+| 2. Niềm tin và giá trị | 4 nguyên tắc (mục 06); niềm tin tâm linh, nhân quả, Đạo và Đời âm dương song hành (mục 07); ước mơ "làng không biên giới" trên nền niềm tin – biết ơn – biết đủ | Niềm tin về tiền, về thành công, về chính mình; điều sâu thẳm nhất mong muốn khi không ai nhìn thấy | Một phần |
 | 3. Hành vi hằng ngày | Chỉ có tín hiệu gián tiếp: ngủ chập chờn, chưa quen lập kế hoạch và ghi chép, chi tiêu thoải mái, vai trò thực thi | Toàn bộ khung giờ một ngày thật: giờ dậy, giờ làm, giờ học, giờ cho gia đình, giờ trên điện thoại, giờ ngủ | Còn trống |
 | 4. Danh tính | Hiện tại: giao tiếp – trình bày – truyền đạt – hướng dẫn theo quy trình – thực thi nhanh. Muốn trở thành: Nhà đào tạo thực hành | Mốc thời gian, và dấu hiệu cụ thể nào cho thấy mình đã "thành" | Đã rõ |
 | 5. Năng lực và tài nguyên | Ưu điểm, thế mạnh, tài nguyên, nền tảng (mục 01–04) và điểm cần cải thiện (mục 05) | Bằng chứng: số liệu mạng lưới, doanh thu, số dự án hay khóa đào tạo thành công, kết quả marketing | Một phần |
