@@ -1,6 +1,6 @@
 ---
 name: rule-four-part-plan-approval
-description: "Việc đã có quy trình thì tự động hoàn toàn, cần đổi thì sửa quy trình, không xin duyệt (26/11/2026); việc chưa có quy trình thì trình đủ bốn phần (Mục tiêu · Kế hoạch · Quy trình · Thực thi), David duyệt rồi mới làm, làm trọn rồi viết thành quy trình; việc tự chạy hiện thành phiên trong app, không chạy ngầm (14/11/2026)"
+description: "Việc đã có quy trình thì tự động hoàn toàn, cần đổi thì sửa quy trình, không xin duyệt (26/11/2026); việc chưa có quy trình thì trình đủ bốn phần (Mục tiêu · Kế hoạch · Quy trình · Thực thi), David duyệt rồi mới làm, làm trọn; lần thứ hai cùng loại mà phiếu chấm đạt thì tự thành quy trình; việc tự chạy hiện thành phiên trong app, không chạy ngầm (14/11/2026)"
 metadata:
   type: feedback
 ---
@@ -13,6 +13,6 @@ metadata:
 
 **Why (26/11/2026):** trong một tuần David nhắc khoảng 7 lần "tự động, không cần hỏi lại"; sau vòng tuần, David chốt: "quy trình nâng cấp và tất cả mọi thứ tôi làm ra quy trình là để tự động hoàn thành và nếu cần thì chỉ có sửa quy trình chứ không phải cứ phải duyệt, khi đã có quy trình rồi thì cần phải tự động hoàn toàn. gốc có rồi thì quy trình là thứ giúp tối ưu mọi lúc mà".
 
-**How to apply:** có quy trình thì tự động hoàn toàn; chưa có quy trình thì trình bốn phần trước, duyệt rồi không dừng giữa chừng, xong viết thành quy trình. Luôn giữ điểm duyệt gửi tin, tài khoản và xoá (gửi tin, tài khoản, xoá ngoài quy trình dọn), điểm duyệt thông tin về David (thông tin về David). Từ 26/11/2026: Claude không đăng bài, David tự đăng; các tầng tự cập nhật dần từ ngoài vào lõi theo luật thăng cấp, không chờ David chốt. Phiên Telegram gửi bốn phần qua `report.sh "#N ❓ Chờ anh duyệt bốn phần: …"`. Liên quan [[rule-telegram-autorun-sessions]], [[rule-suggestions-for-david-to-choose]], [[rule-results-over-speed]].
+**How to apply:** có quy trình thì tự động hoàn toàn; chưa có quy trình thì trình bốn phần trước, duyệt rồi không dừng giữa chừng; lần đầu ghi nháp cách làm vào sổ việc phát sinh, lần thứ hai cùng loại mà phiếu chấm đạt thì tự viết thành quy trình. Luôn giữ điểm duyệt gửi tin, tài khoản và xoá (gửi tin, tài khoản, xoá ngoài quy trình dọn), điểm duyệt thông tin về David (thông tin về David). Từ 26/11/2026: Claude không đăng bài, David tự đăng; các tầng tự cập nhật dần từ ngoài vào lõi theo luật thăng cấp, không chờ David chốt. Phiên Telegram gửi bốn phần qua `report.sh "#N ❓ Chờ anh duyệt bốn phần: …"`. Liên quan [[rule-telegram-autorun-sessions]], [[rule-suggestions-for-david-to-choose]], [[rule-results-over-speed]].
 
 Gốc: khối 2 (Hành động) của root-thinking.md — Mục tiêu, Kế hoạch, Quy trình, Thực thi chính là vòng hành động gốc; duyệt trước thì sai được sửa trên giấy, không phải sửa trên kết quả.

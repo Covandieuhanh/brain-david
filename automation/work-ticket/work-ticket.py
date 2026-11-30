@@ -130,11 +130,29 @@ def phu_thuoc(la):
     return out
 
 
+def dat_lan_dau(P, ph):
+    """Mốc phiếu đạt lần đầu trong đúng lần mở phiếu hiện tại; None nếu lần mở này chưa đạt."""
+    qua = P / 'checks/ticket-passed.json'
+    if not qua.exists():
+        return None
+    try:
+        d = json.loads(qua.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    if 'mo_luc' in d:
+        return d.get('dat_lan_dau', d.get('luc')) if d['mo_luc'] == ph.get('mo_luc') else None
+    luc = d.get('luc', 0)   # dấu đạt cũ chưa ghi lần mở: chỉ nhận khi đạt sau lần mở hiện tại
+    return luc if luc >= ph.get('mo_luc', 0) else None
+
+
 def danh_gia(P, ph, la, chay_lenh=False):
     """Trạng thái từng bước: 'dat' · 'bo' · 'chua' · 'expired: lý do'."""
     pt, tt = phu_thuoc(la), {}
+    qua_luc = dat_lan_dau(P, ph)
     for b in la['buoc']:
         g = ph['buoc'].get(b['id'])
+        if not g and b.get('ap_dung_tu') and qua_luc is not None and qua_luc < b['ap_dung_tu']:
+            tt[b['id']] = 'bo'; continue  # bước thêm sau khi phiếu đã đạt: không đòi phiếu cũ làm lại
         if not g:
             tt[b['id']] = 'chua'; continue
         if g['trang_thai'] == 'bo':
@@ -250,6 +268,10 @@ def lenh_xong(P, bid, mat, ghi):
     b = next((x for x in la['buoc'] if x['id'] == bid), None) or thoat(
         f'⛔ quy trình {ph["la"]} không có bước "{bid}". Các bước: ' + ', '.join(x['id'] for x in la['buoc']), 2)
     tt = danh_gia(P, ph, la)
+    if bid not in ph['buoc']:
+        for x in la['buoc'][:[y['id'] for y in la['buoc']].index(bid)]:
+            if x.get('chan_buoc_moi') and tt[x['id']] not in ('dat', 'bo'):
+                thoat(f'⛔ chưa làm được "{bid}": phải xong bước "{x["id"]}" trước khi làm bước mới phía sau. Làm theo:\n' + huong_dan(x, P, la))
     for d in phu_thuoc(la)[bid]:
         if tt[d] not in ('dat', 'bo'):
             thoat(f'⛔ chưa làm được "{bid}": bước nền "{d}" {tt[d]}. Làm theo thứ tự:\n' +
@@ -309,7 +331,9 @@ def lenh_kiem(P):
             thoat(f'⛔ phiếu đủ bước nhưng không thấy đầu ra "{mau}"')
         for f in hop:
             dau_ra[os.path.relpath(f, P)] = sha_day_du(f)
-    ban = {'la': la['la'], 'P': str(P), 'luc': time.time(), 'commit': commit(), 'dau_ra': dau_ra}
+    bay_gio = time.time(); truoc = dat_lan_dau(P, ph)
+    ban = {'la': la['la'], 'P': str(P), 'luc': bay_gio, 'mo_luc': ph.get('mo_luc'), 'dat_lan_dau': truoc if truoc is not None else bay_gio,
+           'commit': commit(), 'dau_ra': dau_ra}
     (P / 'checks/ticket-passed.json').write_text(json.dumps(ban, ensure_ascii=False, indent=1), encoding='utf-8')
     try:
         SO.mkdir(parents=True, exist_ok=True)

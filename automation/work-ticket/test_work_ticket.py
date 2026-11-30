@@ -149,6 +149,62 @@ class PhieuViec(unittest.TestCase):
             self.assertTrue(any('check-three-categories.py' in k for k in b.get('kiem', [])), f'{ten}:{bid} thiếu kiểm phiếu chấm')
             self.assertTrue(b.get('kiem_lai'), f'{ten}:{bid} phải kiểm lại cả phiếu cũ')
 
+    def test_phan_vai(self):
+        kiem = HERE / 'check-role-assignment.py'
+        chay = lambda ghi: subprocess.run([sys.executable, '-I', str(kiem), ghi], capture_output=True, text=True).returncode
+        self.assertEqual(chay('Dựng video: tự làm vì skill dựng có sẵn · Đọc thử tiêu đề: giao ChatGPT vì cần người xem lạ độc lập'), 0)
+        self.assertEqual(chay('Soát mã cảnh: giao cho Codex vì cảnh chuyển động phức tạp'), 0)
+        self.assertEqual(chay('Dựng: tự làm'), 1)                                   # thiếu lý do
+        self.assertEqual(chay('Ảnh bìa: giao Midjourney vì đẹp hơn nhiều'), 1)      # AI không có trong đội
+        self.assertEqual(chay('làm hết'), 1)                                        # không ghi ai làm
+        self.assertEqual(chay('Dựng: tự làm vì … …'), 1)                             # lý do rỗng
+        self.assertEqual(chay('tự làm vì abcdef ghi gì'), 1)                         # thiếu tên phần việc
+        self.assertEqual(chay('Dựng: tự làm vì lý do lý do'), 1)                     # lý do giữ chỗ
+        self.assertEqual(chay('Dựng video: Claude tự làm vì skill dựng có sẵn'), 0)
+        for ten in ['ROOT', 'B1', 'B6', 'B7', 'B8']:
+            d = json.loads((HERE / 'leaves' / f'{ten}.json').read_text(encoding='utf-8'))
+            ids = [x['id'] for x in d['buoc']]
+            self.assertEqual(ids[1], 'assign-roles', f'{ten}: bước Phân vai phải nằm ngay sau bước đầu')
+            b = d['buoc'][1]
+            self.assertTrue(any('check-role-assignment.py' in k for k in b.get('kiem', [])), f'{ten}: thiếu bộ kiểm phân vai')
+            self.assertTrue(b.get('ap_dung_tu') and b.get('kiem_lai') and b.get('chan_buoc_moi'))
+            self.assertEqual(d['buoc'][2].get('can'), [ids[0]], f'{ten}: bước sau Phân vai phải dựa vào bước đầu để phiếu đang mở không hết hiệu lực')
+
+    def test_chen_buoc_moi_khong_pha_phieu(self):
+        self.pv('open', 'THU', self.P)
+        self.viet('a.txt'); self.pv('done', self.P, 'a')
+        self.viet('b.txt'); self.pv('done', self.P, 'b')
+        self.viet('ra.mp4', 'video'); self.pv('done', self.P, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
+        self.assertEqual(self.pv('check', self.P).returncode, 0)
+        import time
+        moi = {"id": "m", "ten": "bước mới", "ghi": "ghi", "ap_dung_tu": time.time() + 5}
+        la = {**LA, "buoc": [LA['buoc'][0], moi, {**LA['buoc'][1], "can": ["a"]}, *LA['buoc'][2:]]}
+        (Path(self.t.name) / 'leaves/THU.json').write_text(json.dumps(la), encoding='utf-8')
+        self.assertEqual(self.pv('check', self.P).returncode, 0)                    # phiếu đã đạt trước mốc: không đòi làm lại
+        (self.P / 'checks/ticket-passed.json').unlink()
+        r = self.pv('check', self.P); self.assertEqual(r.returncode, 1)              # phiếu đang dở: phải làm bước mới
+        self.assertNotIn('expired', (self.P / 'checks/work-ticket.md').read_text(encoding='utf-8'))  # bước cũ không hết hiệu lực
+        self.assertEqual(self.pv('done', self.P, 'm', '--note', 'đã ghi phân vai đủ').returncode, 0)
+        self.assertEqual(self.pv('check', self.P).returncode, 0)
+        lan_dau = json.loads((self.P / 'checks/ticket-passed.json').read_text())['dat_lan_dau']
+        self.assertEqual(self.pv('check', self.P).returncode, 0)                     # kiểm lại không đổi mốc đạt lần đầu
+        self.assertEqual(json.loads((self.P / 'checks/ticket-passed.json').read_text())['dat_lan_dau'], lan_dau)
+
+    def test_phieu_mo_lai_khong_dung_dau_dat_cu_va_buoc_chan(self):
+        import time
+        self.pv('open', 'THU', self.P)
+        self.viet('a.txt'); self.pv('done', self.P, 'a')
+        self.viet('b.txt'); self.pv('done', self.P, 'b')
+        self.viet('ra.mp4', 'video'); self.pv('done', self.P, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
+        self.assertEqual(self.pv('check', self.P).returncode, 0)
+        moi = {"id": "m", "ten": "bước mới", "ghi": "ghi", "ap_dung_tu": time.time() + 5, "chan_buoc_moi": True}
+        la = {**LA, "buoc": [LA['buoc'][0], moi, {**LA['buoc'][1], "can": ["a"]}, *LA['buoc'][2:]]}
+        (Path(self.t.name) / 'leaves/THU.json').write_text(json.dumps(la), encoding='utf-8')
+        self.pv('open', 'THU', self.P, '--fresh')
+        self.pv('done', self.P, 'a')
+        self.assertEqual(self.pv('done', self.P, 'b').returncode, 1)                 # bước chặn: chưa phân vai thì không làm bước mới
+        self.assertEqual(self.pv('check', self.P).returncode, 1)                     # dấu đạt của lần mở trước không miễn trừ
+
     def test_ghi_chu_khong_chay_lenh(self):
         la = {**LA, "buoc": [{"id": "a", "ten": "giao", "ghi": "báo cáo", "kiem": ['test "{GHI}" = "a \\$HOME \\`id\\`"']}]}
         (Path(self.t.name) / 'leaves/THU.json').write_text(json.dumps(la), encoding='utf-8')

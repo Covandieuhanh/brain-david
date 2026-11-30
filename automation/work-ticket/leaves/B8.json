@@ -18,12 +18,29 @@
    "ghi": "mục tiêu một dòng · nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · yêu cầu riêng của David"
   },
   {
+   "id": "assign-roles",
+   "ten": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "doc": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "ghi": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "kiem": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{GHI}\""
+   ],
+   "kiem_lai": true,
+   "ap_dung_tu": 1796027720,
+   "chan_buoc_moi": true
+  },
+  {
    "id": "create-project",
    "ten": "Tạo dự án highlight, bản đồ cả video",
    "lenh": "zsh {SKILL}/scripts/create-highlights.sh <video dài | dự án gốc> <tên-ngắn>",
    "bang_chung": [
     "type.txt",
     "checks/source/*.srt"
+   ],
+   "can": [
+    "receive-request"
    ]
   },
   {

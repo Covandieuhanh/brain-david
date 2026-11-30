@@ -21,7 +21,7 @@ Khi tiếp nhận và làm rõ thông tin, trao đổi tự nhiên. Khi nhận n
 | 4 | **Làm đúng từng bước của quy trình theo thứ tự**, liên tục không ngắt quãng, không thêm, không bớt, không đổi bước; chỉ dừng ở điểm duyệt gửi tin, tài khoản và xoá, điểm duyệt thông tin về David, điểm xác nhận hai lần khi yêu cầu khác quy trình hoặc chỗ quy trình ghi David cần xem. Gặp vấn đề: ở cách làm thì xử lý ngay; quy trình sai hay thiếu thì sửa quy trình rồi làm tiếp (mục 1); giả định của kế hoạch sai ở việc chưa có quy trình thì trình lại kế hoạch (`root-thinking.md` khối 2) | tệp quy trình của việc · `working-standards.md` mục 3 |
 | 5 | **Tự rà soát** theo "Xong khi" của quy trình, `work-ticket.py check` phải đạt, gồm câu "một phiên mới chỉ đọc GitHub có làm ra đúng kết quả này không?" | `working-standards.md` mục 4 |
 | 6 | **Giao kết quả kèm báo cáo ngắn:** đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm Tài chính, Thị trường, Con người theo một trong hai cách chấm (xử lý vấn đề hoặc nội dung) ở [business-model.md](knowledge-base/business-model.md) mục 5b · đã sửa quy trình chỗ nào · 2–3 dòng so với hình mẫu (giống ở đâu, khác ở đâu, nên chỉnh gì) | quy trình giao kết quả cho David (mã A6) · `working-standards.md` mục 4 |
-| 7 | **Ghi lại, đẩy GitHub:** góp ý thì sửa đúng một chỗ và ghi nhật ký, việc mới thì viết thành quy trình (mục 2), `bash automation/sync.sh --push` | `working-standards.md` mục 4 · `AGENTS.md` luật một GitHub công khai giữ toàn bộ bộ não |
+| 7 | **Ghi lại, đẩy GitHub:** góp ý thì sửa đúng một chỗ và ghi nhật ký, việc chưa có quy trình thì ghi nháp hoặc tự thành quy trình (mục 2), cách phối hợp đội AI tốt thì ghi vào bảng phân vai, `bash automation/sync.sh --push` | `working-standards.md` mục 4 · `AGENTS.md` luật một GitHub công khai giữ toàn bộ bộ não |
 
 ## 1. Điểm duyệt, chế độ tự chạy, không lệch quy trình
 
@@ -52,9 +52,9 @@ không làm khác quy trình mà không sửa quy trình.
 
 ## 2. Việc chưa có quy trình trong cây
 
-Claude làm theo gốc với khung quy trình dưới đây (điểm duyệt kế hoạch bốn phần áp dụng vì việc chưa có quy trình); xong việc, **trước khi báo xong**, viết cách vừa làm thành một quy trình (file quy trình đặt đúng
-nhánh, script đã dùng để ra kết quả đưa vào repo) và thêm một dòng vào mục 3 — cách viết thành skill: `skills/continuous-learning/SKILL.md` Việc 3.
-Lần sau việc đó đã có quy trình, phiên nào cũng làm giống nhau.
+Claude làm theo gốc với khung quy trình dưới đây (điểm duyệt kế hoạch bốn phần áp dụng vì việc chưa có quy trình); script đã dùng để ra kết quả đưa vào repo ngay (luật một GitHub công khai giữ toàn bộ bộ não).
+**Việc chưa có quy trình: lần làm đầu tiên, AI ghi nháp cách làm vào [sổ việc phát sinh](projects/new-task-log.md). Cùng loại việc làm tới lần thứ hai mà phiếu chấm đạt, AI tự viết cách làm thành quy trình, thêm vào cây quy trình và báo David trong kết quả. Cách phối hợp giữa các AI ra kết quả tốt thì AI tự ghi vào bảng phân vai của đội AI.** File quy trình đặt đúng nhánh và thêm một dòng vào mục 3 — cách viết thành skill: `skills/continuous-learning/SKILL.md` Việc 3.
+Từ đó việc đã có quy trình, phiên nào cũng làm giống nhau.
 
 **Khung một quy trình** (mọi file quy trình có đủ): **Khi nào dùng** · **Đầu vào** · **Các bước** (lệnh, script có trong repo, không
 ghi cố định công cụ chỉ một thiết bị có) · **Điểm duyệt** (điểm duyệt gửi tin, tài khoản và xoá / điểm duyệt thông tin về David ở bước nào, chỗ David cần xem nếu có, hoặc "không có"; quy trình đã có thì không có điểm duyệt kế hoạch bốn phần) · **Xong khi** (đo được) · **Kiểm gì** ·
@@ -108,7 +108,7 @@ ghi cố định công cụ chỉ một thiết bị có) · **Điểm duyệt**
 | C2 | điều khiển trình duyệt, thử trang web | [browser-control](skills/browser-control/SKILL.md) | điểm duyệt gửi tin, tài khoản và xoá trước khi gửi biểu mẫu, xoá, nhập dữ liệu cá nhân; không đăng bài | theo mục "Xong khi" của skill |
 
 ### D. Hướng tài chính
-Nhánh này chưa có việc nào. Việc đầu tiên của hướng tài chính chưa có quy trình riêng, nên AI làm theo quy trình gốc (mục 2), trình David kế hoạch bốn phần chờ duyệt, làm xong thì viết cách làm thành quy trình mới của hướng tài chính để lần sau tự chạy.
+Nhánh này chưa có việc nào. Việc đầu tiên của hướng tài chính chưa có quy trình riêng, nên AI làm theo quy trình gốc (mục 2), trình David kế hoạch bốn phần chờ duyệt, lần đầu ghi nháp cách làm vào sổ việc phát sinh; lần thứ hai cùng loại mà phiếu chấm đạt thì AI tự viết thành quy trình của hướng tài chính.
 
 ### E. Chạy trên Mac chính (bot Telegram, lịch tự chạy)
 Các quy trình dưới chỉ chạy trên Mac chính (có bot và lịch); thiết bị khác có đủ tệp trong repo nhưng không chạy.

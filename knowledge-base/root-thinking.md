@@ -90,7 +90,7 @@ thi lại. Người làm không hạ mục tiêu để coi như đạt. Nguồn 
 - **Chẩn đoán trước khi đổi** (Dalio; Toyota): hỏi "vì sao" cho tới khi tìm ra nguyên nhân gốc sửa được; dựa vào ba phạm trù để biết hỏi theo hướng nào.
   **Kiểm tra tại hiện trường**: xem chính sản phẩm, chính khung hình, chính lời khách hàng, không đoán từ báo cáo.
 - **Khi bế tắc thì giải bài toán nhỏ hơn hoặc bài toán tương tự đã giải** (Pólya): việc này chính là tra [hình mẫu](role-models/README.md).
-- **Nhìn lại sau kết quả** (Pólya, Deming): khi đã có kết quả thì rút ra cách làm dùng lại được — quy trình gốc bước 7 viết thành quy trình.
+- **Nhìn lại sau kết quả** (Pólya, Deming): khi đã có kết quả thì rút ra cách làm dùng lại được — quy trình gốc bước 7 ghi nháp vào sổ việc phát sinh, lặp lần thứ hai mà đạt thì thành quy trình.
 - **Vấn đề lặp lại sau khi đã sửa** nghĩa là người làm đang sửa ở đòn bẩy yếu (Meadows) hoặc cách nhìn sai (Boyd): xét ở tầng cao hơn, xem lại giả định, mục
   tiêu của hệ thống, hay cách mình đang nhìn vấn đề.
 - **Đổi mục tiêu là quyết định riêng của David**, không phải lối thoát khi gặp vướng mắc: AI trình David, chờ vài ngày (`david.md` mục 2).
@@ -166,7 +166,7 @@ Quy trình gốc 7 bước ([process-tree.md](../process-tree.md) mục 0) đã 
 | 3. Trình kế hoạch hoặc qua điểm duyệt kế hoạch bốn phần | Dùng khối Hành động khi David yêu cầu bản kế hoạch hoặc quy trình yêu cầu điểm duyệt kế hoạch bốn phần. R&D giúp kiểm phương án và giả định. |
 | 4. Làm từng bước | khối 2 (Hành động): khi phát sinh vấn đề thì dùng phép thử hai loại vấn đề |
 | 5–6. Tự rà soát, bàn giao kèm so sánh với hình mẫu | khối 4 (Nghiên cứu và phát triển) câu 5, khối 2 (Hành động) "nhìn lại" |
-| 7. Ghi lại, push lên GitHub | khối 3 (Học và thay đổi): thay đổi — sửa đúng nguồn, câu kiểm, viết thành quy trình |
+| 7. Ghi lại, push lên GitHub | khối 3 (Học và thay đổi): thay đổi — sửa đúng nguồn, câu kiểm, việc lặp lần thứ hai mà đạt thì thành quy trình |
 
 ## 6. Điểm nối để phát triển trên gốc
 

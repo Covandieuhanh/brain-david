@@ -6,7 +6,7 @@ metadata:
 ---
 
 Mọi việc đều đi theo **cây quy trình** `process-tree.md`: quy trình gốc 7 bước cho mọi việc, rồi nhánh, rồi quy trình cụ thể (câu David thường nói, file quy
-trình, xong khi). Việc chưa có quy trình thì Claude làm theo quy trình gốc, làm xong thì viết thành quy trình trước khi báo xong. Mọi luật, cách làm, script vừa dùng để tạo ra kết quả
+trình, xong khi). Việc chưa có quy trình thì Claude làm theo quy trình gốc, lần đầu ghi nháp cách làm vào sổ việc phát sinh, lần thứ hai cùng loại mà phiếu chấm đạt thì tự viết thành quy trình và báo David. Mọi luật, cách làm, script vừa dùng để tạo ra kết quả
 phải nằm trong GitHub (không chỉ ở thư mục tạm, bộ nhớ riêng của AI, lịch sử chat); script không ghi cố định công cụ mà chỉ một thiết bị có.
 
 **Why:** 22/11/2026 — David: *"luôn luôn ở các phiên mới hoặc ai mới hay thiết bị mới hoàn toàn khi đọc được github là có thể làm ra ngay

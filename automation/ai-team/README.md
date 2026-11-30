@@ -1,5 +1,5 @@
 ---
-description: "Quy trình đội AI (mã A14): dùng ba gói Claude Max, ChatGPT Plus có Codex, Google AI Plus có Gemini và NotebookLM như một đội; Claude Code là đầu mối giao việc, kiểm và tổng hợp; giao Codex soát chỉ đọc qua codex-review.sh, giao Gemini CLI nghiên cứu chỉ đọc qua gemini-research.sh, ChatGPT, Gemini, NotebookLM trên web qua Claude in Chrome; bàn giao khi đổi tài khoản Claude."
+description: "Quy trình đội AI (mã A14): dùng ba gói Claude Max, ChatGPT Plus có Codex, Google AI Plus có Gemini và NotebookLM như một đội; Claude Code là tổng điều phối, tự phân vai mọi việc qua bước Phân vai của phiếu việc, giao, kiểm và tổng hợp; giao Codex soát chỉ đọc qua codex-review.sh, giao Gemini CLI nghiên cứu chỉ đọc qua gemini-research.sh, ChatGPT, Gemini, NotebookLM trên web qua Claude in Chrome; bàn giao khi đổi tài khoản Claude."
 ---
 
 # Đội AI: một đầu mối, nhiều gói (quy trình đội AI, mã A14)
@@ -8,6 +8,7 @@ David duyệt ngày 29/11/2026 ("Duyệt" cho kế hoạch dùng ba gói AI như
 
 ## Khi nào dùng
 
+- **Mọi việc có phiếu việc:** bước Phân vai (`assign-roles`) nằm ngay sau bước đặt mục tiêu của quy trình gốc và của mọi quy trình video; Claude tự phân vai theo mục "Phân vai tự động", David không cần nhắc.
 - Một việc cần năng lực mà gói khác làm tốt hơn hoặc cần một lượt kiểm độc lập.
 - David nói "giao Codex soát", "nhờ Gemini tìm", "đối chiếu bằng NotebookLM", "dùng đội AI", "tối ưu các gói AI".
 - Đổi tài khoản Claude, ChatGPT hoặc Google trên Mac chính.
@@ -18,7 +19,28 @@ David duyệt ngày 29/11/2026 ("Duyệt" cho kế hoạch dùng ba gói AI như
 - Gói đang có: Claude Max (Claude Code, app Claude), ChatGPT Plus (app ChatGPT có Codex, ChatGPT trên Chrome), Google AI Plus (Gemini CLI trong Terminal; Gemini, NotebookLM và Drive trên Chrome).
 - Cài trên Mac chính: Codex đi kèm app ChatGPT; Gemini CLI cài bằng `npm install -g @google/gemini-cli` (gói chính chủ Google); tiện ích Claude in Chrome nối với Chrome đã đăng nhập ChatGPT, Gemini, NotebookLM.
 
-## Phân vai
+## Phân vai tự động
+
+Claude là **tổng điều phối**: tự quyết định phân vai, ghi lý do vào phiếu việc, giao, kiểm và tổng hợp. Mục tiêu của phân vai là kết quả tốt nhất cho việc đó, không phải dùng cho đủ các AI. Việc chưa có quy trình ghi nháp cách làm vào [sổ việc phát sinh](../../projects/new-task-log.md).
+
+1. **Dùng cái bộ não đã có trước:** quy trình, skill, script, hình mẫu có sẵn thì Claude tự làm theo.
+2. **Giao khi bộ não thiếu hoặc AI khác làm tốt hơn:** chọn công cụ theo bảng vai trò bên dưới và các cách phối hợp đã ghi ở mục "Cách phối hợp đã ra kết quả tốt".
+3. **Ghi vào phiếu:** bước `assign-roles`, mỗi phần việc một đoạn, ngăn bằng dấu "·": `<phần việc>: tự làm vì <lý do>` hoặc `<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>`. Bộ kiểm `automation/work-ticket/check-role-assignment.py` chặn ghi chú thiếu lý do hoặc thiếu tên AI hợp lệ.
+4. **Tài khoản AI dùng bình thường.** Khi dùng gặp vấn đề (chưa đăng nhập, hết hạn mức, lỗi, công cụ không chạy): Claude tự làm tiếp phần đó, không dừng việc, rồi báo David trong kết quả để David cập nhật lại "nhân viên AI" đó (đăng nhập, đổi gói, cài lại). Đăng nhập và đổi gói vẫn do David tự làm.
+5. **Ghi lại khi phối hợp ra kết quả tốt:** phiếu chấm đạt và phần giao cho AI khác góp vào kết quả thì Claude tự thêm một dòng vào mục "Cách phối hợp đã ra kết quả tốt", không cần hỏi.
+
+### Vai trong việc làm video
+
+Quy trình video đã có skill đủ bước, nên Claude tự dựng. Chỉ giao những phần sau:
+
+| Phần việc | Giao cho | Khi nào |
+|---|---|---|
+| Nghiên cứu video hình mẫu | Gemini (Chrome) | Kho hình mẫu (`knowledge-base/role-models/2-video-content.md`) chưa đủ cho loại video đang làm |
+| Đọc thử tiêu đề, mô tả và kế hoạch cảnh như "người xem lạ" | ChatGPT (Chrome) | Một lượt cho mỗi video trước khi xuất bản cuối: lượt kiểm độc lập cho phạm trù Thị trường |
+| Tạo ảnh minh hoạ hoặc ảnh bìa | ChatGPT hoặc Gemini (Chrome) | Chỉ khi kho ảnh của kênh không có ảnh hợp |
+| Soát mã cảnh | Codex (`codex-review.sh`) | Chỉ khi cảnh đồ hoạ chuyển động phức tạp |
+
+### Bảng vai trò của từng công cụ
 
 | Công cụ | Gọi khi | Cách gọi |
 |---|---|---|
@@ -32,9 +54,18 @@ David duyệt ngày 29/11/2026 ("Duyệt" cho kế hoạch dùng ba gói AI như
 
 Việc đơn giản chỉ cần một công cụ: Claude tự làm, không giao cho có.
 
+### Cách phối hợp đã ra kết quả tốt
+
+Mỗi dòng là một cách phối hợp có phiếu chấm đạt; lần sau gặp loại việc giống vậy thì Claude dùng lại.
+
+| Loại việc | Cách phối hợp | Phiếu việc chứng minh |
+|---|---|---|
+| Tổng hợp nỗi đau khách hàng từ nhiều nguồn | Gemini tìm số liệu thị trường kèm nguồn · ChatGPT đóng vai khách hàng để nói nỗi đau · Claude tổng hợp, đối chiếu tài liệu sản phẩm · Codex soát bản tổng hợp, chỉ ra nhận định thiếu căn cứ | `veltrix-customer-pain-points` (30/11/2026) |
+| Sửa luật và bộ kiểm của bộ não | Claude sửa và viết bài kiểm · Codex soát chỉ đọc, tìm trường hợp bộ kiểm cho lọt | `output-evaluation-three-categories` (30/11/2026) |
+
 ## Các bước
 
-1. **Chọn công cụ theo phần khó nhất của việc** (bảng phân vai). Claude đủ năng lực thì tự làm.
+1. **Chọn công cụ theo phần khó nhất của việc** (mục "Phân vai tự động"), ghi vào bước Phân vai của phiếu. Claude đủ năng lực thì tự làm.
 2. **Giao một phần việc rõ:** mục tiêu, dữ liệu được dùng, phạm vi thao tác, đầu ra cần trả, tiêu chí đạt. Với Codex: chép [mẫu yêu cầu soát](review-request-template.md) vào thư mục phiếu việc, điền, rồi chạy:
    `bash automation/ai-team/codex-review.sh <thư mục cần soát> <tệp yêu cầu> <thư mục kết quả>`
    Script tự tìm Codex (đường dẫn lệnh, hoặc đi kèm app ChatGPT trên macOS), dùng phiên đăng nhập sẵn có, chạy `codex exec --sandbox read-only`, ghi thời gian, token và trạng thái vào `codex-runs.tsv`.
@@ -43,7 +74,7 @@ Việc đơn giản chỉ cần một công cụ: Claude tự làm, không giao 
    `bash automation/ai-team/gemini-research.sh <thư mục làm việc> <tệp yêu cầu> <thư mục kết quả>`
    Script dùng phiên đăng nhập Google đã lưu, chạy `gemini --approval-mode plan -o json`, ghi `gemini-answer.md` và dòng vào `gemini-runs.tsv`.
    Với ChatGPT, Gemini, NotebookLM trên web: mỗi lượt một thẻ Chrome riêng, chỉ gõ yêu cầu và đọc kết quả; với Gemini bật "Cuộc trò chuyện tạm thời" để lượt thử không vào lịch sử; không đổi cài đặt tài khoản, không xoá cuộc trò chuyện hay sổ nguồn có sẵn, đóng thẻ khi xong.
-4. **Trạng thái gián đoạn** (mã thoát của hai script): không tìm thấy công cụ (3) · chưa đăng nhập (4, David tự đăng nhập) · hết hạn mức (5, Claude tự làm tiếp) · quá giờ (6, chia nhỏ yêu cầu) · lỗi khác (7, đọc `codex-log.txt` hoặc `gemini-log.txt`) · Google không cho tài khoản dùng Gemini CLI (8, chỉ `gemini-research.sh`; chuyển sang Gemini trên Chrome). Phần đã làm giữ nguyên.
+4. **Trạng thái gián đoạn** (mã thoát của hai script): không tìm thấy công cụ (3) · chưa đăng nhập (4, David tự đăng nhập) · hết hạn mức (5) · quá giờ (6, chia nhỏ yêu cầu) · lỗi khác (7, đọc `codex-log.txt` hoặc `gemini-log.txt`) · Google không cho tài khoản dùng Gemini CLI (8, chỉ `gemini-research.sh`; chuyển sang Gemini trên Chrome). Mọi trạng thái gián đoạn: Claude tự làm tiếp phần đó rồi báo David trong kết quả (mục "Phân vai tự động" ý 4). Phần đã làm giữ nguyên.
 5. **Ghi số đo** vào [nhật ký thử đội AI](../../projects/ai-team/trial-log.md) khi thử cách vận hành mới: phát hiện có bằng chứng, thời gian, số lần David can thiệp, token hoặc hạn mức hiển thị.
 
 ## Đổi tài khoản Claude
@@ -58,6 +89,7 @@ Nguồn duy nhất của các bước: [setup-guide.md](../../setup-guide.md), m
 
 ## Xong khi
 
+- Bước Phân vai của phiếu việc đạt bộ kiểm `check-role-assignment.py`.
 - Script của công cụ đã giao trả trạng thái "đạt" (`codex-answer.md` hoặc `gemini-answer.md`), hoặc lượt trên Chrome có kết quả chép về thư mục phiếu việc.
 - Claude đã kiểm từng phát hiện và ghi giữ hay bỏ kèm lý do.
 - Lượt thử cách vận hành mới có một dòng trong `projects/ai-team/trial-log.md`.

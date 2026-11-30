@@ -1,0 +1,27 @@
+---
+description: "Sổ việc phát sinh: mỗi loại việc chưa có quy trình một dòng (lần làm, ngày, phiếu chấm, nơi ghi nháp cách làm); cùng loại việc tới lần thứ hai mà phiếu chấm đạt thì AI tự viết thành quy trình và thêm vào cây quy trình."
+---
+
+# Sổ việc phát sinh
+
+Luật nằm ở [cây quy trình](../process-tree.md) mục 2: việc chưa có quy trình thì lần làm đầu tiên AI ghi nháp cách làm vào sổ này. Cùng loại việc làm tới lần thứ hai mà phiếu chấm đạt (`knowledge-base/business-model.md` mục 5b), AI tự viết cách làm thành quy trình, thêm vào cây quy trình, chuyển dòng xuống mục "Đã thành quy trình" và báo David trong kết quả.
+
+Cách ghi một dòng:
+- **Loại việc:** tên chung của việc, đủ để nhận ra lần sau là cùng loại (ví dụ "tổng hợp nỗi đau khách hàng từ nhiều nguồn").
+- **Lần:** số lần đã làm loại việc này.
+- **Ngày:** ngày của từng lần.
+- **Phiếu chấm:** Đạt hoặc Chưa đạt ở lần mới nhất, kèm thư mục phiếu việc.
+- **Nháp cách làm:** các bước đã làm, công cụ và AI đã dùng; hoặc đường dẫn tới tệp nháp trong repo.
+
+Không ghi dữ liệu khách hàng, số điện thoại hay lời nhắn thô: sổ này nằm trong repo công khai.
+
+## Đang theo dõi
+
+| Loại việc | Lần | Ngày | Phiếu chấm | Nháp cách làm |
+|---|---|---|---|---|
+| Tổng hợp nỗi đau khách hàng từ nhiều nguồn và nhiều AI | 1 | 30/11/2026 | Đạt, phiếu `veltrix-customer-pain-points` | Gemini nghiên cứu số liệu, ChatGPT đóng vai khách hàng, Codex soát bản tổng hợp, Claude tổng hợp và đối chiếu catalog; kết quả ghi ở bộ não Veltrix |
+
+## Đã thành quy trình
+
+| Loại việc | Quy trình mới | Ngày |
+|---|---|---|

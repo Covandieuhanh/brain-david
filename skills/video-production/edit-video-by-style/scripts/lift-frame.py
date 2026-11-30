@@ -174,11 +174,14 @@ def ke_hoach(base, dur):
     """Kế hoạch khung theo cảnh: mỗi đoạn giữa hai điểm đổi cảnh một mức, chủ thể, số mẫu, lý do. Ghi đè tay ở
     checks/faces/framing-override.json: [{"tu": 9.6, "den": 27.5, "muc": 0, "chu_the": "screen", "ly_do": "demo điện thoại"}]."""
     fr = detect(base, P / 'checks/faces/lift_faces.json')
-    moc = [0.0] + diem_cat_canh(base, dur) + [dur]
     gd = []
     gdf = P / 'checks/faces/framing-override.json'
     if gdf.exists():
         gd = json.loads(gdf.read_text(encoding='utf-8'))
+    # mốc của ghi đè cũng là điểm đổi cảnh: máy lia chậm sang màn hình demo không tạo điểm cắt cảnh nên bộ dò bỏ sót
+    moc_gd = {round(float(g[k]), 2) for g in gd for k in ('tu', 'den') if 0.5 < float(g[k]) < dur - 0.5}
+    moc = sorted({0.0, round(dur, 2)} | set(diem_cat_canh(base, dur)) | moc_gd)
+    moc = [t for i, t in enumerate(moc) if i == 0 or t - moc[i - 1] >= 0.3 or t in moc_gd]
     doan = []
     for t0, t1 in zip(moc, moc[1:]):
         sub = fr[int(t0 * 2):max(int(t0 * 2) + 1, int(t1 * 2))]
