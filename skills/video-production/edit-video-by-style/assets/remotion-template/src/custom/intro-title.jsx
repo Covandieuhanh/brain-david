@@ -1,6 +1,6 @@
-// INTRO TIÊU ĐỀ (mẫu dùng lại, từ việc #39 22/11 — David: "làm cả intro ấn tượng") — chỉ dùng khi David yêu cầu intro (khối 06), chữ nguyên văn lời David.
-// Chữ nguyên văn lời David trong video: "địa điểm để tổ chức cái sự kiện chữa lành doanh nhân số đầu tiên".
-// Nhịp: chớp sáng → dòng nhỏ → từng chữ của tên chương trình rơi vào → "SỐ ĐẦU TIÊN" đập to, quét sáng → nhoè ra nhường lời David.
+// INTRO RIÊNG CỦA VIDEO (khối 06, khung ba đoạn, David xác nhận hai lần 30/11/2026): mọi video từ 1 phút có intro 3–6 giây phủ trên ba đến năm cảnh câm đẹp nhất.
+// eyebrow = "TRAINER DAVID CƯỜNG"; big = câu đắt nguyên văn ngắn của video (tối đa năm chữ); title = phần dẫn nguyên văn của cùng câu hoặc bỏ trống. Mẫu gốc: việc #39 (22/11).
+// Nhịp: chớp sáng → dòng nhỏ → từng chữ của title rơi vào → chữ big đập to, quét sáng → nhoè ra nhường nội dung chính.
 // Khung ngang: căn giữa; khung dọc: cỡ chữ tự co theo bề rộng.
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';

@@ -95,7 +95,11 @@ def _pick_music():
         sys.exit("⛔ Thiếu project.tuyen (tuyến nội dung → nhạc nền). Ghi vào motion/src/projects.js một trong: "
                  + ", ".join(f"{k} ({v['khi']})" for k, v in NH.get("tuyen", {}).items()) + " — khối 09.")
     row = NH["tuyen"].get(t) or sys.exit(f"⛔ project.tuyen = '{t}' không có trong bảng hồ sơ chung nhac.tuyen")
-    if row["bai"]: return row["bai"][0]
+    if row["bai"]:
+        # Xoay vòng bài trong tuyến (David 30/11/2026: "trước giờ tôi thấy toàn dùng có mỗi một loại nhạc nền"): mỗi dự án nhận một bài
+        # cố định theo tên thư mục dự án (render lại vẫn cùng bài), các dự án khác nhau rải đều trên mọi bài của tuyến.
+        _ok = [x for x in row["bai"] if os.path.exists(os.path.join(MUSDIR, x + ".mp3"))] or row["bai"]
+        return _ok[__import__("zlib").crc32(os.path.basename(os.path.normpath(P)).encode()) % len(_ok)]
     print(f"⚠ tuyến '{t}' chưa có bài riêng — tạm dùng {row['tam']} (chờ David tải bài)"); return row["tam"]
 _f = None if _mus else _pick_music()
 if _mus:
@@ -124,6 +128,13 @@ if not _mus and _f:
                                 capture_output=True, text=True).stdout)
     _mus = [{"f": _f, "a": 0.0, "b": _dur, "gain": _G.get(_f, 1.0)}]
     _ty, _nha = NH.get("nen_ty_le", 20), NH.get("nen_nha_ms", 1500)
+def _intro_boost():
+    # Intro riêng của video (khối 06): project.intro = {a, b} giây trên video đã ghép → nhạc tăng khoảng 10 dB trong cửa sổ, vào ra mềm.
+    it = pr.get("intro") or {}
+    if not it: return "anull"
+    a, b = float(it["a"]), float(it["b"]); g = 10 ** (NH.get("intro_tang_dB", 10) / 20) - 1
+    print(f"intro riêng: {a:.2f}–{b:.2f} s, nhạc +{NH.get('intro_tang_dB', 10)} dB")
+    return f"volume=eval=frame:volume='1+{g:.4f}*max(0,min(1,min((t-{a - 0.3:.3f})/0.3,({b + 0.5:.3f}-t)/0.5)))'"
 if _mus:
     XF = 0.8
     # Chữ chính: nhạc chạy liền qua khoảng lặng cuối và màn hình cuối, không tắt dần ở cuối phần lời
@@ -143,7 +154,7 @@ if _mus:
             else "sidechaincompress=threshold=0.03:ratio=6:attack=30:release=450")
     fl.append(f"{A0},aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asplit=2[sp0][sp1];"
               f"{mu}amix=inputs={len(_mus)}:duration=longest:normalize=0[mub];"
-              f"[mub][sp1]{_scc}[mud];"
+              f"[mub][sp1]{_scc}[mud0];[mud0]{_intro_boost()}[mud];"
               f"[sp0][mud]amix=inputs=2:duration=first:normalize=0[amu]")
     A0 = "[amu]anull"
 if sfx:

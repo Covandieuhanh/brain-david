@@ -46,7 +46,7 @@ thời gian, không có thẻ cuối, màn chốt trên hình, kết ở chữ c
    câu kêu gọi hành động từ chỗ khác; clip vẫn phải đạt `mang_ve`. "Vấn đề / Kết quả" để ở mô tả và bình luận ghim.
 5. **Ý của cả video**: luôn làm bước 2 (bản đồ cả video) trước khi chọn. Mỗi clip phục vụ lời hứa cốt lõi hoặc một ý lớn của video. **Người xem clip là người xem độc lập**: mỗi clip phải qua đủ bốn câu chọn ý và tự đạt câu hỏi gốc của bộ lọc (làm chủ bản thân hoặc công việc); chỉ nói cảm xúc hoặc chỉ kể chuyện thì không đạt.
 6. **Không thứ tự cố định**: vị trí lời kêu gọi hành động do Claude tự bố trí theo mạch (khối 13, bước 4); đổi thứ tự không được làm sai nghĩa. Độ dài theo ý.
-7. **Thẻ tiêu đề mở đầu** (chuẩn DOAC/Mel Robbins): **cụm nguyên văn then chốt nhất của clip**, Claude tự chọn, ngắn, 2 dòng, nửa trên khung; nêu
+7. **Mở đầu đại diện** (khối 06): clip mở bằng khoảnh khắc đắt giá nhất của chính clip, cùng tông (2–4 giây với clip dưới 1 phút); clip dưới 1 phút không có intro, clip từ 1 phút có intro riêng 3–6 giây như khối 06. **Thẻ tiêu đề mở đầu** (chuẩn DOAC/Mel Robbins): **cụm nguyên văn then chốt nhất của clip**, Claude tự chọn, ngắn, 2 dòng, nửa trên khung; nêu
    điều được mất, kết quả hoặc mâu thuẫn của clip nếu lời nói có. Câu hook (câu chạm) vẫn là lời thật ngay giây 0. Ghi tiêu đề và mốc câu gốc vào cut-plan.md.
 8. **Nhịp kênh lớn**: **cắt cứng** giữa các câu, không phóng to xen kẽ ở điểm cắt (shared-rules mục 2); khoảng lặng ít nhất 0,45 s **trong** câu và
    > 0,6 s **giữa** câu rút còn khoảng 0,24 s; phụ đề **cụm trọn ý 5–8 chữ, cỡ bằng chữ thẻ, ẩn khi lớp chữ motion graphic hiện** (shared-rules mục 3). Giữ 1 s lặng sau câu hỏi kêu gọi. Kiểu cũ có chip tua chỉ khi David yêu cầu: `--jump-style` cho `cut-highlights.py`, rồi `apply-highlights.py` ghi các chip vào `highlights.js`.
@@ -109,7 +109,7 @@ Riêng clip nổi bật trong các bước của phiếu:
   Giao diện câu đắt The Diary Of A CEO áp dụng khi xuất dọc vì mẫu đo là Short dọc. Khi xuất ngang, nếu chưa có mẫu ngang hợp ý, dùng lời nói, hình gốc và phụ đề.
   Câu hỏi, liệt kê và đổi ý dùng bố cục được học cho đúng dạng lời và khung. Không dùng chữ to mặc định.
 - **Khung dọc từ nguồn ngang** (chỉ khi David yêu cầu): đổi khung `cuts/<id>.mp4` bám người nói bằng `analyze-reframe.sh` và `reframe-plan.py` trước khi tạo dự án.
-- **Đoạn ghép mở đầu (intro)** khi David yêu cầu: nguồn là danh sách đoạn `.tsv` (câu then chốt giữ tiếng khoảng 3 giây, rồi cảnh câm khác nhau có cột `mute`, rồi các câu
+- **Đoạn ghép mở đầu (intro)** cho clip từ 1 phút (khối 06): nguồn là danh sách đoạn `.tsv` (câu then chốt giữ tiếng khoảng 3 giây, rồi cảnh câm khác nhau có cột `mute`, rồi các câu
   của clip), `create-video.sh` nối thành một nguồn. Luật chọn cảnh ở `../edit-video-by-style/references/multi-segment-video.md` mục 2d.1.
 - Xuất bằng `render-layers.mjs` rồi `export-final.py` như mọi video; soát bằng `check-final.py`.
 

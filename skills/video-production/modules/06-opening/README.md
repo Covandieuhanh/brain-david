@@ -1,12 +1,12 @@
 ---
-description: "Khối 06 phần mở đầu 0–3 giây: câu chạm, thẻ tít nguyên văn."
+description: "Khối 06 phần mở đầu: khung ba đoạn cho mọi video (mở đầu đại diện, intro riêng có TRAINER DAVID CƯỜNG, nội dung chính)."
 ---
 
-# Khối 06-opening: Mở đầu 0–3 s: câu chạm, thẻ tiêu đề nguyên văn (highlight), đoạn ghép mở vlog, teaser podcast dài
+# Khối 06-opening: Mở đầu đại diện, intro riêng của video, nội dung chính
 
 **Dùng trong:** cả 4
 **Đầu vào:** lời + bản đồ ý
-**Đầu ra:** cảnh hook và thẻ câu đắt mở đầu 0–2,5 s (scenes.js) · các dòng mở đầu của danh sách đoạn `.tsv` (vlog) · teaser.py
+**Đầu ra:** dòng mở đầu đại diện và dòng intro trong danh sách đoạn `.tsv` · cảnh `IntroTieuDe` (scenes.js) · `intro: {a, b}` (projects.js) · teaser.py (video trên 3 phút)
 **Tham số hồ sơ:** talking-video: the_tit_mo_s, vlog-montage: mo_dau.*, chung: youtube.teaser_*
 **Sửa khối này thì chạy lại:** 05, 17
 
@@ -14,16 +14,40 @@ description: "Khối 06 phần mở đầu 0–3 giây: câu chạm, thẻ tít 
 - `edit-video-by-style/assets/remotion-template/src/components/overlay.jsx (Hook)`
 - `edit-video-by-style/scripts/teaser.py`
 - `edit-video-by-style/scripts/create-video.sh` (danh sách đoạn `.tsv`, các dòng mở đầu)
+- `edit-video-by-style/assets/remotion-template/src/custom/intro-title.jsx` (intro riêng)
+- `edit-video-by-style/scripts/export-final.py` (tăng nhạc trong cửa sổ `intro`)
 
-## Luật
-- Trong 0–3 s đầu, video nói ngay chủ đề là gì hoặc đang đặt cược điều gì (guidelines 1).
-- **Làm video, podcast: không có thẻ tiêu đề mở đầu mặc định** — tít do AI tự rút ý có thể chưa đúng điều David muốn truyền tải. 0–3 s đầu là lời thật
-  của David (câu chạm). Chỉ làm `hook` khi David yêu cầu, chữ phải nguyên văn. `hook` 2 dòng ở khung ngang đang bị cắt mất dòng 2; cần sửa Hook
-  trước khi dùng cho khung ngang; hoặc dùng cảnh tự vẽ `IntroTieuDe` (`custom/intro-title.jsx`: dòng chữ nhỏ + tên rơi xuống từng chữ + chữ to xuất hiện mạnh, quét sáng,
-  đặt trên cảnh không có lời nói dài 3–3,5 giây; mẫu tham khảo: việc #39).
-- Thẻ tít (highlight, hoặc khi David yêu cầu) được phép đè lên người trong 0–2,5 s (khối 05 vẫn chuyển sang toàn màn hình nếu thẻ che mặt hoặc thân trên).
-- **Highlight:** thẻ tiêu đề là **cụm nguyên văn then chốt nhất** của clip, ngắn, 2 dòng (`cut-highlights` luật 7) (`"tit"` trong
-  options.json, rồi đặt thẻ câu đắt `DuongMay` 0–2,5 s trong scenes.js, `khop: false`); khung hình ở giây 0,3 là ảnh bìa.
-- **Vlog:** đưa đoạn ghép các cảnh ấn tượng nhất (2 phách mỗi cảnh) hoặc câu nêu nhiệm vụ / tiền cược lên đầu — theo multi-segment-video.md 2d (kiểu 1/2/3). Thẻ tiêu
-  đề trên đoạn ghép chỉ ghi tên chương trình, tên địa điểm hoặc lời nguyên văn.
-- Video dài hơn 10 phút đăng YouTube: làm teaser 15–25 s từ câu then chốt sau khi render (`teaser.py`, khối 15 chạy lại chương).
+## Luật: khung ba đoạn cho mọi video (David xác nhận hai lần 30/11/2026)
+
+Mọi video theo khung ba đoạn:
+
+1. **Mở đầu đại diện:** khoảnh khắc đắt giá và ấn tượng nhất của chính video, cùng tông với cả video (video vui thì mở đầu vui hơn, video sâu lắng thì mở đầu sâu lắng hơn), lời nguyên văn, chiếu trước rồi vẫn giữ ở đúng chỗ trong video.
+   - Độ dài: 2–4 giây với video dưới 1 phút; 5–10 giây với video 1–3 phút; 15–30 giây với video trên 3 phút.
+   - Chọn khoảnh khắc theo bốn câu: câu nói hay hình nào đại diện nhất cho lời hứa của tiêu đề và thumbnail; cùng tông cả video chưa; trọn câu chưa (không cắt giữa câu); người xem chưa xem phần còn lại vẫn hiểu không.
+   - Năm giây đầu khớp tiêu đề và thumbnail (hình mẫu Aprilynne Alter, `../../layout-design/reference-sources/aprilynne-alter-youtube-lessons-2026-11-30.md` mục 7).
+   - Mở đầu đại diện là **đoạn chiếu lặp**, không phải đoạn cắt: video dài vẫn giữ trọn, không bỏ câu nào.
+2. **Intro riêng của video, 3–6 giây:** ba đến năm cảnh đẹp nhất của chính video, nhạc và nhịp theo tông, chữ là câu đắt nguyên văn của video và tên **TRAINER DAVID CƯỜNG**.
+   - Cảnh intro là cảnh câm (cột `mute` trong danh sách đoạn), mỗi cảnh khoảng một đến một rưỡi giây, khác nhau thật sự (khác nơi, người, hành động).
+   - Chữ: cảnh tự vẽ `IntroTieuDe` (`custom/intro-title.jsx`), dòng chữ nhỏ `eyebrow` là "TRAINER DAVID CƯỜNG", chữ to `big` là câu đắt nguyên văn ngắn (tối đa năm chữ), `title` là phần dẫn nguyên văn của cùng câu hoặc bỏ trống.
+   - Nhạc: ghi `intro: {a, b}` (giây bắt đầu, giây kết thúc của intro trong video đã ghép) vào `projects.js`; lệnh xuất tăng nhạc lên khoảng 10 dB trong cửa sổ này, ngoài cửa sổ nhạc trở về mức dưới giọng.
+   - Tên TRAINER DAVID CƯỜNG chỉ dùng trong intro; dấu góc và các nơi khác giữ như cũ.
+3. **Nội dung chính.**
+
+- **Clip ngắn dưới 1 phút** (highlight, video dọc ngắn) chỉ có mở đầu đại diện, không có intro.
+- **Intro thương hiệu chung DAVID TRẦN 10–13 giây không còn chèn vào video** (`../../edit-video-by-style/references/brand-intro.md`).
+
+## Cách dựng
+
+- **Video có hình quay** (nói trước camera, vlog, sự kiện): xếp danh sách đoạn `.tsv` cho `create-video.sh` theo thứ tự: các dòng mở đầu đại diện (giữ tiếng) → ba đến năm dòng intro có cột `mute` → các dòng nội dung chính. Ví dụ:
+  ```text
+  source.mp4	90	97.5
+  source.mp4	45	46.2	mute
+  source.mp4	12	13.3	mute
+  source.mp4	60	61.4	mute
+  source.mp4	0	93
+  ```
+  Rồi đặt cảnh `IntroTieuDe` trong `scenes.js` phủ đúng cửa sổ intro và ghi `intro: {a, b}` trong `projects.js`.
+- **Video dài trên 3 phút và podcast:** mở đầu đại diện 15–30 giây làm sau khi render bằng `teaser.py` (câu then chốt nguyên văn, trọn câu); intro riêng đặt ngay sau teaser theo cùng cách.
+- **Vlog:** đoạn ghép mở vlog (multi-segment-video 2d) chính là intro riêng; câu then chốt giữ tiếng đứng trước làm mở đầu đại diện.
+- **Highlight:** thẻ câu đắt nguyên văn 0–2,5 giây trên khoảnh khắc mở đầu (`cut-highlights` luật 7), không intro.
+- Thẻ chữ mở đầu được phép đè lên người trong 0–2,5 giây (khối 05 vẫn chuyển sang toàn màn hình nếu thẻ che mặt hoặc thân trên). `hook` hai dòng ở khung ngang đang bị cắt mất dòng hai: khung ngang dùng `IntroTieuDe`.

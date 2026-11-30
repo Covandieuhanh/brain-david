@@ -31,7 +31,7 @@ Luật chung về video ở `../shared-rules.md` (chữ nguyên văn, không c�
   quyết định. Riêng highlight podcast thì cắt sạch (skill cut-highlights, `create-podcast.sh … trim-excess`).
 - **Kích thước vừa phải** (không phóng to lại): lớp phủ 1,08× (ngang) / 0,88× (dọc), cảnh toàn màn hình 0,88×, chữ lớn tối đa 120 px,
   ý đang bàn tối đa 118 (ngang) / 104 (dọc). **Phụ đề:** ngang 36 px; dọc cụm 5–8 chữ cỡ 58 (shared-rules mục 3). Chữ lớn dùng `VN` (podcast-frame.js), không dùng `lineHeight: 1`.
-- **Không thẻ tiêu đề mở đầu, không bìa ghép trước video**: thẻ tiêu đề chỉ dùng khi David yêu cầu, chữ nguyên văn. Ảnh bìa là **thumbnail** ở bước
+- **Khung ba đoạn** (khối 06): mở đầu đại diện là teaser nguyên văn (`teaser.py`, 15–30 giây với tập trên 3 phút, chiếu lặp, tập vẫn giữ trọn), rồi intro riêng 3–6 giây (`IntroTieuDe` với "TRAINER DAVID CƯỜNG" và câu đắt nguyên văn trên cảnh minh hoạ đẹp nhất của tập), rồi nội dung. Không bìa ghép trước video. Ảnh bìa là **thumbnail** ở bước
   phát hành, chỉ khi xuất ngang VÀ đăng YouTube; video dọc chọn khung bìa khi đăng. `COVER` chỉ bật khi David yêu cầu.
 - **Không ghi số tập, ngày ghi âm hay bất kỳ thông tin phát hành nào lên video** — Claude không đặt `STAGE.episode`, không hỏi; dải đáy chỉ có thanh thời gian.
 - **Thanh thời gian** nằm ở đáy vùng an toàn (thời gian đã chạy · "còn m:ss") suốt video, trên mọi cảnh — trừ podcast dọc trích ngắn: không có thanh thời gian, không có thẻ cuối (`asset-library/shared-identity.md` mục 1).
@@ -51,7 +51,7 @@ Luật chung về video ở `../shared-rules.md` (chữ nguyên văn, không c�
   - **Mục tiêu cuối**: để người xem *thấy hành động*, câu giao việc cụ thể nhất của tập có màn `action`.
 - **Học từ 20 podcast Việt** (`references/learn-from-20-vietnamese-podcasts.md`):
   - **Thẻ chương**: sân khấu tự hiện "PHẦN n" ở đầu mỗi `TOPICS` (khi có ít nhất 2 TOPICS); `chapters.py` ghi chương YouTube từ TOPICS.
-  - **Teaser** cho tập đủ dài (Claude tự quyết định): sau render, Claude chạy `teaser.py` với 2–3 câu then chốt (trọn câu, nguyên văn); độ dài theo hồ sơ.
+  - **Teaser** là mở đầu đại diện (khối 06): sau render, Claude chạy `teaser.py` với 2–3 câu then chốt cùng tông cả tập (trọn câu, nguyên văn).
   - **Thumbnail theo mẫu cố định** cho mọi tập, không có số tập, không có khuôn mặt — mẫu ở khối 14.
   - **Nền "lắng"** cho tập tâm sự / thiền: `STAGE.bg = [{at: 0, src: 'background-1.jpg'}, …]` (ảnh hoặc tranh do David cung cấp hoặc có giấy phép, trong
     `motion/public/`) — chuyển động rất chậm, phủ tối; nếu không có thì dùng lưới tối mặc định.
@@ -152,12 +152,12 @@ cảnh + TOPICS theo mốc, `image-credits.txt` nếu có ảnh, đã kiểm gì
 
 ## Xong khi
 1. Claude không hỏi giữa chừng, trừ khi có tín hiệu nặng; có chụp thử để Claude tự rà soát trước khi render; báo cáo có "đã chọn X vì Y".
-2. Chỉ nội dung gốc, giữ trọn tập; chữ trên video là nguyên văn; không có thẻ tiêu đề, số tập, ngày tháng.
+2. Chỉ nội dung gốc, giữ trọn tập; chữ trên video là nguyên văn; không có số tập, ngày tháng; chữ intro riêng là câu đắt nguyên văn kèm tên TRAINER DAVID CƯỜNG.
 3. Sân khấu, sóng âm, thanh thời gian chạy suốt video; màu sóng âm đúng người nói.
 4. Hình phủ khoảng 30% thời lượng, dày hơn ở đoạn khó, không để trống lâu ở phần đầu.
 5. Phụ đề đúng chữ, đủ dấu, khớp lượt người nói; không có gì tràn vùng đỏ.
 6. Âm lượng và thời lượng khớp bản âm thanh gốc.
-7. Đủ gói phát hành (tiêu đề, chương, teaser nếu tập đủ dài, thumbnail không có khuôn mặt nếu xuất ngang, mẫu số liệu).
+7. Đủ gói phát hành (tiêu đề, chương, teaser làm mở đầu đại diện, thumbnail không có khuôn mặt nếu xuất ngang, mẫu số liệu).
 
 ## Tài liệu kèm (chỉ đọc khi bước cần, khi cân nhắc đổi luật hoặc gỡ lỗi)
 - `references/podcast-design.md` — cấu tạo sân khấu, chọn cảnh cho lời hội thoại, vùng giữa.
