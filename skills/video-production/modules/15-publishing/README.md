@@ -34,7 +34,7 @@ thì kèm nội dung `image-credits.txt` (dán vào mô tả bài đăng), tên 
 chưa đăng thử thật). Mẫu báo cáo: `edit-video-by-style/references/handover.md`.
 
 ## Cách làm — highlight
-Gửi `final-video.mp4` của từng clip (SendUserFile). Ghi `$P/posting.md` và báo cáo tiếng Việt, **cho từng clip**:
+Gửi `final-video.mp4` của từng clip (SendUserFile). Ghi `$P/posting.md` và báo cáo tiếng Việt (một dòng phiếu chấm Tài chính, Thị trường, Con người cho cả đợt clip, `knowledge-base/business-model.md` mục 5b), **cho từng clip**:
 0. **Lịch đăng**: thứ tự clip (A mạnh nhất trước), cách nhau 1–2 ngày, đăng sau video dài; mỗi clip: thẻ tiêu đề (nguyên văn), **mốc khung
    bìa đề xuất** (0,3 s, không ghép bìa), độ dài. Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md`, một bảng cho mỗi clip.
 1. **Loại video gốc thì loại highlight**, **ý chính + lời kêu gọi chính của cả video**, **kiểu bố trí** + lý do, **tông** từng đoạn,

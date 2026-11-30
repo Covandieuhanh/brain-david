@@ -46,7 +46,14 @@
   {
    "id": "deliver",
    "ten": "Giao kết quả kèm báo cáo ngắn",
-   "ghi": "đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì"
+   "ghi": "đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "kiem": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{GHI}\""
+   ],
+   "doc": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "kiem_lai": true
   },
   {
    "id": "write-back",

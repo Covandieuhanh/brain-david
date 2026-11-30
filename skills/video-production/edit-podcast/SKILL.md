@@ -121,7 +121,7 @@ Phát hành theo `../shared-rules.md` mục 7. Thumbnail podcast (khi có):
 `THUMB_HINH=<hình> THUMB_TAG=PODCAST zsh $BASE/scripts/thumbnail.sh "$P" - "<DÒNG 1>" "<DÒNG 2>" 1|2` (khối 14, chữ do Claude tự chọn).
 Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md`.
 Claude gửi `final-video.mp4` (+ thumbnail nếu có) (SendUserFile). Báo cáo tiếng Việt: người nói (tên/vai trò, tỉ lệ, chỗ chưa chắc chắn), danh sách
-cảnh + TOPICS theo mốc, `image-credits.txt` nếu có ảnh, đã kiểm gì / chưa kiểm gì, tên riêng cần xác nhận chính tả.
+cảnh + TOPICS theo mốc, `image-credits.txt` nếu có ảnh, đã kiểm gì / chưa kiểm gì, tên riêng cần xác nhận chính tả, phiếu chấm Tài chính, Thị trường, Con người (`knowledge-base/business-model.md` mục 5b).
 
 ## Bảng phụ thuộc (sửa X thì chạy lại Y)
 | Sửa | Chạy lại |

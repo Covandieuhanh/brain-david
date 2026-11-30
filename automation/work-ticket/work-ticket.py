@@ -70,7 +70,7 @@ def doc_la(la):
 def thay(s, P, la, ghi=''):
     skill = REPO / la.get('skill', '.')
     return (s.replace('{P}', str(P)).replace('{SKILL}', str(skill)).replace('{REPO}', str(REPO))
-            .replace('{GHI}', (ghi or '').strip().replace('"', '')))
+            .replace('{GHI}', (ghi or '').strip().replace('"', '').replace('\\', '\\\\').replace('$', '\\$').replace('`', '\\`')))
 
 
 def doc_phieu(P):

@@ -2,7 +2,7 @@
 """Bài kiểm phiếu việc (quy trình phiếu việc, mã A10): python3 -I automation/work-ticket/test_work_ticket.py
 Các ca: làm đúng thứ tự thì đạt · nhảy bước bị chặn · thiếu bằng chứng bị chặn · bước cần mắt xem phải có ghi chú ·
 bỏ bước bắt buộc bị chặn · sửa bằng chứng sau khi đánh dấu thì bước đó và các bước sau hết hiệu lực · cổng giao chặn video
-chưa qua phiếu và nhận đúng file đã kiểm · file đổi sau khi kiểm thì cổng giao chặn · mọi quy trình có sẵn đọc được và đúng khung."""
+chưa qua phiếu và nhận đúng file đã kiểm · file đổi sau khi kiểm thì cổng giao chặn · mọi quy trình có sẵn đọc được và đúng khung · báo cáo giao phải có phiếu chấm ba phạm trù · ghi chú có ký tự đặc biệt không chạy thành lệnh."""
 import json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
@@ -122,6 +122,27 @@ class PhieuViec(unittest.TestCase):
         env = {k: v for k, v in self.env.items() if k != 'PHIEU_VIEC_THU'}
         r = subprocess.run([sys.executable, '-I', str(PV), 'mo', 'THU', self.P], capture_output=True, text=True, env=env)
         self.assertEqual(r.returncode, 2)                                                 # ngoài bài kiểm: không đọc quy trình ở thư mục lạ
+
+    def test_phieu_cham_ba_pham_tru(self):
+        kiem = HERE / 'check-three-categories.py'
+        chay = lambda ghi: subprocess.run([sys.executable, '-I', str(kiem), ghi], capture_output=True, text=True).returncode
+        self.assertEqual(chay('Tài chính: Kết quả – tốn 20 phút · Thị trường: Vấn đề – chưa có lời khách · Con người: Kết quả – dùng ngay'), 0)
+        self.assertEqual(chay('Tài chính: Kết quả · Thị trường: Vấn đề'), 1)                      # thiếu Con người
+        self.assertEqual(chay('Tài chính: tốt · Thị trường: Kết quả · Con người: Kết quả'), 1)     # Tài chính chưa phán định
+        self.assertEqual(chay('Tài chính: Kết quả · Thị trường: Vấn đề · Con người: Kết quả'), 1)  # thiếu bằng chứng
+        self.assertEqual(chay('Tài chính: Kết quả hoặc Vấn đề – … · Thị trường: … · Con người: …'), 1)  # chép nguyên mẫu
+        self.assertEqual(chay('**Tài chính**: Kết quả – tốn 20 phút · **Thị trường**: Vấn đề – chưa có lời khách · **Con người**: Kết quả – dùng ngay'), 0)
+        for ten, bid in [('ROOT', 'deliver'), ('B1', 'write-back'), ('B6', 'write-back'), ('B7', 'write-back'), ('B8', 'write-back')]:
+            d = json.loads((HERE / 'leaves' / f'{ten}.json').read_text(encoding='utf-8'))
+            b = next(x for x in d['buoc'] if x['id'] == bid)
+            self.assertTrue(any('check-three-categories.py' in k for k in b.get('kiem', [])), f'{ten}:{bid} thiếu kiểm phiếu chấm')
+            self.assertTrue(b.get('kiem_lai'), f'{ten}:{bid} phải kiểm lại cả phiếu cũ')
+
+    def test_ghi_chu_khong_chay_lenh(self):
+        la = {**LA, "buoc": [{"id": "a", "ten": "giao", "ghi": "báo cáo", "kiem": ['test "{GHI}" = "a \\$HOME \\`id\\`"']}]}
+        (Path(self.t.name) / 'leaves/THU.json').write_text(json.dumps(la), encoding='utf-8')
+        self.pv('open', 'THU', self.P)
+        self.assertEqual(self.pv('done', self.P, 'a', '--note', 'a $HOME `id`').returncode, 0)   # ký tự đặc biệt giữ nguyên chữ
 
     def test_moi_la_dung_khung(self):
         for f in sorted((HERE / 'leaves').glob('*.json')):

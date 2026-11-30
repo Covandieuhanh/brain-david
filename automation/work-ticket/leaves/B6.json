@@ -222,9 +222,14 @@
    "sau_dat": true,
    "doc": [
     "{SKILL}/references/handover.md",
-    "{REPO}/skills/working-standards.md"
+    "{REPO}/skills/working-standards.md",
+    "{REPO}/knowledge-base/business-model.md"
    ],
-   "ghi": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push"
+   "ghi": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "kiem": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{GHI}\""
+   ],
+   "kiem_lai": true
   }
  ]
 }

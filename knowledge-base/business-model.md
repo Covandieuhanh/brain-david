@@ -92,6 +92,25 @@ Mục tiêu → Kế hoạch → Quy trình → Thực thi → Kết quả
 Cách phân biệt "xử lý được ngay" với "không xử lý được" (vấn đề ở cách làm hay ở giả định của kế hoạch), cách đo trước khi thực thi, cách
 tìm nguyên nhân gốc: [root-thinking.md](root-thinking.md) khối 2 (Hành động).
 
+### 5b. Phiếu chấm ba phạm trù cho mọi đầu ra giao David
+
+David duyệt 30/11/2026 ("ok làm đi"): mọi đầu ra AI giao cho David, ở bất kỳ phiên nào, đều kèm phiếu chấm theo ba phạm trù gốc ở mục 1, để David đánh giá nhanh mà không phải đọc lại toàn bộ. Đây là nguồn duy nhất của phiếu chấm; báo cáo giao ở nơi khác chỉ trỏ về đây.
+
+| Phạm trù | Câu hỏi chấm | Bằng chứng cần ghi |
+|---|---|---|
+| **Tài chính** | Đầu ra tạo ra hoặc giữ lại giá trị gì, và đã tốn gì để làm ra? | doanh thu mở ra, chi phí tiết kiệm, thời gian trả lại cho David; thời gian làm, lượt dùng AI, tiền đã chi |
+| **Thị trường** | Đầu ra có khớp nhu cầu của người dùng cuối (khách hàng, người xem) không, và đến tay họ bằng cách nào? | bằng chứng thật về người dùng cuối (lời khách, số liệu, nguồn đã kiểm) hay mới là giả thuyết; kênh và phạm vi tiếp cận |
+| **Con người** | David hoặc đội dùng được ngay chưa, và ai chịu trách nhiệm phần nào? | David còn phải làm gì; AI nào làm phần nào; người chịu trách nhiệm phía khách hoặc phía đội |
+
+- Mỗi phạm trù ghi đúng một trong hai: **Kết quả** (đạt mục tiêu ở góc đó, có bằng chứng) hoặc **Vấn đề** (điều khiến chưa đạt).
+- **Người dùng cuối** là người dùng chính đầu ra đó: khách hàng hay người xem với sản phẩm bán ra; David hoặc đội với đầu ra nội bộ (sửa bộ não, công cụ, quy trình). Bằng chứng Thị trường của đầu ra nội bộ là đầu ra đã chạy đúng trên việc thật của người dùng đó.
+- Không chấm cao hơn bằng chứng: chưa có bằng chứng về người dùng cuối thì Thị trường là Vấn đề, không ghi Kết quả.
+- Phạm trù là Vấn đề thì đi theo vòng ở mục 5: vấn đề ở cách làm, xử lý được ngay thì xử lý rồi chấm lại; vấn đề ở giả định của kế hoạch thì quay lại Kế hoạch (việc chưa có quy trình thì trình lại kế hoạch cho David). Vấn đề cần David quyết thì ghi vào phần "cần David xác nhận" của báo cáo giao.
+- Mẫu ghi một dòng trong báo cáo giao: `Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …`.
+- Phiếu việc kiểm phiếu chấm bằng `automation/work-ticket/check-three-categories.py`: ghi chú của bước giao thiếu một phạm trù, phạm trù không có đúng một phán định "Kết quả" hay "Vấn đề", hoặc phán định không kèm bằng chứng, thì bước đó chưa đạt; lệnh `work-ticket.py check` kiểm lại cả phiếu đã đánh dấu từ trước.
+
+Ví dụ chấm thật (chính việc thêm phiếu chấm này, 30/11/2026): `Tài chính: Kết quả – khoảng một giờ làm, hai lượt Codex soát, không chi tiền · Thị trường: Vấn đề – người dùng cuối là David, chưa dùng phiếu chấm qua một lần giao thật · Con người: Kết quả – phiếu việc tự chặn báo cáo thiếu phiếu chấm, David chỉ cần đọc một dòng`.
+
 ## 6. Ba bước học và thay đổi: Đào tạo · Áp dụng · Thay đổi
 
 David học từ cố vấn chiến lược (23/11/2026). Chưa có **thay đổi** thì chưa học xong. Khung này dùng cho cả cách bộ não học lẫn cách David dạy học
