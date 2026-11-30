@@ -16,7 +16,4 @@ BIA="subscribe|Ghiền Mì Gõ|La La School|đăng ký kênh|không bỏ lỡ nh
 # Câu bịa quen thuộc của whisper (thường dính ở cuối tin, hoặc cả tin khi đọc hỏng): bỏ riêng từng đoạn bịa, giữ lời thật.
 CHU=$(whisper-cli -m "$MH" -l vi -np -t 8 -f "$TAM/a.wav" 2>/dev/null | sed -E 's/^\[[^]]*\] *//; s/^ *//' | grep -viE "$BIA" | tr '\n' ' ' | sed 's/  */ /g; s/^ *//; s/ *$//')
 if [ -z "$CHU" ]; then echo "LOI: chép lời không tin được (máy chỉ nghe ra câu bịa hoặc im lặng). Hỏi David nhắn lại bằng chữ."; exit 1; fi
-echo "$CHU" | grep -qiE "subscribe|Ghiền Mì Gõ|đăng ký kênh|cảm ơn các bạn đã (theo dõi|xem)"; then
-  echo "LOI: chép lời không tin được (máy nghe ra: ${CHU:-trống}). Hỏi David nhắn lại bằng chữ."; exit 1
-fi
 echo "$CHU"
