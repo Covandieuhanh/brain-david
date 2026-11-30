@@ -19,6 +19,8 @@ GEMINI="${GEMINI_BIN:-$(command -v gemini 2>/dev/null)}"
 [ -z "$GEMINI" ] && GEMINI="$(ls "$HOME"/.nvm/versions/node/*/bin/gemini 2>/dev/null | tail -1)"
 [ -n "$GEMINI" ] && [ -x "$GEMINI" ] || { echo "TRẠNG THÁI: không tìm thấy Gemini CLI → npm install -g @google/gemini-cli"; exit 3; }
 
+# Phiên đăng nhập lưu ở tệp trong ~/.gemini thay cho Keychain, để lượt chạy nền đọc được (cùng cách với lối tắt ~/.local/bin/gemini).
+export GEMINI_FORCE_FILE_STORAGE="${GEMINI_FORCE_FILE_STORAGE:-true}"
 # 2. Đăng nhập: khoá API trong biến môi trường, hoặc phiên đăng nhập Google đã lưu của Gemini CLI. Không đọc nội dung tệp khoá.
 GHOME="${GEMINI_CLI_HOME:-$HOME}/.gemini"
 if [ -z "${GEMINI_API_KEY:-}" ] && [ ! -s "$GHOME/oauth_creds.json" ] && ! grep -q '"active": *"[^"]' "$GHOME/google_accounts.json" 2>/dev/null; then
