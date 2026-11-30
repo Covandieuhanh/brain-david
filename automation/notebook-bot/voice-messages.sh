@@ -12,9 +12,11 @@ TAM=$(mktemp -d); trap 'rm -rf "$TAM"' EXIT
 ffmpeg -nostdin -loglevel error -i "$VAO" -af loudnorm -ar 16000 -ac 1 "$TAM/a.wav" || { echo "LOI: không đọc được file tiếng"; exit 1; }
 # Không dùng cờ -nt (bỏ mốc thời gian): với cờ đó mô hình bịa câu "Hãy subscribe cho kênh Ghiền Mì Gõ…" thay cho lời thật
 # (gặp 15/11, 22/11, 30/11: tin thoại rõ tiếng mà bot ghi sai). Giữ mốc thời gian rồi cắt bỏ khi in.
-CHU=$(whisper-cli -m "$MH" -l vi -np -t 8 -f "$TAM/a.wav" 2>/dev/null | sed -E 's/^\[[^]]*\] *//; s/^ *//' | tr '\n' ' ' | sed 's/  */ /g; s/^ *//; s/ *$//')
-# Câu bịa quen thuộc của whisper khi đọc hỏng: báo lỗi, không đưa vào sổ như lời David.
-if [ -z "$CHU" ] || echo "$CHU" | grep -qiE "subscribe|Ghiền Mì Gõ|đăng ký kênh|cảm ơn các bạn đã (theo dõi|xem)"; then
+BIA="subscribe|Ghiền Mì Gõ|La La School|đăng ký kênh|không bỏ lỡ những video|cảm ơn các bạn đã (theo dõi|xem)"
+# Câu bịa quen thuộc của whisper (thường dính ở cuối tin, hoặc cả tin khi đọc hỏng): bỏ riêng từng đoạn bịa, giữ lời thật.
+CHU=$(whisper-cli -m "$MH" -l vi -np -t 8 -f "$TAM/a.wav" 2>/dev/null | sed -E 's/^\[[^]]*\] *//; s/^ *//' | grep -viE "$BIA" | tr '\n' ' ' | sed 's/  */ /g; s/^ *//; s/ *$//')
+if [ -z "$CHU" ]; then echo "LOI: chép lời không tin được (máy chỉ nghe ra câu bịa hoặc im lặng). Hỏi David nhắn lại bằng chữ."; exit 1; fi
+echo "$CHU" | grep -qiE "subscribe|Ghiền Mì Gõ|đăng ký kênh|cảm ơn các bạn đã (theo dõi|xem)"; then
   echo "LOI: chép lời không tin được (máy nghe ra: ${CHU:-trống}). Hỏi David nhắn lại bằng chữ."; exit 1
 fi
 echo "$CHU"
