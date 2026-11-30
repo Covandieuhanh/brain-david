@@ -25,8 +25,8 @@ Ví dụ: vận hành tài chính thế nào · vận hành thị trường th�
 | Phạm trù | Hướng nghề | Gồm | Không gồm |
 |---|---|---|---|
 | **Tài chính** | **Hướng 1, tài chính**: giao dịch hàng hoá | thị trường giao dịch hàng hoá và mọi thông tin, dữ liệu liên quan đến tài chính | marketing, khách hàng, phát triển bản thân |
-| **Thị trường** | **Hướng 3, giải pháp công nghệ và AI** | marketing, khách hàng, nhu cầu, kênh, **kể cả của chính người xem**; đây cũng là dữ liệu rất tốt để làm giải pháp công nghệ | giao dịch hàng hoá; phát triển con người |
-| **Con người** | **Hướng 2, trainer định hướng** | **chỉ phát triển con người**. David lấy **trụ cột kinh doanh liên quan đến chín kỹ năng** (mục 3) để định hướng và phát triển con người; **gốc của phần này là từ trường số** (`metaphysics-base-data.md` mục 7) | marketing, khách hàng, thị trường (thuộc hướng 3) |
+| **Thị trường** | **Hướng 3, giải pháp công nghệ và AI** | marketing, khách hàng, nhu cầu, kênh, **kể cả của chính người xem**; đây cũng là dữ liệu rất tốt để làm giải pháp công nghệ; **thiết kế ứng dụng web theo yêu cầu** (David 30/11/2026) | giao dịch hàng hoá; phát triển con người |
+| **Con người** | **Hướng 2, trainer định hướng** | **chỉ phát triển con người**. David lấy **trụ cột kinh doanh liên quan đến chín kỹ năng** (mục 3) để định hướng và phát triển con người; **gốc của phần này là từ trường số** (`metaphysics-base-data.md` mục 7); môi trường là **hệ 135**, nơi có sinh hoạt chung có phí (David 30/11/2026) | marketing, khách hàng, thị trường (thuộc hướng 3) |
 
 Cách phân loại khi một ý liên quan tới nhiều phạm trù: Claude hỏi "ý này giúp người nghe làm gì?" — hiểu và giao dịch hàng hoá (Tài chính), hiểu khách hàng và thị trường để làm giải pháp (Thị trường), hay phát triển chính con người họ (Con người). Khi ý liên quan tới hai phạm trù, Claude gán phạm trù chính và ghi "dùng lại ở hướng X" (khối 00 mục 0b). **Ngoài ba hướng thì không dùng, không truyền thông** (David 25/11/2026): ba hướng đã xác định, nên nội dung không thuộc hướng nào (đời thường, hành trình không dẫn tới đâu…) không được làm thành bài, video hay kết quả nào. Mọi lời David nói đã nằm trong nhật ký, danh sách ý tưởng và phân loại, nên không mất thông tin. **Với nội dung đời thường, hành trình hay ý Claude chưa phân loại được, Claude hỏi David để sắp xếp** (ở chế độ tự chạy: Claude không dừng toàn bộ việc, gom thành câu hỏi trong báo cáo cuối, phần đó để chưa làm). Claude phân loại theo đích mà ý đó dẫn tới, không theo hình thức bề ngoài: ví dụ David kể hành trình của mình dẫn tới việc dùng từ trường số để định hướng con người thì thuộc **hướng 2**.
 Khớp với các file tư duy: ba phạm trù ở đây cũng là phép bóc tách khối 1 của `root-thinking.md`.
@@ -76,7 +76,8 @@ David chốt 23/11/2026 (học từ cố vấn chiến lược): *"sau cái bư�
 kết quả. Còn 2 là không được thì nó sẽ ra vấn đề… Giả sử như xử lý được vấn đề này ngay thì sau khi xử lý thì sẽ lại tiếp tục ra kết quả.
 Còn nếu vấn đề này là thứ không thể xử lý thì chúng ta sẽ quay lại bước kế hoạch, tức là thay đổi kế hoạch."*
 
-- Sau bước Thực thi, đối chiếu đầu ra với mục tiêu để xác định **Kết quả** hoặc **Vấn đề** (điều khiến chưa đạt kết quả). **Giải pháp** là cách xử lý vấn đề.
+- **Kết quả phải có tiêu chí đánh giá thì mới gọi là kết quả** (David 30/11/2026: *"kết quả là cần phải có tiêu chí để đánh giá thì mới gọi là kết quả"*). Tiêu chí đặt cùng mục tiêu, trước khi thực thi: tiêu chí chuẩn của mọi đầu ra là ba phạm trù và câu hỏi chấm ở mục 5b. Khi giao, phiếu chấm ghi phán định và bằng chứng theo đúng các tiêu chí đó.
+- Sau bước Thực thi, đối chiếu đầu ra với mục tiêu và tiêu chí để xác định **Kết quả** hoặc **Vấn đề** (điều khiến chưa đạt kết quả). **Giải pháp** là cách xử lý vấn đề.
 - Vấn đề **xử lý được ngay** thì xử lý, rồi ra kết quả.
 - Vấn đề **không xử lý được** thì quay lại **Kế hoạch**: đổi kế hoạch, dẫn tới đổi quy trình và cách thực thi, rồi thực thi lại; sau đó lại ra
   kết quả hoặc vấn đề.
@@ -94,7 +95,9 @@ tìm nguyên nhân gốc: [root-thinking.md](root-thinking.md) khối 2 (Hành �
 
 ### 5b. Phiếu chấm ba phạm trù cho mọi đầu ra giao David
 
-David duyệt 30/11/2026 ("ok làm đi"): mọi đầu ra AI giao cho David, ở bất kỳ phiên nào, đều kèm phiếu chấm theo ba phạm trù gốc ở mục 1, để David đánh giá nhanh mà không phải đọc lại toàn bộ. Đây là nguồn duy nhất của phiếu chấm; báo cáo giao ở nơi khác chỉ trỏ về đây.
+David duyệt 30/11/2026 ("ok làm đi"; "duyệt, thông tin đúng đó"): mọi đầu ra AI giao cho David, ở bất kỳ phiên nào, đều kèm phiếu chấm theo ba phạm trù gốc ở mục 1, để David đánh giá nhanh mà không phải đọc lại toàn bộ. Phiếu chấm là tiêu chí đánh giá theo nguyên lý ở mục 5: có tiêu chí thì mới gọi là kết quả. Đây là nguồn duy nhất của phiếu chấm; báo cáo giao ở nơi khác chỉ trỏ về đây. Có hai cách chấm, theo loại đầu ra.
+
+**Cách chấm thứ nhất — đầu ra xử lý một vấn đề** (tài liệu, công cụ, quy trình, giải pháp, sửa bộ não). Vấn đề nào cũng phân đủ được ba phạm trù, nên chấm đủ cả ba:
 
 | Phạm trù | Câu hỏi chấm | Bằng chứng cần ghi |
 |---|---|---|
@@ -107,9 +110,16 @@ David duyệt 30/11/2026 ("ok làm đi"): mọi đầu ra AI giao cho David, ở
 - Không chấm cao hơn bằng chứng: chưa có bằng chứng về người dùng cuối thì Thị trường là Vấn đề, không ghi Kết quả.
 - Phạm trù là Vấn đề thì đi theo vòng ở mục 5: vấn đề ở cách làm, xử lý được ngay thì xử lý rồi chấm lại; vấn đề ở giả định của kế hoạch thì quay lại Kế hoạch (việc chưa có quy trình thì trình lại kế hoạch cho David). Vấn đề cần David quyết thì ghi vào phần "cần David xác nhận" của báo cáo giao.
 - Mẫu ghi một dòng trong báo cáo giao: `Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …`.
-- Phiếu việc kiểm phiếu chấm bằng `automation/work-ticket/check-three-categories.py`: ghi chú của bước giao thiếu một phạm trù, phạm trù không có đúng một phán định "Kết quả" hay "Vấn đề", hoặc phán định không kèm bằng chứng, thì bước đó chưa đạt; lệnh `work-ticket.py check` kiểm lại cả phiếu đã đánh dấu từ trước.
 
-Ví dụ chấm thật (chính việc thêm phiếu chấm này, 30/11/2026): `Tài chính: Kết quả – khoảng một giờ làm, hai lượt Codex soát, không chi tiền · Thị trường: Vấn đề – người dùng cuối là David, chưa dùng phiếu chấm qua một lần giao thật · Con người: Kết quả – phiếu việc tự chặn báo cáo thiếu phiếu chấm, David chỉ cần đọc một dòng`.
+**Cách chấm thứ hai — đầu ra là nội dung** (video, clip, bài đăng). Ba phạm trù chính là ba hướng nghề ở mục 1b: Tài chính là giao dịch hàng hoá và thông tin tài chính; Thị trường là giải pháp công nghệ và AI, thiết kế ứng dụng web theo yêu cầu; Con người là trainer định hướng mô hình kinh doanh với từ trường số, môi trường là hệ 135.
+- Mỗi hướng ghi một trong ba: **Kết quả** (nội dung phục vụ hướng đó, kèm ý hay đoạn cụ thể), **Vấn đề** (nội dung định phục vụ hướng đó mà chưa đạt), hoặc **Không có** (nội dung không có phần cho hướng đó, kèm lý do ngắn).
+- Nội dung không đủ cho cả ba hướng thì chỉ báo lại là thiếu hướng nào; **Không có** là thông tin báo cáo, không phải lỗi phải sửa, và không được thêm lời vào miệng David để đủ hướng (luật video đúng nguyên văn lời David).
+- Mẫu: `Tài chính: Không có – video không nói về giao dịch · Thị trường: Kết quả – đoạn 2:10 về tự động hoá chăm khách · Con người: Kết quả – màn chốt về tự chủ`.
+
+**Chung cho cả hai cách chấm:**
+- Phiếu việc kiểm phiếu chấm bằng `automation/work-ticket/check-three-categories.py`: ghi chú của bước giao thiếu một phạm trù, chấm một phạm trù hai lần, phạm trù không có đúng một phán định của cách chấm đang dùng, hoặc phán định không kèm bằng chứng, thì bước đó chưa đạt. Cách chấm thứ hai bật bằng cờ `--content` ở các quy trình video, hoặc bằng chữ "Nội dung:" ở đầu ghi chú khi bài đăng lẻ đi qua quy trình gốc; lệnh `work-ticket.py check` kiểm lại cả phiếu đã đánh dấu từ trước.
+
+Ví dụ chấm thật theo cách chấm thứ nhất (chính việc thêm phiếu chấm này, 30/11/2026): `Tài chính: Kết quả – khoảng một giờ làm, hai lượt Codex soát, không chi tiền · Thị trường: Vấn đề – người dùng cuối là David, chưa dùng phiếu chấm qua một lần giao thật · Con người: Kết quả – phiếu việc tự chặn báo cáo thiếu phiếu chấm, David chỉ cần đọc một dòng`.
 
 ## 6. Ba bước học và thay đổi: Đào tạo · Áp dụng · Thay đổi
 

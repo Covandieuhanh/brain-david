@@ -131,6 +131,16 @@ class PhieuViec(unittest.TestCase):
         self.assertEqual(chay('Tài chính: tốt · Thị trường: Kết quả · Con người: Kết quả'), 1)     # Tài chính chưa phán định
         self.assertEqual(chay('Tài chính: Kết quả · Thị trường: Vấn đề · Con người: Kết quả'), 1)  # thiếu bằng chứng
         self.assertEqual(chay('Tài chính: Kết quả hoặc Vấn đề – … · Thị trường: … · Con người: …'), 1)  # chép nguyên mẫu
+        noi_dung = lambda ghi: subprocess.run([sys.executable, '-I', str(kiem), '--content', ghi], capture_output=True, text=True).returncode
+        mau = 'Tài chính: Không có – video không nói về giao dịch · Thị trường: Kết quả – đoạn 2:10 về tự động hoá · Con người: Kết quả – màn chốt về tự chủ'
+        self.assertEqual(noi_dung(mau), 0)                                                          # nội dung: được ghi Không có
+        self.assertEqual(chay(mau), 1)                                                              # xử lý vấn đề: phải đủ ba phạm trù
+        self.assertEqual(noi_dung('Tài chính: Không có · Thị trường: Kết quả – đoạn 2:10 về tự động hoá · Con người: Kết quả – màn chốt'), 1)  # Không có phải kèm lý do
+        self.assertEqual(chay('Tài chính: Kết quả – tốn 20 phút · Tài chính: Vấn đề – sai hết rồi · Thị trường: Vấn đề – chưa có lời khách · Con người: Kết quả – dùng ngay'), 1)  # chấm một phạm trù hai lần
+        self.assertEqual(noi_dung('Tài chính: Không có – Kết quả – đoạn về giao dịch · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 1)  # hai phán định
+        self.assertEqual(noi_dung('Tài chính: Không có – video chỉ nói về thị trường: cách chăm khách · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 0)  # tên hướng trong lý do không phải nhãn
+        self.assertEqual(noi_dung('Tài chính: Không có – … … … · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 1)  # lý do rỗng
+        self.assertEqual(chay('Nội dung: ' + mau), 0)                                               # bài đăng lẻ qua quy trình gốc
         self.assertEqual(chay('**Tài chính**: Kết quả – tốn 20 phút · **Thị trường**: Vấn đề – chưa có lời khách · **Con người**: Kết quả – dùng ngay'), 0)
         for ten, bid in [('ROOT', 'deliver'), ('B1', 'write-back'), ('B6', 'write-back'), ('B7', 'write-back'), ('B8', 'write-back')]:
             d = json.loads((HERE / 'leaves' / f'{ten}.json').read_text(encoding='utf-8'))

@@ -83,9 +83,9 @@
     "{REPO}/skills/working-standards.md",
     "{REPO}/knowledge-base/business-model.md"
    ],
-   "ghi": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "ghi": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push · phiếu chấm theo ba hướng nghề \"Tài chính: Không có – … · Thị trường: Kết quả – … · Con người: Kết quả – …\", mỗi hướng chọn Kết quả, Vấn đề hoặc Không có kèm lý do (business-model.md mục 5b, cách chấm thứ hai)",
    "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{GHI}\""
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py --content \"{GHI}\""
    ],
    "kiem_lai": true
   }
