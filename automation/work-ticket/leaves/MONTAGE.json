@@ -1,9 +1,9 @@
 {
  "la": "MONTAGE",
- "ten": "Dựng ghép nhiều đoạn (clip highlight có người nói, vlog)",
+ "ten": "Dựng ghép nhiều đoạn — chỉ để dựng lại dự án cũ đã tạo bằng khuôn ghép",
  "quy_trinh": "skills/video-production/edit-video-by-style/references/multi-segment-video.md",
  "skill": "skills/video-production/edit-video-by-style",
- "nhac": "Mỗi clip một dự án dựng ghép, một phiếu. Chỉ dùng export-show.mjs của mẫu để xuất bản cuối.",
+ "nhac": "Dự án mới không mở phiếu này: mọi video đi qua khuôn dựng duy nhất (create-video.sh, phiếu quy trình dựng video tự quay (mã B6)); nhiều đoạn ghép là danh sách đoạn .tsv. Phiếu này chỉ dùng khi David nói \"sửa\" một dự án cũ có motion/src/cut-list.js. Chỉ dùng export-show.mjs của dự án cũ để xuất bản cuối.",
  "dau_ra": [
   "final-video.mp4"
  ],
@@ -12,6 +12,7 @@
    "id": "cut-list",
    "ten": "Danh sách cắt (đoạn, mốc, lời) viết từ phương án đã chọn",
    "doc": [
+    "{SKILL}/archive/README.md",
     "{SKILL}/references/multi-segment-video.md",
     "{REPO}/skills/video-production/modules/11-montage/README.md"
    ],

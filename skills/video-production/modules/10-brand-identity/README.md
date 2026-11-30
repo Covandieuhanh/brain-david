@@ -12,7 +12,6 @@ description: "Khối 10 bộ nhận diện David trên video: dấu góc, thanh 
 
 **File thật (code, một bản duy nhất):**
 - `edit-video-by-style/assets/remotion-template/src/{brand.json,theme.js,fonts.js}`
-- `edit-video-by-style/assets/montage-template/src/brand.js`
 - `edit-video-by-style/references/analyze-style.md`
 
 ## Luật

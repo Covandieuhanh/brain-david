@@ -299,15 +299,16 @@ export const DuongMay = ({sceneId, start, o = O_MAC_DINH, so, nhan, ten, lon, ti
   // ── câu đắt (học The Diary Of A CEO ca 1: một câu đắt chữ to theo lời, một từ nhấn đổi màu): chữ to giữa tấm
   if (cau && C.kieuMau === 'doac') {
     // mẫu The Diary Of A CEO: hộp trắng ôm sát chữ, chữ đen in hoa đậm bản rộng, giữa vùng `o`, không tấm nền
-    const fsC = Math.min(h * 0.24, coChu(cau.text, w * 0.86, h * 0.8, {toiDa: 3, he: 0.66, du: 0.6}));
+    const fsC = Math.min(h * 0.24, coChu(cau.text, w * 0.86, h * 0.8, {toiDa: 3, he: 0.66, du: 0.6})) * (cau.fontScale ?? 1);
+    const inset = cau.inset ?? {vertical: 0.12, horizontal: 0.32};
     const p = pop(f, rel(cau.at, start) - 2);
     return (
       <AbsoluteFill>
         <div style={{...box, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-          <div style={{background: C.card, borderRadius: fsC * 0.12, padding: `${fsC * 0.12}px ${fsC * 0.32}px`, maxWidth: w * 0.94,
+          <div style={{background: C.card, borderRadius: fsC * 0.12, padding: `${fsC * inset.vertical}px ${fsC * inset.horizontal}px`, maxWidth: w * 0.94,
             boxShadow: `0 8px 30px rgba(0,0,0,0.35)`, transform: `scale(${0.9 + 0.1 * p})`, opacity: Math.min(1, p * 1.5)}}>
             <div style={{fontFamily: BODY, fontWeight: 700, fontSize: fsC, lineHeight: 1.08, color: C.text, textTransform: 'uppercase', textAlign: 'center',
-              whiteSpace: 'pre-line'}}><ChuHien text={cau.text} a={rel(cau.at, start)} kieu={kc} /></div>
+              whiteSpace: 'pre-line', textWrap: cau.inset ? 'balance' : undefined}}><ChuHien text={cau.text} a={rel(cau.at, start)} kieu={kc} /></div>
           </div>
         </div>
       </AbsoluteFill>

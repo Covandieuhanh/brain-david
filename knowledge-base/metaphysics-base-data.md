@@ -21,6 +21,14 @@ David dùng Từ trường số để định hướng mô hình kinh doanh cá 
 
 Theo cách David diễn giải, **Mệnh là nghiệp**. Mệnh biểu thị bài học người đó vẫn sẽ đi qua để thấu hiểu và buông bỏ. Thời điểm hiểu ra tùy từng người. **Vận là phước**. David xem Vận là hướng phát huy để tạo phước, đạt kết quả tốt nhất và giữ kết quả đến cùng. David gọi việc tiếp tục đi theo Mệnh là “nghiệp chồng nghiệp”.
 
+### Trở ngại, Đỉnh thành công và Nhân bản
+
+- **Số Trở ngại** biểu thị điều cần bổ sung để hoàn thiện. Công thức `Trở ngại = |Mệnh - Vận|`. Kết quả bằng 0 khi Mệnh và Vận bằng nhau.
+- **Số Đỉnh thành công** biểu thị năng lực phát huy và đích hướng tới. Công thức `Đỉnh thành công = Mệnh + Vận`. Giữ nguyên tổng, kể cả khi tổng có hai chữ số.
+- **Số Nhân bản** được tính bằng công thức `Nhân bản = Mệnh × Vận`. Giữ nguyên tích.
+
+Cùng một số có cùng nội dung diễn giải Đời, Đạo, Hình và Bóng, và tầng Nhận biết, Thấu hiểu hoặc Vận dụng, dù số đó là kết quả của Mệnh, Vận, Trở ngại, Đỉnh thành công hay Nhân bản. Dùng các bảng dưới đây để tra kết quả từ 1 đến 9.
+
 ### Phần Đời theo từng số
 
 | Số | Tên đại diện | Các nhánh bên trong | Hạng mục và ý nghĩa |

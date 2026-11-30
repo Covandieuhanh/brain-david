@@ -15,11 +15,14 @@ if (!process.argv[2] || !fs.existsSync(SRC)) { console.error('cách dùng: revie
 const imp = (f) => import(pathToFileURL(path.join(SRC, f)).href);
 const read = (f) => { try { return fs.readFileSync(path.join(SRC, f), 'utf8'); } catch { return ''; } };
 
-let list = [], duration = 0, NGANG = false, CO_NGUOI = false, GIU_HINH_GOC = false, MAT = {}, fps = 0;
+let list = [], duration = 0, NGANG = false, CO_NGUOI = false, GIU_HINH_GOC = false, MAT = {}, fps = 0, sampleFrame;
 if (fs.existsSync(path.join(SRC, 'scenes.js'))) {
   list = (await imp('scenes.js')).SCENES || [];
   const pj = (await imp('projects.js')).default; duration = pj.duration || 0; NGANG = pj.width > pj.height && !pj.podcast;
   fps = pj.fpsNum / (pj.fpsDen || 1);
+  let pillar = false;
+  if (fs.existsSync(path.join(SRC, 'output.js'))) pillar = (await imp('output.js')).default?.layout === 'pillar';
+  sampleFrame = pillar || pj.width > pj.height ? 'horizontal' : pj.width < pj.height ? 'vertical' : 'square';
   CO_NGUOI = !pj.podcast;   // khuôn 1 video: người nói trên hình (podcast chỉ tiếng thì không)
   GIU_HINH_GOC = CO_NGUOI && pj.giuHinhGoc === true;
   try { MAT = (await imp('faces.js')).default || {}; } catch {}
@@ -158,6 +161,108 @@ const nhomThiGiac = (s) => {
 const cachDung = (s) => s.type === 've' && s.ve === 'DuongMay' ? nhomThiGiac(s) : kieu(s);
 const CO_DINH = new Set(['hud', 'title', 'pinTitle', 'teaserTag', 'cta', 'hook', 'round', 'outro', 'location', 'action']);
 const noiDungThiGiac = list.map(flat).filter((s) => !CO_DINH.has(s.type));
+// Giao diện hộp trắng và thẻ tên được đo từ Short dọc The Diary Of A CEO (i2EyQ1eo6O0).
+for (const scene of list.map(flat)) {
+  if (sampleFrame && sampleFrame !== 'vertical' && scene.type === 've' &&
+      scene.ve === 'DuongMay' && (scene.cau || scene.ten_the) &&
+      (!scene.giao_dien || scene.giao_dien === 'doac')) {
+    bao(CHINH_THUC ? 'P0' : 'P1', scene.start, scene.id, 'giao diện The Diary Of A CEO chỉ có mẫu dọc',
+      'đổi sang cách thể hiện có bằng chứng từ mẫu cùng khung hoặc giữ hình gốc và phụ đề');
+  }
+}
+// Kiểm lựa chọn theo từng ý bằng mã cảnh và mốc kích hoạt thực tế.
+if (process.argv.includes('--motion-plan') || process.argv.includes('--motion-preview')) {
+  const preview = process.argv.includes('--motion-preview');
+  const errors = CHINH_THUC || preview ? 'P0' : 'P1';
+  const report = (time, id, message, fix) => bao(errors, time, id, message, fix);
+  const sceneById = new Map(noiDungThiGiac.map((scene) => [scene.id, scene]));
+  const bindings = new Map();
+  let plan;
+  try { plan = JSON.parse(fs.readFileSync(path.join(P, 'checks/motion-plan.json'), 'utf8')); } catch {}
+  if (!Array.isArray(plan) || !plan.length) {
+    report(0, 'motion-plan.json', 'thiếu bản đồ đoạn ý', 'lập bản đồ ý trước khi duyệt cảnh');
+  } else {
+    for (const segment of plan) {
+      if (!Array.isArray(segment.scenes)) {
+        report(segment.start, segment.id, 'thiếu danh sách cảnh của ý', 'ghi scenes hoặc dùng [] và giải thích cách giữ hình nền');
+        continue;
+      }
+      for (const binding of segment.scenes) {
+        const {id, cue, effect, trigger = 'start'} = binding;
+        const scene = sceneById.get(id);
+        if (!scene || effect !== cachDung(scene)) {
+          report(segment.start, id, 'mã cảnh hoặc hiệu ứng lệch bản dựng', 'đối chiếu mục Cách thể hiện trong mã');
+          continue;
+        }
+        if (!sampleFrame || binding.sourceFrame !== sampleFrame ||
+            typeof binding.sourceReference !== 'string' || !binding.sourceReference.trim()) {
+          report(segment.start, id, 'thiếu bằng chứng mẫu cùng khung', 'ghi sourceFrame và phiếu học kèm mốc của mẫu đã đo');
+        }
+        const renderedCue = typeof trigger === 'string'
+          ? trigger.split('.').reduce((value, key) => value?.[key], scene) : undefined;
+        if (!Number.isFinite(cue) || cue < Math.max(segment.start, scene.start) ||
+            cue >= Math.min(segment.end, held[id]?.end ?? scene.end) ||
+            !Number.isFinite(renderedCue) || Math.abs(cue - renderedCue) > 0.001) {
+          report(segment.start, id, 'mốc kích hoạt lệch mã hoặc nằm ngoài đoạn ý hay cảnh', 'nghe lại cụm lời và đặt đúng mốc');
+        }
+        if (bindings.has(id)) {
+          report(segment.start, id, 'một cảnh được gắn nhiều lần', 'gắn cảnh với ý kích hoạt nó');
+        }
+        bindings.set(id, segment);
+      }
+    }
+    for (const scene of noiDungThiGiac) {
+      if (!bindings.has(scene.id)) report(scene.start, scene.id, 'cảnh chưa gắn với đoạn ý', 'ghi mã cảnh, hiệu ứng và mốc trong bản đồ ý');
+    }
+  }
+
+  const comparisonGroup = (scene) => scene.type === 'bocuc' && scene.kieu === 'side-card'
+    ? 'bocuc:side-card' : nhomThiGiac(scene);
+  const ordered = [...noiDungThiGiac].sort((a, b) => a.start - b.start);
+  const groups = new Map();
+  for (const scene of ordered) {
+    const group = comparisonGroup(scene);
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(scene);
+  }
+  for (const [group, scenes] of groups) {
+    const ideas = new Set(scenes.map((scene) => bindings.get(scene.id)?.id).filter(Boolean));
+    const adjacent = ordered.some((scene, index) => {
+      const next = ordered[index + 1];
+      return next && comparisonGroup(scene) === group && comparisonGroup(next) === group &&
+        (!bindings.has(scene.id) || bindings.get(scene.id) !== bindings.get(next.id));
+    });
+    const dominant = ordered.length >= 3 && scenes.length * 2 > ordered.length;
+    if (ideas.size === 1 && scenes.every((scene) => bindings.has(scene.id))) continue;
+    if (!(adjacent || dominant)) continue;
+
+    const comparison = scenes.find((scene) => {
+      const entry = bindings.get(scene.id)?.comparison;
+      return entry?.scene === scene.id && typeof entry.alternative === 'string' &&
+        entry.alternative.trim() && entry.alternative.trim() !== cachDung(scene) &&
+        typeof entry.observation === 'string' && entry.observation.trim();
+    });
+    if (!comparison) {
+      report(scenes[0].start, group, `bố cục lặp ở ${scenes.map((scene) => scene.id).join(', ')}`,
+        'thử cách thể hiện khác trên một cảnh đại diện và ghi kết luận so sánh trong đoạn ý');
+      continue;
+    }
+    if (preview) {
+      const id = comparison.id;
+      const evidence = path.join(P, 'checks/motion/alternatives');
+      let selected, alternative;
+      if (/^[a-zA-Z0-9_-]+$/.test(id)) {
+        try {
+          selected = fs.readFileSync(path.join(evidence, `${id}-selected.jpg`));
+          alternative = fs.readFileSync(path.join(evidence, `${id}-alternative.jpg`));
+        } catch {}
+      }
+      if (!selected?.length || !alternative?.length || selected.equals(alternative)) {
+        report(comparison.start, id, 'thiếu hai khung thử khác nhau', 'lưu ảnh cách chọn và cách thay thế ở cùng mốc');
+      }
+    }
+  }
+}
 const BO_QUA = new Set(['hook', 'cta', 'action']);   // mở đầu, màn hành động, màn chốt có chỗ cố định
 const chuoi = list.map(flat).filter((s) => !BO_QUA.has(s.type)).sort((a, b) => a.start - b.start);
 for (let i = 1; i < chuoi.length; i++) {
@@ -269,6 +374,28 @@ for (let i = 1; i < chuoi.length; i++) {
       bao('P2', 0, 'cả video', `chỉ ${moi.length} kiểu khác ${ba.length} tập gần nhất (${moi.join(', ') || 'không có'}) — video sẽ trông giống các tập trước`,
         'đổi hiệu ứng / chuyển cảnh bằng kiểu khác trong kho (layout-design/layout.md, custom/ của khuôn) hoặc tự viết, giữ gọn');
   }
+}
+// KHO ĐÃ HỌC CÓ TÍN HIỆU MÀ KHÔNG DÙNG (khuôn dựng duy nhất, David duyệt 30/11/2026): lời có dạng khớp một kiểu đã học mà kịch bản
+// không dùng kiểu đó → nhắc P1 (khi --official là P0 nếu cả video chỉ dùng chữ nhấn kiểu sticker). Chữ sticker chiếm quá nửa cảnh nội dung → P1.
+{
+  let cap = [];
+  try { cap = ((await imp('captions.js')).default || []).map((c) => ({at: c.start, t: String(c.text || '')})); } catch {}
+  if (!cap.length) try { cap = ((await imp('cut-list.js')).SUBS || []).map((c) => ({at: c.start, t: String(c.text || '')})); } catch {}
+  const S = list.map(flat), co = (f) => S.some(f);
+  const kieu = (k) => co((x) => x.type === 'bocuc' && (x.kieu || 'person-box') === k);
+  const dem = (re) => cap.filter((c) => re.test(c.t));
+  const TIN = [
+    [dem(/\?/), 3, kieu('question') || co((x) => x.type === 'callout'), 'bocuc question (câu hỏi then chốt / người hỏi)'],
+    [dem(/\b(đừng|thay vì|sai|không nên)\b/i), 2, kieu('right-or-wrong') || co((x) => x.type === 'illus' && x.mode === 'vs'), 'bocuc right-or-wrong · illus vs'],
+    [dem(/\b(đầu tiên|tiếp theo|sau đó|cuối cùng|thứ nhất|thứ hai|bước)\b/i), 3, co((x) => (x.type === 'diagram' && x.mode === 'chuoi') || ['side-card', 'progress', 'contents'].includes(x.kieu) || (x.type === 'illus' && ['list', 'flow'].includes(x.mode))), 'diagram chuoi · bocuc side-card / progress'],
+    [dem(/\b(không phải|mà là|trước đây|bây giờ|thành)\b/i), 3, co((x) => (x.type === 'diagram' && x.mode === 'from-to') || (x.type === 'illus' && x.mode === 'vs') || x.kieu === 'side-card'), 'diagram from-to · side-card gạch chữ'],
+  ];
+  for (const [hit, n, used, goiY] of TIN) if (hit.length >= n && !used)
+    bao('P1', hit[0].at, 'kho đã học', `lời có ${hit.length} câu khớp tín hiệu mà kịch bản không dùng ${goiY}`, 'xem selection-guide.md bảng tín hiệu; không chọn thì ghi "Ứng viên khác" và lý do trong scene-plan.md');
+  const nd = S.filter((x) => !['captions', 'cta', 'endcard', 'cover', 'stage', 'lower', 'hook', 'title'].includes(x.type));
+  const pow = nd.filter((x) => x.type === 'pow');
+  if (nd.length >= 3 && pow.length * 2 > nd.length)
+    bao('P1', pow[0].start ?? 0, 'cả video', `chữ sticker (pow) chiếm ${pow.length}/${nd.length} cảnh nội dung`, 'dùng kiểu theo dạng lời: nhan, side-card, question, chuoi, right-or-wrong…');
 }
 // mở đầu 3 giây
 if (false && list.length && !list.map(flat).some((s) => s.start <= 0.5 && ['hook', 'chips', 'pow', 'kinetic'].includes(s.type)))

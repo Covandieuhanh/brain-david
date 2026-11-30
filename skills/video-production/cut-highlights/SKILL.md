@@ -4,7 +4,7 @@ description: Cắt một video dài (bản YouTube 5–60 phút) thành các cli
 ---
 # Cắt đoạn nổi bật cho mọi mục video ngắn
 
-> **Thẻ bước (bắt buộc với mọi AI, quy trình phiếu việc (mã A10)):** dự án tạo bằng `create-highlights.sh` (mỗi clip: `create-montage.sh`, quy trình ghép nhiều video (mã MONTAGE); nguồn podcast: quy trình dựng podcast thành video đồ hoạ (mã B7)) thì phiếu việc quy trình **quy trình cắt đoạn nổi bật (mã B8)** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B8.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
+> **Thẻ bước (bắt buộc với mọi AI, quy trình phiếu việc (mã A10)):** dự án tạo bằng `create-highlights.sh` (mỗi clip: `create-video.sh`, khuôn dựng duy nhất, phiếu quy trình dựng video tự quay (mã B6); nguồn podcast: quy trình dựng podcast thành video đồ hoạ (mã B7)) thì phiếu việc quy trình **quy trình cắt đoạn nổi bật (mã B8)** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B8.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`) hay lệnh chuẩn âm.
 
 **Chọn hiệu ứng và thẩm mỹ trước khi viết cảnh.** Áp dụng [hướng dẫn dùng chung](../layout-design/selection-guide.md) bước 2b và 4d cho đầu vào này. Chọn bố cục, hiệu ứng và nhịp theo ý và hình mẫu. Xem thử để kiểm tra mặt người nói ở các điểm chuyển. Nếu mẫu thiếu công cụ, chuyển thể hoặc ghi lý do chọn ứng viên khác. Xem các cảnh liên tiếp trên video thử để xác nhận bố cục, nhịp và vùng an toàn.
 
@@ -49,7 +49,7 @@ thời gian, không có thẻ cuối, màn chốt trên hình, kết ở chữ c
 7. **Thẻ tiêu đề mở đầu** (chuẩn DOAC/Mel Robbins): **cụm nguyên văn then chốt nhất của clip**, Claude tự chọn, ngắn, 2 dòng, nửa trên khung; nêu
    điều được mất, kết quả hoặc mâu thuẫn của clip nếu lời nói có. Câu hook (câu chạm) vẫn là lời thật ngay giây 0. Ghi tiêu đề và mốc câu gốc vào cut-plan.md.
 8. **Nhịp kênh lớn**: **cắt cứng** giữa các câu, không phóng to xen kẽ ở điểm cắt (shared-rules mục 2); khoảng lặng ít nhất 0,45 s **trong** câu và
-   > 0,6 s **giữa** câu rút còn khoảng 0,24 s; phụ đề **cụm trọn ý 5–8 chữ, cỡ bằng chữ thẻ, ẩn khi lớp chữ motion graphic hiện** (shared-rules mục 3). Giữ 1 s lặng sau câu hỏi kêu gọi. Kiểu cũ có chip tua chỉ khi David yêu cầu: `--jump-style` cho `cut-highlights.py` + `highlight-cut-list.py`.
+   > 0,6 s **giữa** câu rút còn khoảng 0,24 s; phụ đề **cụm trọn ý 5–8 chữ, cỡ bằng chữ thẻ, ẩn khi lớp chữ motion graphic hiện** (shared-rules mục 3). Giữ 1 s lặng sau câu hỏi kêu gọi. Kiểu cũ có chip tua chỉ khi David yêu cầu: `--jump-style` cho `cut-highlights.py`, rồi `apply-highlights.py` ghi các chip vào `highlights.js`.
 9. **Hai tông** theo cảm xúc lời nói, được đổi giữa chừng (mỗi lần đổi tông là một điểm nhấn cảm xúc):
    | | **Sôi động** `soi` (mẹo, tin vui, kết quả, lời mời) | **Lắng** `lang` (tâm sự, nỗi đau, mất mát, câu hỏi day dứt) |
    |---|---|---|
@@ -59,14 +59,14 @@ thời gian, không có thẻ cuối, màn chốt trên hình, kết ở chữ c
    Nhạc lấy từ **kho nhạc kênh** (`$SKILL/assets/music/`), Claude tự chọn theo tuyến nội dung (khối 09). Mức nhạc
    theo chuẩn âm lượng chung (thấp hơn giọng khoảng 23 dB). Không có nhãn kỹ thuật, không có thẻ "TẬP NÀY CÓ GÌ?" hay tên vòng.
 10. **Chừa cho bản đầy đủ đúng chỗ**: chừa một chuyện khác hoặc ý mở rộng; ý trong clip phải đi đến hết. Câu mở đầu ưu tiên điều bất ngờ, kết quả lớn hoặc điều được mất hơn lời than chung chung.
-11. **Không thẻ cuối; clip dọc không thanh thời gian, clip ngang có thanh thời gian** (video dọc ngắn: `shared-identity.md` mục 1). `highlight-cut-list.py` vẫn ghi `ENDCARD` từ
-    `"endcard"` trong options.json (tên tập gốc, người nói) nhưng mẫu tự bỏ ở video dọc ngắn; ghi đủ để dùng khi David cần bản dọc dài.
+11. **Không thẻ cuối; clip dọc không thanh thời gian, clip ngang có thanh thời gian** (video dọc ngắn: `shared-identity.md` mục 1). `apply-highlights.py` ghi thẻ cuối từ
+    `"endcard"` trong options.json (tên tập gốc, người nói) nhưng khuôn tự bỏ ở video ngắn; ghi đủ để dùng khi David cần bản dài.
     Không có tên tập gốc thì tra sổ danh mục nội dung; vẫn không có thì ghi chỗ trống trong báo cáo (`../brand-identity.md`).
 12. **Tự chọn, không hỏi** (`working-standards.md` mục 2): nhận yêu cầu cắt là Claude tự chọn ý, tiêu đề, câu màn chốt rồi dựng trọn
     một mạch. Chỉ dừng lại hỏi khi không ý nào đạt 4 câu hoặc câu chủ chốt xung đột với lằn ranh. Luôn ghi rõ đã chọn gì trong báo cáo để David sửa ở bản cuối.
 13. **Học từ 20 đoạn nổi bật Việt** (`references/learn-from-20-vietnamese-highlights.md`):
     - **Tiêu đề ghim** (mặc định tắt, hồ sơ `tit_ghim: false`, vì khung dọc mỗi lúc ít thành phần): ghi `"tit"` vào từng option của options.json
-      (`highlight-cut-list.py` tự viết `pow` mở đầu); `"pin": true` để tiêu đề thu nhỏ thành dải dưới dấu kênh suốt clip tới màn chốt (`pinTitle`).
+      (thẻ tiêu đề mở đầu là cảnh câu đắt của mục 7A); `"pin": true` để tiêu đề thu nhỏ thành dải dưới dấu kênh suốt clip tới màn chốt (`pinTitle`).
       Nhánh podcast: `STAGE.title` là tiêu đề.
     - **Khung bìa ở 0,3 s** (thẻ tiêu đề và mặt người nói rõ) — ghi mốc này vào posting.md.
     - **Cảnh phản ứng**: nguồn có khán giả hoặc người dẫn thì piece thêm `"react": {"at": <giây nguồn ngay sau cụm đắt>, "from": <giây
@@ -92,51 +92,26 @@ Chỉ có phụ đề, không có video thì làm bước 2–5, trả bảng c�
 | 7B | Chẩn đoán → tự chọn · dựng nguồn podcast / đồ hoạ (mục dưới) | [12](../modules/12-podcast-stage/README.md) · [07](../modules/07-illustration-scenes/README.md) · [08](../modules/08-ending/README.md) · [17](../modules/17-quality-control/README.md) |
 | 8 | Phát hành: lịch đăng, khung bìa, mô tả, bình luận ghim, số liệu | [15](../modules/15-publishing/README.md) · [16](../modules/16-metrics-analysis/README.md) |
 
-### 7A. Dựng — nguồn có người nói (`edit-video-by-style` chế độ ghép clip, `references/multi-segment-video.md`)
-Hai lệnh `lift-frame.py` và `protect-overlay.py` dưới đây **chỉ dùng cho khung dọc**; khung ngang theo mục "Highlight ngang".
-Làm lần lượt cho từng clip `<id>` (A, B…). `cuts/<id>.mp4` của bước 6 chỉ để **kiểm lời**; bản dựng đọc trực tiếp video gốc theo mốc trong options.json (mỗi câu thêm
-`"tone": "lang"|"soi"`, câu dùng cho màn chốt thêm `"cta": true`):
+### 7A. Dựng — nguồn có người nói (khuôn dựng duy nhất, phiếu quy trình dựng video tự quay (mã B6))
+Mọi video đi qua một quy trình dựng và một khuôn dựng duy nhất (`../shared-rules.md` mục 8); clip nổi bật chỉ khác ở tham số (khung theo video gốc, thời lượng ngắn,
+một hay nhiều đoạn ghép). Làm lần lượt cho từng clip `<id>` (A, B…), mỗi clip một dự án và một phiếu:
 ```bash
-LOI_SAN="$P/checks/source" zsh $BASE/scripts/create-montage.sh highlight-<tên>-<id> "$P/source-media.<ext>"   # chạy nền → ~/Movies/videos/<mã video gốc>/<ngày>-<tên>/3-highlights/clip-<id> = $E (c1 = video gốc; LOI_SAN = dùng lại lời đã chép, không chép lại cả video cho mỗi clip)
-python3 -I $SKILL/scripts/highlight-cut-list.py "$P" "$E" <id>                   # → $E/motion/src/cut-list.js viết sẵn
-cp $SKILL/assets/music/*.mp3 "$E/motion/public/sound-effects/"                 # kho nhạc kênh (soi-*, lang-*)
+zsh $BASE/scripts/create-video.sh highlight-<tập>-<id> "$P/cuts/<id>.mp4"      # → $P/clip-<id> = $E, mở phiếu mã B6; nguồn là đoạn đã cắt cứng, đã rút lặng
+python3 -I <repo>/automation/work-ticket/work-ticket.py next "$E"               # đi đủ các bước của phiếu
 ```
-`highlight-cut-list.py` viết: các câu `p1…pN` **cắt cứng**, khoảng lặng trong câu đã rút (đoạn con `p2b`, `p2c`…), không phóng to xen kẽ;
-`SUBS` (giây timeline, chữ đúng câu nguyên văn — hiện cụm 5–8 chữ nhờ `SHORT = true`); `TS(src)` đổi giây video gốc thành giây
-timeline cho lớp phủ; `TONE` và `MUSIC.tracks`; `CTA` là câu kêu gọi hành động nguyên văn (nếu có); `HL = {…, bar: false}` (không có thanh tập gốc).
-Claude chỉnh tiếp trong cut-list.js:
-- **Phụ đề**: sửa chính tả, đánh dấu từ khoá bằng `hl` (từ trong `hl` hiện màu cam khi tới nhịp của nó).
-- **Chẩn đoán trước** (bắt buộc, render bị chặn nếu thiếu): chạy `python3 -I $BASE/scripts/diagnosis.py "$E"` rồi đọc `$E/checks/style-suggestions.md`
-  (công cụ dò dạng từng câu) rồi ghi `$E/scene-plan.md` mục `## Chẩn đoán` (mẫu, thẩm mỹ, bảng ý ứng với kiểu) theo `../layout-design/selection-guide.md`.
-  Không chép lớp phủ của clip hay tập trước.
-- **OVERLAYS** theo bảng ý ứng với kiểu (mốc bằng `TS(<giây>)`; mọi chữ nguyên văn): liệt kê hoặc các bước dùng `illus list` · `chips` · `diagram tang` ·
-  so sánh, đổi ý dùng `illus vs` · `diagram from-to` · con số người nói dùng `illus count` · nhân quả dùng `illus flow` · `diagram handoff` ·
-  giao việc dùng `action` (`quote` nguyên văn) · câu hỏi then chốt dùng `callout` · điểm chốt dùng `pow` (tối đa 14 ký tự/dòng). **pow không phải mặc định.**
-  Nền cảnh `phong: 'hat'` cho đoạn lắng. Mật độ theo nội dung: dày hơn ở `soi`, thưa hơn ở `lang`.
-- **Hình**: chọn cỡ khung, nhịp cắt và `replay` theo khoảnh khắc.
-- `CTA.kind` theo việc được kêu gọi (lưu dùng `save`, bình luận dùng `comment`…); không có câu kêu gọi hành động thì không đặt `CTA` (luật không tự động vào mạng xã hội và quyền riêng tư).
-- **Thẻ tiêu đề mở đầu** (luật 7): `{type: 'pow', start: 0, end: 2.5, text: '<TÍT nguyên văn>', y: 300}` — nửa trên khung, tách khỏi phụ đề.
-  `ENDCARD` do `highlight-cut-list.py` ghi (luật 11), mẫu tự bỏ ở video dọc ngắn.
-Rồi làm như multi-segment-video.md: chạy `python3 -I $BASE/scripts/lift-frame.py "$E"`, rồi `python3 -I $BASE/scripts/protect-overlay.py "$E"` (lớp phủ che mặt hoặc thân trên thì
-chuyển thành toàn màn hình; tiêu đề ghim che đầu thì ẩn), rồi `node stills.mjs <mốc>` (chụp: thẻ tiêu đề, mỗi pow/action lúc đầy nhất, 2–3 mốc thấy phụ đề,
-ngay sau 1–2 điểm cắt, cuối clip thấy màn chốt), sửa tới khi không còn lỗi, rồi `node export-show.mjs` (chạy nền; render các clip nối tiếp,
-không chạy song song vì tốn RAM). Không có bước duyệt kế hoạch ghép của chế độ ghép nhiều clip (luật 12).
-
-### Highlight ngang (video gốc ngang) — nguồn người nói, mẫu ghép
-- `cut-list.js`: `W = 1920`, `H = 1080`; `THE_CUOI = false` (kết ở màn chốt); thanh thời gian tự có (khung ngang). Bỏ `lift-frame.py` và
-  `protect-overlay.py` (chỉ tính cho khung dọc) — tự rà soát bằng ảnh chụp thử: `pow` đặt `x` (tâm khối chữ, px) vào vùng trống cạnh người nói.
-- Nguồn nhiều video dài (ổ đĩa không đủ dung lượng để chép bản gốc): chép lời trên bản dung lượng nhỏ ghép các video, chọn ý, rồi cắt các cửa sổ cần dùng từ file gốc
-  (1920×1080, 30 fps) ghép thành `source-media.mp4` mới và chép lời lại — mốc trong `options.json` theo nguồn mới.
-- **Đoạn ghép mở đầu (intro)** khi David yêu cầu: thêm vào đầu `RAW` các đoạn `m1…` (câu then chốt giữ tiếng ≈ 3 s, rồi cảnh câm thật sự khác nhau
-  2 phách bài `intro-lively`/`intro-calm`), `D = segStart('p1')`; phụ đề phần chính cộng `D`, `TS()` bỏ qua đoạn `m`; thẻ `title` `over` trên dải
-  cảnh câm, chữ nguyên văn; nhạc `tracks` gồm bài intro và bài phần chính, `loudRanges` là dải cảnh câm. Luật chọn cảnh ở `multi-segment-video.md` mục 2d.1.
-  Mẫu: `videos/dji-0030-1911/2026-11-19-marketing-pain-points-and-needs/3-highlights/clip-A`.
-- **Thêm bản dọc từ nguồn ngang (chỉ khi David yêu cầu)**: không cắt thẳng mà đổi khung `source-media.mp4` bám theo người nói (`analyze-reframe.sh` và `reframe-plan.py`
-  trong dự án phụ `clip-<id>-doc/rekhung`, `media/source-video.mp4` là liên kết cứng tới c1; mọi câu bám người đang nói, cảnh intro đặt `cx` riêng,
-  cảnh có người đi ngang hoặc thấy cả quán thì dùng `wide`), rồi chép `motion` của bản ngang, c1 là bản dọc (cùng thời lượng nên giữ nguyên mốc),
-  `W = 1080`, `H = 1920`, bỏ `pow.x`; người ngồi cả thân lấp giữa khung thì `pow` đặt `y` vào dải trống trên đầu (đỉnh đầu khoảng 650 px thì đặt `y: 300`);
-  thẻ `title` trên intro thêm `keep: true` để không thành toàn màn hình che hết cảnh câm. Rồi chạy `lift-frame.py`, rồi `protect-overlay.py`, rồi chụp thử như 7A.
-  Mẫu: `videos/dji-0030-1911/2026-11-19-marketing-pain-points-and-needs/3-highlights/clip-B-doc`.
+Riêng clip nổi bật trong các bước của phiếu:
+- **Làm sạch:** đoạn đã cắt sạch nên chạy `analyze-cleanup.sh`, đặt mọi điểm cắt `ok: false`, rồi `apply-cleanup.py` — có mốc từng chữ của chính clip, không cắt lần hai.
+- **Chép lời và phụ đề:** sửa chính tả theo lời đã sửa của `$P` (`checks/source/`), sửa cả `checks/cleanup/word-timestamps.srt` để máy khớp chữ đọc đúng.
+- **Tông và nhạc:** sau bước phụ đề chạy `python3 -I $SKILL/scripts/apply-highlights.py "$P" <id> "$E"` để ghi `motion/src/highlights.js` (`nhac` theo `tone` từng câu,
+  `bar: false`); ghi `tuyen` vào `motion/src/projects.js` theo tuyến nội dung (khối 09).
+- **Chẩn đoán và kịch bản cảnh:** `diagnosis.py` gợi ý theo dạng lời; chọn trong kho có mẫu (`../layout-design/selection-guide.md`), không chọn kiểu đã lưu trữ
+  (`check-effects-have-models.py` chặn). Chọn thẻ mở và màn chốt từ mẫu đã học cùng khung xuất theo [hướng dẫn chọn cách trình bày](../layout-design/selection-guide.md).
+  Giao diện câu đắt The Diary Of A CEO áp dụng khi xuất dọc vì mẫu đo là Short dọc. Khi xuất ngang, nếu chưa có mẫu ngang hợp ý, dùng lời nói, hình gốc và phụ đề.
+  Câu hỏi, liệt kê và đổi ý dùng bố cục được học cho đúng dạng lời và khung. Không dùng chữ to mặc định.
+- **Khung dọc từ nguồn ngang** (chỉ khi David yêu cầu): đổi khung `cuts/<id>.mp4` bám người nói bằng `analyze-reframe.sh` và `reframe-plan.py` trước khi tạo dự án.
+- **Đoạn ghép mở đầu (intro)** khi David yêu cầu: nguồn là danh sách đoạn `.tsv` (câu then chốt giữ tiếng khoảng 3 giây, rồi cảnh câm khác nhau có cột `mute`, rồi các câu
+  của clip), `create-video.sh` nối thành một nguồn. Luật chọn cảnh ở `../edit-video-by-style/references/multi-segment-video.md` mục 2d.1.
+- Xuất bằng `render-layers.mjs` rồi `export-final.py` như mọi video; soát bằng `check-final.py`.
 
 ### Nguồn đã làm sạch từ video tối đa 3 phút — dựng bằng mẫu 1 video
 Bản sạch của video tối đa 3 phút đã rút khoảng lặng rồi, nên **không rút lặng lần hai** (lần hai dễ cắt mất chữ nói nhỏ): ghép các đoạn trọn
@@ -184,10 +159,11 @@ Mẫu: `videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-{A,B,
 ## Bảng phụ thuộc (sửa X thì chạy lại Y)
 | Sửa | Chạy lại |
 |---|---|
-| options.json (câu, mốc, tit, react, tone) | cut-highlights.py (kiểm lời) → highlight-cut-list.py → lift-frame.py → protect-overlay.py → stills → render |
-| cut-list.js sửa thủ công (OVERLAYS, SUBS) | protect-overlay.py → stills → export-show.mjs |
-| 7B: cuts/<id>.mp4 | create-podcast.sh … → apply-highlights.py → render-layers.mjs → podcast-background.py → export-final.py |
-| hồ sơ highlights | highlight-cut-list.py / cut-highlights.py chạy lại |
+| options.json (câu, mốc, tit, react, tone) | cut-highlights.py (kiểm lời) → create-video.sh (dự án clip mới) → các bước phiếu mã B6 |
+| tone trong options.json | apply-highlights.py → export-final.py |
+| scenes.js của clip | review-scenes.mjs → face-position.sh → chụp thử → render-layers.mjs → export-final.py |
+| 7B: cuts/<id>.mp4 | create-video.sh … audio → apply-highlights.py → render-layers.mjs → podcast-background.py → export-final.py |
+| hồ sơ highlights | cut-highlights.py chạy lại |
 
 ## Tiêu chí đạt
 - Mỗi clip đạt đủ bốn câu chọn ý (`chon_y`), báo cáo ghi 4 câu, lời đọc nối và mốc đoạn ghép

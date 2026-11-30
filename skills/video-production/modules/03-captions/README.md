@@ -6,7 +6,7 @@ description: "Khối 03 phụ đề: video dài hộp đầy câu, video dọc c
 
 **Dùng trong:** cả 4
 **Đầu vào:** checks/source/word-timestamps.srt + transcript.srt
-**Đầu ra:** motion/src/captions.js (1 video, podcast) · SUBS trong cut-list.js (ghép)
+**Đầu ra:** motion/src/captions.js (mọi loại video, khuôn dựng duy nhất)
 **Tham số hồ sơ:** chung: phu_de.*
 **Sửa khối này thì chạy lại:** 17 (render lại lớp captions)
 
@@ -32,7 +32,7 @@ python3 -I $SKILL/scripts/captions.py "$P"          # checks/source/word-timesta
   Lệch > 3 s = P0, sửa bằng `--fix` (chỉ thay dòng lệch lớn); lệch 1,5–3 s dồn một chỗ thì nghe lại. Cắt bản theo hướng / clip từ phụ đề
   bản dài: chép lời lại chính đoạn ghép (không nhạc) rồi canh mốc theo đó.
 - **Chỗ ngắt dòng**: không tách đôi từ ghép ("chia | sẻ", "giải | trình"); ngắt trước từ nối (thì, là, nhưng, mà…).
-Lớp motion graphic có chữ đang hiện thì phụ đề ẩn đúng khoảng đó (captions.jsx `LOP`, show.jsx `nhuong`). Highlight: `highlight-cut-list.py` chia dòng bằng quy hoạch động — ngắt ở hết câu / dấu phẩy / trước từ nối, không ngắt sau "rất, của, là, những…".
+Lớp motion graphic có chữ đang hiện thì phụ đề ẩn đúng khoảng đó (captions.jsx `LOP`). Highlight: phụ đề chia dòng bằng quy hoạch động — ngắt ở hết câu / dấu phẩy / trước từ nối, không ngắt sau "rất, của, là, những…".
 Phụ đề nằm trong dải 140 px ở **đáy vùng an toàn**; cảnh toàn màn hình chừa trống dải này (vị trí lớp phủ: khối 05). Render tự động
 (`captions` xuất ra `captions.mov`, đè trên cùng ở bản cuối).
 
@@ -43,7 +43,7 @@ Các cụm tô cam trong `hl` là điểm nội dung cần nhấn bằng hình. 
 Giữ một điểm đọc. Nếu chuyển động đã mang cụm chữ lên hình, phụ đề nhường theo quy tắc chung. Với chuyển động bằng hình không có chữ, giữ phụ đề nhấn cam để hình và lời bổ sung nhau. Chọn kiểu theo ý, hình nguồn và mẫu đã đo.
 
 ## Bảng tự sửa chữ (David tự sửa chữ, không tốn lượt Claude)
-Áp dụng dự án có `motion/src/scenes.js` (làm video, podcast, clip podcast dọc). Dự án ghép (`cut-list.js`) chưa có: sửa qua Claude.
+Áp dụng dự án có `motion/src/scenes.js` (làm video, podcast, clip podcast dọc). Dự án ghép cũ (`cut-list.js`, khuôn đã lưu trữ) chưa có: sửa qua Claude.
 ```bash
 node $SKILL/scripts/on-screen-text.mjs xuat "$P"            # → $P/on-screen-text.txt: chữ từng cảnh, ý đang bàn, phụ đề
 # David mở file, sửa phần sau dấu | rồi lưu

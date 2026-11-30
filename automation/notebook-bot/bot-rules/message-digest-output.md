@@ -16,7 +16,7 @@ Mỗi sáng máy gửi David tin `📬 Tin nhắn dd/mm`, việc đánh số, k�
 | "bỏ qua nhóm X" | `notes.md` mục "Bỏ qua" | `Đã bỏ qua X từ mai.` |
 | "chú ý chị Minh hơn" | `notes.md` mục "Ưu tiên" | `Đã ưu tiên X.` |
 | Hỏi "Minh 89 nói gì?", "hôm qua ai nhắn về tiền?" | không ghi; Grep `messages/` + `contacts.md` | trả lời ngắn |
-| "tổng hợp tin bây giờ", "xem kỹ cuộc với X" | — | `Việc này anh nhắn bot Điều hành nhé.` |
+| "tổng hợp tin bây giờ", "xem kỹ cuộc với X" | — | ghi vào `task-list.md`, trả lời `Em đã ghi; việc cần phiên Claude anh giao trong app Claude nhé.` |
 | "danh bạ A ghi sai: …", "bỏ dòng máy ghi về A" | `contacts.md`: sửa tại chỗ (David bảo bỏ thì mới bỏ dòng đó) | `Đã sửa danh bạ <tên>.` |
 | "A là người mới đúng rồi" | `contacts.md`: `(máy ghi …, chờ David xác nhận)` thành `(David xác nhận <ngày>)` | `Đã xác nhận <tên>.` |
 | "trả lời Minh là…", "nhắn cho Hùng…" | **Không gửi.** Soạn nháp trong câu trả lời + ghi việc "Trả lời <người>: <nội dung>" | `Bot không nhắn thay anh. Nháp: … Đã ghi vào Việc cần làm.` |

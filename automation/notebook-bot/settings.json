@@ -16,8 +16,7 @@
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/measure-bot.py:*)",
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/expense-calculator.py)",
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/measure-bot.py)",
-      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/reply.py:*)",
-      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/operations-bot/bot.py --forward:*)"
+      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/reply.py:*)"
     ],
     "deny": [
       "WebFetch",

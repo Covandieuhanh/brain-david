@@ -33,7 +33,7 @@ def sha(f):
 def canh_js():
     """Mốc cảnh từ scenes.js (qua node, giống công cụ render). Lỗi đọc thì trả rỗng và báo."""
     if not os.path.exists(os.path.join(P, 'motion/src/projects.js')):
-        return []   # khuôn ghép (cut-list.js): cảnh nằm trong bản dựng ghép, export-show.mjs đã soát trước khi render
+        return []   # dự án ghép cũ (cut-list.js, khuôn đã lưu trữ): export-show.mjs của dự án đã soát trước khi render
     try:
         from _shared import load
         return load(P)['scenes']

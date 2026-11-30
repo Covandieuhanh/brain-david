@@ -8,7 +8,7 @@ Từ 20/11/2026, David dùng **hai bot**, mỗi bot một kiểu việc (David d
 
 | Bot | Lo việc gì | Chạy bằng |
 |---|---|---|
-| **Sổ nhớ** ([../notebook-bot/](../notebook-bot/README.md)) | Đời sống: ghi sổ, nhắc giờ, thói quen, ăn uống, thể trạng, tóm tắt sáng, tin nhắn tổng hợp 📬 | Phiên Claude (cần hiểu lời nói tự do) |
+| **Sổ nhớ** ([../notebook-bot/](../../notebook-bot/README.md)) | Đời sống: ghi sổ, nhắc giờ, thói quen, ăn uống, thể trạng, tóm tắt sáng, tin nhắn tổng hợp 📬 | Phiên Claude (cần hiểu lời nói tự do) |
 | **Điều hành** (đây) | Các phiên Claude: giao việc, nhắn tiếp `#N`, đóng phiên, nhắn phiên đang mở, xem đang chạy / việc dở, duyệt 🔐 ❓, báo cáo phiên, cảnh báo máy, 📶 | Script [bot.py](bot.py): trả lời tức thì, không tốn token, không phụ thuộc đăng nhập Claude |
 
 Vì sao tách theo **cách dùng**, không theo ba hướng nghề: ba hướng nghề là cách phân loại nội dung, còn bot là cửa tương tác. Tin cần nhanh (duyệt, báo cáo) không được chìm giữa tin hỏi thăm ăn uống, và việc điều khiển không cần Claude hiểu lời. Chỉ thêm bot mới khi có dòng việc thật, ví dụ cảnh báo giá cho hướng tài chính.

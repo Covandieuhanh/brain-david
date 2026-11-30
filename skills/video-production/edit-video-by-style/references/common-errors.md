@@ -140,7 +140,13 @@ description: "Lỗi thường gặp khi dựng video (ffmpeg, Remotion, Whisper�
 - Người dùng không xem được video trong khung chat thì Claude gửi file bằng SendUserFile và mô tả cảnh theo mốc thời gian.
 - Mật khẩu, tải video từ mạng: `../../shared-rules.md` mục 8.
 
-## Chế độ ghép nhiều clip
+## Một quy trình, một khuôn dựng
+- **Hai khuôn dựng song song làm hiệu ứng mới không tới được clip nổi bật và vlog** (gặp 29/11/2026, clip nổi bật quán cà phê): hiệu ứng có mẫu chỉ nối vào
+  `remotion-template`, còn clip nổi bật và vlog dựng bằng khuôn ghép (`show.jsx`, `pow`, `chips`, `action`) nên ra lại hiệu ứng cũ đã lưu trữ, máy soát không chặn được.
+  Luật: mọi video đi qua `create-video.sh` và một khuôn duy nhất (`../../shared-rules.md` mục 8); khuôn ghép cũ chỉ còn ở `../archive/` để dựng lại dự án cũ.
+- Thẻ trắng hiện trước chữ hơn 1 giây trông như khung trống: đặt `start` của thẻ bên sát mốc dòng đầu (khoảng 0,3 s trước), soát bằng bảng ảnh mỗi giây của bản cuối.
+
+## Chế độ ghép nhiều clip (dự án cũ dựng bằng khuôn ghép đã lưu trữ)
 - **macOS không phân biệt hoa/thường tên file**: `show.jsx` và `show.js` là MỘT file nên import nhầm, lỗi
   "A value of `undefined` was passed to the `component` prop". Đặt tên khác hẳn (show.jsx và cut-list.js).
 - **Whisper bịa đặt câu khi không có lời** ("Hãy subscribe cho kênh Ghiền Mì Gõ…" lặp cả clip) thì so với `loudness.txt`,
@@ -167,7 +173,7 @@ description: "Lỗi thường gặp khi dựng video (ffmpeg, Remotion, Whisper�
   CalledProcessError; chạy `node -e "import('file://…/cut-list.js')"` để thấy dòng lỗi.
 - `cite` có `{label: undefined}` nên JSON thành `{}`: kiểm `'cite' in s`, không dùng `s.get('cite')`.
 
-## Highlight (dùng chung template với cut-highlights)
+## Highlight (dùng chung template với cut-highlights; các dòng nhắc montage-template, highlight-cut-list.py chỉ đúng cho dự án cũ)
 - `motion/src/highlights.js` = null ở mọi dự án thường; có dữ liệu (apply-highlights.py) thì phụ đề hiện thanh tập gốc và hiệu ứng tua
   (transition.jsx, chỉ khi bật `--jump-style`) và export-final.py trộn `assets/sound-effects/transition.wav`. Sửa Captions/Timeline thì chụp thử cả dự án thường lẫn highlight.
 - export-final.py: chỉ số đầu vào của màn nguồn ảnh phải đếm sau mọi tiếng hiệu ứng (trước đây cố định n + 1 thì sai khi có ting).

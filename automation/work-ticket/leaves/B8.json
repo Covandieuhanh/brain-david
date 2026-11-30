@@ -3,7 +3,7 @@
  "ten": "Cắt đoạn nổi bật thành clip ngắn",
  "quy_trinh": "skills/video-production/cut-highlights/SKILL.md",
  "skill": "skills/video-production/cut-highlights",
- "nhac": "Clip cùng khung với video gốc; mọi chữ là nguyên văn lời người nói. Mỗi clip dựng trong dự án riêng có phiếu GHEP (hoặc quy trình dựng podcast thành video đồ hoạ (mã B7) khi nguồn podcast) và phải đạt trước khi giao.",
+ "nhac": "Clip cùng khung với video gốc; mọi chữ là nguyên văn lời người nói. Mỗi clip dựng trong dự án riêng bằng khuôn dựng duy nhất (create-video.sh, phiếu quy trình dựng video tự quay (mã B6); nguồn podcast thì phiếu quy trình dựng podcast thành video đồ hoạ (mã B7)) và phải đạt trước khi giao.",
  "dau_ra": [],
  "buoc": [
   {
@@ -45,11 +45,12 @@
   },
   {
    "id": "build-clips",
-   "ten": "Dựng từng clip trong dự án riêng, mỗi phiếu clip đạt",
+   "ten": "Dựng từng clip trong dự án riêng bằng khuôn dựng duy nhất, mỗi phiếu clip đạt",
    "ghi": "đường dẫn thư mục chứa các dự án clip (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/3-highlights)",
    "kiem": [
     "python3 -I {REPO}/automation/work-ticket/check-children.py \"{GHI}\""
-   ]
+   ],
+   "lenh": "zsh {REPO}/skills/video-production/edit-video-by-style/scripts/create-video.sh highlight-<tập>-<mã> {P}/cuts/<mã>.mp4 → làm theo phiếu của clip; sau bước chép lời chạy python3 -I {SKILL}/scripts/apply-highlights.py {P} <mã> <dự án clip> để có nhạc theo tông"
   },
   {
    "id": "publishing",

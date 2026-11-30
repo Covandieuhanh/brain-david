@@ -9,10 +9,12 @@ def _merge(a, b):
     return out
 TEN_CU = {"highlight": "highlights"}   # tên loại cũ trong dự án làm trước 14/11/2026
 def load(loai):
-    loai = TEN_CU.get(loai, loai)
+    """loai có thể là nhiều lớp nối bằng "+" (khuôn dựng duy nhất: "talking-video+highlights"), lớp sau ghi đè lớp trước."""
     c = json.load(open(os.path.join(D, "shared.json"), encoding="utf-8"))
-    p = os.path.join(D, loai + ".json")
-    return _merge(c, json.load(open(p, encoding="utf-8"))) if os.path.exists(p) else c
+    for lop in loai.split("+"):
+        p = os.path.join(D, TEN_CU.get(lop, lop) + ".json")
+        if os.path.exists(p): c = _merge(c, json.load(open(p, encoding="utf-8")))
+    return c
 def get(cfg, path, default=None):
     for k in path.split("."):
         if not isinstance(cfg, dict) or k not in cfg: return default

@@ -10,13 +10,13 @@ import CAPTIONS from '../captions.js';
 import {FULL_ORIGIN, FULL_SCALE, POD, VN, aboveGap} from '../podcast-frame';
 import {NenPhong, usePhong} from '../library/scene-background';
 
-export const FullShell = ({children, hold}) => {   // hold: không mờ ra ở cuối (màn chốt kết thúc video)
+export const FullShell = ({children, hold, keepVideoClear}) => {   // hold: không mờ ra ở cuối (màn chốt kết thúc video)
   const f = useCurrentFrame();
   const {durationInFrames: d} = useVideoConfig();
   // vào: mờ nhoè → nét, đuôi dài; ra: ngắn hơn ~40 %, tăng tốc, mờ nhoè (thư viện hình motion.js)
   const v = vaoRa(f, hold ? 1e9 : d, {vao: 9, ra: 5, mo: 12});
   return (
-    <AbsoluteFill style={{opacity: v.opacity, filter: v.filter, transform: `scale(${1.03 - 0.03 * tien(f, 0, 14, EASE.camera)})`}}>
+    <AbsoluteFill style={keepVideoClear ? undefined : {opacity: v.opacity, filter: v.filter, transform: `scale(${1.03 - 0.03 * tien(f, 0, 14, EASE.camera)})`}}>
       <NenPhong />
       {!usePhong().phong && (C.giay === 'luoi'
         // nền giấy của mẫu Ali Abdaal: phẳng #FAF5F2, lưới ô vuông rất mờ (đo khung 0:27,5)

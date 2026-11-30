@@ -189,13 +189,16 @@ const ONguoi = ({sceneId, start, o, noi_dung, khung, bam, nguoi_duoi = false}) =
       : {x: SAFE.left, y: aTop, w: b.x - SAFE.left * 1.8, h: SAFE.bottom - aTop})
     : duoi ? {x: SAFE.left, y: aTop, w: W - SAFE.left - SAFE.right * 0.4, h: b.y - aTop - 40}
       : {x: SAFE.left, y: b.y + b.h + 30, w: W - SAFE.left - SAFE.right * 0.4, h: SAFE.bottom - (b.y + b.h) - 60};
-  const show = ease(f, 8, 18) * ease(f, d - 12, d - 4, 1, 0);
+  const keepVideoClear = khung === 'full-view';
+  const show = keepVideoClear
+    ? ease(f, 14, 19) * ease(f, d - 16, d - 10, 1, 0)
+    : ease(f, 8, 18) * ease(f, d - 12, d - 4, 1, 0);
   const Comp = noi_dung && NOI[noi_dung.type];
   const v = vungNoi(noi_dung);
   const s = Math.min(1, area.w / (W * v.w), area.h / (H * v.h));
   const cx = area.x + area.w / 2, cy = area.y + area.h / 2;
   return (
-    <FullShell hold>
+    <FullShell hold keepVideoClear={keepVideoClear}>
       <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 36 * k, overflow: 'hidden',
         border: k > 0.5 ? `${C.giay === true ? 5 : 3}px solid ${C.khungNguoi}` : 'none',
         boxShadow: `${C.khungSang && k > 0.5 ? `0 0 0 4px ${C.khungSang}, ` : ''}0 30px 90px rgba(${C.bongRgb},${Math.min(0.6, C.bongDo * 1.5)})`}}>

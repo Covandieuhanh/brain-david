@@ -19,10 +19,12 @@ proj = read("projects.js")
 W = int(re.search(r"width: (\d+)", proj).group(1)); H = int(re.search(r"height: (\d+)", proj).group(1))
 FPS = int(re.search(r"fpsNum: (\d+)", proj).group(1)) / int(re.search(r"fpsDen: (\d+)", proj).group(1))
 if W > H:
-    sys.exit("Khung ngang: lớp phủ đã đặt theo vùng an toàn ngang — script này cho khung dọc")
+    print("Khung ngang: lớp phủ đã đặt theo vùng an toàn ngang — script này cho khung dọc")
+    sys.exit(0)
 out = re.search(r"^export default \{layout: '(\w+)'", read("output.js"), re.M) if os.path.exists(os.path.join(SRC, "output.js")) else None
 if out and out.group(1) == "pillar":
-    sys.exit("Khung ngang pillar: lớp phủ nằm ở cột trái, không đè lên video — không cần đặt tránh mặt")
+    print("Khung ngang pillar: lớp phủ nằm ở cột trái, không đè lên video — không cần đặt tránh mặt")
+    sys.exit(0)
 
 theme = read("theme.js")
 ov_top = int(re.search(r"overlayTop: (\d+)\}", theme).group(1))

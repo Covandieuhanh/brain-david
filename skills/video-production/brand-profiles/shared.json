@@ -96,7 +96,7 @@
   "dinh_dB": -1.5,
   "_chuan_am": "CHUẨN CHUNG MỌI ĐẦU RA, David chốt 2026-11-06 theo 3 clip Đi trainer: nhạc thấp hơn giọng khoảng 23 dB lúc nói, cả bài −14 LUFS. Giọng nhỏ thì kéo lên, nhạc to thì hạ xuống theo mức này.",
   "muc": {
-   "_": "Hệ số cân từng bài về ~−15 LUFS — MỘT NGUỒN cho mọi script (vlog-cut-list.py, export-final.py, highlight-cut-list.py, apply-highlights.py). Thêm bài: đo ebur128 I rồi gain = 10^((−15 − I)/20)",
+   "_": "Hệ số cân từng bài về ~−15 LUFS — MỘT NGUỒN cho mọi script (export-final.py, apply-highlights.py). Thêm bài: đo ebur128 I rồi gain = 10^((−15 − I)/20)",
    "lively-1": 0.55,
    "lively-2": 0.5,
    "calm-1": 1.0,

@@ -13,7 +13,6 @@ description: "Khối 17 dựng và kiểm tra chất lượng: chụp thử từ
 **File thật (code, một bản duy nhất):**
 - `edit-video-by-style/scripts/{safe-zone.py,combine-stills.sh,check-frames.sh,export-final.py,clean-episode.py,save-to-drive.sh}`
 - `…/remotion-template/{preview-stills.mjs,render-layers.mjs}`
-- `…/montage-template/{stills.mjs,export-show.mjs}`
 - `edit-video-by-style/references/common-errors.md`
 
 ## Cách làm
@@ -67,7 +66,7 @@ Chạy **trước bước chụp thử** và sau mỗi lần sửa mốc / chữ
 ```bash
 node $SKILL/scripts/review-scenes.mjs "$P"     # in ra + ghi checks/scene-review.md; có P0 thì mã thoát 1. Không sửa gì, không render
 ```
-Công cụ đọc từ `scenes.js` hoặc `cut-list.js` và báo mỗi lỗi một dòng `t=… · cảnh · vấn đề → cách sửa`:
+Công cụ đọc từ `scenes.js` và báo mỗi lỗi một dòng `t=… · cảnh · vấn đề → cách sửa`:
 - **P0 (phải sửa):** kiểu cảnh hoặc biểu tượng không tồn tại, phần tử hiện ngoài cảnh, mốc sai hoặc tài nguyên thiếu. Render đầy đủ tự chạy bước soát và dừng khi còn P0.
 - Chẩn đoán là tài liệu để so lựa chọn với bản thử. Xem đủ chuyển động ở kích thước phát hành để đánh giá mặt người nói, điểm nhìn, nhịp và khả năng đọc.
 - **P1 (nên sửa):** nhãn không đủ đọc (0,5 s + 0,3 s mỗi từ), nhãn `illus` quá số chữ hồ sơ, hai cảnh toàn màn hình chồng nhau.
@@ -90,10 +89,13 @@ Với mỗi cảnh học mẫu, mở hình mẫu hoặc phiếu đo đúng ca c�
 
 Với câu then chốt kiểu The Diary Of A CEO, kiểm riêng hộp ôm sát chữ, chữ đậm bản rộng và vị trí dưới mặt. Cụm chữ phải tự mang ý đáng nhấn. Công cụ chặn xuống dòng thủ công và đổi giao diện; vị trí và tính đáng nhấn phải được xác nhận trên hình xuất.
 
-### Bằng chứng duyệt chuyển động (quy trình dựng video tự quay, mã B6)
+### Bằng chứng duyệt chuyển động theo từng ý
 
 - Trước khi xuất, ghi `checks/motion-plan.json` là mảng các đoạn ý phủ từ giây 0 đến hết phần nội dung. Mỗi đoạn có `id`, `start`, `end` (giây), `idea` (ý đang truyền), `viewer_need`, `treatment` và `reason`. Nếu giữ hình người nói và phụ đề, ghi lý do cụ thể. Với cảnh có chuyển động, ghi mốc kích hoạt và tác dụng lên ý đang nói trong cách thể hiện hoặc trong kế hoạch cảnh. So lại các khoảng giữa cảnh, nhất là khi lời đổi chủ đề.
-- Khi duyệt, đối chiếu các cụm cam đã nối với cảnh theo [khối 03](../03-captions/README.md#từ-cụm-nhấn-cam-đến-chuyển-động-b6). Kiểm chuyển động xuất hiện đúng nhịp lời và chỉ có một điểm đọc.
+- Áp dụng cho video tự quay, podcast và clip nổi bật qua phiếu dựng của nguồn. Chia theo ý trọn vẹn trước khi chọn hình. Đọc kho theo [hướng dẫn chọn cách trình bày](../../layout-design/selection-guide.md), tìm xem người xem cần nhìn quan hệ, trình tự, vật thật hay chỉ cần tập trung vào lời. Ghi cụm lời nguyên văn và tác dụng của mẫu trong `treatment` hoặc `reason`. Dành thời gian giữ hình nền và lời khi hình động không bổ sung thông tin.
+- Mỗi đoạn có `scenes`. Mỗi mục ghi `id` đúng mã cảnh, `effect` đúng mục **Cách thể hiện trong mã**, `cue` là giây kích hoạt và `trigger` là đường dẫn tới mốc trong cảnh, ví dụ `dong.0.at` cho dòng đầu của thẻ cạnh người. Bỏ `trigger` nếu mốc là `start`. Đoạn giữ hình nền dùng `scenes: []` và giải thích. Mỗi mục cần `sourceFrame` (`horizontal`, `vertical` hoặc `square`) của video mẫu đã học và `sourceReference` (phiếu học kèm mốc hoặc tên ca). Khung mẫu phải trùng khung xuất. Một hiệu ứng có mã chạy ở hai khung chỉ được dùng ở cả hai khi có chứng cứ học riêng cho từng khung. Nếu kho chưa có mẫu đúng khung, chọn mẫu khác hoặc giữ hình gốc và phụ đề. Cảnh kéo qua nhiều ý được gắn một lần với ý kích hoạt nó. Phần sau ghi rõ cách hình đang tiếp tục phục vụ lời.
+- Nếu một bố cục chiếm quá nửa số cảnh nội dung (từ ba cảnh trở lên), hoặc hai cảnh liền nhau dùng cùng bố cục cho hai ý khác nhau, thử một cách tổ chức hình khác trong kho trên cảnh đại diện. Bản đồ ý ghi `comparison` gồm `scene` (mã cảnh đại diện), `alternative` (cách khác đã thử), `observation` (điểm nhìn, ý hiểu thêm và lý do chọn). Dùng lệnh chụp thử của khuôn trên chính đoạn, tại cùng mốc và khung phát hành. Lưu hai ảnh `checks/motion/alternatives/<id>-selected.jpg` và `checks/motion/alternatives/<id>-alternative.jpg`. Đổi chữ, biểu tượng hoặc số dòng trên cùng thẻ vẫn được tính là cùng bố cục. Nếu cùng một bố cục thực sự giúp nối các phần của một ý, giữ và ghi rõ mạch trong kế hoạch. Độ rõ của ý quyết định phương án cuối.
+- Với video tự quay, khi duyệt đối chiếu các cụm cam đã nối với cảnh theo [khối 03](../03-captions/README.md#từ-cụm-nhấn-cam-đến-chuyển-động-b6). Kiểm chuyển động xuất hiện đúng nhịp lời và chỉ có một điểm đọc.
 - Phát chính MP4 cuối liền mạch với tiếng. Kiểm điểm vào, diễn biến, điểm ra và phần nối giữa các cảnh. Chuyển động phải đúng nhịp lời, giữ rõ thông tin cần nhìn và giúp người xem hiểu, nhớ hoặc kiểm chứng ý. Nếu mục nào chưa đạt, sửa và xem lại bản xuất mới.
 - Ghi `checks/final/motion-review.json` với `playback: "continuous"`, `sha256` lấy từ `checks/final/final.json` và `segments` là đối tượng có khóa trùng từng mã trong bản đồ ý. Mỗi mục có `status: "pass"` và `observation` nêu mốc, điều đã thấy và tác dụng. Chỉ ghi đạt sau khi thực tế phát và soát. Ảnh tĩnh phục vụ kiểm bố cục, vùng an toàn và khả năng đọc. Biên bản có thêm `model_checks`, khóa khớp từng mã cảnh ghi trong dòng `Nguồn kho:`. Mỗi cảnh ghi `status: "pass"` và `observation` nêu hình mẫu, chi tiết đã so và cách xử lý khác biệt. Công cụ kiểm cấu trúc và vân tay tệp. Người duyệt chịu trách nhiệm về đánh giá hình ảnh.
 

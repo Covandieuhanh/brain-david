@@ -1,4 +1,4 @@
-# Dùng chung cho các lệnh tạo dự án (create-project.sh, create-podcast.sh, create-montage.sh, create-highlights.sh) — quy trình phiếu việc (mã A10).
+# Dùng chung cho các lệnh tạo dự án (create-project.sh, create-podcast.sh, create-highlights.sh; create-video.sh gọi hai lệnh đầu) — quy trình phiếu việc (mã A10).
 # Nạp bằng: source "<repo>/automation/work-ticket/shared.sh"
 PV_PY="${${(%):-%x}:A:h}/work-ticket.py"   # zsh: đường dẫn của chính file được nạp
 # pv_trong <dự án>: thư mục chưa có hoặc chỉ có phiếu việc vừa mở thì trả 0 (được tạo dự án)

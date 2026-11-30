@@ -107,3 +107,15 @@ Bản theo hướng: bản ngang 12:18 `episode-focus-on-one-path` · Trạng th
 | Không bỏ cuộc: người đào kim cương bỏ khi gần tới 98% | "người ta đào kim cương gần đến rồi, 98% rồi" | 1243–1251 (20:43) | bỏ cuộc gần tới đích | trainer | ví dụ kiên trì |
 | Không bỏ cuộc thì làm gì cũng được | "nó chỉ là không bỏ cuộc thôi" | 1303–1310 (21:43) | — | trainer | câu chốt |
 | Từ trường số: mọi thứ quy ra số, sống theo cái tên | "Mình mà sống theo cái tên của mình" | 1361–1416, 1577–1603 (22:41) | hiểu bản thân qua số | trainer (hệ 135) | nội dung từ trường số |
+
+## 29/11/2026 · dji-0032-1911/2026-11-29-coffee-shop-conversation · cà phê tối với một anh đàn anh làm du lịch
+Bản theo hướng: clip ngang A khoảng 1,5 phút · Trạng thái: đã dựng, chờ đăng
+| Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
+|---|---|---|---|---|---|
+| Chỉ giúp người có nỗi đau và nhu cầu, vì họ đã sẵn sàng mở nắp chai | "người ta đã sẵn sàng mở nắp chai rồi" | 5476–5490 (91:16) | giúp người không muốn được giúp | trainer, hội thảo | điều kiện nhận khách |
+| Mình nhìn ra nỗi đau khác với người ta tự công nhận; không quy chụp | "mình không quy chụp cái đau cho người ta được" | 5499–5540 (91:39) | áp cái mình thấy lên người khác | trainer | luật buổi riêng |
+| Câu tự hỏi: đã nhận ra nỗi đau và nhu cầu của mình chưa | "bạn đã có nhận ra được nỗi đau và nhu cầu của bạn hay chưa?" | 5573–5578 (92:53) | không biết mình cần gì | trainer | câu hỏi mở buổi |
+| Của cho không bằng cách cho: phải nói ra mình đói thì mới cho ăn | "của cho không bằng cách cho" | 5641–5695 (94:01) | cho sai cách | trainer | nguyên lý đồng hành |
+| Một chân tiền, một chân người: giữ lại được là người | "cái anh giữ lại được là cái người chứ không phải là cái tiền" | 720–750 (12:00) | chạy theo tiền | trainer | ý phụ |
+| Thuê nhân sự là để họ giải quyết việc, không phải nhận đệ tử để dạy | "tôi đang đi thuê nhân sự chứ tôi không đi đệ tử đâu" | 1620–1710 (27:00) | quản lý tuyển người yếu rồi phải dạy | trainer dẫn đội | ý cho bản dài |
+| Hội thảo nhỏ: một người nói nỗi đau, chín người giúp | "đã có 9 cái đầu họ giải quyết hộ" | 2190–2230 (36:30) | đi một mình | trainer, cộng đồng | hội thảo 10–20 người |

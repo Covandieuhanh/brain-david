@@ -25,6 +25,8 @@ chốt bản cuối thì Claude giao, dọn và lưu Drive theo `shared-rules.md
 
 ## Kiến trúc — sửa đúng một chỗ, không viết lại khung
 
+**Một quy trình, một khuôn dựng:** Mọi video (bản dài, clip nổi bật, vlog ghép, podcast) đi qua một quy trình dựng và một khuôn dựng duy nhất có đủ kho hiệu ứng. Các video chỉ khác nhau ở tham số: khung dọc hay ngang, thời lượng dài hay ngắn, số đoạn ghép nhiều hay ít, và nguồn có hình người nói hay chỉ có tiếng. Hiệu ứng mới học được nối vào khuôn duy nhất đó, nên mọi loại video dùng được ngay. Luật nằm ở `shared-rules.md` mục 8.
+
 ```
 video-production/
 ├── guidelines.md      7 điểm chung của 80 video thành công (hiếm đổi)
@@ -59,9 +61,9 @@ Luật áp dụng mọi video: **[`shared-rules.md`](shared-rules.md)**. Bộ nh
 - `references/common-errors.md`: các lỗi đã gặp và cách tránh.
 - `references/scene-design.md`, `multi-segment-video.md`, `podcast-design.md`: các loại cảnh, cách ghép, cách thiết kế podcast.
 - `references/learn-from-*`: báo cáo học hình mẫu (kho, không phải luật).
-- Highlight: `cut-highlights/scripts/` (`create-highlights.sh`, `check-loudness.py`, `cut-highlights.py`, `highlight-cut-list.py`, `apply-highlights.py`) —
-  chọn, kiểm, cắt câu, viết kịch bản dựng; việc dựng đi qua 2 skill kia. `cut-highlights/assets/music/` — kho nhạc kênh (README trong đó).
+- Highlight: `cut-highlights/scripts/` (`create-highlights.sh`, `check-loudness.py`, `cut-highlights.py`, `apply-highlights.py`) —
+  chọn, kiểm, cắt câu, ghi tông và nhạc; việc dựng đi qua khuôn dựng duy nhất (`create-video.sh`). `cut-highlights/assets/music/` — kho nhạc kênh (README trong đó).
 - `scripts/`: công cụ (làm sạch, dò mặt, nâng khung, phụ đề, render, `thumbnail.sh`…).
-- `assets/`: mẫu Remotion cho video đơn, video ghép (cũng là khung của highlight người nói) và podcast, kèm tiếng "ting", "vút tua".
+- `assets/`: khuôn dựng duy nhất `remotion-template` (bản dài, clip nổi bật, vlog ghép, podcast), kèm tiếng "ting", "vút tua".
 
 Công cụ phụ (mô hình Whisper, bộ dò mặt, môi trường Python) nằm ở `~/.cache/edit-video-by-style` và `~/whisper-models`; không được xoá.

@@ -166,7 +166,7 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
   (kể cả người quay nghiêng mà máy không thấy rõ mặt) + **người đang nói** (pyannote + cử động miệng). Graphic đặt qua `src/library/person-space.js`:
   không đè, không làm mờ bất kỳ ai.
 - Ô người dùng video gốc (`public/source.mp4`, render-layers.mjs tự nối), nên cảnh `person-box` / `chuong` là lớp phủ kín, ghép đè được như cảnh toàn màn hình.
-- Các bố cục này chưa làm cho podcast (không có mặt) và vlog ghép (`montage-template`). Khi cần, người làm thêm theo cùng kiểu.
+- Các bố cục này chưa làm cho podcast (không có mặt). Vlog ghép dùng chung khuôn này nên có sẵn mọi bố cục.
 
 ```js
 // mục lục tích luỹ · thanh tiến trình ý · mạch hình cạnh người

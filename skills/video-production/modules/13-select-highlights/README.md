@@ -8,10 +8,10 @@ description: "Khối 13 chọn khoảnh khắc highlight: lập bản đồ toà
 **Đầu vào:** video dài / dự án gốc
 **Đầu ra:** options.json, cuts/<id>.mp4 + map + kiểm lời, cut-plan.md
 **Tham số hồ sơ:** highlight: *
-**Sửa khối này thì chạy lại:** 11 (highlight-cut-list.py viết lại cut-list.js) → 05 → 17
+**Sửa khối này thì chạy lại:** dựng lại clip bằng khuôn duy nhất (`create-video.sh`, `apply-highlights.py`) → 05 → 17
 
 **File thật (code, một bản duy nhất):**
-- `cut-highlights/scripts/{create-highlights.sh,check-loudness.py,cut-highlights.py,silences.py,highlight-cut-list.py,apply-highlights.py}`
+- `cut-highlights/scripts/{create-highlights.sh,check-loudness.py,cut-highlights.py,silences.py,apply-highlights.py}`
 
 ## Cách làm
 

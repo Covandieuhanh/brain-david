@@ -4,6 +4,10 @@ description: "Nhật ký thay đổi skill cắt đoạn nổi bật: quyết đ
 
 # Nhật ký thay đổi — cut-highlights (quyết định của người dùng và lý do)
 
+## 30/11/2026 — Clip nổi bật dựng bằng khuôn duy nhất
+- Clip nổi bật tạo bằng `create-video.sh highlight-<tập>-<mã> cuts/<mã>.mp4`, đi phiếu dựng một video (mã B6), dùng đủ kho hiệu ứng như bản dài. `highlight-cut-list.py` và khuôn ghép cũ chuyển vào `edit-video-by-style/archive/`.
+- Mỗi ý chọn kiểu hiệu ứng và chuyển động theo nghĩa của ý (so sánh, danh sách, câu đắt, ví dụ), không đặt cùng một thẻ giữa hình suốt clip.
+
 ## 18/11/2026 — Bản dọc cùng ý, cùng intro
 - David: "làm thêm 1 video highlight gồm có cả itro nhưng mà bản dọc nhé", nên Claude thêm mục "Cùng ý, thêm bản dọc từ nguồn ngang" dưới Highlight ngang: đổi khung nguồn bám người nói, giữ mốc; chữ nhấn trên đầu (`y`); thẻ tiêu đề intro `keep: true`.
 - Claude sửa `reframe-plan.py` (`probe`): file DJI in thêm dòng thì lấy dòng đầu.

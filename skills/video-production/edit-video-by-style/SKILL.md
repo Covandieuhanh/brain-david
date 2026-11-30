@@ -4,7 +4,7 @@ description: Dựng video tự quay thành bản đăng được ngay (Reels/Tik
 ---
 # Dựng video theo phong cách mẫu
 
-> **Thẻ bước (bắt buộc với mọi AI, quy trình phiếu việc (mã A10)):** dự án tạo bằng `create-project.sh` (chế độ ghép: `create-montage.sh`, quy trình ghép nhiều video (mã MONTAGE)) thì phiếu việc quy trình **quy trình dựng video tự quay (mã B6)** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B6.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
+> **Thẻ bước (bắt buộc với mọi AI, quy trình phiếu việc (mã A10)):** dự án tạo bằng `create-video.sh` (lệnh tạo dự án chung cho mọi loại video, gọi `create-project.sh`) thì phiếu việc quy trình **quy trình dựng video tự quay (mã B6)** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B6.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
 
 **Chọn hiệu ứng và thẩm mỹ trước khi viết cảnh.** Áp dụng [hướng dẫn dùng chung](../layout-design/selection-guide.md) bước 2b và 4d cho đầu vào này. Chọn bố cục, hiệu ứng và nhịp theo ý và hình mẫu. Xem thử để kiểm tra mặt người nói ở các điểm chuyển. Nếu mẫu thiếu công cụ, chuyển thể hoặc ghi lý do chọn ứng viên khác. Xem các cảnh liên tiếp trên video thử để xác nhận bố cục, nhịp và vùng an toàn.
 
@@ -61,12 +61,14 @@ bộ nhận diện, phát hành. Dưới đây chỉ là luật RIÊNG của ski
 
 ## Chọn chế độ (làm đầu tiên)
 
+**Một quy trình, một khuôn dựng** (`../shared-rules.md` mục 8): mọi video (bản dài, clip nổi bật, vlog ghép, podcast) đi qua một quy trình dựng và một khuôn dựng duy nhất (`assets/remotion-template`) có đủ kho hiệu ứng. Các chế độ dưới chỉ khác tham số: khung dọc hay ngang, thời lượng dài hay ngắn, số đoạn ghép nhiều hay ít, nguồn có hình người nói hay chỉ có tiếng. Lệnh tạo dự án: `zsh scripts/create-video.sh <tên ngắn> <tệp video | tệp âm thanh | danh sách đoạn .tsv>`.
+
 | Đầu vào | Chế độ | Làm theo |
 |---|---|---|
 | **1 video gốc** có người nói trước camera | Phủ đồ hoạ lên video gốc (giữ nguyên hình) | Công thức "Làm video" bên dưới |
 | **Nhiều file của cùng một buổi nói / cùng cảnh** (máy quay tách file, buổi 1:1, bài giảng) | **Nối file thành một video gốc** (`ffmpeg -f concat`, bỏ đoạn theo `direction-split.md` của tập — khối 00) rồi làm như 1 video — mẫu này có đủ kho | Công thức "Làm video" |
 | **Một buổi nói dài nhiều chủ đề**, cần cắt đoạn thừa và **tách thành nhiều video theo hướng công việc** | Làm sạch + chép lời cả buổi một lần → phân hướng (`direction-split.md`, khối 00) → `split-video.py` → mỗi video một dự án, dựng như 1 video | `references/split-by-direction.md` |
-| **Nhiều cảnh khác nhau** (vlog, sự kiện, clip minh hoạ chen vào lời nói), hoặc clip không nói trước camera | **Ghép nhiều clip**: tự sắp mạch, clip minh hoạ trích đúng câu nói liên quan; tự rà soát kế hoạch rồi render | `references/multi-segment-video.md` (khối 11, hồ sơ `vlog-montage`) |
+| **Nhiều cảnh khác nhau** (vlog, sự kiện, clip minh hoạ chen vào lời nói), hoặc clip không nói trước camera | **Ghép nhiều clip**: tự sắp mạch, clip minh hoạ trích đúng câu nói liên quan, ghi thành danh sách đoạn `.tsv` rồi `create-video.sh` nối thành một nguồn và dựng như 1 video | `references/multi-segment-video.md` (khối 11, chọn cảnh) |
 
 Mọi chế độ đều qua bước **chẩn đoán → tự chọn** (`../layout-design/selection-guide.md`, bước 0: không chép kịch bản tập trước). Chạy `review-scenes.mjs` và xem bản thử trước khi xuất.
 
@@ -186,8 +188,8 @@ cảnh đó, rồi chạy `export-final.py`.
 - `references/scene-example.js` — kịch bản 17 cảnh thật đã duyệt.
 - `references/changelog.md` — sổ quyết định theo ngày + lý do.
 - `references/handover.md` — mẫu báo cáo.
-- `references/multi-segment-video.md` + `references/cut-list-example.js` — chế độ ghép nhiều clip; kịch bản ghép thật đã duyệt.
+- `references/multi-segment-video.md` — chọn và sắp cảnh khi ghép nhiều clip (việc dựng đi qua khuôn dựng duy nhất).
 - `../modules/16-metrics-analysis/metrics-form.md` — mẫu số liệu sau khi đăng.
 - Template Remotion dùng chung với **edit-podcast**: `stage.jsx`, composition `nen`, `speakers.js`, `audio-envelope.js`, nhánh
   `project.podcast` trong layout.js — chỉ bật khi `project.podcast`; khi sửa template thì giữ nguyên các phần này.
-- `assets/montage-template/` + `scripts/create-montage.sh` — template dựng cả video có tiếng cho chế độ ghép.
+- `scripts/create-video.sh` — lệnh tạo dự án chung (một tệp, danh sách đoạn `.tsv`, hoặc âm thanh) cho khuôn dựng duy nhất `assets/remotion-template`.

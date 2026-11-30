@@ -4,6 +4,12 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 30/11/2026 — Một quy trình, một khuôn dựng cho mọi video
+- David duyệt: mọi video (bản dài, clip nổi bật, vlog ghép, podcast) đi qua một quy trình dựng và một khuôn dựng duy nhất có đủ kho hiệu ứng; các video chỉ khác nhau ở tham số (khung, thời lượng, số đoạn ghép, có hình người nói hay chỉ có tiếng).
+- Lý do: hai khuôn song song làm hiệu ứng mới học được chỉ vào bản dài, clip nổi bật và vlog vẫn dùng hiệu ứng cũ.
+- Thay đổi: lệnh chung `create-video.sh` (nhận một tệp hoặc danh sách đoạn `.tsv` có cột tắt tiếng và tốc độ); hồ sơ tham số theo lớp (`talking-video+highlights`, `talking-video+vlog-montage`); khuôn ghép cũ chuyển vào `archive/` chỉ để dựng lại dự án cũ.
+- David: "chèn motion với hiệu ứng vào giữa hình cả video không ổn lắm" và "tôi cần giá trị của AI là để đưa hiệu ứng và motion phù hợp vào nội dung": mỗi ý chọn kiểu hiệu ứng theo nghĩa của ý, không lặp một thẻ giữa hình suốt clip.
+
 ## 29/11/2026 — Dùng cụm nhấn cam để đặt chuyển động
 - David xác nhận phụ đề đã chọn được trọng tâm. Nối từng cụm nhấn với cảnh đúng mốc và so tác dụng trên bản cuối.
 
@@ -395,3 +401,15 @@ Sau bản đánh giá đối chiếu với kênh lớn (thể loại nói trư�
 - 2026-11-26 · Video cho xem màn hình máy tính lộ link thư mục Drive và tên phiên làm việc nên thêm `blur-private-areas.py` và mục làm mờ ở khối 05. Ổ Drive trong WSL mất kết nối giữa việc (ứng dụng Google Drive tắt): mở lại ứng dụng, đóng gói trong WSL rồi chép bằng `robocopy` từ phía Windows (thư mục thật của `~/Movies/ready-to-post` là ổ D), so khớp từng tệp, không cần khởi động lại WSL.
 - 2026-11-27 · David: "từ các đoạn trong tất cả các video gốc lấy ra từng đoạn nội dung phù hợp với từng cảnh hiệu ứng… để tôi thấy được hết mọi hiệu ứng" (chọn tải thêm nguồn từ Drive). Thêm lá B15 `layout-design/effect-library-from-source-videos.md`, script `scripts/combine-effect-library-segments.py` (ghép đoạn, đổi mốc cảnh, bảng mốc), 10 cảnh `ve` từ mẫu Sang Huỳnh và mã gốc aislop trong `custom/sang-huynh-sample.jsx` (ToaNhanh, HoiTu, SoVang, SoiSang, GoLenh, HangThe, HaiThe, TheChao, NguoiTrongThe, TheDocToi); `render-layers.mjs` giảm luồng cho cảnh `ve` có chiếu video gốc. Phiếu Sang Huỳnh có mục "Đo để dựng"; câu "màu kem / đỏ cam không dùng" viết lại cho khớp mục 4a (chỉ dựng thường).
 - 2026-11-27 · Lỗi tìm được khi dựng bản xem đủ kho hiệu ứng: `face-position.py` cho lớp phủ khung dọc lên tới 210 px nên chữ động đè dấu góc ● DAVID (228–292 px) — nay đặt từ `TOP_PHU` = 308 px. Ghi ở lá B15 các kiểu cũ chỉ dọc (`lower`, `kinetic`, `converge`, `action`) và cách đưa `illus` / `diagram` vào `person-box` theo luật giữ hình gốc.
+
+- 2026-11-30 · Gắn cảnh với đoạn ý và mốc chạy thật, buộc thử cách khác khi bố cục lặp qua nhiều ý, dùng chung bằng chứng duyệt MP4 cho podcast và video tự quay. Lý do: David gặp nhiều video lặp cách dựng hoặc hiệu ứng lệch ý, dù kho đã có mẫu.
+
+- 2026-11-30 · Trả mã thành công khi bước định vị lớp phủ dọc bỏ qua đúng chủ đích trên khung ngang. Lượt dựng lại Clip A đã dò mặt đủ nhưng bị dừng vì mã thoát lỗi ở nhánh này.
+
+- 2026-11-30 · Câu đắt cho phép chỉnh cỡ chữ và khoảng đệm riêng theo cảnh. Clip A giảm chữ ở câu chốt và tăng khoảng đệm vì David thấy chữ chiếm quá nhiều phần hộp.
+
+- 2026-11-30 · Bước lựa chọn hiệu ứng yêu cầu mẫu đúng khung xuất; cổng dựng chặn hộp câu đắt và thẻ tên The Diary Of A CEO ngoài khung dọc. Lý do: Clip A ngang đã dùng nhầm giao diện đo từ Short dọc i2EyQ1eo6O0.
+
+- 2026-11-30 · Bố cục thu khung toàn cảnh giữ hình rõ ở điểm vào và ra, chữ chỉ hiện khi khung hình đã nhường chỗ. Lý do: dải khung Clip A cho thấy mờ chồng mặt khi chuyển và David thấy mặt bị che.
+
+- 2026-11-30 · Tăng thời gian chờ Chromium tải cảnh lên 60 giây. Lượt dựng Trước khi giúp vượt giới hạn mặc định 28 giây; chụp lại và xuất đúng quy trình đã đạt.

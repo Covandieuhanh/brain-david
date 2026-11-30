@@ -28,7 +28,8 @@ hl = dict(src_duration=m["src_duration"],
 # Thanh của cả tập gốc chỉ khi cắt kiểu cũ có chuyển cảnh tua (--jump-style); mặc định (2026-11-04) cắt cứng → thanh thường của clip
 hl["bar"] = bool(m["jumps"])
 # Podcast đồ hoạ dọc: chữ đang nói LÀ đồ hoạ, không dải phụ đề, không dòng chủ đề (David chốt 2026-11-06)
-hl["chu_chinh"] = True
+_pj = os.path.join(E, "motion/src/projects.js")
+hl["chu_chinh"] = os.path.exists(_pj) and "podcast: true" in open(_pj, encoding="utf-8").read()   # chỉ podcast; clip người nói giữ dải phụ đề (khuôn dựng duy nhất 30/11/2026)
 _hs = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "../../brand-profiles/highlights.json"), encoding="utf-8"))
 hl["nhac_thong_so"] = {k: v for k, v in _hs["nhac_chu_chinh"].items() if k != "_"}   # thông số nén nhạc; "nhac" (dưới) là danh sách bài
 # Tông từng đoạn (options.json "tone": lang | soi, mặc định soi) → chuyển cảnh lắng không vệt quét/tiếng vút + nhạc nền đổi theo tông

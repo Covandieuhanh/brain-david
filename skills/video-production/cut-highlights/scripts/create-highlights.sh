@@ -16,10 +16,12 @@ SRC=${1:?thiếu video dài hoặc dự án gốc}; NAME=${2:?thiếu tên ngắ
 source "$BASE/scripts/storage-location.sh"
 if [ -d "$SRC" ] && [[ ${SRC:A} == $VIDEOS/*/*/2-full-version ]]; then T=${SRC:A:h}   # dự án gốc nằm trong một tập: clip vào cùng tập
   N2=${T:t}; N2=${N2#<->-<->-<->-}; [ "$N2" = "$NAME" ] || { echo "Tên tập lấy theo dự án gốc: $N2 (clip đặt tên highlight-$N2-<id>)"; NAME=$N2; }
-else T=$(tim_tap "$NAME"); m=$?; (( m == 2 )) && exit 1; (( m == 1 )) && T=$(tap_moi "$SRC" "$NAME"); fi
+else m=0; T=$(tim_tap "$NAME" "$(ma_video_goc "$SRC")") || m=$?   # "|| m=$?": tập mới (mã 1) không làm set -e dừng lệnh im lặng
+  (( m == 2 )) && exit 1; (( m == 1 )) && T=$(tap_moi "$SRC" "$NAME"); fi
 P=$T/3-highlights   # cùng thư mục tập với bản dài; clip sau đó đặt tên highlight-<tên tập không có ngày>-<id>
 source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
-pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
+# TIEP=1: chạy tiếp lần tạo bị dừng giữa chừng (chưa mở phiếu): dùng lại video đã chép và lời đã chép, không chép lại
+[ -n "${TIEP:-}" ] && [ ! -f "$P/checks/work-ticket.json" ] || pv_trong "$P" || { echo "Đã có $P — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }
 mkdir -p "$P"/{checks/source,cat}
 if [ -d "$SRC" ]; then
   G=${SRC:A}
@@ -44,9 +46,17 @@ if [ -d "$SRC" ]; then
   { [ -f "$P/checks/source/word-timestamps.srt" ] && python3 -I $BASE/scripts/hallucinated-transcript.py kiem "$P/checks/source/transcript.srt" >/dev/null; } \
     || zsh $BASE/scripts/analyze-video.sh "$P/source-media.mp4" "$P/checks/source"
 else
-  cp "$SRC" "$P/source-media.${SRC:e:l}"
+  V0="$P/source-media.${SRC:e:l}"
+  [ -n "${TIEP:-}" ] && [ -f "$V0" ] && [ $(wc -c < "$V0") = $(wc -c < "$SRC") ] || cp "$SRC" "$V0"
   echo unclear > "$P/type.txt"
-  zsh $BASE/scripts/analyze-video.sh "$P/source-media.${SRC:e:l}" "$P/checks/source"
+  if [ -n "${TIEP:-}" ] && [ -s "$P/checks/source/word-timestamps.srt" ]; then echo "Dùng lại lời đã chép ở lần trước"
+  else
+    # Lời còn vài khoảng ảo sau khi chép lại: đoạn nổi bật chỉ chọn câu nên vẫn làm tiếp, ghi các khoảng ảo ra tệp để không chọn câu trong đó
+    zsh $BASE/scripts/analyze-video.sh "$V0" "$P/checks/source" || { [ -s "$P/checks/source/word-timestamps.srt" ] || exit 1; }
+  fi
+  python3 -I $BASE/scripts/hallucinated-transcript.py kiem "$P/checks/source/transcript.srt" > "$P/checks/source/hallucinated-ranges.txt" 2>&1 \
+    && rm -f "$P/checks/source/hallucinated-ranges.txt" \
+    || echo "⚠ Lời còn khoảng ảo (không chọn câu trong các khoảng này): $P/checks/source/hallucinated-ranges.txt"
 fi
 if [ -n "$SUB" ]; then
   case "${SUB:e:l}" in

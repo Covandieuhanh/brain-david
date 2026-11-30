@@ -6,7 +6,7 @@ description: "Khối 09 âm thanh: nhạc nền theo tuyến, hiệu ứng tiế
 
 **Dùng trong:** cả 4
 **Đầu vào:** âm thanh gốc
-**Đầu ra:** trộn trong export-final.py / export-show.mjs
+**Đầu ra:** trộn trong export-final.py
 **Tham số hồ sơ:** chung: `nhac.*` (nguồn duy nhất của mức nhạc), vlog-montage: nhac_duoi_giong_LU, brand.json: musicGapLU, highlight: nhac_chu_chinh
 **Sửa khối này thì chạy lại:** 17
 
@@ -14,15 +14,14 @@ description: "Khối 09 âm thanh: nhạc nền theo tuyến, hiệu ứng tiế
 - `cut-highlights/assets/music/`
 - `edit-video-by-style/assets/sound-effects/`
 - `edit-video-by-style/scripts/export-final.py` · `scripts/normalize-loudness.py`
-- `edit-video-by-style/assets/montage-template/export-show.mjs`
 
 ## Luật
 - **Âm thanh nhận diện:** tiếng ký hiệu `sting.wav` lúc hiện tiêu đề mở đầu; "ting" ở màn chốt; "vút" chỉ dùng khi bật kiểu tua cũ.
 - **Thư viện nhạc kênh** `cut-highlights/assets/music` (README liệt kê bài + nguồn). Claude TỰ chọn bài theo tuyến nội dung, không hỏi
   David (David đã tải nhiều nhạc cho từng loại nội dung). Khi David tải bài mới về `~/Music/background-music`, Claude đặt tên theo tuyến, chép vào thư viện,
   đo `ebur128` và ghi mức cân chỉnh vào hồ sơ chung `nhac.muc` (gain = 10^((−15 − I)/20)), thêm vào `nhac.tuyen`.
-- **Mức cân chỉnh từng bài: nguồn duy nhất** `brand-profiles/shared.json`, khoá `nhac.muc` (vlog-cut-list.py, export-final.py, highlight-cut-list.py, apply-highlights.py, show.jsx ghép đều đọc
-  từ đây). `MUSIC.tracks` viết thủ công mà không ghi `gain` thì show.jsx tự lấy `nhac.muc`; không ghi `gain: 1`.
+- **Mức cân chỉnh từng bài: nguồn duy nhất** `brand-profiles/shared.json`, khoá `nhac.muc` (export-final.py, apply-highlights.py đều đọc
+  từ đây); không ghi `gain: 1` thủ công.
 
 ## Chuẩn âm lượng chung (mọi đầu ra: làm video, podcast, highlight, vlog ghép — mẫu: 3 clip "Đi trainer")
 Mức âm lượng nằm ở nguồn duy nhất: hồ sơ chung `nhac`.

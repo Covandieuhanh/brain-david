@@ -140,7 +140,7 @@ tiếng Anh chuẩn thì dùng đúng cột "Tên dùng"; chưa có thì thêm m
 | Tiếng Anh | Tên dùng |
 |---|---|
 | Second Brain (repo) | `brain-david` |
-| Templates | `khuon-...` (`remotion-template`, `montage-template`, `thumbnail-template`) |
+| Templates | `khuon-...` (`remotion-template` là khuôn dựng duy nhất, `thumbnail-template`) |
 | Components | `components` |
 | Fonts | `fonts` |
 | Music / Sound Effects | `nhac` / `sound-effects` |

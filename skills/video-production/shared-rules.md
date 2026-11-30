@@ -117,6 +117,8 @@ Ghi `<dự án>/publishing/publishing.md`:
 
 ## 8. Quy trình chung
 
+- **Một quy trình, một khuôn dựng** (David duyệt 30/11/2026): Mọi video (bản dài, clip nổi bật, vlog ghép, podcast) đi qua một quy trình dựng và một khuôn dựng duy nhất có đủ kho hiệu ứng. Các video chỉ khác nhau ở tham số: khung dọc hay ngang, thời lượng dài hay ngắn, số đoạn ghép nhiều hay ít, và nguồn có hình người nói hay chỉ có tiếng. Hiệu ứng mới học được nối vào khuôn duy nhất đó, nên mọi loại video dùng được ngay. Lệnh tạo dự án chung: `edit-video-by-style/scripts/create-video.sh <tên ngắn> <nguồn> [audio]` (nguồn là một tệp video, một tệp âm thanh, hoặc danh sách đoạn `.tsv`); khuôn: `edit-video-by-style/assets/remotion-template`.
+
 **Máy Windows** (David 26/11/2026): cách đưa lên Drive và giới hạn khi dọn trên máy đó theo `projects/drive-storage.md` mục "Máy Windows".
 - **Phiếu việc và làm từ gốc** (mọi skill dựng, mọi AI; quy trình phiếu việc (mã A10)): lệnh tạo dự án tự mở phiếu việc, đi đủ từng bước theo `work-ticket.py next`, bản cuối chỉ do lệnh xuất của repo làm ra và chỉ giao qua `ready-to-post.sh send` khi phiếu đạt. "Làm video này" (kể cả tài nguyên đã làm) là dựng lại từ video gốc trong dự án mới theo skill hiện hành; chỉ sửa trên bản dựng cũ khi David nói rõ "sửa" (quy trình sửa video theo góp ý, mã B13): khi đó phiếu của dự án cũ tự đánh dấu bước bị ảnh hưởng là hết hiệu lực.
 - **Cách chạy một công thức** (mọi skill dựng: `edit-video-by-style`, `edit-podcast`, `cut-highlights`):

@@ -4,7 +4,7 @@
 // Luật: hết = max(hết cũ, mốc phần tử cuối + hiện vào + giữ + mờ ra (+ thêm mỗi chữ vượt 3 chữ)), nhưng không quá `dai_max_s` kể từ
 // đầu cảnh, không lấn sang lớp giữ-được kế tiếp, không lấn màn chốt / cuối video (`limit`).
 // Tham số: brand-profiles/shared.json → canh_minh_hoa.{giu_sau_s, giu_moi_chu_s, hien_vao_s, mo_ra_s, dai_max_s}. Một bản cho mọi khung dựng:
-//   montage-template/show.jsx (OVERLAYS) · remotion-template/source.jsx (SCENES, props nằm trong s.props).
+//   remotion-template/source.jsx (SCENES, props nằm trong s.props).
 const HOLD = new Set(['illus', 'diagram', 'action', 'chips', 'pow', 'listItem', 'kinetic', 'scene']);
 const words = (t) => (t || '').replace(/\*\*/g, '').trim().split(/\s+/).filter(Boolean).length;
 

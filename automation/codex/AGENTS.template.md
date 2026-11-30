@@ -10,7 +10,7 @@ Bộ não chính thức của David nằm ở `{REPO}`. Tự tra bộ não trong
 
 Việc cần đầu ra (dựng video, viết tài liệu, sửa bộ não, bất kỳ sản phẩm nào) đi qua **phiếu việc** của bộ não. Phiếu buộc làm đủ từng bước của quy trình theo đúng thứ tự, có bằng chứng, và chặn giao khi còn bước thiếu.
 
-1. **Mở phiếu trước khi làm:** `python3 -I {REPO}/automation/work-ticket/work-ticket.py open <mã quy trình> <thư mục dự án>`. Quy trình tra ở `{REPO}/process-tree.md`; việc chưa có danh sách bước riêng thì dùng quy trình `ROOT`. Lệnh tạo dự án video (`create-project.sh`, `create-podcast.sh`, `create-highlights.sh`, `create-montage.sh`) tự mở phiếu.
+1. **Mở phiếu trước khi làm:** `python3 -I {REPO}/automation/work-ticket/work-ticket.py open <mã quy trình> <thư mục dự án>`. Quy trình tra ở `{REPO}/process-tree.md`; việc chưa có danh sách bước riêng thì dùng quy trình `ROOT`. Lệnh tạo dự án video (`create-video.sh` cho mọi loại video, `create-highlights.sh`) tự mở phiếu.
 2. **Mỗi bước:** chạy `work-ticket.py next <thư mục>`, **đọc trọn** từng file bước đó chỉ (không đọc từng đoạn bằng `sed -n` hay `rg`), chạy đúng lệnh của repo, rồi `work-ticket.py done <thư mục> <bước>`. Bước cần mắt xem thì mở ảnh, ghi điều đã thấy bằng `--seen`.
 3. **Chỉ dùng script của repo.** Không viết script thay lệnh xuất, lệnh chuẩn âm, lệnh ghép. Script của repo lỗi thì sửa chính script trong repo (đó là sửa quy trình), rồi chạy lại.
 4. **Làm từ gốc.** "Làm video này" là làm lại từ video gốc trong dự án mới. Chỉ sửa trên bản dựng cũ khi David nói rõ "sửa"; khi đó phiếu của dự án cũ tự đánh dấu bước bị ảnh hưởng là hết hiệu lực và phải làm lại.

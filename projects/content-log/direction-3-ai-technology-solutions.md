@@ -107,3 +107,15 @@ Bản theo hướng: bản ngang 2:20 và clip ngắn ngang 53 giây · Trạng 
 | Trước cần cả đội dựng video, nay công cụ tự động làm cho xây thương hiệu đơn giản | "mình cần một đội edit video đằng sau rất là lớn" | 70–89 (1:10) | chi phí xây thương hiệu | gói video may đo | câu mở tư vấn |
 | Người dùng thường xuyên khác người thỉnh thoảng dùng | "sự khác biệt nó rất là lớn" | 99–109 (1:39) | dùng AI không ra kết quả | gói công nghệ + đào tạo | câu định vị |
 | Yêu cầu AI làm video không khó, quan trọng là ứng dụng được | "quan trọng tính thực tiễn để ứng dụng" | 109–124 (1:49) | làm ra video nhưng không dùng được | gói công nghệ + đào tạo | câu định vị chính |
+
+## 29/11/2026 · dji-0032-1911/2026-11-29-coffee-shop-conversation · cà phê tối với một anh đàn anh làm du lịch
+Bản theo hướng: clip ngang B khoảng 1,5 phút · Trạng thái: đã dựng, chờ đăng
+| Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
+|---|---|---|---|---|---|
+| Công nghệ may đo theo vấn đề lặp đi lặp lại theo quy trình | "may đo theo vấn đề của mọi người" | 1003–1013 (16:43) | việc lặp lại tốn người | giải pháp may đo | định nghĩa sản phẩm |
+| Không thay được con người (đàm phán); báo cáo, nhân sự, chỉ tiêu thì lặp lại | "không thể nào mà thay thế yếu tố con người bằng công nghệ hết được" | 1023–1039 (17:03) | sợ công nghệ thay người | giải pháp may đo | ranh giới sản phẩm |
+| Cái áo phải khít doanh nghiệp | "Phải khít cho cái doanh nghiệp đấy luôn" | 1057–1069 (17:37) | công cụ đại trà không vừa | giải pháp may đo | hình ảnh bán hàng |
+| Gói làm video đại trà thành cái máy; phải có bản sắc riêng | "Thì mình phải có bản sắc riêng" | 1069–1120 (17:49) | nội dung giống nhau | giải pháp nội dung | câu chốt |
+| Gom nỗi đau doanh nghiệp, làm bản demo miễn phí làm marketing | "em sẽ làm không đồng tất cả các bản demo này" | 1170–1230 (19:30) | doanh nghiệp không biết mình cần gì | demo miễn phí | phễu |
+| Công nghệ là công cụ, đừng lấy nó làm định hướng | "phải lấy công nghệ là công cụ thôi" | 1830–1850 (30:30) | chạy theo xu hướng AI | tư vấn | ý cho bản dài |
+| Giải pháp thay đổi theo mô hình kinh doanh, không bán một cái app là xong | "Giải pháp của tôi thay đổi theo bạn luôn" | 2070–2075 (34:30) | mua app rồi bỏ | giải pháp đi cùng | lời hứa dịch vụ |

@@ -34,7 +34,7 @@ mkdir -p "${P:h}"
 mkdir -p "$P"/{src,checks,references}
 if (( NHIEU_GOC )); then { echo "# Video gốc của $NAME"; echo; for f in "${CLIPS[@]}"; do echo "- \`$(ma_video_goc "$f")\` · ${f:t}"; done; } > "${P:h:h}/sources.md"; fi
 mkdir -p "$P/added-images"; cp "$SKILL/assets/project-template/request.md" "$P/request.md"   # yêu cầu + ảnh của người dùng (layout-design/selection-guide.md bước 0b)
-cp -RL "$SKILL/assets/montage-template" "$P/motion"   # -L: chép BẢN THẬT thư viện hình (src/lib — phụ đề, nhận diện, màn chốt, biểu tượng, màn kết, minh hoạ)
+cp -RL "$SKILL/archive/montage-template" "$P/motion"   # -L: chép BẢN THẬT thư viện hình (src/lib — phụ đề, nhận diện, màn chốt, biểu tượng, màn kết, minh hoạ)
 python3 -I "$SKILL/../modules/brand_profile.py" vlog-montage "$P/motion/src/profile.json" >/dev/null   # hồ sơ tham số (highlight: highlight-cut-list.py ghi đè)
 echo 'export default {};' > "$P/motion/src/protection.js"   # lớp phủ tự chuyển toàn màn hình — protect-overlay.py ghi đè
 mkdir -p "$P/motion/public/sound-effects"; cp "$SKILL/assets/sound-effects/ting.wav" "$SKILL/assets/sound-effects/transition.wav" "$P/motion/public/sound-effects/"   # ting màn chốt · vút chuyển cảnh highlight

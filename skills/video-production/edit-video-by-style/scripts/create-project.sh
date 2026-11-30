@@ -16,7 +16,8 @@ EXT=${SRC:e:l}   # đuôi chữ thường: Mac coi .MP4 = .mp4, Windows/WSL2 và
 cp "$SRC" "$P/media/source-video.$EXT"
 [ -n "$REF" ] && cp "$REF" "$P/references/samples.${REF:e}"
 cp -RL "$SKILL/assets/remotion-template" "$P/motion"   # -L: chép BẢN THẬT thư viện hình (src/lib)
-python3 -I "$SKILL/../modules/brand_profile.py" talking-video "$P/motion/src/profile.json" >/dev/null   # hồ sơ tham số cho khung dựng
+case $NAME in highlight-*) LOAI=talking-video+highlights;; vlog-*) LOAI=talking-video+vlog-montage;; *) LOAI=talking-video;; esac   # khuôn duy nhất, chỉ khác lớp tham số
+python3 -I "$SKILL/../modules/brand_profile.py" $LOAI "$P/motion/src/profile.json" >/dev/null   # hồ sơ tham số cho khung dựng
 mkdir -p "$P/motion/public/images"
 # Thông số video gốc (dùng kích thước hiển thị, tính cả xoay)
 read W H FR ROT <<< $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate:stream_side_data=rotation -of default=nw=1:nk=1 "$SRC" | tr '\n' ' ')

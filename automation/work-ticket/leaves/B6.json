@@ -50,7 +50,7 @@
     "checks/cleanup/cut-points.json",
     "checks/cleanup/segments.json"
    ],
-   "bo_duoc": "video dài hơn 3 phút (shared-rules mục 2: không cắt, chỉ sửa chiều hình)"
+   "bo_duoc": "video dài hơn 3 phút (shared-rules mục 2: không cắt, chỉ sửa chiều hình). Clip nổi bật đã cắt sạch bằng cut-highlights.py không bỏ bước này: chạy analyze-cleanup.sh, đặt mọi điểm cắt ok: false, rồi apply-cleanup.py để có mốc từng chữ của chính clip"
   },
   {
    "id": "framing",
@@ -132,7 +132,7 @@
     "checks/motion-plan.json"
    ],
    "kiem": [
-    "node {SKILL}/scripts/review-scenes.mjs {P} --official",
+    "node {SKILL}/scripts/review-scenes.mjs {P} --official --motion-plan",
     "python3 -I {SKILL}/scripts/check-effects-have-models.py {P}/motion/src/scenes.js",
     "python3 -I {SKILL}/scripts/check-motion-review.py {P} plan"
    ]
@@ -153,9 +153,12 @@
    "ten": "Chụp thử các cảnh liên tiếp trước khi render",
    "lenh": "cd {P}/motion && node preview-stills.mjs",
    "bang_chung": [
-    "checks/motion/*"
+    "checks/motion/**/*"
    ],
-   "mat": "xem ảnh tĩnh các cảnh liên tiếp: bố cục, mặt người nói ở điểm chuyển, chữ một chỗ đọc mỗi lúc, vùng an toàn"
+   "kiem": [
+    "node {SKILL}/scripts/review-scenes.mjs {P} --motion-preview"
+   ],
+   "mat": "xem hai phương án ở nơi có bố cục lặp và ảnh tĩnh các cảnh liên tiếp: bố cục, mặt người nói ở điểm chuyển, chữ một chỗ đọc mỗi lúc, vùng an toàn"
   },
   {
    "id": "render",

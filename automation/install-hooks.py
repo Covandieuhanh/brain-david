@@ -2,10 +2,7 @@
 - SessionStart: kéo bản mới từ GitHub về (sync.sh --pull), rồi đưa bảng chỉ đường bộ não vào phiên (load-brain.sh)
 - UserPromptSubmit: nhắc luật phiếu việc và phiếu đang mở (automation/work-ticket/ticket-reminder.py, quy trình phiếu việc (mã A10))
 - SessionEnd: đẩy thay đổi lên (sync-hook.sh, chạy nền)
-- PostToolUse + Stop: hộp thư phiên, lời David qua Telegram vào đúng phiên (automation/notebook-bot/session-inbox.py)
-- PreToolUse: cổng duyệt việc rủi ro cho phiên việc toàn quyền (automation/notebook-bot/approval-gate.py)
 - SessionEnd (thứ hai): ghi tín hiệu tự học (automation/continuous-learning/record-signals.py)
-- PermissionRequest: duyệt từ xa qua Telegram khi David vắng (automation/notebook-bot/remote-approval.py)
 Chạy lại nhiều lần không bị trùng. Dùng: python3 -I automation/install-hooks.py <đường dẫn repo> [--video-only]"""
 import json, os, subprocess, sys
 if os.environ.get('BRAIN_TEST_SANDBOX') == '1':   # lượt thử AI (automation/portability/test-ai.sh): không đụng cấu hình máy thật
@@ -27,16 +24,10 @@ can = {
 # (bot, lịch tự chạy chỉ ở Mac chính).
 CHI_VIDEO = "--video-only" in sys.argv
 if not CHI_VIDEO:
-    # Duyệt từ xa qua Telegram (bot Sổ nhớ): David vắng thì yêu cầu duyệt và câu hỏi chuyển lên Telegram, chờ tối đa 30 phút.
-    can["PermissionRequest"] = (f'python3 -I "{repo}/automation/notebook-bot/remote-approval.py"', '/automation/notebook-bot/remote-approval.py"')
-    # Hộp thư phiên: lời David gửi qua bot Telegram cho một phiên đang mở, đưa vào sau mỗi bước (PostToolUse) hoặc khi xong lượt (Stop).
-    can["PostToolUse"] = (f'python3 -I "{repo}/automation/notebook-bot/session-inbox.py"', '/automation/notebook-bot/session-inbox.py"')
-    can["Stop"] = (f'python3 -I "{repo}/automation/notebook-bot/session-inbox.py"', '/automation/notebook-bot/session-inbox.py"')
-    # Cổng duyệt cho phiên việc toàn quyền giao qua Telegram (chỉ bật khi TELEGRAM_VIEC=1): việc rủi ro hỏi David qua Telegram.
-    can["PreToolUse"] = (f'python3 -I "{repo}/automation/notebook-bot/approval-gate.py"', '/automation/notebook-bot/approval-gate.py"')
+    pass  # Hook Telegram cũ (duyệt từ xa, hộp thư phiên, cổng duyệt phiên việc) đã bỏ: một bot Thư ký, giao việc và duyệt quyền làm trong app Claude.
 # Tự học: cuối phiên ghi tín hiệu (lời David sửa, skill dùng, lỗi) cho skill continuous-learning, không gọi AI.
 can["SessionEnd#continuous-learning"] = (f'python3 -I "{repo}/automation/continuous-learning/record-signals.py"', '/automation/continuous-learning/record-signals.py"')
-cho = {"PermissionRequest": 1800, "PreToolUse": 1800}
+cho = {}
 # Hook trỏ vào tệp không còn trong repo (đổi tên, xoá) thì bỏ trước khi ghi hook mới
 sys.path.insert(0, os.path.join(repo, "automation"))
 from stale_hooks import bo_hook_gay

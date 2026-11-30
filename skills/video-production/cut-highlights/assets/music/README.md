@@ -17,4 +17,4 @@ Nguồn Pixabay — Pixabay Content License (dùng miễn phí, kể cả mục 
 Khi YouTube Content ID nhận nhầm bản quyền, người làm gửi kháng nghị kèm giấy phép Pixabay.
 Mức âm lượng cân chỉnh cho từng bài (về khoảng −15 LUFS): nguồn duy nhất ở `brand-profiles/shared.json`, khoá `nhac.muc`. Bản gốc David tải về: `~/Music/background-music`.
 2 bài intro: David tải về ngày 2026-11-04 (7 bài ứng viên cùng phong cách intro vlog của kênh Jessie Luong); Claude chọn theo độ rõ của nhịp và cường độ phần mở bài.
-Nhịp và pha (vlog-cut-list.py BEAT) được đo bằng điểm khởi âm (onset); khi thay bài, người làm đo lại.
+Nhịp và pha của bài được đo bằng điểm khởi âm (onset); khi thay bài, người làm đo lại.

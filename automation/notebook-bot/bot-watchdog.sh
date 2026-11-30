@@ -58,7 +58,7 @@ da_nhan() { # $1 nội dung, $2 khoá: tin thẻ máy đã vào lịch sử phi�
 xoa_cho() { [ -f "$TT/bot-waiting" ] && { grep -vF -- "$1" "$TT/bot-waiting" > "$TT/bot-waiting.tmp"; mv "$TT/bot-waiting.tmp" "$TT/bot-waiting"; }; }
 man_hinh() { rm -f "$TT/screen.txt"; screen -S "$(sid)" -p 0 -X hardcopy "$TT/screen.txt" 2>/dev/null; sleep 1; LC_ALL=C tr -d '\000' < "$TT/screen.txt" 2>/dev/null; }
 gui_thang() { BAO_CAO_KHONG_CHO=1 bash "$GOC/report.sh" --send-only "$1" >/dev/null 2>&1; } # gửi David, không qua Claude (lỗi thì vòng sau tự thử lại, không vào hàng chờ)
-gui_nhac() { BAO_CAO_KHONG_CHO=1 bash "$GOC/report.sh" --send-only --notebook "$1" >/dev/null 2>&1; } # nhắc giờ: qua bot Sổ nhớ (cảnh báo máy, 📶 qua bot Điều hành)
+gui_nhac() { BAO_CAO_KHONG_CHO=1 bash "$GOC/report.sh" --send-only --notebook "$1" >/dev/null 2>&1; } # nhắc giờ, cảnh báo máy, 📶: đều qua bot Thư ký
 tre_nhan() { # $1 "YYYY-MM-DD HH:MM" giờ hẹn: trễ quá 60 phút thì in nhãn trễ
   local t=$(date -j -f "%Y-%m-%d %H:%M" "$1" +%s 2>/dev/null || echo "$BAY")
   [ $(( BAY - t )) -gt 3600 ] && echo " (trễ, hẹn ${1:11:5} ${1:8:2}/${1:5:2} — Mac ngủ hoặc mất mạng)"; }
@@ -287,7 +287,6 @@ while true; do
   # Remote Control ghi lại file đó liên tục, nên quy tắc 12 giờ cũ không bao giờ chạy, có phiên mở 8 ngày).
   python3 -I "$GOC/close-session.py" 2>>"$LOG" | while IFS=$'\t' read -r ph ly; do
     ghi "đóng phiên $ph ($ly)"
-    [[ "$ph" == *.task-* ]] && bash "$GOC/assign-task.sh" --status "${ph##*.task-}" "đã đóng $(date '+%d/%m %H:%M') ($ly)"
   done
 
   # Đổi tài khoản trên app Claude: Claude trong Terminal giữ đăng nhập riêng, không tự đổi theo (phiên việc chạy nhưng không hiện trên app, gặp 14/11/2026).
@@ -412,18 +411,9 @@ Anh nhắn gì trong lúc đó mà chưa thấy em trả lời thì nhắn lại
     fi
   fi
 
-  # Bot Điều hành (automation/operations-bot/bot.py, launchd com.david.operations-bot giữ sống): đã có token mà quá 10 phút không có nhịp thì khởi động lại, vẫn không được thì báo qua Sổ nhớ.
-  if [ -s "$HOME/.claude/channels/dieu-hanh/.env" ] && [ "$SAN_SANG" = 1 ]; then
-    NH=$(( BAY - $(cat "$TT/operations-bot-heartbeat" 2>/dev/null || echo 0) ))
-    if [ "$NH" -gt 600 ]; then
-      if [ ! -f "$TT/operations-bot-started" ]; then
-        launchctl kickstart -k "gui/$(id -u)/com.david.operations-bot" 2>/dev/null; touch "$TT/operations-bot-started"; ghi "bot Điều hành mất nhịp ${NH}s, khởi động lại"
-      else
-        if [ $(( BAY - $(cat "$TT/operations-bot-alert" 2>/dev/null || echo 0) )) -ge 10800 ]; then
-          gui_nhac "⚠️ Máy Mac: bot Điều hành không nhận lệnh (mất nhịp ${NH}s): nút duyệt và giao việc ở đó tạm không chạy, anh nhắn việc ở đây em vẫn giao được. Xem $TT/operations-bot.log, cài lại: bash automation/operations-bot/install.sh" && date +%s > "$TT/operations-bot-alert" && ghi "cảnh báo operations-bot"
-        fi
-      fi
-    else rm -f "$TT/operations-bot-started"; fi
+  # Thẻ bộ não cho bot Thư ký (CLAUDE.md của bot nhập .status/brain-card.md): làm mới mỗi giờ từ bộ não; đổi thì phiên sau /clear tự nạp bản mới.
+  if [ "$(cat "$TT/brain-card-hour" 2>/dev/null)" != "$NGAY $GIO" ]; then
+    python3 -I "$GOC/build-brain-card.py" >/dev/null 2>>"$LOG" && echo "$NGAY $GIO" > "$TT/brain-card-hour"
   fi
 
   # Nhịp sống cho lệnh kiểm tra sức khoẻ.

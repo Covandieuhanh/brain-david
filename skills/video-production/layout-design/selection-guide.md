@@ -22,18 +22,21 @@ Hướng dẫn này áp dụng cho mọi skill dựng (`edit-video-by-style`, `e
   danh sách ý → thẻ cạnh mặt hiện từng dòng (đoạn dài: người vào ô + thẻ chữ) · ý cũ đổi thành ý mới → thẻ cạnh mặt gạch chữ ·
   một con số → số vang · hai vế đối chiếu có hình → hai thẻ lần lượt tiết lộ · liệt kê có đánh số hoặc "trong video này" → mục lục tích luỹ ·
   các ý theo thứ tự → thanh tiến trình · câu trích đắt → câu then chốt hộp trắng · tự giới thiệu tên → thẻ tên · lời chào cuối → thẻ chào.
-- **Công cụ chặn trước render** (`review-scenes.mjs`, chạy tự động trong `render-layers.mjs` và `export-show.mjs`), chi tiết ở bước 5.
-- **Mỗi mẫu có gì** (mẫu thiếu kiểu thì video ít hình, nên chọn mẫu đúng trước):
+- **Công cụ chặn trước render** (`review-scenes.mjs`, chạy tự động trong `render-layers.mjs`), chi tiết ở bước 5.
+- **Một khuôn dựng duy nhất** (`remotion-template`, `shared-rules.md` mục 8): mọi video (bản dài, clip nổi bật, vlog ghép, podcast) dùng chung một quy trình dựng và đủ kho hiệu ứng; chỉ khác tham số:
 
-| Mẫu | Dùng cho | Có sẵn |
-|---|---|---|
-| **1 video** (`remotion-template`) | mọi video người nói — **kể cả nhiều file của cùng một buổi nói / cùng cảnh** (nối file trước), phỏng vấn · bản dài, bản theo hướng | đủ kho: `nhan`, `bocuc` (side-card, beside-person, person-box, chuong, contents, progress, right-or-wrong, top-bottom, circle-box, question), `GHI_CHU`, `CHAPTERS`, `illus`, `diagram`, `ve`, `phong` |
-| **ghép** (`montage-template`) | vlog nhiều cảnh khác nhau, sự kiện · clip ngắn highlight người nói | `illus`, `diagram`, `chips`, `callout`, `action`, `pointer`, `pow`, `nameCard`, `location`, `scene`; nền `phong: 'hat'` |
-| **podcast** | chỉ có tiếng | sân khấu và kho cảnh của mẫu 1 video |
+| Tham số | Đặt ở đâu |
+|---|---|
+| khung dọc hay ngang | theo nguồn; đổi khung bằng bước đổi khung (`analyze-reframe.sh`, `reframe-plan.py`) |
+| thời lượng dài hay ngắn | hồ sơ tham số tự đọc từ thời lượng |
+| số đoạn ghép nhiều hay ít | `create-video.sh <tên ngắn> <danh sách đoạn .tsv>` nối các đoạn thành một nguồn |
+| nguồn có hình người nói hay chỉ có tiếng | nguồn chỉ có tiếng thì `create-video.sh` mở sân khấu podcast |
+
+Kho có mẫu (chọn được cho video mới): `bocuc` (side-card, beside-person, person-box, chuong, contents, progress, top-bottom, circle-box), `GHI_CHU`, `CHAPTERS`, cảnh tự vẽ `ve` (`DuongMay` câu đắt, thẻ tên, thẻ lật, chương lớn; ToaNhanh, HoiTu, SoVang, SoiSang, GoLenh, HangThe, HaiThe, TheChao, NguoiTrongThe, TheDocToi). Kiểu tự chế chưa có mẫu nằm ở `archived-effects.json`, `check-effects-have-models.py` chặn.
 
 ## Bước 0b — Yêu cầu của người dùng (`request.md`, `added-images/`)
 
-Thư mục dự án có sẵn (tạo bởi `create-project.sh`, `create-montage.sh`):
+Thư mục dự án có sẵn (tạo bởi `create-video.sh`):
 - **`request.md`** — người dùng viết hoặc dán lời nói tự do: muốn hiệu ứng gì, đoạn nào, giống video nào, bỏ gì.
 - **`added-images/`** — ảnh người dùng đặt vào: tên bắt đầu `mau-` là **ảnh mẫu** (kiểu muốn học theo); còn lại là **ảnh chèn** vào video.
 
@@ -125,6 +128,8 @@ nhẹ nhàng"*). Với mỗi ý đã qua 4a (cần hình), người dựng đọ
   Cường Mê AI (6 nguyên lý); `edit-podcast/references/learn-from-hieu-nguyen-50.md` cho podcast.
 - Mẫu khung nhiều người, chỗ trống thật (`custom/stitch-line.jsx`): chương lớn, gạch thay, chuỗi nút, thẻ lật, số mốc, câu then chốt, lời nhắc gửi
   AI, thẻ tên và vai trò, vẽ đúng vật (bộ vét, khuôn áo, mảnh ghép).
+
+**Chọn hình mẫu cùng khung xuất.** Dùng nguồn đã đo ở khung ngang cho video ngang và nguồn đã đo ở khung dọc cho video dọc. Lấy khung của chính video đã học, kể cả khi cùng kênh có cả bản ngang và bản dọc. Cách khai bằng chứng ở [duyệt chuyển động](../modules/17-quality-control/README.md#bằng-chứng-duyệt-chuyển-động-theo-từng-ý).
 
 **Hiệu ứng sinh ra từ ý, thước đo là độ hợp.** Nhận diện nội dung trước rồi mới chọn hiệu ứng hợp nhất; không chọn hiệu ứng trước rồi đi tìm câu
 cho nó. Ý khớp gượng (phải đổi lời, chế chữ, "gần giống" dấu hiệu) thì chọn cách khác hoặc để người và phụ đề (David 28/11/2026).

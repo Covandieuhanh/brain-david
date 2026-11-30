@@ -45,7 +45,7 @@ for (const s of SCENES) {
   // cảnh chiếu lại video gốc (ô người, màn chốt): đọc khung từ file gốc lớn → ít luồng hơn để không quá hạn chờ
   const vid = s.type === 'cta' || (s.type === 'bocuc' && (s.props?.kieu ?? 'person-box') === 'person-box')
     || (s.type === 've' && ['SoVang', 'SoiSang', 'GoLenh', 'NguoiTrongThe', 'HangThe', 'HaiThe', 'TheDocToi'].includes(s.props?.ve));   // cảnh mẫu Sang Huỳnh có chiếu video gốc
-  const composition = await selectComposition({serveUrl, id: s.id});
+  const composition = await selectComposition({serveUrl, timeoutInMilliseconds: 60000, id: s.id});
   const t0 = Date.now();
   await renderMedia({serveUrl, composition, codec: 'prores', proResProfile: '4444', pixelFormat: 'yuva444p10le',
     imageFormat: 'png', concurrency: vid ? 2 : 4, timeoutInMilliseconds: 240000, muted: true, outputLocation: path.join(out, `${s.id}.mov`)});
@@ -54,7 +54,7 @@ for (const s of SCENES) {
 // Phụ đề chạy suốt video, nền trong suốt → captions.mov (export-final.py đè lên trên cùng)
 const caps = (await import('./src/captions.js')).default;
 if (caps.length && (!only.size || only.has('captions'))) {
-  const composition = await selectComposition({serveUrl, id: 'captions'});
+  const composition = await selectComposition({serveUrl, timeoutInMilliseconds: 60000, id: 'captions'});
   const t0 = Date.now();
   await renderMedia({serveUrl, composition, codec: 'prores', proResProfile: '4444', pixelFormat: 'yuva444p10le',
     imageFormat: 'png', concurrency: 4, timeoutInMilliseconds: 240000, muted: true, outputLocation: path.join(out, 'captions.mov')});
@@ -63,7 +63,7 @@ if (caps.length && (!only.size || only.has('captions'))) {
 // Màn hình bìa (COVER) 1 s, nền đặc → cover.mp4; export-final.py ghép trước video
 const {COVER} = await import('./src/scenes.js');
 if (COVER && (!only.size || only.has('bia'))) {
-  const composition = await selectComposition({serveUrl, id: 'bia'});
+  const composition = await selectComposition({serveUrl, timeoutInMilliseconds: 60000, id: 'bia'});
   await renderMedia({serveUrl, composition, codec: 'h264', crf: 14, concurrency: 4, timeoutInMilliseconds: 240000, muted: true, outputLocation: path.join(out, 'cover.mp4')});
   console.log(`bia ${composition.durationInFrames} khung`);
 }
@@ -72,14 +72,14 @@ const HLD = (await import('./src/highlights.js')).default;
 const {ENDCARD_ON} = await import('./src/end-screen.js');   // highlight podcast hoặc thẻ cuối nhận diện (mọi video có chủ đề)
 { const f = path.join(out, 'end-card.mp4'); if (!ENDCARD_ON) fs.rmSync(f, {force: true});
   else if (!only.size || only.has('end-card')) {
-    const composition = await selectComposition({serveUrl, id: 'end-card'});
+    const composition = await selectComposition({serveUrl, timeoutInMilliseconds: 60000, id: 'end-card'});
     await renderMedia({serveUrl, composition, codec: 'h264', crf: 14, concurrency: 4, timeoutInMilliseconds: 240000, muted: true, outputLocation: f});
     console.log(`end-card ${composition.durationInFrames} khung`);
   } }
 // Podcast: sân khấu nền chạy suốt video, nền đặc → H.264 (podcast-background.py ghép tiếng → source-video.mp4)
 // (project đã import ở đầu file)
 if (project.podcast && (!only.size || only.has('nen'))) {
-  const composition = await selectComposition({serveUrl, id: 'nen'});
+  const composition = await selectComposition({serveUrl, timeoutInMilliseconds: 60000, id: 'nen'});
   const t0 = Date.now();
   await renderMedia({serveUrl, composition, codec: 'h264', crf: 18, concurrency: 4, timeoutInMilliseconds: 240000, muted: true,
     outputLocation: path.join(out, 'background.mp4')});
@@ -87,7 +87,7 @@ if (project.podcast && (!only.size || only.has('nen'))) {
 }
 // Chế độ pillar: hai bên khung chạy suốt video, nền đặc → H.264 (nhẹ, không cần alpha); column-background.py ghép video vào giữa
 if (output?.layout === 'pillar' && (!only.size || only.has('two-sides'))) {
-  const composition = await selectComposition({serveUrl, id: 'two-sides'});
+  const composition = await selectComposition({serveUrl, timeoutInMilliseconds: 60000, id: 'two-sides'});
   const t0 = Date.now();
   await renderMedia({serveUrl, composition, codec: 'h264', crf: 16, concurrency: 4, timeoutInMilliseconds: 240000, muted: true,
     outputLocation: path.join(out, 'two-sides.mp4')});

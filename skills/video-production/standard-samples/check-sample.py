@@ -8,7 +8,7 @@ import json, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.realpath(__file__)); D = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(D, "modules")); import brand_profile as hoso
 ENV = dict(os.environ, PATH="/opt/homebrew/bin:" + os.environ.get("PATH", ""))
-TPL = {"remotion": os.path.join(D, "edit-video-by-style/assets/remotion-template"), "montage": os.path.join(D, "edit-video-by-style/assets/montage-template")}
+TPL = {"remotion": os.path.join(D, "edit-video-by-style/assets/remotion-template"), "montage": os.path.join(D, "edit-video-by-style/archive/montage-template")}
 DATA = {"remotion": ["captions.js", "scenes.js", "projects.js", "position.js", "speakers.js", "audio-envelope.js", "highlights.js", "output.js"],
         "montage": ["cut-list.js", "layer-lift.js"]}
 args = [a for a in sys.argv[1:] if not a.startswith("--")]; CHOT = "--approve" in sys.argv

@@ -57,8 +57,16 @@ if len(so) >= 3: goi_y.append(f"{len(so)} câu có con số → illus count / di
 if len(ss) >= 3: goi_y.append(f"{len(ss)} câu so sánh / đổi ý → illus vs, diagram from-to, side-card gạch chữ (mốc: {', '.join(fmt(x) for x in ss[:8])})")
 if len(nq) >= 6: goi_y.append(f"{len(nq)} câu nhân quả / điều kiện → illus flow, diagram handoff (mốc: {', '.join(fmt(x) for x in nq[:8])})")
 if not goi_y: goi_y.append("ít ý, nhịp kể → người + phụ đề + điểm nhấn `nhan`, vài cảnh minh hoạ ở ý chính")
-if GHEP: goi_y.append("khuôn ghép có sẵn: illus (single/flow/vs/count/list) · diagram (tang, vong, moc, cot, luoi, from-to, handoff) · "
-                      "chips · callout · action · pointer · pow — dùng theo bảng selection-guide.md bước 4, không chỉ pow")
+# Khuôn dựng duy nhất có đủ kho (David duyệt 30/11/2026): gợi ý theo tín hiệu lời, đủ các kiểu đã học — không mặc định chữ sticker
+DS = re.compile(r"\b(đừng|thay vì|sai|không nên|hãy)\b", re.I)
+ds = [a for a, _, x in cap if DS.search(x)]
+if len(hoi) >= 2: goi_y.append(f"{len(hoi)} câu hỏi → `bocuc question` (câu hỏi then chốt hiện trên hình, người dưới) (mốc: {', '.join(fmt(x) for x in hoi[:8])})")
+if len(ds) >= 2: goi_y.append(f"{len(ds)} câu nên / không nên → `bocuc right-or-wrong` (một cặp lẻ: `illus vs`) (mốc: {', '.join(fmt(x) for x in ds[:8])})")
+if len(lk) >= 3: goi_y.append("quy trình kể liền 3–6 bước → `diagram chuoi`; giải thích dài khung dọc → `bocuc person-box` + `nguoi_duoi`")
+if len(cx) >= 2: goi_y.append(f"{len(cx)} câu cảm xúc → `nhan` làm tối / chữ cạnh mặt, `side-card` chữ to (mốc: {', '.join(fmt(x) for x in cx[:8])})")
+goi_y.append("kho đầy đủ của khuôn duy nhất: bocuc (side-card, beside-person, person-box, chuong, contents, progress, right-or-wrong, "
+             "top-bottom, circle-box, question) · nhan · illus · diagram (chuoi, tang, vong, moc, cot, luoi, from-to, handoff, anh) · ve · "
+             "lower · hook · action · cta · GHI_CHU — chọn theo bảng tín hiệu selection-guide.md, ghi ứng viên khác")
 # Tín hiệu thẩm mỹ (selection-guide.md bước 2b) — công cụ đo, Claude chọn
 tone = ("lắng, cảm xúc" if len(cx) >= 3 and mat_do < 150 else "kiến thức, nhịp đều" if day or len(lk) + len(so) >= 4 else "kể chuyện / trò chuyện")
 tham_my = [f"giọng: {tone} ({len(cx)} câu cảm xúc, {mat_do:.0f} chữ/phút, {len(hoi)} câu hỏi)",

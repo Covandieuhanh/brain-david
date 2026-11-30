@@ -3,7 +3,7 @@
 # Ai đọc: check-ai-independence.py (cho phép đường dẫn và công cụ riêng của Mac), codex/install-codex.py (không liên kết các skill này cho Codex).
 # Mỗi dòng một đường dẫn tính từ gốc repo; thư mục kết thúc bằng /.
 automation/notebook-bot/
-automation/operations-bot/
+automation/archive/operations-bot/
 automation/schedule/
 automation/data-collection/
 automation/document-viewer/

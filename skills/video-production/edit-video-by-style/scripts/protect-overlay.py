@@ -3,7 +3,7 @@
 location, nameCard, replay, pinTitle, title trên đoạn ghép) mà che MẶT + ĐẦU + VAI + NGỰC người trong khung → thành cảnh toàn màn
 hình (nền tối + nội dung phóng ra giữa), dài tối đa 4 s để người vẫn hiện nhiều. protect-overlay.py <dự án ghép>
 Đọc motion/src/cut-list.js (SEGS, OVERLAYS) + layer-lift.js + checks/faces/<clip>.json (lift-frame.py dò 2 khung/giây) → motion/src/protection.js +
-checks/faces/guard.md. Chạy SAU lift-frame.py và sau MỖI lần sửa cut-list.js (highlight-cut-list.py / vlog-cut-list.py ghi lại cut-list.js). Lớp có `keep: true`
+checks/faces/guard.md. Chỉ dùng cho dự án ghép cũ (cut-list.js, khuôn đã lưu trữ); chạy SAU lift-frame.py và sau MỖI lần sửa cut-list.js. Lớp có `keep: true`
 trong OVERLAYS thì bỏ qua (giữ lớp phủ)."""
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "../../modules")); import brand_profile as hoso   # tham số: video-production/profile
