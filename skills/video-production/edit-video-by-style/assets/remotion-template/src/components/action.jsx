@@ -22,7 +22,7 @@ import {fr} from '../scenes';
 
 const Tick = ({p, size}) => (
   <div style={{position: 'absolute', right: -size * 0.02, bottom: -size * 0.02, width: size * 0.34, height: size * 0.34, borderRadius: '50%',
-    background: '#30A46C', boxShadow: '0 8px 30px rgba(48,164,108,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+    background: C.tot, boxShadow: `0 8px 30px rgba(${C.bongRgb},0.45)`, display: 'flex', alignItems: 'center', justifyContent: 'center',
     transform: `scale(${p})`}}>
     <svg width={size * 0.2} height={size * 0.2} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - Math.min(1, p)} />
@@ -60,7 +60,7 @@ export const Action = ({start, icon = 'checks', quote: q0, quoteAt, doneAt, eyeb
 
 // Dấu tick nhỏ ở góc biểu tượng (bật nảy đúng lúc tiếng "ting")
 const MiniTick = ({p}) => (
-  <div style={{position: 'absolute', right: -6, top: -6, width: 54, height: 54, borderRadius: '50%', background: '#30A46C',
+  <div style={{position: 'absolute', right: -6, top: -6, width: 54, height: 54, borderRadius: '50%', background: C.tot,
     border: `4px solid ${C.bg}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${p})`,
     boxShadow: `0 0 ${24 * Math.min(1, p)}px rgba(48,164,108,0.8)`}}>
     <svg width={28} height={28} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round">

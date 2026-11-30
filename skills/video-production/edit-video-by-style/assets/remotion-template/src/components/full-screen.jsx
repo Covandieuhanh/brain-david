@@ -18,14 +18,10 @@ export const FullShell = ({children, hold, keepVideoClear}) => {   // hold: khô
   return (
     <AbsoluteFill style={keepVideoClear ? undefined : {opacity: v.opacity, filter: v.filter, transform: `scale(${1.03 - 0.03 * tien(f, 0, 14, EASE.camera)})`}}>
       <NenPhong />
-      {!usePhong().phong && (C.giay === 'luoi'
-        // nền giấy của mẫu Ali Abdaal: phẳng #FAF5F2, lưới ô vuông rất mờ (đo khung 0:27,5)
-        ? <AbsoluteFill style={{background: C.bg, backgroundImage: `linear-gradient(${C.line} 1.5px, transparent 1.5px), linear-gradient(90deg, ${C.line} 1.5px, transparent 1.5px)`,
-          backgroundSize: '72px 72px'}} />
-        : C.giay
-        // nền giấy của mẫu Sang Huỳnh: sáng ở giữa (#FAF7F6), tối dần ra mép (#E3DED8), lưới chấm rất mờ (đo khung 12:48)
-        ? <><AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 65% at 50% 42%, #FAF7F6, #ECE9E5 60%, #E3DED8)'}} />
-          <AbsoluteFill style={{backgroundImage: 'radial-gradient(rgba(30,24,20,0.07) 1.3px, transparent 1.6px)', backgroundSize: '30px 30px'}} /></>
+      {!usePhong().phong && (C.giay
+        // nền giấy Sang Huỳnh: sáng ở giữa, tối dần ra mép, lưới chấm rất mờ (đo khung 12:48)
+        ? <><AbsoluteFill style={{background: `radial-gradient(ellipse 70% 65% at 50% 42%, ${C.card}, ${C.bg} 60%, ${C.nen})`}} />
+          <AbsoluteFill style={{backgroundImage: `radial-gradient(rgba(${C.sangRgb},0.07) 1.3px, transparent 1.6px)`, backgroundSize: '30px 30px'}} /></>
         : <AbsoluteFill style={{backgroundImage: `linear-gradient(${C.line} 2px, transparent 2px), linear-gradient(90deg, ${C.line} 2px, transparent 2px)`,
           backgroundSize: '120px 120px', opacity: 0.35, maskImage: 'radial-gradient(circle at 50% 45%, black, transparent 75%)'}} />)}
       {POD ? <AbsoluteFill style={{transform: `scale(${FULL_SCALE})`, transformOrigin: FULL_ORIGIN}}>{children}</AbsoluteFill> : children}
@@ -202,14 +198,14 @@ export const Master = ({start, masterAt, shallowAt, aiAt, replaceAt}) => {
       </div>
       {/* cột cao thủ */}
       <div style={{position: 'absolute', left: 90, bottom: 1920 - base, width: 200, height: 680 * tall, borderRadius: '28px 28px 0 0',
-        background: `linear-gradient(${C.accent}, #C2410C)`, boxShadow: `0 0 ${40 + 30 * strike}px rgba(${C.accentRgb},${0.35 + 0.3 * strike})`}} />
+        background: `linear-gradient(${C.accent}, ${C.accentSau})`, boxShadow: `0 0 ${40 + 30 * strike}px rgba(${C.accentRgb},${0.35 + 0.3 * strike})`}} />
       <div style={{position: 'absolute', left: 90, top: base + 24, width: 260, fontFamily: BODY, fontWeight: 700, fontSize: 36,
         color: C.text, opacity: tall}}>Siêu cao thủ<br /><span style={{color: C.accent}}>1 nghề</span></div>
       {/* nhiều cột thấp */}
       {small.map((h, i) => {
         const p = pop(f, b + i * 2);
         return <div key={i} style={{position: 'absolute', left: 380 + i * 60, bottom: 1920 - base, width: 40, height: h * p,
-          borderRadius: '12px 12px 0 0', background: interpolate(gray, [0, 1], [0, 1]) > 0.5 ? C.dim : '#E4E4E7',
+          borderRadius: '12px 12px 0 0', background: interpolate(gray, [0, 1], [0, 1]) > 0.5 ? C.dim : C.text,
           opacity: 1 - 0.4 * strike}} />;
       })}
       <div style={{position: 'absolute', left: 380, top: base + 24, width: 480, fontFamily: BODY, fontWeight: 700, fontSize: 36,
@@ -292,7 +288,7 @@ export const Build = ({start, eyebrow, steps}) => {
         const active = i === idx;
         return (
           <div key={i} style={{position: 'absolute', left: cx - w / 2, top, width: w, height: h, borderRadius: isBase ? 12 : 18,
-            background: active ? C.accent : isBase ? '#3F3F46' : 'rgba(255,255,255,0.08)',
+            background: active ? C.accent : isBase ? C.dim : 'rgba(255,255,255,0.08)',
             border: `2px solid ${active ? C.accent : C.line}`, opacity: Math.min(1, p * 1.4),
             transform: `translateY(${(1 - p) * -140}px)`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20}}>
             {!isBase && [0, 1, 2].map((k) => <div key={k} style={{width: 90, height: 80, borderRadius: 10,

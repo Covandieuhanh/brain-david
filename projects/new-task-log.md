@@ -21,6 +21,7 @@ Không ghi dữ liệu khách hàng, số điện thoại hay lời nhắn thô:
 |---|---|---|---|---|
 | Tổng hợp nỗi đau khách hàng từ nhiều nguồn và nhiều AI | 1 | 30/11/2026 | Đạt, phiếu `veltrix-customer-pain-points` | Gemini nghiên cứu số liệu, ChatGPT đóng vai khách hàng, Codex soát bản tổng hợp, Claude tổng hợp và đối chiếu catalog; kết quả ghi ở bộ não Veltrix |
 | Viết bản đặc tả góp ý cho đối tác sửa một ứng dụng theo quy trình bốn bước (đủ chi tiết để AI bên đối tác viết mã nguyên văn) | 1 | 30/11/2026 | Đạt, phiếu `brain-veltrix/projects/work-app-review` | Claude đi hết màn hình bằng trình duyệt đã đăng nhập, chốt quy ước với David, viết đặc tả 14 mục (dữ liệu, trạng thái, quy tắc duyệt có mã giả, hai quy trình theo vai, màn hình, bảng ảnh hưởng, kịch bản kiểm thử), Codex soát chỉ đọc nhiều lượt tới khi hết phát hiện, xuất PDF bằng Chrome chạy ngầm; cách làm chi tiết ở README dự án trong bộ não Veltrix |
+| Phối lại toàn bộ kho hiệu ứng video theo một bộ nhận diện của hình mẫu và xoá bộ nhận diện, hiệu ứng thừa | 1 | 30/11/2026 | Chờ David duyệt ảnh thử, phiếu `sang-huynh-identity` | Đo màu và font từ video top của hình mẫu bằng ffmpeg; gom bảng màu về `asset-library/design-tokens.js`; thay mã màu cứng trong mọi component bằng token; xoá bảng màu, font và mã hiệu ứng thừa (`git rm`); sửa `check-effects-have-models.py` và `archived-effects.json`; tác tử phụ viết lại các tệp luật; chụp ảnh thử dọc và ngang bằng `capture-sample-images.sh` rồi tự soi mặt và độ đọc |
 
 ## Đã thành quy trình
 

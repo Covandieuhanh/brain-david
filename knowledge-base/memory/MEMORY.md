@@ -63,8 +63,8 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 - [Mỗi lúc một chỗ chữ](video-captions-one-text-spot.md) — phụ đề video dọc là cụm 5–8 chữ cỡ 58; chữ motion graphic hiện thì phụ đề nhường (08/11)
 - [Podcast phủ hình 30%](video-podcast-visual-coverage-30.md) — motion graphic phủ khoảng 30% thời lượng, cân theo nội dung; chụp thử để Claude tự rà soát (06/11, sửa 11/11)
 - [Phù hợp trước khi học và làm](fit-before-learning-and-doing.md) — mọi thông tin mới, hình mẫu, việc giao đều đối chiếu với khung bộ não; học kèm điều kiện dùng theo nội dung David (29/11)
-- [Kho hiệu ứng chưa phối linh hoạt được](video-effect-library-single-channel.md) — mỗi video chỉ dùng hiệu ứng của 1–2 kênh vì luật giữ trọn thẩm mỹ mẫu, mã chưa viết theo số đo, học khác dùng; chờ David chọn thu về một kênh (30/11)
-- [Thẩm mỹ chỉ giữ nhận diện](video-aesthetics-keep-identity-only.md) — nhận diện ở thành phần cố định; hiệu ứng và motion lấy đúng như mẫu, Claude chỉ phân tích và chọn theo nội dung, không tự sáng tạo (28/11); hiểu hơn cầu kì: kho hiệu ứng để chọn, mỗi video ít kiểu, bỏ chữ sau người / bóng người (10/11; gộp 15/11)
+- [Kho hiệu ứng thu về một bộ nhận diện](video-effect-library-single-channel.md) — mỗi video từng chỉ dùng hiệu ứng của 1–2 kênh vì luật giữ thẩm mỹ riêng từng mẫu; đã giải bằng một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh, xoá bộ nhận diện và hiệu ứng thừa (30/11)
+- [Một bộ nhận diện cho cả kho hiệu ứng](video-aesthetics-keep-identity-only.md) — mọi hiệu ứng dùng chung bộ nhận diện lấy từ hình mẫu Sang Huỳnh; học từ mẫu khác chỉ lấy bố cục, thứ tự hiện, chuyển động, nhịp, viết lại trong kho, chụp ảnh thử dọc và ngang, David duyệt rồi mới dùng; khi dựng chỉ chọn trong kho đã duyệt; hiểu hơn cầu kì, bỏ chữ sau người và bóng người
 
 ## Chỉ máy Mac chính (file không lên GitHub)
 

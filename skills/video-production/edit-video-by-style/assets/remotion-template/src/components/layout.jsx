@@ -121,14 +121,14 @@ const MucLuc = ({start, f, w, fs, tieu_de, muc = []}) => {
         opacity: ease(f, 2, 10)}}><ChuHien text={tieu_de} a={2} /></div>}
       {muc.map((m, i) => {
         const a = rel(m.at ?? start, start), p = pop(f, a);
-        const cu = C.moCu !== false && hien.length && hien[hien.length - 1] !== m && f >= a ? 1 : 0;   // mẫu Ali giữ mục cũ sáng (moCu: false)
+        const cu = hien.length && hien[hien.length - 1] !== m && f >= a ? 1 : 0;
         return (
           <div key={i} style={{display: 'flex', alignItems: 'center', gap: fs * 0.55, padding: `${fs * 0.42}px ${fs * 0.6}px`, borderRadius: fs * 0.5,
-            background: C.card, border: C.vienThe ? `2px solid ${cu ? C.line : `rgba(${C.accentRgb},0.45)`}` : 'none', boxShadow: `0 20px 60px rgba(${C.bongRgb},${C.bongDo})`,
+            background: C.card, border: `2px solid ${cu ? C.line : `rgba(${C.accentRgb},0.45)`}`, boxShadow: `0 20px 60px rgba(${C.bongRgb},${C.bongDo})`,
             opacity: Math.min(1, p * 1.4) * (1 - 0.55 * cu), transform: `translateY(${(1 - p) * 24}px) scale(${0.95 + 0.05 * p})`}}>
             <div style={{flex: 'none', width: fs * 1.25, height: fs * 1.25, borderRadius: '50%', background: cu ? C.dim : C.accent, color: C.trenNhan,
               display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: HEAD, fontWeight: 800, fontSize: fs * 0.8}}>{i + 1}</div>
-            <div style={{fontFamily: BODY, fontWeight: C.body === C.head ? 700 : 600, fontSize: fs * 0.82, lineHeight: 1.25, color: C.text, textWrap: 'balance'}}>
+            <div style={{fontFamily: BODY, fontWeight: 600, fontSize: fs * 0.82, lineHeight: 1.25, color: C.text, textWrap: 'balance'}}>
               <ChuHien text={m.text} a={a + 3} kieu="muc" /></div>
           </div>
         );
@@ -200,8 +200,8 @@ const ONguoi = ({sceneId, start, o, noi_dung, khung, bam, nguoi_duoi = false}) =
   return (
     <FullShell hold keepVideoClear={keepVideoClear}>
       <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 36 * k, overflow: 'hidden',
-        border: k > 0.5 ? `${C.giay === true ? 5 : 3}px solid ${C.khungNguoi}` : 'none',
-        boxShadow: `${C.khungSang && k > 0.5 ? `0 0 0 4px ${C.khungSang}, ` : ''}0 30px 90px rgba(${C.bongRgb},${Math.min(0.6, C.bongDo * 1.5)})`}}>
+        border: k > 0.5 ? `${C.giay ? 5 : 3}px solid ${C.khungNguoi}` : 'none',
+        boxShadow: `0 30px 90px rgba(${C.bongRgb},${Math.min(0.6, C.bongDo * 1.5)})`}}>
         <OffthreadVideo src={staticFile('source.mp4')} trimBefore={fr(start)} muted
           style={{position: 'absolute', left: -cl * W * sc + (w - (cr - cl) * W * sc) / 2, top: -ct * H * sc + (h - (cb - ct) * H * sc) / 2,
             width: W * sc, height: H * sc, maxWidth: 'none'}} />
@@ -214,7 +214,7 @@ const ONguoi = ({sceneId, start, o, noi_dung, khung, bam, nguoi_duoi = false}) =
             {noi_dung.type === 'right-or-wrong'
               ? <DungHayKhung start={start} f={f} w={area.w * 0.96} h={area.h} {...noi_dung.props} />
               : noi_dung.type === 'contents'
-              ? <MucLuc start={start} f={f} w={area.w * 0.94} fs={Math.min(LAND ? H * (C.giay === 'luoi' ? 0.072 : 0.05) : W * (C.giay === 'luoi' ? 0.075 : 0.062),   // mẫu Ali: thẻ lớn, chữ khoảng 6 % chiều cao   // co cho đủ mọi mục trong vùng nội dung
+              ? <MucLuc start={start} f={f} w={area.w * 0.94} fs={Math.min(LAND ? H * 0.05 : W * 0.062,   // co cho đủ mọi mục trong vùng nội dung
                   area.h / ((noi_dung.props.muc || []).length * 2.15 + (noi_dung.props.tieu_de ? 1.4 : 0) + 0.6))} {...noi_dung.props} />
               : <The start={start} f={f} w={area.w * 0.92} fs={LAND ? H * 0.06 : W * 0.075} {...noi_dung.props} />}</div>
       )}
@@ -278,26 +278,16 @@ const TienTrinh = ({sceneId, start, so = 1, tong = 3, nhan, ten = ''}) => {
       {xs.map((cx, i) => {
         const on = i < so - 1 || (i === so - 1 && f >= 18);
         return <div key={i} style={{position: 'absolute', left: cx - r, top: y - r, width: r * 2, height: r * 2, borderRadius: '50%',
-          background: on ? C.accent : C.giay === 'luoi' ? C.card : C.bg, border: `4px solid ${on ? C.accent : C.dim}`, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          background: on ? C.accent : C.bg, border: `4px solid ${on ? C.accent : C.dim}`, display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontFamily: HEAD, fontWeight: 800, fontSize: r * 1.05, color: on ? C.trenNhan : C.dim,
           transform: i === so - 1 ? `scale(${1 + 0.18 * p - 0.18 * ease(f, 26, 36)})` : undefined}}>{i + 1}</div>;
       })}
       <div style={{position: 'absolute', top: y + r * 2.1, left: Math.min(Math.max(SAFE.left, x - W * 0.3), W - SAFE.right - W * 0.6), width: W * 0.6,
         display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(1, p * 1.3), transform: `translateY(${(1 - p) * 30}px)`}}>
-        {C.giay === 'luoi'
-          // mẫu Ali (2) 0:07: tên ý trong thẻ trắng bóng nhẹ, nhãn viên thuốc nhỏ màu nhấn, chữ có chân viết thường, dòng cuối màu nhấn
-          ? <div style={{background: C.card, borderRadius: fs * 0.35, padding: `${fs * 0.3}px ${fs * 0.6}px ${fs * 0.4}px`, boxShadow: `0 16px 48px rgba(${C.bongRgb},${C.bongDo * 1.6})`,
-            display: 'flex', flexDirection: 'column', alignItems: 'center', gap: fs * 0.14, maxWidth: W * 0.6}}>
-            {nhan && <div style={{fontFamily: BODY, fontWeight: 700, fontSize: fs * 0.3, color: C.trenNhan, background: C.accent, borderRadius: 999,
-              padding: `${fs * 0.05}px ${fs * 0.3}px`}}>{nhan}</div>}
-            {String(ten).split('\n').map((l, i, a) => <div key={i} style={{fontFamily: HEAD, fontWeight: 700, fontSize: fs * 0.72, lineHeight: 1.12,
-              color: i === a.length - 1 && a.length > 1 ? C.accent : C.text, textAlign: 'center', textWrap: 'balance'}}>
-              <ChuHien text={l} a={22 + i * 6} kieu={kieuChu(sceneId)} /></div>)}
-          </div>
-          : <>{nhan && <div style={{fontFamily: BODY, fontWeight: 700, fontSize: fs * 0.32, letterSpacing: 4, color: C.accent, textTransform: 'uppercase',
+        <>{nhan && <div style={{fontFamily: BODY, fontWeight: 700, fontSize: fs * 0.32, letterSpacing: 4, color: C.accent, textTransform: 'uppercase',
           marginBottom: fs * 0.12}}>{nhan}</div>}
         <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: fs, lineHeight: 1.04, textTransform: 'uppercase', color: C.text,
-          textAlign: 'center', textWrap: 'balance', whiteSpace: 'pre-line'}}><ChuHien text={ten} a={22} kieu={kieuChu(sceneId)} /></div></>}
+          textAlign: 'center', textWrap: 'balance', whiteSpace: 'pre-line'}}><ChuHien text={ten} a={22} kieu={kieuChu(sceneId)} /></div></>
       </div>
     </FullShell>
   );
@@ -359,9 +349,8 @@ const Hinh = ({nguon = {}, start, fit = 'cover', fs = 40}) => {
   return <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: fs * 0.5, boxSizing: 'border-box',
     background: C.card, fontFamily: BODY, fontWeight: 700, fontSize: fs, lineHeight: 1.2, color: C.text, textAlign: 'center', textWrap: 'balance'}}>{nguon.text || ''}</div>;
 };
-const DO = '#FF4D4D', XANH = '#3DDC84';   // cùng màu nghĩa với phụ đề (+ nên / - tránh, caption-styles.js)
 const Dau = ({ok, r}) => (
-  <div style={{position: 'absolute', left: -r * 0.35, bottom: -r * 0.35, width: r * 2, height: r * 2, borderRadius: '50%', background: ok ? XANH : DO,
+  <div style={{position: 'absolute', left: -r * 0.35, bottom: -r * 0.35, width: r * 2, height: r * 2, borderRadius: '50%', background: ok ? C.tot : C.xau,
     display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 6px 20px rgba(${C.bongRgb},0.5)`}}>
     <svg width={r * 1.1} height={r * 1.1} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
       {ok ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M6 6l12 12M18 6L6 18" />}</svg>
@@ -377,10 +366,10 @@ const DungHayKhung = ({start, f, w, h = Infinity, cap = [], chu_dung = 'ĐỪNG'
   const o = (t) => Math.min(1, pop(f, t) * 1.3), y = (t) => (1 - pop(f, t)) * 26;
   const Cot = ({ok, t, nguon}) => (
     <div style={{width: col, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: fs * 0.3, opacity: o(t), transform: `translateY(${y(t)}px)`}}>
-      <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: fs * 1.25, lineHeight: 1, color: ok ? XANH : DO, textTransform: 'uppercase',
+      <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: fs * 1.25, lineHeight: 1, color: ok ? C.tot : C.xau, textTransform: 'uppercase',
         textShadow: `0 4px 16px rgba(${C.bongRgb},0.6)`}}>{ok ? chu_hay : chu_dung}</div>
       <div style={{position: 'relative', width: col * 0.86, height: th}}>
-        <div style={{width: '100%', height: '100%', borderRadius: fs * 0.5, overflow: 'hidden', border: `3px solid ${ok ? XANH : DO}`,
+        <div style={{width: '100%', height: '100%', borderRadius: fs * 0.5, overflow: 'hidden', border: `3px solid ${ok ? C.tot : C.xau}`,
           boxShadow: `0 20px 60px rgba(${C.bongRgb},0.5)`, filter: ok ? undefined : 'saturate(0.7)'}}><Hinh nguon={nguon} start={start} fs={fs * 0.62} /></div>
         <Dau ok={ok} r={fs * 0.62} />
       </div>
@@ -418,9 +407,9 @@ const DungHay = ({sceneId, start, ...p}) => {
 };
 
 // Đối chiếu song song (MagentX reel 272 nghìn lượt, đo 28/11/2026 — layout-design/reference-sources/magentx-2026-11-20.md "Giao diện đo"):
-// dọc: khung trên y 0,226–0,542 và khung dưới y 0,587–0,905, mẫu tràn ngang, góc vuông, không viền, không bóng, dải giữa đen #0E0E0E (khuôn này đổi sang khung bo tròn theo góp ý của David);
-// nền ngoài là chính video làm mờ tối. Nhãn viên thuốc góc trên trái mỗi khung: khung đầu nền #17F2BE → #3E6E6A chữ trắng,
-// khung sau nền #FCFCFC → #D1D3D5 chữ #2E4A48; chữ đậm nghiêng in hoa. Hai khung có ngay từ đầu cảnh (mẫu cắt thẳng, không trượt).
+// dọc: khung trên y 0,226–0,542 và khung dưới y 0,587–0,905, mẫu tràn ngang, góc vuông, không viền, không bóng, (khuôn này đổi sang khung bo tròn theo góp ý của David);
+// nền ngoài là chính video làm mờ tối. Nhãn viên thuốc góc trên trái mỗi khung. Hai khung có ngay từ đầu cảnh (mẫu cắt thẳng, không trượt).
+// Màu, font, nét theo bộ nhận diện chung (design-tokens.js); chỉ bố cục, thứ tự hiện, nhịp lấy từ mẫu.
 // Ngang: mẫu không có — đặt trái / phải cùng kiểu.
 // Góp ý của David (xác nhận hai lần 30/11/2026, layout.md mục "Khung bo tròn cho hình chèn"): hình chèn nằm trong khung bo tròn bốn góc,
 // cách mép khung hình một khoảng nhỏ; góp ý này đứng trên giao diện góc vuông của mẫu.
@@ -429,17 +418,17 @@ const TrenDuoi = ({start, tren = {}, duoi = {}}) => {
   const o1 = LAND ? {x: BIEN, y: H * 0.16, w: W * 0.495 - BIEN * 1.5, h: H * 0.62} : {x: BIEN, y: H * 0.226, w: W - BIEN * 2, h: H * 0.316};
   const o2 = LAND ? {...o1, x: W * 0.505 + BIEN * 0.5} : {x: BIEN, y: H * 0.587, w: W - BIEN * 2, h: H * 0.318};
   const ph = LAND ? H * 0.045 : H * 0.027;   // cao viên thuốc
-  const VIEN = [{nen: 'linear-gradient(90deg, #17F2BE, #3E6E6A)', chu: '#FFFFFF'}, {nen: 'linear-gradient(90deg, #FCFCFC, #D1D3D5)', chu: '#2E4A48'}];
+  const VIEN = [{nen: C.accent, chu: C.trenNhan}, {nen: C.card, chu: C.text}];   // nhãn viên thuốc theo bộ nhận diện chung
   const O = ({b, nguon, v}) => (
     <div style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, overflow: 'hidden', borderRadius: BO, boxShadow: '0 18px 50px rgba(0,0,0,0.45)'}}>
       <Hinh nguon={nguon} start={start} fs={ph * 0.9} />
       {nguon.nhan && <div style={{position: 'absolute', left: W * (LAND ? 0.015 : 0.028), top: H * (LAND ? 0.025 : 0.014), height: ph, padding: `0 ${ph * 0.55}px`,
-        borderRadius: ph, background: VIEN[v].nen, display: 'flex', alignItems: 'center', fontFamily: BODY, fontWeight: 700, fontStyle: 'italic',
+        borderRadius: ph, background: VIEN[v].nen, display: 'flex', alignItems: 'center', fontFamily: BODY, fontWeight: 700,
         fontSize: ph * 0.6, color: VIEN[v].chu, textTransform: 'uppercase'}}>{nguon.nhan}</div>}
     </div>
   );
   return (
-    <AbsoluteFill style={{background: '#0E0E0E'}}>
+    <AbsoluteFill style={{background: C.bg}}>
       <AbsoluteFill style={{overflow: 'hidden'}}><OffthreadVideo src={staticFile('source.mp4')} trimBefore={fr(start)} muted
         style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(30px) brightness(0.3)', transform: 'scale(1.1)'}} /></AbsoluteFill>
       <O b={o1} nguon={tren} v={0} /><O b={o2} nguon={duoi} v={1} />
@@ -458,7 +447,7 @@ const OTron = ({sceneId, start, hinh, noi_dung, giuPhuDe}) => {
   const s = Math.max(m.h * H, m.w * W) * 2.3, sc = D / s;   // ô = mặt + tóc + vai
   const Comp = noi_dung && NOI[noi_dung.type];
   return (
-    <AbsoluteFill style={{background: '#000'}}>
+    <AbsoluteFill style={{background: C.bg}}>
       {hinh && <AbsoluteFill style={{overflow: 'hidden'}}><OffthreadVideo src={staticFile('source.mp4')} trimBefore={fr(start)} muted
         style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(30px) brightness(0.3)', transform: 'scale(1.1)'}} /></AbsoluteFill>}
       {hinh ? <div style={{position: 'absolute', left: BIEN, top: BIEN, right: BIEN, bottom: BIEN, borderRadius: BO, overflow: 'hidden', boxShadow: '0 18px 50px rgba(0,0,0,0.45)'}}>

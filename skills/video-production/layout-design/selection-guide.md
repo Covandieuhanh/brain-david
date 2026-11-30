@@ -15,9 +15,10 @@ Hướng dẫn này áp dụng cho mọi skill dựng (`edit-video-by-style`, `e
 
 - **Không chép kịch bản, kiểu trình bày của tập trước** làm điểm xuất phát. Mỗi tài nguyên được làm lại từ đầu. Người dựng chép được phần kỹ thuật
   (mẫu, hàm, chữ ký nhận diện), không chép lựa chọn (kiểu cảnh, nền, nhịp, nhạc).
-- **Chỉ chọn hiệu ứng có hình mẫu, dùng đúng như mẫu** (David 28/11/2026: "đã học từ hình mẫu thì mọi thứ chuẩn đúng theo hình mẫu ở cả
-  hiệu ứng và cả motion graphics … đừng sáng tạo và thêm linh tinh nữa"). Hiệu ứng tự chế nằm ở `archived-effects.json`, không chọn.
-  Giá trị của người dựng là phân tích nội dung rồi chọn hiệu ứng mẫu hợp nhất (lập luận ở `viewer-needs.md`, ghi lý do); nội dung không
+- **Chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh** (luật bộ nhận diện chung ở `../asset-library/shared-identity.md` mục 0):
+  mọi hiệu ứng trong kho có bố cục và chuyển động học từ hình mẫu, vẽ theo một bộ nhận diện lấy từ hình mẫu Sang Huỳnh (màu, font, nét,
+  bo góc, bóng, nền). Hiệu ứng tự chế nằm ở `archived-effects.json`, không chọn.
+  Giá trị của người dựng là phân tích nội dung rồi chọn hiệu ứng hợp nhất trong kho (lập luận ở `viewer-needs.md`, ghi lý do); nội dung không
   có hiệu ứng mẫu hợp thì giữ người và phụ đề. Bảng chọn nhanh theo dạng nội dung:
   danh sách ý → thẻ cạnh mặt hiện từng dòng (đoạn dài: người vào ô + thẻ chữ) · ý cũ đổi thành ý mới → thẻ cạnh mặt gạch chữ ·
   một con số → số vang · hai vế đối chiếu có hình → hai thẻ lần lượt tiết lộ · liệt kê có đánh số hoặc "trong video này" → mục lục tích luỹ ·
@@ -32,7 +33,7 @@ Hướng dẫn này áp dụng cho mọi skill dựng (`edit-video-by-style`, `e
 | số đoạn ghép nhiều hay ít | `create-video.sh <tên ngắn> <danh sách đoạn .tsv>` nối các đoạn thành một nguồn |
 | nguồn có hình người nói hay chỉ có tiếng | nguồn chỉ có tiếng thì `create-video.sh` mở sân khấu podcast |
 
-Kho có mẫu (chọn được cho video mới): `bocuc` (side-card, beside-person, person-box, chuong, contents, progress, top-bottom, circle-box), `GHI_CHU`, `CHAPTERS`, cảnh tự vẽ `ve` (`DuongMay` câu then chốt, thẻ tên, thẻ lật, chương lớn; ToaNhanh, HoiTu, SoVang, SoiSang, GoLenh, HangThe, HaiThe, TheChao, NguoiTrongThe, TheDocToi). Kiểu tự chế chưa có mẫu nằm ở `archived-effects.json`, `check-effects-have-models.py` chặn.
+Kho đã duyệt (chọn được cho video mới): `bocuc` (side-card, beside-person, person-box, chuong, contents, progress, top-bottom, circle-box, right-or-wrong), `diagram`, `illus`, `card`, `GHI_CHU`, `CHAPTERS`, cảnh tự vẽ `ve` (`DuongMay` chỉ còn thẻ tên `ten_the` và câu then chốt `cau`; ToaNhanh, HoiTu, SoVang, SoiSang, GoLenh, HangThe, HaiThe, TheChao, NguoiTrongThe, TheDocToi). Kiểu tự chế chưa có mẫu nằm ở `archived-effects.json`, `check-effects-have-models.py` chặn.
 
 ## Bước 0b — Yêu cầu của người dùng (`request.md`, `added-images/`)
 
@@ -43,8 +44,8 @@ Thư mục dự án có sẵn (tạo bởi `create-video.sh`):
 Cách làm:
 1. **Thứ tự ưu tiên:** luật bắt buộc (`viewer-needs.md` mục 0) > yêu cầu người dùng > tự chọn. Yêu cầu trái luật bắt buộc thì người dựng không làm và ghi lý do.
 2. **Ảnh mẫu:** người dựng xem ảnh, gọi tên cái khó mà ảnh đó giải (nguyên lý), rồi chọn cách thể hiện gần nhất trong kho; kho không có thì tự vẽ (`ve`)
-   và ghi `can-code.md`. Hiệu ứng học từ ảnh mẫu giữ trọn thẩm mỹ của mẫu (màu, font, tỉ lệ, khoảng trống); phần cố định của kênh giữ nguyên (`asset-library/shared-identity.md` mục 0).
-   Góp ý của David sửa phần đã học từ hình mẫu là bản cải tiến và được ưu tiên hơn giao diện gốc của hình mẫu (`skills/working-standards.md` mục 0, ý 7). Góp ý đang áp dụng: hình ảnh và đoạn video chèn lên video gốc luôn nằm trong khung bo tròn bốn góc, cách mép khung hình một khoảng nhỏ (`layout.md`, mục "Khung bo tròn cho hình chèn").
+   và ghi `can-code.md`. Từ ảnh mẫu chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp; màu, font, nét, bo góc, bóng, nền theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0). Hiệu ứng mới phải viết lại một lần trong kho, chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng.
+   Góp ý của David về bố cục, chuyển động, nhịp của phần đã học từ hình mẫu là bản cải tiến và được ưu tiên hơn hình mẫu (`skills/working-standards.md` mục 0, ý 7). Góp ý đang áp dụng: hình ảnh và đoạn video chèn lên video gốc luôn nằm trong khung bo tròn bốn góc, cách mép khung hình một khoảng nhỏ (`layout.md`, mục "Khung bo tròn cho hình chèn").
 3. **Ảnh chèn:** người dựng chép vào `motion/public/images/`, dùng qua `photo: '<tên>'` (`diagram anh`, `right-or-wrong`, `top-bottom`, `circle-box`…) đúng lúc lời nói nhắc tới.
 4. Người dựng ghi vào Chẩn đoán: `Yêu cầu: <tóm tắt> → làm ở <cảnh> · bỏ <…> vì <…>` (yêu cầu trống thì `Yêu cầu: không`).
 
@@ -79,7 +80,7 @@ mức dày hình, nhịp, nhạc cho bước 2b–4. Người dựng ghi `Loại
 
 ## Bước 2b — Chọn thẩm mỹ (nền, kiểu hình, chuyển cảnh, nhạc)
 
-Nhận diện, nền, chữ, hình, chuyển cảnh và nhạc được chọn phù hợp với ngữ cảnh. Tham khảo loại nội dung (bước 1b) và số đo ở
+Màu, font, nét, bo góc, bóng của mọi cảnh theo bộ nhận diện chung (`../asset-library/shared-identity.md` mục 0); bước này chọn biến thể nền (tối `kenh` hay sáng kem `sang-huynh-sang`) theo bảng `MAU_CUA`, kiểu hình, chuyển cảnh và nhạc phù hợp với ngữ cảnh. Tham khảo loại nội dung (bước 1b) và số đo ở
 `diagnosis.md` mục "Tín hiệu thẩm mỹ".
 
 | Dấu hiệu | Nền cảnh toàn màn hình | Kiểu hình | Chuyển cảnh | Nhạc (khối 09) |
@@ -88,7 +89,7 @@ Nhận diện, nền, chữ, hình, chuyển cảnh và nhạc được chọn p
 | Hướng 3 công nghệ, quy trình, hệ thống | người còn trên hình: vẽ ở chỗ trống thật (`ve`), không nền mờ; tối chỉ khi không có người trên hình | `diagram` handoff / from-to, `illus flow`, mạch vẽ tiếp (`visual-thread.js`) | màu tràn nền ở đổi phần | `kien_thuc` |
 | Kể chuyện đời, cảm xúc, tâm sự (nhiều câu cảm xúc, nhịp chậm) | `phong: 'hat'` (giấy ảnh) hoặc người mờ | ít hình, chữ nhấn cạnh mặt, cảnh tự vẽ `ve` mềm | tối dần, không chớp trắng (`TONE 'lang'`) | `tam_su` / `y_nghia` |
 | Trò chuyện 1:1, hội thoại | giữ người là chính, nền tối khi cần thấy ý | `side-card` cạnh người, `illus vs` khi hai góc nhìn | cắt cứng giấu điểm nối, thêm tối nhẹ | theo cảm xúc chủ đạo |
-| Vui, năng lượng, mẹo nhanh | tối và điểm sáng cam | `illus single/list`, `chips`, `pow` | chớp, đẩy nhanh (`TONE 'soi'`) | `vui` |
+| Vui, năng lượng, mẹo nhanh | tối và điểm sáng màu nhấn | `illus single/list`, `chips`, `pow` | chớp, đẩy nhanh (`TONE 'soi'`) | `vui` |
 | Video dọc ngắn | như dòng nội dung, thêm mỗi lúc một điểm nhìn | hình to, ít chữ | ngắn, ít kiểu | như dòng nội dung |
 
 Người dựng có thể đối chiếu nhiều hướng khi điều đó giúp tìm cách kể phù hợp. So nền, ngôn ngữ hình, nhịp/chuyển cảnh và âm thanh (kể cả giữ tiếng gốc nếu phù hợp). Chọn theo dấu hiệu nhìn hoặc nghe được trong nguồn, và ghi lựa chọn vào mục Chẩn đoán. Dòng đối chiếu dùng khi cần:
@@ -116,7 +117,7 @@ con số, `at` là lúc nói. Mỗi phút khoảng 2–4 ý. **Lằn ranh** (s�
   12 kênh dọc giải thích thành công đều theo cách này: hình chỉ hiện khi câu mang con số, so sánh, bước, bằng chứng hoặc độ lớn; câu không có các ý đó thì giữ người nói và phụ đề (`reference-sources/vertical-models-2026-11-30.md`).
 
 **4b. Mỗi hình phải đạt:** Đúng lúc (`at` là lúc nói, không hiện hết một lúc) · Chia đoạn (ý nối nhau thì giữ một hình lớn dần: `chuoi`,
-`build-layers`, `contents`, `visual-thread.js` `tu_buoc`) · Báo hiệu (một chỗ sáng cam, phần đã qua mờ; `tang`, `cot` bật `mot_diem: true`) · Lời kèm hình
+`build-layers`, `contents`, `visual-thread.js` `tu_buoc`) · Báo hiệu (một chỗ sáng màu nhấn, phần đã qua mờ; `tang`, `cot` bật `mot_diem: true`) · Lời kèm hình
 (hình đúng cấu trúc câu, bảng dưới) · Tinh gọn (mỗi nút 1–3 chữ nguyên văn, công cụ kiểm báo khi > 4; nền yên).
 
 **4c. Kho cách thể hiện, xếp theo nguyên lý.** Người dựng gọi tên cái khó, tìm nguyên lý, rồi đi hết các dòng của nguyên lý đó, không dừng ở 3–4 kiểu quen thuộc.
@@ -126,12 +127,12 @@ Cột "Nơi" gợi ý vị trí, có thể chuyển thể theo hình gốc. Nế
 **4d. Kho hình mẫu là danh mục lựa chọn, mở ra mỗi lần chọn hình** (22/11/2026 — David: *"tận dụng được tối đa toàn bộ các thẩm mỹ ở trong kho học,
 nhưng phải đưa vào cho phù hợp với nội dung, chứ không phải nhét thật nhiều … đơn giản và tinh gọn … gây ấn tượng cho người xem một cách
 nhẹ nhàng"*). Với mỗi ý đã qua 4a (cần hình), người dựng đọc lại các cách đã học và chọn cách **hợp với ý đó nhất**:
+Kho hình mẫu là nguồn bố cục, thứ tự hiện, chuyển động và nhịp; số đo màu và font trong đó chỉ là tư liệu. Khi dựng chỉ chọn hiệu ứng đã viết lại trong kho và đã được David duyệt.
 - `solved-cases.md` — 19 trường hợp của 8 kênh hình mẫu (mở đầu, chia đoạn, báo hiệu, lời kèm hình, tin, khi nào không dựng gì).
 - `reference-sources/` — Ali Abdaal và Joseph (14 cách), MagentX (A–G, có dấu hiệu nhận ra), Sang Huỳnh (8 bố cục, nhịp, âm thanh),
-  Cường Mê AI (6 nguyên lý), 12 kênh video dọc giải thích (16 cách A–P, có dấu hiệu nhận ra và số đo giao diện);
+  Cường Mê AI (6 nguyên lý), 12 kênh video dọc giải thích (16 cách A–P, có dấu hiệu nhận ra; số đo giao diện chỉ là tư liệu);
   `edit-podcast/references/learn-from-hieu-nguyen-50.md` cho podcast.
-- Mẫu khung nhiều người, chỗ trống thật (`custom/stitch-line.jsx`): chương lớn, gạch thay, chuỗi nút, thẻ lật, số mốc, câu then chốt, lời nhắc gửi
-  AI, thẻ tên và vai trò, vẽ đúng vật (bộ vét, khuôn áo, mảnh ghép).
+- Mẫu khung nhiều người, chỗ trống thật (`custom/stitch-line.jsx`): chỉ còn câu then chốt và thẻ tên và vai trò.
 
 **Chọn hình mẫu cùng khung xuất.** Dùng nguồn đã đo ở khung ngang cho video ngang và nguồn đã đo ở khung dọc cho video dọc. Lấy khung của chính video đã học, kể cả khi cùng kênh có cả bản ngang và bản dọc. Cách khai bằng chứng ở [duyệt chuyển động](../modules/17-quality-control/README.md#bằng-chứng-duyệt-chuyển-động-theo-từng-ý).
 
@@ -215,7 +216,7 @@ thì khai `"khop": false` ở mục đó. Cảnh có thể khai báo thêm `mocL
 
 ## Bước 5 — Công cụ kiểm chặn trước render (`review-scenes.mjs`)
 
-- **Hiệu ứng có mẫu:** `python3 -I scripts/check-effects-have-models.py <scenes.js>` phải báo 0 hiệu ứng không có mẫu.
+- **Hiệu ứng có mẫu:** `python3 -I scripts/check-effects-have-models.py <scenes.js>` phải báo 0 hiệu ứng tự chế không có mẫu và 0 `giao_dien` ngoài ba biến thể `kenh`, `sang-huynh-sang`, `sang-huynh-the`.
 
 - **P0:** lỗi triển khai như phần tử nằm ngoài cảnh, ảnh được gọi bị thiếu, kiểu đã biết lỗi ở khung đang xuất, hoặc mã cảnh lệch lựa chọn đã ghi.
 - **P1/P2:** gợi ý rà soát bản thử, gồm khả năng đọc và cảnh tác động lên hình gốc. Số kiểu, mật độ hiệu ứng và số phương án thẩm mỹ do người dựng quyết định theo nội dung.

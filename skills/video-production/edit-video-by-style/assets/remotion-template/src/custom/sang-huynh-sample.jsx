@@ -1,7 +1,7 @@
 // MẪU SANG HUỲNH + KHO HIỆU ỨNG AISLOP (27/11/2026) — 10 cách đã học trong `layout-design/reference-sources/sang-huynh-claude-graphics-2026-11-07.md`
 // mà trước đây "chưa có code". Dùng khi tái dựng theo đúng mẫu (layout-design/README.md mục 4a) hoặc khi lời có đúng dấu hiệu ở bảng 4c.
 // Màu, nhịp đo từ video mẫu (bảng khung 0,67 giây) và từ mã gốc của tác giả (aislop.vn/effect-set/<tên>/template.txt, GSAP).
-// Trong bản tái dựng giữ thẩm mỹ của mẫu (README mục 4a); dựng thường thì đổi `M` sang màu kênh (C) trước khi dùng.
+// Màu, font, nét theo bộ nhận diện chung (design-tokens.js); từ mẫu chỉ lấy bố cục, thứ tự hiện, chuyển động, nhịp.
 // Mọi mốc `at` là GIÂY TUYỆT ĐỐI trong video gốc của dự án (như các cảnh khác); chữ là nguyên văn lời người nói.
 //   ToaNhanh    điểm sáng, nhiều đường toả ra, nét đậm cho đường được chọn (mẫu 05:00)
 //   HoiTu       hai đầu vào hội tụ vào công cụ rồi đi xuống đầu ra (mẫu 01:36, flowchart-highlight)
@@ -15,13 +15,17 @@
 //   TheDocToi   thẻ dọc tối cạnh người, hình thu nhỏ và nhãn tăng dần (mẫu 00:28)
 import React from 'react';
 import {AbsoluteFill, Easing, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {BODY, BRAND_BOT, HEAD, rel} from '../theme';
+import {BODY, BRAND_BOT, C, HEAD, rel} from '../theme';
+import {GIAO_DIEN} from '../library/design-tokens';
 import {fr} from '../scenes';
 
-export const M = {   // màu đo từ mẫu
-  toi: '#161616', toi2: '#262626', the: '#1E1E1E', vien: 'rgba(255,255,255,0.10)', kem: '#EDEBE6', trang: '#FFFFFF',
-  nhan: '#E0664B', xanh: '#2FA84F', sang: '#F4EFE6', chu: '#16181D', mo: '#8D8D8D',
-  navy: '#0B1426', navy2: '#04070F', vang: '#E3B25B', vang2: '#F5D28A',   // spotlight-magnifier (theme navy-gold của tác giả)
+// Màu đọc từ bộ nhận diện chung (design-tokens.js): `C` là biến thể tối đang vẽ, SANG là biến thể giấy sáng.
+const SANG = GIAO_DIEN['sang-huynh-sang'];
+export const M = {
+  get toi() { return C.bg; }, get toi2() { return C.nen; }, get the() { return C.card; }, get vien() { return C.line; },
+  get kem() { return SANG.bg; }, get kem2() { return SANG.nen; }, get trang() { return SANG.card; }, get nhan() { return C.accent; },
+  get nhanSang() { return SANG.accent; }, get xanh() { return C.tot; }, get sang() { return C.text; }, get chu() { return SANG.text; },
+  get mo() { return C.muted; }, get moSang() { return SANG.muted; }, get vachSang() { return SANG.line; },
 };
 const MONO = 'JetBrains Mono, Menlo, monospace';
 const kep = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -30,7 +34,7 @@ const EXPO = Easing.out(Easing.exp), BACK = Easing.out(Easing.back(1.6)), IO = E
 const tren = (H) => Math.max(0.07 * H, BRAND_BOT + 0.02 * H);   // dòng chữ trên cùng nằm dưới dấu góc ● DAVID
 const rr = (f, at, start) => f - rel(at ?? start, start);   // số khung đã qua kể từ mốc
 const nenToi = {background: `radial-gradient(ellipse 80% 70% at 50% 40%, ${M.toi2}, ${M.toi})`};
-const nenKem = {background: `radial-gradient(ellipse 80% 70% at 50% 30%, #F6F5F2, ${M.kem})`};
+const nenKem = {background: `radial-gradient(ellipse 80% 70% at 50% 30%, ${M.trang}, ${M.kem})`};
 // `*từ*` thành chữ màu nhấn (mẫu dùng cùng font, chỉ đổi màu)
 const Hai = ({text = '', mau = M.nhan}) => <>{String(text).split(/(\*[^*]+\*)/).map((p, i) =>
   p.startsWith('*') ? <span key={i} style={{color: mau}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>)}</>;
@@ -157,14 +161,14 @@ export const SoVang = ({start, nhan, so, at, phu, thanh, nguoi = {}}) => {
   const line = {position: 'absolute', left: 0, right: 0, top: '50%', marginTop: -58 * s, height: 130 * s, lineHeight: `${130 * s}px`,
     textAlign: 'center', fontFamily: HEAD, fontWeight: 900, fontSize: 112 * s, letterSpacing: '-0.02em', whiteSpace: 'nowrap'};
   return (
-    <AbsoluteFill style={{background: 'linear-gradient(#f4f4f5, #e7e7e9)', opacity: Math.min(ea(f, 0, 6), raCanh(f, d))}}>
-      <div style={{position: 'absolute', left: 1220 * s, top: 0, right: 0, bottom: 0, overflow: 'hidden', background: '#1d1e21'}}>
+    <AbsoluteFill style={{background: `linear-gradient(${M.kem}, ${M.kem2})`, opacity: Math.min(ea(f, 0, 6), raCanh(f, d))}}>
+      <div style={{position: 'absolute', left: 1220 * s, top: 0, right: 0, bottom: 0, overflow: 'hidden', background: M.toi}}>
         <Goc start={start} style={{objectPosition: nguoi.pos || '50% 50%'}} /></div>
       <div style={{position: 'absolute', left: the.x, top: (H - the.h) / 2, width: the.w, height: the.h, borderRadius: 22 * s, overflow: 'hidden',
-        background: 'radial-gradient(ellipse at 80% 15%, #dfe7ff 0%, #f7f9ff 45%, #ffffff 100%)',
+        background: `radial-gradient(ellipse at 80% 15%, ${M.kem} 0%, ${M.trang} 60%)`,
         boxShadow: '0 30px 60px rgba(20,30,60,.22), inset 0 2px 0 rgba(255,255,255,.8)',
         transform: `translateY(${(1 - kCard) * 40 * s}px) scale(${0.96 + 0.04 * kCard})`, opacity: Math.min(1, kCard * 2)}}>
-        {nhan && <div style={{position: 'absolute', left: 40 * s, top: 34 * s, zIndex: 2, fontFamily: BODY, fontSize: 28 * s, fontWeight: 800, color: '#2f3548',
+        {nhan && <div style={{position: 'absolute', left: 40 * s, top: 34 * s, zIndex: 2, fontFamily: BODY, fontSize: 28 * s, fontWeight: 800, color: M.moSang,
           padding: `${8 * s}px ${20 * s}px`, borderRadius: 999, background: 'rgba(255,255,255,.92)', boxShadow: '0 6px 18px rgba(30,40,80,.12)',
           opacity: kKick, transform: `translateX(${(1 - kKick) * -16 * s}px)`}}>{nhan}</div>}
         <div style={{position: 'absolute', inset: 0, transform: `translateY(${troi}px)`,
@@ -172,19 +176,19 @@ export const SoVang = ({start, nhan, so, at, phu, thanh, nguoi = {}}) => {
           {vang.map(([a, dy, al], i) => { const k = ea(g, t(a), t(a + 0.9), EXPO); return (
             <div key={i} style={{...line, color: 'transparent', WebkitTextStroke: `2px rgba(61,107,255,${al})`, opacity: k,
               transform: `translateY(${dy * s * k}px)`}}>{so}</div>); })}
-          <div style={{...line, background: 'linear-gradient(rgba(61,107,255,0.78), #3D6BFF)', WebkitBackgroundClip: 'text', color: 'transparent',
+          <div style={{...line, background: `linear-gradient(${M.nhanSang}, ${M.nhanSang})`, WebkitBackgroundClip: 'text', color: 'transparent',
             filter: 'drop-shadow(0 10px 22px rgba(61,107,255,0.28))', opacity: kMain, transform: `scale(${0.8 + 0.2 * kMain})`}}>{so}</div>
         </div>
         {phu && <div style={{position: 'absolute', left: 0, right: 0, bottom: thanh ? 96 * s : 48 * s, textAlign: 'center', fontFamily: BODY, fontWeight: 700,
-          fontSize: 30 * s, color: '#2f3548', opacity: ea(g, t(0.9), t(1.4))}}>{phu}</div>}
-        {thanh && <div style={{position: 'absolute', left: 60 * s, right: 60 * s, bottom: 52 * s, height: 14 * s, borderRadius: 99, background: '#e3e6ef'}}>
-          <div style={{width: `${muc * 100}%`, height: '100%', borderRadius: 99, background: '#3D6BFF'}} /></div>}
+          fontSize: 30 * s, color: M.moSang, opacity: ea(g, t(0.9), t(1.4))}}>{phu}</div>}
+        {thanh && <div style={{position: 'absolute', left: 60 * s, right: 60 * s, bottom: 52 * s, height: 14 * s, borderRadius: 99, background: M.vachSang}}>
+          <div style={{width: `${muc * 100}%`, height: '100%', borderRadius: 99, background: M.nhanSang}} /></div>}
       </div>
     </AbsoluteFill>
   );
 };
 
-// ───────────────── 4. Soi sáng (spotlight-magnifier, mã tác giả 10 giây, theme navy-gold) ─────────────────
+// ───────────────── 4. Soi sáng (spotlight-magnifier, mã tác giả 10 giây) ─────────────────
 // {vung:[{x, y, w, h (phần trăm của khung chụp), at, nhan, nx, ny (vị trí nhãn, phần trăm)}], zoom: 1.3}
 export const SoiSang = ({start, vung = [], zoom = 1.3}) => {
   const f = useCurrentFrame();
@@ -208,13 +212,13 @@ export const SoiSang = ({start, vung = [], zoom = 1.3}) => {
   const L = v && {x: (v.nx ?? 7) / 100 * shot.w, y: (v.ny ?? 30) / 100 * shot.h};
   const nk = v ? [...String(v.nhan || '')] : [];
   return (
-    <AbsoluteFill style={{background: `radial-gradient(ellipse 75% 70% at 50% 50%, ${M.navy}, ${M.navy2})`, opacity: Math.min(ea(f, 0, 6), raCanh(f, d))}}>
+    <AbsoluteFill style={{background: `radial-gradient(ellipse 75% 70% at 50% 50%, ${M.toi2}, ${M.toi})`, opacity: Math.min(ea(f, 0, 6), raCanh(f, d))}}>
       <div style={{position: 'absolute', inset: 0, opacity: ea(f, 0, t(1)) * 0.7 + 0.3,
         backgroundImage: 'radial-gradient(circle, rgba(227,178,91,.5) 1.6px, transparent 1.6px)', backgroundSize: '90px 90px', backgroundPosition: '30px 20px',
         WebkitMaskImage: 'radial-gradient(ellipse 80% 75% at 50% 50%, transparent 45%, #000 100%)'}} />
       <div style={{position: 'absolute', left: shot.x, top: (H - shot.h) / 2, width: shot.w, height: shot.h,
         transform: `translateY(${(1 - kShot) * 26 * s}px) scale(${0.965 + 0.035 * kShot})`, opacity: 0.6 + 0.4 * kShot}}>
-        <div style={{position: 'absolute', inset: 0, borderRadius: 16 * s, overflow: 'hidden', background: '#FBFBFA', boxShadow: '0 30px 80px rgba(0,0,0,.55)'}}>
+        <div style={{position: 'absolute', inset: 0, borderRadius: 16 * s, overflow: 'hidden', background: M.trang, boxShadow: '0 30px 80px rgba(0,0,0,.55)'}}>
           <div style={{position: 'absolute', inset: 0, filter: kDim > 0 ? `blur(${7 * kDim}px) saturate(${1 - 0.85 * kDim}) brightness(${1 - 0.5 * kDim})` : undefined}}>
             <Goc start={start} /></div>
         </div>
@@ -224,12 +228,12 @@ export const SoiSang = ({start, vung = [], zoom = 1.3}) => {
         {R && <svg width={shot.w} height={shot.h} style={{position: 'absolute', inset: 0, overflow: 'visible', transform: tf,
           filter: 'drop-shadow(0 0 12px rgba(227,178,91,.7)) drop-shadow(0 0 34px rgba(227,178,91,.35))'}}>
           <rect x={R.x} y={R.y} width={R.w} height={R.h} rx={12 * s} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - kRing}
-            fill="none" stroke={M.vang} strokeWidth={5 / sc} strokeLinecap="round" /></svg>}
+            fill="none" stroke={M.nhan} strokeWidth={5 / sc} strokeLinecap="round" /></svg>}
         {R && <svg width={shot.w} height={shot.h} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
           <path d={`M${L.x + 40 * s},${L.y + 110 * s} L${R.x + R.w / 2 - R.w / 2 * sc},${R.y + R.h / 2}`} pathLength={1} strokeDasharray="1 1"
             strokeDashoffset={1 - kPtr} stroke={M.chu} strokeWidth={3} strokeLinecap="round" fill="none" />
           <circle cx={R.x + R.w / 2 - R.w / 2 * sc} cy={R.y + R.h / 2} r={15 * s * kDot} fill={M.chu} stroke="#fff" strokeWidth={3} opacity={kDot} /></svg>}
-        {v && <div style={{position: 'absolute', left: L.x, top: L.y, background: '#fff', color: '#14171C', fontFamily: BODY, fontWeight: 600, fontSize: 42 * s,
+        {v && <div style={{position: 'absolute', left: L.x, top: L.y, background: M.trang, color: M.chu, fontFamily: BODY, fontWeight: 600, fontSize: 42 * s,
           letterSpacing: '-.005em', lineHeight: 1, padding: `${34 * s}px ${40 * s}px`, borderRadius: 16 * s, boxShadow: '0 14px 40px rgba(0,0,0,.35)',
           transform: `scaleY(${0.05 + 0.95 * kLab})`, transformOrigin: 'left top', opacity: kLab, maxWidth: shot.w * 0.5}}>
           {nk.map((c, i) => { const k = ea(q - t(0.3) - (i * t(0.55)) / nk.length, 0, t(0.25)); return (
@@ -248,10 +252,10 @@ export const GoLenh = ({start, nhan = 'PROMPT', text = '', at, toc = 14, chu_thi
   const kt = H * 0.022, g = rr(f, at, start), kThe = ea(g, -6, 8, EXPO);
   const n = Math.max(0, Math.floor((g / fps) * toc)), hien = [...text].slice(0, n).join('');
   return (
-    <AbsoluteFill style={{background: '#0d0d0d', opacity: Math.min(ea(f, 0, 6), raCanh(f, d))}}>
+    <AbsoluteFill style={{background: M.toi, opacity: Math.min(ea(f, 0, 6), raCanh(f, d))}}>
       <div style={{position: 'absolute', left: 0.03 * W, top: 0.025 * H, width: 0.94 * W, height: 0.86 * H, borderRadius: kt * 0.6, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, filter: `brightness(${1 - 0.6 * kThe}) blur(${3 * kThe}px)`}}><Goc start={start} /></div>
-        <div style={{position: 'absolute', left: '12%', right: '12%', top: '22%', minHeight: '26%', background: '#2A2826', borderRadius: kt * 0.8,
+        <div style={{position: 'absolute', left: '12%', right: '12%', top: '22%', minHeight: '26%', background: M.the, borderRadius: kt * 0.8,
           border: `1.5px solid ${M.vien}`, padding: kt * 1.6, boxSizing: 'border-box', boxShadow: '0 24px 70px rgba(0,0,0,.6)', opacity: kThe,
           transform: `translateY(${(1 - kThe) * 20}px) scale(${0.97 + 0.03 * kThe})`}}>
           <div style={{display: 'flex', alignItems: 'center', gap: kt * 0.5, fontFamily: MONO, fontSize: kt * 0.8, color: M.mo, letterSpacing: 2}}>
@@ -259,7 +263,7 @@ export const GoLenh = ({start, nhan = 'PROMPT', text = '', at, toc = 14, chu_thi
           <div style={{marginTop: kt * 1.1, fontFamily: BODY, fontWeight: 700, fontSize: kt * 1.7, color: M.sang, lineHeight: 1.35}}>
             {hien}<span style={{opacity: n < text.length && Math.floor(f / 8) % 2 === 0 ? 1 : 0, color: M.nhan}}>▍</span></div>
         </div>
-        {goc_phai && <div style={{position: 'absolute', right: kt, top: kt, background: '#1b1b1b', color: M.sang, fontFamily: BODY, fontWeight: 600,
+        {goc_phai && <div style={{position: 'absolute', right: kt, top: kt, background: M.toi2, color: M.sang, fontFamily: BODY, fontWeight: 600,
           fontSize: kt * 0.8, padding: `${kt * 0.35}px ${kt * 0.7}px`, borderRadius: 99, opacity: ea(g, 20, 30)}}>{goc_phai}</div>}
       </div>
       {chu_thich && <div style={{position: 'absolute', left: 0.03 * W, top: 0.905 * H, display: 'flex', alignItems: 'center', gap: kt * 0.6,
@@ -297,7 +301,7 @@ export const HangThe = ({start, nho, nho_at, the = [], lon}) => {
                 textAlign: 'center', fontFamily: HEAD, fontWeight: 800, fontSize: kt * 1.6, color: M.sang, textTransform: 'uppercase', lineHeight: 1.05}}>{t2.chu}</div>}
             </div>
             {t2.nhan && <div style={{position: 'absolute', left: x0 + i * (w + gap) + w / 2, top: y + h + kt * 1.1, transform: `translateX(-50%) translateY(${(1 - kn) * 10}px)`,
-              opacity: kn * (sang ? 1 : 0.55), background: '#1b1b1b', border: `1.5px solid ${M.vien}`, borderRadius: 99, padding: `${kt * 0.35}px ${kt * 0.9}px`,
+              opacity: kn * (sang ? 1 : 0.55), background: M.toi2, border: `1.5px solid ${M.vien}`, borderRadius: 99, padding: `${kt * 0.35}px ${kt * 0.9}px`,
               whiteSpace: 'nowrap', fontFamily: BODY}}>
               {t2.nhan_dau && <span style={{fontSize: kt * 0.62, color: M.nhan, fontWeight: 800, letterSpacing: 1.5, marginRight: kt * 0.5, textTransform: 'uppercase'}}>{t2.nhan_dau}</span>}
               <span style={{fontSize: kt * 0.95, color: M.sang, fontWeight: 700}}>{t2.nhan}</span></div>}
@@ -346,18 +350,18 @@ export const TheChao = ({start, nho, nut = [], tren, giua, duoi, phai = true}) =
   const {durationInFrames: d, width: W, height: H} = useVideoConfig();
   const kt = H * 0.022, x = phai ? 0.66 * W : 0.04 * W, w = 0.3 * W;
   const k1 = ea(f, 0, 12, EXPO), k2 = tren ? ea(rr(f, tren.at, start), -4, 10, EXPO) : 0, ra = raCanh(f, d);
-  const the = {position: 'absolute', left: x, width: w, background: '#F3F0EB', borderRadius: kt * 0.6, boxShadow: '0 18px 50px rgba(0,0,0,.35)',
+  const the = {position: 'absolute', left: x, width: w, background: M.kem2, borderRadius: kt * 0.6, boxShadow: '0 18px 50px rgba(0,0,0,.35)',
     padding: kt * 0.9, boxSizing: 'border-box'};
   return (
     <AbsoluteFill style={{opacity: ra}}>
       {(nho || nut.length > 0) && <div style={{...the, top: 0.07 * H, opacity: k1, transform: `translateY(${(1 - k1) * 16}px)`}}>
         {nho && <div style={{fontFamily: BODY, fontWeight: 800, fontSize: kt * 0.7, color: M.nhan, letterSpacing: 1.5, textTransform: 'uppercase'}}>{nho}</div>}
         <div style={{display: 'flex', gap: kt * 0.5, marginTop: kt * 0.6}}>{nut.map((b, i) => { const k = ea(rr(f, b.at, start), 0, 10, BACK); return (
-          <div key={i} style={{background: M.nhan, color: '#fff', fontFamily: BODY, fontWeight: 700, fontSize: kt * 0.85, borderRadius: 99,
+          <div key={i} style={{background: M.nhan, color: M.trang, fontFamily: BODY, fontWeight: 700, fontSize: kt * 0.85, borderRadius: 99,
             padding: `${kt * 0.3}px ${kt * 0.8}px`, opacity: k, transform: `scale(${0.7 + 0.3 * k})`}}>{b.text}</div>); })}</div></div>}
       {tren && <div style={{...the, top: 0.27 * H, minHeight: 0.26 * H, opacity: k2, transform: `translateY(${(1 - k2) * 18}px)`}}>
         <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: kt * 2.4, color: M.chu, textTransform: 'uppercase', lineHeight: 1}}>{tren.text}</div>
-        {giua && <div style={{fontFamily: BODY, fontSize: kt * 0.85, color: '#555', marginTop: kt * 0.3, opacity: ea(rr(f, giua.at, start), 0, 10)}}>{giua.text}</div>}
+        {giua && <div style={{fontFamily: BODY, fontSize: kt * 0.85, color: M.moSang, marginTop: kt * 0.3, opacity: ea(rr(f, giua.at, start), 0, 10)}}>{giua.text}</div>}
         {duoi && <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: kt * 2.4, color: M.chu, textTransform: 'uppercase', lineHeight: 1, marginTop: kt * 0.7}}>
           <TuTu text={duoi.text} f0={rr(f, duoi.at, start)} buoc={8} /></div>}
       </div>}
@@ -389,7 +393,7 @@ export const NguoiTrongThe = ({start, nho, buoc = []}) => {
             <div style={{fontFamily: BODY, fontWeight: 800, fontSize: kt * 0.75, color: M.nhan, letterSpacing: 1.5}}>BƯỚC {b.so ?? i + 1}</div>
             <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: kt * 1.9, color: M.chu, textTransform: 'uppercase', lineHeight: 1.05}}>{b.ten}</div>
             {b.phu && <div style={{fontFamily: BODY, fontSize: kt * 0.8, color: M.mo, marginTop: kt * 0.2}}>{b.phu}</div>}</div>
-          {co && <div style={{flex: 1, margin: kt * 0.6, marginTop: 0, borderRadius: kt * 0.45, overflow: 'hidden', background: '#ddd'}}>
+          {co && <div style={{flex: 1, margin: kt * 0.6, marginTop: 0, borderRadius: kt * 0.45, overflow: 'hidden', background: M.vachSang}}>
             {b.video ? <Goc start={start} style={{objectPosition: b.pos || '50% 50%'}} /> : <Hinh nguon={b.hinh} start={start} />}</div>}
         </div>); })}
     </AbsoluteFill>
@@ -406,7 +410,7 @@ export const TheDocToi = ({start, nho, lon, muc = [], cuoi, phai = true}) => {
   const hw = w * 0.36, hh = hw * 0.58;
   return (
     <AbsoluteFill style={{opacity: raCanh(f, d)}}>
-      <div style={{position: 'absolute', left: x, top: y, width: w, height: h, background: '#1B1B1B', borderRadius: kt * 0.9, boxShadow: '0 24px 60px rgba(0,0,0,.5)',
+      <div style={{position: 'absolute', left: x, top: y, width: w, height: h, background: M.toi2, borderRadius: kt * 0.9, boxShadow: '0 24px 60px rgba(0,0,0,.5)',
         clipPath: `inset(0 0 ${(1 - mo) * 100}% 0 round ${kt * 0.9}px)`, padding: kt * 1.1, boxSizing: 'border-box'}}>
         {nho && <div style={{fontFamily: BODY, fontSize: kt * 0.8, color: M.mo, opacity: ea(f, 8, 16)}}>{nho}</div>}
         {lon && <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: kt * 2.6, color: M.sang, textTransform: 'uppercase', lineHeight: 1, marginTop: kt * 0.4}}>
@@ -414,12 +418,12 @@ export const TheDocToi = ({start, nho, lon, muc = [], cuoi, phai = true}) => {
         <div style={{display: 'flex', flexDirection: 'column', gap: kt * 0.9, marginTop: kt * 1.2}}>
           {muc.map((m2, i) => { const k = ea(rr(f, m2.at, start), 0, 14, EXPO), da = rr(f, m2.at, start) >= 0; return (
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: kt * 0.8, opacity: 0.25 + 0.75 * k}}>
-              <div style={{flex: 'none', width: hw, height: hh, borderRadius: kt * 0.4, overflow: 'hidden', background: '#2a2a2a',
+              <div style={{flex: 'none', width: hw, height: hh, borderRadius: kt * 0.4, overflow: 'hidden', background: M.the,
                 border: `1.5px solid ${da ? M.nhan : M.vien}`}}>{da && <Hinh nguon={m2.hinh} start={start} />}</div>
               <div><div style={{fontFamily: BODY, fontWeight: 800, fontSize: kt * 0.75, color: M.nhan}}>{String(m2.so ?? i + 1).padStart(2, '0')}</div>
                 <div style={{fontFamily: BODY, fontWeight: 700, fontSize: kt * 1.05, color: M.sang, lineHeight: 1.2}}>{m2.text}</div></div></div>); })}
         </div>
-        {cuoi && <div style={{position: 'absolute', left: kt * 1.1, bottom: kt * 1.1, background: '#2a2a2a', color: M.sang, fontFamily: BODY, fontWeight: 600,
+        {cuoi && <div style={{position: 'absolute', left: kt * 1.1, bottom: kt * 1.1, background: M.the, color: M.sang, fontFamily: BODY, fontWeight: 600,
           fontSize: kt * 0.85, padding: `${kt * 0.35}px ${kt * 0.8}px`, borderRadius: 99, opacity: ea(rr(f, cuoi.at, start), 0, 10)}}>{cuoi.text}</div>}
       </div>
     </AbsoluteFill>

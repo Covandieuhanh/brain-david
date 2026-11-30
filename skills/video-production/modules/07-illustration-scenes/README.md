@@ -11,20 +11,21 @@ description: "Khối 07 cảnh minh hoạ: bố cục tự cân, motion graphics
 **Sửa khối này thì chạy lại:** 05, 17
 
 **File thật (mã nguồn, một bản duy nhất):**
-- `asset-library/{motion.js,word-reveal.jsx,visual-thread.js,illustration.jsx,diagram.jsx,icons.jsx,hold-scene.js}` · cảnh tự vẽ: `remotion-template/src/custom/` (mẫu `thread-sample.jsx`)
+- `asset-library/{motion.js,word-reveal.jsx,visual-thread.js,illustration.jsx,diagram.jsx,icons.jsx,hold-scene.js}` · cảnh tự vẽ đã duyệt: `remotion-template/src/custom/` (đăng ký ở `entry.js`)
 - `edit-video-by-style/assets/remotion-template/src/components/{CardFull,FullScreen,Action,BoCuc,Nhan}.jsx`
 - `edit-video-by-style/scripts/openverse-image-library.py`
 - `edit-video-by-style/references/scene-design.md` (bảng loại cảnh + props)
 
-## 1. Motion graphic kể chuyện — tự do sáng tạo (mục này có hiệu lực cao hơn mọi mục bên dưới)
-Motion graphic dùng để **diễn tả lại câu chuyện**, không phải để đưa hình vào cho có. AI sáng tạo theo từng video, không lặp lại một mẫu cố định.
-- **Phần giữ cố định là chữ ký nhận diện** (`asset-library/shared-identity.md` mục 0). Phần còn lại tự do: nền (tối, sáng, giấy, hình người nói làm mờ),
-  kết cấu, kiểu hình (biểu tượng nét tròn, phấn, ảnh), chữ nhấn phụ, bố cục, chuyển động, độ dài, số cảnh.
+## 1. Motion graphic kể chuyện — chọn trong kho đã duyệt (mục này có hiệu lực cao hơn mọi mục bên dưới)
+Motion graphic dùng để **diễn tả lại câu chuyện**, không phải để đưa hình vào cho có. AI phân tích nội dung từng video rồi chọn cảnh hợp nhất.
+- **Thẩm mỹ cố định theo một bộ nhận diện chung** lấy từ hình mẫu Sang Huỳnh: màu, font, nét, bo góc, bóng, nền (`asset-library/shared-identity.md`
+  mục 0). AI không đổi thẩm mỹ từng cảnh; phần được chọn theo nội dung là loại cảnh, bố cục, lúc hiện, độ dài, số cảnh.
 - **Mọi video đều có điểm nhấn, nhưng chỉ dùng vài kiểu hợp nội dung nhất** (shared-rules mục 0, 4) — video "dựng nhẹ" vẫn có điểm nhấn. Kiểu mạnh
   nhất dành cho câu then chốt. Danh mục kiểu cảnh dưới đây (`nhan`, `bocuc`, `illus`, `diagram`, `card`…) chỉ là công cụ có sẵn; dùng
   khi hợp nội dung, không bắt buộc.
-- Cần hình riêng thì dùng **cảnh tự vẽ** (`type: 've'`): component React riêng của video, đặt trong `motion/src/custom/` (đăng ký ở
-  `custom/entry.js`, xem mẫu `thread-sample.jsx`), dùng `library/motion.js`, `library/word-reveal.jsx`, `library/person-space.js` (để tránh che người).
+- **Cảnh tự vẽ** (`type: 've'`) chỉ chọn trong kho đã duyệt (`motion/src/custom/`, đăng ký ở `custom/entry.js`). Cần cảnh mới thì viết lại một lần
+  trong kho từ bố cục và chuyển động của một hình mẫu, theo bộ nhận diện chung, dùng `library/motion.js`, `library/word-reveal.jsx`,
+  `library/person-space.js` (để tránh che người); chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng.
 - **Một hình diễn tả 1–2 ý, hoặc cả video:** không phải mỗi câu một hình. Trước khi viết cảnh, AI đọc toàn bộ lời và vẽ **mạch hình** — hình
   chính của câu chuyện lớn dần theo video.
 - **Ý quay lại thì vẽ tiếp:** người nói nhắc lại hay đi tiếp ý trước thì cảnh sau **vẽ tiếp lên hình đã có** (thêm nét, đổi trạng thái,
@@ -62,8 +63,8 @@ cạnh người, không thẻ — `components/layout.jsx`) · `illus` / `diagram
 Cách viết và thời điểm dùng từng kiểu: xem `layout.md`.
 - **`phong: 'nguoi-mo' | 'hat'`** ở cảnh toàn màn hình — chỉ dùng khi đoạn đó không có người nói trên hình (`shared-rules.md` mục 4): nền là
   hình làm mờ hoặc nền hạt, thay cho nền tối mặc định. Người còn trên hình thì vẽ vào khoảng trống thật (`ve`, mẫu `custom/stitch-line.jsx`).
-- **`*từ*`** trong mọi chữ: một từ được nhấn bằng font phụ nghiêng màu cam; tối đa một chỗ mỗi cụm.
-- Mỗi khung **một tiêu điểm**; cam chỉ là màu nhấn (khoảng 10 % khung) — kiểm ở khối 17.
+- **`*từ*`** trong mọi chữ: một từ được nhấn bằng chữ `HEAD` đậm màu nhấn, gạch chân màu nhấn; tối đa một chỗ mỗi cụm.
+- Mỗi khung **một tiêu điểm**; màu nhấn chỉ chiếm khoảng 10 % khung — kiểm ở khối 17.
 - **Không đặt hai cảnh cùng kiểu liền nhau** (`type` + `mode` / `kieu`, ví dụ hai `bocuc` `side-card`): xen kiểu khác vào giữa. Việc đổi kiểu là để
   tránh đơn điệu, không phải để thêm kiểu mới; cả video vẫn chỉ xoay quanh vài kiểu hợp nội dung. Hai ý cùng loại liền nhau mà giữ cùng kiểu
   giúp người xem dễ theo dõi hơn thì giữ, ghi lý do một dòng ở `scene-plan.md`. Cảnh "vẽ tiếp" cùng mạch hình (`tu_buoc`) được nối

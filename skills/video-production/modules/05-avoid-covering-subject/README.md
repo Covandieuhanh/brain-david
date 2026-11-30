@@ -21,7 +21,7 @@ description: "Khối 05 tránh che chủ thể: lớp phủ không chạm mặt 
 - Kiểm vùng từng mặt đi qua và đường chuyển động của lớp phủ, kể cả lúc vào và ra. Xem dải khung sát điểm chuyển từ chính MP4 cuối. Khi không có khoảng trống ổn định, tách chữ khỏi ô hình hoặc giữ hình gốc và phụ đề. Khi thu khung giữ toàn cảnh, giữ hình sắc nét và chỉ hiện thẻ sau khi hình đã nhường chỗ.
 - Lớp phủ (loại không toàn màn hình) **không chạm mặt + đầu + vai + ngực** của người nói; chỉ chạm tay, bụng hoặc nền thì được.
 - Không có vị trí hay cỡ nào tránh được thì **không chuyển sang toàn màn hình, không làm mờ người**: người dựng xem ảnh chụp ở đầu, giữa và cuối
-  cảnh, tìm khoảng trống thật (trần nhà, cửa kính, tường, khoảng trên đầu) rồi viết cảnh tự vẽ `ve` có vị trí `o` (mẫu: `soft-emphasis.jsx`,
+  cảnh, tìm khoảng trống thật (trần nhà, cửa kính, tường, khoảng trên đầu) rồi viết cảnh tự vẽ `ve` có vị trí `o` (mẫu:
   `stitch-line.jsx` trong `assets/remotion-template/src/custom/`); rút gọn chữ cho vừa chỗ. Chỉ dùng toàn màn hình khi đoạn đó không có người trên hình (`khong_nguoi: true`).
   **Lưu ý mã nguồn hiện tại (24/11/2026):** `face-position.py` (1 video) và `protect-overlay.py` (ghép) vẫn TỰ chuyển lớp phủ che mặt sang toàn màn
   hình theo quyết định cũ ngày 04/11; mã nguồn chưa đổi, chờ David quyết định trên Mac chính. Trong lúc chờ, người dựng đọc `placement.md` / `guard.md`, lớp nào báo

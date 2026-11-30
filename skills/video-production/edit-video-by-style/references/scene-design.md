@@ -16,7 +16,7 @@ description: "Thiết kế kịch bản cảnh motion graphics: chọn bố cụ
 | `lower` | chữ (V4) | Giới thiệu người nói khi họ tự nói tên | name, role |
 | `illus` | **toàn màn hình** | Mọi ý cần hình: biểu tượng vẽ động single / flow / vs / count / list + nhãn tối đa 3 chữ; phụ đề vẫn chạy (khối 07) | mode, items[{icon, at, label?, good?}], label, num |
 | `nhan` | **điểm nhấn trên người** | Câu then chốt / điểm chốt cảm xúc / lúc muốn người xem nhìn vào người nói (không zoom): làm tối viền, chữ nhấn tối đa 4 chữ trích lời hoặc biểu tượng nhỏ bật cạnh mặt (bên phía trống; khung dọc → dưới cằm). 2–5 s. Phụ đề vẫn chạy | text ('DÒNG 1\nDÒNG 2', dòng cuối màu nhấn), icon, at (giây bật), toi (true) |
-| `listItem` | nhãn (V4) | Người nói ĐẾM ý (ít nhất 3): số tròn cam + cụm việc nguyên văn, 2,5–4 s mỗi ý (học bác sĩ Tùng, HDK) | n, of (tuỳ chọn), text |
+| `listItem` | nhãn (V4) | Người nói ĐẾM ý (ít nhất 3): số tròn màu nhấn + cụm việc nguyên văn, 2,5–4 s mỗi ý (học bác sĩ Tùng, HDK) | n, of (tuỳ chọn), text |
 | `kinetic` | chữ (V4) | Một câu khẳng định then chốt, tối đa 5 từ/dòng, 2 dòng | lines[] (in hoa, có dấu chấm cuối tạo cảm giác chốt) |
 | `action` | màn hành động (toàn cảnh) | Người nói nêu việc người xem làm được → biểu tượng vẽ dần trong vòng + ô tick bật lúc `doneAt` + NGUYÊN VĂN câu (`**cụm**` nhấn); phụ đề tạm ẩn. 1–2 / video, 3–5 s | icon, quote, quoteAt, doneAt, eyebrow (chỉ khi trích được) |
 | `cta` | màn chốt (toàn cảnh, khoảng 4 s cuối MỌI video) | Video lùi vào khung bo góc phía trên + biểu tượng theo kiểu (tick nhỏ + tiếng ting sau 1,6 s) + câu chốt NGUYÊN VĂN câu David nói cuối video (khối 08); phụ đề nhường. Podcast: chỉ ô câu chốt giữa sân khấu | text, kind (comment · save · follow · share) |

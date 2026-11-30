@@ -2,11 +2,12 @@
 // phải khớp 100% (hộp nền tối bo góc, chữ đậm, giãn dòng đủ cho dấu, đáy vùng an toàn). create-montage.sh chép file này sang
 // dự án ghép — sửa kiểu phụ đề CHỈ ở đây.
 import React from 'react';
+import {C} from './design-tokens';
 
 export const SUB = {
   size: 42,                 // dọc 1080×1920 (podcast tự đổi cỡ qua podframe)
   bottomGap: 6,             // đáy hộp cách đáy vùng an toàn
-  box: {padding: '10px 22px 13px', borderRadius: 16, background: '#141418'},
+  box: {padding: '10px 22px 13px', borderRadius: 16, background: C.nen},
   text: {fontWeight: 700, lineHeight: 1.28, textAlign: 'center', textWrap: 'balance',   // dòng dài chia đều, không rơi 1 chữ
     textShadow: '0 2px 8px rgba(0,0,0,0.5)'},
 };
@@ -64,7 +65,7 @@ export const ShortLine = ({text, hl = [], f, len, font, color, accent, width, si
   const bad = words(hl.filter((h) => /^\^?-/.test(h)).map(bo));
   const big = words(hl.filter((h) => h.startsWith('^')).map(bo));
   const hw = words(hl.filter((h) => !/^\^?[+-]/.test(h)).map(bo));
-  const colorOf = (w) => good.has(w) ? '#3DDC84' : bad.has(w) ? '#FF4D4D' : hw.has(w) ? accent : null;
+  const colorOf = (w) => good.has(w) ? C.tot : bad.has(w) ? C.xau : hw.has(w) ? accent : null;
   const pop = Math.min(1, (f - c.a + 1) / 4);   // hiện nhẹ mỗi cụm
   return (
     <div style={{maxWidth: width, ...SHORT_SUB.text, fontFamily: font, fontSize: size, color,
@@ -80,7 +81,7 @@ export const ShortLine = ({text, hl = [], f, len, font, color, accent, width, si
 
 // Tô màu nhấn các cụm trong `hl` (cụm nhiều chữ được) — trả về mảng phần tử React
 export const highlight = (text, hl0 = [], color) => {
-  const tone = Object.fromEntries(hl0.map((h) => { const s = h.replace(/^\^/, ''); return [s.replace(/^[+-]/, ''), s[0] === '+' ? '#3DDC84' : s[0] === '-' ? '#FF4D4D' : color]; }));
+  const tone = Object.fromEntries(hl0.map((h) => { const s = h.replace(/^\^/, ''); return [s.replace(/^[+-]/, ''), s[0] === '+' ? C.tot : s[0] === '-' ? C.xau : color]; }));
   const hl = Object.keys(tone);
   if (!hl.length) return text;
   const re = new RegExp(`(${hl.map((h) => h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');

@@ -58,7 +58,7 @@ toàn). Chạy lại sau khi sửa cuts thì script tự tính từ bản chưa 
 ## Khung chủ thể (tập trung một vùng, bỏ chi tiết thừa)
 
 Khi chủ thể cần xem (màn hình điện thoại hoặc laptop, bảng, vật, người nhỏ giữa khung rộng) chỉ chiếm phần nhỏ của khung hoặc quanh nó có chi tiết thừa thì tách
-chủ thể thành **khung bo góc viền cam trên nền kênh**; phần khung còn lại dành cho phụ đề, bảng ghi chú chạy, cảnh đặt cạnh chủ thể. Khung xuất
+chủ thể thành **khung bo góc viền màu nhấn trên nền kênh**; phần khung còn lại dành cho phụ đề, bảng ghi chú chạy, cảnh đặt cạnh chủ thể. Khung xuất
 giữ nguyên. Chạy sau bước làm sạch, trước `face-position.sh`:
 ```bash
 python3 -I $SKILL/scripts/subject-frame.py "$P" luoi [giây …]   # → checks/frames/grid.jpg (lưới 10 %) — đọc toạ độ chủ thể

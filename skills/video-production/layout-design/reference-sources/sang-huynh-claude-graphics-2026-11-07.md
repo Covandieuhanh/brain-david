@@ -6,7 +6,7 @@ description: "Nguồn học Sang Huỳnh: Claude làm motion graphics trong vide
 
 - Nguồn: https://www.youtube.com/watch?v=zmnjXAlCPEU · 18:56 · ngang 16:9 · làm bằng HyperFrames (không cài, chỉ học ý).
 - Đoạn đã xem: 0:00–0:42 (mở đầu, quay mặt và đồ hoạ), 12:38–17:35 (phần video quay mặt).
-- Hiệu ứng học từ nguồn này giữ trọn thẩm mỹ của mẫu: màu kem, đỏ cam, font, tỉ lệ, nhịp (`asset-library/shared-identity.md` mục 0, David 28/11/2026) — mã `custom/sang-huynh-sample.jsx`, bảng màu `M`.
+- Nguồn này là gốc của bộ nhận diện chung cho cả kho: màu, font, nét, bo góc, bóng, nền (`asset-library/shared-identity.md` mục 0, mã `asset-library/design-tokens.js`); mã cảnh mẫu `custom/sang-huynh-sample.jsx`.
 
 ## Tài nguyên trực tiếp của tác giả
 
@@ -15,7 +15,7 @@ description: "Nguồn học Sang Huỳnh: Claude làm motion graphics trong vide
 - [Spotlight magnifier](https://aislop.vn/bo-hieu-ung/spotlight-magnifier/): giảm sáng vùng ngoài điểm nhìn, viền phát sáng vẽ quanh phần cần xem, ô chú thích và đường dẫn. Hợp đoạn quay thao tác trên màn hình.
 - [Flowchart highlight](https://aislop.vn/bo-hieu-ung/flowchart-highlight/): sơ đồ nhánh, vùng quét đánh dấu và camera tiến vào cụm ý. Hợp đoạn có đầu vào, cơ chế, các nhánh song song và kết quả.
 
-Mỗi trang có clip đối chiếu, đặc tả và liên kết mã nguồn. Khi dựng theo đúng mẫu, giữ cấu hình thẩm mỹ của template, thay nội dung và mốc theo tài nguyên.
+Mỗi trang có clip đối chiếu, đặc tả và liên kết mã nguồn. Khi dựng theo đúng mẫu, giữ bố cục và chuyển động của template, đổi thẩm mỹ sang token của bộ nhận diện chung, thay nội dung và mốc theo tài nguyên.
 
 ## Bố cục học được
 
@@ -81,16 +81,16 @@ Ví dụ dùng từng cảnh trên tư liệu thật: `videos/effect-library/202
 
 ## Giao diện đo (28/11/2026, từ khung hình gốc 12:38–17:35)
 
-Dùng qua `GIAO_DIEN` trong `library/design-tokens.js`; bảng `MAU_CUA` gắn mỗi loại cảnh với giao diện mẫu của nó (David 28/11/2026: hiệu ứng học
-từ mẫu giữ trọn thẩm mỹ của mẫu, `asset-library/shared-identity.md` mục 0).
+Số đo ở mục này là nguồn của bộ nhận diện chung cho mọi hiệu ứng trong kho, kể cả hiệu ứng học từ hình mẫu khác (`asset-library/shared-identity.md` mục 0).
+Dùng qua `GIAO_DIEN` trong `library/design-tokens.js`; bảng `MAU_CUA` gắn mỗi loại cảnh với một trong ba biến thể `kenh`, `sang-huynh-sang`, `sang-huynh-the`.
 
 | Giao diện | Dùng cho | Số đo |
 |---|---|---|
 | `sang-huynh-sang` | màn đồ hoạ có người trong ô (`bocuc person-box`, sơ đồ và minh hoạ đặt trong ô người) | nền giấy sáng giữa #FAF7F6, mép #EEEBE8 → #E5E1DB, lưới chấm rất mờ; thẻ trắng #FFFFFF bóng mềm nâu; chữ đen than; nhãn nhỏ in hoa giãn chữ màu nhấn; chip đen #201D1A; dấu tích xanh #49725D; khung người viền trắng dày khoảng 5 px |
 | `sang-huynh-the` | thẻ đè lên video (`bocuc side-card`, `question`, `DuongMay` gạch thay, thẻ lật, lời nhắc; cảnh tự vẽ đè video mượn giao diện này) | thẻ trắng #FFFFFF bóng mềm nâu, chữ đen than #1C1B1A, nhãn nhỏ in hoa màu nhấn #B5604A |
-| `sang-huynh-toi` | chương lớn và màn chương | thẻ #30302D, nhãn xám #B0B0AB in hoa, chữ kem #F4F2EE, cụm nhấn màu nhấn; màn chương nền #111111, số to mờ, dòng 2 màu nhấn |
+| `kenh` (bộ tối, trước đây tên `sang-huynh-toi`) | chương lớn, màn chương, thẻ đè video, thành phần cố định | thẻ #30302D, nhãn xám #B0B0AB in hoa, chữ kem #F4F2EE, cụm nhấn màu nhấn; màn chương nền #111111, số to mờ, dòng 2 màu nhấn |
 
 Thẻ cạnh mặt (đo khung 0:21–0:30, 28/11/2026): thẻ cao x 0,63–0,97, y 0,06–0,94, nền kem #F3F1EE hơi trong; chữ dẫn nhỏ xám (khoảng 3 % chiều cao khung) → từ bị gạch chữ hẹp đậm in hoa xám có vạch đỏ (khoảng 8 %) → **từ khoá chính rất to** chữ hẹp đậm in hoa đen (khoảng 12 %) gạch chân màu nhấn → dòng liệt kê nhỏ có biểu tượng nhỏ (khoảng 3 %). Trong `bocuc side-card`: dòng thường = chữ nhỏ, `to: true` = từ khoá chính, `gach` = từ bị gạch; chỉ một từ khoá chính cho mỗi thẻ.
 
-Màu nhấn đỏ đất của mẫu giữ nguyên: #B5604A trên nền sáng, #E79377 trên nền tối (David 28/11/2026: lấy chính xác từ mẫu, không phối lại).
-Font tiêu đề của mẫu là chữ hẹp đậm giống Barlow Condensed, chữ thường giống Be Vietnam Pro, nên giữ hai font chính.
+Màu nhấn khoá theo hai màu đo được: đất nung #B5604A trên nền sáng, đỏ cá hồi #E79377 trên nền tối. Sang Huỳnh đổi màu nhấn theo từng video, kho không đổi theo.
+Font tiêu đề của mẫu là chữ hẹp đậm giống Barlow Condensed, chữ thường giống Be Vietnam Pro; hai font này là font cố định của cả kho.

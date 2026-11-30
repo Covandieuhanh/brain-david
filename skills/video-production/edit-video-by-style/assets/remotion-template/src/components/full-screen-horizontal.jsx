@@ -102,7 +102,7 @@ export const BuildL = ({start, eyebrow, steps}) => {
         const active = i === idx;
         return (
           <div key={i} style={{position: 'absolute', left: cx - w / 2, top, width: w, height: h, borderRadius: isBase ? 12 : 18,
-            background: active ? C.accent : isBase ? '#3F3F46' : 'rgba(255,255,255,0.08)', border: `2px solid ${active ? C.accent : C.line}`,
+            background: active ? C.accent : isBase ? C.dim : 'rgba(255,255,255,0.08)', border: `2px solid ${active ? C.accent : C.line}`,
             opacity: Math.min(1, p * 1.4), transform: `translateY(${(1 - p) * -140}px)`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22}}>
             {!isBase && [0, 1, 2].map((k) => <div key={k} style={{width: 100, height: 72, borderRadius: 10, background: active ? 'rgba(13,13,16,0.25)' : 'rgba(255,255,255,0.08)'}} />)}
             {isBase && <div style={{fontFamily: BODY, fontWeight: 700, fontSize: 30, letterSpacing: 4, color: active ? C.bg : C.muted}}>MÓNG</div>}

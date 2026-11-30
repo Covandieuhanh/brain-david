@@ -15,11 +15,11 @@ Ngang 1920×1080: x 96–1824, y 54–1026 — **thiết kế toàn khung**, kh�
 | **Ý đang bàn** — chữ lớn 2 dòng, dòng 2 màu nhấn | 560–900 | trái, y 300–600, rộng 1180 | `TOPICS` (tự ẩn khi có lớp phủ) |
 | Vòng micro chuyển động theo giọng | — | phải, tâm (1560, 400) | `audio-envelope.js` |
 | Tên người nói (chỉ khi biết tên) | 1020– | dưới vòng micro | `STAGE.speakers` |
-| Sóng âm — màu theo người đang nói (cam 0, xanh 1), khi lặng thì xám | 1135–1255 | y 680–810, 96 cột | `audio-envelope.js`, `speakers.js` |
+| Sóng âm — màu theo người đang nói (màu nhấn cho người 0, xanh lục cho người 1), khi lặng thì xám | 1135–1255 | y 680–810, 96 cột | `audio-envelope.js`, `speakers.js` |
 | Phụ đề | đáy 1374 | đáy 982 | `captions.js` (lớp captions) |
 | **Thanh thời gian**: đã chạy · thanh · "còn m:ss" | 1386–1416 | 996–1026 | tự tính (lớp captions) |
 
-Phụ đề + thanh thời gian nằm ở lớp trên cùng nên không cảnh nào che được. Nền: tối + quầng sáng cam di chuyển chậm + lưới di chuyển rất chậm.
+Phụ đề + thanh thời gian nằm ở lớp trên cùng nên không cảnh nào che được. Nền: tối + quầng sáng màu nhấn di chuyển chậm + lưới di chuyển rất chậm.
 
 ## Lớp phủ trên sân khấu
 - Thẻ, chữ lớn, hook, tên (`card`, `kinetic`, `hook`, `lower`): vẽ trên dải 830×435 như skill gốc; `Place` đặt căn trái vùng an

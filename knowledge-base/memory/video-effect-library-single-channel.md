@@ -1,24 +1,19 @@
 ---
 name: video-effect-library-single-channel
-description: "Ghi nhận 30/11/2026: kho hiệu ứng học rất nhiều nhưng mỗi video thực tế chỉ dùng hiệu ứng của 1–2 kênh; nguyên nhân là bộ luật hiện hành tự mâu thuẫn, chưa thể phối linh hoạt mọi hiệu ứng trong một video; chờ David chọn hướng thu về một kênh"
+description: "Kho hiệu ứng học nhiều nhưng mỗi video chỉ dùng hiệu ứng của 1–2 kênh vì luật giữ thẩm mỹ riêng từng mẫu; đã giải bằng một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh cho cả kho, xoá bộ nhận diện và hiệu ứng thừa (David duyệt 30/11/2026)"
 metadata:
   type: project
 ---
 
-**Vấn đề David phát hiện (30/11/2026):** kho thẩm mỹ đã học rất nhiều hiệu ứng và motion graphics, nhưng khi dựng, AI chỉ chọn 1–2 kênh và làm hoàn toàn theo nhận diện của kênh đó, không phối linh hoạt giữa các kho.
+**Vấn đề David phát hiện:** kho đã học rất nhiều hiệu ứng và motion graphics, nhưng khi dựng, AI chỉ chọn 1–2 kênh và làm hoàn toàn theo nhận diện của kênh đó, không phối linh hoạt giữa các kho. Bằng chứng: đoạn nổi bật clip-A (dự án quán cà phê) có 7 cảnh chỉ 2 kiểu; video demo livestream có 5 cảnh, 3 kiểu, phần lớn từ MagentX.
 
-**Bằng chứng trong kế hoạch cảnh (`scene-plan.md`):**
-- Đoạn nổi bật clip-A (dự án quán cà phê 29/11): 7 cảnh chỉ có 2 kiểu — thẻ cạnh mặt (mẫu Ali Abdaal và Joseph) và câu then chốt (mẫu The Diary Of A CEO).
-- Video demo livestream (30/11): 5 cảnh, 3 kiểu, phần lớn từ MagentX.
+**Nguyên nhân gốc:** luật cũ bắt mỗi hiệu ứng giữ màu, font, nét của kênh gốc, nên ghép hiệu ứng nhiều kênh trong một video thì vỡ thẩm mỹ; thêm vào đó nhiều hiệu ứng bị chặn vì "chưa đo màu" của mẫu. Hai yêu cầu "giữ đúng thẩm mỹ từng mẫu" và "phối nhiều mẫu trong một video" loại trừ nhau.
 
-**Nguyên nhân gốc — bốn luật cùng lúc khoá kho lại:**
-1. **Giữ trọn thẩm mỹ của từng mẫu, không phối lại** (28/11): mỗi hiệu ứng mang màu, font, nét của kênh gốc. Ghép hiệu ứng của nhiều kênh trong một video thì vỡ thẩm mỹ, nên AI tự dồn về 1–2 kênh cho đồng bộ.
-2. **Chỉ dùng hiệu ứng đã đo và đã viết mã đúng số đo:** phần lớn kho (`diagram`, `illus`, `right-or-wrong`, các cách học từ 12 kênh dọc, MagentX, Sang Huỳnh) mới ở dạng ghi chép, mã chưa viết lại theo số đo nên công cụ `check-effects-have-models.py` chặn (`archived-effects.json`, mục `chua_do_mau`). Số kiểu thực sự dùng được chỉ khoảng 5.
-3. **Học khác dùng** (28/11): học xong chưa được đưa vào video cho tới khi David bảo dùng.
-4. **Khớp gượng thì bỏ** và **hiểu hơn cầu kì:** ý không khớp đúng dấu hiệu thì về thẻ cạnh mặt hoặc người cùng phụ đề.
+**Đã giải:** David duyệt (xác nhận hai lần): mọi hiệu ứng trong kho dùng chung một bộ nhận diện lấy từ hình mẫu Sang Huỳnh (màu, font, nét, bo góc, bóng, nền); học từ hình mẫu khác chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp, viết lại một lần trong kho, chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng; khi dựng chỉ chọn trong kho đã duyệt. Lời David: "quy chuẩn phối lại hết theo bộ nhận diện của sang huỳnh, rồi xoá những bộ nhận diện, thẩm mỹ, hiệu ứng, motion thừa đi".
 
-**Đánh giá:** với bộ luật hiện hành, phối linh hoạt mọi hiệu ứng trong một video là **không làm được ổn định**. Muốn phối thì phải đưa mọi hiệu ứng về một ngôn ngữ hình chung (đổi màu, font, nét) — đúng việc "phối lại" mà David đã thấy gây lỗi thẩm mỹ ngày 28/11. Hai yêu cầu "giữ đúng mẫu" và "phối nhiều mẫu trong một video" loại trừ nhau.
+**How to apply:**
+- Luật ở `skills/video-production/asset-library/shared-identity.md` mục 0; mã ở `asset-library/design-tokens.js` (chỉ còn ba biến thể `kenh`, `sang-huynh-sang`, `sang-huynh-the`).
+- `check-effects-have-models.py` chỉ chặn hiệu ứng tự chế không có mẫu (`layout-design/archived-effects.json`) và `giao_dien` ngoài ba biến thể; `diagram`, `illus`, `card`, `bocuc right-or-wrong` dùng được vì bố cục có hình mẫu, thẩm mỹ theo bộ chung.
+- Phối nhiều hiệu ứng trong một video giờ là bình thường, miễn hợp nội dung ([[video-self-select-by-content]]). Liên quan [[video-aesthetics-keep-identity-only]], [[rule-double-confirm-process-change]].
 
-**Hướng David nêu:** thu về mỗi video theo phong cách của đúng một kênh; cảnh vẽ thêm tự theo bộ nhận diện của kênh đó. Đây là thay đổi quy trình, cần luật xác nhận hai lần trước khi đổi quy trình ([[rule-double-confirm-process-change]]). Liên quan [[video-aesthetics-keep-identity-only]], [[video-self-select-by-content]].
-
-Gốc: khối 1 (Bóc tách) của root-thinking.md — tìm đúng nguyên nhân gốc trước khi đổi quy trình.
+Gốc: khối 1 (Bóc tách) của root-thinking.md — tìm đúng nguyên nhân gốc (thẩm mỹ gắn theo từng mẫu) rồi mới đổi quy trình.

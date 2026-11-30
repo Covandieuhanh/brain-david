@@ -24,7 +24,7 @@ David duyệt: "ok học đầy đủ đi, càng nhiều tài nguyên để tu�
 | 4 | Thanh tiến trình nối các mẹo, mẹo hiện tại sáng, thẻ tên mẹo | Ali (2) 0:00–3:00 | nối cảnh, nhịp | `bocuc` `progress` (có code) |
 | 5 | Hình vẽ phấn ở mảng tối cạnh người, lớn dần suốt nhiều phút (đường cong → 1, 2, 3 → quy tắc 2 phút) | Ali 1:00–4:00 | bố cục, mạch hình | `bocuc` `beside-person` + `visual-thread.js` (có code) |
 | 6 | Người làm mờ phía sau, đồ hoạ nổi giữa khung — không cắt hẳn sang nền khác | Joseph (cả 3 video) | nền | `phong: 'nguoi-mo'` (có code) |
-| 7 | Hai font: chữ thường + một từ nghiêng có chân màu nhấn ("You *won't* need") | Joseph minimal, 17 tips | chữ nhấn | `*từ*` → font phụ `NHAN` (có code) |
+| 7 | Hai font: chữ thường + một từ nghiêng có chân màu nhấn ("You *won't* need") | Joseph minimal, 17 tips | chữ nhấn | `*từ*` → từ nhấn theo bộ nhận diện chung: chữ `HEAD` đậm, màu nhấn, gạch chân (có code; bỏ chữ nghiêng có chân) |
 | 8 | Kết cấu giấy / hạt cho cảnh lắng | Joseph minimal | nền | `phong: 'hat'` (có code) |
 | 9 | Mỗi khung một tiêu điểm; tương phản bằng cỡ / màu / hình; màu 60-30-10 | Joseph 17 tips | nguyên tắc | câu soát ở khối 17 |
 | 10 | Đặt chỗ: một vật thì giữa, vật + chữ thì mỗi thứ một bên; tâm khung dành cho người hoặc vật chính | Joseph 17 tips ("placing rules") | bố cục | đã khớp `person-space.js`, ghi để nhớ |
@@ -54,7 +54,9 @@ Chưa kiểm: render video thật có cảnh mới; vlog ghép và podcast chưa
 
 ## Giao diện đo (28/11/2026)
 
-Đo từ khung hình gốc 720p (tải tạm để đo, đã xoá). Lấy chính xác từ mẫu, kể cả màu nhấn (David 28/11/2026, `asset-library/shared-identity.md` mục 0). Mã: `GIAO_DIEN` trong `library/design-tokens.js`.
+Số đo màu và font dưới đây chỉ là tư liệu: kho vẽ mọi hiệu ứng theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0); từ nguồn này chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp. Các bảng giao diện riêng của Ali Abdaal và Joseph đã xoá khỏi `design-tokens.js`; tên trong cột đầu chỉ để tra lại số đo.
+
+Đo từ khung hình gốc 720p (tải tạm để đo, đã xoá).
 
 | Giao diện | Dùng cho | Số đo |
 |---|---|---|

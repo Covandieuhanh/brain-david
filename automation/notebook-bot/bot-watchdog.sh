@@ -108,7 +108,18 @@ if [ "$MOI" = 1 ]; then
   tuoi_phien() { echo 99999; }
 fi
 
+# Tự nạp bản mới: bash đọc script một lần lúc mở nên sửa script không có tác dụng tới khi chạy lại
+# (gặp 29–30/11/2026: bản chạy từ 29/11 11:42 vẫn tìm lịch sử phiên ở tên thư mục cũ, mọi nhắc thẻ máy bị coi là bot chưa nhận, gõ ba lần rồi gửi thẳng chữ thô).
+BAN_SCRIPT="$GOC/$(basename "$0")"; MOC_SCRIPT=$(stat -f %m "$BAN_SCRIPT" 2>/dev/null)
+
 while true; do
+  if [ -n "$MOC_SCRIPT" ] && [ "$(stat -f %m "$BAN_SCRIPT" 2>/dev/null)" != "$MOC_SCRIPT" ] && bash -n "$BAN_SCRIPT" 2>/dev/null; then
+    ghi "script canh bot vừa đổi trong bộ não: nạp bản mới"; pkill -f "caffeinate -is -w $$" 2>/dev/null; exec /bin/bash "$BAN_SCRIPT"
+  fi
+  # Luật bot (CLAUDE.md của thư mục sổ) luôn là bản trong bộ não; bot nạp bản mới ở lần dọn phiên kế tiếp.
+  if [ -f "$GOC/bot-rules.md" ] && ! cmp -s "$GOC/bot-rules.md" "$DATA/CLAUDE.md"; then
+    cp "$GOC/bot-rules.md" "$DATA/CLAUDE.md" && ghi "chép luật bot mới từ bộ não vào CLAUDE.md"
+  fi
   NGAY=$(date +%F); GIO=$(date +%H); BAY=$(date +%s)
   # Mac thức hẳn và có mạng chưa: vòng trước cách quá 3 phút là máy vừa ngủ (hoặc chỉ tỉnh chốc lát).
   CUOI=$(cat "$TT/last-round" 2>/dev/null || echo "$BAY"); KHOANG=$(( BAY - CUOI ))
@@ -231,7 +242,9 @@ while true; do
   grep -E '^- [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} · ' "$DATA/task-reminder.md" 2>/dev/null | grep -vE '· \((đã|da) ' | while IFS= read -r dong; do
     LUC="${dong:2:16}"
     if [[ ! "$LUC" > "$BAY_GIO" ]] && [[ ! "$LUC" < "$TU" ]] && ! grep -qF -- "- $LUC · " "$TT/reminded" 2>/dev/null; then
-      gui_nhac "⏰ Nhắc: ${dong:21}$(tre_nhan "$LUC")" && echo "$dong" >> "$TT/reminded" && ghi "nhac $LUC"
+      gui_nhac "⏰ Nhắc ${LUC:11:5}$(tre_nhan "$LUC")
+
+${dong:21}" && echo "$dong" >> "$TT/reminded" && ghi "nhac $LUC"
     fi
   done
   # Nhắc lặp: "- mỗi ngày / mỗi thứ 2, thứ 5 / mỗi ngày 15 HH:MM · nội dung" (repeat-reminder.py tính lần tới giờ).
@@ -265,8 +278,13 @@ while true; do
       fi
       ghi "bot không nhận nhắc lặp ${khoa:0:16} (lần $LAN, trễ ${TRE}s), gửi thẳng"; xoa_cho "$khoa"
       nd="${nd#*] }"
+      # Lời giao cho bot (phần trong ngoặc là chỉ dẫn cho bot) không gửi nguyên cho David: chỉ giữ câu chính, phần việc kèm theo giữ nguyên.
+      DAU="${nd%%$'\x1f'*}"; DUOI=""; [[ "$nd" == *$'\x1f'* ]] && DUOI=$'\x1f'"${nd#*$'\x1f'}"
+      nd="${DAU%% (*}$DUOI"
     fi
-    gui_nhac "⏰ Nhắc: ${nd//$'\x1f'/$'\n'}$(tre_nhan "${khoa:0:16}")" && echo "$khoa" >> "$TT/repeat-reminded" && ghi "nhắc lặp ${khoa:0:16}"
+    gui_nhac "⏰ Nhắc ${khoa:11:5}$(tre_nhan "${khoa:0:16}")
+
+${nd//$'\x1f'/$'\n'}" && echo "$khoa" >> "$TT/repeat-reminded" && ghi "nhắc lặp ${khoa:0:16}"
   done
   [ -f "$TT/repeat-reminded" ] && tail -500 "$TT/repeat-reminded" > "$TT/repeat-reminded.tmp" && mv "$TT/repeat-reminded.tmp" "$TT/repeat-reminded"
 

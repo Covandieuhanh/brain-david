@@ -20,9 +20,9 @@ const Arrow = ({s, o, flip}) => (
 );
 const Mark = ({good, s, o}) => (
   <div style={{position: 'absolute', right: -s * 0.08, top: -s * 0.08, width: s * 0.34, height: s * 0.34, borderRadius: s, opacity: o,
-    background: good ? '#3DDC84' : '#FF4D4D', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${o})`,
+    background: good ? C.tot : C.xau, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${o})`,
     boxShadow: `0 0 30px ${good ? 'rgba(61,220,132,0.5)' : 'rgba(255,77,77,0.5)'}`}}>
-    <svg width={s * 0.22} height={s * 0.22} viewBox="0 0 24 24" fill="none" stroke="#0D0D10" strokeWidth="3.4" strokeLinecap="round">
+    <svg width={s * 0.22} height={s * 0.22} viewBox="0 0 24 24" fill="none" stroke={C.bg} strokeWidth="3.4" strokeLinecap="round">
       {good ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M6 6l12 12M18 6L6 18" />}</svg>
   </div>
 );

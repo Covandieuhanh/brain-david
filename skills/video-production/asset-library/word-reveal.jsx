@@ -1,14 +1,14 @@
 // CHỮ HIỆN TỪNG TỪ (khối 07 · luật ở motion.js): một dòng chữ hiện theo kiểu 'mo' | 'muc' | 'dong', không dịch chỗ — chữ đã vào
 // là đứng yên. Giữ '\n' (xuống dòng theo cụm nghĩa) và khoảng trắng; style của dòng (font, cỡ, màu) do nơi gọi đặt như cũ.
-// TỪ NHẤN (David chốt 10/11/2026, học từ Joseph Video Editing): `*từ*` hoặc `*cụm từ*` → font phụ NHAN (chữ có chân, nghiêng),
-// màu nhấn cam, giữ chữ thường. Mỗi cụm tối đa MỘT chỗ nhấn. Chữ vẫn nguyên văn — dấu * chỉ đánh dấu, không hiện.
+// TỪ NHẤN theo bộ nhận diện Sang Huỳnh: `*từ*` hoặc `*cụm từ*` → cùng font chữ to (HEAD) đậm, màu nhấn, gạch chân màu nhấn. Mỗi cụm tối đa MỘT chỗ nhấn. Chữ vẫn nguyên văn — dấu * chỉ đánh dấu, không hiện.
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {tu} from './motion';
-import {C, NHAN} from './design-tokens';
+import {C, HEAD} from './design-tokens';
 
-// màu đọc lúc vẽ (không lúc nạp mã) để theo giao diện của cảnh; C.nhanMau ghi đè khi màu nhấn của mẫu không đọc được trên nền đó
-export const nhanStyle = () => ({fontFamily: NHAN, fontStyle: 'italic', fontWeight: 700, color: C.nhanMau || C.accent, textTransform: 'none', letterSpacing: 0});
+// màu và font đọc lúc vẽ (không lúc nạp mã) để theo biến thể của cảnh
+export const nhanStyle = () => ({fontFamily: HEAD, fontWeight: 800, color: C.accent, textDecorationLine: 'underline', textDecorationColor: C.accent,
+  textDecorationThickness: '0.08em', textUnderlineOffset: '0.14em'});
 export const boSao = (t) => String(t ?? '').replace(/\*/g, '');
 
 export const ChuHien = ({text = '', a = 0, kieu = 'mo', style}) => {

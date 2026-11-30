@@ -46,6 +46,8 @@ description: "Nguồn học 12 kênh video dọc giải thích thành công (30/
 
 ## 2. Học được gì — kèm dấu hiệu để tự chọn
 
+Số đo màu và font dưới đây chỉ là tư liệu: kho vẽ mọi hiệu ứng theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0); từ nguồn này chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp.
+
 | # | Cách | Dấu hiệu nhận ra (trong lời / hình gốc) | Không dùng khi | Loại | Số đo giao diện của mẫu |
 |---|---|---|---|---|---|
 | A | **Bảng cộng dồn** (Ali Abdaal, Mrwhosetheboss): tiêu đề bảng ở trên, các cột hoặc dòng trống sẵn, mỗi mục được nói thì bay vào đúng chỗ | lời liệt kê **ít nhất 3 mục cùng loại** được xếp vào nhóm hoặc được chấm điểm ("cuốn này nên bỏ qua, cuốn này nên đọc"; "AI này được 9 điểm") | mục chỉ nhắc lướt trong một câu · kể chuyện | lớp thông tin + thứ tự hiện | Ali Abdaal: bảng ở 0–30 % chiều cao, người ở dưới; bìa sách hiện cạnh đầu rồi bay vào cột |
@@ -73,7 +75,7 @@ description: "Nguồn học 12 kênh video dọc giải thích thành công (30/
 
 ## 3. Không lấy
 
-- Logo, màu nhận diện, phông chữ và giao diện riêng của từng kênh: chỉ học nguyên lý và tỉ lệ, màu theo nhận diện kênh David.
+- Logo, màu nhận diện, phông chữ và giao diện riêng của từng kênh: chỉ học nguyên lý, bố cục và tỉ lệ; màu, font, nét, bo góc, bóng, nền theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh.
 - Cắt cảnh mỗi 2–3 giây như Mrwhosetheboss, Mark Tilbury, Cleo Abram: họ có nhiều cảnh quay riêng cho từng ý; video người nói một máy của David không có nguồn hình đó, cắt nhanh sẽ giật.
 - Dựng hình 3D (Cleo Abram): tốn công, không có trong kho.
 - Hai người diễn hai vai (Codie Sanchez, Alex Hormozi): phụ thuộc cách quay, không phải hiệu ứng dựng.

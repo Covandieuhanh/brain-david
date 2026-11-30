@@ -26,10 +26,21 @@ const K = [
  ['layout-right-or-wrong', 'bocuc', {kieu: 'right-or-wrong', cap: [{nhan: 'Giao việc', at: 0.3, at_hay: 1.2, dung: {text: 'giao miệng rồi quên'}, hay: {photo: 'image1.jpg'}}, {nhan: 'Theo dõi', at: 4.5, dung: {photo: 'image2.jpg'}, hay: {text: 'bảng việc'}}]}],
  ['layout-top-bottom', 'bocuc', {kieu: 'top-bottom', giuPhuDe: true, tren: {photo: 'image1.jpg', nhan: 'Trước'}, duoi: {photo: 'image2.jpg', nhan: 'Sau'}}],
  ['layout-circle-box', 'bocuc', {kieu: 'circle-box', hinh: {photo: 'image2.jpg'}}],
- ['layout-question', 'bocuc', {kieu: 'question', nhan: 'Câu hỏi', cau: 'Lý do nào khiến anh chọn khoá học này?', at: 0.3}],
+ ['draw-branch', 've', {ve: 'ToaNhanh', nho: 'Một câu lệnh', goc: 'Ý TƯỞNG', nhanh: [{text: 'kịch bản', at: 0.4}, {text: 'hình ảnh', at: 0.8}, {text: 'âm thanh', at: 1.2}], chon: {text: 'hình ảnh', at: 1.8}, dung: {text: 'đúng ý', at: 2.3}}],
+ ['draw-converge', 've', {ve: 'HoiTu', phong: 'hat', nho: 'Gom về một chỗ', vao: [{text: 'tin nhắn', at: 0.3}, {text: 'email', at: 0.6}, {text: 'ghi chú', at: 0.9}], giua: {text: 'BỘ NÃO', at: 1.4}, ra: {text: 'việc cần làm', at: 2, dau_at: 2.4}}],
+ ['draw-big-number', 've', {ve: 'SoVang', nhan: 'Tiết kiệm', so: '5 lần', at: 0.4, phu: 'chi phí dựng video', thanh: {at: 1.2, tu_muc: 100, den_muc: 20, dai: 1}}],
+ ['draw-spotlight', 've', {ve: 'SoiSang', vung: [{at: 0.4, x: 20, y: 55, w: 60, h: 18, nhan: 'Chỗ cần nhìn', nx: 20, ny: 48}]}],
+ ['draw-prompt', 've', {ve: 'GoLenh', nhan: 'PROMPT', text: 'Viết kịch bản 60 giây về thói quen buổi sáng', at: 0.3, chu_thich: {text: 'một câu là đủ', phu: 'không cần biết code', at: 2.4}}],
+ ['draw-card-row', 've', {ve: 'HangThe', nho: 'Làm từ', nho_at: 0.2, the: [{at: 0.4, hinh: {photo: 'image1.jpg'}, nhan: 'ẢNH'}, {at: 0.9, hinh: {photo: 'image2.jpg'}, nhan: 'VIDEO'}, {at: 1.4, nhan: 'GIỌNG NÓI'}], lon: {text: 'một người làm hết', at: 2.2}}],
+ ['draw-two-cards', 've', {ve: 'HaiThe', dau: {text: 'So sánh', at: 0.2}, the: [{at: 0.5, tag: 'TRƯỚC', lon: 'Thuê đội', so: '20 triệu', phu: 'mỗi tháng'}, {at: 1.3, tag: 'SAU', lon: 'Tự làm', so: '2 triệu', phu: 'mỗi tháng', hinh: {photo: 'image2.jpg'}}]}],
+ ['draw-greeting-card', 've', {ve: 'TheChao', phai: false, nho: 'Xin chào', nut: [{text: 'Trainer', at: 0.6}, {text: 'AI', at: 1}], tren: {text: 'Mình là', at: 0.3}, giua: {text: 'David Trần', at: 0.8}, duoi: {text: 'người dẫn đội làm được', at: 1.6}}],
+ ['draw-person-cards', 've', {ve: 'NguoiTrongThe', nho: 'Ba bước', buoc: [{at: 0.3, ten: 'Ghi', hinh: {photo: 'image1.jpg'}}, {at: 0.9, ten: 'Đo', hinh: {photo: 'image2.jpg'}}, {at: 1.5, ten: 'Sửa', hinh: {photo: 'image1.jpg'}}]}],
+ ['draw-dark-column', 've', {ve: 'TheDocToi', nho: 'Công cụ', lon: {text: 'Ba thứ cần có', at: 0.3}, muc: [{at: 0.8, text: 'máy tính', so: '01'}, {at: 1.3, text: 'một AI', so: '02'}, {at: 1.8, text: 'ý tưởng', so: '03'}], cuoi: {text: 'vậy là đủ', at: 2.6}}],
+ ['draw-name-card', 've', {ve: 'DuongMay', giuPhuDe: true, ten_the: {nhan: 'Trainer', ten: {text: 'David Trần', at: 0.3}, vai: {text: 'dẫn đội làm được', at: 1}}}],
+ ['draw-quote', 've', {ve: 'DuongMay', giuPhuDe: true, cau: {text: 'Làm giỏi chưa đủ, phải *dẫn đội* làm được', at: 0.3}}],
 ];
 const out = K.map(([id, type, props], i) => ({id, type, start: 1 + i * 6, end: 6 + i * 6, props: shift(props, 1 + i * 6)}));
-function shift(o, t0) { if (Array.isArray(o)) return o.map((x) => shift(x, t0)); if (o && typeof o === 'object') return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, ['at', 'at_hay', 'gach'].includes(k) && typeof v === 'number' ? +(v + t0).toFixed(2) : shift(v, t0)])); return o; }
+function shift(o, t0) { if (Array.isArray(o)) return o.map((x) => shift(x, t0)); if (o && typeof o === 'object') return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, ['at', 'at_hay', 'gach', 'nho_at', 'tieu_at', 'nhan_at', 'dau_at'].includes(k) && typeof v === 'number' ? +(v + t0).toFixed(2) : shift(v, t0)])); return o; }
 const caps = [];
 console.log(`import project from './projects.js';
 export const FPS = project.fpsNum / project.fpsDen; export const W = project.width; export const H = project.height;

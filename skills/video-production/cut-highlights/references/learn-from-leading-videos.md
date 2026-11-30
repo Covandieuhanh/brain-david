@@ -89,7 +89,7 @@ description: "Nghiên cứu 10 video highlight dọc lượt xem cao (03/11) cho
 
 ## 6. Giao diện đo The Diary Of A CEO (28/11/2026)
 
-Đo từ short i2EyQ1eo6O0 (tải tạm để đo, đã xoá). Dùng cho `DuongMay` thẻ tên và câu đắt qua giao diện `doac` trong `library/design-tokens.js`; lấy chính xác từ mẫu (`asset-library/shared-identity.md` mục 0).
+Đo từ short i2EyQ1eo6O0 (tải tạm để đo, đã xoá). Số đo màu và font dưới đây chỉ là tư liệu: kho vẽ `DuongMay` thẻ tên và câu then chốt theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0); từ mẫu này chỉ lấy bố cục, vị trí so với mặt và thứ tự hiện.
 
 - Thẻ tên: không tấm nền; dòng nhỏ trắng in hoa, tên to trắng đậm in hoa, dòng khách vàng #F5E62E in hoa nhỏ ngay dưới; góc trên trái.
 - Câu đắt: hộp trắng #FFFFFF ôm sát chữ, bo góc nhỏ; chữ đen #111111 in hoa đậm bản rộng (font gần nhất: Be Vietnam Pro 700), đặt dưới mặt.

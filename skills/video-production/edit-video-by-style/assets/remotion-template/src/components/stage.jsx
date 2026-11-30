@@ -14,7 +14,7 @@ import HL from '../highlights.js';
 import ENVELOPE from '../audio-envelope.js';
 import {BrandMark} from './overlay';
 
-const SPK = [C.accent, C.accent2 || '#7DB8FF'];   // màu người 0, người 1
+const SPK = [C.accent, C.tot];   // màu người 0, người 1
 const L = LAND ? {
   headTop: 70, titleSize: 38, titleW: 1240,
   topic: {top: 290, w: 1080, max: 118}, wave: {top: 690, h: 105, n: 96}, ring: {x: 1560, y: 400, r: 120}, map: {top: 598, size: 22, maxTopic: 92},

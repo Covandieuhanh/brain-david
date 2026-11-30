@@ -5,8 +5,8 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 
-const K = {bg: '#0D0D10', text: '#F4F4F5', accent: '#FF7A45', line: 'rgba(255,255,255,0.14)'};
-const HEAD = '"Barlow Condensed", sans-serif';
+import {C, HEAD} from './design-tokens';
+const K = {get bg() { return C.bg; }, get text() { return C.text; }, get accent() { return C.accent; }, get line() { return C.line; }};   // bộ nhận diện chung
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
 // Toạ độ ô (để David gắn khớp trong YouTube Studio — ghi cùng vào publishing.md)

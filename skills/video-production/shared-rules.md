@@ -56,14 +56,14 @@ ghi rõ là ngoại lệ. Thói quen làm việc chung (hỏi, chạy lệnh, cu
 
 ## 3. Phụ đề (một nguồn: `asset-library/caption-styles.js`; cách làm: khối 03)
 - **Video ngắn** — highlight, podcast dọc (mọi độ dài), video 1 người dọc tối đa 90 s: mỗi lần hiện **một cụm trọn ý khoảng 5–8 chữ** (tối đa
-  2 dòng), **cỡ bằng chữ trong thẻ motion graphic** (`ngan_co` 58), chữ thường, viền đen mảnh, không hộp nền, từ khoá màu cam, ngay trên
+  2 dòng), **cỡ bằng chữ trong thẻ motion graphic** (`ngan_co` 58), chữ thường, viền đen mảnh, không hộp nền, từ khoá màu nhấn, ngay trên
   thanh thời gian (`ShortLine`). Chế độ này tự bật; chỉ định thủ công `project.short = true|false` (1 video) hoặc `SHORT` trong cut-list.js (ghép).
 - **Video dài, vlog, podcast ngang**: hộp tối, đầy đủ câu, ở đáy vùng an toàn (`SUB`).
 - **Podcast đồ hoạ dọc trích ngắn**: không có dải phụ đề; cả câu đang nói hiện to giữa khung làm đồ hoạ (`chu_chinh`).
 - **Mỗi thời điểm một vị trí chữ** (mọi loại, mọi khung): lớp motion graphic có chữ (chữ to, thẻ, nhãn, ô liệt kê, sơ đồ, màn hành động, thẻ
   tiêu đề, màn chốt) đang hiện thì **phụ đề nhường**; hết lớp đó thì phụ đề hiện tiếp đúng cụm đang nói. Không tính dấu góc, tiêu đề ghim, thanh
   thời gian. Cảnh không có chữ: `props.giuPhuDe = true` để giữ phụ đề. Lý do: người xem không đọc được hai vị trí cùng lúc.
-- **Màu theo nghĩa**: trong `hl`, mục bắt đầu bằng `+` là nên làm (xanh quy trình), `-` là tránh (đỏ), còn lại màu cam — chỉ khi lời có cặp nên/tránh.
+- **Màu theo nghĩa**: trong `hl`, mục bắt đầu bằng `+` là nên làm (xanh quy trình), `-` là tránh (đỏ), còn lại màu nhấn — chỉ khi lời có cặp nên/tránh.
 - Phụ đề luôn đầy đủ, đúng từng chữ. Không gắn cố định phụ đề vào hình (burn-in) bằng ffmpeg (không có libass).
 
 ## 4. Hình
@@ -79,7 +79,7 @@ ghi rõ là ngoại lệ. Thói quen làm việc chung (hỏi, chạy lệnh, cu
   động hoặc đang đổi khung. Xem thử tại các thời điểm hiệu ứng vào, đang chạy và ra trong kích thước phát hành.
 - **Trình bày ý trong thẻ** (mọi thẻ từ 2 dòng ý, kể cả cảnh tự vẽ): mỗi ý có **gạch đầu dòng**, **viết hoa chữ đầu**, giữa hai ý có **khoảng cách
   rõ** (lớn hơn hẳn khoảng cách giữa hai dòng của cùng một ý), dòng xuống hàng thụt theo chữ — người xem nhìn là đếm được có mấy ý. Mẫu đã làm sẵn:
-  thẻ `side-card` / `the` (`layout.jsx`) và `custom/soft-emphasis.jsx`; người viết kịch bản không tự gõ ký hiệu gạch vào chữ.
+  thẻ `side-card` / `the` (`layout.jsx`); người viết kịch bản không tự gõ ký hiệu gạch vào chữ.
 - Chữ tiếng Việt đủ dấu, không chồng dòng (`VN`, chừa 0,5 em trên / 0,32 em dưới).
 - **Nhiều ảnh thật minh hoạ**: mỗi khi lời nhắc tới một nơi, người, vật, việc cụ thể thì ưu tiên ảnh thật, dùng biểu tượng vẽ
   cho ý trừu tượng. **Ảnh chỉ được chụp tại Việt Nam, liên quan người Việt Nam** (đọc mô tả / danh mục ảnh để chắc chắn; tìm kèm

@@ -4,7 +4,7 @@ description: "Danh mục bố cục video để chọn (không phải công th�
 
 # Danh mục bố cục
 
-Đây là danh mục để chọn, không phải công thức. Người dựng giữ chữ ký nhận diện (`asset-library/shared-identity.md` mục 0). Chỉ chọn kiểu có hình mẫu và dùng đúng như mẫu; các kiểu tự chế (`illus`, `diagram`, `card`, `action`, `nhan`, `kinetic`, `NhanTram`, phần lớn `DuongMay`…) đã chuyển sang lưu trữ ở `archived-effects.json`, không chọn cho video mới (David 28/11/2026). Chữ trong thẻ là nguyên văn lời người nói.
+Đây là danh mục để chọn, không phải công thức. Mọi kiểu vẽ theo một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0); người dựng chỉ chọn kiểu trong kho đã duyệt, không đổi thẩm mỹ từng cảnh. `diagram`, `illus`, `card` và `bocuc right-or-wrong` dùng được: bố cục có hình mẫu, thẩm mỹ theo bộ chung. Các kiểu tự chế (`action`, `nhan`, `kinetic`, `hook`, `listItem`…, các kiểu `DuongMay` ngoài thẻ tên và câu then chốt) nằm ở `archived-effects.json`, không chọn cho video mới. Chữ trong thẻ là nguyên văn lời người nói.
 Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = mới học ý tưởng, cần viết code khi có video cần dùng.
 
 ## Khung bo tròn cho hình chèn
@@ -45,7 +45,7 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 | **Mạch hình cạnh người** (`bocuc` · `beside-person`): người giữ khung, hình vẽ thẳng vào khoảng trống sát người, không thẻ nền (như bảng phấn) | giải thích dài mà vẫn muốn thấy người; nhiều cảnh vẽ tiếp một mạch; **khoảng trống cạnh người vốn đã tối** (nét phấn trắng của mẫu Ali chỉ đọc được trên nền tối; không thêm mảng tối giả, David 28/11/2026) | ngang (cần khoảng trống ít nhất 26 % bề ngang); thiếu chỗ hoặc nền sáng thì dùng `person-box` | có |
 | **Nền người mờ** (`phong: 'nguoi-mo'` ở cảnh toàn màn hình): nền = chính video người nói làm mờ + tối | cảnh toàn màn hình mà không muốn mất liên kết với người nói (giữa câu chuyện) | cả hai | có (FullShell, Illus, Diagram, BoCuc) |
 | **Nền hạt** (`phong: 'hat'`): nền tối + hạt nhiễu như giấy ảnh | cảnh trích câu, lắng | cả hai | có |
-| **Một từ nhấn kiểu khác** (`*từ*` trong chữ): font phụ có chân, nghiêng, màu cam | một từ mang nghĩa chính trong cụm; tối đa một chỗ mỗi cụm | cả hai | có (mọi chữ đi qua `ChuHien`) |
+| **Một từ nhấn kiểu khác** (`*từ*` trong chữ): chữ `HEAD` đậm 800, màu nhấn, gạch chân màu nhấn | một từ mang nghĩa chính trong cụm; tối đa một chỗ mỗi cụm | cả hai | có (mọi chữ đi qua `ChuHien`) |
 | Hàng nhãn viên thuốc có biểu tượng (Linux · Cameras · Security) bật quanh người | kể tên nhiều thứ ngắn, công cụ, kỹ năng | cả hai | chưa (gần `nhan` icon) |
 | Cảnh đời thường toàn khung + người nói ở ô nhỏ góc, chữ trích dưới trái | có cảnh quay thêm minh hoạ lời kể | ngang | chưa (cần cảnh quay thêm; hợp vlog) |
 | Một đường kẻ nối xuyên nhiều cảnh (đường chạy từ cảnh này sang cảnh sau) | mạch ý dài, "nét riêng" của một video | cả hai | chưa (làm bằng cảnh tự vẽ `ve` + `visual-thread.js`) |
@@ -57,8 +57,8 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 
 | Kiểu | Hợp khi | Ngang / dọc | Code |
 |---|---|---|---|
-| **Chuỗi bước** (`diagram` · `chuoi`): bước hiện đúng lúc nói, dây chạy từ bước trước tới (chấm sáng chỉ hướng), bước đang nói viền cam, bước cũ mờ | quy trình 3–6 bước kể liền một mạch | cả hai (dọc: cột · ngang: hàng · lồng trong bố cục: cột) | có |
-| **Một chỗ sáng** (`mot_diem: true` cho `tang`, `cot`): chỉ mục đang nói sáng cam | các mục được nói lần lượt | cả hai | có |
+| **Chuỗi bước** (`diagram` · `chuoi`): bước hiện đúng lúc nói, dây chạy từ bước trước tới (chấm sáng chỉ hướng), bước đang nói viền màu nhấn, bước cũ mờ | quy trình 3–6 bước kể liền một mạch | cả hai (dọc: cột · ngang: hàng · lồng trong bố cục: cột) | có |
+| **Một chỗ sáng** (`mot_diem: true` cho `tang`, `cot`): chỉ mục đang nói sáng màu nhấn | các mục được nói lần lượt | cả hai | có |
 | **Người nửa dưới, hình nửa trên** (`person-box` · `nguoi_duoi: true`) | khung dọc, giải thích dài vẫn cần thấy người | dọc | có |
 
 ## Đối chiếu, mốc, minh chứng (học theo kênh MagentX — `reference-sources/magentx-2026-11-20.md`; dùng tự do ở mọi video, `shared-rules.md` mục 0)
@@ -69,7 +69,7 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 | **Trên / dưới đối chiếu** (`bocuc` · `top-bottom`, MagentX 272 nghìn lượt): hai khung tràn ngang góc vuông, dải đen giữa, nhãn viên thuốc nghiêng (kết quả xanh ngọc, gốc trắng) | có hai nguồn hình cùng lúc (gốc / kết quả). **Với David: chỉ video hướng giải pháp công nghệ AI có hình kết quả AI làm ra.** Không dùng cho video trainer phát triển bản thân (không có hai nguồn hình, thẩm mỹ quảng cáo lệch giọng) | dọc: trên/dưới (mẫu) · ngang: trái/phải | có |
 | **Hình toàn khung + người ô tròn** (`bocuc` · `circle-box`, MagentX 964 nghìn lượt): hình tràn khung, ô tròn không viền ở giữa ngang y 0,72 | lời tả chi tiết một thứ cần nhìn kỹ **và có cảnh quay chính thứ đó** (màn hình, sản phẩm, nơi chốn). **Với David: thỉnh thoảng**; không có cảnh quay vật thì không dùng | dọc: giữa, y 0,72 (mẫu) · ngang: góc dưới phải | có |
 | ~~Thẻ câu hỏi~~ (`bocuc` · `question`): **lưu trữ** — học từ reel lời chứng không thuộc nhóm thành công (28/11/2026) | — | — | lưu trữ |
-| **Số thứ tự to** (`side-card` · `so: 1`): số cam to đứng trước thẻ làm mốc danh sách | lời đếm ít nhất 3 mục, mỗi mục nói ít nhất khoảng 5 s | cả hai | có |
+| **Số thứ tự to** (`side-card` · `so: 1`): số màu nhấn to đứng trước thẻ làm mốc danh sách | lời đếm ít nhất 3 mục, mỗi mục nói ít nhất khoảng 5 s | cả hai | có |
 | **Từ khoá to trong phụ đề** (`hl: ['^5 lần']`): một chữ quyết định nghĩa to khoảng 1,6 lần, màu nhấn; ghép được `^+` / `^-` | cụm có con số hoặc chữ đổi nghĩa; tối đa một chỗ mỗi dòng | chỉ phụ đề dọc ngắn | có |
 | **Kết quả trước, cách làm sau**: mở bằng thành quả, rồi mới cho xem bản gốc / quá trình | video trình bày một thành quả có bản gốc đi kèm | cả hai | không cần code (thứ tự cảnh) |
 
@@ -109,7 +109,6 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 | Kiểu | Nguyên lý | Dọc | Ngang |
 |---|---|---|---|
 | `bocuc · beside-person` | Lời kèm hình | [dọc](sample-images/layout-beside-person-vertical.jpg) | [ngang](sample-images/layout-beside-person-horizontal.jpg) |
-| `bocuc · question` | Báo hiệu | [dọc](sample-images/layout-question-vertical.jpg) | [ngang](sample-images/layout-question-horizontal.jpg) |
 | `bocuc · chuong` | Chia đoạn | [dọc](sample-images/layout-chapter-vertical.jpg) | [ngang](sample-images/layout-chapter-horizontal.jpg) |
 | `bocuc · right-or-wrong` | Chia đoạn | [dọc](sample-images/layout-right-or-wrong-vertical.jpg) | [ngang](sample-images/layout-right-or-wrong-horizontal.jpg) |
 | `bocuc · contents` | Biết trước · Chia đoạn | [dọc](sample-images/layout-contents-vertical.jpg) | [ngang](sample-images/layout-contents-horizontal.jpg) |
@@ -135,6 +134,18 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 | `illus · list` | Chia đoạn | [dọc](sample-images/illustration-list-vertical.jpg) | [ngang](sample-images/illustration-list-horizontal.jpg) |
 | `illus · single` | Lời kèm hình | [dọc](sample-images/illustration-single-vertical.jpg) | [ngang](sample-images/illustration-single-horizontal.jpg) |
 | `illus · vs` | Gần chỗ | [dọc](sample-images/illustration-versus-vertical.jpg) | [ngang](sample-images/illustration-versus-horizontal.jpg) |
+| `ve · ToaNhanh` (toả nhánh) | Lời kèm hình | [dọc](sample-images/draw-branch-vertical.jpg) — chỉ khung ngang, bị chặn ở video dọc | [ngang](sample-images/draw-branch-horizontal.jpg) |
+| `ve · HoiTu` (hội tụ) | Lời kèm hình | [dọc](sample-images/draw-converge-vertical.jpg) — chỉ khung ngang, bị chặn ở video dọc | [ngang](sample-images/draw-converge-horizontal.jpg) |
+| `ve · SoVang` (số vang) | Báo hiệu | [dọc](sample-images/draw-big-number-vertical.jpg) — chỉ khung ngang, bị chặn ở video dọc | [ngang](sample-images/draw-big-number-horizontal.jpg) |
+| `ve · SoiSang` (soi sáng) | Gần chỗ | [dọc](sample-images/draw-spotlight-vertical.jpg) | [ngang](sample-images/draw-spotlight-horizontal.jpg) |
+| `ve · GoLenh` (gõ lệnh) | Lời kèm hình | [dọc](sample-images/draw-prompt-vertical.jpg) | [ngang](sample-images/draw-prompt-horizontal.jpg) |
+| `ve · HangThe` (hàng thẻ) | Lời kèm hình | [dọc](sample-images/draw-card-row-vertical.jpg) | [ngang](sample-images/draw-card-row-horizontal.jpg) |
+| `ve · HaiThe` (hai thẻ) | Lời kèm hình | [dọc](sample-images/draw-two-cards-vertical.jpg) — chỉ khung ngang, bị chặn ở video dọc | [ngang](sample-images/draw-two-cards-horizontal.jpg) |
+| `ve · TheChao` (thẻ chào) | Mặt người nói | [dọc](sample-images/draw-greeting-card-vertical.jpg) — chỉ khung ngang, bị chặn ở video dọc | [ngang](sample-images/draw-greeting-card-horizontal.jpg) |
+| `ve · NguoiTrongThe` (người trong thẻ) | Chia đoạn | [dọc](sample-images/draw-person-cards-vertical.jpg) | [ngang](sample-images/draw-person-cards-horizontal.jpg) |
+| `ve · TheDocToi` (thẻ dọc tối) | Chia đoạn | [dọc](sample-images/draw-dark-column-vertical.jpg) — chỉ khung ngang, bị chặn ở video dọc | [ngang](sample-images/draw-dark-column-horizontal.jpg) |
+| `ve · DuongMay · ten_the` (thẻ tên) | Mặt người nói | [dọc](sample-images/draw-name-card-vertical.jpg) | [ngang](sample-images/draw-name-card-horizontal.jpg) |
+| `ve · DuongMay · cau` (câu đắt) | Báo hiệu | [dọc](sample-images/draw-quote-vertical.jpg) | [ngang](sample-images/draw-quote-horizontal.jpg) |
 | `phu-de-tu-khoa-to` | Báo hiệu | [dọc](sample-images/captions-large-keyword-vertical.jpg) | — |
 
 ## Viết trong `scenes.js` (video 1 người)
@@ -144,10 +155,9 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 {id: 'b2', type: 'bocuc', start: 30, end: 42, props: {kieu: 'right-or-wrong', cap: [
   {nhan: 'Character', at: 30.2, at_hay: 32, dung: {photo: 'selfie.jpg'}, hay: {photo: 'character-sheet.jpg'}},
   {nhan: 'Prompt', at: 36, at_hay: 38.5, dung: {text: 'dán prompt trên mạng'}, hay: {text: 'nói chuyện với AI'}}]}},
-// trên / dưới đối chiếu · hình toàn khung + người ô tròn · thẻ câu hỏi · số thứ tự to
+// trên / dưới đối chiếu · hình toàn khung + người ô tròn · số thứ tự to
 {id: 'b3', type: 'bocuc', start: 50, end: 56, props: {kieu: 'top-bottom', giuPhuDe: true, tren: {photo: 'results.jpg', nhan: 'AI video'}, duoi: {video: 'goc', tu: 50, nhan: 'Gốc'}}},
 {id: 'b4', type: 'bocuc', start: 60, end: 66, props: {kieu: 'circle-box', hinh: {photo: 'doi-mat.jpg'}}},
-{id: 'b5', type: 'bocuc', start: 70, end: 76, props: {kieu: 'question', cau: 'Lý do nào khiến anh chọn khoá này?', at: 70.3}},
 {id: 'b6', type: 'bocuc', start: 80, end: 86, props: {kieu: 'side-card', so: 1, tieu_de: 'yếu tố', dong: [{text: 'khuôn mặt', at: 80.5, to: true}]}},
 // phụ đề dọc ngắn (captions.js): {start, end, text, hl: ['^5 lần']}
 // thẻ cạnh mặt

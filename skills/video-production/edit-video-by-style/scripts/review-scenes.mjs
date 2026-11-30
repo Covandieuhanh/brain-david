@@ -150,7 +150,7 @@ const kieu = (s) => s.type === 'nhan' ? `nhan:${s.icon ? 'icon' : s.text ? 'text
   : [s.type, s.type === 've' ? s.ve : null, s.mode || s.kieu].filter(Boolean).join(':');   // cảnh tự vẽ: tên component + props.kieu (dạng hình)
 // Nhóm theo hình người xem thấy. Đổi nội dung trong cùng ô nhãn không tạo ra cách kể khác.
 const nhomThiGiac = (s) => {
-  if (s.type === 'nhan' || s.type === 'pow' || (s.type === 've' && s.ve === 'NhanTram')) return 'nhan-canh-nguoi';
+  if (s.type === 'nhan' || s.type === 'pow') return 'nhan-canh-nguoi';
   if (s.type === 'bocuc' && s.kieu === 'side-card' && (s.dong || []).length <= 1) return 'nhan-canh-nguoi';
   if (s.type === 've' && s.ve === 'DuongMay') {
     const dang = ['the', 'thay', 'buoc', 'ghep', 'khuon', 'nhac', 'cau', 'ten_the'].find((key) => s[key]);

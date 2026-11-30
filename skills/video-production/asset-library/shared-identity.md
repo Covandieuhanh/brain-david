@@ -4,37 +4,57 @@ description: "Bộ nhận diện chung của mọi loại video: vị trí, thà
 
 # Bộ nhận diện chung — mọi loại video
 
-**Mọi loại video có cùng tiêu chuẩn** (vị trí, thành phần cố định, ngôn ngữ thiết kế). Chỉ **motion graphics** là tự do chọn theo loại
-video và theo từng cảnh. Nguồn code duy nhất: `brand-identity.js` (`khung(W, H)`), `corner-mark.jsx`, `timeline-bar.jsx`, `end-screen-body.jsx`,
+**Mọi loại video có cùng tiêu chuẩn** (vị trí, thành phần cố định, ngôn ngữ thiết kế). Chỉ **cái gì, lúc nào** của motion graphics là được
+chọn theo loại video và theo từng cảnh; thẩm mỹ theo một bộ nhận diện chung (mục 0). Nguồn code duy nhất: `brand-identity.js` (`khung(W, H)`), `corner-mark.jsx`, `timeline-bar.jsx`, `end-screen-body.jsx`,
 `design-tokens.js`, `brand.json`, `caption-styles.js`, `call-to-action.js`, `icons.jsx`. Mẫu 1 video, podcast, ghép vlog, highlight đều đọc ở đây.
 
-## 0. Chữ ký nhận diện — phần thẩm mỹ phải giữ
+## 0. Một bộ nhận diện cho cả kho — lấy từ hình mẫu Sang Huỳnh
 
 > "Về thẩm mỹ thì tôi chỉ cần duy nhất 1 thứ là người xem có thể nhận diện được dù xem video nào cũng là của cùng 1 người làm." — David
 
-Người dựng giữ ở MỌI video:
-1. Các thành phần cố định ở mục 1 (dấu góc ● DAVID, phụ đề, thanh thời gian, màn chốt, thẻ cuối) — đúng vị trí, đúng kiểu, hai font chính
-   `HEAD` (Barlow Condensed) / `BODY` (Be Vietnam Pro), nhạc kênh (`design-tokens.js`, `brand.json`). Người xem nhận ra kênh nhờ
-   hình thức và vị trí của các thành phần này, không nhờ một màu riêng.
-2. **Màu không phải nhận diện** (David 28/11/2026: *"nhận diện của kênh không nhất thiết phải là màu cam với nền đen hay nền trắng đâu nhé.
-   dùng bất kì màu sắc nào cũng được"*). Không ép cam, nền đen hay nền trắng vào hiệu ứng nào.
-3. **Đã học từ hình mẫu thì mọi thứ đúng theo hình mẫu, cả hiệu ứng lẫn motion graphics** (David 28/11/2026: *"đã học từ hình mẫu
-   thì mọi thứ chuẩn đúng theo hình mẫu ở cả hiệu ứng và cả motion graphics nhé. Sau đó thì giá trị của bạn nằm ở phân tích những thứ đã
-   học đó để cho áp dụng vào chuẩn phù hợp với nội dung mà video đang nhắc đến thôi. đừng sáng tạo và thêm linh tinh nữa"*). Giữ đúng
-   màu nền, màu chữ, màu nhấn, font, cỡ và tỉ lệ chữ, bo góc, bóng, khoảng trống, bố cục, vị trí so với người, thứ tự hiện, chuyển động,
-   nhịp của chính mẫu đó (số đo ở `layout-design/reference-sources/`, giao diện ở `design-tokens.js` `GIAO_DIEN`). Không thêm chi tiết mẫu
-   không có (mảng tối giả, lưới, cách xếp khác, viền, quầng sáng), không phối màu lại. Font của mẫu không có trên máy thì dùng font gần
-   nhất cùng nhóm và ghi trong phiếu học — đó là chỗ duy nhất được thay.
-   **Vì sao** (David 28/11/2026): *"khi học từ hình mẫu thì thẩm mỹ chuẩn hơn, khi tự xây dựng thì thẩm mỹ hay bị các lỗi nhỏ"*.
-   Mẫu đã được kiểm qua người xem thật; phần tự dựng chưa ai kiểm nên lỗi nhỏ lọt qua.
-4. **Giá trị của Claude là phân tích và chọn**: đọc nội dung đang nói, chọn đúng hiệu ứng đã học hợp với nội dung đó, đặt đúng lúc, đúng
-   chỗ trống. Nội dung không có hiệu ứng mẫu nào hợp thì giữ người và phụ đề, không tự chế hiệu ứng mới. Mẫu đòi điều kiện mà cảnh không có
-   (ví dụ nét phấn trắng cần tường tối) thì chọn hiệu ứng khác, không sửa mẫu cho vừa. Font phụ `NHAN` chỉ dùng cho **một từ nhấn** khi
-   mẫu có kiểu nhấn đó.
+**Luật (nguồn duy nhất, các tệp khác chỉ trỏ về đây):** Mọi hiệu ứng trong kho dùng chung một bộ nhận diện lấy từ hình mẫu Sang Huỳnh:
+màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp, rồi viết lại một lần ở kho
+theo bộ nhận diện này, chụp ảnh thử ở khung dọc và ngang, David duyệt rồi mới dùng. Khi dựng video, AI chỉ chọn trong kho đã duyệt, không
+đổi thẩm mỹ từng cảnh.
 
-Nhận diện kênh nằm ở phần cố định: che hiệu ứng đi, người xem quen kênh vẫn nhận ra là video của David nhờ dấu góc, phụ đề, thanh thời gian,
-màn chốt và nhạc. Không có phần "tự do sáng tạo" ở hiệu ứng: chỉ chọn trong những gì đã học từ mẫu. **Ngoại lệ tạm:** video podcast (`edit-podcast`)
-giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu podcast, hoặc có mẫu khác thay thế được (David 28/11/2026).
+**Vì sao:** một bộ nhận diện duy nhất giúp người xem nhận ra video của David ở bất kỳ video nào; Sang Huỳnh là hình mẫu đã được người xem
+thật kiểm qua, còn thẩm mỹ tự dựng hoặc phối nhiều bộ trong một video hay sinh lỗi nhỏ.
+
+**Bộ nhận diện** (mã nguồn duy nhất: `design-tokens.js`; số đo gốc: `../layout-design/reference-sources/sang-huynh-claude-graphics-2026-11-07.md`
+mục "Giao diện đo"). Ba biến thể của cùng một bộ, Sang Huỳnh dùng cả ba:
+
+| Biến thể (`giao_dien`) | Dùng cho | Nền | Thẻ | Chữ | Chữ phụ | Màu nhấn |
+|---|---|---|---|---|---|---|
+| `kenh` (bộ tối, mặc định) | thẻ đè lên video, màn chương, cảnh toàn màn hình tối, thành phần cố định | #111111 | #30302D | kem #F4F2EE | xám #B0B0AB | đỏ cá hồi #E79377 |
+| `sang-huynh-sang` (bộ sáng kem) | màn đồ hoạ toàn màn hình, người trong ô | kem #ECE9E5, nền giấy sáng giữa tối dần ra mép, lưới chấm rất mờ | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | đất nung #B5604A |
+| `sang-huynh-the` (bộ sáng dạng thẻ) | thẻ trắng đè lên video | không phủ nền, video giữ nguyên | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | đất nung #B5604A |
+
+- **Font:** `HEAD` là Barlow Condensed (chữ hẹp đậm, in hoa) cho tiêu đề và chữ to; `BODY` là Be Vietnam Pro cho chữ thường. Không có font thứ ba.
+- **Từ nhấn:** cùng font `HEAD`, đậm 800, màu nhấn, gạch chân màu nhấn (`nhanStyle` trong `word-reveal.jsx`); mỗi cụm chữ tối đa một chỗ nhấn.
+  Không dùng chữ có chân nghiêng để nhấn.
+- **Nét:** nét mảnh, đường nối và biểu tượng vẽ một màu theo chữ hoặc màu nhấn; khung người trong ô viền trắng dày khoảng 5 px ở khung 1080.
+- **Bo góc:** thẻ bo mềm vừa phải, chip và viên thuốc bo tròn; không dùng góc vuông sắc lẫn bo tròn quá mức trong cùng một cảnh.
+- **Bóng:** bóng mềm, không viền cứng; bộ tối bóng đen đậm vừa, hai bộ sáng bóng nâu rất nhẹ (độ đậm ở khoá `bongDo`).
+- **Nghĩa màu:** xanh lục là "nên", đỏ là "tránh", dùng cho dấu tích và dấu gạch; hai màu này nằm ở khoá màu "nên" và khoá màu "tránh" trong `design-tokens.js`.
+- **Màu nhấn khoá cứng:** Sang Huỳnh đổi màu nhấn theo từng video; kho khoá theo hai màu đo được (đất nung trên nền sáng, đỏ cá hồi trên nền tối),
+  không đổi màu nhấn theo video.
+
+Cách áp dụng:
+1. Mỗi loại cảnh có một biến thể cố định (bảng `MAU_CUA` trong `design-tokens.js`; loại không có trong bảng dùng `kenh`). `props.giao_dien` chỉ
+   nhận ba tên `kenh`, `sang-huynh-sang`, `sang-huynh-the`; công cụ `check-effects-have-models.py` chặn tên khác.
+2. Thành phần cố định ở mục 1 (dấu góc, phụ đề, thanh thời gian, màn chốt, thẻ cuối) cũng vẽ theo bộ tối `kenh` qua token. Intro và thumbnail
+   có quy trình riêng nên giữ thiết kế đã được David duyệt.
+3. **Học từ hình mẫu khác:** lấy bố cục, vị trí so với người, thứ tự hiện, chuyển động, nhịp; số đo màu và font của mẫu đó chỉ là tư liệu.
+   Viết lại một lần trong kho theo bộ nhận diện này, chụp ảnh thử khung dọc và khung ngang, David duyệt rồi mới đưa vào danh mục dùng được.
+4. **Giá trị của AI khi dựng là phân tích và chọn:** đọc nội dung đang nói, chọn hiệu ứng đã duyệt hợp với nội dung đó, đặt đúng lúc, đúng chỗ
+   trống. Không đổi màu, font, nền của từng cảnh. Nội dung không có hiệu ứng đã duyệt nào hợp thì giữ người và phụ đề, không tự chế hiệu ứng mới.
+   Mẫu đòi điều kiện mà cảnh không có thì chọn hiệu ứng khác.
+5. Hiệu ứng tự chế không có hình mẫu nằm trong `../layout-design/archived-effects.json` và bị chặn cho video mới. **Ngoại lệ tạm:** video podcast
+   (`edit-podcast`) giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu podcast, nhưng vẫn vẽ theo bộ nhận diện này.
+
+Sửa bộ nhận diện (màu, font) là sửa màu chủ đạo và chữ ký nhận diện: hỏi David trước, rồi sửa đúng một chỗ ở `design-tokens.js`.
+
+**Khung dọc và ngang:** mỗi hiệu ứng trong kho có ảnh thử ở cả hai khung (`layout-design/sample-images/`). Hiệu ứng nào chỉ đạt ở khung ngang thì ghi ở khoá `chi_khung_ngang` của `layout-design/archived-effects.json`; `check-effects-have-models.py` chặn hiệu ứng đó trong video dọc.
 
 ## 1. Thành phần cố định (có ở mọi video)
 
@@ -49,7 +69,7 @@ giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu pod
 | Màn kết YouTube (video dài) | — | 15–20 s, khung chừa 2 video + nút đăng ký | `youtube-end-screen.jsx` |
 
 Chủ đề ở dấu góc: `project.topic` (1 video), `show.name` (vlog), tên chương trình (podcast), tên tập gốc (highlight).
-Mẫu tiêu đề: dòng nhỏ cam → gạch cam → chữ cô đặc in hoa trắng, dòng nhấn cam.
+Mẫu tiêu đề theo bộ nhận diện: nhãn nhỏ in hoa màu nhấn → chữ hẹp đậm in hoa màu chữ chính → dòng nhấn màu nhấn.
 
 Luật kèm theo:
 - **Không dùng logo nền tảng, không dùng nút phát đỏ** ở bất kỳ thẻ nào.
@@ -66,11 +86,11 @@ Luật kèm theo:
 ## 2. Phần tự do (motion graphics)
 
 Bố cục và hiệu ứng bên trong video (thẻ, chữ to, minh hoạ, sơ đồ, người vào ô, màn chương, điểm nhấn trên người…) được chọn theo nội dung,
-theo danh mục `../layout-design/layout.md`. Tự do về **cái gì, lúc nào**; không tự do về **vị trí các thành phần cố định** ở mục 1.
+theo danh mục `../layout-design/layout.md`, chỉ trong kho đã duyệt và theo bộ nhận diện ở mục 0. Tự do về **cái gì, lúc nào**; không tự do về **vị trí các thành phần cố định** ở mục 1.
 
 **Chữ nhấn trên người nói** (`pow`, kể cả thẻ tiêu đề mở đầu): không chạm vào mặt, không dùng nền tối mờ phủ hình, vì chữ chồng lên mặt và nền
-đen mờ làm mất thẩm mỹ. Kiểu chuẩn là **nhãn dán**: mỗi dòng một nhãn đặc màu (dòng trước nền trắng chữ sẫm, dòng cuối nền cam chữ
-trắng), căn đáy theo đáy dải phụ đề (lúc này phụ đề nhường), khối chữ nằm ở vùng ngực, bụng, xa cằm. Code: `Pow` trong mẫu ghép `show.jsx`.
+đen mờ làm mất thẩm mỹ. Kiểu chuẩn là **nhãn dán**: mỗi dòng một nhãn đặc màu (dòng trước nền trắng chữ sẫm, dòng cuối nền màu nhấn chữ
+sẫm), căn đáy theo đáy dải phụ đề (lúc này phụ đề nhường), khối chữ nằm ở vùng ngực, bụng, xa cằm. Code: `Pow` trong mẫu ghép `show.jsx`.
 
 ## 3. Sửa bộ nhận diện
 

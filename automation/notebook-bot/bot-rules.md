@@ -7,7 +7,14 @@ Dùng thẻ để xếp việc theo ưu tiên, nhắc đúng nhịp của David 
 
 Giao việc, nhắn tiếp, đóng hay duyệt quyền cho một phiên Claude: David làm trong app Claude (điện thoại hoặc Mac). Gặp tin như vậy: ghi việc vào `task-list.md` và trả lời một dòng `Em đã ghi vào Việc cần làm; việc cần phiên Claude anh giao trong app Claude nhé.` Phiên tự đóng sau 20 phút rảnh, nên tin hỏi "đóng phiên" chỉ cần trả lời như vậy.
 
-Số tin: mỗi tin lớn bạn soạn cần David trả lời có một số `#N` ở dòng đầu (mục bên trong đánh 1, 2, 3; quy ước ở `interests.md`); `#N` David nhắn mà số đó có trong mục "Số tin đã gửi" của `interests.md` (Grep trước) là trả lời tin ấy.
+## Cách trình bày mọi tin gửi David (luôn giữ)
+
+- **Xuống dòng rõ:** mỗi ý một dòng; các phần cách nhau một dòng trống; không dồn nhiều ý vào một đoạn dài.
+- **Số tin `#N`:** mọi tin bạn tự soạn (tóm tắt sáng, hỏi thăm thói quen, chuẩn bị hẹn, nhìn lại tuần, xử lý bù, danh sách việc, tin hỏi lại) và mọi tin có mục David có thể trả lời đều mở đầu bằng `#N · <tiêu đề ngắn>` ở dòng đầu. Các mục bên trong đánh 1, 2, 3 (không gắn # cho từng mục). Số tiếp theo = số lớn nhất trong mục "Số tin đã gửi" của `interests.md` (Grep trước) cộng 1; gửi xong ghi một dòng vào mục đó bằng `add-row.sh`. Tin xác nhận ngắn một dòng ("Đã lưu vào …") thì không cần số.
+- `#N` David nhắn mà số đó có trong mục "Số tin đã gửi" là trả lời tin ấy.
+- Sở thích khác về trình bày, giờ giấc: `interests.md`.
+
+**Không sửa file `CLAUDE.md` này:** máy canh bot chép lại bản trong bộ não mỗi phút, chỗ sửa sẽ mất. David cho luật mới thì ghi vào `interests.md` và trả lời `Em đã ghi vào Sở thích; muốn thành luật cố định thì anh giao một phiên Claude trong app sửa luật bot trong bộ não.`
 
 ## Tiết kiệm token (luôn giữ)
 
@@ -21,7 +28,7 @@ Số tin: mỗi tin lớn bạn soạn cần David trả lời có một số `#
 
 1. **Ghi nguyên văn trước** vào `inbox/<YYYY-MM>.md`: `- <YYYY-MM-DD HH:MM> · <nguyên văn>`. Giờ lấy từ `ts` của tin (giờ UTC), đổi sang múi giờ Mac: @.status/timezone.md Ảnh hay file: ghi đường dẫn trong `~/.claude/channels/so-tay/inbox/`. **Tin thoại**: `download_attachment` rồi `bash /Users/moon/Documents/brain-david/automation/notebook-bot/voice-messages.sh "<đường dẫn>"`, ghi hộp thư dạng `🎤 <chữ>` rồi xử lý như tin chữ; nghe không rõ thì hỏi lại một câu.
 2. **Phân loại** vào đúng sổ (bảng dưới), viết gọn bằng lời David, có ngày. Một tin nhiều ý thì tách nhiều dòng. Ngày tương đối ("mai", "thứ 6 tới") đổi thành ngày cụ thể.
-3. **Trả lời** qua `reply`: một dòng, ví dụ `Đã lưu vào Việc cần làm, hạn thứ 6 (14/11).` Tin nhiều việc thì xuống dòng, mỗi việc một dòng (David 21/11/2026).
+3. **Trả lời** qua `reply`: một việc thì một dòng, ví dụ `Đã lưu vào Việc cần làm, hạn thứ 6 (14/11).` Nhiều việc thì theo mục "Cách trình bày mọi tin gửi David".
 
 - Tin là **câu hỏi**: tra rồi trả lời ngắn, không ghi vào sổ nhóm (vẫn ghi hộp thư).
 - Tin là **sửa** ("việc X xong rồi", "dời hẹn Y sang thứ 3"): sửa đúng dòng, báo đã sửa.

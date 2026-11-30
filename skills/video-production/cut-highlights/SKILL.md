@@ -54,7 +54,7 @@ thời gian, không có thẻ cuối, màn chốt trên hình, kết ở chữ c
    | | **Sôi động** `soi` (mẹo, tin vui, kết quả, lời mời) | **Lắng** `lang` (tâm sự, nỗi đau, mất mát, câu hỏi day dứt) |
    |---|---|---|
    | Nhạc | bài vui `soi-*` | bài trầm `lang-*` (piano/dây) |
-   | Chữ to | bật nảy, gạch cam | hiện chậm, nét mảnh, không gạch |
+   | Chữ to | bật nảy, gạch chân màu nhấn | hiện chậm, nét mảnh, không gạch |
    | Hình | dồn khung | màu dịu |
    Nhạc lấy từ **kho nhạc kênh** (`$SKILL/assets/music/`), Claude tự chọn theo tuyến nội dung (khối 09). Mức nhạc
    theo chuẩn âm lượng chung (thấp hơn giọng khoảng 23 dB). Không có nhãn kỹ thuật, không có thẻ "TẬP NÀY CÓ GÌ?" hay tên vòng.

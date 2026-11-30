@@ -6,7 +6,7 @@ description: "Điểm vào tư duy dựng video: loại nội dung cả video �
 
 File này dạy **cách nghĩ**, không phải danh mục có sẵn. Bất kỳ AI nào (Claude, Codex, Gemini…) trên thiết bị nào, chỉ cần đọc file này rồi
 `selection-guide.md` là dựng được video phù hợp nội dung. Kho kiểu thể hiện (`layout.md`, khối 07) chỉ là **các cách thể hiện có sẵn**; không có cách
-nào khớp thì AI tự sáng tạo theo nguyên lý (cảnh tự vẽ `ve`).
+nào khớp thì giữ người và phụ đề; cách mới chỉ thêm vào kho khi đã học từ một hình mẫu, viết lại theo bộ nhận diện chung và được David duyệt.
 
 ## 0. Thứ tự suy nghĩ (luôn đi đủ các bước, ghi lại thành văn bản)
 
@@ -19,8 +19,8 @@ nào khớp thì AI tự sáng tạo theo nguyên lý (cảnh tự vẽ `ve`).
    **"phản tác dụng khi"** của nguyên lý để tự kiểm.
 5. **Ghi lại** vào `scene-plan.md` (mục 4). Công cụ kiểm tra (`review-scenes.mjs`) chặn khi thiếu.
 
-Luật bắt buộc vẫn áp dụng cho mọi lựa chọn: chữ trên hình là **nguyên văn lời người nói**; không che mặt; thành phần cố định của kênh (dấu góc, phụ đề, thanh thời gian, màn chốt với màu cam, hai
-font chính) không đổi; hiệu ứng học từ mẫu giữ thẩm mỹ của mẫu (`asset-library/shared-identity.md` mục 0).
+Luật bắt buộc vẫn áp dụng cho mọi lựa chọn: chữ trên hình là **nguyên văn lời người nói**; không che mặt; thành phần cố định của kênh (dấu góc, phụ đề, thanh thời gian, màn chốt) không đổi; mọi hiệu ứng
+vẽ theo một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh, chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh (`asset-library/shared-identity.md` mục 0).
 
 ## 1. Loại nội dung cả video
 
@@ -54,7 +54,7 @@ Tên tiếng Anh giữ đúng nguồn, mỗi tên **một** bản dịch (dùng 
 
 ### Báo hiệu — Signaling Principle
 - **Cái khó:** người xem không biết chỗ nào quan trọng, đang ở phần nào.
-- **Làm:** một điểm sáng (mục đang nói màu cam, mục cũ mờ); từ nhấn `*từ*`, từ khoá to `^`; màn chương, thanh tiến trình, số thứ tự to; thẻ câu hỏi ở phỏng vấn.
+- **Làm:** một điểm sáng (mục đang nói màu nhấn, mục cũ mờ); từ nhấn `*từ*`, từ khoá to `^`; màn chương, thanh tiến trình, số thứ tự to; thẻ câu hỏi ở phỏng vấn.
 - **Phản tác dụng khi:** báo hiệu mọi thứ — nhiều điểm sáng cùng lúc thì không điểm nào nổi bật.
 - **Đã học:** Ali (tiến trình, mục lục); Cường Mê AI (một điểm sáng); MagentX (số to, từ khoá to, thẻ câu hỏi, mẫu đừng/hãy lặp).
 
@@ -121,7 +121,7 @@ Mayer đo việc **hiểu**. Video trên mạng còn phải được **xem tới
 | **Giữ chú ý** | 3 giây đầu không có lý do ở lại; một bố cục kéo dài quá lâu thì người xem lướt qua | mở bằng câu then chốt của chính người nói; đổi lớp mỗi vài giây nhưng mỗi thời điểm chỉ một yếu tố mới; kết quả trước, cách làm sau | đổi liên tục không có nghĩa (giật, chớp) | kinh nghiệm giữ chân YouTube (Paddy Galloway); MagentX |
 | **Cảm xúc** | người xem không cảm thì không nhớ, không hành động | giữ mặt, giữ khoảng lặng ở đỉnh cảm xúc, nhạc đúng cảm xúc, chữ nhấn ít | phủ hình hoặc nhạc lên câu cảm xúc | Walter Murch, *In the Blink of an Eye* (Rule of Six: cảm xúc trước) |
 | **Tin** | người xem không chắc người nói có thật sự làm được không | mặt thật, minh chứng thật (ảnh, trước/sau, màn hình), tên + vai trò người làm chứng | dựng số liệu / lời mà người nói không nói | MagentX (lời chứng có vai trò, trước/sau) |
-| **Nhận diện** | người xem không nhận ra đây là kênh David | giữ thành phần cố định ở mọi video; hiệu ứng học từ mẫu giữ thẩm mỹ của mẫu | phối lại hiệu ứng học được sang nền đen chữ cam, làm mất tỉ lệ của mẫu | `asset-library/shared-identity.md` mục 0 |
+| **Nhận diện** | người xem không nhận ra đây là kênh David | giữ thành phần cố định ở mọi video; mọi hiệu ứng vẽ theo một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh | dùng màu, font, nền riêng của từng hình mẫu hoặc đổi thẩm mỹ từng cảnh; phối nhiều bộ nhận diện trong một video | `asset-library/shared-identity.md` mục 0 |
 
 ## 4. Ghi gì vào `scene-plan.md`
 
