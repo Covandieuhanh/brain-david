@@ -68,3 +68,5 @@ Bài học của lượt này:
 - **Lịch sử trò chuyện trên web cũng là nguồn:** lời David trao đổi với ChatGPT không tự vào bộ não; đã ghi phần nội dung công ty vào bộ não công ty.
 
 **Việc thử tiếp theo:** vẫn là NotebookLM trên Chrome đối chiếu nguồn ba tầng làm chủ.
+
+**Lượt nối tiếp cùng ngày:** David đưa năm đầu mối khách thật để cân đối. Claude phân tích theo ngành và đối chiếu catalog; Codex soát (44 giây, 35.553 token) chỉ ra phần suy rộng quá năm khách và việc thử còn quá to; Claude kiểm lại catalog thấy Codex đúng cả năm điểm và sửa: đổi nỗi đau thành giả thuyết cần xác nhận, thu mỗi việc thử về một việc một chỉ số.
