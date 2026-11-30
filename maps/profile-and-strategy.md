@@ -9,7 +9,7 @@ Gốc: [bản đồ bộ não](README.md). AI sửa các file hồ sơ phải h�
 ## Hồ sơ David
 - [david.md](../knowledge-base/david.md) — hồ sơ gốc nạp mỗi phiên: David là ai, luật cá nhân, cách làm việc với David, bảng tra mục 4–9.
 - [personal-profile.md](../knowledge-base/personal-profile.md) — tính cách, động cơ; phần định hướng nghề đã cũ, nếu lệch thì theo david.md.
-- [metaphysics-base-data.md](../knowledge-base/metaphysics-base-data.md) — dữ liệu gốc Từ trường số cho kinh doanh cá nhân, gồm Đời, Đạo, Mệnh, Vận và quan hệ hình và bóng.
+- [metaphysics-base-data.md](../knowledge-base/metaphysics-base-data.md) — dữ liệu gốc Từ trường số cho kinh doanh cá nhân, gồm Đời, Đạo, Mệnh, Vận, quan hệ hình và bóng, và lưu ý về phúc báo và duyên lành.
 
 ## Nghề và kinh doanh
 - [career-strategy.md](../knowledge-base/career-strategy.md) — ba hướng nghề, bảng giá, lằn ranh nghề: mở khi việc liên quan tới khách, giá, sản phẩm.
