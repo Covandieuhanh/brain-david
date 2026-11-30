@@ -1,416 +1,421 @@
 # Viết kịch bản dựng VLOG DÀI nhiều clip từ bảng giữ/bỏ: vlog-cut-list.py <dự án>
-# Đầu vào <P>/plan.json (Claude viết sau khi xem lời + hình từng clip, multi-segment-video.md 2c):
+# Đầu vào <dự án>/plan.json (Claude viết sau khi xem lời + hình từng clip, multi-segment-video.md 2c):
 # {
-#   "show": {"name": "NÚI ÔNG KÉT", "tag": "HÀNH HƯƠNG"},                       # dòng góc trên (hud)
+#   "show": {"name": "NÚI ÔNG KÉT", "tag": "HÀNH HƯƠNG"},                       # dòng góc trên (headsUpDisplay)
 #   "teaser": {"clip": "c15", "from": 0.0, "to": 3.5, "text": "câu nói"},     # khoảnh khắc đắt nhất mở đầu (bỏ trống = không có)
-#   "title": {"clip": "c12", "from": 0, "eyebrow": "…", "l1": "…", "l2": "…", "sub": "…"},
+#   "title": {"clip": "c12", "from": 0, "eyebrow": "…", "first_line": "…", "second_line": "…", "subtitle": "…"},
 #   "fix": {"núi Kép": "núi Két", …},                                          # sửa chính tả phụ đề (regex, không phân biệt hoa thường)
-#   "drop_sub": ["cụm chữ", …],                                                # dòng phụ đề chứa cụm này = nghe không rõ → bỏ
-#   "video-segments": [{"c": "c1", "from": 0.3, "to": 34.0, "drop": [[a, b]], "tone": "soi" | "lang",
-#              "place": {"eyebrow": "…", "place": "…", "sub": "…"},          # thẻ địa điểm khi tới nơi mới (tuỳ chọn)
-#              "mute_sub": [[a, b]], "fast": false, "skip": true, "vol": 0, "note": "…"}, …],   # vol: nhân âm lượng clip (0 = tắt — clip có nhạc sẵn, vd. flycam TikTok)  # bỏ phụ đề đoạn nghe không rõ · fast=false: không tua
-#                                                                               # skip: bỏ cả clip · note: lý do (vào báo cáo)
-#   "intro": {"kind": 1 | 2, "shots": [{"c": "c23", "at": 16.9, "len": 1.2, "voice": "câu nguyên văn"}, …]},
+#   "drop_subtitles": ["cụm chữ", …],                                          # dòng phụ đề chứa cụm này = nghe không rõ → bỏ
+#   "segments": [{"clip": "c1", "from": 0.3, "to": 34.0, "drop": [[a, b]], "tone": "lively" | "calm",
+#              "place": {"eyebrow": "…", "place": "…", "subtitle": "…"},     # thẻ địa điểm khi tới nơi mới (tuỳ chọn)
+#              "mute_subtitles": [[a, b]], "fast": false, "skip": true, "volume": 0, "note": "…"}, …],
+#              # mute_subtitles: bỏ phụ đề đoạn nghe không rõ · fast=false: không tua · volume: nhân âm lượng clip (0 = tắt — clip có nhạc sẵn, ví dụ flycam TikTok)
+#              # skip: bỏ cả clip · note: lý do (vào báo cáo)
+#   "intro": {"kind": 1 | 2, "shots": [{"clip": "c23", "at": 16.9, "duration": 1.2, "voice": "câu nguyên văn"}, …]},
 #            # MỞ ĐẦU kiểu vlog gần đây của kênh mẫu (multi-segment-video.md 2d): đoạn GHÉP cảnh đắt nhất cả chuyến (số cảnh theo chất liệu —
 #            # chỉ cảnh thật sự khác nhau, không cố định độ dài) trên nhạc
 #            # sôi động, thẻ tiêu đề nằm ngay trên đoạn ghép. voice = giữ tiếng thật + phụ đề (1–2 cảnh, nguyên văn), còn lại câm.
 #            # kind 1: ghép TRƯỚC rồi tới lời chào (mặc định, đoạn ghép đứng đầu video).
-#            # kind 2: lời chào TRƯỚC — tách clip chào làm hai mục trong "video-segments" và đặt {"montage": true} giữa hai mục, ngay sau câu
+#            # kind 2: lời chào TRƯỚC — tách clip chào làm hai mục trong "segments" và đặt {"montage": true} giữa hai mục, ngay sau câu
 #            #         chốt kiểu "Let's go / xin được bắt đầu".
-#            # "nhac": "intro-lively" (mặc định) | "intro-calm" — Claude chọn theo nội dung chuyến. Cảnh câm không ghi len = 2 phách
-#            # của bài (≈ 1,06 s) và nhạc được canh để mọi mối cắt cảnh câm rơi đúng phách.
+#            # "music": "intro-lively" (mặc định) | "intro-calm" — Claude chọn theo nội dung chuyến. Cảnh câm không ghi duration = 2 phách
+#            # của bài (khoảng 1,06 s) và nhạc được canh để mọi mối cắt cảnh câm rơi đúng phách.
 #            # Có intro thì "teaser" bỏ qua (câu then chốt đặt thành cảnh voice đầu tiên) và "title" không còn đứng riêng.
-#   "fx": [                                                                     # HIỆU ỨNG theo lời (mốc = giây trong clip gốc)
-#     {"type": "pow", "c": "c3", "at": 130.5, "len": 2.4, "text": "CHỮ TRÍCH LỜI"},   # chữ to nhấn ý (≤ 4 chữ, nguyên văn)
-#     {"type": "chips", "c": "c3", "items": [["SỐNG THỌ", 206.0], ["ÍT BỆNH", 207.5]], "len": 4},   # danh sách hiện theo lời
-#     {"type": "action", "c": "c3", "at": 246.0, "len": 4.5, "quote": "câu hành động **nhấn**", "done": 248.5},   # thẻ toàn cảnh
-#     {"type": "diagram", "c": "c3", "at": 60.0, "len": 5, "mode": "tang|vong|moc|cot|luoi|from-to|anh", "label": "…", "items": [{"at": 60.5, "value": "108", "label": "LÃNH ĐẠO"}]},   # sơ đồ nói thay lời / ảnh khung bo góc (khối 07)
-#     {"type": "illus", "c": "c3", "at": 82.0, "len": 4, "mode": "flow", "items": [["footsteps", 82.5, "ĐI BỘ"], ["heart", 84.0, "SỐNG THỌ"]], "label": "HARUKU"},
-#       # illus = CẢNH MINH HOẠ toàn màn hình (khối 07, bố cục tự cân): toàn màn hình, phụ đề vẫn chạy, nhãn ≤ 3 chữ trích lời;
-#       # mode single · flow · vs (item thứ 4 = true/false) · count ("num": {"to": 15, "at": 83, "unit": "PHÚT"}) · list
-#     {"type": "scene", "c": "c3", "at": 82.0, "len": 6, "icons": [["fruit", 84.5], ["tree", 92.0]], "quote": "câu nguyên văn **nhấn**"}],   # (cũ — có câu trích dài)
-#     # scene = cảnh minh hoạ VẼ toàn màn hình (biểu tượng icons.jsx vẽ dần đúng lúc nhắc + câu nguyên văn), 3–4 cảnh/video                      
-#   # Mật độ ~1 hiệu ứng / 15–20 s, chữ CHỈ trích nguyên văn, đặt đúng mốc nói (multi-segment-video.md 2d) — vlog chủ yếu nói chuyện
-#   # mà không có fx thì người xem chỉ thấy phụ đề suốt (người dùng chỉ ra 2026-11-04, vlog Haruku).
-#   "cta": {"text": "…", "kind": "comment"}
+#   "playlist": "<tên tuyến trong hồ sơ chung music.route>", "music": {"lively": "<bài>", "calm": "<bài>"},   # chọn nhạc theo tuyến hoặc chỉ định thủ công
+#   "frame": "vertical" | "horizontal",                                        # chỉ khi David yêu cầu; mặc định theo khung clip nguồn
+#   "effects": [                                                               # HIỆU ỨNG theo lời (mốc = giây trong clip gốc)
+#     {"type": "pow", "clip": "c3", "at": 130.5, "duration": 2.4, "text": "CHỮ TRÍCH LỜI"},   # chữ to nhấn ý (tối đa 4 chữ, nguyên văn)
+#     {"type": "chips", "clip": "c3", "items": [["SỐNG THỌ", 206.0], ["ÍT BỆNH", 207.5]], "duration": 4},   # danh sách hiện theo lời
+#     {"type": "action", "clip": "c3", "at": 246.0, "duration": 4.5, "quote": "câu hành động **nhấn**", "done": 248.5},   # thẻ toàn cảnh
+#     {"type": "diagram", "clip": "c3", "at": 60.0, "duration": 5, "mode": "layers|rings|timeline|columns|grid|from-to|photo", "label": "…", "items": [{"at": 60.5, "value": "108", "label": "LÃNH ĐẠO"}]},   # sơ đồ nói thay lời / ảnh khung bo góc (khối 07)
+#     {"type": "illustration", "clip": "c3", "at": 82.0, "duration": 4, "mode": "flow", "items": [["footsteps", 82.5, "ĐI BỘ"], ["heart", 84.0, "SỐNG THỌ"]], "label": "HARUKU"},
+#       # illustration = CẢNH MINH HOẠ toàn màn hình (khối 07, bố cục tự cân): toàn màn hình, phụ đề vẫn chạy, nhãn tối đa 3 chữ trích lời;
+#       # mode single · flow · vs (item thứ 4 = true/false) · count ("number": {"to": 15, "at": 83, "unit": "PHÚT"}) · list
+#     {"type": "scene", "clip": "c3", "at": 82.0, "duration": 6, "icons": [["fruit", 84.5], ["tree", 92.0]], "quote": "câu nguyên văn **nhấn**"}],   # (cũ — có câu trích dài)
+#     # scene = cảnh minh hoạ VẼ toàn màn hình (biểu tượng icons.jsx vẽ dần đúng lúc nhắc + câu nguyên văn), 3–4 cảnh mỗi video
+#   # Mật độ khoảng 1 hiệu ứng mỗi 15–20 s, chữ CHỈ trích nguyên văn, đặt đúng mốc nói (multi-segment-video.md 2d) — vlog chủ yếu nói chuyện
+#   # mà không có hiệu ứng thì người xem chỉ thấy phụ đề suốt (người dùng chỉ ra 2026-11-04, vlog Haruku).
+#   "call_to_action": {"text": "…", "kind": "comment"}, "youtube_end_seconds": 20, "schedule": "…"
 # }
-# Tự làm: cắt theo from/to trừ drop · đoạn KHÔNG LỜI ≥ 4 s (theo word-timestamps.srt) tua 1,8× tiếng nhỏ — giữ cảm giác hành trình mà vẫn có
-# nhịp · phụ đề từ word-timestamps.srt (≤ 9 chữ/dòng, ngắt ở dấu câu/khoảng lặng), bỏ câu Whisper bịa đặt ("Hãy subscribe…") · thẻ địa điểm 3 s ·
-# TONE + MUSIC.tracks theo tông từng clip (nhạc cố định của kênh) · tiếng whoosh ở chuyển chặng. Ghi <P>/motion/src/cut-list.js +
-# <P>/checks/cat-vlog.md (nguồn → video, đoạn bỏ, đoạn tua).
+# Tự làm: cắt theo from/to trừ drop · đoạn KHÔNG LỜI từ 4 s trở lên (theo word-timestamps.srt) tua 1,8× tiếng nhỏ — giữ cảm giác hành trình mà vẫn có
+# nhịp · phụ đề từ word-timestamps.srt (tối đa 9 chữ mỗi dòng, ngắt ở dấu câu/khoảng lặng), bỏ câu Whisper bịa đặt ("Hãy subscribe…") · thẻ địa điểm 3 s ·
+# TONE + MUSIC.tracks theo tông từng clip (nhạc cố định của kênh) · tiếng whoosh ở chuyển chặng. Ghi <dự án>/motion/src/cut-list.js +
+# <dự án>/checks/vlog-cuts.md (nguồn → video, đoạn bỏ, đoạn tua).
+# Khoá trong cut-list.js (file, start, end, from, durationSeconds, leadLine, mainLine, subtext, play, youtubeEndSeconds…) theo lược đồ khuôn ghép (JavaScript đọc).
 # SOÁT HÌNH (người dùng chỉ ra 2026-11-04: giữ 18 s cuối c13 vì có lời hỏi đường — hình vẫn trong túi rồi lật ngang/lộn ngược):
 #   ⚠ in cảnh báo khi đoạn giữ chạm đoạn hỏng của speech-frame.py (checks/cN/speech-frame.txt) — hình hỏng thì BỎ kể cả có lời;
 #   ghi checks/segments/<cN>_<k>.jpg = 1 khung/giây của từng đoạn giữ → Claude XEM HẾT trước khi render (bắt hình lật/xoay/quay loạn,
 #   thứ không dò được bằng độ sáng), sửa plan.json rồi chạy lại.
 import difflib, json, math, os, re, shutil, subprocess, sys
 
-P = os.path.expanduser(sys.argv[1])
-plan = json.load(open(os.path.join(P, 'plan.json'), encoding='utf-8'))
-FAST_GAP, FAST_RATE, FAST_VOL, EDGE = 4.0, 1.8, 0.35, 0.6
+project_dir = os.path.expanduser(sys.argv[1])
+plan = json.load(open(os.path.join(project_dir, 'plan.json'), encoding='utf-8'))
+FAST_GAP, FAST_RATE, FAST_VOLUME = 4.0, 1.8, 0.35
 FPS = 30
-fr = lambda s: round(s * FPS) / FPS
-BAD = re.compile(r'subscribe|Ghiền Mì Gõ|La La School|bỏ lỡ những video|theo dõi và hẹn gặp lại', re.I)
-GAIN = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../brand-profiles/shared.json'), encoding='utf-8'))['nhac']['muc']   # mức cân từng bài: MỘT nguồn ở hồ sơ chung
+snap_to_frame = lambda seconds: round(seconds * FPS) / FPS
+FAKE_SPEECH = re.compile(r'subscribe|Ghiền Mì Gõ|La La School|bỏ lỡ những video|theo dõi và hẹn gặp lại', re.I)
+SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))
+SHARED_MUSIC_PROFILE = json.load(open(os.path.join(SCRIPT_DIR, '../../brand-profiles/shared.json'), encoding='utf-8'))['music']
+GAIN = SHARED_MUSIC_PROFILE['level']   # mức cân từng bài: MỘT nguồn ở hồ sơ chung
 # Bài cho đoạn ghép mở đầu (assets/music, chọn 2026-11-04 theo chất intro vlog kênh mẫu): (nhịp s, pha phách đầu s) đo bằng onset
 #   intro-lively = Upbeat (alex-morgan) — chuyến vui, du lịch · intro-calm = Inspiring Documentary (AtlasAudio) — hành hương, từ thiện, ý nghĩa
 BEAT = {'intro-lively': (0.530, 0.015), 'intro-calm': (0.530, 0.040)}
-BRAND = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../asset-library/brand.json'), encoding='utf-8'))
-SFXDIR = os.path.join(os.path.dirname(os.path.realpath(__file__)), '../assets/sound-effects')
-MUSDIR = os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../cut-highlights/assets/music')
-intro_mus = None
-MUS = {'soi': 'lively-1', 'lang': 'calm-1'}
-# plan.json "tuyen" (hồ sơ chung nhac.tuyen, David chốt 08/11: chọn nhạc theo nội dung từ cả kho) → bài đầu của tuyến cho đoạn sôi;
-# "nhac": {"soi": "<bài>", "lang": "<bài>"} chỉ định thủ công
-_TY = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../brand-profiles/shared.json'), encoding='utf-8'))['nhac']['tuyen']
-if plan.get('tuyen') in _TY and _TY[plan['tuyen']]['bai']:
-    MUS['soi'] = _TY[plan['tuyen']]['bai'][0]
-MUS.update(plan.get('nhac') or {})
+BRAND = json.load(open(os.path.join(SCRIPT_DIR, '../../asset-library/brand.json'), encoding='utf-8'))
+SOUND_EFFECTS_DIR = os.path.join(SCRIPT_DIR, '../assets/sound-effects')
+MUSIC_DIR = os.path.join(SCRIPT_DIR, '../../cut-highlights/assets/music')
+intro_music = None
+MUSIC_BY_TONE = {'lively': 'lively-1', 'calm': 'calm-1'}
+# plan.json "playlist" (hồ sơ chung music.route, David chốt 08/11: chọn nhạc theo nội dung từ cả kho) → bài đầu của tuyến cho đoạn sôi động;
+# "music": {"lively": "<bài>", "calm": "<bài>"} chỉ định thủ công
+PLAYLISTS = SHARED_MUSIC_PROFILE['route']
+if plan.get('playlist') in PLAYLISTS and PLAYLISTS[plan['playlist']]['tracks']:
+    MUSIC_BY_TONE['lively'] = PLAYLISTS[plan['playlist']]['tracks'][0]
+MUSIC_BY_TONE.update(plan.get('music') or {})
 
-def ts(x):
-    h, m, s = x.replace(',', '.').split(':'); return int(h) * 3600 + int(m) * 60 + float(s)
-def srt(path):
-    out = []
-    if not os.path.exists(path): return out
-    for blk in open(path, encoding='utf-8').read().split('\n\n'):
-        l = blk.strip().split('\n')
-        if len(l) >= 3 and l[2].strip():
-            a, b = l[1].split(' --> '); out.append((ts(a), ts(b), ' '.join(l[2:]).strip()))
-    return out
-def dur_of(c):
-    for l in open(os.path.join(P, 'clips.tsv'), encoding='utf-8'):
-        f = l.rstrip('\n').split('\t')
-        if f[0] == c: return float(f[3].rstrip('s'))
-    raise SystemExit(f'không thấy {c} trong clips.tsv')
-def minus(a, b, cuts):
-    parts = [(a, b)]
-    for x, y in sorted(cuts):
-        parts = [q for (p0, p1) in parts for q in ((p0, min(p1, x)), (max(p0, y), p1)) if q[1] - q[0] > 0.25]
+def parse_timestamp(text):
+    hours, minutes, seconds = text.replace(',', '.').split(':'); return int(hours) * 3600 + int(minutes) * 60 + float(seconds)
+def read_srt(path):
+    entries = []
+    if not os.path.exists(path): return entries
+    for block in open(path, encoding='utf-8').read().split('\n\n'):
+        lines = block.strip().split('\n')
+        if len(lines) >= 3 and lines[2].strip():
+            start_text, end_text = lines[1].split(' --> '); entries.append((parse_timestamp(start_text), parse_timestamp(end_text), ' '.join(lines[2:]).strip()))
+    return entries
+def clip_duration(clip_id):
+    for row in open(os.path.join(project_dir, 'clips.tsv'), encoding='utf-8'):
+        fields = row.rstrip('\n').split('\t')
+        if fields[0] == clip_id: return float(fields[3].rstrip('s'))
+    raise SystemExit(f'không thấy {clip_id} trong clips.tsv')
+def subtract_ranges(start, end, removed_ranges):
+    parts = [(start, end)]
+    for removed_start, removed_end in sorted(removed_ranges):
+        parts = [kept for (part_start, part_end) in parts for kept in ((part_start, min(part_end, removed_start)), (max(part_start, removed_end), part_end)) if kept[1] - kept[0] > 0.25]
     return parts
-def fixtxt(t, cap=True):
-    for k, v in plan.get('fix', {}).items(): t = re.sub(k, v, t, flags=re.I)
-    return t[:1].upper() + t[1:] if t and cap else t
-DROP = re.compile('|'.join(map(re.escape, plan.get('drop_sub', []))), re.I) if plan.get('drop_sub') else None
-norm = lambda w: re.sub(r'[^\w]', '', w.lower())
-CONJ = {'thì', 'mà', 'để', 'nhưng', 'nên', 'hay', 'và', 'là', 'của', 'với', 'cho', 'từ', 'vì', 'khi', 'nếu', 'rồi', 'còn', 'cũng',
-        'này', 'đây', 'đó', 'ở', 'mọi', 'các', 'chúng', 'bây', 'tức', 'ví', 'giống', 'như'}
-END_BAD = {'nhưng', 'và', 'thì', 'là', 'mà', 'của', 'trong', 'một', 'cái', 'rất', 'các', 'những', 'để', 'cho', 'với', 'từ', 'khi',
-           'nếu', 'vì', 'bởi', 'sẽ', 'đã', 'đang', 'được', 'như', 'hay', 'thật', 'tất', 'đúng', 'có', 'ví', 'tức', 'giống', 'nên'}
+def fix_text(text, capitalize=True):
+    for pattern, replacement in plan.get('fix', {}).items(): text = re.sub(pattern, replacement, text, flags=re.I)
+    return text[:1].upper() + text[1:] if text and capitalize else text
+DROPPED_SUBTITLES = re.compile('|'.join(map(re.escape, plan.get('drop_subtitles', []))), re.I) if plan.get('drop_subtitles') else None
+normalize = lambda word: re.sub(r'[^\w]', '', word.lower())
+CONJUNCTIONS = {'thì', 'mà', 'để', 'nhưng', 'nên', 'hay', 'và', 'là', 'của', 'với', 'cho', 'từ', 'vì', 'khi', 'nếu', 'rồi', 'còn', 'cũng',
+                'này', 'đây', 'đó', 'ở', 'mọi', 'các', 'chúng', 'bây', 'tức', 'ví', 'giống', 'như'}
+BAD_LINE_ENDINGS = {'nhưng', 'và', 'thì', 'là', 'mà', 'của', 'trong', 'một', 'cái', 'rất', 'các', 'những', 'để', 'cho', 'với', 'từ', 'khi',
+                    'nếu', 'vì', 'bởi', 'sẽ', 'đã', 'đang', 'được', 'như', 'hay', 'thật', 'tất', 'đúng', 'có', 'ví', 'tức', 'giống', 'nên'}
 
-raw, subs, tones, overlays, sfx, report = [], [], [], [], [], []
-acc = 0.0
-def add(seg, tone):
-    global acc
-    d = seg.get('freeze') or (seg['to'] - seg['from']) / seg.get('rate', 1)
-    seg['_start'] = acc; raw.append(seg); tones.append((acc, acc + fr(d), tone)); acc += fr(d)
-    return seg
+raw_segments, subtitle_entries, tones, overlays, sound_effects, report = [], [], [], [], [], []
+timeline_cursor = 0.0
+def add_segment(segment, tone):
+    global timeline_cursor
+    duration = segment.get('freeze') or (segment['to'] - segment['from']) / segment.get('rate', 1)
+    segment['_start'] = timeline_cursor; raw_segments.append(segment); tones.append((timeline_cursor, timeline_cursor + snap_to_frame(duration), tone)); timeline_cursor += snap_to_frame(duration)
+    return segment
 
 INTRO = plan.get('intro')
-tz = None if INTRO else plan.get('teaser')
-if tz:
-    add({'id': 'teaser', 'clip': tz['clip'], 'from': tz['from'], 'to': tz['to'], 'vol': 1}, 'soi')
-    overlays.append(f"  {{type: 'teaserTag', start: 0, end: segEnd('teaser')}},")
-    if tz.get('text'):                                    # câu nói trong đoạn mở đầu (nguyên văn) — phụ đề cả đoạn
-        subs.append(f"  ['teaser', {tz['from']:.2f}, {tz['to']:.2f}, {json.dumps(tz['text'], ensure_ascii=False)}, []],")
-tt = plan.get('title')
+teaser = None if INTRO else plan.get('teaser')
+if teaser:
+    add_segment({'id': 'teaser', 'clip': teaser['clip'], 'from': teaser['from'], 'to': teaser['to'], 'volume': 1}, 'lively')
+    overlays.append(f"  {{type: 'teaserTag', start: 0, end: segmentEnd('teaser')}},")
+    if teaser.get('text'):                                # câu nói trong đoạn mở đầu (nguyên văn) — phụ đề cả đoạn
+        subtitle_entries.append(f"  ['teaser', {teaser['from']:.2f}, {teaser['to']:.2f}, {json.dumps(teaser['text'], ensure_ascii=False)}, []],")
+title = plan.get('title')
+def title_overlay(start_expression, end_expression, over=False):
+    # Khoá leadLine, mainLine, subtext là lược đồ thẻ tiêu đề của khuôn ghép (JavaScript đọc); plan.json dùng first_line, second_line, subtitle.
+    return (f"  {{type: 'title', {'over: true, ' if over else ''}start: {start_expression}, end: {end_expression}, eyebrow: {json.dumps(title.get('eyebrow', ''), ensure_ascii=False)}, "
+            f"leadLine: {json.dumps(title['first_line'], ensure_ascii=False)}, mainLine: {json.dumps(title['second_line'], ensure_ascii=False)}, subtext: {json.dumps(title.get('subtitle', ''), ensure_ascii=False)}}},")
 def emit_montage():
     # đoạn ghép mở đầu: cảnh câm chạy trên nhạc intro, cảnh `voice` giữ tiếng thật; tiêu đề nằm trên dải cảnh câm (không chồng phụ đề)
-    global intro_mus
-    m0 = acc; quiet = []
-    mus = INTRO.get('nhac', 'intro-lively'); beat, phase = BEAT[mus]
-    for i, s in enumerate(INTRO['shots']):
-        sid = f'm{i + 1}'; ln = s.get('len', 1.2 if s.get('voice') else round(2 * beat, 3))
-        if not s.get('voice'):
-            if quiet and abs(quiet[-1][1] - acc) < 1e-6: quiet[-1][1] = acc + fr(ln)
-            else: quiet.append([acc, acc + fr(ln)])
-        add({'id': sid, 'clip': s['c'], 'from': s['at'], 'to': round(s['at'] + ln, 3), 'vol': 1 if s.get('voice') else 0}, 'intro')
-        if s.get('voice'):
-            subs.append(f"  [{json.dumps(sid)}, {s['at']:.2f}, {s['at'] + ln:.2f}, {json.dumps(fixtxt(s['voice']), ensure_ascii=False)}, []],")
+    global intro_music
+    montage_start = timeline_cursor; quiet_ranges = []
+    music_name = INTRO.get('music', 'intro-lively'); beat, phase = BEAT[music_name]
+    for shot_index, shot in enumerate(INTRO['shots']):
+        segment_id = f'm{shot_index + 1}'; shot_duration = shot.get('duration', 1.2 if shot.get('voice') else round(2 * beat, 3))
+        if not shot.get('voice'):
+            if quiet_ranges and abs(quiet_ranges[-1][1] - timeline_cursor) < 1e-6: quiet_ranges[-1][1] = timeline_cursor + snap_to_frame(shot_duration)
+            else: quiet_ranges.append([timeline_cursor, timeline_cursor + snap_to_frame(shot_duration)])
+        add_segment({'id': segment_id, 'clip': shot['clip'], 'from': shot['at'], 'to': round(shot['at'] + shot_duration, 3), 'volume': 1 if shot.get('voice') else 0}, 'intro')
+        if shot.get('voice'):
+            subtitle_entries.append(f"  [{json.dumps(segment_id)}, {shot['at']:.2f}, {shot['at'] + shot_duration:.2f}, {json.dumps(fix_text(shot['voice']), ensure_ascii=False)}, []],")
     # nhạc intro vào từ đầu đoạn ghép; điểm vào bài chọn sao cho một phách rơi đúng đầu dải cảnh câm đầu tiên → mọi mối cắt 2 phách khớp nhịp
-    q0 = quiet[0][0] if quiet else m0
-    off = phase + beat * math.ceil((q0 - m0 - phase) / beat) - (q0 - m0)
-    intro_mus = {'f': mus, 'from': round(off, 3), 'loud': [[round(x, 2), round(y, 2)] for x, y in quiet]}
-    if tt:
-        q = max(quiet, key=lambda r: r[1] - r[0]) if quiet else [m0, acc]   # dải cảnh câm dài nhất
-        overlays.append(f"  {{type: 'title', over: true, start: {q[0] + 0.1:.2f}, end: {min(q[1], q[0] + 3.3):.2f}, eyebrow: {json.dumps(tt.get('eyebrow', ''), ensure_ascii=False)}, "
-                        f"l1: {json.dumps(tt['l1'], ensure_ascii=False)}, l2: {json.dumps(tt['l2'], ensure_ascii=False)}, sub: {json.dumps(tt.get('sub', ''), ensure_ascii=False)}}},")
-        sfx.append(f"  {{f: '{BRAND['sting'][:-4]}', at: {q[0]:.2f}, v: {BRAND['stingVol']}}},")   # tiếng ký hiệu kênh ở tiêu đề (cả 4 loại)
-    return acc
-if INTRO and INTRO.get('kind', 1) == 1 and not any(k.get('montage') for k in plan['video-segments']):
-    hud_from = emit_montage()
-elif tt and not INTRO:
-    add({'id': 'title', 'clip': tt['clip'], 'from': tt.get('from', 0), 'to': tt.get('from', 0) + 2.8, 'vol': 0, 'grade': 'title'}, 'soi')
-    overlays.append(f"  {{type: 'title', start: segStart('title'), end: segEnd('title'), eyebrow: {json.dumps(tt.get('eyebrow', ''), ensure_ascii=False)}, "
-                    f"l1: {json.dumps(tt['l1'], ensure_ascii=False)}, l2: {json.dumps(tt['l2'], ensure_ascii=False)}, sub: {json.dumps(tt.get('sub', ''), ensure_ascii=False)}}},")
-    sfx += ["  {f: 'whoosh', at: segStart('title') - 0.25, v: 0.8},", "  {f: 'boom', at: segStart('title'), v: 0.9},",
-            "  {f: 'sting', at: segStart('title') + 0.05, v: 0.55},"]
-if not INTRO: hud_from = acc
+    first_quiet_start = quiet_ranges[0][0] if quiet_ranges else montage_start
+    music_offset = phase + beat * math.ceil((first_quiet_start - montage_start - phase) / beat) - (first_quiet_start - montage_start)
+    intro_music = {'file': music_name, 'from': round(music_offset, 3), 'loud': [[round(range_start, 2), round(range_end, 2)] for range_start, range_end in quiet_ranges]}
+    if title:
+        longest_quiet = max(quiet_ranges, key=lambda quiet_range: quiet_range[1] - quiet_range[0]) if quiet_ranges else [montage_start, timeline_cursor]   # dải cảnh câm dài nhất
+        overlays.append(title_overlay(f"{longest_quiet[0] + 0.1:.2f}", f"{min(longest_quiet[1], longest_quiet[0] + 3.3):.2f}", over=True))
+        sound_effects.append(f"  {{file: '{BRAND['sting'][:-4]}', at: {longest_quiet[0]:.2f}, volume: {BRAND['stingVolume']}}},")   # tiếng ký hiệu kênh ở tiêu đề (cả 4 loại)
+    return timeline_cursor
+if INTRO and INTRO.get('kind', 1) == 1 and not any(segment_plan.get('montage') for segment_plan in plan['segments']):
+    heads_up_display_start = emit_montage()
+elif title and not INTRO:
+    add_segment({'id': 'title', 'clip': title['clip'], 'from': title.get('from', 0), 'to': title.get('from', 0) + 2.8, 'volume': 0, 'grade': 'title'}, 'lively')
+    overlays.append(title_overlay("segmentStart('title')", "segmentEnd('title')"))
+    sound_effects += ["  {file: 'whoosh', at: segmentStart('title') - 0.25, volume: 0.8},", "  {file: 'boom', at: segmentStart('title'), volume: 0.9},",
+                      "  {file: 'sting', at: segmentStart('title') + 0.05, volume: 0.55},"]
+if not INTRO: heads_up_display_start = timeline_cursor
 
-src_total = kept_total = 0.0
-LOWER, PROPER, PAIR = set(), set(), {}                             # từ thường · tên riêng (viết hoa ở GIỮA dòng: Nhật Bản, Haruku…)
-for k in plan['video-segments']:
-    if k.get('montage'): continue
-    for _, _, t in srt(os.path.join(P, 'checks', k['c'], 'transcript.srt')):
-        ws = re.findall(r'\w+', t)
-        LOWER |= {w for w in ws if w.islower()}
-        PROPER |= {w for w in ws[1:] if w[:1].isupper()}
-        lw = [w.lower() for w in ws]
-        for i in range(len(lw) - 1): PAIR[(lw[i], lw[i + 1])] = PAIR.get((lw[i], lw[i + 1]), 0) + 1
-# cặp chữ lặp ≥ 2 lần trong lời (bí mật, đi bộ, sức khỏe, sắp xếp…) ≈ từ ghép → không ngắt dòng giữa hai chữ
-COMPOUND = {k for k, v in PAIR.items() if v >= 2 and not (k[0] in END_BAD and k[1] in CONJ)}
-for v in plan.get('fix', {}).values():                  # chữ đã sửa thủ công (phạm trù, bộ môn…) cũng là từ ghép
-    vw = [norm(w) for w in v.split()]; COMPOUND |= {(vw[i], vw[i + 1]) for i in range(len(vw) - 1)}
-warn, sheets, seen, cnt = [], [], set(), {}
-for k in plan['video-segments']:
-    if k.get('montage'):                                   # kind 2: đoạn ghép chen sau câu chào
-        hud_from = emit_montage(); continue
-    c, tone = k['c'], k.get('tone', 'soi')
-    D = dur_of(c)
-    if c not in seen: src_total += D; seen.add(c)         # một clip tách làm hai mục (kind 2) chỉ tính nguồn một lần
-    a, b = max(0.0, k.get('from', 0.3)), min(D, k.get('to', D - 0.3))
-    keep = [] if k.get('skip') else minus(a, b, k.get('drop', []))      # skip: bỏ cả clip (trùng / hỏng) — vẫn tính vào tổng nguồn
-    words = [w for w in srt(os.path.join(P, 'checks', c, 'word-timestamps.srt'))]
-    bad = [(x, y) for x, y, t in srt(os.path.join(P, 'checks', c, 'transcript.srt')) if BAD.search(t)]
-    mute = k.get('mute_sub', [])
-    words = [w for w in words if not any(x - 0.2 <= w[0] <= y + 0.2 for x, y in bad + [tuple(m) for m in mute])]
-    raw_lines = [(la, lb, t) for la, lb, t in srt(os.path.join(P, 'checks', c, 'transcript.srt'))
-                 if not BAD.search(t) and not any(la < y and lb > x for x, y in [tuple(m) for m in mute])]
+source_total = kept_total = 0.0
+LOWERCASE_WORDS, PROPER_NAMES, WORD_PAIRS = set(), set(), {}   # từ thường · tên riêng (viết hoa ở GIỮA dòng: Nhật Bản, Haruku…)
+for segment_plan in plan['segments']:
+    if segment_plan.get('montage'): continue
+    for _, _, text in read_srt(os.path.join(project_dir, 'checks', segment_plan['clip'], 'transcript.srt')):
+        line_words = re.findall(r'\w+', text)
+        LOWERCASE_WORDS |= {word for word in line_words if word.islower()}
+        PROPER_NAMES |= {word for word in line_words[1:] if word[:1].isupper()}
+        lower_words = [word.lower() for word in line_words]
+        for index in range(len(lower_words) - 1): WORD_PAIRS[(lower_words[index], lower_words[index + 1])] = WORD_PAIRS.get((lower_words[index], lower_words[index + 1]), 0) + 1
+# cặp chữ lặp từ 2 lần trở lên trong lời (bí mật, đi bộ, sức khỏe, sắp xếp…) gần như từ ghép → không ngắt dòng giữa hai chữ
+COMPOUND_WORDS = {pair for pair, count in WORD_PAIRS.items() if count >= 2 and not (pair[0] in BAD_LINE_ENDINGS and pair[1] in CONJUNCTIONS)}
+for replacement in plan.get('fix', {}).values():          # chữ đã sửa thủ công (phạm trù, bộ môn…) cũng là từ ghép
+    replacement_words = [normalize(word) for word in replacement.split()]; COMPOUND_WORDS |= {(replacement_words[index], replacement_words[index + 1]) for index in range(len(replacement_words) - 1)}
+warnings, review_sheets, seen_clips, segment_counter = [], [], set(), {}
+for segment_plan in plan['segments']:
+    if segment_plan.get('montage'):                       # kind 2: đoạn ghép chen sau câu chào
+        heads_up_display_start = emit_montage(); continue
+    clip_id, tone = segment_plan['clip'], segment_plan.get('tone', 'lively')
+    source_duration = clip_duration(clip_id)
+    if clip_id not in seen_clips: source_total += source_duration; seen_clips.add(clip_id)   # một clip tách làm hai mục (kind 2) chỉ tính nguồn một lần
+    range_start, range_end = max(0.0, segment_plan.get('from', 0.3)), min(source_duration, segment_plan.get('to', source_duration - 0.3))
+    kept_ranges = [] if segment_plan.get('skip') else subtract_ranges(range_start, range_end, segment_plan.get('drop', []))   # skip: bỏ cả clip (trùng / hỏng) — vẫn tính vào tổng nguồn
+    words = [word for word in read_srt(os.path.join(project_dir, 'checks', clip_id, 'word-timestamps.srt'))]
+    fake_ranges = [(start, end) for start, end, text in read_srt(os.path.join(project_dir, 'checks', clip_id, 'transcript.srt')) if FAKE_SPEECH.search(text)]
+    muted_ranges = [tuple(muted) for muted in segment_plan.get('mute_subtitles', [])]
+    words = [word for word in words if not any(start - 0.2 <= word[0] <= end + 0.2 for start, end in fake_ranges + muted_ranges)]
+    transcript_lines = [(line_start, line_end, text) for line_start, line_end, text in read_srt(os.path.join(project_dir, 'checks', clip_id, 'transcript.srt'))
+                        if not FAKE_SPEECH.search(text) and not any(line_start < end and line_end > start for start, end in muted_ranges)]
     # Whisper ngắt dòng giữa câu ("…bây giờ sẽ là quá / Trình hành hương…") → nối các dòng chưa có dấu kết câu thành một câu,
     # chữ đầu dòng nối hạ chữ thường nếu nó là từ thường (có xuất hiện viết thường ở đâu đó trong lời)
-    lines = []
-    for la, lb, t in raw_lines:
-        if lines and not re.search(r'[.?!…]$', lines[-1][2]) and la - lines[-1][1] < 0.6:
-            w0, rest = (t.split(' ', 1) + [''])[:2]
-            sep = ' '
-            if re.sub(r'\W', '', w0) in PROPER: pass                     # tên riêng giữa câu → giữ hoa
-            elif w0.lower() in LOWER: w0 = w0.lower()                     # từ thường bị Whisper viết hoa đầu dòng → hạ
-            elif w0[:1].isupper(): sep = '. '                             # hoa, không phải tên riêng → câu mới
-            # (vd "Chúc mừng một ngày tốt lành / Gần đây thì…" — trước 2026-11-04 bị nối thành "…tốt lành Gần đây")
-            lines[-1] = (lines[-1][0], lb, (lines[-1][2] + sep + w0 + (' ' + rest if rest else '')).strip())
-        else: lines.append((la, lb, t))
-    try: badr = [tuple(float(v) for v in l.split()[0].split('-')) + (l.split()[1],)
-                 for l in open(os.path.join(P, 'checks', c, 'speech-frame.txt'), encoding='utf-8') if l.strip()]
-    except FileNotFoundError: badr = []
-    for p0, p1 in keep:
-        for x, y, why in badr:
-            if min(p1, y) - max(p0, x) >= 0.5:
-                warn.append(f"{c} giữ {p0:.1f}–{p1:.1f} chạm đoạn hỏng {x:.1f}–{y:.1f} {why}")
-        sheets.append((c, p0, p1))
-    first = True; n = cnt.get(c, 0)
-    for p0, p1 in keep:
-        # đoạn không lời ≥ 4 s → tua (trừ khi fast=false)
-        ws = [w for w in words if p0 <= w[0] < p1]
-        slow = []
-        if k.get('fast', True):
-            gaps, last = [], p0
-            for w in ws:
-                if w[0] - last >= FAST_GAP: gaps.append((last + 0.4, w[0] - 0.4))
-                last = max(last, w[1])
-            if p1 - last >= FAST_GAP: gaps.append((last + 0.4, p1))
-            slow = [(x, y) for x, y in gaps if y - x >= FAST_GAP - 0.8]
-        cur = p0
+    sentences = []
+    for line_start, line_end, text in transcript_lines:
+        if sentences and not re.search(r'[.?!…]$', sentences[-1][2]) and line_start - sentences[-1][1] < 0.6:
+            first_word, rest = (text.split(' ', 1) + [''])[:2]
+            separator = ' '
+            if re.sub(r'\W', '', first_word) in PROPER_NAMES: pass             # tên riêng giữa câu → giữ hoa
+            elif first_word.lower() in LOWERCASE_WORDS: first_word = first_word.lower()   # từ thường bị Whisper viết hoa đầu dòng → hạ
+            elif first_word[:1].isupper(): separator = '. '                      # hoa, không phải tên riêng → câu mới
+            # (ví dụ "Chúc mừng một ngày tốt lành / Gần đây thì…" — trước 2026-11-04 bị nối thành "…tốt lành Gần đây")
+            sentences[-1] = (sentences[-1][0], line_end, (sentences[-1][2] + separator + first_word + (' ' + rest if rest else '')).strip())
+        else: sentences.append((line_start, line_end, text))
+    try: broken_frame_ranges = [tuple(float(value) for value in row.split()[0].split('-')) + (row.split()[1],)
+                                for row in open(os.path.join(project_dir, 'checks', clip_id, 'speech-frame.txt'), encoding='utf-8') if row.strip()]
+    except FileNotFoundError: broken_frame_ranges = []
+    for kept_start, kept_end in kept_ranges:
+        for broken_start, broken_end, reason in broken_frame_ranges:
+            if min(kept_end, broken_end) - max(kept_start, broken_start) >= 0.5:
+                warnings.append(f"{clip_id} giữ {kept_start:.1f}–{kept_end:.1f} chạm đoạn hỏng {broken_start:.1f}–{broken_end:.1f} {reason}")
+        review_sheets.append((clip_id, kept_start, kept_end))
+    first_piece = True; counter = segment_counter.get(clip_id, 0)
+    for kept_start, kept_end in kept_ranges:
+        # đoạn không lời từ 4 s trở lên → tua (trừ khi fast=false)
+        kept_words = [word for word in words if kept_start <= word[0] < kept_end]
+        silent_ranges = []
+        if segment_plan.get('fast', True):
+            gaps, last_word_end = [], kept_start
+            for word in kept_words:
+                if word[0] - last_word_end >= FAST_GAP: gaps.append((last_word_end + 0.4, word[0] - 0.4))
+                last_word_end = max(last_word_end, word[1])
+            if kept_end - last_word_end >= FAST_GAP: gaps.append((last_word_end + 0.4, kept_end))
+            silent_ranges = [(start, end) for start, end in gaps if end - start >= FAST_GAP - 0.8]
+        cursor = kept_start
         pieces = []
-        for x, y in slow:
-            if x - cur > 0.25: pieces.append((cur, x, False))
-            pieces.append((x, y, True)); cur = y
-        if p1 - cur > 0.25: pieces.append((cur, p1, False))
-        for x, y, fast in pieces:
-            n += 1; cnt[c] = n; sid = f'{c}_{n}'
-            seg = {'id': sid, 'clip': c, 'from': round(x, 2), 'to': round(y, 2), 'vol': round((FAST_VOL if fast else 1) * k.get('vol', 1), 3)}
-            if fast: seg['rate'] = FAST_RATE
-            if tone == 'lang' and not fast: seg['grade'] = 'lang'
-            add(seg, tone); kept_total += (y - x) / (FAST_RATE if fast else 1)
-            if first and k.get('place'):
-                pl = k['place']
-                overlays.append(f"  {{type: 'location', start: segStart('{sid}') + 0.3, end: segStart('{sid}') + 3.3, eyebrow: {json.dumps(pl.get('eyebrow', 'ĐIỂM TIẾP THEO'), ensure_ascii=False)}, "
-                                f"place: {json.dumps(pl['place'], ensure_ascii=False)}, sub: {json.dumps(pl.get('sub', ''), ensure_ascii=False)}}},")
-                if tone == 'soi': sfx.append(f"  {{f: 'whoosh', at: segStart('{sid}') + 0.1, v: 0.5}},")
-            first = False
+        for start, end in silent_ranges:
+            if start - cursor > 0.25: pieces.append((cursor, start, False))
+            pieces.append((start, end, True)); cursor = end
+        if kept_end - cursor > 0.25: pieces.append((cursor, kept_end, False))
+        for piece_start, piece_end, fast in pieces:
+            counter += 1; segment_counter[clip_id] = counter; segment_id = f'{clip_id}_{counter}'
+            segment = {'id': segment_id, 'clip': clip_id, 'from': round(piece_start, 2), 'to': round(piece_end, 2), 'volume': round((FAST_VOLUME if fast else 1) * segment_plan.get('volume', 1), 3)}
+            if fast: segment['rate'] = FAST_RATE
+            if tone == 'calm' and not fast: segment['grade'] = 'calm'
+            add_segment(segment, tone); kept_total += (piece_end - piece_start) / (FAST_RATE if fast else 1)
+            if first_piece and segment_plan.get('place'):
+                place = segment_plan['place']
+                overlays.append(f"  {{type: 'location', start: segmentStart('{segment_id}') + 0.3, end: segmentStart('{segment_id}') + 3.3, eyebrow: {json.dumps(place.get('eyebrow', 'ĐIỂM TIẾP THEO'), ensure_ascii=False)}, "
+                                f"place: {json.dumps(place['place'], ensure_ascii=False)}, subtext: {json.dumps(place.get('subtitle', ''), ensure_ascii=False)}}},")
+                if tone == 'lively': sound_effects.append(f"  {{file: 'whoosh', at: segmentStart('{segment_id}') + 0.1, volume: 0.5}},")
+            first_piece = False
             if fast: continue
-            # phụ đề: theo CÂU của transcript.srt (có dấu câu), câu dài chia thành dòng ≤ 9 chữ cân nhau, ngắt sau dấu câu / trước
+            # phụ đề: theo CÂU của transcript.srt (có dấu câu), câu dài chia thành dòng tối đa 9 chữ cân nhau, ngắt sau dấu câu / trước
             # từ nối; mốc chia theo số ký tự trong câu (mốc từng chữ Whisper không có dấu câu → ngắt lủng củng "…này bây / Giờ sẽ…")
-            for la, lb, text in lines:
-                if lb <= x or la >= y: continue
-                toks = fixtxt(text, cap=False).split()            # sửa chính tả TRƯỚC khi chia (tên riêng không bị tách đôi)
+            for sentence_start, sentence_end, text in sentences:
+                if sentence_end <= piece_start or sentence_start >= piece_end: continue
+                tokens = fix_text(text, capitalize=False).split()   # sửa chính tả TRƯỚC khi chia (tên riêng không bị tách đôi)
                 # mốc TỪNG CHỮ: khớp chữ của câu với word-timestamps.srt (difflib), chữ không khớp nội suy. Chữ rơi ngoài đoạn giữ thì bỏ —
                 # trước 2026-11-04 cả câu được giữ theo tỉ lệ ký tự nên tràn chữ của đoạn đã cắt ("…tốt lành thật ra", "David xin chào…")
-                ww = [w for w in words if la - 0.6 <= w[0] <= lb + 0.3]
-                sm = difflib.SequenceMatcher(None, [norm(t) for t in toks], [norm(w[2]) for w in ww], autojunk=False)
-                st = [None] * len(toks); en = [None] * len(toks)
-                for i0, j0, n0 in sm.get_matching_blocks():
-                    for q in range(n0): st[i0 + q], en[i0 + q] = ww[j0 + q][0], ww[j0 + q][1]
-                kn = [i for i in range(len(toks)) if st[i] is not None]
-                for i in range(len(toks)):
-                    if st[i] is None:
-                        pv = max((k for k in kn if k < i), default=None); nx = min((k for k in kn if k > i), default=None)
-                        t0 = st[pv] if pv is not None else la; t1 = st[nx] if nx is not None else lb
-                        i0 = pv if pv is not None else -1; i1 = nx if nx is not None else len(toks)
-                        st[i] = t0 + (t1 - t0) * (i - i0) / max(1, i1 - i0); en[i] = st[i] + 0.2
-                keep_i = [i for i in range(len(toks)) if x - 0.05 <= st[i] < y - 0.05]
-                if not keep_i: continue
-                toks = [toks[i] for i in keep_i]; st = [st[i] for i in keep_i]; en = [en[i] for i in keep_i]
-                nl = max(1, -(-len(toks) // 9)); size = len(toks) / nl   # nl, không dùng n (n = số đếm đoạn → trùng id)
-                def score(t, t0):
+                nearby_words = [word for word in words if sentence_start - 0.6 <= word[0] <= sentence_end + 0.3]
+                matcher = difflib.SequenceMatcher(None, [normalize(token) for token in tokens], [normalize(word[2]) for word in nearby_words], autojunk=False)
+                token_starts = [None] * len(tokens); token_ends = [None] * len(tokens)
+                for token_index, word_index, size in matcher.get_matching_blocks():
+                    for step in range(size): token_starts[token_index + step], token_ends[token_index + step] = nearby_words[word_index + step][0], nearby_words[word_index + step][1]
+                known_indexes = [index for index in range(len(tokens)) if token_starts[index] is not None]
+                for index in range(len(tokens)):
+                    if token_starts[index] is None:
+                        previous_known = max((known for known in known_indexes if known < index), default=None); next_known = min((known for known in known_indexes if known > index), default=None)
+                        time_before = token_starts[previous_known] if previous_known is not None else sentence_start; time_after = token_starts[next_known] if next_known is not None else sentence_end
+                        index_before = previous_known if previous_known is not None else -1; index_after = next_known if next_known is not None else len(tokens)
+                        token_starts[index] = time_before + (time_after - time_before) * (index - index_before) / max(1, index_after - index_before); token_ends[index] = token_starts[index] + 0.2
+                kept_indexes = [index for index in range(len(tokens)) if piece_start - 0.05 <= token_starts[index] < piece_end - 0.05]
+                if not kept_indexes: continue
+                tokens = [tokens[index] for index in kept_indexes]; token_starts = [token_starts[index] for index in kept_indexes]; token_ends = [token_ends[index] for index in kept_indexes]
+                line_count = max(1, -(-len(tokens) // 9)); line_size = len(tokens) / line_count   # line_count tách khỏi counter (số đếm đoạn → trùng id)
+                def break_score(position, target):
                     # chỗ ngắt: khoảng ngừng giọng nói > sau dấu câu > trước từ nối; dòng KHÔNG kết bằng từ đệm/nối ("nhưng | mà",
                     # "rất | là", "trong | đó"); cấm tách tên riêng
-                    sc = -abs(t - t0) * 0.6 + min(2.5, max(0.0, st[t] - en[t - 1]) * 6)
-                    if re.search(r'[,.?!…]$', toks[t - 1]): sc += 3
-                    if norm(toks[t]) in CONJ: sc += 1.5
-                    if norm(toks[t - 1]) in END_BAD: sc -= 3
-                    if (norm(toks[t - 1]), norm(toks[t])) in COMPOUND: sc -= 4
-                    if toks[t - 1][:1].isupper() and toks[t][:1].isupper(): sc -= 6
-                    return sc
-                cuts = []
-                for q in range(1, nl):
-                    t0 = round(q * size)
-                    cand = [t for t in range(t0 - 4, t0 + 5) if 2 <= t <= len(toks) - 2 and (not cuts or t > cuts[-1] + 1)]
-                    cuts.append(max(cand, key=lambda t: score(t, t0)) if cand else t0)
-                bounds = [0] + cuts + [len(toks)]
-                for q in range(len(bounds) - 1):
-                    part = toks[bounds[q]:bounds[q + 1]]
-                    if not part: continue
-                    t_a = st[bounds[q]]
-                    t_b = st[bounds[q + 1]] if bounds[q + 1] < len(toks) else min(y, max(lb, en[-1]))
-                    t_a, t_b = max(x, t_a), min(y, t_b)
-                    if t_b - t_a < 0.3: continue
-                    txt = fixtxt(' '.join(part).strip(' ,'), cap=(q == 0 or re.search(r'[.?!…]$', toks[bounds[q] - 1] if bounds[q] else '')))
-                    if DROP and DROP.search(txt): continue        # câu nghe không rõ → bỏ phụ đề, không đoán (plan.drop_sub)
-                    subs.append(f"  [{json.dumps(sid)}, {t_a:.2f}, {t_b:.2f}, {json.dumps(txt, ensure_ascii=False)}, []],")
-    report.append(f"| {c} | {D:.1f} | {'BỎ CẢ CLIP' if k.get('skip') else f'{a:.1f}–{b:.1f}'} | {', '.join(f'{x:.0f}–{y:.0f}' for x, y in k.get('drop', [])) or '—'} | {tone} | {k.get('note', '')} |")
+                    score = -abs(position - target) * 0.6 + min(2.5, max(0.0, token_starts[position] - token_ends[position - 1]) * 6)
+                    if re.search(r'[,.?!…]$', tokens[position - 1]): score += 3
+                    if normalize(tokens[position]) in CONJUNCTIONS: score += 1.5
+                    if normalize(tokens[position - 1]) in BAD_LINE_ENDINGS: score -= 3
+                    if (normalize(tokens[position - 1]), normalize(tokens[position])) in COMPOUND_WORDS: score -= 4
+                    if tokens[position - 1][:1].isupper() and tokens[position][:1].isupper(): score -= 6
+                    return score
+                line_breaks = []
+                for line_number in range(1, line_count):
+                    target = round(line_number * line_size)
+                    candidates = [position for position in range(target - 4, target + 5) if 2 <= position <= len(tokens) - 2 and (not line_breaks or position > line_breaks[-1] + 1)]
+                    line_breaks.append(max(candidates, key=lambda position: break_score(position, target)) if candidates else target)
+                bounds = [0] + line_breaks + [len(tokens)]
+                for line_number in range(len(bounds) - 1):
+                    line_tokens = tokens[bounds[line_number]:bounds[line_number + 1]]
+                    if not line_tokens: continue
+                    line_start = token_starts[bounds[line_number]]
+                    line_end = token_starts[bounds[line_number + 1]] if bounds[line_number + 1] < len(tokens) else min(piece_end, max(sentence_end, token_ends[-1]))
+                    line_start, line_end = max(piece_start, line_start), min(piece_end, line_end)
+                    if line_end - line_start < 0.3: continue
+                    line_text = fix_text(' '.join(line_tokens).strip(' ,'), capitalize=(line_number == 0 or re.search(r'[.?!…]$', tokens[bounds[line_number] - 1] if bounds[line_number] else '')))
+                    if DROPPED_SUBTITLES and DROPPED_SUBTITLES.search(line_text): continue   # câu nghe không rõ → bỏ phụ đề, không đoán (plan.drop_subtitles)
+                    subtitle_entries.append(f"  [{json.dumps(segment_id)}, {line_start:.2f}, {line_end:.2f}, {json.dumps(line_text, ensure_ascii=False)}, []],")
+    report.append(f"| {clip_id} | {source_duration:.1f} | {'BỎ CẢ CLIP' if segment_plan.get('skip') else f'{range_start:.1f}–{range_end:.1f}'} | {', '.join(f'{start:.0f}–{end:.0f}' for start, end in segment_plan.get('drop', [])) or '—'} | {tone} | {segment_plan.get('note', '')} |")
 
-# ===== HIỆU ỨNG theo lời (plan.fx) — mốc giây trong clip gốc → đoạn chứa mốc đó (bỏ đoạn tua) =====
-def seg_at(c, t):
-    for sg in raw:
-        if sg['clip'] == c and not sg['id'].startswith('m') and sg['from'] - 0.01 <= t < sg['to'] and sg.get('rate', 1) == 1: return sg
-    warn.append(f"fx: {c} {t:.1f} không nằm trong đoạn giữ (hoặc nằm trong đoạn tua) → bỏ"); return None
-for fx in plan.get('fx', []):
-    ty, c = fx['type'], fx['c']
-    if ty == 'zoom' and False:   # không zoom vào / ra (13/11/2026 — David: không thẩm mỹ)
-        sg = seg_at(c, fx['at'])
-        if sg: sg.setdefault('zoom', []).append({'at': fx['at'], 's': fx.get('s', 1.12), 'x': fx.get('x', 0.5), 'y': fx.get('y', 0.32), 'len': fx.get('len', 0.5), 'hold': fx.get('hold', 2.5)})
+# ===== HIỆU ỨNG theo lời (plan.effects) — mốc giây trong clip gốc → đoạn chứa mốc đó (bỏ đoạn tua) =====
+def segment_at(clip_id, source_seconds):
+    for segment in raw_segments:
+        if segment['clip'] == clip_id and not segment['id'].startswith('m') and segment['from'] - 0.01 <= source_seconds < segment['to'] and segment.get('rate', 1) == 1: return segment
+    warnings.append(f"hiệu ứng: {clip_id} {source_seconds:.1f} không nằm trong đoạn giữ (hoặc nằm trong đoạn tua) → bỏ"); return None
+for effect in plan.get('effects', []):
+    effect_type, clip_id = effect['type'], effect['clip']
+    if effect_type == 'zoom':   # không zoom vào / ra (13/11/2026 — David: không thẩm mỹ)
         continue
-    t0 = fx['at'] if ty != 'chips' else fx['items'][0][1] - 0.3
-    sg = seg_at(c, t0)
-    if not sg: continue
-    st = f"T('{sg['id']}', {t0:.2f})"; en = f"{st} + {fx.get('len', 2.4)}"
-    if ty == 'pow':
-        overlays.append(f"  {{type: 'pow', start: {st}, end: {en}, text: {json.dumps(fx['text'], ensure_ascii=False)}}},")
-        sfx.append(f"  {{f: 'pop', at: {st}, v: 0.5}},")
-    elif ty == 'chips':
-        its = ', '.join(f"[{json.dumps(t, ensure_ascii=False)}, T('{sg['id']}', {a:.2f})]" for t, a in fx['items'])
-        overlays.append(f"  {{type: 'chips', start: {st}, end: {st} + {fx.get('len', 4)}, items: [{its}]}},")
-        sfx += [f"  {{f: 'ding{min(4, i + 1)}', at: T('{sg['id']}', {a:.2f}), v: 0.4}}," for i, (t, a) in enumerate(fx['items'])]
-    elif ty == 'scene':                                    # cảnh minh hoạ vẽ: icons [[tên, giây clip]] + câu nguyên văn
-        ics = ', '.join(f"[{json.dumps(nm)}, T('{sg['id']}', {a:.2f})]" for nm, a in fx['icons'])
-        overlays.append(f"  {{type: 'scene', start: {st}, end: {en}, icons: [{ics}], quote: {json.dumps(fx['quote'], ensure_ascii=False)}, flow: {json.dumps(fx.get('flow', True))}}},")
-        sfx.append(f"  {{f: 'whoosh', at: {st}, v: 0.45}},")
-    elif ty == 'illus':                                    # CẢNH MINH HOẠ 2 TRẠNG THÁI (khối 07): items [[icon, giây clip, nhãn?, good?]] + label ≤ 3 chữ
-        its = ', '.join('{' + f"icon: {json.dumps(it[0])}, at: T('{sg['id']}', {it[1]:.2f})" + (f", label: {json.dumps(it[2], ensure_ascii=False)}" if len(it) > 2 and it[2] else '')
-                        + (f", good: {json.dumps(it[3])}" if len(it) > 3 else '') + '}' for it in fx['items'])
-        nm = fx.get('num'); num = (f", num: {{to: {nm['to']}, from: {nm.get('from', 0)}, at: T('{sg['id']}', {nm['at']:.2f}), unit: {json.dumps(nm.get('unit', ''), ensure_ascii=False)}}}" if nm else '')
-        overlays.append(f"  {{type: 'illus', start: {st}, end: {en}, mode: {json.dumps(fx.get('mode', 'single'))}, items: [{its}], label: {json.dumps(fx.get('label', ''), ensure_ascii=False)}{num}}},")
-        sfx.append(f"  {{f: 'whoosh', at: {st}, v: 0.4}},")
-    elif ty == 'diagram':                                  # SƠ ĐỒ NÓI THAY LỜI (khối 07, 2026-11-05): items [{at: giây clip, value?, label, sub?, upto?, photo?, credit?, icon?}]
-        def _it(it):
-            kv = [f"at: T('{sg['id']}', {it['at']:.2f})"] + [f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in it.items() if k != 'at']
-            return '{' + ', '.join(kv) + '}'
-        its = ', '.join(_it(it) for it in fx['items'])
-        overlays.append(f"  {{type: 'diagram', start: {st}, end: {en}, mode: {json.dumps(fx.get('mode', 'tang'))}, items: [{its}], label: {json.dumps(fx.get('label', ''), ensure_ascii=False)}, total: {int(fx.get('total', 0))}}},")
-        sfx.append(f"  {{f: 'whoosh', at: {st}, v: 0.4}},")
-    elif ty == 'action':
-        overlays.append(f"  {{type: 'action', start: {st}, end: {en}, quote: {json.dumps(fx['quote'], ensure_ascii=False)}, doneAt: T('{sg['id']}', {fx.get('done', fx['at'] + 2):.2f})}},")
-        sfx.append(f"  {{f: 'whoosh', at: {st}, v: 0.5}},")
+    anchor_seconds = effect['at'] if effect_type != 'chips' else effect['items'][0][1] - 0.3
+    segment = segment_at(clip_id, anchor_seconds)
+    if not segment: continue
+    start_expression = f"timelineTime('{segment['id']}', {anchor_seconds:.2f})"; end_expression = f"{start_expression} + {effect.get('duration', 2.4)}"
+    if effect_type == 'pow':
+        overlays.append(f"  {{type: 'pow', start: {start_expression}, end: {end_expression}, text: {json.dumps(effect['text'], ensure_ascii=False)}}},")
+        sound_effects.append(f"  {{file: 'pop', at: {start_expression}, volume: 0.5}},")
+    elif effect_type == 'chips':
+        items = ', '.join(f"[{json.dumps(text, ensure_ascii=False)}, timelineTime('{segment['id']}', {at:.2f})]" for text, at in effect['items'])
+        overlays.append(f"  {{type: 'chips', start: {start_expression}, end: {start_expression} + {effect.get('duration', 4)}, items: [{items}]}},")
+        sound_effects += [f"  {{file: 'ding{min(4, index + 1)}', at: timelineTime('{segment['id']}', {at:.2f}), volume: 0.4}}," for index, (text, at) in enumerate(effect['items'])]
+    elif effect_type == 'scene':                          # cảnh minh hoạ vẽ: icons [[tên, giây clip]] + câu nguyên văn
+        icons = ', '.join(f"[{json.dumps(icon_name)}, timelineTime('{segment['id']}', {at:.2f})]" for icon_name, at in effect['icons'])
+        overlays.append(f"  {{type: 'scene', start: {start_expression}, end: {end_expression}, icons: [{icons}], quote: {json.dumps(effect['quote'], ensure_ascii=False)}, flow: {json.dumps(effect.get('flow', True))}}},")
+        sound_effects.append(f"  {{file: 'whoosh', at: {start_expression}, volume: 0.45}},")
+    elif effect_type == 'illustration':                          # CẢNH MINH HOẠ 2 TRẠNG THÁI (khối 07): items [[icon, giây clip, nhãn?, good?]] + label tối đa 3 chữ
+        items = ', '.join('{' + f"icon: {json.dumps(item[0])}, at: timelineTime('{segment['id']}', {item[1]:.2f})" + (f", label: {json.dumps(item[2], ensure_ascii=False)}" if len(item) > 2 and item[2] else '')
+                          + (f", good: {json.dumps(item[3])}" if len(item) > 3 else '') + '}' for item in effect['items'])
+        number = effect.get('number'); number_text = (f", counter: {{to: {number['to']}, from: {number.get('from', 0)}, at: timelineTime('{segment['id']}', {number['at']:.2f}), unit: {json.dumps(number.get('unit', ''), ensure_ascii=False)}}}" if number else '')
+        overlays.append(f"  {{type: 'illustration', start: {start_expression}, end: {end_expression}, mode: {json.dumps(effect.get('mode', 'single'))}, items: [{items}], label: {json.dumps(effect.get('label', ''), ensure_ascii=False)}{number_text}}},")
+        sound_effects.append(f"  {{file: 'whoosh', at: {start_expression}, volume: 0.4}},")
+    elif effect_type == 'diagram':                        # SƠ ĐỒ NÓI THAY LỜI (khối 07, 2026-11-05): items [{at: giây clip, value?, label, subtext?, fillTo?, photo?, credit?, icon?}]
+        def diagram_item(item):
+            pairs = [f"at: timelineTime('{segment['id']}', {item['at']:.2f})"] + [f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in item.items() if key != 'at']
+            return '{' + ', '.join(pairs) + '}'
+        items = ', '.join(diagram_item(item) for item in effect['items'])
+        overlays.append(f"  {{type: 'diagram', start: {start_expression}, end: {end_expression}, mode: {json.dumps(effect.get('mode', 'layers'))}, items: [{items}], label: {json.dumps(effect.get('label', ''), ensure_ascii=False)}, total: {int(effect.get('total', 0))}}},")
+        sound_effects.append(f"  {{file: 'whoosh', at: {start_expression}, volume: 0.4}},")
+    elif effect_type == 'action':
+        overlays.append(f"  {{type: 'action', start: {start_expression}, end: {end_expression}, quote: {json.dumps(effect['quote'], ensure_ascii=False)}, doneAt: timelineTime('{segment['id']}', {effect.get('done', effect['at'] + 2):.2f})}},")
+        sound_effects.append(f"  {{file: 'whoosh', at: {start_expression}, volume: 0.5}},")
 
 # gộp tông → nhạc
-tr = []
-for a, b, k in tones:
-    if tr and tr[-1][2] == k: tr[-1][1] = b
-    else: tr.append([a, b, k])
-cta = plan.get('cta', {'text': '', 'kind': 'comment'})
+tone_ranges = []
+for range_start, range_end, tone in tones:
+    if tone_ranges and tone_ranges[-1][2] == tone: tone_ranges[-1][1] = range_end
+    else: tone_ranges.append([range_start, range_end, tone])
+call_to_action = plan.get('call_to_action', {'text': '', 'kind': 'comment'})
 # MỨC NHẠC KHI CÓ LỜI theo độ to GIỌNG thật của video (người dùng chỉ ra 2026-11-04: vlog Haruku giọng −32 LUFS, mức cố định
-# duck 0,08 → nhạc chỉ dưới giọng ~5 dB, lấn lời). Bài đã cân gain về ~−15,5 LUFS → duck = nhạc thấp hơn giọng SPEECH_GAP LU.
+# duck 0,08 → nhạc chỉ dưới giọng khoảng 5 dB, lấn lời). Bài đã cân gain về khoảng −15,5 LUFS → duck = nhạc thấp hơn giọng SPEECH_GAP LU.
 SPEECH_GAP = BRAND['musicGapVlogLU']
-def lufs(c):
-    out = subprocess.run(['ffmpeg', '-nostats', '-i', os.path.join(P, 'motion/public/video-segments', c + '.mp4'), '-af', 'ebur128', '-f', 'null', '-'],
+def integrated_loudness(clip_id):
+    log = subprocess.run(['ffmpeg', '-nostats', '-i', os.path.join(project_dir, 'motion/public/video-segments', clip_id + '.mp4'), '-af', 'ebur128', '-f', 'null', '-'],
                          capture_output=True, text=True).stderr
-    m = re.findall(r'I:\s+(-?[\d.]+) LUFS', out)
-    return float(m[-1]) if m else -23.0
-used = [(k['c'], k.get('to', dur_of(k['c'])) - k.get('from', 0)) for k in plan['video-segments'] if k.get('c') and not k.get('skip')]
-speech = 10 * math.log10(sum(d * 10 ** (lufs(c) / 10) for c, d in used) / max(1e-6, sum(d for _, d in used)))
-duck = round(min(0.08, 10 ** ((speech - SPEECH_GAP + 15.5) / 20)), 3)
-base = round(min(0.2, duck * 1.6), 3)                     # chỗ ngừng nói: nhạc nhích lên nhẹ (×2,5 nghe dập dình)
+    values = re.findall(r'I:\s+(-?[\d.]+) LUFS', log)
+    return float(values[-1]) if values else -23.0
+used_clips = [(segment_plan['clip'], segment_plan.get('to', clip_duration(segment_plan['clip'])) - segment_plan.get('from', 0)) for segment_plan in plan['segments'] if segment_plan.get('clip') and not segment_plan.get('skip')]
+speech_loudness = 10 * math.log10(sum(duration * 10 ** (integrated_loudness(clip_id) / 10) for clip_id, duration in used_clips) / max(1e-6, sum(duration for _, duration in used_clips)))
+duck = round(min(0.08, 10 ** ((speech_loudness - SPEECH_GAP + 15.5) / 20)), 3)
+base = round(min(0.2, duck * 1.6), 3)                     # chỗ ngừng nói: nhạc nhích lên nhẹ (nhân 2,5 nghe dập dình)
 tracks = []
-for x, y, k in tr:
-    f = intro_mus['f'] if k == 'intro' else MUS['lang'] if k == 'lang' else MUS['soi']
-    tracks.append({'f': f, 'a': round(x, 2), 'b': round(y, 2), 'gain': GAIN[f], **({'from': intro_mus['from']} if k == 'intro' else {})})
-last = next((s_ for s_ in reversed(raw) if not s_['id'].startswith('m')), raw[-1])
-endcard = {'title': plan.get('show', {}).get('name', ''), 'speaker': BRAND['name'], 'clip': last['clip'], 'at': round(max(last['from'], last['to'] - 1.0), 2),
-           'len': BRAND['endcardLen'] + (plan.get('ytEnd') or 0), 'play': False, 'yt': plan.get('ytEnd') or 0, 'schedule': plan.get('schedule', '')}   # ytEnd: màn kết YouTube 15–20 s
-st_dst = os.path.join(P, 'motion/public/sound-effects', BRAND['sting'])
-if not os.path.exists(st_dst): shutil.copy(os.path.join(SFXDIR, BRAND['sting']), st_dst)
-for f in {t['f'] for t in tracks}:                       # chép bài cần dùng vào dự án (nhạc cố định của kênh)
-    dst = os.path.join(P, 'motion/public/sound-effects', f + '.mp3')
-    if not os.path.exists(dst): shutil.copy(os.path.join(MUSDIR, f + '.mp3'), dst)
-tpl = open(os.path.join(P, 'motion/src/cut-list.js'), encoding='utf-8').read()
-head = tpl[:tpl.index('const RAW = [')]
-# Khung theo video gốc (David 26/11/2026): đa số thời lượng clip nguồn quyết định; plan.json "khung": "doc"|"ngang" chỉ khi David yêu cầu
-def _co(c):
-    return [int(x) for x in subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
-        '-of', 'csv=p=0', os.path.join(P, 'motion/public/video-segments', c + '.mp4')], text=True).split()[0].split(',')[:2]]
-_ngang = sum(d_ for c_, d_ in used if _co(c_)[0] >= _co(c_)[1]) >= sum(d_ for c_, d_ in used) / 2
-if plan.get('khung') in ('doc', 'ngang'): _ngang = plan['khung'] == 'ngang'
-_W, _H = (1920, 1080) if _ngang else (1080, 1920)
-import re as _re
-head = _re.sub(r'export const W = \d+;', f'export const W = {_W};', head)
-head = _re.sub(r'export const H = \d+;', f'export const H = {_H};', head)
-mid = tpl[tpl.index('let acc = 0;'):tpl.index('// ===== Phụ đề')]
-rawjs = ',\n'.join('  ' + json.dumps({k: v for k, v in s.items() if not k.startswith('_')}, ensure_ascii=False) for s in raw)
+for range_start, range_end, tone in tone_ranges:
+    music_file = intro_music['file'] if tone == 'intro' else MUSIC_BY_TONE['calm'] if tone == 'calm' else MUSIC_BY_TONE['lively']
+    tracks.append({'file': music_file, 'start': round(range_start, 2), 'end': round(range_end, 2), 'gain': GAIN[music_file], **({'from': intro_music['from']} if tone == 'intro' else {})})
+last_segment = next((segment for segment in reversed(raw_segments) if not segment['id'].startswith('m')), raw_segments[-1])
+end_card = {'title': plan.get('show', {}).get('name', ''), 'speaker': BRAND['name'], 'clip': last_segment['clip'], 'at': round(max(last_segment['from'], last_segment['to'] - 1.0), 2),
+           'durationSeconds': BRAND['endCardDuration'] + (plan.get('youtube_end_seconds') or 0), 'play': False, 'youtubeEndSeconds': plan.get('youtube_end_seconds') or 0, 'schedule': plan.get('schedule', '')}   # youtube_end_seconds: màn kết YouTube 15–20 s
+sting_destination = os.path.join(project_dir, 'motion/public/sound-effects', BRAND['sting'])
+if not os.path.exists(sting_destination): shutil.copy(os.path.join(SOUND_EFFECTS_DIR, BRAND['sting']), sting_destination)
+for music_file in {track['file'] for track in tracks}:       # chép bài cần dùng vào dự án (nhạc cố định của kênh)
+    destination = os.path.join(project_dir, 'motion/public/sound-effects', music_file + '.mp3')
+    if not os.path.exists(destination): shutil.copy(os.path.join(MUSIC_DIR, music_file + '.mp3'), destination)
+template = open(os.path.join(project_dir, 'motion/src/cut-list.js'), encoding='utf-8').read()
+head = template[:template.index('const RAW = [')]
+# Khung theo video gốc (David 26/11/2026): đa số thời lượng clip nguồn quyết định; plan.json "frame": "vertical"|"horizontal" chỉ khi David yêu cầu
+def clip_size(clip_id):
+    return [int(value) for value in subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+        '-of', 'csv=p=0', os.path.join(project_dir, 'motion/public/video-segments', clip_id + '.mp4')], text=True).split()[0].split(',')[:2]]
+is_horizontal = sum(duration for clip_id, duration in used_clips if clip_size(clip_id)[0] >= clip_size(clip_id)[1]) >= sum(duration for _, duration in used_clips) / 2
+if plan.get('frame') in ('vertical', 'horizontal'): is_horizontal = plan['frame'] == 'horizontal'
+output_width, output_height = (1920, 1080) if is_horizontal else (1080, 1920)
+head = re.sub(r'export const WIDTH = \d+;', f'export const WIDTH = {output_width};', head)
+head = re.sub(r'export const HEIGHT = \d+;', f'export const HEIGHT = {output_height};', head)
+middle = template[template.index('let accumulatedSeconds = 0;'):template.index('// ===== Phụ đề')]
+raw_source = ',\n'.join('  ' + json.dumps({key: value for key, value in segment.items() if not key.startswith('_')}, ensure_ascii=False) for segment in raw_segments)
 show = plan.get('show', {})
-src = f"""{head}// Viết bởi edit-video-by-style/scripts/vlog-cut-list.py từ plan.json — sửa plan.json rồi chạy lại (không sửa thủ công file này).
+output_source = f"""{head}// Viết bởi edit-video-by-style/archive/vlog-cut-list.py từ plan.json — sửa plan.json rồi chạy lại (không sửa thủ công file này).
 const RAW = [
-{rawjs}
+{raw_source}
 ];
 
-{mid}// ===== Phụ đề (word-timestamps.srt, đã sửa chính tả theo plan.fix) =====
-const SUB = [
-{chr(10).join(subs)}
+{middle}// ===== Phụ đề (word-timestamps.srt, đã sửa chính tả theo plan.fix) =====
+const RAW_SUBTITLES = [
+{chr(10).join(subtitle_entries)}
 ];
-export const SUBS = SUB.map(([id, a, b, text, hl]) => ({{start: T(id, a), end: T(id, b), text, hl}}));
+export const SUBTITLES = RAW_SUBTITLES.map(([id, fromSeconds, toSeconds, text, highlights]) => ({{start: timelineTime(id, fromSeconds), end: timelineTime(id, toSeconds), text, highlights}}));
 
 export const OVERLAYS = [
-  {{type: 'hud', start: {hud_from:.2f}, end: TOTAL - 4, name: {json.dumps(show.get('name', ''), ensure_ascii=False)}, tag: {json.dumps(show.get('tag', ''), ensure_ascii=False)}}},
+  {{type: 'headsUpDisplay', start: {heads_up_display_start:.2f}, end: TOTAL - 4, name: {json.dumps(show.get('name', ''), ensure_ascii=False)}, tag: {json.dumps(show.get('tag', ''), ensure_ascii=False)}}},
 {chr(10).join(overlays)}
 ];
 
-export const SFX = [
-{chr(10).join(sfx)}
+export const SOUND_EFFECTS = [
+{chr(10).join(sound_effects)}
 ];
 
-export const TONE = {json.dumps([[round(a, 2), round(b, 2), k] for a, b, k in tr])};
-// giọng ≈ {speech:.1f} LUFS → nhạc dưới giọng ~{SPEECH_GAP} LU
-export const MUSIC = {{base: {base}, duck: {duck}, loud: 0.3, loudRanges: {json.dumps(intro_mus['loud'] if intro_mus else [])},
+export const TONE = {json.dumps([[round(range_start, 2), round(range_end, 2), tone] for range_start, range_end, tone in tone_ranges])};
+// giọng khoảng {speech_loudness:.1f} LUFS → nhạc dưới giọng khoảng {SPEECH_GAP} LU
+export const MUSIC = {{base: {base}, duck: {duck}, loud: 0.3, loudRanges: {json.dumps(intro_music['loud'] if intro_music else [])},
   tracks: {json.dumps(tracks)}}};
 
-export const CTA = {json.dumps(cta, ensure_ascii=False)};
-export const HL = null;
+export const CALL_TO_ACTION = {json.dumps(call_to_action, ensure_ascii=False)};
+export const HIGHLIGHTS = null;
 
-// Thẻ cuối nhận diện (cả 4 loại video): chủ đề + tên kênh, sau màn chốt CTA
-export const ENDCARD = {json.dumps(endcard, ensure_ascii=False)};
+// Thẻ cuối nhận diện (cả 4 loại video): chủ đề + tên kênh, sau màn chốt CALL_TO_ACTION
+export const END_CARD = {json.dumps(end_card, ensure_ascii=False)};
 """
-open(os.path.join(P, 'motion/src/cut-list.js'), 'w', encoding='utf-8').write(src)
-md = [f"# Cắt vlog — nguồn {src_total / 60:.1f} phút → video {acc / 60:.1f} phút ({acc / src_total:.0%})", "",
-      "| Clip | Dài (s) | Giữ | Bỏ | Tông | Ghi chú |", "|---|---|---|---|---|---|"] + report
-if warn: md += ["", "## ⚠ Đoạn giữ chạm hình hỏng (speech-frame.py) — bỏ, hoặc xem tờ soát và ghi lý do giữ vào note", ""] + [f"- {w}" for w in warn]
-open(os.path.join(P, 'checks', 'cat-vlog.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
-SD = os.path.join(P, 'checks', 'segments'); os.makedirs(SD, exist_ok=True)
-for f in os.listdir(SD): os.remove(os.path.join(SD, f))
-for i, (c, p0, p1) in enumerate(sheets):
-    n = max(1, int(p1 - p0))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{p0:.2f}', '-to', f'{p1:.2f}', '-i', os.path.join(P, 'motion/public/video-segments', c + '.mp4'),
-                    '-vf', f'fps=1,scale=120:-2,tile=10x{(n + 9) // 10}', '-frames:v', '1', os.path.join(SD, f'{i:03d}_{c}_{p0:.0f}-{p1:.0f}.jpg')])
-for w in warn: print('⚠', w)
+open(os.path.join(project_dir, 'motion/src/cut-list.js'), 'w', encoding='utf-8').write(output_source)
+report_lines = [f"# Cắt vlog — nguồn {source_total / 60:.1f} phút → video {timeline_cursor / 60:.1f} phút ({timeline_cursor / source_total:.0%})", "",
+                "| Clip | Dài (s) | Giữ | Bỏ | Tông | Ghi chú |", "|---|---|---|---|---|---|"] + report
+if warnings: report_lines += ["", "## ⚠ Đoạn giữ chạm hình hỏng (speech-frame.py) — bỏ, hoặc xem tờ soát và ghi lý do giữ vào note", ""] + [f"- {warning}" for warning in warnings]
+open(os.path.join(project_dir, 'checks', 'vlog-cuts.md'), 'w', encoding='utf-8').write('\n'.join(report_lines) + '\n')
+review_dir = os.path.join(project_dir, 'checks', 'segments'); os.makedirs(review_dir, exist_ok=True)
+for file_name in os.listdir(review_dir): os.remove(os.path.join(review_dir, file_name))
+for sheet_index, (clip_id, kept_start, kept_end) in enumerate(review_sheets):
+    frame_count = max(1, int(kept_end - kept_start))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{kept_start:.2f}', '-to', f'{kept_end:.2f}', '-i', os.path.join(project_dir, 'motion/public/video-segments', clip_id + '.mp4'),
+                    '-vf', f'fps=1,scale=120:-2,tile=10x{(frame_count + 9) // 10}', '-frames:v', '1', os.path.join(review_dir, f'{sheet_index:03d}_{clip_id}_{kept_start:.0f}-{kept_end:.0f}.jpg')])
+for warning in warnings: print('⚠', warning)
 # MỐC CHỤP SOÁT: cuối mỗi lớp chữ (lúc mọi mục đã hiện — danh sách dài nhất ở cuối, 2026-11-04 chụp đầu chips nên sót lỗi đè)
-_t = subprocess.run(['node', '-e', "import('./src/cut-list.js').then(m=>console.log(m.OVERLAYS.filter(o=>o.type!=='hud').map(o=>(o.end-0.25).toFixed(2)).join(' ')))"],
-                    cwd=os.path.join(P, 'motion'), capture_output=True, text=True).stdout.strip()
-if _t: print(f"chụp soát (BẮT BUỘC trước render, xem hết): cd {P}/motion && node stills.mjs {_t}")
-print(f"nhạc: giọng {speech:.1f} LUFS → duck {duck} · base {base}")
-print(f"cut-list.js: {len(raw)} đoạn ({sum(1 for s in raw if s.get('rate', 1) > 1)} đoạn tua), {len(subs)} dòng phụ đề · nguồn {src_total:.0f} s → {acc:.0f} s ({acc / src_total:.0%}) · tông {len(tr)} khoảng")
+still_times = subprocess.run(['node', '-e', "import('./src/cut-list.js').then(m=>console.log(m.OVERLAYS.filter(o=>o.type!=='headsUpDisplay').map(o=>(o.end-0.25).toFixed(2)).join(' ')))"],
+                             cwd=os.path.join(project_dir, 'motion'), capture_output=True, text=True).stdout.strip()
+if still_times: print(f"chụp soát (BẮT BUỘC trước render, xem hết): cd {project_dir}/motion && node stills.mjs {still_times}")
+print(f"nhạc: giọng {speech_loudness:.1f} LUFS → duck {duck} · base {base}")
+print(f"cut-list.js: {len(raw_segments)} đoạn ({sum(1 for segment in raw_segments if segment.get('rate', 1) > 1)} đoạn tua), {len(subtitle_entries)} dòng phụ đề · nguồn {source_total:.0f} s → {timeline_cursor:.0f} s ({timeline_cursor / source_total:.0%}) · tông {len(tone_ranges)} khoảng")

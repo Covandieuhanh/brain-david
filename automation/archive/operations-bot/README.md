@@ -25,7 +25,7 @@ Vì sao tách theo **cách dùng**, không theo ba hướng nghề: ba hướng 
 ## Đường tin đi
 
 - `notebook-bot/report.sh` mặc định gửi qua bot Điều hành; `--notebook` gửi qua Sổ nhớ (nhắc giờ ⏰ của máy canh, tin 📬 của `message-digest`). `--nut '<json>'` kèm nút bấm. Chưa có token Điều hành, hoặc bot Điều hành chưa nhắn được (David chưa bấm Start, lỗi 400/401/403/404), thì tin đi qua Sổ nhớ, không nút. Tin duyệt không vào hàng chờ gửi lại (hết hạn thì gửi muộn chỉ gây nhầm).
-- `notebook-bot/remote-approval.py` (hook xin phép) gửi 🔐 ❓ kèm nút, chờ file `.status/approvals/<mã>.tra`; bot ghi file đó khi David bấm hay trả lời.
+- `notebook-bot/archive/remote-approval.py` (hook xin phép) gửi 🔐 ❓ kèm nút, chờ file `.status/approvals/<mã>.answer`; bot ghi file đó khi David bấm hay trả lời.
 - Máy canh (`notebook-bot/bot-watchdog.sh`) xem nhịp `.status/operations-bot-heartbeat`: quá 10 phút thì khởi động lại bot, vẫn hỏng thì báo David qua Sổ nhớ (3 giờ một lần).
 
 ## Cài

@@ -17,8 +17,21 @@ from datetime import datetime, timezone, timedelta
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 HOME = os.path.expanduser("~")
-VN = timezone(timedelta(hours=7))
+VIETNAM_TIMEZONE = timezone(timedelta(hours=7))
 AI_NAME = {"claude-code": "Claude", "codex": "Codex"}
+# Khoá dữ liệu đọc từ kho nhật ký (automation/work-log/record.py) và sổ phiếu việc đạt (automation/work-ticket/work-ticket.py).
+# Mỗi khoá có tên tiếng Anh mới và tên cũ: đọc tên mới trước, tên cũ cho bản ghi viết trước khi đổi tên.
+KEY_NAMES = {
+    "session": ("session", "phien"),  # keep-old-name: khoá cũ của bản ghi đã có
+    "recorded_at": ("recorded_at", "luc_ghi"),  # keep-old-name
+    "source": ("source", "nguon"),  # keep-old-name
+    "data": ("data", "du_lieu"),  # keep-old-name
+    "application_event": ("application_event", "su_kien_ung_dung"),  # keep-old-name
+    "timestamp": ("timestamp", "luc"),  # keep-old-name
+    "test_leaf": ("test_leaf", "la_thu"),  # keep-old-name
+    "project": ("project", "P"),  # keep-old-name
+    "leaf": ("leaf", "la"),  # keep-old-name
+}
 NOISE = ("<local-command", "<command-", "<system-reminder", "<task-notification", "Caveat:", "[Request interrupted",
          "This session is being continued", "<side-sessions-event", "<ci-monitor-event")
 
@@ -29,141 +42,149 @@ def clean(text, limit):
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
+def field(record, name, default=None):
+    """Đọc một khoá theo tên mới, không có thì đọc tên cũ."""
+    for key in KEY_NAMES[name]:
+        if key in record:
+            return record[key]
+    return default
+
+
 def schedule_prefixes():
     """Đầu lời giao của các phiên lịch tự chạy, để nhận ra và chỉ đếm chúng."""
-    out = []
-    for f in glob.glob(os.path.join(REPO, "automation/schedule/assignment-prompts/*.md")):
-        body = open(f, encoding="utf-8").read().split("---", 2)[-1].strip()
+    output = []
+    for file_path in glob.glob(os.path.join(REPO, "automation/schedule/assignment-prompts/*.md")):
+        body = open(file_path, encoding="utf-8").read().split("---", 2)[-1].strip()
         if body:
-            out.append(body[:50])
-    return out
+            output.append(body[:50])
+    return output
 
 
 def read_sessions(store, since):
     sessions = {}
-    for f in glob.glob(os.path.join(store, "*", "*", "*.jsonl")):
-        if os.path.getmtime(f) < since:
+    for file_path in glob.glob(os.path.join(store, "*", "*", "*.jsonl")):
+        if os.path.getmtime(file_path) < since:
             continue
-        for line in open(f, encoding="utf-8", errors="replace"):
+        for line in open(file_path, encoding="utf-8", errors="replace"):
             try:
-                d = json.loads(line)
+                record = json.loads(line)
             except ValueError:
                 continue
-            sid = d.get("phien")
-            if not sid:
+            session_id = field(record, "session")
+            if not session_id:
                 continue
             try:
-                ts = datetime.fromisoformat(d["luc_ghi"]).timestamp()
-            except (KeyError, ValueError):
+                timestamp = datetime.fromisoformat(field(record, "recorded_at")).timestamp()
+            except (TypeError, ValueError):
                 continue
-            s = sessions.setdefault(sid, {"ai": AI_NAME.get(d.get("nguon"), d.get("nguon") or "?"), "start": ts, "end": ts,
+            session = sessions.setdefault(session_id, {"ai": AI_NAME.get(field(record, "source"), field(record, "source") or "?"), "start": timestamp, "end": timestamp,
                                           "cwd": "", "title": "", "prompt": "", "recap": "", "prompts": 0})
-            s["start"], s["end"] = min(s["start"], ts), max(s["end"], ts)
-            du = d.get("du_lieu") or {}
-            ev = du.get("su_kien_ung_dung") or {}
-            if ev.get("cwd") and not s["cwd"]:
-                s["cwd"] = ev["cwd"]
-            t = du.get("type")
-            if t in ("custom-title", "ai-title"):
-                title = du.get("customTitle") or du.get("aiTitle") or ""
-                if title and (t == "custom-title" or not s["title"]):
-                    s["title"] = title
-            elif t == "user" and not du.get("isSidechain"):
-                c = (du.get("message") or {}).get("content")
-                if isinstance(c, list):
-                    c = " ".join(x.get("text", "") for x in c if isinstance(x, dict) and x.get("type") == "text")
-                if isinstance(c, str) and c.strip() and not c.lstrip().startswith(NOISE):
-                    s["prompts"] += 1
-                    if not s["prompt"]:
-                        s["prompt"] = c
-            elif t == "assistant":
-                for x in (du.get("message") or {}).get("content") or []:
-                    if isinstance(x, dict) and x.get("type") == "tool_use" and str(x.get("name", "")).endswith("wrap_up"):
-                        recap = (x.get("input") or {}).get("recap")
+            session["start"], session["end"] = min(session["start"], timestamp), max(session["end"], timestamp)
+            data = field(record, "data") or {}
+            event = field(data, "application_event") or {}
+            if event.get("cwd") and not session["cwd"]:
+                session["cwd"] = event["cwd"]
+            record_type = data.get("type")
+            if record_type in ("custom-title", "ai-title"):
+                title = data.get("customTitle") or data.get("aiTitle") or ""
+                if title and (record_type == "custom-title" or not session["title"]):
+                    session["title"] = title
+            elif record_type == "user" and not data.get("isSidechain"):
+                content = (data.get("message") or {}).get("content")
+                if isinstance(content, list):
+                    content = " ".join(item.get("text", "") for item in content if isinstance(item, dict) and item.get("type") == "text")
+                if isinstance(content, str) and content.strip() and not content.lstrip().startswith(NOISE):
+                    session["prompts"] += 1
+                    if not session["prompt"]:
+                        session["prompt"] = content
+            elif record_type == "assistant":
+                for item in (data.get("message") or {}).get("content") or []:
+                    if isinstance(item, dict) and item.get("type") == "tool_use" and str(item.get("name", "")).endswith("wrap_up"):
+                        recap = (item.get("input") or {}).get("recap")
                         if recap:
-                            s["recap"] = recap
-    return {k: v for k, v in sessions.items() if v["end"] >= since}
+                            session["recap"] = recap
+    return {key: value for key, value in sessions.items() if value["end"] >= since}
 
 
 def passed_tickets(since):
-    f = os.path.join(HOME, ".local/share/work-ticket/passed.jsonl")
+    file_path = os.path.join(HOME, ".local/share/work-ticket/passed.jsonl")
     seen = {}
-    if os.path.exists(f):
-        for line in open(f, encoding="utf-8"):
+    if os.path.exists(file_path):
+        for line in open(file_path, encoding="utf-8"):
             try:
-                d = json.loads(line)
+                record = json.loads(line)
             except ValueError:
                 continue
-            if d.get("luc", 0) >= since and not d.get("la_thu"):
-                seen[d.get("P")] = d.get("la")
+            if field(record, "timestamp", 0) >= since and not field(record, "test_leaf"):
+                seen[field(record, "project")] = field(record, "leaf")
     return seen
 
 
 def open_tickets():
     try:
-        out = subprocess.run([sys.executable, "-I", os.path.join(REPO, "automation/work-ticket/work-ticket.py"), "open-list"],
+        output = subprocess.run([sys.executable, "-I", os.path.join(REPO, "automation/work-ticket/work-ticket.py"), "open-list"],
                              capture_output=True, text=True, timeout=60).stdout
     except Exception:
         return []
-    return [l for l in out.splitlines() if l.startswith("- ")]
+    return [line for line in output.splitlines() if line.startswith("- ")]
 
 
 def commit_count(since):
     try:
-        out = subprocess.run(["git", "-C", REPO, "log", "--since=@%d" % since, "--oneline"],
+        output = subprocess.run(["git", "-C", REPO, "log", "--since=@%d" % since, "--oneline"],
                              capture_output=True, text=True, timeout=30).stdout
-        return len(out.splitlines())
+        return len(output.splitlines())
     except Exception:
         return 0
 
 
-def short_path(p):
-    p = p.rstrip("/")
-    parts = p.split("/")
-    return "/".join(parts[-2:]) if len(parts) > 1 else p
+def short_path(path):
+    path = path.rstrip("/")
+    parts = path.split("/")
+    return "/".join(parts[-2:]) if len(parts) > 1 else path
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--days", type=int, default=7)
-    ap.add_argument("--store", default=os.path.join(HOME, ".brain-david/work-log"))
-    ap.add_argument("--length-limit", type=int, default=6000)
-    ap.add_argument("--summary-length", type=int, default=160)
-    a = ap.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--days", type=int, default=7)
+    parser.add_argument("--store", default=os.path.join(HOME, ".brain-david/work-log"))
+    parser.add_argument("--length-limit", type=int, default=6000)
+    parser.add_argument("--summary-length", type=int, default=160)
+    options = parser.parse_args()
     now = time.time()
-    since = now - a.days * 86400
-    fmt = lambda ts: datetime.fromtimestamp(ts, VN).strftime("%d/%m")
+    since = now - options.days * 86400
+    format_day = lambda timestamp: datetime.fromtimestamp(timestamp, VIETNAM_TIMEZONE).strftime("%d/%m")
 
-    sessions = read_sessions(a.store, since) if os.path.isdir(a.store) else {}
+    sessions = read_sessions(options.store, since) if os.path.isdir(options.store) else {}
     prefixes = schedule_prefixes()
     bot, scheduled, short, work = 0, 0, 0, []
-    for s in sessions.values():
-        pr = s["prompt"].lstrip()
-        if "notebook-bot" in s["cwd"] or "so-tay" in s["cwd"] or re.match(r"\[[A-Z-]+\]", pr):
+    for session in sessions.values():
+        prompt = session["prompt"].lstrip()
+        if "notebook-bot" in session["cwd"] or "so-tay" in session["cwd"] or re.match(r"\[[A-Z-]+\]", prompt):
             bot += 1
-        elif pr.startswith(("(Chạy bù", "This is an automated run", "Làm việc trong thư mục")) or any(s["prompt"].strip().startswith(p) for p in prefixes):
+        elif prompt.startswith(("(Chạy bù", "This is an automated run", "Làm việc trong thư mục")) or any(session["prompt"].strip().startswith(prefix) for prefix in prefixes):
             scheduled += 1
-        elif s["recap"] or s["prompts"] > 2:
-            work.append(s)
-        elif s["prompts"]:
+        elif session["recap"] or session["prompts"] > 2:
+            work.append(session)
+        elif session["prompts"]:
             short += 1
     # Phiên tiếp nối cùng tên (mở lại, chạy tiếp sau khi hết ngữ cảnh) gộp thành một việc, giữ kết quả mới nhất.
     merged = {}
-    for s in sorted(work, key=lambda s: s["start"]):
-        key = (s["title"] or clean(s["prompt"], 60)).lower()
-        m = merged.get(key)
-        if m:
-            m["end"] = s["end"]; m["recap"] = s["recap"] or m["recap"]; m["n"] += 1
+    for session in sorted(work, key=lambda session: session["start"]):
+        key = (session["title"] or clean(session["prompt"], 60)).lower()
+        existing = merged.get(key)
+        if existing:
+            existing["end"] = session["end"]; existing["recap"] = session["recap"] or existing["recap"]; existing["count"] += 1
         else:
-            merged[key] = dict(s, n=1)
-    work = sorted(merged.values(), key=lambda s: s["end"])
+            merged[key] = dict(session, count=1)
+    work = sorted(merged.values(), key=lambda session: session["end"])
     by_ai = {}
-    for s in work:
-        by_ai[s["ai"]] = by_ai.get(s["ai"], 0) + 1
+    for session in work:
+        by_ai[session["ai"]] = by_ai.get(session["ai"], 0) + 1
 
-    lines = ["BÁO CÁO CÔNG VIỆC %s–%s" % (fmt(since), fmt(now))]
-    if not os.path.isdir(a.store):
-        lines.append("Chưa có kho nhật ký ở %s (xem automation/work-log/README.md)." % a.store)
+    lines = ["BÁO CÁO CÔNG VIỆC %s–%s" % (format_day(since), format_day(now))]
+    if not os.path.isdir(options.store):
+        lines.append("Chưa có kho nhật ký ở %s (xem automation/work-log/README.md)." % options.store)
     lines.append("Việc làm cùng David: %d (%s); phiên lịch tự chạy: %d; lượt thư ký trả lời: %d phiên; phiên hỏi nhanh: %d."
                  % (len(work), ", ".join("%s %d" % kv for kv in sorted(by_ai.items())) or "không có", scheduled, bot, short))
     passed = passed_tickets(since)
@@ -171,23 +192,23 @@ def main():
     lines.append("")
     lines.append("Từng việc (ngày · AI · việc → kết quả mới nhất):")
     body = []
-    for s in work:
-        name = clean(s["title"] or s["prompt"], 70)
-        first = re.split(r"(?<=[.!?])\s", clean(s["recap"], 400))[0] if s["recap"] else ""
-        result = clean(first, a.summary_length) if first else "(phiên chưa ghi câu tóm tắt kết quả)"
-        day = fmt(s["start"]) if fmt(s["start"]) == fmt(s["end"]) else "%s–%s" % (fmt(s["start"]), fmt(s["end"]))
-        body.append("- %s · %s · %s → %s" % (day, s["ai"], name, result))
+    for session in work:
+        name = clean(session["title"] or session["prompt"], 70)
+        first = re.split(r"(?<=[.!?])\s", clean(session["recap"], 400))[0] if session["recap"] else ""
+        result = clean(first, options.summary_length) if first else "(phiên chưa ghi câu tóm tắt kết quả)"
+        day = format_day(session["start"]) if format_day(session["start"]) == format_day(session["end"]) else "%s–%s" % (format_day(session["start"]), format_day(session["end"]))
+        body.append("- %s · %s · %s → %s" % (day, session["ai"], name, result))
     opened = open_tickets()
     tail = [""]
     tail.append("Phiếu việc còn mở chưa đạt: %d" % len(opened))
-    for l in opened[:8]:
-        m = re.match(r"- (.+?) · quy trình (\S+) · bước kế tiếp: (\S+)", l)
-        tail.append("- %s (quy trình %s, đang ở bước %s)" % (short_path(m.group(1)), m.group(2), m.group(3)) if m else l[:140])
+    for line in opened[:8]:
+        match = re.match(r"- (.+?) · quy trình (\S+) · bước kế tiếp: (\S+)", line)
+        tail.append("- %s (quy trình %s, đang ở bước %s)" % (short_path(match.group(1)), match.group(2), match.group(3)) if match else line[:140])
 
     # Giữ trong giới hạn ký tự: bớt phiên cũ nhất trước, ghi rõ đã bớt bao nhiêu.
     head_len = len("\n".join(lines + tail))
     kept = list(body)
-    while kept and head_len + len("\n".join(kept)) > a.length_limit:
+    while kept and head_len + len("\n".join(kept)) > options.length_limit:
         kept.pop(0)
     if len(kept) < len(body):
         lines.append("(bớt %d phiên cũ nhất cho gọn; xem đủ bằng --length-limit lớn hơn)" % (len(body) - len(kept)))

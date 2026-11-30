@@ -1,83 +1,83 @@
 {
- "la": "ROOT",
- "ten": "Quy trình gốc bảy bước (việc chưa có danh sách bước riêng, kể cả việc chưa có quy trình)",
- "quy_trinh": "process-tree.md",
+ "code": "ROOT",
+ "name": "Quy trình gốc bảy bước (việc chưa có danh sách bước riêng, kể cả việc chưa có quy trình)",
+ "process": "process-tree.md",
  "skill": ".",
- "nhac": "Việc chưa có quy trình: bước 3 là điểm duyệt kế hoạch bốn phần, dừng chờ David \"duyệt\". Việc đã có quy trình: bước 3 ghi \"có quy trình X, tự chạy\".",
- "dau_ra": [],
- "buoc": [
+ "reminder": "Việc chưa có quy trình: bước 3 là điểm duyệt kế hoạch bốn phần, dừng chờ David \"duyệt\". Việc đã có quy trình: bước 3 ghi \"có quy trình X, tự chạy\".",
+ "outputs": [],
+ "steps": [
   {
    "id": "goals",
-   "ten": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
-   "doc": [
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
     "{REPO}/process-tree.md",
     "{REPO}/knowledge-base/goals.md"
    ],
-   "ghi": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình)"
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình)"
   },
   {
    "id": "assign-roles",
-   "ten": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
-   "doc": [
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
     "{REPO}/automation/ai-team/README.md"
    ],
-   "ghi": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{GHI}\""
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
    ],
-   "kiem_lai": true,
-   "ap_dung_tu": 1796027720,
-   "chan_buoc_moi": true
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
   },
   {
    "id": "study-role-models",
-   "ten": "Đọc trọn file quy trình của quy trình, tra hình mẫu",
-   "doc": [
+   "name": "Đọc trọn file quy trình của quy trình, tra hình mẫu",
+   "read": [
     "{REPO}/skills/working-standards.md",
     "{REPO}/knowledge-base/role-models/README.md"
    ],
-   "ghi": "đã đọc trọn file nào · hình mẫu tham chiếu",
-   "can": [
+   "note": "đã đọc trọn file nào · hình mẫu tham chiếu",
+   "depends_on": [
     "goals"
    ]
   },
   {
    "id": "approval",
-   "ten": "Điểm duyệt kế hoạch bốn phần (chỉ việc chưa có quy trình): trình bốn phần, chờ \"duyệt\"",
-   "doc": [
+   "name": "Điểm duyệt kế hoạch bốn phần (chỉ việc chưa có quy trình): trình bốn phần, chờ \"duyệt\"",
+   "read": [
     "{REPO}/skills/requirements-gathering/SKILL.md"
    ],
-   "ghi": "\"David đã duyệt: <nguyên văn>\" hoặc \"có quy trình <mã>, tự chạy\""
+   "note": "\"David đã duyệt: <nguyên văn>\" hoặc \"có quy trình <mã>, tự chạy\""
   },
   {
    "id": "execute",
-   "ten": "Làm đúng từng bước của quy trình theo thứ tự, không thêm, không bớt",
-   "ghi": "đã làm các bước nào · sửa quy trình chỗ nào (nếu có)"
+   "name": "Làm đúng từng bước của quy trình theo thứ tự, không thêm, không bớt",
+   "note": "đã làm các bước nào · sửa quy trình chỗ nào (nếu có)"
   },
   {
    "id": "self-review",
-   "ten": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
-   "lenh": "bash {REPO}/automation/post-task-review.sh",
-   "ghi": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm · phiên mới chỉ đọc GitHub có làm lại được không"
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm · phiên mới chỉ đọc GitHub có làm lại được không"
   },
   {
    "id": "deliver",
-   "ten": "Giao kết quả kèm báo cáo ngắn",
-   "ghi": "đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{GHI}\""
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
    ],
-   "doc": [
+   "read": [
     "{REPO}/knowledge-base/business-model.md"
    ],
-   "kiem_lai": true
+   "recheck": true
   },
   {
    "id": "write-back",
-   "ten": "Ghi lại: việc chưa có quy trình thì ghi nháp hoặc tự thành quy trình, ghi cách phối hợp đội AI tốt, đẩy GitHub",
-   "lenh": "bash {REPO}/automation/sync.sh --push",
-   "ghi": "đã ghi ở đâu · việc chưa có quy trình: dòng trong sổ việc phát sinh projects/new-task-log.md (lần thứ hai mà phiếu chấm đạt thì tên quy trình mới) · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub",
-   "doc": [
+   "name": "Ghi lại: việc chưa có quy trình thì ghi nháp hoặc tự thành quy trình, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: dòng trong sổ việc phát sinh projects/new-task-log.md (lần thứ hai mà phiếu chấm đạt thì tên quy trình mới) · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub",
+   "read": [
     "{REPO}/projects/new-task-log.md"
    ]
   }

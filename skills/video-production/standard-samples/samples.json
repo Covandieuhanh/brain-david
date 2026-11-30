@@ -1,7 +1,7 @@
 [
- {"ten": "podcast-vertical-clip-1", "loai": "highlights", "khung": "remotion", "du_an": "~/Movies/videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-A", "chup": [["mo", 1.5], ["cua-sau", 4.8], ["nhat-het", 7.7], ["nen", 6.3]]},
- {"ten": "podcast-vertical-clip-2", "loai": "highlights", "khung": "remotion", "du_an": "~/Movies/videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-B", "chup": [["mo", 1.5], ["moi-nguoi", 5.2], ["manh-ghep", 14.8], ["nen", 7.6]]},
- {"ten": "podcast-vertical-clip-3", "loai": "highlights", "khung": "remotion", "du_an": "~/Movies/videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-C", "chup": [["mo", 1.5], ["nguoi-ban", 3.3], ["xa-hoi", 8.7], ["nen", 4.3]]},
- {"ten": "podcast-long-trainer", "loai": "podcast", "khung": "remotion", "du_an": "~/Movies/videos/dji-16-0511/2026-11-05-becoming-a-trainer/2-full-version", "chup": [["mo", 1.5], ["con-may-nguoi", 237], ["manh-ghep", 303], ["nen", 200]]},
- {"ten": "podcast-long-goals", "loai": "podcast", "khung": "remotion", "du_an": "~/Movies/videos/dji-11-0511/2026-11-05-goals-and-mission/2-full-version", "chup": [["hook", 1.5], ["lang", 46], ["muoi-nghin", 157], ["nen", 100]]}
+ {"name": "podcast-vertical-clip-1", "profile_type": "highlights", "template": "remotion", "project": "~/Movies/videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-A", "shots": [["mo", 1.5], ["cua-sau", 4.8], ["nhat-het", 7.7], ["background", 6.3]]},
+ {"name": "podcast-vertical-clip-2", "profile_type": "highlights", "template": "remotion", "project": "~/Movies/videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-B", "shots": [["mo", 1.5], ["moi-nguoi", 5.2], ["manh-ghep", 14.8], ["background", 7.6]]},
+ {"name": "podcast-vertical-clip-3", "profile_type": "highlights", "template": "remotion", "project": "~/Movies/videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-C", "shots": [["mo", 1.5], ["nguoi-ban", 3.3], ["xa-hoi", 8.7], ["background", 4.3]]},
+ {"name": "podcast-long-trainer", "profile_type": "podcast", "template": "remotion", "project": "~/Movies/videos/dji-16-0511/2026-11-05-becoming-a-trainer/2-full-version", "shots": [["mo", 1.5], ["con-may-nguoi", 237], ["manh-ghep", 303], ["background", 200]]},
+ {"name": "podcast-long-goals", "profile_type": "podcast", "template": "remotion", "project": "~/Movies/videos/dji-11-0511/2026-11-05-goals-and-mission/2-full-version", "shots": [["hook", 1.5], ["lang", 46], ["muoi-nghin", 157], ["background", 100]]}
 ]

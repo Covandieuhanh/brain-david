@@ -32,22 +32,22 @@ kho 100 với hướng trainer: làm đúng [khối 00 mục 0b](../../modules/0
 - Ghi vào báo cáo bảng "video · hướng · đoạn · dài" kèm đoạn cắt, lằn ranh và clip ngắn đã làm.
 
 ### 3. Cắt và tạo dự án
-Viết `split-plan.json` theo mẫu `split-video-example.json`: mỗi video `doan`, `topic`, `tuyen` (nhạc theo tuyến, khối 09), `ytEnd`
+Viết `split-plan.json` theo mẫu `split-video-example.json`: khoá chung `source` (dự án phân hướng), `padding` (đệm hai đầu đoạn, giây), danh sách `videos`; mỗi video có `segments`, `topic`, `route` (nhạc theo tuyến, khối 09), `youtubeEndSeconds`
 (màn kết YouTube, khối 15 / 08), rồi:
 ```bash
 python3 -I $SKILL/scripts/split-video.py split-plan.json
 ```
 Mỗi video ra một tập mới cùng thư mục video gốc với tập phân hướng: `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version` có sẵn video gốc đã nối (đệm 0,12 s, fade âm 50 ms), phụ đề dời mốc, `projects.js`,
-`scenes.js` khung có hàm `g()`, `scene-plan.md` khung, `checks/split-video.json`.
+`scenes.js` khung có hàm `cutTime()`, `scene-plan.md` khung, `checks/split-video.json`.
 
 ### 4. Dựng từng video (như "Làm video", từ bước chẩn đoán)
-- `scenes.js`: viết mốc theo **video gốc** (đối chiếu phụ đề gốc dễ), bọc bằng `g(giây)`; cảnh tự vẽ dùng `ve(id, đầu, cuối, {…})`.
+- `scenes.js`: viết mốc theo **video gốc** (đối chiếu phụ đề gốc dễ), bọc bằng `cutTime(giây)`; cảnh tự vẽ dùng `drawing(id, đầu, cuối, {…})`.
 - Chẩn đoán và mở kho hình mẫu để chọn cách cho từng ý (`layout-design/selection-guide.md` bước 4d), ghi `Nguồn kho:`; các video cùng buổi được
   phép chung một kiểu hình (công cụ kiểm tra nhắc P1 "giống tập trước" thì bỏ qua được).
 - `node $SKILL/scripts/review-scenes.mjs <dự án>`, rồi `bash $SKILL/scripts/scene-check-images.sh <dự án>` (lưới ảnh mỗi cảnh trên khung thật),
   soát bằng mắt: không che ai, chữ đọc được.
 - Render: `cd <dự án>/motion && node render-layers.mjs`, rồi `python3 -I $SKILL/scripts/export-final.py <dự án>`; video từ
-  đủ dài để cần lời mời xem tiếp thì thêm teaser (Claude tự quyết; số `teaser_khi_dai_hon_s` ở hồ sơ chỉ là gợi ý) `teaser.py <dự án> <từ-đến> …` (mốc trong video đã cắt = `g(giây gốc)`); video ngắn bỏ teaser.
+  đủ dài để cần lời mời xem tiếp thì thêm teaser (Claude tự quyết; số `teaser_when_longer_than_seconds` ở hồ sơ chỉ là gợi ý) `teaser.py <dự án> <từ-đến> …` (mốc trong video đã cắt = `cutTime(giây gốc)`); video ngắn bỏ teaser.
 
 ### 5. Clip ngắn, phát hành, giao
 - Clip ngắn mỗi video theo `multichannel-distribution` bước 4 (`cut-highlights`), trừ khi David nói không cần.

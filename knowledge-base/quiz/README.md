@@ -19,7 +19,7 @@ qua trước khi ra bản mới. Bài kiểm riêng cho phần dựng video nằ
 
 ## Cách làm
 1. Một trí tuệ nhân tạo **chưa đọc gì trong phiên** chỉ được đọc `AGENTS.md` rồi tự tìm file theo chỉ dẫn trong đó (chỉ mục, bản đồ). Không mở `answers.json`.
-2. Với mỗi câu trong `questions.json`, thêm một đối tượng vào mảng JSON trong `answer-sheet.json`: `{"id": "c01", "chon": "A", "vi": "<lý do, nêu file đã dựa vào>"}`.
+2. Với mỗi câu trong `questions.json`, thêm một đối tượng vào mảng JSON trong `answer-sheet.json`: `{"id": "c01", "choice": "A", "reason": "<lý do, nêu file đã dựa vào>"}`.
 3. Chấm: `python3 -I grade.py answer-sheet.json`. Đạt khi đúng ít nhất số câu hiện có trừ một.
 4. Câu sai không phải lỗi của người làm bài: đó là chỗ bộ não **dạy chưa rõ**. Sửa nguồn của luật mà công cụ chấm chỉ ra cho rõ hơn, rồi cho
    một trí tuệ nhân tạo chưa đọc gì làm lại.

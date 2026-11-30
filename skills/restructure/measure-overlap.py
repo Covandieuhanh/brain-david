@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """CÔNG CỤ ĐO CHỒNG CHÉO — skill restructure.
-  python3 -I skills/restructure/measure-overlap.py [bộ …] [--details]      (không ghi bộ = đo mọi bộ trong rule-sets.json)
+  python3 -I skills/restructure/measure-overlap.py [bộ …] [--details]      (không ghi bộ = đo mọi bộ trong rule-sets.json: video, requirements-gathering, brain)
 Đo các "bản luật" (file AI đọc khi làm việc) của từng bộ, xem luật đã chồng nhiều lớp tới đâu:
-  dau_ngay  dấu ngày / "chốt 08/11" nằm trong bản luật (ngày thuộc về sổ quyết định, không thuộc luật)
-  ghi_de    câu kiểu "thay luật cũ", "ngoại lệ", "nới", "bổ sung 09/11", "chuyển nguyên văn từ SKILL.md cũ" — dấu luật vá lên luật
-  trung     câu dài giống hệt nhau ở hai file (một luật hai nhà)
-  viet_tat  chữ viết tắt thường ngày ngoài phần code ("vd.", "ko", "TB", "đc", "sl", "tg", "cty") — file phải viết đủ từ (AGENTS.md, luật ngôn ngữ chuẩn)
-  mui_ten   mũi tên "→" trong câu văn (ngoài bảng, ngoài chuỗi bước nối lệnh / file) — câu văn viết "thì" / "thành" (AGENTS.md, luật ngôn ngữ chuẩn)
-  gan_trung cặp dòng ở hai file khác nhau giống nhau quá nửa số chữ (một ý viết lại theo cách khác ở nhà thứ hai)
-  sua       số lần bản luật bị sửa kể từ lần tái bản gần nhất (git, mốc ở history.md) — chỉ nhắc nhẹ
-  dong      tổng số dòng bản luật — chỉ để biết độ lớn; bộ não lớn lên vì học thêm, dài không phải là rối
-Chuông chỉ kêu vì trùng / rối: một bộ bất kỳ vượt một ngưỡng ở rule-sets.json "nguong" (dau_ngay, ghi_de, trung, gan_trung, viet_tat, mui_ten) → in một dòng
-"NÊN NÂNG CẤP" kèm lý do, mã thoát 1 (nâng cấp là cả bộ não một đợt: continuous-learning Việc 4 (nâng cấp bộ não), dọn bằng restructure). "nhac" (sua) vượt chỉ in một dòng nhắc, không kêu. Không sửa file nào.
+  date_stamps      dấu ngày / "chốt 08/11" nằm trong bản luật (ngày thuộc về sổ quyết định, không thuộc luật)
+  overrides        câu kiểu "thay luật cũ", "ngoại lệ", "nới", "bổ sung 09/11", "chuyển nguyên văn từ SKILL.md cũ" — dấu luật vá lên luật
+  duplicates       câu dài giống hệt nhau ở hai file (một luật hai nhà)
+  abbreviations    chữ viết tắt thường ngày ngoài phần code ("vd.", "ko", "TB", "đc", "sl", "tg", "cty") — file phải viết đủ từ (AGENTS.md, luật ngôn ngữ chuẩn)
+  arrows           mũi tên "→" trong câu văn (ngoài bảng, ngoài chuỗi bước nối lệnh / file) — câu văn viết "thì" / "thành" (AGENTS.md, luật ngôn ngữ chuẩn)
+  near_duplicates  cặp dòng ở hai file khác nhau giống nhau quá nửa số chữ (một ý viết lại theo cách khác ở nhà thứ hai)
+  edits            số lần bản luật bị sửa kể từ lần tái bản gần nhất (git, mốc ở history.md) — chỉ nhắc nhẹ
+  lines            tổng số dòng bản luật — chỉ để biết độ lớn; bộ não lớn lên vì học thêm, dài không phải là rối
+Chuông chỉ kêu vì trùng / rối: một bộ bất kỳ vượt một ngưỡng ở rule-sets.json "thresholds" (date_stamps, overrides, duplicates, near_duplicates,
+abbreviations, arrows) → in một dòng "NÊN NÂNG CẤP" kèm lý do, mã thoát 1 (nâng cấp là cả bộ não một đợt: continuous-learning Việc 4 (nâng cấp bộ não),
+dọn bằng restructure). "reminders" (edits) vượt chỉ in một dòng nhắc, không kêu. Không sửa file nào.
 Phần "## Nhật ký" cuối file là sổ, không tính.
 """
 import fnmatch, glob, json, os, re, subprocess, sys
@@ -19,160 +20,160 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
-CFG = json.load(open(os.path.join(HERE, 'rule-sets.json'), encoding='utf-8'))
-args = [a for a in sys.argv[1:] if not a.startswith('--')]
-CHI_TIET = '--details' in sys.argv
+RULE_SETS = json.load(open(os.path.join(HERE, 'rule-sets.json'), encoding='utf-8'))
+selected_sets = [argument for argument in sys.argv[1:] if not argument.startswith('--')]
+DETAILS = '--details' in sys.argv
 
-NGAY = re.compile(r"20\d\d-\d\d-\d\d|\b\d{1,2}/\d{1,2}/20\d\d\b|"
-                  r"\b(?:chốt|sửa|duyệt|thêm|bổ sung|nới|đổi|cập nhật|học)\s+(?:ngày\s+)?\d{1,2}/\d{1,2}\b", re.I)
-GHI_DE = re.compile(r"thay luật|thay các|thay thế luật|thắng mọi|không còn áp|nới luật|nới\)|luật cũ|"
-                    r"bổ sung 20\d\d|bổ sung \d{1,2}/\d{1,2}|chuyển nguyên văn từ SKILL\.md cũ|\(cũ[,)]|đã bỏ|bỏ từ \d|thay cho luật", re.I)   # "ngoại lệ" không tính: luật viết sạch vẫn có ngoại lệ thật
+DATE_STAMP = re.compile(r"20\d\d-\d\d-\d\d|\b\d{1,2}/\d{1,2}/20\d\d\b|"
+                        r"\b(?:chốt|sửa|duyệt|thêm|bổ sung|nới|đổi|cập nhật|học)\s+(?:ngày\s+)?\d{1,2}/\d{1,2}\b", re.I)
+OVERRIDE = re.compile(r"thay luật|thay các|thay thế luật|thắng mọi|không còn áp|nới luật|nới\)|luật cũ|"
+                      r"bổ sung 20\d\d|bổ sung \d{1,2}/\d{1,2}|chuyển nguyên văn từ SKILL\.md cũ|\(cũ[,)]|đã bỏ|bỏ từ \d|thay cho luật", re.I)   # "ngoại lệ" không tính: luật viết sạch vẫn có ngoại lệ thật
 
-VIET_TAT = re.compile(r"(?<!\w)(?:[Vv][Dd]\.|ko|TB|đc|sl|tg|cty)(?!\w)")
+ABBREVIATION = re.compile(r"(?<!\w)(?:[Vv][Dd]\.|ko|TB|đc|sl|tg|cty)(?!\w)")
 CODE = re.compile(r"```.*?```|`[^`\n]*`|\"[^\"\n]*\"|“[^”\n]*”", re.S)   # bỏ code và chữ trong ngoặc kép (ví dụ được trích, không phải viết tắt)
-FILE_GAN = re.compile(r"(\.(md|js|jsx|mjs|py|sh|json|mp4|mov|wav|m4a|srt|jpg|png|txt)\b|`|\]\(|localhost)")
+FILE_NEARBY = re.compile(r"(\.(md|js|jsx|mjs|py|sh|json|mp4|mov|wav|m4a|srt|jpg|png|txt)\b|`|\]\(|localhost)")
 
-def mui_ten_cau(s):
+def count_arrow_lines(text):
     """Số dòng văn có đúng một "→" mà hai bên không phải lệnh / file (dòng bảng, khối code, chuỗi từ hai mũi tên trở lên, mũi tên cuối dòng nối sang dòng sau là đúng luật)."""
-    n = 0; code = False
-    for l in s.split('\n'):
-        if l.lstrip().startswith('```'): code = not code; continue
-        if code or l.lstrip().startswith('|'): continue
-        bare = re.sub(r"`[^`]*`", "`C`", l); bare = re.sub(r'"[^"\n]*"|“[^”\n]*”', '""', bare)
+    count = 0; in_code = False
+    for line in text.split('\n'):
+        if line.lstrip().startswith('```'): in_code = not in_code; continue
+        if in_code or line.lstrip().startswith('|'): continue
+        bare = re.sub(r"`[^`]*`", "`C`", line); bare = re.sub(r'"[^"\n]*"|“[^”\n]*”', '""', bare)
         if bare.count('→') != 1: continue
-        i = bare.index('→'); left, right = bare[:i].rstrip(), bare[i + 1:].lstrip()
-        if not left.strip(' -*>#(') or not right.strip() or FILE_GAN.search(left[-25:]) or FILE_GAN.search(right[:25]) or re.match(r"[\w./-]+\.\w+", right): continue
-        n += 1
-    return n
+        position = bare.index('→'); left, right = bare[:position].rstrip(), bare[position + 1:].lstrip()
+        if not left.strip(' -*>#(') or not right.strip() or FILE_NEARBY.search(left[-25:]) or FILE_NEARBY.search(right[:25]) or re.match(r"[\w./-]+\.\w+", right): continue
+        count += 1
+    return count
 
-THAY_HOA = re.compile(r"\bTHAY\b")   # chỉ chữ in hoa kiểu "THAY các ngoại lệ"; chữ "thay" thường không phải dấu ghi đè
+UPPERCASE_REPLACE = re.compile(r"\bTHAY\b")   # chỉ chữ in hoa kiểu "THAY các ngoại lệ"; chữ "thay" thường không phải dấu ghi đè
 
-def khop(path, mau):
-    return any(fnmatch.fnmatch(path, m) for m in mau)
+def matches(path, patterns):
+    return any(fnmatch.fnmatch(path, pattern) for pattern in patterns)
 
-def tang_cua(goc, f, _c={}):
+def layer_of(root, file, _cache={}):
     """Tầng của file theo knowledge-base/layers.json (trục tri thức mục 2); không có bảng thì None."""
-    import fnmatch, json
-    if 'q' not in _c:
-        p = os.path.join(goc, "knowledge-base", "layers.json")
-        _c['q'] = json.load(open(p, encoding="utf-8"))["quy_tac"] if os.path.exists(p) else []
-    for mau, t in _c['q']:
-        if fnmatch.fnmatch(f, mau) or (mau.endswith("/**") and f.startswith(mau[:-2])) or (mau.startswith("**/") and fnmatch.fnmatch(os.path.basename(f), mau[3:])):
-            return t
+    if 'rules' not in _cache:
+        layers_path = os.path.join(root, "knowledge-base", "layers.json")
+        _cache['rules'] = json.load(open(layers_path, encoding="utf-8"))["rules"] if os.path.exists(layers_path) else []
+    for pattern, layer in _cache['rules']:
+        if fnmatch.fnmatch(file, pattern) or (pattern.endswith("/**") and file.startswith(pattern[:-2])) or (pattern.startswith("**/") and fnmatch.fnmatch(os.path.basename(file), pattern[3:])):
+            return layer
     return None
 
-def ban_luat(bo):
-    c = CFG[bo]; out = set()
-    for m in c['ban_luat']:
-        for f in glob.glob(os.path.join(REPO, m), recursive=True):
-            r = os.path.relpath(f, REPO)
-            if os.path.isfile(f) and not khop(r, c.get('bo_qua', [])) and tang_cua(REPO, r) != 3: out.add(r)   # tầng 3 (dữ liệu) là dữ liệu, không đo
-    return sorted(out)
+def rule_files(rule_set):
+    settings = RULE_SETS[rule_set]; found = set()
+    for pattern in settings['rule_files']:
+        for path in glob.glob(os.path.join(REPO, pattern), recursive=True):
+            relative = os.path.relpath(path, REPO)
+            if os.path.isfile(path) and not matches(relative, settings.get('skipped', [])) and layer_of(REPO, relative) != 3: found.add(relative)   # tầng 3 (dữ liệu) là dữ liệu, không đo
+    return sorted(found)
 
-def doc(r):
-    s = open(os.path.join(REPO, r), encoding='utf-8', errors='replace').read()
-    m = re.search(r"^##\s+Nhật ký\b", s, re.M)
-    return s[:m.start()] if m else s
+def read_rules(relative):
+    text = open(os.path.join(REPO, relative), encoding='utf-8', errors='replace').read()
+    match = re.search(r"^##\s+Nhật ký\b", text, re.M)
+    return text[:match.start()] if match else text
 
-def cau(s):
-    for d in re.split(r"(?<=[.!?:])\s+|\n", s):
-        t = re.sub(r"[`*_>#|\-\[\]()]", " ", d.lower()); t = re.sub(r"\s+", " ", t).strip()
-        if len(t) >= 70: yield t
+def sentences(text):
+    for piece in re.split(r"(?<=[.!?:])\s+|\n", text):
+        sentence = re.sub(r"[`*_>#|\-\[\]()]", " ", piece.lower()); sentence = re.sub(r"\s+", " ", sentence).strip()
+        if len(sentence) >= 70: yield sentence
 
-GT_CHU, GT_NGUONG = 12, 0.5   # dòng có ≥ 12 chữ; hai dòng chung > 50 % số chữ (Jaccard) là gần trùng
+NEAR_MIN_WORDS, NEAR_THRESHOLD = 12, 0.5   # dòng có ít nhất 12 chữ; hai dòng chung > 50 % số chữ (Jaccard) là gần trùng
 
-def chu(dong):
+def words_of_line(line):
     """Chỉ phần chữ của dòng: bỏ tiêu đề (mục lục lặp tên khối là đúng thiết kế), bỏ `code`/đường dẫn và địa chỉ link."""
-    if dong.lstrip().startswith('#'): return set()
-    dong = re.sub(r"`[^`]*`", " ", dong); dong = re.sub(r"\]\([^)]*\)", "] ", dong)
-    return set(re.findall(r"\w+", dong.lower()))
+    if line.lstrip().startswith('#'): return set()
+    line = re.sub(r"`[^`]*`", " ", line); line = re.sub(r"\]\([^)]*\)", "] ", line)
+    return set(re.findall(r"\w+", line.lower()))
 
-def dong_chu(s):
+def text_lines(text):
     """Các dòng văn của file: bỏ phần mô tả đầu file (--- … ---, chỉ mục lặp lại là đúng thiết kế) và khối ``` lệnh / cây thư mục."""
-    ls = s.splitlines(); i = 0; code = False
-    if ls and ls[0].strip() == '---':
-        i = next((k for k in range(1, len(ls)) if ls[k].strip() == '---'), 0) + 1
-    for k in range(i, len(ls)):
-        if ls[k].lstrip().startswith('```'): code = not code; continue
-        if not code: yield k + 1, ls[k]
+    lines = text.splitlines(); start = 0; in_code = False
+    if lines and lines[0].strip() == '---':
+        start = next((index for index in range(1, len(lines)) if lines[index].strip() == '---'), 0) + 1
+    for index in range(start, len(lines)):
+        if lines[index].lstrip().startswith('```'): in_code = not in_code; continue
+        if not in_code: yield index + 1, lines[index]
 
-def gan_trung(texts):
+def near_duplicates(texts):
     """texts: {file: nội dung}. Trả về {(file a, file b): [(dòng a, dòng b), …]} các cặp dòng gần trùng ở hai file khác nhau."""
-    dong = [(r, i, w) for r, s in texts.items() for i, l in dong_chu(s) if len(w := chu(l)) >= GT_CHU]
-    chi_muc = defaultdict(list)
-    for k, (r, i, w) in enumerate(dong):
-        for t in w: chi_muc[t].append(k)
-    df = {t: len(v) for t, v in chi_muc.items()}
-    out = defaultdict(list)
-    for k, (r, i, w) in enumerate(dong):
-        hiem = sorted(w, key=lambda t: df[t])[:4]          # ứng viên: dòng chung ít nhất một chữ hiếm
-        ung = {j for t in hiem for j in chi_muc[t] if j > k}
-        for j in ung:
-            r2, i2, w2 = dong[j]
-            if r2 != r and len(w & w2) / len(w | w2) > GT_NGUONG:
-                out[tuple(sorted([(r, i), (r2, i2)]))[0][0], tuple(sorted([(r, i), (r2, i2)]))[1][0]].append((i, i2))
-    return out
+    entries = [(file, number, words) for file, text in texts.items() for number, line in text_lines(text) if len(words := words_of_line(line)) >= NEAR_MIN_WORDS]
+    index_by_word = defaultdict(list)
+    for position, (file, number, words) in enumerate(entries):
+        for word in words: index_by_word[word].append(position)
+    frequency = {word: len(positions) for word, positions in index_by_word.items()}
+    found = defaultdict(list)
+    for position, (file, number, words) in enumerate(entries):
+        rare_words = sorted(words, key=lambda word: frequency[word])[:4]          # ứng viên: dòng chung ít nhất một chữ hiếm
+        candidates = {other for word in rare_words for other in index_by_word[word] if other > position}
+        for other in candidates:
+            other_file, other_number, other_words = entries[other]
+            if other_file != file and len(words & other_words) / len(words | other_words) > NEAR_THRESHOLD:
+                pair = sorted([(file, number), (other_file, other_number)])
+                found[pair[0][0], pair[1][0]].append((number, other_number))
+    return found
 
-def moc(bo):
+def latest_milestone(rule_set):
     """Mốc gần nhất của bộ: tag chung upgrades-<n> (hoặc republish-<n> / republish-<bộ>-<n> của các đợt cũ), lấy tag mới nhất có thật trong git."""
-    p = os.path.join(HERE, 'history.md')
-    if not os.path.exists(p): return None
-    tags = set(re.findall(rf"`((?:republish|upgrades)-(?:{bo}-)?\d+)`", open(p, encoding='utf-8').read()))
+    history_path = os.path.join(HERE, 'history.md')
+    if not os.path.exists(history_path): return None
+    tags = set(re.findall(rf"`((?:republish|upgrades)-(?:{rule_set}-)?\d+)`", open(history_path, encoding='utf-8').read()))
     try:
-        out = subprocess.run(['git', '-C', REPO, 'for-each-ref', '--sort=creatordate', '--format=%(refname:short)', 'refs/tags/republish-*', 'refs/tags/upgrades-*'],
-                             capture_output=True, text=True, check=True).stdout.split()
+        git_tags = subprocess.run(['git', '-C', REPO, 'for-each-ref', '--sort=creatordate', '--format=%(refname:short)', 'refs/tags/republish-*', 'refs/tags/upgrades-*'],
+                                  capture_output=True, text=True, check=True).stdout.split()
     except Exception:
-        out = []
-    co = [t for t in out if t in tags]
-    return co[-1] if co else None
+        git_tags = []
+    existing = [tag for tag in git_tags if tag in tags]
+    return existing[-1] if existing else None
 
-def so_lan_sua(bo, files):
-    m = moc(bo)
-    rng = [f'{m}..HEAD'] if m else []
+def edit_count(rule_set, files):
+    milestone = latest_milestone(rule_set)
+    revision_range = [f'{milestone}..HEAD'] if milestone else []
     try:
-        out = subprocess.run(['git', '-C', REPO, 'rev-list', '--count', *rng, 'HEAD', '--', *files] if not m else
-                             ['git', '-C', REPO, 'rev-list', '--count', *rng, '--', *files], capture_output=True, text=True, check=True).stdout
-        return int(out.strip()), m
+        output = subprocess.run(['git', '-C', REPO, 'rev-list', '--count', *revision_range, 'HEAD', '--', *files] if not milestone else
+                                ['git', '-C', REPO, 'rev-list', '--count', *revision_range, '--', *files], capture_output=True, text=True, check=True).stdout
+        return int(output.strip()), milestone
     except Exception:
-        return 0, m
+        return 0, milestone
 
-ket = 0; vuot_bo = []
-for bo in (args or [k for k in CFG if not k.startswith('_')]):
-    if bo not in CFG: print(f'không có bộ "{bo}" trong rule-sets.json'); continue
-    files = ban_luat(bo)
-    per = {}; noi = defaultdict(set); tong = defaultdict(int); texts = {}
-    for r in files:
-        s = doc(r); texts[r] = s
-        d = {'dau_ngay': len(NGAY.findall(s)), 'ghi_de': len(GHI_DE.findall(s)) + len(THAY_HOA.findall(s)), 'dong': s.count('\n') + 1,
-             'viet_tat': len(VIET_TAT.findall(CODE.sub(' ', s))), 'mui_ten': mui_ten_cau(s)}
-        per[r] = d
-        for k, v in d.items(): tong[k] += v
-        for c in set(cau(s)): noi[c].add(r)
-    trung = {c: fs for c, fs in noi.items() if len(fs) > 1}
-    tong['trung'] = len(trung)
-    gt = gan_trung(texts); tong['gan_trung'] = sum(len(v) for v in gt.values())
-    tong['sua'], m = so_lan_sua(bo, files)
-    ng = CFG[bo]['nguong']; nh = CFG[bo].get('nhac', {})
-    vuot = [f"{k} {tong[k]} > {ng[k]}" for k in ng if tong[k] > ng[k]]
-    print(f"\n## Bộ {bo} — {len(files)} file bản luật · mốc nâng cấp gần nhất: {m or 'chưa có'}")
-    print('  ' + ' · '.join(f"{k} {tong[k]}/{ng[k]}" for k in ng) + f"  (độ lớn: {tong['dong']} dòng · sửa {tong['sua']} lần)")
-    for k in nh:
-        if tong[k] > nh[k]: print(f"  · nhắc: {k} {tong[k]} > {nh[k]} — xem có ý trùng mới không (không kêu tái bản)")
-    top = sorted(per.items(), key=lambda kv: -(kv[1]['dau_ngay'] + 3 * kv[1]['ghi_de']))[: (len(per) if CHI_TIET else 6)]
+exit_code = 0; sets_over_threshold = []
+for rule_set in (selected_sets or [name for name in RULE_SETS if not name.startswith('_')]):
+    if rule_set not in RULE_SETS: print(f'không có bộ "{rule_set}" trong rule-sets.json'); continue
+    files = rule_files(rule_set)
+    per_file = {}; files_of_sentence = defaultdict(set); totals = defaultdict(int); texts = {}
+    for relative in files:
+        text = read_rules(relative); texts[relative] = text
+        metrics = {'date_stamps': len(DATE_STAMP.findall(text)), 'overrides': len(OVERRIDE.findall(text)) + len(UPPERCASE_REPLACE.findall(text)), 'lines': text.count('\n') + 1,
+                   'abbreviations': len(ABBREVIATION.findall(CODE.sub(' ', text))), 'arrows': count_arrow_lines(text)}
+        per_file[relative] = metrics
+        for name, value in metrics.items(): totals[name] += value
+        for sentence in set(sentences(text)): files_of_sentence[sentence].add(relative)
+    duplicates = {sentence: sentence_files for sentence, sentence_files in files_of_sentence.items() if len(sentence_files) > 1}
+    totals['duplicates'] = len(duplicates)
+    near_pairs = near_duplicates(texts); totals['near_duplicates'] = sum(len(pairs) for pairs in near_pairs.values())
+    totals['edits'], milestone = edit_count(rule_set, files)
+    thresholds = RULE_SETS[rule_set]['thresholds']; reminders = RULE_SETS[rule_set].get('reminders', {})
+    exceeded = [f"{name} {totals[name]} > {thresholds[name]}" for name in thresholds if totals[name] > thresholds[name]]
+    print(f"\n## Bộ {rule_set} — {len(files)} file bản luật · mốc nâng cấp gần nhất: {milestone or 'chưa có'}")
+    print('  ' + ' · '.join(f"{name} {totals[name]}/{thresholds[name]}" for name in thresholds) + f"  (độ lớn: {totals['lines']} dòng · sửa {totals['edits']} lần)")
+    for name in reminders:
+        if totals[name] > reminders[name]: print(f"  · nhắc: {name} {totals[name]} > {reminders[name]} — xem có ý trùng mới không (không kêu tái bản)")
+    top = sorted(per_file.items(), key=lambda item: -(item[1]['date_stamps'] + 3 * item[1]['overrides']))[: (len(per_file) if DETAILS else 6)]
     print('  File chồng nhiều nhất:')
-    for r, d in top:
-        if d['dau_ngay'] + d['ghi_de']: print(f"   - {r}: {d['dau_ngay']} dấu ngày · {d['ghi_de']} câu ghi đè · {d['dong']} dòng")
-    if trung:
-        print(f'  Câu trùng ở nhiều file ({len(trung)}):' + ('' if CHI_TIET else ' (3 câu đầu, --details để xem hết)'))
-        for c, fs in list(trung.items())[: (len(trung) if CHI_TIET else 3)]:
-            print(f"   - \"{c[:90]}…\" ở {', '.join(sorted(fs))}")
-    if gt:
-        print(f'  Cặp file có dòng gần trùng ({len(gt)}):' + ('' if CHI_TIET else ' (6 cặp nhiều nhất, --details để xem hết)'))
-        for (a, b), v in sorted(gt.items(), key=lambda kv: -len(kv[1]))[: (len(gt) if CHI_TIET else 6)]:
-            print(f"   - {len(v)} · {a} ↔ {b} (dòng {', '.join(f'{x}↔{y}' for x, y in v[:4])})")
-    if vuot:
-        ket = 1; vuot_bo.append(f"{bo} ({'; '.join(vuot)})"); print(f"  ⇒ bộ {bo} vượt ngưỡng: " + '; '.join(vuot))
+    for relative, metrics in top:
+        if metrics['date_stamps'] + metrics['overrides']: print(f"   - {relative}: {metrics['date_stamps']} dấu ngày · {metrics['overrides']} câu ghi đè · {metrics['lines']} dòng")
+    if duplicates:
+        print(f'  Câu trùng ở nhiều file ({len(duplicates)}):' + ('' if DETAILS else ' (3 câu đầu, --details để xem hết)'))
+        for sentence, sentence_files in list(duplicates.items())[: (len(duplicates) if DETAILS else 3)]:
+            print(f"   - \"{sentence[:90]}…\" ở {', '.join(sorted(sentence_files))}")
+    if near_pairs:
+        print(f'  Cặp file có dòng gần trùng ({len(near_pairs)}):' + ('' if DETAILS else ' (6 cặp nhiều nhất, --details để xem hết)'))
+        for (first_file, second_file), pairs in sorted(near_pairs.items(), key=lambda item: -len(item[1]))[: (len(near_pairs) if DETAILS else 6)]:
+            print(f"   - {len(pairs)} · {first_file} ↔ {second_file} (dòng {', '.join(f'{first}↔{second}' for first, second in pairs[:4])})")
+    if exceeded:
+        exit_code = 1; sets_over_threshold.append(f"{rule_set} ({'; '.join(exceeded)})"); print(f"  ⇒ bộ {rule_set} vượt ngưỡng: " + '; '.join(exceeded))
     else:
-        print(f"  ⇒ bộ {bo} dưới ngưỡng.")
-print('\n' + (f"⇒ NÊN NÂNG CẤP (continuous-learning Việc 4 (nâng cấp bộ não), dọn bằng restructure): vượt ngưỡng ở {', '.join(vuot_bo)}" if vuot_bo else "⇒ Chưa cần nâng cấp."))
-sys.exit(ket)
+        print(f"  ⇒ bộ {rule_set} dưới ngưỡng.")
+print('\n' + (f"⇒ NÊN NÂNG CẤP (continuous-learning Việc 4 (nâng cấp bộ não), dọn bằng restructure): vượt ngưỡng ở {', '.join(sets_over_threshold)}" if sets_over_threshold else "⇒ Chưa cần nâng cấp."))
+sys.exit(exit_code)

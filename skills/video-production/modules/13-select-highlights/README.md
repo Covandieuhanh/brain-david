@@ -31,7 +31,7 @@ của bản dài); người dựng luôn dựng lại từ đầu.
 zsh $BASE/scripts/check-environment.sh
 zsh $SKILL/scripts/create-highlights.sh "<thư mục dự án gốc | video dài>" <tên-ngắn> ["<phụ đề .srt/.vtt>"]   # chạy nền; dòng cuối = $P
 ```
-Kết quả nằm ở `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/3-highlights/`: `nguon.<ext>`, `type.txt` (podcast · self-filmed · unclear), `checks/source/`: `transcript.srt`, `word-timestamps.srt`,
+Kết quả nằm ở `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/3-highlights/`: `source.<ext>`, `type.txt` (podcast · self-filmed · unclear), `checks/source/`: `transcript.srt`, `word-timestamps.srt`,
 `loudness-005s.txt` (độ lớn tiếng mỗi 0,05 s), `frame-sheet.jpg`; từ dự án gốc thêm `captions-source.js` (lời đã sửa chính tả — nguồn chữ chính),
 `scenes-source.js` (tên tập, người nói, kịch bản gốc), `source-project.txt`. Khi đầu vào là file video, skill chép lời bằng whisper.cpp và `large-v3-turbo`
 (không dùng faster-whisper hay pip); khi `type.txt = unclear`, người dựng xem `frame-sheet.jpg` rồi quyết định theo bảng bước 0.
@@ -46,23 +46,23 @@ rồi ghi vào đầu `$P/cut-plan.md`:
 - **Các ý lớn** theo thứ tự video (mốc bắt đầu, 1 câu nguyên văn tiêu biểu). · **Lằn ranh**: câu nào bị loại (bước 5).
 
 Gán vai cho từng câu:
-- **CHAM** — câu mở mạnh, có xung đột, nghịch lý hoặc chạm nỗi đau, đứng riêng vẫn hiểu.
-- **DAUHIEU** — tình huống người xem nhận ra mình. · **GOCRE** — giải thích vì sao gặp vướng mắc / điều nghịch lý cốt lõi.
-- **BUOC** — một bước trong cách làm. · **HANHDONG** — lời giao việc cụ thể ("dừng video, viết ra…", "trong 48 giờ…").
-- **KEUGOI** — mời bình luận/làm theo, câu hỏi kết, "Vấn đề:" / "Kết quả:". · **KETQUA** — điều thay đổi khi làm được.
-- **CHUYEN** — kể chuyện cá nhân. · **THUA** — chào hỏi, lặp ý, "như mình nói ở trên", chuyển đoạn, từ đệm.
+- **HOOK** (câu chạm) — câu mở mạnh, có xung đột, nghịch lý hoặc chạm nỗi đau, đứng riêng vẫn hiểu.
+- **RECOGNITION** (dấu hiệu) — tình huống người xem nhận ra mình. · **ROOT_CAUSE** (gốc rễ) — giải thích vì sao gặp vướng mắc / điều nghịch lý cốt lõi.
+- **STEP** (bước) — một bước trong cách làm. · **ACTION** (hành động) — lời giao việc cụ thể ("dừng video, viết ra…", "trong 48 giờ…").
+- **CALL_TO_ACTION** (lời kêu gọi) — mời bình luận/làm theo, câu hỏi kết, "Vấn đề:" / "Kết quả:". · **RESULT** (kết quả) — điều thay đổi khi làm được.
+- **STORY** (chuyện kể) — kể chuyện cá nhân. · **FILLER** (phần thừa) — chào hỏi, lặp ý, "như mình nói ở trên", chuyển đoạn, từ đệm.
 
 ### 3. Tự chọn ý theo 4 câu, rồi chọn câu cho từng clip
-**AI không hỏi David chọn đoạn.** Bốn câu hỏi `boi_canh`, `y_tron`, `mang_ve`, `chua_lai` ở đầu `cut-highlights/SKILL.md` là tiêu chí chọn; số clip và độ dài theo ý, không có số cố định.
+**AI không hỏi David chọn đoạn.** Bốn câu hỏi `context`, `complete_idea`, `takeaway`, `remainder` ở đầu `cut-highlights/SKILL.md` là tiêu chí chọn; số clip và độ dài theo ý, không có số cố định.
 Từ bản đồ bước 2, liệt kê các **khoảnh khắc ứng viên** (một chuyện kể, một nghịch lý, một con số gây sốc, một lời khuyên làm được
 ngay…) kèm mốc; chấm theo 4 câu trước, rồi theo câu mở (mục 6 dưới). Giữ các ý đạt đủ 4 câu, khác nhau rõ
 (luật bốn bước làm việc), đặt tên clip A (mạnh nhất), B, C… Với **mỗi clip**, chọn câu phục vụ lời hứa cốt lõi hoặc ý lớn của khoảnh khắc đó:
-1. Một câu CHAM mạnh nhất (lấy từ đâu cũng được).
-2. 1–2 câu DAUHIEU / GOCRE nối tự nhiên với câu chạm — là ý chính của cả video, không phải chi tiết phụ.
-3. Đúng **một** việc HANHDONG — ưu tiên việc làm được ngay khi đang xem; là việc lời kêu gọi chính nhắm tới. Bỏ nhãn "bước 1"
+1. Một câu HOOK mạnh nhất (lấy từ đâu cũng được).
+2. 1–2 câu RECOGNITION / ROOT_CAUSE nối tự nhiên với câu chạm — là ý chính của cả video, không phải chi tiết phụ.
+3. Đúng **một** việc ACTION — ưu tiên việc làm được ngay khi đang xem; là việc lời kêu gọi chính nhắm tới. Bỏ nhãn "bước 1"
    nếu clip không có các bước kia (bắt đầu câu ở chữ sau nhãn).
-4. **Lời kêu gọi chính** — nếu clip có; thêm câu mạnh nhất về cảm xúc + KETQUA nếu chúng làm điểm chốt cảm xúc mạnh hơn.
-5. Chỉ thêm CHUYEN/BUOC khi thiếu nó thì hành động không hiểu được, và vẫn trong giới hạn thời gian.
+4. **Lời kêu gọi chính** — nếu clip có; thêm câu mạnh nhất về cảm xúc + RESULT nếu chúng làm điểm chốt cảm xúc mạnh hơn.
+5. Chỉ thêm STORY/STEP khi thiếu nó thì hành động không hiểu được, và vẫn trong giới hạn thời gian.
 
 6. **Câu mở đầu** chấm theo: bất ngờ / kết quả lớn ("họ sống thọ… không bị bệnh tật nhiều") = **tiền cược** (sinh mạng, tiền,
    "còn 5 phút để sống") = **kết quả trước, quá khứ sau** ("3 năm sau khi bị chê… gọi vốn 5 triệu USD") = **câu đố cho người
@@ -100,7 +100,7 @@ Bất kể kiểu nào:
 - Hành động không làm được nếu không xem bản đầy đủ; câu cắt giữa chừng, mất chủ ngữ hoặc mất ý; đổi chỗ làm lệch nghĩa.
 
 Người dựng loại mọi câu liên quan tới **lằn ranh** (`../shared-rules.md` mục 1). Câu bị loại mà là câu chủ chốt thì báo David, **không tự sửa lời**.
-Clip không có câu HANHDONG hoặc KEUGOI dùng được thì không dừng: kết ở câu chốt ý, clip vẫn phải đạt `mang_ve`
+Clip không có câu ACTION hoặc CALL_TO_ACTION dùng được thì không dừng: kết ở câu chốt ý, clip vẫn phải đạt `takeaway`
 (`cut-highlights` luật không tự động vào mạng xã hội và quyền riêng tư); không thêm chữ, không ghép câu kêu gọi từ chỗ khác.
 
 ### 6. Cắt ghép + tự kiểm
@@ -108,13 +108,13 @@ Viết `$P/options.json` — mỗi clip một mục trong `options` (A, B, C…)
 `text` = nguyên văn câu (từ captions-source.js nếu có):
 ```json
 {"options": [
-  {"id": "A", "layout": "Giao việc sớm, chốt cuối", "chon_y": {"boi_canh": "…", "y_tron": "…", "mang_ve": "…", "chua_lai": "…"}, "pieces": [
-    {"start": 4.60, "end": 8.30, "role": "CHAM", "text": "…nguyên văn…"},
-    {"start": 263.35, "end": 269.28, "role": "HANHDONG", "text": "…"},
-    {"start": 379.12, "end": 384.72, "role": "KEUGOI", "text": "…", "zoom": true}]},
+  {"id": "A", "layout": "Giao việc sớm, chốt cuối", "selection": {"context": "…", "complete_idea": "…", "takeaway": "…", "remainder": "…"}, "pieces": [
+    {"start": 4.60, "end": 8.30, "role": "HOOK", "text": "…nguyên văn…"},
+    {"start": 263.35, "end": 269.28, "role": "ACTION", "text": "…"},
+    {"start": 379.12, "end": 384.72, "role": "CALL_TO_ACTION", "text": "…", "zoom": true}]},
   {"id": "B", "layout": "Vòng lặp", "pieces": [ … ]}
 ],
- "endcard": {"title": "<tên tập gốc>", "speaker": "<tên người nói>"}}
+ "end_card": {"title": "<tên tập gốc>", "speaker": "<tên người nói>"}}
 ```
 **Rà soát mốc theo độ lớn tiếng** (mốc từ Whisper thường lệch 0,5–1,6 s ở chỗ ngắt câu: chữ đầu bị kéo sớm vào khoảng lặng — cắt theo
 đó tràn đuôi chữ câu trước; chữ cuối kéo dài vào câu sau):
@@ -124,11 +124,11 @@ python3 -I $SKILL/scripts/check-loudness.py "$P"           # dải █/▁ quanh
 Mốc ngoài `options.json` (cắt bản theo hướng, nối đoạn): `break-points.py <video> <giây>…` (khối 02). Người dựng sửa options.json theo mốc đề xuất. "⚠ lệch > 1 s" thì nhìn dải xác nhận; "⚠ nói liền" thì giữ mốc Whisper, hoặc lấy luôn chữ
 nối ("Nhưng…") nếu câu vẫn đúng nghĩa, rồi để bước kiểm lời quyết. Rồi:
 ```bash
-python3 -I $SKILL/scripts/cut-highlights.py "$P"          # cắt bản kiểm lời cat/A.mp4, cat/B.mp4… (chạy nền)
+python3 -I $SKILL/scripts/cut-highlights.py "$P"          # cắt bản kiểm lời cuts/A.mp4, cuts/B.mp4… (chạy nền)
 ```
 Kết quả: `cuts/<id>.mp4` (khung như nguồn) + `cuts/<id>.md` (4 câu, lời đọc nối, mốc đoạn ghép, bảng cắt, tổng thời lượng, **kiểm lời**) + `cuts/<id>-map.json`
-+ `cuts/<id>-check.txt`. Thiếu `chon_y` thì script dừng. Script tự: lùi 0,15 s / thêm 0,25 s · gộp câu liền nhau (tối đa 0,6 s) · cắt lặng > 0,6 s giữa câu · **chèn** 1 s lặng
-(giữ khung cuối) sau KEUGOI kết bằng "?" và sau KEUGOI cuối clip — không lấy tiếng nguồn phía sau vì câu kế có thể nói liền ·
++ `cuts/<id>-check.txt`. Thiếu `selection` thì script dừng. Script tự: lùi 0,15 s / thêm 0,25 s · gộp câu liền nhau (tối đa 0,6 s) · cắt lặng > 0,6 s giữa câu · **chèn** 1 s lặng
+(giữ khung cuối) sau CALL_TO_ACTION kết bằng "?" và sau CALL_TO_ACTION cuối clip — không lấy tiếng nguồn phía sau vì câu kế có thể nói liền ·
 `zoom: true` giữ nguyên câu, không dồn khung · **cắt cứng** ở mỗi điểm nối + **rút khoảng lặng ít nhất 0,45 s trong câu** (`silences.py`, trừ câu
 `zoom`) · fade âm ở điểm nối · tiếng fltp 48 kHz stereo · **chép lời lại bản cắt** và so với `text`.
 **Kiểm lời phải khớp**: chữ thừa ở điểm nối là do tràn đuôi câu bên cạnh thì thu hẹp mốc; chữ thiếu là do bị cắt cụt thì nới rộng mốc; lệch kiểu "nhé/nhá" là

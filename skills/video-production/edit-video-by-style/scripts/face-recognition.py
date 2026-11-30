@@ -9,68 +9,68 @@ import json, os, sys
 
 import cv2
 try:
-    import mediapipe as mp          # đo độ mở miệng; máy Windows / Linux chip ARM chưa có bản MediaPipe → chỉ dò khung mặt (m = 0)
+    import mediapipe       # đo độ mở miệng; máy Windows / Linux chip ARM chưa có bản MediaPipe → chỉ dò khung mặt (m = 0)
 except ImportError:
-    mp = None
+    mediapipe = None
 
 CACHE = os.path.expanduser("~/.cache/edit-video-by-style")
 YUNET = os.path.join(CACHE, "face_detection_yunet_2023mar.onnx")
 LANDMARK = os.path.join(CACHE, "face_landmarker.task")
-HE_SO = {"cx": 0.0, "cy": 0.0, "sw": 1.0, "sh": 1.0, "m": 1.0, "nguong": 0.9}
-_hs = os.path.join(os.path.dirname(os.path.abspath(__file__)), "face-coefficients.json")
-if os.path.exists(_hs):
-    HE_SO.update({k: v for k, v in json.load(open(_hs, encoding="utf-8")).items() if k in HE_SO})
-MOI_TRONG = [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95]   # viền môi trong
-PHONG = 2          # phóng khung lên 2 lần trước khi dò (mặt 20 px → 40 px)
-# nguong 0.9: đo trên 255 khung, khớp Vision ~90% (Vision bỏ sót mặt nghiêng, YuNet vẫn bắt; ngưỡng thấp hơn thì thêm mặt giả)
+COEFFICIENTS = {"center_x_offset": 0.0, "center_y_offset": 0.0, "width_scale": 1.0, "height_scale": 1.0, "mouth_scale": 1.0, "threshold": 0.9}
+coefficients_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "face-coefficients.json")
+if os.path.exists(coefficients_path):
+    COEFFICIENTS.update({key: value for key, value in json.load(open(coefficients_path, encoding="utf-8")).items() if key in COEFFICIENTS})
+INNER_LIP_POINTS = [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95]   # viền môi trong
+UPSCALE = 2          # phóng khung lên 2 lần trước khi dò (mặt 20 px → 40 px)
+# ngưỡng 0.9 (khoá threshold): đo trên 255 khung, khớp Vision ~90% (Vision bỏ sót mặt nghiêng, YuNet vẫn bắt; ngưỡng thấp hơn thì thêm mặt giả)
 
 
-def mo_mieng(lm, img, x, y, w, h):
+def mouth_opening(landmarker, image, x, y, width, height):
     """Độ mở miệng / chiều cao mặt, đọc trên phần mặt phóng to 256 px (khung vuông, chừa lề 40%)."""
-    H, W = img.shape[:2]
-    c = max(w, h) * 1.8
-    x0, y0 = int(max(0, x + w / 2 - c / 2)), int(max(0, y + h / 2 - c / 2))
-    x1, y1 = int(min(W, x + w / 2 + c / 2)), int(min(H, y + h / 2 + c / 2))
+    image_height, image_width = image.shape[:2]
+    crop_size = max(width, height) * 1.8
+    x0, y0 = int(max(0, x + width / 2 - crop_size / 2)), int(max(0, y + height / 2 - crop_size / 2))
+    x1, y1 = int(min(image_width, x + width / 2 + crop_size / 2)), int(min(image_height, y + height / 2 + crop_size / 2))
     if x1 - x0 < 4 or y1 - y0 < 4:
         return 0.0
-    crop = cv2.resize(img[y0:y1, x0:x1], (256, 256), interpolation=cv2.INTER_CUBIC)
-    r = lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)))
-    if not r.face_landmarks:
+    crop = cv2.resize(image[y0:y1, x0:x1], (256, 256), interpolation=cv2.INTER_CUBIC)
+    result = landmarker.detect(mediapipe.Image(image_format=mediapipe.ImageFormat.SRGB, data=cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)))
+    if not result.face_landmarks:
         return 0.0
-    pts = r.face_landmarks[0]
-    ly = [pts[i].y for i in MOI_TRONG]
-    fy = [p.y for p in pts]
-    return (max(ly) - min(ly)) / max(1e-6, max(fy) - min(fy))
+    points = result.face_landmarks[0]
+    lip_y = [points[i].y for i in INNER_LIP_POINTS]
+    face_y = [point.y for point in points]
+    return (max(lip_y) - min(lip_y)) / max(1e-6, max(face_y) - min(face_y))
 
 
-def main(d, out):
-    files = sorted(f for f in os.listdir(d) if f.endswith(".jpg"))
-    det = None
-    res = []
-    if mp is None:
+def main(frames_dir, output_path):
+    files = sorted(file_name for file_name in os.listdir(frames_dir) if file_name.endswith(".jpg"))
+    detector = None
+    results = []
+    if mediapipe is None:
         print("⚠ thiếu MediaPipe: chỉ dò khung mặt, không đo độ mở miệng (đoán người nói kém hơn)", file=sys.stderr)
-    lm = mp.tasks.vision.FaceLandmarker.create_from_options(mp.tasks.vision.FaceLandmarkerOptions(
-        base_options=mp.tasks.BaseOptions(model_asset_path=LANDMARK), num_faces=1)) if mp else None
+    landmarker = mediapipe.tasks.vision.FaceLandmarker.create_from_options(mediapipe.tasks.vision.FaceLandmarkerOptions(
+        base_options=mediapipe.tasks.BaseOptions(model_asset_path=LANDMARK), num_faces=1)) if mediapipe else None
     try:
-        for f in files:
-            img = cv2.imread(os.path.join(d, f))
-            H, W = img.shape[:2]
-            big = cv2.resize(img, (W * PHONG, H * PHONG), interpolation=cv2.INTER_CUBIC)
-            if det is None:
-                det = cv2.FaceDetectorYN.create(YUNET, "", (W * PHONG, H * PHONG), HE_SO["nguong"], 0.3, 50)
-            det.setInputSize((W * PHONG, H * PHONG))
-            _, found = det.detect(big)
+        for file_name in files:
+            image = cv2.imread(os.path.join(frames_dir, file_name))
+            image_height, image_width = image.shape[:2]
+            enlarged = cv2.resize(image, (image_width * UPSCALE, image_height * UPSCALE), interpolation=cv2.INTER_CUBIC)
+            if detector is None:
+                detector = cv2.FaceDetectorYN.create(YUNET, "", (image_width * UPSCALE, image_height * UPSCALE), COEFFICIENTS["threshold"], 0.3, 50)
+            detector.setInputSize((image_width * UPSCALE, image_height * UPSCALE))
+            _, found = detector.detect(enlarged)
             faces = []
             for row in (found if found is not None else []):
-                x, y, w, h = [float(v) / PHONG for v in row[:4]]
-                cx, cy = x + w / 2 + HE_SO["cx"] * w, y + h / 2 + HE_SO["cy"] * h
-                ww, hh = w * HE_SO["sw"], h * HE_SO["sh"]
-                m = mo_mieng(lm, img, x, y, w, h) * HE_SO["m"] if lm else 0.0
-                faces.append({"x": (cx - ww / 2) / W, "y": (cy - hh / 2) / H, "w": ww / W, "h": hh / H, "m": m})
-            res.append(faces)
+                x, y, width, height = [float(value) / UPSCALE for value in row[:4]]
+                center_x, center_y = x + width / 2 + COEFFICIENTS["center_x_offset"] * width, y + height / 2 + COEFFICIENTS["center_y_offset"] * height
+                scaled_width, scaled_height = width * COEFFICIENTS["width_scale"], height * COEFFICIENTS["height_scale"]
+                mouth = mouth_opening(landmarker, image, x, y, width, height) * COEFFICIENTS["mouth_scale"] if landmarker else 0.0
+                faces.append({"x": (center_x - scaled_width / 2) / image_width, "y": (center_y - scaled_height / 2) / image_height, "width": scaled_width / image_width, "height": scaled_height / image_height, "mouthOpening": mouth})
+            results.append(faces)
     finally:
-        if lm: lm.close()
-    json.dump(res, open(out, "w"))
+        if landmarker: landmarker.close()
+    json.dump(results, open(output_path, "w"))
     print(f"{len(files)} khung")
 
 

@@ -4,6 +4,6 @@
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 LOG="$HOME/.claude/logs/sync-brain.log"
 mkdir -p "$(dirname "$LOG")"
-CTY="$HOME/Documents/brain-veltrix"   # bộ não công ty (kho private riêng): đẩy luôn nếu có trên máy
-( echo "== $(date '+%F %T')"; bash "$REPO/automation/sync.sh" --push; [ -x "$CTY/sync.sh" ] && bash "$CTY/sync.sh" ) >>"$LOG" 2>&1 &
+COMPANY_BRAIN="$HOME/Documents/brain-veltrix"   # bộ não công ty (kho private riêng): đẩy luôn nếu có trên máy
+( echo "== $(date '+%F %T')"; bash "$REPO/automation/sync.sh" --push; [ -x "$COMPANY_BRAIN/sync.sh" ] && bash "$COMPANY_BRAIN/sync.sh" ) >>"$LOG" 2>&1 &
 exit 0

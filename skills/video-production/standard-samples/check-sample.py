@@ -2,69 +2,72 @@
 """BỘ MẪU CHUẨN — chạy sau MỖI lần sửa khối / thư viện hình / hồ sơ (đợt 4, 2026-11-04).
   python3 -I check-sample.py [tên mẫu …] [--approve]
 Với mỗi mẫu trong samples.json: dựng lại dự án mẫu bằng KHUNG DỰNG + THƯ VIỆN + HỒ SƠ hiện tại (chép template mới, giữ dữ liệu cũ của dự
-án: lời, kịch bản, mốc), chụp các khung cố định, ghép tờ `<tên>/new.jpg`, so với `<tên>/standard.jpg` (SSIM; < 0,97 = có thay đổi hình
+án: lời, kịch bản, mốc), chụp các khung cố định, ghép tờ `<tên>/new.jpg`, so với `<tên>/standard.jpg` (SSIM dưới 0,97 = có thay đổi hình
 → mở 2 tờ xem có đúng ý không). `--approve` = nhận bản mới làm chuẩn. Không đụng dự án gốc (làm trong thư mục tạm)."""
 import json, os, re, shutil, subprocess, sys, tempfile
-HERE = os.path.dirname(os.path.realpath(__file__)); D = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(D, "modules")); import brand_profile as hoso
-ENV = dict(os.environ, PATH="/opt/homebrew/bin:" + os.environ.get("PATH", ""))
-TPL = {"remotion": os.path.join(D, "edit-video-by-style/assets/remotion-template"), "montage": os.path.join(D, "edit-video-by-style/archive/montage-template")}
-DATA = {"remotion": ["captions.js", "scenes.js", "projects.js", "position.js", "speakers.js", "audio-envelope.js", "highlights.js", "output.js"],
-        "montage": ["cut-list.js", "layer-lift.js"]}
-args = [a for a in sys.argv[1:] if not a.startswith("--")]; CHOT = "--approve" in sys.argv
-run = lambda *c, **k: subprocess.run(list(c), check=True, env=ENV, **k)
-def link_tree(src, dst):
-    for root, _, files in os.walk(src):
-        rd = os.path.join(dst, os.path.relpath(root, src)); os.makedirs(rd, exist_ok=True)
-        for f in files:
-            s, t = os.path.join(root, f), os.path.join(rd, f)
-            try: os.link(os.path.realpath(s), t)
-            except OSError: shutil.copy2(s, t)
-def sheet(imgs, out, w=360):
-    ins = sum((["-i", i] for i in imgs), [])
-    fl = ";".join(f"[{k}]scale={w}:-2,pad={w}:ih:0:0[s{k}]" for k in range(len(imgs))) + ";" + "".join(f"[s{k}]" for k in range(len(imgs))) + f"hstack=inputs={len(imgs)}"
-    run("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fl, "-frames:v", "1", out)
-res = []
-for m in json.load(open(os.path.join(HERE, "samples.json"), encoding="utf-8")):
-    if args and m["ten"] not in args: continue
-    P = os.path.expanduser(m["du_an"]); W = tempfile.mkdtemp(prefix=f"sample-{m['ten']}-"); M = os.path.join(W, "motion")
-    shutil.copytree(TPL[m["khung"]], M, symlinks=False)          # bản thật thư viện hình (src/lib)
-    for f in DATA[m["khung"]]:
-        s = os.path.join(P, "motion/src", f)
-        if os.path.exists(s): shutil.copy2(s, os.path.join(M, "src", f))
-    hoso.dump(m["loai"], os.path.join(M, "src/profile.json"))
-    os.symlink(os.path.join(P, "motion/node_modules"), os.path.join(M, "node_modules"))
-    if os.path.isdir(os.path.join(P, "motion/public")): link_tree(os.path.join(P, "motion/public"), os.path.join(M, "public"))
-    for extra in m.get("them_canh", []):
-        p = os.path.join(M, "src/scenes.js"); s = open(p, encoding="utf-8").read()
-        s = s.replace("export const SCENES = [\n", "export const SCENES = [\n  " + extra + ",\n", 1); open(p, "w", encoding="utf-8").write(s)
-    imgs = []
-    if m["khung"] == "remotion":
-        os.symlink(os.path.join(P, "media"), os.path.join(W, "media"))   # preview-stills.mjs đọc ../media/<source>
-        shots = [f"{i}@{t}" for i, t in m["chup"]] + [f"captions@{t}" for _, t in m["chup"]]
-        run("node", "preview-stills.mjs", *shots, cwd=M, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        pod = "podcast: true" in open(os.path.join(M, "src/projects.js")).read()
-        base_v = os.path.join(P, "media/source-video.mp4")
-        for i, t in m["chup"]:
-            o = os.path.join(W, f"{i}@{t}.jpg"); ov = os.path.join(W, "checks/motion", f"{i}@{t}.png"); pd = os.path.join(W, "checks/motion", f"captions@{t}.png")
-            if pod or not os.path.exists(base_v):
-                bg = os.path.join(W, "checks/motion", f"nen@{t}.png")
-                if not os.path.exists(bg): run("node", "preview-stills.mjs", f"nen@{t}", cwd=M, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                run("ffmpeg", "-v", "error", "-y", "-i", bg, "-i", ov, "-i", pd, "-filter_complex", "[0][1]overlay[a];[a][2]overlay", "-frames:v", "1", o)
+HERE = os.path.dirname(os.path.realpath(__file__)); VIDEO_PRODUCTION_DIR = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(VIDEO_PRODUCTION_DIR, "modules")); import brand_profile
+NODE_ENVIRONMENT = dict(os.environ, PATH="/opt/homebrew/bin:" + os.environ.get("PATH", ""))
+TEMPLATES = {"remotion": os.path.join(VIDEO_PRODUCTION_DIR, "edit-video-by-style/assets/remotion-template"), "montage": os.path.join(VIDEO_PRODUCTION_DIR, "edit-video-by-style/archive/montage-template")}
+DATA_FILES = {"remotion": ["captions.js", "scenes.js", "projects.js", "position.js", "speakers.js", "audio-envelope.js", "highlights.js", "output.js"],
+              "montage": ["cut-list.js", "layer-lift.js"]}
+# samples.json mỗi mẫu: {"name", "profile_type", "template": "remotion" | "montage", "project", "shots": [[mã cảnh, giây]], "still_seconds"?, "extra_scenes"?}
+# Mã cảnh "background" không có trong dự án nên ảnh chụp chỉ còn nền (dùng làm nền cho podcast).
+selected_names = [argument for argument in sys.argv[1:] if not argument.startswith("--")]; APPROVE = "--approve" in sys.argv
+run = lambda *command, **options: subprocess.run(list(command), check=True, env=NODE_ENVIRONMENT, **options)
+def link_tree(source_dir, destination_dir):
+    for root, _, files in os.walk(source_dir):
+        relative_dir = os.path.join(destination_dir, os.path.relpath(root, source_dir)); os.makedirs(relative_dir, exist_ok=True)
+        for file_name in files:
+            source_path, target_path = os.path.join(root, file_name), os.path.join(relative_dir, file_name)
+            try: os.link(os.path.realpath(source_path), target_path)
+            except OSError: shutil.copy2(source_path, target_path)
+def contact_sheet(images, output_path, width=360):
+    inputs = sum((["-i", image] for image in images), [])
+    filter_graph = ";".join(f"[{index}]scale={width}:-2,pad={width}:ih:0:0[s{index}]" for index in range(len(images))) + ";" + "".join(f"[s{index}]" for index in range(len(images))) + f"hstack=inputs={len(images)}"
+    run("ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", filter_graph, "-frames:v", "1", output_path)
+results = []
+for sample in json.load(open(os.path.join(HERE, "samples.json"), encoding="utf-8")):
+    if selected_names and sample["name"] not in selected_names: continue
+    project_dir = os.path.expanduser(sample["project"]); work_dir = tempfile.mkdtemp(prefix=f"sample-{sample['name']}-"); motion_dir = os.path.join(work_dir, "motion")
+    shutil.copytree(TEMPLATES[sample["template"]], motion_dir, symlinks=False)   # bản thật thư viện hình (src/lib)
+    for file_name in DATA_FILES[sample["template"]]:
+        source_path = os.path.join(project_dir, "motion/src", file_name)
+        if os.path.exists(source_path): shutil.copy2(source_path, os.path.join(motion_dir, "src", file_name))
+    brand_profile.dump(sample["profile_type"], os.path.join(motion_dir, "src/profile.json"))
+    os.symlink(os.path.join(project_dir, "motion/node_modules"), os.path.join(motion_dir, "node_modules"))
+    if os.path.isdir(os.path.join(project_dir, "motion/public")): link_tree(os.path.join(project_dir, "motion/public"), os.path.join(motion_dir, "public"))
+    for extra_scene in sample.get("extra_scenes", []):
+        scenes_path = os.path.join(motion_dir, "src/scenes.js"); scenes_source = open(scenes_path, encoding="utf-8").read()
+        scenes_source = scenes_source.replace("export const SCENES = [\n", "export const SCENES = [\n  " + extra_scene + ",\n", 1); open(scenes_path, "w", encoding="utf-8").write(scenes_source)
+    images = []
+    if sample["template"] == "remotion":
+        os.symlink(os.path.join(project_dir, "media"), os.path.join(work_dir, "media"))   # preview-stills.mjs đọc ../media/<source>
+        shots = [f"{scene_id}@{seconds}" for scene_id, seconds in sample["shots"]] + [f"captions@{seconds}" for _, seconds in sample["shots"]]
+        run("node", "preview-stills.mjs", *shots, cwd=motion_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        is_podcast = "podcast: true" in open(os.path.join(motion_dir, "src/projects.js")).read()
+        base_video = os.path.join(project_dir, "media/source-video.mp4")
+        for scene_id, seconds in sample["shots"]:
+            output_image = os.path.join(work_dir, f"{scene_id}@{seconds}.jpg"); overlay_image = os.path.join(work_dir, "checks/motion", f"{scene_id}@{seconds}.png"); captions_image = os.path.join(work_dir, "checks/motion", f"captions@{seconds}.png")
+            if is_podcast or not os.path.exists(base_video):
+                background_image = os.path.join(work_dir, "checks/motion", f"background@{seconds}.png")
+                if not os.path.exists(background_image): run("node", "preview-stills.mjs", f"background@{seconds}", cwd=motion_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                run("ffmpeg", "-v", "error", "-y", "-i", background_image, "-i", overlay_image, "-i", captions_image, "-filter_complex", "[0][1]overlay[a];[a][2]overlay", "-frames:v", "1", output_image)
             else:
-                run("ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", base_v, "-i", ov, "-i", pd, "-filter_complex",
-                    "[1]scale=iw:ih[o];[0][o]scale2ref[b][o2];[b][o2]overlay[a];[a][2]overlay", "-frames:v", "1", o)
-            imgs.append(o)
+                run("ffmpeg", "-v", "error", "-y", "-ss", str(seconds), "-i", base_video, "-i", overlay_image, "-i", captions_image, "-filter_complex",
+                    "[1]scale=iw:ih[o];[0][o]scale2ref[b][o2];[b][o2]overlay[a];[a][2]overlay", "-frames:v", "1", output_image)
+            images.append(output_image)
     else:
-        run("node", "stills.mjs", *map(str, m["chup_s"]), cwd=M, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        imgs = [os.path.join(W, "checks/stills", f"{t}.jpg") for t in m["chup_s"]]
-    d = os.path.join(HERE, m["ten"]); os.makedirs(d, exist_ok=True)
-    moi, chuan = os.path.join(d, "new.jpg"), os.path.join(d, "standard.jpg"); sheet(imgs, moi)
-    if CHOT or not os.path.exists(chuan):
-        shutil.copy2(moi, chuan); res.append(f"{m['ten']}: CHỐT làm chuẩn"); continue
-    o = subprocess.run(["ffmpeg", "-v", "info", "-i", moi, "-i", chuan, "-lavfi", "[0][1]scale2ref[a][b];[a][b]ssim", "-f", "null", "-"],
-                       capture_output=True, text=True, env=ENV).stderr
-    v = float(re.search(r"All:([\d.]+)", o).group(1)) if re.search(r"All:([\d.]+)", o) else 0
-    res.append(f"{m['ten']}: SSIM {v:.3f}" + ("  ⚠ hình đổi — mở new.jpg / standard.jpg xem có đúng ý" if v < 0.97 else "  ✓ giữ nguyên"))
-    shutil.rmtree(W, ignore_errors=True)
-print("\n".join(res))
+        run("node", "stills.mjs", *map(str, sample["still_seconds"]), cwd=motion_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        images = [os.path.join(work_dir, "checks/stills", f"{seconds}.jpg") for seconds in sample["still_seconds"]]
+    sample_dir = os.path.join(HERE, sample["name"]); os.makedirs(sample_dir, exist_ok=True)
+    new_sheet, standard_sheet = os.path.join(sample_dir, "new.jpg"), os.path.join(sample_dir, "standard.jpg"); contact_sheet(images, new_sheet)
+    if APPROVE or not os.path.exists(standard_sheet):
+        shutil.copy2(new_sheet, standard_sheet); results.append(f"{sample['name']}: CHỐT làm chuẩn"); continue
+    ssim_log = subprocess.run(["ffmpeg", "-v", "info", "-i", new_sheet, "-i", standard_sheet, "-lavfi", "[0][1]scale2ref[a][b];[a][b]ssim", "-f", "null", "-"],
+                              capture_output=True, text=True, env=NODE_ENVIRONMENT).stderr
+    ssim_match = re.search(r"All:([\d.]+)", ssim_log)
+    ssim = float(ssim_match.group(1)) if ssim_match else 0
+    results.append(f"{sample['name']}: SSIM {ssim:.3f}" + ("  ⚠ hình đổi — mở new.jpg / standard.jpg xem có đúng ý" if ssim < 0.97 else "  ✓ giữ nguyên"))
+    shutil.rmtree(work_dir, ignore_errors=True)
+print("\n".join(results))

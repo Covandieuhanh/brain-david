@@ -14,125 +14,128 @@ import hashlib, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, HERE)
-P = os.path.expanduser(sys.argv[1]) if len(sys.argv) > 1 else sys.exit('cách dùng: check-final.py <dự án> [--stamp-only]')
-CHI_DAU = '--stamp-only' in sys.argv
+project_dir = os.path.expanduser(sys.argv[1]) if len(sys.argv) > 1 else sys.exit('cách dùng: check-final.py <dự án> [--stamp-only]')
+STAMP_ONLY = '--stamp-only' in sys.argv
 ENV = {**os.environ, 'PATH': '/opt/homebrew/bin:' + os.environ.get('PATH', '')}
-F = os.path.join(P, 'final-video.mp4')
-NH = json.load(open(os.path.join(HERE, '../../brand-profiles/shared.json'), encoding='utf-8'))['nhac']
-loi, so = [], {}
+final_path = os.path.join(project_dir, 'final-video.mp4')
+# Khoá con final_loudness_LUFS, tolerance_LU, true_peak_dB chưa có trong bảng lược đồ nên giữ theo tệp brand-profiles/shared.json
+MUSIC_PROFILE = json.load(open(os.path.join(HERE, '../../brand-profiles/shared.json'), encoding='utf-8'))['music']
+errors, measurements = [], {}
 
 
-def sha(f):
-    h = hashlib.sha256()
-    with open(f, 'rb') as x:
-        for k in iter(lambda: x.read(1 << 20), b''):
-            h.update(k)
-    return h.hexdigest()
+def file_sha256(file_path):
+    hasher = hashlib.sha256()
+    with open(file_path, 'rb') as file:
+        for block in iter(lambda: file.read(1 << 20), b''):
+            hasher.update(block)
+    return hasher.hexdigest()
 
 
-def canh_js():
+def load_scenes():
     """Mốc cảnh từ scenes.js (qua node, giống công cụ render). Lỗi đọc thì trả rỗng và báo."""
-    if not os.path.exists(os.path.join(P, 'motion/src/projects.js')):
+    if not os.path.exists(os.path.join(project_dir, 'motion/src/projects.js')):
         return []   # dự án ghép cũ (cut-list.js, khuôn đã lưu trữ): export-show.mjs của dự án đã soát trước khi render
     try:
         from _shared import load
-        return load(P)['scenes']
-    except Exception as e:
-        loi.append(f'không đọc được scenes.js: {e}')
+        return load(project_dir)['scenes']
+    except Exception as error:
+        errors.append(f'không đọc được scenes.js: {error}')
         return []
 
 
-if not os.path.exists(F):
+if not os.path.exists(final_path):
     sys.exit('⛔ chưa có final-video.mp4 (xuất bằng export-final.py)')
-dau_f = os.path.join(P, 'checks/export-stamp.json')
-if not os.path.exists(dau_f):
+stamp_path = os.path.join(project_dir, 'checks/export-stamp.json')
+if not os.path.exists(stamp_path):
     sys.exit('⛔ thiếu dấu xuất chính thức checks/export-stamp.json: bản cuối phải xuất bằng export-final.py của repo, '
              'không dùng script tự viết thay thế')
-dau = json.load(open(dau_f, encoding='utf-8'))
-h = sha(F)
-so['sha256'] = h
-if dau.get('sha256') != h:
-    loi.append('final-video.mp4 đã đổi sau lần xuất chính thức (vân tay lệch dấu xuất): xuất lại bằng export-final.py')
-scenes = canh_js()
-thieu = [s['id'] for s in scenes if s['id'] not in set(dau.get('canh', []))]
-if thieu:
-    loi.append('cảnh trong scenes.js chưa có trong bản xuất: ' + ', '.join(thieu[:8]))
-if CHI_DAU:
-    print('\n'.join('⛔ ' + x for x in loi) if loi else '✓ dấu xuất chính thức khớp file cuối')
-    sys.exit(1 if loi else 0)
+stamp = json.load(open(stamp_path, encoding='utf-8'))
+final_sha256 = file_sha256(final_path)
+measurements['sha256'] = final_sha256
+if stamp.get('sha256') != final_sha256:
+    errors.append('final-video.mp4 đã đổi sau lần xuất chính thức (vân tay lệch dấu xuất): xuất lại bằng export-final.py')
+scenes = load_scenes()
+missing_scenes = [scene['id'] for scene in scenes if scene['id'] not in set(stamp.get('scenes', []))]
+if missing_scenes:
+    errors.append('cảnh trong scenes.js chưa có trong bản xuất: ' + ', '.join(missing_scenes[:8]))
+if STAMP_ONLY:
+    print('\n'.join('⛔ ' + error for error in errors) if errors else '✓ dấu xuất chính thức khớp file cuối')
+    sys.exit(1 if errors else 0)
 
 # 2. giải mã, khung, fps, thời lượng, tiếng
-r = subprocess.run(['ffmpeg', '-v', 'error', '-xerror', '-i', F, '-f', 'null', '-'], capture_output=True, text=True, env=ENV)
-if r.returncode or r.stderr.strip():
-    loi.append('giải mã có lỗi: ' + r.stderr.strip()[:200])
-pr = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', F],
-                               capture_output=True, text=True, env=ENV).stdout)
-v = next(s for s in pr['streams'] if s['codec_type'] == 'video')
-a = next((s for s in pr['streams'] if s['codec_type'] == 'audio'), None)
-dur = float(pr['format']['duration'])
-so.update(rong=v['width'], cao=v['height'], fps=v['r_frame_rate'], giay=round(dur, 2), tieng=bool(a))
-if (v['width'], v['height']) != (dau.get('rong'), dau.get('cao')):
-    loi.append(f"khung {v['width']}×{v['height']} khác khung xuất {dau.get('rong')}×{dau.get('cao')}")
-phan = lambda x: (lambda a, b=1: float(a) / float(b))(*str(x).split('/'))
-if dau.get('bo_qua_soat'):
-    loi.append('bản xuất chạy với BO_QUA_SOAT (bỏ qua soát cảnh): xuất lại khi soát cảnh đạt')
-if dau.get('fps') and abs(phan(v['r_frame_rate']) - phan(dau['fps'])) > 0.01:
-    loi.append(f"fps {v['r_frame_rate']} khác dự án {dau['fps']}")
-if any(sd.get('rotation') for sd in v.get('side_data_list', []) or []):
-    loi.append('bản cuối còn cờ xoay: nền tảng có thể hiện sai chiều')
-if dau.get('giay_nen') and dur < dau['giay_nen'] - 0.5:
-    loi.append(f"bản cuối {dur:.2f} s ngắn hơn nền {dau['giay_nen']:.2f} s: mất đoạn (mở đầu, cuối) khi ghép")
-if dau.get('giay_xuat') and abs(dur - dau['giay_xuat']) > 0.1:
-    loi.append(f"thời lượng {dur:.2f} s khác lúc xuất {dau['giay_xuat']:.2f} s")
-if not a:
-    loi.append('không có tiếng')
+decode_check = subprocess.run(['ffmpeg', '-v', 'error', '-xerror', '-i', final_path, '-f', 'null', '-'], capture_output=True, text=True, env=ENV)
+if decode_check.returncode or decode_check.stderr.strip():
+    errors.append('giải mã có lỗi: ' + decode_check.stderr.strip()[:200])
+probe = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', final_path],
+                                  capture_output=True, text=True, env=ENV).stdout)
+video_stream = next(stream for stream in probe['streams'] if stream['codec_type'] == 'video')
+audio_stream = next((stream for stream in probe['streams'] if stream['codec_type'] == 'audio'), None)
+duration = float(probe['format']['duration'])
+measurements.update(width=video_stream['width'], height=video_stream['height'], fps=video_stream['r_frame_rate'],
+                    seconds=round(duration, 2), has_audio=bool(audio_stream))
+if (video_stream['width'], video_stream['height']) != (stamp.get('width'), stamp.get('height')):
+    errors.append(f"khung {video_stream['width']}×{video_stream['height']} khác khung xuất {stamp.get('width')}×{stamp.get('height')}")
+fraction = lambda value: (lambda numerator, denominator=1: float(numerator) / float(denominator))(*str(value).split('/'))
+if stamp.get('skip_scene_review'):
+    errors.append('bản xuất chạy với SKIP_SCENE_REVIEW (bỏ qua soát cảnh): xuất lại khi soát cảnh đạt')
+if stamp.get('fps') and abs(fraction(video_stream['r_frame_rate']) - fraction(stamp['fps'])) > 0.01:
+    errors.append(f"fps {video_stream['r_frame_rate']} khác dự án {stamp['fps']}")
+if any(side_data.get('rotation') for side_data in video_stream.get('side_data_list', []) or []):
+    errors.append('bản cuối còn cờ xoay: nền tảng có thể hiện sai chiều')
+if stamp.get('base_seconds') and duration < stamp['base_seconds'] - 0.5:
+    errors.append(f"bản cuối {duration:.2f} s ngắn hơn nền {stamp['base_seconds']:.2f} s: mất đoạn (mở đầu, cuối) khi ghép")
+if stamp.get('exported_seconds') and abs(duration - stamp['exported_seconds']) > 0.1:
+    errors.append(f"thời lượng {duration:.2f} s khác lúc xuất {stamp['exported_seconds']:.2f} s")
+if not audio_stream:
+    errors.append('không có tiếng')
 
 # 3. âm lượng trên file sau mã hoá
-if a:
-    o = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', F, '-map', '0:a', '-af', 'ebur128=peak=true', '-f', 'null', '-'],
-                       capture_output=True, text=True, env=ENV).stderr
-    i_ = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1])
-    tp_ = re.findall(r'Peak:\s+(-?[\d.]+|-inf) dBFS', o)
-    tp = -120.0 if not tp_ or tp_[-1] == '-inf' else float(tp_[-1])
-    so.update(lufs=i_, dinh_dbtp=tp)
-    if abs(i_ - NH['do_to_cuoi_LUFS']) > NH['sai_so_LU']:
-        loi.append(f"âm lượng {i_:.1f} LUFS, chuẩn {NH['do_to_cuoi_LUFS']} ± {NH['sai_so_LU']}")
-    if tp > NH['dinh_dB']:
-        loi.append(f"đỉnh thật {tp:.1f} dBTP vượt chuẩn {NH['dinh_dB']}")
+if audio_stream:
+    loudness_log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', final_path, '-map', '0:a', '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+                                  capture_output=True, text=True, env=ENV).stderr
+    integrated_loudness = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', loudness_log)[-1])
+    peak_values = re.findall(r'Peak:\s+(-?[\d.]+|-inf) dBFS', loudness_log)
+    true_peak = -120.0 if not peak_values or peak_values[-1] == '-inf' else float(peak_values[-1])
+    measurements.update(lufs=integrated_loudness, true_peak_dbtp=true_peak)
+    if abs(integrated_loudness - MUSIC_PROFILE['final_loudness_LUFS']) > MUSIC_PROFILE['tolerance_LU']:
+        errors.append(f"âm lượng {integrated_loudness:.1f} LUFS, chuẩn {MUSIC_PROFILE['final_loudness_LUFS']} ± {MUSIC_PROFILE['tolerance_LU']}")
+    if true_peak > MUSIC_PROFILE['true_peak_dB']:
+        errors.append(f"đỉnh thật {true_peak:.1f} dBTP vượt chuẩn {MUSIC_PROFILE['true_peak_dB']}")
 
 # 4. bảng ảnh mốc dễ lỗi
-moc = {0.3, max(0.0, dur - 0.5)}
+check_times = {0.3, max(0.0, duration - 0.5)}
 try:
-    cd = json.load(open(os.path.join(P, 'checks/cleanup/segments.json'), encoding='utf-8'))
-    for d in cd[1:]:   # mỗi đoạn sau đoạn đầu bắt đầu ở một điểm nối của bản sạch
-        t = float(d['clean_start'])
-        moc.update({max(0, t - 0.2), t + 0.2})
+    cleanup_segments = json.load(open(os.path.join(project_dir, 'checks/cleanup/segments.json'), encoding='utf-8'))
+    for segment in cleanup_segments[1:]:   # mỗi đoạn sau đoạn đầu bắt đầu ở một điểm nối của bản sạch
+        joint_time = float(segment['clean_start'])
+        check_times.update({max(0, joint_time - 0.2), joint_time + 0.2})
 except Exception:
     pass
 try:
-    kh = json.load(open(os.path.join(P, 'checks/faces/framing-plan.json'), encoding='utf-8'))
-    for d in kh.get('doan', []):
-        moc.update({d['tu'] + 0.1, d['tu'] + 0.6})
+    framing_plan = json.load(open(os.path.join(project_dir, 'checks/faces/framing-plan.json'), encoding='utf-8'))
+    for segment in framing_plan.get('segments', []):
+        check_times.update({segment['start'] + 0.1, segment['start'] + 0.6})
 except Exception:
     pass
-for s in scenes:
-    st, en = float(s.get('start', 0)), float(s.get('end', s.get('start', 0)))
-    moc.update({st + 0.15, (st + en) / 2, max(st, en - 0.15)})
-moc = sorted(round(m, 2) for m in moc if 0 <= m < dur)
-if len(moc) > 64:   # giữ tối đa 64 mốc: ưu tiên rải đều
-    moc = [moc[int(i * len(moc) / 64)] for i in range(64)]
-os.makedirs(os.path.join(P, 'checks/final'), exist_ok=True)
-r = subprocess.run(['zsh', os.path.join(HERE, 'check-frames.sh'), P, F, *map(str, moc)], capture_output=True, text=True, env=ENV)
-if r.returncode == 0 and os.path.exists(os.path.join(P, 'checks/contact-sheet.jpg')):
-    os.replace(os.path.join(P, 'checks/contact-sheet.jpg'), os.path.join(P, 'checks/final/contact-sheet.jpg'))
-    so['bang_anh'] = 'checks/final/contact-sheet.jpg'
+for scene in scenes:
+    scene_start, scene_end = float(scene.get('start', 0)), float(scene.get('end', scene.get('start', 0)))
+    check_times.update({scene_start + 0.15, (scene_start + scene_end) / 2, max(scene_start, scene_end - 0.15)})
+check_times = sorted(round(check_time, 2) for check_time in check_times if 0 <= check_time < duration)
+if len(check_times) > 64:   # giữ tối đa 64 mốc: ưu tiên rải đều
+    check_times = [check_times[int(i * len(check_times) / 64)] for i in range(64)]
+os.makedirs(os.path.join(project_dir, 'checks/final'), exist_ok=True)
+frames_result = subprocess.run(['zsh', os.path.join(HERE, 'check-frames.sh'), project_dir, final_path, *map(str, check_times)],
+                               capture_output=True, text=True, env=ENV)
+if frames_result.returncode == 0 and os.path.exists(os.path.join(project_dir, 'checks/contact-sheet.jpg')):
+    os.replace(os.path.join(project_dir, 'checks/contact-sheet.jpg'), os.path.join(project_dir, 'checks/final/contact-sheet.jpg'))
+    measurements['contact_sheet'] = 'checks/final/contact-sheet.jpg'
 else:
-    loi.append('không tạo được bảng ảnh soát: ' + (r.stderr or r.stdout).strip()[:160])
-so['moc_soat'] = moc
-so['loi'] = loi
-json.dump(so, open(os.path.join(P, 'checks/final/final.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print(f"bản cuối {so.get('rong')}×{so.get('cao')} · {so.get('giay')} s · {so.get('lufs', '–')} LUFS · đỉnh {so.get('dinh_dbtp', '–')} dBTP"
-      f" · {len(moc)} mốc soát → checks/final/contact-sheet.jpg")
-if loi:
-    print('⛔ ' + '\n⛔ '.join(loi)); sys.exit(1)
+    errors.append('không tạo được bảng ảnh soát: ' + (frames_result.stderr or frames_result.stdout).strip()[:160])
+measurements['check_times'] = check_times
+measurements['errors'] = errors
+json.dump(measurements, open(os.path.join(project_dir, 'checks/final/final.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(f"bản cuối {measurements.get('width')}×{measurements.get('height')} · {measurements.get('seconds')} s · {measurements.get('lufs', '–')} LUFS"
+      f" · đỉnh {measurements.get('true_peak_dbtp', '–')} dBTP · {len(check_times)} mốc soát → checks/final/contact-sheet.jpg")
+if errors:
+    print('⛔ ' + '\n⛔ '.join(errors)); sys.exit(1)
 print('✓ bản cuối đạt phần đo được. Còn phần mắt xem: mở bảng ảnh, xem từng mốc (mặt, chữ, vùng an toàn, chỗ nối).')

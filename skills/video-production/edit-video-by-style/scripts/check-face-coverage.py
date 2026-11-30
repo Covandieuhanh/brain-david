@@ -1,75 +1,75 @@
 #!/usr/bin/env python3
 """Kiểm lớp hiệu ứng có che mặt người nào không (luật "không che mặt", viewer-needs.md mục 0).
 
-  python3 -I check-face-coverage.py <dự án 2-full-version> chup      → in danh sách <id>@<giây> (đầu · giữa · cuối mỗi cảnh) để chạy
+  python3 -I check-face-coverage.py <dự án 2-full-version> capture    → in danh sách <id>@<giây> (đầu · giữa · cuối mỗi cảnh) để chạy
                                                                `node preview-stills.mjs $(…)` trong motion/
-  python3 -I check-face-coverage.py <dự án 2-full-version> kiem [ngưỡng 0.12]
+  python3 -I check-face-coverage.py <dự án 2-full-version> check [ngưỡng 0.12]
         → đọc ảnh chụp checks/motion/<id>@<giây>.png (PNG trong suốt) và mặt dò được ở checks/faces/faces.json
           (2 khung mỗi giây, face-position.sh), đo độ phủ trung bình của lớp hiệu ứng trên từng khung mặt (nới 15%).
           Cảnh phủ kín khung (người đã được đưa vào ô, màn chương, toàn màn hình) thì bỏ qua: mặt nằm trong ô video của chính cảnh đó.
           In mặt bị phủ quá ngưỡng; mã thoát 1 nếu có.
-Chỉ đọc tệp, không sửa cảnh. Sửa bằng cách đổi phía (`bam`), vùng `o`, hoặc kiểu khác đặt được ở chỗ trống.
+Chỉ đọc tệp, không sửa cảnh. Sửa bằng cách đổi phía (`anchor`), vùng `o`, hoặc kiểu khác đặt được ở chỗ trống.
 """
 import json, os, re, subprocess, sys
 
-def doc_canh(P):
-    js = open(os.path.join(P, 'motion/src/scenes.js'), encoding='utf-8').read()
-    m = re.search(r'export const SCENES = (\[.*?\n\]);', js, flags=re.S)
+def read_scenes(project_dir):
+    source_text = open(os.path.join(project_dir, 'motion/src/scenes.js'), encoding='utf-8').read()
+    match = re.search(r'export const SCENES = (\[.*?\n\]);', source_text, flags=re.S)
     try:
-        return json.loads(m.group(1))
+        return json.loads(match.group(1))
     except ValueError:
-        r = subprocess.run(['node', '-e', 'process.stdout.write(JSON.stringify(' + m.group(1) + '))'], capture_output=True, text=True)
-        return json.loads(r.stdout)
+        result = subprocess.run(['node', '-e', 'process.stdout.write(JSON.stringify(' + match.group(1) + '))'], capture_output=True, text=True)
+        return json.loads(result.stdout)
 
-def trung_binh(png, x, y, w, h, kenh):
+def mean_channel(png_path, x, y, width, height, channel):
     """Giá trị trung bình 0–1 của một kênh (alpha) trong vùng điểm ảnh."""
-    vf = f"crop={max(2, w)}:{max(2, h)}:{x}:{y},{kenh},scale=1:1:flags=area,format=gray"
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', png, '-vf', vf, '-f', 'rawvideo', '-'], capture_output=True)
-    return r.stdout[0] / 255 if r.stdout else 0.0
+    video_filter = f"crop={max(2, width)}:{max(2, height)}:{x}:{y},{channel},scale=1:1:flags=area,format=gray"
+    result = subprocess.run(['ffmpeg', '-v', 'error', '-i', png_path, '-vf', video_filter, '-f', 'rawvideo', '-'], capture_output=True)
+    return result.stdout[0] / 255 if result.stdout else 0.0
 
-def kich_thuoc(png):
-    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', png], capture_output=True, text=True)
-    w, h = r.stdout.strip().split(',')[:2]
-    return int(w), int(h)
+def image_size(png_path):
+    result = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', png_path], capture_output=True, text=True)
+    width, height = result.stdout.strip().split(',')[:2]
+    return int(width), int(height)
 
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
-    P, viec = os.path.expanduser(sys.argv[1]), sys.argv[2]
-    SC = doc_canh(P)
-    if viec == 'chup':
-        moc = []
-        for c in SC:
-            if c['type'] in ('cta',):
+    project_dir, mode = os.path.expanduser(sys.argv[1]), sys.argv[2]
+    scenes = read_scenes(project_dir)
+    if mode == 'capture':
+        stamps = []
+        for scene in scenes:
+            if scene['type'] in ('callToAction',):
                 continue
-            a, b = c['start'], c['end']
-            moc += [f"{c['id']}@{t:.2f}" for t in (a + min(0.8, (b - a) * 0.15), (a + b) / 2, b - min(0.6, (b - a) * 0.1))]
-        print(' '.join(moc))
+            start, end = scene['start'], scene['end']
+            stamps += [f"{scene['id']}@{time_value:.2f}" for time_value in (start + min(0.8, (end - start) * 0.15), (start + end) / 2, end - min(0.6, (end - start) * 0.1))]
+        print(' '.join(stamps))
         return
-    nguong = float(sys.argv[3]) if len(sys.argv) > 3 else 0.12
-    MAT = json.load(open(os.path.join(P, 'checks/faces/faces.json')))
-    K = os.path.join(P, 'checks/motion')
-    loi = 0
-    for f in sorted(os.listdir(K), key=lambda x: (x.split('@')[0], float(x.split('@')[1][:-4]) if '@' in x else 0)):
-        if '@' not in f or not f.endswith('.png'):
+    threshold = float(sys.argv[3]) if len(sys.argv) > 3 else 0.12
+    faces_by_frame = json.load(open(os.path.join(project_dir, 'checks/faces/faces.json')))
+    stills_dir = os.path.join(project_dir, 'checks/motion')
+    error_count = 0
+    for file_name in sorted(os.listdir(stills_dir), key=lambda name: (name.split('@')[0], float(name.split('@')[1][:-4]) if '@' in name else 0)):
+        if '@' not in file_name or not file_name.endswith('.png'):
             continue
-        id_, t = f[:-4].split('@')
-        t = float(t)
-        png = os.path.join(K, f)
-        W, H = kich_thuoc(png)
-        if trung_binh(png, 0, 0, W, H, 'alphaextract') > 0.9:
+        scene_id, time_value = file_name[:-4].split('@')
+        time_value = float(time_value)
+        png_path = os.path.join(stills_dir, file_name)
+        image_width, image_height = image_size(png_path)
+        if mean_channel(png_path, 0, 0, image_width, image_height, 'alphaextract') > 0.9:
             continue   # phủ kín khung: người đã nằm trong ô video của cảnh
-        i = min(len(MAT) - 1, max(0, round(t * 2)))
-        for m in MAT[i] or []:
-            x, y, w, h = m['x'], m['y'], m['w'], m['h']
-            x0, y0 = max(0, x - w * 0.15), max(0, y - h * 0.15)
-            x1, y1 = min(1, x + w * 1.15), min(1, y + h * 1.15)
-            phu = trung_binh(png, int(x0 * W), int(y0 * H), int((x1 - x0) * W), int((y1 - y0) * H), 'alphaextract')
-            if phu > nguong:
-                loi += 1
-                print(f'!  {id_:22} @{t:7.2f}  mặt ({x + w / 2:.2f}, {y + h / 2:.2f}) bị phủ {phu * 100:.0f}%')
-    print(f'Mặt bị phủ quá {nguong * 100:.0f}%: {loi}')
-    sys.exit(1 if loi else 0)
+        i = min(len(faces_by_frame) - 1, max(0, round(time_value * 2)))
+        for face in faces_by_frame[i] or []:
+            x, y, width, height = face['x'], face['y'], face['width'], face['height']
+            x0, y0 = max(0, x - width * 0.15), max(0, y - height * 0.15)
+            x1, y1 = min(1, x + width * 1.15), min(1, y + height * 1.15)
+            coverage = mean_channel(png_path, int(x0 * image_width), int(y0 * image_height), int((x1 - x0) * image_width), int((y1 - y0) * image_height), 'alphaextract')
+            if coverage > threshold:
+                error_count += 1
+                print(f'!  {scene_id:22} @{time_value:7.2f}  mặt ({x + width / 2:.2f}, {y + height / 2:.2f}) bị phủ {coverage * 100:.0f}%')
+    print(f'Mặt bị phủ quá {threshold * 100:.0f}%: {error_count}')
+    sys.exit(1 if error_count else 0)
 
 if __name__ == '__main__':
     main()

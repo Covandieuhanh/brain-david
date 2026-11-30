@@ -11,185 +11,185 @@ import difflib, glob, hashlib, json, os, re, sys, time
 from datetime import datetime
 
 HOME = os.path.expanduser("~")
-SN = f"{HOME}/Documents/2-personal/notebook-bot"
-KHO = f"{SN}/data-store"
-MOC = f"{KHO}/.milestone.json"
-BAN_SAO = f"{KHO}/.backup-copy"
-GIOI_HAN_MUC = 15000      # ký tự tối đa mỗi mục trong file ngày
-GIOI_HAN_TIN = 700        # ký tự tối đa mỗi lời David trong phiên
+NOTEBOOK_DIRECTORY = f"{HOME}/Documents/2-personal/notebook-bot"
+STORE_DIRECTORY = f"{NOTEBOOK_DIRECTORY}/data-store"
+MILESTONE_FILE = f"{STORE_DIRECTORY}/.milestone.json"
+BACKUP_DIRECTORY = f"{STORE_DIRECTORY}/.backup-copy"
+SECTION_CHARACTER_LIMIT = 15000      # ký tự tối đa mỗi mục trong file ngày
+MESSAGE_CHARACTER_LIMIT = 700        # ký tự tối đa mỗi lời David trong phiên
 
 args = sys.argv[1:]
-THU = "--dry-run" in args
-LAN_DAU_NGAY = int(args[args.index("--first-of-day") + 1]) if "--first-of-day" in args else 7
+DRY_RUN = "--dry-run" in args
+FIRST_RUN_DAYS = int(args[args.index("--first-of-day") + 1]) if "--first-of-day" in args else 7
 
-moc = json.load(open(MOC)) if os.path.exists(MOC) else {}
-lan_dau = not moc
-nguong = time.time() - LAN_DAU_NGAY * 86400 if lan_dau else 0
-moi = {}
+milestone = json.load(open(MILESTONE_FILE)) if os.path.exists(MILESTONE_FILE) else {}
+first_run = not milestone
+cutoff_time = time.time() - FIRST_RUN_DAYS * 86400 if first_run else 0
+new_milestone = {}
 
 
-def doc(p):
+def read_text(path):
     try:
-        return open(p, encoding="utf-8", errors="replace").read()
+        return open(path, encoding="utf-8", errors="replace").read()
     except OSError:
         return ""
 
 
-def doi(p):
+def changed(path):
     """True nếu file đổi kể từ lần trước (theo mtime + kích thước)."""
     try:
-        st = os.stat(p)
+        file_stat = os.stat(path)
     except OSError:
         return False
-    k = f"{st.st_mtime:.0f}:{st.st_size}"
-    cu = moc.get("f", {}).get(p)
-    moi.setdefault("f", {})[p] = k
-    if cu == k:
+    version = f"{file_stat.st_mtime:.0f}:{file_stat.st_size}"
+    previous = milestone.get("file_versions", {}).get(path)
+    new_milestone.setdefault("file_versions", {})[path] = version
+    if previous == version:
         return False
-    if cu is None and lan_dau and st.st_mtime < nguong:
+    if previous is None and first_run and file_stat.st_mtime < cutoff_time:
         return False
     return True
 
 
-def ban_sao(p):
-    return f"{BAN_SAO}/{hashlib.md5(p.encode()).hexdigest()}.txt"
+def backup_path(path):
+    return f"{BACKUP_DIRECTORY}/{hashlib.md5(path.encode()).hexdigest()}.txt"
 
 
-def dong_them(p):
+def added_lines(path):
     """Các dòng mới thêm hoặc sửa so với bản sao lần trước (file chưa có bản sao: cả file)."""
-    nay = doc(p)
-    cu = doc(ban_sao(p))
-    moi.setdefault("sao", {})[p] = nay
-    if not cu:
-        return nay.strip()
-    them = [l[1:] for l in difflib.unified_diff(cu.splitlines(), nay.splitlines(), lineterm="", n=0)
-            if l.startswith("+") and not l.startswith("+++")]
-    return "\n".join(x for x in them if x.strip())
+    current = read_text(path)
+    previous = read_text(backup_path(path))
+    new_milestone.setdefault("copies", {})[path] = current
+    if not previous:
+        return current.strip()
+    added = [line[1:] for line in difflib.unified_diff(previous.splitlines(), current.splitlines(), lineterm="", n=0)
+            if line.startswith("+") and not line.startswith("+++")]
+    return "\n".join(x for x in added if x.strip())
 
 
-def cat(s, n=GIOI_HAN_MUC):
-    return s if len(s) <= n else s[:n] + f"\n… (cắt bớt {len(s) - n} ký tự, đọc file gốc nếu cần)"
+def truncate(text, limit=SECTION_CHARACTER_LIMIT):
+    return text if len(text) <= limit else text[:limit] + f"\n… (cắt bớt {len(text) - limit} ký tự, đọc file gốc nếu cần)"
 
 
-muc = []  # (tiêu đề, nội dung)
+sections = []  # (tiêu đề, nội dung)
 
 # 1. Phiên Claude: chỉ lời David (người dùng gõ), bỏ thông báo máy và phiên bot Sổ nhớ (nội dung bot đã ghi vào sổ nhớ).
-BO_DU_AN = ("notebook-bot", "so-tay", "so-nho", "scratch-workspaces", "-private-tmp", "-private-var")  # tmp: lời máy nhờ Haiku viết lại yêu cầu duyệt  # keep-old-name: dự án cũ của Claude mang tên thư mục cũ
-BO_LOI = ("<", "This session is being continued", "[Request interrupted", "Làm việc trong thư mục", "[TOM-TAT", "[HOI-THOI", "[CHO-DUYET", "[TU-HOC", "Caveat:")
-phien_txt = []
-for f in sorted(glob.glob(f"{HOME}/.claude/projects/*/*.jsonl"), key=os.path.getmtime):
-    if any(b in f for b in BO_DU_AN):
+SKIPPED_PROJECTS = ("notebook-bot", "so-tay", "so-nho", "scratch-workspaces", "-private-tmp", "-private-var")  # tmp: lời máy nhờ Haiku viết lại yêu cầu duyệt  # keep-old-name: dự án cũ của Claude mang tên thư mục cũ
+SKIPPED_MESSAGE_PREFIXES = ("<", "This session is being continued", "[Request interrupted", "Làm việc trong thư mục", "[TOM-TAT", "[HOI-THOI", "[CHO-DUYET", "[TU-HOC", "Caveat:")
+session_texts = []
+for session_file in sorted(glob.glob(f"{HOME}/.claude/projects/*/*.jsonl"), key=os.path.getmtime):
+    if any(skipped in session_file for skipped in SKIPPED_PROJECTS):
         continue
     try:
-        st = os.stat(f)
+        file_stat = os.stat(session_file)
     except OSError:
         continue
-    vt = moc.get("jsonl", {}).get(f)
-    if vt is None and lan_dau and st.st_mtime < nguong:
-        moi.setdefault("jsonl", {})[f] = st.st_size
+    offset = milestone.get("session_offsets", {}).get(session_file)
+    if offset is None and first_run and file_stat.st_mtime < cutoff_time:
+        new_milestone.setdefault("session_offsets", {})[session_file] = file_stat.st_size
         continue
-    vt = vt or 0
-    if st.st_size < vt:
-        vt = 0
-    loi = []
-    with open(f, "rb") as fh:
-        fh.seek(vt)
-        for raw in fh:
+    offset = offset or 0
+    if file_stat.st_size < offset:
+        offset = 0
+    messages = []
+    with open(session_file, "rb") as handle:
+        handle.seek(offset)
+        for raw_line in handle:
             try:
-                d = json.loads(raw)
+                record = json.loads(raw_line)
             except ValueError:
                 continue
-            if d.get("type") != "user" or d.get("isMeta"):
+            if record.get("type") != "user" or record.get("isMeta"):
                 continue
-            c = d.get("message", {}).get("content")
-            if isinstance(c, list):
-                c = " ".join(x.get("text", "") for x in c if isinstance(x, dict) and x.get("type") == "text")
-            if not isinstance(c, str):
+            content = record.get("message", {}).get("content")
+            if isinstance(content, list):
+                content = " ".join(x.get("text", "") for x in content if isinstance(x, dict) and x.get("type") == "text")
+            if not isinstance(content, str):
                 continue
-            c = c.strip()
-            if len(c) < 12 or c.startswith(BO_LOI):   # bỏ "ok", "chuyển": không có ý
+            content = content.strip()
+            if len(content) < 12 or content.startswith(SKIPPED_MESSAGE_PREFIXES):   # bỏ "ok", "chuyển": không có ý
                 continue
-            m = re.search(r"Yêu cầu nguyên văn của David:\s*(.*)", c, flags=re.S)   # việc giao qua Telegram: chỉ giữ lời David
-            if m:
-                c = "[Telegram] " + m.group(1)
-            elif c.startswith(("Đây là việc David giao", "Viết lại yêu cầu cấp quyền", "Thử ")):
+            match = re.search(r"Yêu cầu nguyên văn của David:\s*(.*)", content, flags=re.S)   # việc giao qua Telegram: chỉ giữ lời David
+            if match:
+                content = "[Telegram] " + match.group(1)
+            elif content.startswith(("Đây là việc David giao", "Viết lại yêu cầu cấp quyền", "Thử ")):
                 continue
-            c = re.sub(r"^David (trả lời|nhắn) qua Telegram:\s*", "[Telegram] ", c)
-            c = re.sub(r"<pasted_content[^>]*>.*?</pasted_content[^>]*>", "[đoạn dán]", c, flags=re.S)
-            gio = (d.get("timestamp") or "")[:16].replace("T", " ")
-            loi.append(f"- {gio} · {c[:GIOI_HAN_TIN].replace(chr(10), ' ')}")
-        moi.setdefault("jsonl", {})[f] = fh.tell()
-    if loi:
-        du_an = os.path.basename(os.path.dirname(f)).replace("-Users-moon-", "").replace("-Users-moon", "~")
-        phien_txt.append(f"### Phiên {os.path.basename(f)[:8]} ({du_an})\n" + "\n".join(loi))
-if phien_txt:
-    muc.append(("Lời David trong các phiên Claude", cat("\n\n".join(phien_txt), 40000)))
+            content = re.sub(r"^David (trả lời|nhắn) qua Telegram:\s*", "[Telegram] ", content)
+            content = re.sub(r"<pasted_content[^>]*>.*?</pasted_content[^>]*>", "[đoạn dán]", content, flags=re.S)
+            timestamp = (record.get("timestamp") or "")[:16].replace("T", " ")
+            messages.append(f"- {timestamp} · {content[:MESSAGE_CHARACTER_LIMIT].replace(chr(10), ' ')}")
+        new_milestone.setdefault("session_offsets", {})[session_file] = handle.tell()
+    if messages:
+        project = os.path.basename(os.path.dirname(session_file)).replace("-Users-moon-", "").replace("-Users-moon", "~")
+        session_texts.append(f"### Phiên {os.path.basename(session_file)[:8]} ({project})\n" + "\n".join(messages))
+if session_texts:
+    sections.append(("Lời David trong các phiên Claude", truncate("\n\n".join(session_texts), 40000)))
 
 # 2. Sổ nhớ (bot Telegram ghi): phần mới thêm.
-for ten in ["task-list.md", "ideas.md", "knowledge.md", "appointments.md", "groups.md", "assigned-tasks.md", "claude-report.md"]:
-    p = f"{SN}/{ten}"
-    if doi(p):
-        t = dong_them(p)
-        if t:
-            muc.append((f"Sổ nhớ · {ten}", t))
-for p in sorted(glob.glob(f"{SN}/work-log/*.md")):
-    if doi(p):
-        t = dong_them(p)
-        if t:
-            muc.append((f"Nhật ký · {os.path.basename(p)}", t))
+for name in ["task-list.md", "ideas.md", "knowledge.md", "appointments.md", "groups.md", "assigned-tasks.md", "claude-report.md"]:
+    path = f"{NOTEBOOK_DIRECTORY}/{name}"
+    if changed(path):
+        added_text = added_lines(path)
+        if added_text:
+            sections.append((f"Sổ nhớ · {name}", added_text))
+for path in sorted(glob.glob(f"{NOTEBOOK_DIRECTORY}/work-log/*.md")):
+    if changed(path):
+        added_text = added_lines(path)
+        if added_text:
+            sections.append((f"Nhật ký · {os.path.basename(path)}", added_text))
 
 # 3. Tổng hợp tin nhắn (Zalo, Messenger, Telegram) đã làm sẵn mỗi sáng.
-for p in sorted(glob.glob(f"{SN}/messages/digest-*.md")):
-    if doi(p):
-        t = dong_them(p)
-        if t:
-            muc.append((f"Tin nhắn · {os.path.basename(p)}", t))
+for path in sorted(glob.glob(f"{NOTEBOOK_DIRECTORY}/messages/digest-*.md")):
+    if changed(path):
+        added_text = added_lines(path)
+        if added_text:
+            sections.append((f"Tin nhắn · {os.path.basename(path)}", added_text))
 
 # 4. Video: lời nói (chép lời bản gốc), bài đăng, số liệu. Bỏ bản trùng nội dung (bản sạch, clip con).
-da_thay = set(moc.get("bam_loi", []))
-for p in sorted(glob.glob(f"{HOME}/Movies/**/checks/source/transcript.srt", recursive=True)):
-    if "/thu-" in p or not doi(p):
+seen_hashes = set(milestone.get("transcript_hashes", []))
+for path in sorted(glob.glob(f"{HOME}/Movies/**/checks/source/transcript.srt", recursive=True)):
+    if "/thu-" in path or not changed(path):
         continue
-    chu = " ".join(l.strip() for l in doc(p).splitlines()
-                   if l.strip() and not l.strip().isdigit() and "-->" not in l)
-    bam = hashlib.md5(chu[:2000].encode()).hexdigest()
-    if bam in da_thay:
+    transcript_text = " ".join(line.strip() for line in read_text(path).splitlines()
+                   if line.strip() and not line.strip().isdigit() and "-->" not in line)
+    text_hash = hashlib.md5(transcript_text[:2000].encode()).hexdigest()
+    if text_hash in seen_hashes:
         continue
-    da_thay.add(bam)
-    muc.append((f"Lời trong video · {p.replace(HOME + '/Movies/', '')}", chu))
-moi["bam_loi"] = sorted(da_thay)
-for p in sorted(glob.glob(f"{HOME}/Movies/**/posting.md", recursive=True) + glob.glob(f"{HOME}/Movies/**/metrics.md", recursive=True)
+    seen_hashes.add(text_hash)
+    sections.append((f"Lời trong video · {path.replace(HOME + '/Movies/', '')}", transcript_text))
+new_milestone["transcript_hashes"] = sorted(seen_hashes)
+for path in sorted(glob.glob(f"{HOME}/Movies/**/posting.md", recursive=True) + glob.glob(f"{HOME}/Movies/**/metrics.md", recursive=True)
                 + [f"{HOME}/Movies/_content-catalog/content-catalog.md"]):
-    if doi(p):
-        if p.endswith("metrics.md") and not re.search(r"Lượt xem\s*\|\s*[\d.,]+", doc(p)):
+    if changed(path):
+        if path.endswith("metrics.md") and not re.search(r"Lượt xem\s*\|\s*[\d.,]+", read_text(path)):
             continue                          # mẫu số liệu chưa điền: chưa có gì để học
-        t = dong_them(p)
-        if t:
-            muc.append((f"Video · {p.replace(HOME + '/Movies/', '')}", t))
+        added_text = added_lines(path)
+        if added_text:
+            sections.append((f"Video · {path.replace(HOME + '/Movies/', '')}", added_text))
 
 # (Không gom tín hiệu tự học ~/.claude/continuous-learning: trùng lời David trong phiên ở mục 1.)
 
 # ---- ghi
-ngay = datetime.now().strftime("%Y-%m-%d")
-dau = (f"# Kho gom {ngay}\n\nPhần mới kể từ {moc.get('luc', f'{LAN_DAU_NGAY} ngày trước (lần đầu)')} tới "
-       f"{datetime.now():%Y-%m-%d %H:%M}. Dữ liệu thô, chỉ ở máy. Phân loại: skill productize việc 1.\n")
-than = "\n".join(f"\n## {i}. {tieu}\n\n{nd if len(nd) > GIOI_HAN_MUC and tieu.startswith('Lời David trong') else cat(nd)}\n" for i, (tieu, nd) in enumerate(muc, 1)) or "\nKhông có gì mới.\n"
-ra = dau + than
+today = datetime.now().strftime("%Y-%m-%d")
+header = (f"# Kho gom {today}\n\nPhần mới kể từ {milestone.get('time', f'{FIRST_RUN_DAYS} ngày trước (lần đầu)')} tới "
+          f"{datetime.now():%Y-%m-%d %H:%M}. Dữ liệu thô, chỉ ở máy. Phân loại: skill productize việc 1.\n")
+body = "\n".join(f"\n## {i}. {title}\n\n{section_text if len(section_text) > SECTION_CHARACTER_LIMIT and title.startswith('Lời David trong') else truncate(section_text)}\n" for i, (title, section_text) in enumerate(sections, 1)) or "\nKhông có gì mới.\n"
+output_text = header + body
 
-if THU:
-    print(ra[:6000]); print("\n".join(f"  · {t} ({len(n)} ký tự)" for t, n in muc)); print(f"\n[thử] {len(muc)} mục, {len(ra)} ký tự, không ghi.")
+if DRY_RUN:
+    print(output_text[:6000]); print("\n".join(f"  · {title} ({len(section_text)} ký tự)" for title, section_text in sections)); print(f"\n[thử] {len(sections)} mục, {len(output_text)} ký tự, không ghi.")
     sys.exit(0)
 
-os.makedirs(f"{KHO}/days", exist_ok=True); os.makedirs(BAN_SAO, exist_ok=True)
-out = f"{KHO}/days/{ngay}.md"
-if muc:
-    if os.path.exists(out):                   # chạy lần hai trong ngày: nối thêm
-        ra = doc(out) + f"\n---\n\nThêm lúc {datetime.now():%H:%M}\n" + than
-    open(out, "w", encoding="utf-8").write(ra)
-for p, nd in moi.pop("sao", {}).items():
-    open(ban_sao(p), "w", encoding="utf-8").write(nd)
-moi["luc"] = datetime.now().strftime("%Y-%m-%d %H:%M")
-for k in ("f", "jsonl"):
-    moi[k] = {**moc.get(k, {}), **moi.get(k, {})}
-json.dump(moi, open(MOC, "w"), ensure_ascii=False, indent=0)
-print(f"{out} · {len(muc)} mục · {len(ra)} ký tự" if muc else "Không có gì mới")
+os.makedirs(f"{STORE_DIRECTORY}/days", exist_ok=True); os.makedirs(BACKUP_DIRECTORY, exist_ok=True)
+output_path = f"{STORE_DIRECTORY}/days/{today}.md"
+if sections:
+    if os.path.exists(output_path):                   # chạy lần hai trong ngày: nối thêm
+        output_text = read_text(output_path) + f"\n---\n\nThêm lúc {datetime.now():%H:%M}\n" + body
+    open(output_path, "w", encoding="utf-8").write(output_text)
+for path, copy_text in new_milestone.pop("copies", {}).items():
+    open(backup_path(path), "w", encoding="utf-8").write(copy_text)
+new_milestone["time"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+for key in ("file_versions", "session_offsets"):
+    new_milestone[key] = {**milestone.get(key, {}), **new_milestone.get(key, {})}
+json.dump(new_milestone, open(MILESTONE_FILE, "w"), ensure_ascii=False, indent=0)
+print(f"{output_path} · {len(sections)} mục · {len(output_text)} ký tự" if sections else "Không có gì mới")

@@ -1,110 +1,110 @@
 // Tự tổng hợp hiệu ứng âm thanh + nhạc nền (không bản quyền): node build-audio.mjs
 import fs from 'node:fs';
 
-const SR = 48000;
-const out = 'public/sound-effects';
-fs.mkdirSync(out, {recursive: true});
+const SAMPLE_RATE = 48000;
+const outputDirectory = 'public/sound-effects';
+fs.mkdirSync(outputDirectory, {recursive: true});
 
-const wav = (name, L, R = L) => {
-  const n = L.length, buf = Buffer.alloc(44 + n * 4);
-  buf.write('RIFF', 0); buf.writeUInt32LE(36 + n * 4, 4); buf.write('WAVEfmt ', 8);
-  buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(2, 22);
-  buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * 4, 28); buf.writeUInt16LE(4, 32); buf.writeUInt16LE(16, 34);
-  buf.write('data', 36); buf.writeUInt32LE(n * 4, 40);
-  for (let i = 0; i < n; i++) {
-    buf.writeInt16LE(Math.round(Math.max(-1, Math.min(1, L[i])) * 32767), 44 + i * 4);
-    buf.writeInt16LE(Math.round(Math.max(-1, Math.min(1, R[i])) * 32767), 46 + i * 4);
+const writeWav = (name, left, right = left) => {
+  const sampleCount = left.length, buffer = Buffer.alloc(44 + sampleCount * 4);
+  buffer.write('RIFF', 0); buffer.writeUInt32LE(36 + sampleCount * 4, 4); buffer.write('WAVEfmt ', 8);
+  buffer.writeUInt32LE(16, 16); buffer.writeUInt16LE(1, 20); buffer.writeUInt16LE(2, 22);
+  buffer.writeUInt32LE(SAMPLE_RATE, 24); buffer.writeUInt32LE(SAMPLE_RATE * 4, 28); buffer.writeUInt16LE(4, 32); buffer.writeUInt16LE(16, 34);
+  buffer.write('data', 36); buffer.writeUInt32LE(sampleCount * 4, 40);
+  for (let i = 0; i < sampleCount; i++) {
+    buffer.writeInt16LE(Math.round(Math.max(-1, Math.min(1, left[i])) * 32767), 44 + i * 4);
+    buffer.writeInt16LE(Math.round(Math.max(-1, Math.min(1, right[i])) * 32767), 46 + i * 4);
   }
-  fs.writeFileSync(`${out}/${name}.wav`, buf);
+  fs.writeFileSync(`${outputDirectory}/${name}.wav`, buffer);
 };
-const arr = (sec) => new Float32Array(Math.round(sec * SR));
-const norm = (a, peak = 0.9) => { let m = 0; for (const v of a) m = Math.max(m, Math.abs(v)); for (let i = 0; i < a.length; i++) a[i] *= peak / (m || 1); return a; };
-let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+const emptySamples = (seconds) => new Float32Array(Math.round(seconds * SAMPLE_RATE));
+const normalize = (samples, peak = 0.9) => { let maximum = 0; for (const value of samples) maximum = Math.max(maximum, Math.abs(value)); for (let i = 0; i < samples.length; i++) samples[i] *= peak / (maximum || 1); return samples; };
+let seed = 7; const randomNoise = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
 // Lọc một cực đơn giản
-const lp = (a, fc) => { const k = 1 - Math.exp(-2 * Math.PI * fc / SR); let y = 0; for (let i = 0; i < a.length; i++) a[i] = y += k * (a[i] - y); return a; };
-const hp = (a, fc) => { const b = Float32Array.from(a); lp(b, fc); for (let i = 0; i < a.length; i++) a[i] -= b[i]; return a; };
+const lowPass = (samples, cutoffFrequency) => { const coefficient = 1 - Math.exp(-2 * Math.PI * cutoffFrequency / SAMPLE_RATE); let smoothed = 0; for (let i = 0; i < samples.length; i++) samples[i] = smoothed += coefficient * (samples[i] - smoothed); return samples; };
+const highPass = (samples, cutoffFrequency) => { const lowPassed = Float32Array.from(samples); lowPass(lowPassed, cutoffFrequency); for (let i = 0; i < samples.length; i++) samples[i] -= lowPassed[i]; return samples; };
 
 // whoosh: tiếng gió quét
-{ const a = arr(0.55); let y1 = 0, y2 = 0;
-  for (let i = 0; i < a.length; i++) { const t = i / a.length; const fc = 300 + 5000 * Math.sin(Math.PI * t);
-    const k = 1 - Math.exp(-2 * Math.PI * fc / SR); y1 += k * (rnd() - y1); y2 += k * (y1 - y2);
-    a[i] = (y1 - y2) * Math.sin(Math.PI * t) ** 2; }
-  wav('whoosh', norm(a, 0.8)); }
+{ const samples = emptySamples(0.55); let firstStage = 0, secondStage = 0;
+  for (let i = 0; i < samples.length; i++) { const progress = i / samples.length; const cutoffFrequency = 300 + 5000 * Math.sin(Math.PI * progress);
+    const coefficient = 1 - Math.exp(-2 * Math.PI * cutoffFrequency / SAMPLE_RATE); firstStage += coefficient * (randomNoise() - firstStage); secondStage += coefficient * (firstStage - secondStage);
+    samples[i] = (firstStage - secondStage) * Math.sin(Math.PI * progress) ** 2; }
+  writeWav('whoosh', normalize(samples, 0.8)); }
 
 // ding: chuông (3 cao độ tăng dần cho 1-2-3 năm)
-[[1318.5, 'ding1'], [1568, 'ding2'], [1760, 'ding3'], [2093, 'ding4']].forEach(([f, name]) => {
-  const a = arr(0.9);
-  for (let i = 0; i < a.length; i++) { const t = i / SR;
-    a[i] = (Math.sin(2 * Math.PI * f * t) + 0.45 * Math.sin(2 * Math.PI * f * 2.76 * t) * Math.exp(-t * 9) + 0.25 * Math.sin(2 * Math.PI * f * 5.4 * t) * Math.exp(-t * 18)) * Math.exp(-t * 4.5) * Math.min(1, t * 400); }
-  wav(name, norm(a, 0.7)); });
+[[1318.5, 'ding1'], [1568, 'ding2'], [1760, 'ding3'], [2093, 'ding4']].forEach(([frequency, name]) => {
+  const samples = emptySamples(0.9);
+  for (let i = 0; i < samples.length; i++) { const time = i / SAMPLE_RATE;
+    samples[i] = (Math.sin(2 * Math.PI * frequency * time) + 0.45 * Math.sin(2 * Math.PI * frequency * 2.76 * time) * Math.exp(-time * 9) + 0.25 * Math.sin(2 * Math.PI * frequency * 5.4 * time) * Math.exp(-time * 18)) * Math.exp(-time * 4.5) * Math.min(1, time * 400); }
+  writeWav(name, normalize(samples, 0.7)); });
 
 // boom: trống trầm điện ảnh
-{ const a = arr(1.4); let ph = 0;
-  for (let i = 0; i < a.length; i++) { const t = i / SR; const f = 38 + 90 * Math.exp(-t * 7); ph += 2 * Math.PI * f / SR;
-    a[i] = Math.sin(ph) * Math.exp(-t * 2.6) + 0.35 * rnd() * Math.exp(-t * 22); }
-  lp(a, 2500); wav('boom', norm(a, 0.95)); }
+{ const samples = emptySamples(1.4); let phase = 0;
+  for (let i = 0; i < samples.length; i++) { const time = i / SAMPLE_RATE; const frequency = 38 + 90 * Math.exp(-time * 7); phase += 2 * Math.PI * frequency / SAMPLE_RATE;
+    samples[i] = Math.sin(phase) * Math.exp(-time * 2.6) + 0.35 * randomNoise() * Math.exp(-time * 22); }
+  lowPass(samples, 2500); writeWav('boom', normalize(samples, 0.95)); }
 
 // pop: bật chữ
-{ const a = arr(0.12); let ph = 0;
-  for (let i = 0; i < a.length; i++) { const t = i / SR; ph += 2 * Math.PI * (500 + 9000 * t) / SR; a[i] = Math.sin(ph) * Math.exp(-t * 35); }
-  wav('pop', norm(a, 0.7)); }
+{ const samples = emptySamples(0.12); let phase = 0;
+  for (let i = 0; i < samples.length; i++) { const time = i / SAMPLE_RATE; phase += 2 * Math.PI * (500 + 9000 * time) / SAMPLE_RATE; samples[i] = Math.sin(phase) * Math.exp(-time * 35); }
+  writeWav('pop', normalize(samples, 0.7)); }
 
 // shutter: máy ảnh chụp (đóng băng khung)
-{ const a = arr(0.25);
-  for (let i = 0; i < a.length; i++) { const t = i / SR; a[i] = rnd() * (Math.exp(-t * 120) + (t > 0.09 ? 0.8 * Math.exp(-(t - 0.09) * 90) : 0)); }
-  hp(a, 1500); wav('shutter', norm(a, 0.8)); }
+{ const samples = emptySamples(0.25);
+  for (let i = 0; i < samples.length; i++) { const time = i / SAMPLE_RATE; samples[i] = randomNoise() * (Math.exp(-time * 120) + (time > 0.09 ? 0.8 * Math.exp(-(time - 0.09) * 90) : 0)); }
+  highPass(samples, 1500); writeWav('shutter', normalize(samples, 0.8)); }
 
 // rewind: tua băng
-{ const a = arr(0.8); let ph = 0;
-  for (let i = 0; i < a.length; i++) { const t = i / a.length; const f = 200 + 1800 * t * t; ph += 2 * Math.PI * f / SR;
-    a[i] = (Math.sign(Math.sin(ph)) * 0.35 + rnd() * 0.5) * Math.sin(Math.PI * t) * (0.7 + 0.3 * Math.sin(2 * Math.PI * 22 * i / SR)); }
-  lp(a, 4000); wav('rewind', norm(a, 0.6)); }
+{ const samples = emptySamples(0.8); let phase = 0;
+  for (let i = 0; i < samples.length; i++) { const progress = i / samples.length; const frequency = 200 + 1800 * progress * progress; phase += 2 * Math.PI * frequency / SAMPLE_RATE;
+    samples[i] = (Math.sign(Math.sin(phase)) * 0.35 + randomNoise() * 0.5) * Math.sin(Math.PI * progress) * (0.7 + 0.3 * Math.sin(2 * Math.PI * 22 * i / SAMPLE_RATE)); }
+  lowPass(samples, 4000); writeWav('rewind', normalize(samples, 0.6)); }
 
 // sting: hợp âm đi lên cho tiêu đề
-{ const a = arr(2.2); const notes = [523.25, 659.25, 783.99, 1046.5];
-  notes.forEach((f, k) => { const s = k * 0.09;
-    for (let i = Math.round(s * SR); i < a.length; i++) { const t = i / SR - s;
-      a[i] += (Math.sin(2 * Math.PI * f * t) + 0.3 * Math.sin(4 * Math.PI * f * t) + 0.15 * Math.sin(6 * Math.PI * f * t)) * Math.exp(-t * 1.6) * Math.min(1, t * 300); } });
-  wav('sting', norm(a, 0.6)); }
+{ const samples = emptySamples(2.2); const notes = [523.25, 659.25, 783.99, 1046.5];
+  notes.forEach((frequency, noteIndex) => { const delay = noteIndex * 0.09;
+    for (let i = Math.round(delay * SAMPLE_RATE); i < samples.length; i++) { const time = i / SAMPLE_RATE - delay;
+      samples[i] += (Math.sin(2 * Math.PI * frequency * time) + 0.3 * Math.sin(4 * Math.PI * frequency * time) + 0.15 * Math.sin(6 * Math.PI * frequency * time)) * Math.exp(-time * 1.6) * Math.min(1, time * 300); } });
+  writeWav('sting', normalize(samples, 0.6)); }
 
 // tada: chúc mừng (kèn đồng giả lập)
-{ const a = arr(2.0); const chord = [[523.25, 0], [659.25, 0], [783.99, 0], [1046.5, 0.18], [1318.5, 0.18]];
-  chord.forEach(([f, s]) => { let ph = 0;
-    for (let i = Math.round(s * SR); i < a.length; i++) { const t = i / SR - s; ph += 2 * Math.PI * f * (1 + 0.004 * Math.sin(2 * Math.PI * 5.5 * t)) / SR;
-      let v = 0; for (let h = 1; h <= 6; h++) v += Math.sin(h * ph) / h; a[i] += v * Math.min(1, t * 30) * Math.exp(-Math.max(0, t - 0.5) * 2.2); } });
-  lp(a, 3500); wav('tada', norm(a, 0.6)); }
+{ const samples = emptySamples(2.0); const chord = [[523.25, 0], [659.25, 0], [783.99, 0], [1046.5, 0.18], [1318.5, 0.18]];
+  chord.forEach(([frequency, delay]) => { let phase = 0;
+    for (let i = Math.round(delay * SAMPLE_RATE); i < samples.length; i++) { const time = i / SAMPLE_RATE - delay; phase += 2 * Math.PI * frequency * (1 + 0.004 * Math.sin(2 * Math.PI * 5.5 * time)) / SAMPLE_RATE;
+      let value = 0; for (let harmonic = 1; harmonic <= 6; harmonic++) value += Math.sin(harmonic * phase) / harmonic; samples[i] += value * Math.min(1, time * 30) * Math.exp(-Math.max(0, time - 0.5) * 2.2); } });
+  lowPass(samples, 3500); writeWav('tada', normalize(samples, 0.6)); }
 
-// Nhạc nền 118 BPM, vòng hợp âm C - Am - F - G, ~80 s
-{ const BPM = 118, beat = 60 / BPM, dur = 80, L = arr(dur), R = arr(dur);
+// Nhạc nền 118 nhịp mỗi phút, vòng hợp âm C - Am - F - G, khoảng 80 giây
+{ const BEATS_PER_MINUTE = 118, beatSeconds = 60 / BEATS_PER_MINUTE, durationSeconds = 80, left = emptySamples(durationSeconds), right = emptySamples(durationSeconds);
   const chords = [[261.63, 329.63, 392], [220, 261.63, 329.63], [174.61, 220, 261.63], [196, 246.94, 293.66]];
   const bassRoot = [65.41, 55, 43.65, 49];
-  const add = (buf, i0, gen, len) => { for (let i = 0; i < len && i0 + i < buf.length; i++) buf[i0 + i] += gen(i / SR); };
-  const nBeats = Math.floor(dur / beat);
-  for (let b = 0; b < nBeats; b++) {
-    const t0 = Math.round(b * beat * SR), bar = Math.floor(b / 4), ch = chords[bar % 4], root = bassRoot[bar % 4];
+  const add = (buffer, startIndex, generate, length) => { for (let i = 0; i < length && startIndex + i < buffer.length; i++) buffer[startIndex + i] += generate(i / SAMPLE_RATE); };
+  const beatCount = Math.floor(durationSeconds / beatSeconds);
+  for (let beatIndex = 0; beatIndex < beatCount; beatIndex++) {
+    const startSample = Math.round(beatIndex * beatSeconds * SAMPLE_RATE), bar = Math.floor(beatIndex / 4), currentChord = chords[bar % 4], root = bassRoot[bar % 4];
     // kick
-    let ph = 0; const kick = (t) => { ph += 2 * Math.PI * (45 + 100 * Math.exp(-t * 30)) / SR; return 0.9 * Math.sin(ph) * Math.exp(-t * 7); };
-    add(L, t0, kick, SR * 0.35); ph = 0; add(R, t0, kick, SR * 0.35);
+    let phase = 0; const kick = (time) => { phase += 2 * Math.PI * (45 + 100 * Math.exp(-time * 30)) / SAMPLE_RATE; return 0.9 * Math.sin(phase) * Math.exp(-time * 7); };
+    add(left, startSample, kick, SAMPLE_RATE * 0.35); phase = 0; add(right, startSample, kick, SAMPLE_RATE * 0.35);
     // clap ở phách 2 và 4
-    if (b % 2 === 1) { const c = (t) => 0.35 * rnd() * (Math.exp(-t * 30) + 0.5 * Math.exp(-Math.abs(t - 0.012) * 300)); add(L, t0, c, SR * 0.2); add(R, t0, c, SR * 0.2); }
+    if (beatIndex % 2 === 1) { const clap = (time) => 0.35 * randomNoise() * (Math.exp(-time * 30) + 0.5 * Math.exp(-Math.abs(time - 0.012) * 300)); add(left, startSample, clap, SAMPLE_RATE * 0.2); add(right, startSample, clap, SAMPLE_RATE * 0.2); }
     // hi-hat nửa phách
-    const hh = (t) => 0.12 * rnd() * Math.exp(-t * 90);
-    add(L, t0 + Math.round(beat * SR / 2), hh, SR * 0.05); add(R, t0 + Math.round(beat * SR / 2) + 40, hh, SR * 0.05);
+    const hiHat = (time) => 0.12 * randomNoise() * Math.exp(-time * 90);
+    add(left, startSample + Math.round(beatSeconds * SAMPLE_RATE / 2), hiHat, SAMPLE_RATE * 0.05); add(right, startSample + Math.round(beatSeconds * SAMPLE_RATE / 2) + 40, hiHat, SAMPLE_RATE * 0.05);
     // bass nảy theo móc 1/8
-    [0, 0.5].forEach((o, k) => { const f = root * (k ? 2 : 1); let p = 0;
-      const bass = (t) => { p += 2 * Math.PI * f / SR; return 0.32 * (Math.sin(p) + 0.3 * Math.sin(2 * p)) * Math.exp(-t * 6); };
-      add(L, t0 + Math.round(o * beat * SR), bass, SR * beat * 0.5); p = 0; add(R, t0 + Math.round(o * beat * SR), bass, SR * beat * 0.5); });
+    [0, 0.5].forEach((offset, noteIndex) => { const frequency = root * (noteIndex ? 2 : 1); let bassPhase = 0;
+      const bass = (time) => { bassPhase += 2 * Math.PI * frequency / SAMPLE_RATE; return 0.32 * (Math.sin(bassPhase) + 0.3 * Math.sin(2 * bassPhase)) * Math.exp(-time * 6); };
+      add(left, startSample + Math.round(offset * beatSeconds * SAMPLE_RATE), bass, SAMPLE_RATE * beatSeconds * 0.5); bassPhase = 0; add(right, startSample + Math.round(offset * beatSeconds * SAMPLE_RATE), bass, SAMPLE_RATE * beatSeconds * 0.5); });
     // hợp âm pluck ở phách lệch (off-beat) kiểu vui tươi
-    ch.forEach((f, k) => { const pl = (t) => 0.07 * (Math.sin(2 * Math.PI * f * 2 * t) + 0.4 * Math.sin(2 * Math.PI * f * 4 * t)) * Math.exp(-t * 9);
-      add(k % 2 ? L : R, t0 + Math.round(beat * SR / 2), pl, SR * 0.4); add(k % 2 ? R : L, t0 + Math.round(beat * SR / 2), (t) => 0.5 * pl(t), SR * 0.4); });
+    currentChord.forEach((frequency, noteIndex) => { const pluck = (time) => 0.07 * (Math.sin(2 * Math.PI * frequency * 2 * time) + 0.4 * Math.sin(2 * Math.PI * frequency * 4 * time)) * Math.exp(-time * 9);
+      add(noteIndex % 2 ? left : right, startSample + Math.round(beatSeconds * SAMPLE_RATE / 2), pluck, SAMPLE_RATE * 0.4); add(noteIndex % 2 ? right : left, startSample + Math.round(beatSeconds * SAMPLE_RATE / 2), (time) => 0.5 * pluck(time), SAMPLE_RATE * 0.4); });
     // giai điệu chuông nhỏ mỗi 2 phách
-    if (b % 2 === 0) { const mel = [ch[2] * 2, ch[1] * 2, ch[0] * 4, ch[2] * 2][(b / 2) % 4];
-      add(L, t0, (t) => 0.06 * Math.sin(2 * Math.PI * mel * t) * Math.exp(-t * 5), SR * 0.6);
-      add(R, t0, (t) => 0.06 * Math.sin(2 * Math.PI * mel * t) * Math.exp(-t * 5), SR * 0.6); }
+    if (beatIndex % 2 === 0) { const melody = [currentChord[2] * 2, currentChord[1] * 2, currentChord[0] * 4, currentChord[2] * 2][(beatIndex / 2) % 4];
+      add(left, startSample, (time) => 0.06 * Math.sin(2 * Math.PI * melody * time) * Math.exp(-time * 5), SAMPLE_RATE * 0.6);
+      add(right, startSample, (time) => 0.06 * Math.sin(2 * Math.PI * melody * time) * Math.exp(-time * 5), SAMPLE_RATE * 0.6); }
   }
-  lp(L, 9000); lp(R, 9000);
-  let m = 0; for (let i = 0; i < L.length; i++) m = Math.max(m, Math.abs(L[i]), Math.abs(R[i]));
-  for (let i = 0; i < L.length; i++) { L[i] = Math.tanh(L[i] / m * 1.2) * 0.8; R[i] = Math.tanh(R[i] / m * 1.2) * 0.8; }
-  wav('nhac', L, R); }
+  lowPass(left, 9000); lowPass(right, 9000);
+  let maximum = 0; for (let i = 0; i < left.length; i++) maximum = Math.max(maximum, Math.abs(left[i]), Math.abs(right[i]));
+  for (let i = 0; i < left.length; i++) { left[i] = Math.tanh(left[i] / maximum * 1.2) * 0.8; right[i] = Math.tanh(right[i] / maximum * 1.2) * 0.8; }
+  writeWav('music', left, right); }
 
-console.log('ok', fs.readdirSync(out).join(' '));
+console.log('ok', fs.readdirSync(outputDirectory).join(' '));

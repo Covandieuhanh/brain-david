@@ -3,43 +3,43 @@
 (1) ghi nhớ không file nào trỏ tới (ngoài MEMORY.md, index-catalog.md) và không sửa quá 30 ngày; (2) skill không có tín hiệu dùng 30 ngày (máy này);
 (3) ý tưởng chờ quá 30 ngày chưa chốt. Chỉ đề xuất, không xoá. Dùng: python3 -I automation/continuous-learning/propose-reductions.py [số ngày]"""
 import os, re, sys, glob, json, subprocess, datetime as dt
-R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))); os.chdir(R)
-NGAY = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 30
-hom_nay = dt.date.today()
-def ngay_sua(p):
-    o = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=short', '--', p], capture_output=True, text=True).stdout.strip()
-    return dt.date.fromisoformat(o) if o else hom_nay
-van_ban = ''
-for p in glob.glob('**/*.md', recursive=True):
-    if 'node_modules' in p or p.endswith(('MEMORY.md', 'index-catalog.md')): continue
-    van_ban += open(p, encoding='utf-8', errors='ignore').read()
-print(f'== Ghi nhớ không ai trỏ tới và không sửa quá {NGAY} ngày')
-n = 0
-for p in sorted(glob.glob('knowledge-base/memory/*.md')):
-    ten = os.path.basename(p)[:-3]
-    if ten == 'MEMORY': continue
-    if ten in van_ban: continue
-    tuoi = (hom_nay - ngay_sua(p)).days
-    if tuoi > NGAY: print(f'  - {ten} ({tuoi} ngày)'); n += 1
-print('  (không có)' if n == 0 else f'  → {n} ghi nhớ: đề xuất cất knowledge-base/memory/archive/, David duyệt')
-print(f'== Skill không có tín hiệu dùng trong {NGAY} ngày (máy này)')
-th = os.path.expanduser('~/.claude/continuous-learning/signals.jsonl'); dung = set()
-if os.path.exists(th):
-    for l in open(th, encoding='utf-8', errors='ignore'):
-        try: o = json.loads(l)
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))); os.chdir(REPO)
+DAYS = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 30
+today = dt.date.today()
+def last_changed(path):
+    output = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=short', '--', path], capture_output=True, text=True).stdout.strip()
+    return dt.date.fromisoformat(output) if output else today
+all_text = ''
+for path in glob.glob('**/*.md', recursive=True):
+    if 'node_modules' in path or path.endswith(('MEMORY.md', 'index-catalog.md')): continue
+    all_text += open(path, encoding='utf-8', errors='ignore').read()
+print(f'== Ghi nhớ không ai trỏ tới và không sửa quá {DAYS} ngày')
+count = 0
+for path in sorted(glob.glob('knowledge-base/memory/*.md')):
+    name = os.path.basename(path)[:-3]
+    if name == 'MEMORY': continue
+    if name in all_text: continue
+    age = (today - last_changed(path)).days
+    if age > DAYS: print(f'  - {name} ({age} ngày)'); count += 1
+print('  (không có)' if count == 0 else f'  → {count} ghi nhớ: đề xuất cất knowledge-base/memory/archive/, David duyệt')
+print(f'== Skill không có tín hiệu dùng trong {DAYS} ngày (máy này)')
+signals_file = os.path.expanduser('~/.claude/continuous-learning/signals.jsonl'); used = set()
+if os.path.exists(signals_file):
+    for line in open(signals_file, encoding='utf-8', errors='ignore'):
+        try: record = json.loads(line)
         except Exception: continue
-        try: luc = dt.datetime.strptime(o.get('luc', '')[:10], '%Y-%m-%d').date()
+        try: recorded_day = dt.datetime.strptime(record.get('time', '')[:10], '%Y-%m-%d').date()
         except ValueError: continue
-        if (hom_nay - luc).days <= NGAY: dung |= set(o.get('skill', {}).keys())
-    skills = [os.path.basename(os.path.dirname(p)) for p in glob.glob('skills/*/SKILL.md') + glob.glob('skills/video-production/*/SKILL.md')]
-    for s in sorted(set(skills) - dung): print(f'  - {s}')
+        if (today - recorded_day).days <= DAYS: used |= set(record.get('skill', {}).keys())
+    skills = [os.path.basename(os.path.dirname(path)) for path in glob.glob('skills/*/SKILL.md') + glob.glob('skills/video-production/*/SKILL.md')]
+    for skill in sorted(set(skills) - used): print(f'  - {skill}')
 else: print('  (chưa có sổ tín hiệu ở máy này)')
-print(f'== Ý tưởng chờ quá {NGAY} ngày chưa chốt (projects/idea-list.md)')
-n = 0
-for d in open('projects/idea-list.md', encoding='utf-8').read().split('\n'):
-    if not d.startswith('| ') or d.startswith('| #'): continue
-    m = re.search(r'(\d\d)/(\d\d)/(20\d\d)', d)
-    if not m or '✅' in d: continue
-    tuoi = (hom_nay - dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))).days
-    if tuoi > NGAY: print('  -', d.split('|')[2].strip()[:70], f'({tuoi} ngày)'); n += 1
-print('  (không có)' if n == 0 else f'  → hỏi David giữ hay bỏ')
+print(f'== Ý tưởng chờ quá {DAYS} ngày chưa chốt (projects/idea-list.md)')
+count = 0
+for line in open('projects/idea-list.md', encoding='utf-8').read().split('\n'):
+    if not line.startswith('| ') or line.startswith('| #'): continue
+    match = re.search(r'(\d\d)/(\d\d)/(20\d\d)', line)
+    if not match or '✅' in line: continue
+    age = (today - dt.date(int(match.group(3)), int(match.group(2)), int(match.group(1)))).days
+    if age > DAYS: print('  -', line.split('|')[2].strip()[:70], f'({age} ngày)'); count += 1
+print('  (không có)' if count == 0 else f'  → hỏi David giữ hay bỏ')

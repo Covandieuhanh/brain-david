@@ -1,110 +1,120 @@
-# Đề xuất cắt cho video gốc: propose-cleanup.py <dự án> <thời lượng>
-# Đọc checks/cleanup/{word-timestamps.srt, transcript.srt, loudness.txt, silences.txt} → cut-points.json + cut-points.md
-#   ok=true : thừa đầu/cuối (cắt chắc chắn)
-#   ok=false: câu có thể là nói lại (cần Claude đọc word-timestamps.srt rồi xác nhận bằng cách đổi thành true);
-#   NHỊP (David chốt 2026-11-04): video ≤ 3 phút cắt khoảng lặng ≥ 0,45 s còn 0,24 s + tiếng đệm "ờ/ừm/ơ" (jump cut kiểu kênh lớn);
-#   video > 3 phút chỉ cắt lặng ≥ 1,2 s còn 0,5 s, giữ tiếng đệm (TH-1 — học video dài Việt top). Tham số 3
-#   `natural` = kiểu cũ (chỉ liệt kê lặng ≥ 3 s, không cắt). Lời chào/vẫy tay cuối vẫn giữ (nằm sau chữ cuối).
+# Đề xuất điểm cắt cho video gốc: propose-cleanup.py <thư mục dự án> <thời lượng giây> [natural]
+# Đọc checks/cleanup/{word-timestamps.srt, transcript.srt, loudness.txt, threshold.txt, silences.txt, loudness-005s.txt}
+# rồi ghi cut-points.json và cut-points.md.
+#   ok=true : phần thừa đầu và cuối video (cắt chắc chắn).
+#   ok=false: câu có thể là nói lại; Claude đọc word-timestamps.srt rồi xác nhận bằng cách đổi thành true.
+#   Nhịp cắt (David chốt 04/11/2026): video từ 3 phút trở xuống cắt khoảng lặng từ 0,45 giây, rút còn 0,24 giây,
+#   và cắt tiếng đệm "ờ/ừm/ơ" (cắt nhảy kiểu kênh lớn). Video dài hơn 3 phút chỉ cắt khoảng lặng từ 1,2 giây, rút còn
+#   0,5 giây, giữ tiếng đệm (đề xuất học từ video dài Việt Nam đứng đầu, David duyệt).
+#   Tham số thứ ba `natural` là kiểu cũ: chỉ liệt kê khoảng lặng từ 3 giây, không cắt.
+#   Lời chào và vẫy tay cuối video vẫn giữ vì nằm sau chữ cuối cùng.
 import difflib, json, os, re, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "../../modules")); import brand_profile as hoso   # tham số: video-production/profile
-HS = hoso.load('talking-video')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "../../modules")); import brand_profile   # tham số nằm ở video-production/brand-profiles
+PROFILE = brand_profile.load('talking-video')
 
-P, DUR = sys.argv[1], float(sys.argv[2])
+PROJECT_DIR, DURATION = sys.argv[1], float(sys.argv[2])
 NATURAL = len(sys.argv) > 3 and sys.argv[3] == "natural"
-O = os.path.join(P, "checks", "cleanup")
-HEAD_PAD, TAIL_PAD = 0.3, 0.5          # chừa trước câu đầu / sau câu cuối
-GAP_KEEP_A, GAP_KEEP_B = 0.2, 0.25     # chừa sau từ trước / trước từ sau trong khoảng lặng
-MIN_CUT = 0.5                          # cắt ngắn hơn thì bỏ qua (cắt nhiều mối quá vụn)
+CLEANUP_DIR = os.path.join(PROJECT_DIR, "checks", "cleanup")
+HEAD_PADDING, TAIL_PADDING = 0.3, 0.5                  # chừa trước câu đầu và sau câu cuối
+GAP_KEEP_BEFORE, GAP_KEEP_AFTER = 0.2, 0.25            # chừa sau từ trước và trước từ sau trong khoảng lặng
+MINIMUM_CUT = 0.5                                      # đoạn cắt ngắn hơn thì bỏ qua để không có quá nhiều mối cắt vụn
 
-def srt(path):
-    out = []
-    for b in re.split(r"\n\s*\n", open(path, encoding="utf-8").read().strip()):
-        m = re.search(r"(\d+):(\d+):(\d+)[,.](\d+) --> (\d+):(\d+):(\d+)[,.](\d+)\n(.*)", b, re.S)
-        if not m: continue
-        g = [int(x) for x in m.groups()[:8]]
-        out.append(dict(s=g[0]*3600+g[1]*60+g[2]+g[3]/1000, e=g[4]*3600+g[5]*60+g[6]+g[7]/1000, t=m.group(9).strip()))
-    return out
+def read_srt(path):
+    entries = []
+    for block in re.split(r"\n\s*\n", open(path, encoding="utf-8").read().strip()):
+        match = re.search(r"(\d+):(\d+):(\d+)[,.](\d+) --> (\d+):(\d+):(\d+)[,.](\d+)\n(.*)", block, re.S)
+        if not match: continue
+        parts = [int(value) for value in match.groups()[:8]]
+        entries.append(dict(start=parts[0]*3600+parts[1]*60+parts[2]+parts[3]/1000,
+                            end=parts[4]*3600+parts[5]*60+parts[6]+parts[7]/1000, text=match.group(9).strip()))
+    return entries
 
-loud = [int(l.split()[1]) for l in open(os.path.join(O, "loudness.txt")) if l.strip()]
-thr = float(open(os.path.join(O, "nguong.txt")).read())
-def voiced(s, e):  # có tiếng thật trong [s,e] — chặn từ Whisper bịa ra lúc im lặng
-    w = loud[int(s / .5): int(e / .5) + 1]
-    return bool(w) and max(w) > thr
+loudness = [int(line.split()[1]) for line in open(os.path.join(CLEANUP_DIR, "loudness.txt")) if line.strip()]
+threshold = float(open(os.path.join(CLEANUP_DIR, "threshold.txt")).read())
+def voiced(start, end):  # có tiếng thật trong khoảng [start, end]: chặn từ Whisper bịa ra lúc im lặng
+    window = loudness[int(start / .5): int(end / .5) + 1]
+    return bool(window) and max(window) > threshold
 
-words = [w for w in srt(os.path.join(O, "word-timestamps.srt")) if re.search(r"\w", w["t"]) and voiced(w["s"], w["e"])]
-sents = [s for s in srt(os.path.join(O, "transcript.srt")) if voiced(s["s"], s["e"])]
+words = [word for word in read_srt(os.path.join(CLEANUP_DIR, "word-timestamps.srt"))
+         if re.search(r"\w", word["text"]) and voiced(word["start"], word["end"])]
+sentences = [sentence for sentence in read_srt(os.path.join(CLEANUP_DIR, "transcript.srt")) if voiced(sentence["start"], sentence["end"])]
 if not words:
-    sys.exit("Không thấy lời nói thật — kiểm tra lại video/âm thanh")
+    sys.exit("Không thấy lời nói thật — kiểm tra lại video và âm thanh")
 
 cuts = []
-def add(a, b, why, ok, text=""):
-    if b - a >= MIN_CUT: cuts.append(dict(start=round(a, 2), end=round(b, 2), why=why, ok=ok, text=text))
+def add(start, end, why, ok, text=""):
+    if end - start >= MINIMUM_CUT: cuts.append(dict(start=round(start, 2), end=round(end, 2), why=why, ok=ok, text=text))
 
-first, last = words[0]["s"], words[-1]["e"]
-add(0, first - HEAD_PAD, "thừa đầu", True, "câu đầu: " + (sents[0]["t"] if sents else ""))
-add(last + TAIL_PAD, DUR, "thừa cuối", True, "câu cuối: " + (sents[-1]["t"] if sents else ""))
+first, last = words[0]["start"], words[-1]["end"]
+add(0, first - HEAD_PADDING, "thừa đầu", True, "câu đầu: " + (sentences[0]["text"] if sentences else ""))
+add(last + TAIL_PADDING, DURATION, "thừa cuối", True, "câu cuối: " + (sentences[-1]["text"] if sentences else ""))
 
 if NATURAL:   # kiểu cũ: khoảng lặng rất dài chỉ liệt kê, mặc định giữ
-    for l in open(os.path.join(O, "silences.txt")):
-        v = l.split()
-        if not v: continue
-        a, b = float(v[0]), float(v[1]) if len(v) > 1 else DUR
-        if a < first or b > last: continue
-        if b - a >= 3: add(a + GAP_KEEP_A, b - GAP_KEEP_B, f"lặng {b - a:.1f}s (giữ)", False)
+    for line in open(os.path.join(CLEANUP_DIR, "silences.txt")):
+        values = line.split()
+        if not values: continue
+        start, end = float(values[0]), float(values[1]) if len(values) > 1 else DURATION
+        if start < first or end > last: continue
+        if end - start >= 3: add(start + GAP_KEEP_BEFORE, end - GAP_KEEP_AFTER, f"lặng {end - start:.1f}s (giữ)", False)
 else:
-    # Khoảng lặng ngắn theo độ lớn 0,05 s (cùng ngưỡng check-loudness.py của highlight): video ngắn (≤ 3 phút) ≥ 0,45 s → rút còn
-    # 0,24 s. VIDEO DÀI (> 3 phút, David duyệt TH-1 2026-11-04 — 7/10 video dài nói trước camera Việt top gần như không jump cut):
-    # chỉ lặng ≥ 1,2 s → rút còn 0,5 s, KHÔNG cắt tiếng đệm — giữ nhịp trò chuyện tự nhiên.
-    LONG = DUR > hoso.get(HS, 'cat_lang.nguong_dai_s', 180)
-    _c = hoso.get(HS, 'cat_lang.dai' if LONG else 'cat_lang.ngan', {})
-    GMIN, GKEEP = _c.get('min_s', 0.45), _c.get('giu_s', 0.12)
-    CUT_FILL = _c.get('cat_tieng_dem', not LONG)
-    L5 = [tuple(map(float, l.split())) for l in open(os.path.join(O, "loudness-005s.txt")) if l.strip()]
-    lv = sorted(v for _, v in L5); p10, p50 = lv[len(lv) // 10], lv[len(lv) // 2]
-    thr5 = p10 + 0.35 * (p50 - p10)
-    q = None
-    for i, (t, v) in enumerate(L5 + [(DUR, 99)]):
-        if v < thr5 and first + 0.2 < t < last - 0.2:
-            q = t if q is None else q; continue
-        if q is not None and t - q >= GMIN:
-            cuts.append(dict(start=round(q + GKEEP, 2), end=round(t - GKEEP, 2), why=f"lặng {t - q:.1f}s", ok=True, text=""))
-        q = None
-    # Tiếng đệm đứng riêng (Whisper chép được): cắt cả từ, chừa 0,05 s hai bên
-    FILL = {"ờ", "ơ", "ừm", "ừ m", "ưm", "ầm", "ậm", "hmm", "um", "uh", "ờm"}
-    for w in (words if CUT_FILL else []):   # hồ sơ: cat_tieng_dem
-        if re.sub(r"[^\w ]", "", w["t"].lower()).strip() in FILL and w["e"] - w["s"] >= 0.15:
-            cuts.append(dict(start=round(w["s"] - 0.05, 2), end=round(w["e"] + 0.05, 2), why="tiếng đệm", ok=True, text=w["t"]))
+    # Khoảng lặng ngắn đo theo độ lớn từng 0,05 giây (cùng ngưỡng với check-loudness.py của đoạn nổi bật).
+    # Video ngắn (từ 3 phút trở xuống): lặng từ 0,45 giây thì rút ngắn. Video dài (hơn 3 phút; 7 trên 10 video dài
+    # nói trước camera của kênh Việt Nam đứng đầu gần như không cắt nhảy): chỉ lặng từ 1,2 giây thì rút còn 0,5 giây,
+    # không cắt tiếng đệm, giữ nhịp trò chuyện tự nhiên. Ngưỡng nằm trong hồ sơ talking-video.
+    IS_LONG = DURATION > brand_profile.get(PROFILE, 'silence_cut.long_threshold_seconds', 180)
+    silence_settings = brand_profile.get(PROFILE, 'silence_cut.long' if IS_LONG else 'silence_cut.short', {})
+    GAP_MINIMUM, GAP_KEEP = silence_settings.get('min_seconds', 0.45), silence_settings.get('keep_seconds', 0.12)
+    CUT_FILLERS = silence_settings.get('cut_filler_words', not IS_LONG)
+    fine_loudness = [tuple(map(float, line.split())) for line in open(os.path.join(CLEANUP_DIR, "loudness-005s.txt")) if line.strip()]
+    levels = sorted(value for _, value in fine_loudness)
+    percentile_10, percentile_50 = levels[len(levels) // 10], levels[len(levels) // 2]
+    fine_threshold = percentile_10 + 0.35 * (percentile_50 - percentile_10)
+    quiet_start = None
+    for time, value in fine_loudness + [(DURATION, 99)]:
+        if value < fine_threshold and first + 0.2 < time < last - 0.2:
+            quiet_start = time if quiet_start is None else quiet_start; continue
+        if quiet_start is not None and time - quiet_start >= GAP_MINIMUM:
+            cuts.append(dict(start=round(quiet_start + GAP_KEEP, 2), end=round(time - GAP_KEEP, 2),
+                             why=f"lặng {time - quiet_start:.1f}s", ok=True, text=""))
+        quiet_start = None
+    # Tiếng đệm đứng riêng mà Whisper chép được: cắt cả từ, chừa 0,05 giây hai bên
+    FILLERS = {"ờ", "ơ", "ừm", "ừ m", "ưm", "ầm", "ậm", "hmm", "um", "uh", "ờm"}
+    for word in (words if CUT_FILLERS else []):   # hồ sơ: cut_filler_words
+        if re.sub(r"[^\w ]", "", word["text"].lower()).strip() in FILLERS and word["end"] - word["start"] >= 0.15:
+            cuts.append(dict(start=round(word["start"] - 0.05, 2), end=round(word["end"] + 0.05, 2), why="tiếng đệm", ok=True, text=word["text"]))
 
-# Nói lại: hai câu liền nhau (trong 25 s) giống nhau, hoặc câu ngắn bỏ dở là phần đầu của câu sau
-norm = lambda t: re.sub(r"[^\w\s]", " ", t.lower()).split()
-for i, a in enumerate(sents):
-    for b in sents[i + 1: i + 3]:
-        if b["s"] - a["s"] > 25: break
-        x, y = norm(a["t"]), norm(b["t"])
-        if not x or not y: continue
-        r = difflib.SequenceMatcher(None, x, y).ratio()
-        if r >= .6 or (len(x) >= 2 and y[:min(len(x), 4)] == x[:4]) or (len(x) >= 3 and x[:3] == y[:3]):
-            add(a["s"] - 0.1, b["s"] - 0.15, f"có thể nói lại ({r:.0%} giống)", False, f"«{a['t']}» → «{b['t']}»")
+# Nói lại: hai câu liền nhau (cách nhau trong 25 giây) giống nhau, hoặc câu ngắn bỏ dở là phần đầu của câu sau
+normalize = lambda text: re.sub(r"[^\w\s]", " ", text.lower()).split()
+for index, previous in enumerate(sentences):
+    for following in sentences[index + 1: index + 3]:
+        if following["start"] - previous["start"] > 25: break
+        previous_words, following_words = normalize(previous["text"]), normalize(following["text"])
+        if not previous_words or not following_words: continue
+        ratio = difflib.SequenceMatcher(None, previous_words, following_words).ratio()
+        if (ratio >= .6 or (len(previous_words) >= 2 and following_words[:min(len(previous_words), 4)] == previous_words[:4])
+                or (len(previous_words) >= 3 and previous_words[:3] == following_words[:3])):
+            add(previous["start"] - 0.1, following["start"] - 0.15, f"có thể nói lại ({ratio:.0%} giống)", False,
+                f"«{previous['text']}» → «{following['text']}»")
             break
 
-# VIDEO DÀI KHÔNG CẮT GÌ (David chốt 2026-11-05, shared-rules 2): chỉ liệt kê, mặc định giữ hết
-if DUR > hoso.get(HS, 'cat_lang.nguong_dai_s', 180):
-    for c in cuts: c["ok"] = False
+# Video dài không cắt gì (David chốt 05/11/2026, luật chung dựng video mục 2): chỉ liệt kê, mặc định giữ hết
+if DURATION > brand_profile.get(PROFILE, 'silence_cut.long_threshold_seconds', 180):
+    for cut in cuts: cut["ok"] = False
 
-cuts.sort(key=lambda c: c["start"])
+cuts.sort(key=lambda cut: cut["start"])
 data = dict(orient=[], zoom="none", cuts=cuts)
-dst = os.path.join(O, "cut-points.json")
-if os.path.exists(dst):   # đã có bản Claude chỉnh tay → không ghi đè
-    dst = os.path.join(O, "cuts.new.json")
-json.dump(data, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+destination = os.path.join(CLEANUP_DIR, "cut-points.json")
+if os.path.exists(destination):   # đã có bản Claude chỉnh tay thì không ghi đè
+    destination = os.path.join(CLEANUP_DIR, "cut-points-new.json")
+json.dump(data, open(destination, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-mmss = lambda t: f"{int(t // 60)}:{t % 60:04.1f}"
-md = ["| # | Từ | Đến | Dài | Lý do | Áp | Nội dung |", "|---|---|---|---|---|---|---|"]
-for k, c in enumerate(cuts, 1):
-    md.append(f"| {k} | {mmss(c['start'])} | {mmss(c['end'])} | {c['end'] - c['start']:.1f}s | {c['why']} | "
-              f"{'✓' if c['ok'] else '?'} | {c['text']} |")
-sure = sum(c["end"] - c["start"] for c in cuts if c["ok"])
-maybe = sum(c["end"] - c["start"] for c in cuts if not c["ok"])
-md.append(f"\nChắc chắn: −{sure:.1f}s · cần xác nhận: −{maybe:.1f}s · gốc {DUR:.1f}s")
-open(os.path.join(O, "cut-points.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
-print("\n".join(md[-1:]), "→", dst)
+minutes_seconds = lambda seconds: f"{int(seconds // 60)}:{seconds % 60:04.1f}"
+table = ["| # | Từ | Đến | Dài | Lý do | Áp | Nội dung |", "|---|---|---|---|---|---|---|"]
+for number, cut in enumerate(cuts, 1):
+    table.append(f"| {number} | {minutes_seconds(cut['start'])} | {minutes_seconds(cut['end'])} | {cut['end'] - cut['start']:.1f}s | {cut['why']} | "
+                 f"{'✓' if cut['ok'] else '?'} | {cut['text']} |")
+certain = sum(cut["end"] - cut["start"] for cut in cuts if cut["ok"])
+uncertain = sum(cut["end"] - cut["start"] for cut in cuts if not cut["ok"])
+table.append(f"\nChắc chắn: −{certain:.1f}s · cần xác nhận: −{uncertain:.1f}s · gốc {DURATION:.1f}s")
+open(os.path.join(CLEANUP_DIR, "cut-points.md"), "w", encoding="utf-8").write("\n".join(table) + "\n")
+print("\n".join(table[-1:]), "→", destination)

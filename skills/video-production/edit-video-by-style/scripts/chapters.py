@@ -4,34 +4,34 @@
 # Luật YouTube: chương đầu 0:00, ≥ 3 chương, mỗi chương ≥ 10 s. Tên chương = trích lời / tên nơi thật (không bịa đặt).
 # Ra publishing/chapters.txt (dán vào mô tả) + in ra màn hình.
 import json, os, subprocess, sys
-P = os.path.expanduser(sys.argv[1]); M = os.path.join(P, "motion")
-mont = os.path.exists(os.path.join(M, "src/cut-list.js")) and not os.path.exists(os.path.join(M, "src/scenes.js"))
-js = ("import('./src/cut-list.js').then(m=>console.log(JSON.stringify({o:m.OVERLAYS||[],total:m.TOTAL})))" if mont else
-      "import('./src/scenes.js').then(m=>console.log(JSON.stringify({c:m.CHAPTERS||[],t:m.TOPICS||[],s:m.SCENES||[]})))")
-d = json.loads(subprocess.run(["node", "--input-type=module", "-e", js], cwd=M, capture_output=True, text=True, check=True).stdout)
-ch = []
-if mont:
-    for o in d["o"]:
-        if o.get("type") in ("location", "round"):
-            ch.append((o["start"], o.get("place") or o.get("text") or ""))
+project_dir = os.path.expanduser(sys.argv[1]); motion_dir = os.path.join(project_dir, "motion")
+is_montage = os.path.exists(os.path.join(motion_dir, "src/cut-list.js")) and not os.path.exists(os.path.join(motion_dir, "src/scenes.js"))
+node_code = ("import('./src/cut-list.js').then(module=>console.log(JSON.stringify({overlays:module.OVERLAYS||[],total:module.TOTAL})))" if is_montage else
+      "import('./src/scenes.js').then(module=>console.log(JSON.stringify({chapters:module.CHAPTERS||[],topics:module.TOPICS||[],scenes:module.SCENES||[]})))")
+data = json.loads(subprocess.run(["node", "--input-type=module", "-e", node_code], cwd=motion_dir, capture_output=True, text=True, check=True).stdout)
+chapters = []
+if is_montage:
+    for overlay in data["overlays"]:
+        if overlay.get("type") in ("location", "round"):
+            chapters.append((overlay["start"], overlay.get("place") or overlay.get("text") or ""))
 else:
-    ch = [(c["at"], c["text"]) for c in d["c"]] or [(t["at"], t["text"].replace("\n", " ")) for t in d["t"]]
-    if not ch:
-        for s_ in d["s"]:
-            pr = s_.get("props") or {}
-            if s_.get("type") in ("card", "listItem") and (pr.get("eyebrow") or pr.get("text")):
-                ch.append((s_["start"], pr.get("eyebrow") or pr.get("text")))
-off = 0.0
-tj = os.path.join(P, "publishing/teaser.json")
-if os.path.exists(tj): off = json.load(open(tj))["len"]
-nice = lambda x: " ".join(w[:1] + w[1:].lower() for w in x.split()) if x.isupper() else x[:1].upper() + x[1:]   # IN HOA → Hoa Đầu Từ (giữ tên riêng)
-ch = sorted((t + off, nice(x.strip())) for t, x in ch if x)
-out = [(0.0, "Mở đầu")] if not ch or ch[0][0] > 1 else []
-for t, x in ch:
-    if out and t - out[-1][0] < 10: continue          # chương < 10 s → gộp vào chương trước
-    out.append((0.0 if not out else t, x))
-mm = lambda s: f"{int(s // 3600)}:{int(s % 3600 // 60):02d}:{int(s % 60):02d}" if s >= 3600 else f"{int(s // 60)}:{int(s % 60):02d}"
-txt = "\n".join(f"{mm(t)} {x}" for t, x in out)
-os.makedirs(os.path.join(P, "publishing"), exist_ok=True)
-open(os.path.join(P, "publishing/chapters.txt"), "w", encoding="utf-8").write(txt + "\n")
-print(txt if len(out) >= 3 else txt + "\n⚠ dưới 3 chương — YouTube không hiện chương; thêm CHAPTERS trong scenes.js nếu video đủ dài")
+    chapters = [(chapter["at"], chapter["text"]) for chapter in data["chapters"]] or [(topic["at"], topic["text"].replace("\n", " ")) for topic in data["topics"]]
+    if not chapters:
+        for scene in data["scenes"]:
+            props = scene.get("props") or {}
+            if scene.get("type") in ("card", "listItem") and (props.get("eyebrow") or props.get("text")):
+                chapters.append((scene["start"], props.get("eyebrow") or props.get("text")))
+offset = 0.0
+teaser_path = os.path.join(project_dir, "publishing/teaser.json")
+if os.path.exists(teaser_path): offset = json.load(open(teaser_path))["duration"]
+title_case = lambda title: " ".join(word[:1] + word[1:].lower() for word in title.split()) if title.isupper() else title[:1].upper() + title[1:]   # IN HOA → Hoa Đầu Từ (giữ tên riêng)
+chapters = sorted((time_value + offset, title_case(title.strip())) for time_value, title in chapters if title)
+chapter_list = [(0.0, "Mở đầu")] if not chapters or chapters[0][0] > 1 else []
+for time_value, title in chapters:
+    if chapter_list and time_value - chapter_list[-1][0] < 10: continue          # chương < 10 s → gộp vào chương trước
+    chapter_list.append((0.0 if not chapter_list else time_value, title))
+format_timestamp = lambda seconds: f"{int(seconds // 3600)}:{int(seconds % 3600 // 60):02d}:{int(seconds % 60):02d}" if seconds >= 3600 else f"{int(seconds // 60)}:{int(seconds % 60):02d}"
+text = "\n".join(f"{format_timestamp(time_value)} {title}" for time_value, title in chapter_list)
+os.makedirs(os.path.join(project_dir, "publishing"), exist_ok=True)
+open(os.path.join(project_dir, "publishing/chapters.txt"), "w", encoding="utf-8").write(text + "\n")
+print(text if len(chapter_list) >= 3 else text + "\n⚠ dưới 3 chương — YouTube không hiện chương; thêm CHAPTERS trong scenes.js nếu video đủ dài")

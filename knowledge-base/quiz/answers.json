@@ -1,232 +1,232 @@
 {
   "c01": {
-    "dung": "A",
-    "nha": "AGENTS.md mục \"Chọn skill theo việc\"; skills/video-production/multichannel-distribution/SKILL.md",
-    "nguon": "AGENTS.md: David thường chỉ gửi tài nguyên mà không kèm yêu cầu"
+    "correct": "A",
+    "rule_file": "AGENTS.md mục \"Chọn skill theo việc\"; skills/video-production/multichannel-distribution/SKILL.md",
+    "source": "AGENTS.md: David thường chỉ gửi tài nguyên mà không kèm yêu cầu"
   },
   "c02": {
-    "dung": "C",
-    "nha": "AGENTS.md, luật video đúng nguyên văn lời David; skills/video-production/shared-rules.md mục 1",
-    "nguon": "12/11/2026: \"không được sáng tạo sai lời chính xác của tôi\""
+    "correct": "C",
+    "rule_file": "AGENTS.md, luật video đúng nguyên văn lời David; skills/video-production/shared-rules.md mục 1",
+    "source": "12/11/2026: \"không được sáng tạo sai lời chính xác của tôi\""
   },
   "c03": {
-    "dung": "B",
-    "nha": "skills/video-production/edit-video-by-style/SKILL.md luật riêng 7",
-    "nguon": "12/11/2026: \"tôi không cần bản cho capcut hay davinci\""
+    "correct": "B",
+    "rule_file": "skills/video-production/edit-video-by-style/SKILL.md luật riêng 7",
+    "source": "12/11/2026: \"tôi không cần bản cho capcut hay davinci\""
   },
   "c04": {
-    "dung": "A",
-    "nha": "AGENTS.md, luật một GitHub công khai giữ toàn bộ bộ não",
-    "nguon": "12/11/2026 và 20/11/2026: \"trên github chỉ còn những cái có thể dùng chung\""
+    "correct": "A",
+    "rule_file": "AGENTS.md, luật một GitHub công khai giữ toàn bộ bộ não",
+    "source": "12/11/2026 và 20/11/2026: \"trên github chỉ còn những cái có thể dùng chung\""
   },
   "c05": {
-    "dung": "C",
-    "nha": "AGENTS.md mục \"Giữ bộ não luôn mới\"; knowledge-base/glossary.md",
-    "nguon": "13/11/2026: \"dùng toàn bộ thành thuật ngữ của kinh doanh đi nhé, đừng gọi tên file theo kiểu tắt như thế\""
+    "correct": "C",
+    "rule_file": "AGENTS.md mục \"Giữ bộ não luôn mới\"; knowledge-base/glossary.md",
+    "source": "13/11/2026: \"dùng toàn bộ thành thuật ngữ của kinh doanh đi nhé, đừng gọi tên file theo kiểu tắt như thế\""
   },
   "c06": {
-    "dung": "B",
-    "nha": "AGENTS.md, luật ngôn ngữ chuẩn; knowledge-base/knowledge-axis.md mục 0",
-    "nguon": "20/11/2026: \"không được phép lấy bất kì ai … làm tiêu chuẩn để viết tắt hay viết ngắn lại\""
+    "correct": "B",
+    "rule_file": "AGENTS.md, luật ngôn ngữ chuẩn; knowledge-base/knowledge-axis.md mục 0",
+    "source": "20/11/2026: \"không được phép lấy bất kì ai … làm tiêu chuẩn để viết tắt hay viết ngắn lại\""
   },
   "c07": {
-    "dung": "B",
-    "nha": "knowledge-base/knowledge-axis.md mục 3–4",
-    "nguon": "20/11/2026: cần một trục cố định để tiếp nhận mọi thứ"
+    "correct": "B",
+    "rule_file": "knowledge-base/knowledge-axis.md mục 3–4",
+    "source": "20/11/2026: cần một trục cố định để tiếp nhận mọi thứ"
   },
   "c08": {
-    "dung": "A",
-    "nha": "skills/working-standards.md mục 4; knowledge-base/knowledge-axis.md mục 4",
-    "nguon": ""
+    "correct": "A",
+    "rule_file": "skills/working-standards.md mục 4; knowledge-base/knowledge-axis.md mục 4",
+    "source": ""
   },
   "c09": {
-    "dung": "C",
-    "nha": "skills/video-production/shared-rules.md mục 1",
-    "nguon": "12/11/2026: \"Không nghe thấy tiếng mà lại bịa ra tiếng là sao?\""
+    "correct": "C",
+    "rule_file": "skills/video-production/shared-rules.md mục 1",
+    "source": "12/11/2026: \"Không nghe thấy tiếng mà lại bịa ra tiếng là sao?\""
   },
   "c10": {
-    "dung": "B",
-    "nha": "skills/video-production/shared-rules.md mục 2",
-    "nguon": ""
+    "correct": "B",
+    "rule_file": "skills/video-production/shared-rules.md mục 2",
+    "source": ""
   },
   "c11": {
-    "dung": "A",
-    "nha": "AGENTS.md, luật không tự động vào mạng xã hội và quyền riêng tư; process-tree.md mục 1 (điểm duyệt gửi tin, tài khoản và xoá, Đăng)",
-    "nguon": "David 26/11/2026"
+    "correct": "A",
+    "rule_file": "AGENTS.md, luật không tự động vào mạng xã hội và quyền riêng tư; process-tree.md mục 1 (điểm duyệt gửi tin, tài khoản và xoá, Đăng)",
+    "source": "David 26/11/2026"
   },
   "c12": {
-    "dung": "C",
-    "nha": "knowledge-base/david.md mục 1",
-    "nguon": ""
+    "correct": "C",
+    "rule_file": "knowledge-base/david.md mục 1",
+    "source": ""
   },
   "c13": {
-    "dung": "B",
-    "nha": "AGENTS.md mục \"Giữ bộ não luôn mới\" (hai bộ não)",
-    "nguon": ""
+    "correct": "B",
+    "rule_file": "AGENTS.md mục \"Giữ bộ não luôn mới\" (hai bộ não)",
+    "source": ""
   },
   "c14": {
-    "dung": "B",
-    "nha": "knowledge-base/knowledge-axis.md mục 2 (mỗi ý một nguồn duy nhất)",
-    "nguon": "18/11/2026: \"cần tách rõ đúng nơi để tránh nhầm lẫn vào nhau\""
+    "correct": "B",
+    "rule_file": "knowledge-base/knowledge-axis.md mục 2 (mỗi ý một nguồn duy nhất)",
+    "source": "18/11/2026: \"cần tách rõ đúng nơi để tránh nhầm lẫn vào nhau\""
   },
   "c15": {
-    "dung": "C",
-    "nha": "skills/video-production/shared-rules.md mục 8; modules/09-audio",
-    "nguon": "12/11/2026: \"video này là bạn không tự đánh giá để tự ghép nhạc phù hợp hay sao mà lại hỏi tôi\""
+    "correct": "C",
+    "rule_file": "skills/video-production/shared-rules.md mục 8; modules/09-audio",
+    "source": "12/11/2026: \"video này là bạn không tự đánh giá để tự ghép nhạc phù hợp hay sao mà lại hỏi tôi\""
   },
   "c16": {
-    "dung": "C",
-    "nha": "skills/video-production/modules/00-content-screening/README.md mục 3; knowledge-base/david.md mục 1",
-    "nguon": ""
+    "correct": "C",
+    "rule_file": "skills/video-production/modules/00-content-screening/README.md mục 3; knowledge-base/david.md mục 1",
+    "source": ""
   },
   "c17": {
-    "dung": "B",
-    "nha": "knowledge-base/root-thinking.md khối 2 (Hành động); knowledge-base/business-model.md mục 5",
-    "nguon": "David 23/11/2026: xử lý được vấn đề này ngay thì sau khi xử lý thì sẽ lại tiếp tục ra kết quả"
+    "correct": "B",
+    "rule_file": "knowledge-base/root-thinking.md khối 2 (Hành động); knowledge-base/business-model.md mục 5",
+    "source": "David 23/11/2026: xử lý được vấn đề này ngay thì sau khi xử lý thì sẽ lại tiếp tục ra kết quả"
   },
   "c18": {
-    "dung": "C",
-    "nha": "knowledge-base/root-thinking.md khối 2 (Hành động); knowledge-base/business-model.md mục 5",
-    "nguon": "David 23/11/2026: vấn đề không thể xử lý thì quay lại bước kế hoạch, tức là thay đổi kế hoạch; không hạ mục tiêu"
+    "correct": "C",
+    "rule_file": "knowledge-base/root-thinking.md khối 2 (Hành động); knowledge-base/business-model.md mục 5",
+    "source": "David 23/11/2026: vấn đề không thể xử lý thì quay lại bước kế hoạch, tức là thay đổi kế hoạch; không hạ mục tiêu"
   },
   "c19": {
-    "dung": "A",
-    "nha": "skills/working-standards.md mục \"Khi gặp vấn đề\"; skills/video-production/edit-video-by-style/references/common-errors.md",
-    "nguon": "David 25/11/2026: \"khi có bất kì vấn đề nào cần phải xử lý để lần sau không phạm phải nữa, đó là giá trị của lưu file\""
+    "correct": "A",
+    "rule_file": "skills/working-standards.md mục \"Khi gặp vấn đề\"; skills/video-production/edit-video-by-style/references/common-errors.md",
+    "source": "David 25/11/2026: \"khi có bất kì vấn đề nào cần phải xử lý để lần sau không phạm phải nữa, đó là giá trị của lưu file\""
   },
   "c20": {
-    "dung": "A",
-    "nha": "knowledge-base/business-model.md mục 1b",
-    "nguon": "David 25/11/2026: \"nếu một bài nói về marketing hay khách hàng của chính người xem thì là xếp vào thị trường\""
+    "correct": "A",
+    "rule_file": "knowledge-base/business-model.md mục 1b",
+    "source": "David 25/11/2026: \"nếu một bài nói về marketing hay khách hàng của chính người xem thì là xếp vào thị trường\""
   },
   "c21": {
-    "dung": "A",
-    "nha": "knowledge-base/knowledge-axis.md mục 4 và 7; knowledge-base/root-evidence-log.md",
-    "nguon": "David 25/11/2026; 26/11/2026"
+    "correct": "A",
+    "rule_file": "knowledge-base/knowledge-axis.md mục 4 và 7; knowledge-base/root-evidence-log.md",
+    "source": "David 25/11/2026; 26/11/2026"
   },
   "c22": {
-    "dung": "A",
-    "nha": "skills/working-standards.md mục 0 \"Phù hợp với nội dung là chìa khoá\"",
-    "nguon": "David 25/11/2026: \"thời lượng của video là tự động chọn sao cho phù hợp… các quy trình không bao giờ có con số cụ thể vì sự phù hợp mới là quan trọng nhất\"; \"Phù hợp mới là key chứ không phải bất kì cái gì cố định\""
+    "correct": "A",
+    "rule_file": "skills/working-standards.md mục 0 \"Phù hợp với nội dung là chìa khoá\"",
+    "source": "David 25/11/2026: \"thời lượng của video là tự động chọn sao cho phù hợp… các quy trình không bao giờ có con số cụ thể vì sự phù hợp mới là quan trọng nhất\"; \"Phù hợp mới là key chứ không phải bất kì cái gì cố định\""
   },
   "c23": {
-    "dung": "A",
-    "nha": "skills/working-standards.md mục 3 \"Một bộ não, cùng kết quả trên mọi thiết bị\"",
-    "nguon": "David 25/11/2026: \"dù dùng bộ não github khi chạy trên mac hay win hay bất kì thiết bị nào cũng phải chuẩn như nhau\"; trường hợp thực tế 25/11: PowerShell làm hỏng tiếng Việt và khoảng trắng đường dẫn"
+    "correct": "A",
+    "rule_file": "skills/working-standards.md mục 3 \"Một bộ não, cùng kết quả trên mọi thiết bị\"",
+    "source": "David 25/11/2026: \"dù dùng bộ não github khi chạy trên mac hay win hay bất kì thiết bị nào cũng phải chuẩn như nhau\"; trường hợp thực tế 25/11: PowerShell làm hỏng tiếng Việt và khoảng trắng đường dẫn"
   },
   "c24": {
-    "dung": "A",
-    "nha": "skills/working-standards.md mục 1 \"Tra quy trình trước mọi việc\"; process-tree.md bước 1",
-    "nguon": "David 25/11/2026: \"trước khi làm bao giờ cũng phải tra quy trình để chuẩn hóa\"; \"luôn luôn lấy bản mới nhất… bỏ các kết quả cũ đi\"; trường hợp thực tế 25/11: làm lại DJI_0031 vì chưa tra sổ"
+    "correct": "A",
+    "rule_file": "skills/working-standards.md mục 1 \"Tra quy trình trước mọi việc\"; process-tree.md bước 1",
+    "source": "David 25/11/2026: \"trước khi làm bao giờ cũng phải tra quy trình để chuẩn hóa\"; \"luôn luôn lấy bản mới nhất… bỏ các kết quả cũ đi\"; trường hợp thực tế 25/11: làm lại DJI_0031 vì chưa tra sổ"
   },
   "c25": {
-    "dung": "A",
-    "nha": "skills/working-standards.md mục 4",
-    "nguon": "David 25/11/2026"
+    "correct": "A",
+    "rule_file": "skills/working-standards.md mục 4",
+    "source": "David 25/11/2026"
   },
   "c26": {
-    "dung": "A",
-    "nha": "skills/working-standards.md mục 2; process-tree.md mục 1; ghi nhớ rule-four-part-plan-approval",
-    "nguon": "David 14/11/2026; 26/11/2026"
+    "correct": "A",
+    "rule_file": "skills/working-standards.md mục 2; process-tree.md mục 1; ghi nhớ rule-four-part-plan-approval",
+    "source": "David 14/11/2026; 26/11/2026"
   },
   "c27": {
-    "dung": "A",
-    "nha": "skills/video-production/modules/00-content-screening/README.md mục 0b; knowledge-base/business-model.md mục 1b; ghi nhớ knowledge-base-profile-and-filter",
-    "nguon": "David 19/11/2026"
+    "correct": "A",
+    "rule_file": "skills/video-production/modules/00-content-screening/README.md mục 0b; knowledge-base/business-model.md mục 1b; ghi nhớ knowledge-base-profile-and-filter",
+    "source": "David 19/11/2026"
   },
   "c28": {
-    "dung": "A",
-    "nha": "AGENTS.md, luật một GitHub công khai giữ toàn bộ bộ não; ghi nhớ knowledge-base-github-source-of-truth",
-    "nguon": "David 07/11/2026"
+    "correct": "A",
+    "rule_file": "AGENTS.md, luật một GitHub công khai giữ toàn bộ bộ não; ghi nhớ knowledge-base-github-source-of-truth",
+    "source": "David 07/11/2026"
   },
   "c29": {
-    "dung": "A",
-    "nha": "skills/video-production/shared-rules.md mục 0 và 1; ghi nhớ rule-davids-content",
-    "nguon": "David 05/11/2026"
+    "correct": "A",
+    "rule_file": "skills/video-production/shared-rules.md mục 0 và 1; ghi nhớ rule-davids-content",
+    "source": "David 05/11/2026"
   },
   "c30": {
-    "dung": "A",
-    "nha": "skills/video-production/shared-rules.md mục 4; ghi nhớ video-verbatim-text",
-    "nguon": "David 07/11/2026; 15/11/2026"
+    "correct": "A",
+    "rule_file": "skills/video-production/shared-rules.md mục 4; ghi nhớ video-verbatim-text",
+    "source": "David 07/11/2026; 15/11/2026"
   },
   "c31": {
-    "dung": "A",
-    "nha": "skills/video-production/shared-rules.md (mọi video đều có điểm nhấn); modules/07-illustration-scenes/README.md; ghi nhớ video-storytelling-graphics",
-    "nguon": "David 07/11/2026; 09/11/2026"
+    "correct": "A",
+    "rule_file": "skills/video-production/shared-rules.md (mọi video đều có điểm nhấn); modules/07-illustration-scenes/README.md; ghi nhớ video-storytelling-graphics",
+    "source": "David 07/11/2026; 09/11/2026"
   },
   "c32": {
-    "dung": "A",
-    "nha": "skills/shared-operating-procedure.md mục 3 (Thiết bị nào cũng một quy trình); AGENTS.md, luật bốn bước làm việc",
-    "nguon": "David 25/11/2026; 26/11/2026"
+    "correct": "A",
+    "rule_file": "skills/shared-operating-procedure.md mục 3 (Thiết bị nào cũng một quy trình); AGENTS.md, luật bốn bước làm việc",
+    "source": "David 25/11/2026; 26/11/2026"
   },
   "c33": {
-    "dung": "A",
-    "nha": "skills/video-production/guidelines.md (không che người nói); ghi nhớ video-self-balancing-layout mục 4",
-    "nguon": "David 08/11/2026; 25/11/2026"
+    "correct": "A",
+    "rule_file": "skills/video-production/guidelines.md (không che người nói); ghi nhớ video-self-balancing-layout mục 4",
+    "source": "David 08/11/2026; 25/11/2026"
   },
   "c34": {
-    "dung": "A",
-    "nha": "ghi nhớ video-cut-by-complete-sentence",
-    "nguon": "David 25/11/2026"
+    "correct": "A",
+    "rule_file": "ghi nhớ video-cut-by-complete-sentence",
+    "source": "David 25/11/2026"
   },
   "c35": {
-    "dung": "A",
-    "nha": "skills/working-standards.md mục 2 (Cần đổi thì sửa quy trình); process-tree.md mục 1 (Không lệch quy trình)",
-    "nguon": "David 26/11/2026"
+    "correct": "A",
+    "rule_file": "skills/working-standards.md mục 2 (Cần đổi thì sửa quy trình); process-tree.md mục 1 (Không lệch quy trình)",
+    "source": "David 26/11/2026"
   },
   "c36": {
-    "dung": "A",
-    "nha": "skills/video-production/shared-rules.md mục 8",
-    "nguon": "David 25/11/2026; 26/11/2026"
+    "correct": "A",
+    "rule_file": "skills/video-production/shared-rules.md mục 8",
+    "source": "David 25/11/2026; 26/11/2026"
   },
   "c37": {
-    "dung": "B",
-    "nha": "skills/shared-operating-procedure.md mục 2a; knowledge-base/business-model.md mục 2",
-    "nguon": "26/11/2026: phản hồi khi lập bảng giao việc hội thảo"
+    "correct": "B",
+    "rule_file": "skills/shared-operating-procedure.md mục 2a; knowledge-base/business-model.md mục 2",
+    "source": "26/11/2026: phản hồi khi lập bảng giao việc hội thảo"
   },
   "c38": {
-    "dung": "A",
-    "nha": "skills/shared-operating-procedure.md mục 2a; knowledge-base/business-model.md mục 2",
-    "nguon": "26/11/2026: phản hồi khi lập bảng giao việc hội thảo"
+    "correct": "A",
+    "rule_file": "skills/shared-operating-procedure.md mục 2a; knowledge-base/business-model.md mục 2",
+    "source": "26/11/2026: phản hồi khi lập bảng giao việc hội thảo"
   },
   "c39": {
-    "dung": "C",
-    "nha": "skills/shared-operating-procedure.md mục 2a; knowledge-base/business-model.md mục 2",
-    "nguon": "26/11/2026: phản hồi khi lập bảng giao việc hội thảo"
+    "correct": "C",
+    "rule_file": "skills/shared-operating-procedure.md mục 2a; knowledge-base/business-model.md mục 2",
+    "source": "26/11/2026: phản hồi khi lập bảng giao việc hội thảo"
   },
   "c40": {
-    "dung": "A",
-    "nha": "knowledge-base/root-thinking.md khối 1 (Bóc tách)–2",
-    "nguon": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
+    "correct": "A",
+    "rule_file": "knowledge-base/root-thinking.md khối 1 (Bóc tách)–2",
+    "source": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
   },
   "c41": {
-    "dung": "B",
-    "nha": "AGENTS.md, luật bốn bước làm việc; skills/shared-operating-procedure.md mục 2",
-    "nguon": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
+    "correct": "B",
+    "rule_file": "AGENTS.md, luật bốn bước làm việc; skills/shared-operating-procedure.md mục 2",
+    "source": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
   },
   "c42": {
-    "dung": "C",
-    "nha": "knowledge-base/root-thinking.md khối 1 (Bóc tách)–2",
-    "nguon": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
+    "correct": "C",
+    "rule_file": "knowledge-base/root-thinking.md khối 1 (Bóc tách)–2",
+    "source": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
   },
   "c43": {
-    "dung": "A",
-    "nha": "knowledge-base/root-thinking.md khối 4 (Nghiên cứu và phát triển); knowledge-base/business-model.md mục 3",
-    "nguon": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
+    "correct": "A",
+    "rule_file": "knowledge-base/root-thinking.md khối 4 (Nghiên cứu và phát triển); knowledge-base/business-model.md mục 3",
+    "source": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
   },
   "c44": {
-    "dung": "B",
-    "nha": "knowledge-base/business-model.md mục 3 và 5; knowledge-base/glossary.md",
-    "nguon": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
+    "correct": "B",
+    "rule_file": "knowledge-base/business-model.md mục 3 và 5; knowledge-base/glossary.md",
+    "source": "David 26/11/2026, chốt cách dùng tư duy gốc và thuật ngữ."
   },
   "c45": {
-    "dung": "B",
-    "nha": "AGENTS.md, luật xác nhận hai lần trước khi đổi quy trình; process-tree.md mục 1, điểm xác nhận hai lần khi yêu cầu khác quy trình",
-    "nguon": "David 29/11/2026: \"Nếu tôi có do thói quen mà tự yêu cầu gì đó khác quy trình thì phải hỏi lại 2 lần để xác nhận thì mới thay đổi\"."
+    "correct": "B",
+    "rule_file": "AGENTS.md, luật xác nhận hai lần trước khi đổi quy trình; process-tree.md mục 1, điểm xác nhận hai lần khi yêu cầu khác quy trình",
+    "source": "David 29/11/2026: \"Nếu tôi có do thói quen mà tự yêu cầu gì đó khác quy trình thì phải hỏi lại 2 lần để xác nhận thì mới thay đổi\"."
   },
   "c46": {
-    "dung": "B",
-    "nha": "AGENTS.md, luật ngôn ngữ chuẩn; automation/wording/README.md",
-    "nguon": "David 29/11/2026: \"từng ý nhỏ trong đó đứng riêng thì cũng phải hiểu được vấn đề đang truyền tải\"."
+    "correct": "B",
+    "rule_file": "AGENTS.md, luật ngôn ngữ chuẩn; automation/wording/README.md",
+    "source": "David 29/11/2026: \"từng ý nhỏ trong đó đứng riêng thì cũng phải hiểu được vấn đề đang truyền tải\"."
   }
 }

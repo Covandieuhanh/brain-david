@@ -10,50 +10,50 @@ Mã thoát 1 khi còn tên cần đổi.
 """
 import importlib.util, os, re, sys, unicodedata
 
-R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-dac = importlib.util.spec_from_file_location('kiem', os.path.join(R, 'automation', 'check-two-layer-language.py'))
-kiem = importlib.util.module_from_spec(dac); dac.loader.exec_module(kiem)
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+specification = importlib.util.spec_from_file_location('check_two_layer_language', os.path.join(REPO, 'automation', 'check-two-layer-language.py'))
+language_check = importlib.util.module_from_spec(specification); specification.loader.exec_module(language_check)
 
-THEM = set('nghe nghiep ca nhan nhac ghep bai dang loi tuan ngay anh hinh tai lieu giao dien cau hinh mau khung doi viec '
+EXTRA_VIETNAMESE_WORDS = set('nghe nghiep ca nhan nhac ghep bai dang loi tuan ngay anh hinh tai lieu giao dien cau hinh mau khung doi viec '
            'buoi hoc chuong trinh khach hang du an tong quan van hanh dieu hanh nhat ky so tay ho so giay to hop dong '
            'tien thu chi ke hoach bao cao trang thai danh sach quyet dinh nguoi moi cu ban xem goc cat dung cho xong '
-           'phan nho thuc hanh nghien cuu luu tru chung'.split()) - kiem.TIENG_ANH
-TU_ANH = {'to', 'ready', 'call', 'action', 'post', 'an'}   # từ tiếng Anh trùng mảnh tiếng Việt
-MA_CANH = re.compile(r'/(media|checks/motion[^/]*)/[^/]+\.(mov|png)$')   # tệp sinh theo mã cảnh của dự án cũ
-BO_QUA = {'.git', 'node_modules', '__pycache__', '.obsidian', '.venv', '.Trash'}
+           'phan nho thuc hanh nghien cuu luu tru chung'.split()) - language_check.ENGLISH_WORDS
+ENGLISH_OVERLAP = {'to', 'ready', 'call', 'action', 'post', 'an'}   # từ tiếng Anh trùng mảnh tiếng Việt
+SCENE_CODE_FILE = re.compile(r'/(media|checks/motion[^/]*)/[^/]+\.(mov|png)$')   # tệp sinh theo mã cảnh của dự án cũ
+SKIPPED_DIRECTORIES = {'.git', 'node_modules', '__pycache__', '.obsidian', '.venv', '.Trash'}
 
 
 def main():
-    a = sys.argv[1:]
-    bo = set(BO_QUA)
-    while '--skip' in a:
-        i = a.index('--skip'); bo.add(unicodedata.normalize('NFC', a[i + 1])); del a[i:i + 2]
-    cho = []
-    while '--allow-file' in a:
-        i = a.index('--allow-file'); f = a[i + 1]; del a[i:i + 2]
-        if os.path.exists(f):
-            cho += [re.compile(l.strip()) for l in open(f, encoding='utf-8') if l.strip() and not l.startswith('#')]
-    if not a:
+    arguments = sys.argv[1:]
+    skipped = set(SKIPPED_DIRECTORIES)
+    while '--skip' in arguments:
+        i = arguments.index('--skip'); skipped.add(unicodedata.normalize('NFC', arguments[i + 1])); del arguments[i:i + 2]
+    allowed_patterns = []
+    while '--allow-file' in arguments:
+        i = arguments.index('--allow-file'); allow_file = arguments[i + 1]; del arguments[i:i + 2]
+        if os.path.exists(allow_file):
+            allowed_patterns += [re.compile(line.strip()) for line in open(allow_file, encoding='utf-8') if line.strip() and not line.startswith('#')]
+    if not arguments:
         print(__doc__); sys.exit(2)
-    viet = (kiem.tu_viet() | THEM) - TU_ANH
-    con = []
-    for goc in a:
-        for g, thu_muc, tep in os.walk(goc):
-            thu_muc[:] = [d for d in thu_muc if unicodedata.normalize('NFC', d) not in bo]
-            for ten in thu_muc + tep:
-                if ten.startswith('.'):
+    vietnamese = (language_check.vietnamese_words() | EXTRA_VIETNAMESE_WORDS) - ENGLISH_OVERLAP
+    remaining = []
+    for root in arguments:
+        for directory, subdirectories, files in os.walk(root):
+            subdirectories[:] = [subdirectory for subdirectory in subdirectories if unicodedata.normalize('NFC', subdirectory) not in skipped]
+            for name in subdirectories + files:
+                if name.startswith('.'):
                     continue
-                tu = kiem.tu_cua(os.path.splitext(ten)[0] if ten in tep else ten)
-                la = [t for t in tu if t in viet]
-                if la or kiem.CO_DAU.search(ten):
-                    p = os.path.join(g, ten)
-                    if MA_CANH.search(p) or any(r.search(unicodedata.normalize('NFC', p)) for r in cho):
+                words = language_check.words_of(os.path.splitext(name)[0] if name in files else name)
+                vietnamese_found = [word for word in words if word in vietnamese]
+                if vietnamese_found or language_check.ACCENTED_LETTER.search(name):
+                    path = os.path.join(directory, name)
+                    if SCENE_CODE_FILE.search(path) or any(pattern.search(unicodedata.normalize('NFC', path)) for pattern in allowed_patterns):
                         continue
-                    con.append((p, la))
-    for p, la in con[:2000]:
-        print(f'  {p}' + (f'   ({", ".join(la)})' if la else '   (có dấu)'))
-    print(f'Còn {len(con)} tên tiếng Việt' + (f' (in 2000 tên đầu)' if len(con) > 2000 else ''))
-    sys.exit(1 if con else 0)
+                    remaining.append((path, vietnamese_found))
+    for path, vietnamese_found in remaining[:2000]:
+        print(f'  {path}' + (f'   ({", ".join(vietnamese_found)})' if vietnamese_found else '   (có dấu)'))
+    print(f'Còn {len(remaining)} tên tiếng Việt' + (f' (in 2000 tên đầu)' if len(remaining) > 2000 else ''))
+    sys.exit(1 if remaining else 0)
 
 
 if __name__ == '__main__':

@@ -6,8 +6,8 @@
 # để mỗi phiên chỉ tốn khoảng 8 nghìn token nạp sẵn thay vì khoảng 40 nghìn (David chọn 28/11/2026).
 # Bỏ qua: phiên bot Sổ nhớ (đã có luật riêng, tối ưu token).
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-VAO=$(cat 2>/dev/null)
-CWD=$(printf '%s' "$VAO" | python3 -c "import json,sys
+HOOK_INPUT=$(cat 2>/dev/null)
+CWD=$(printf '%s' "$HOOK_INPUT" | python3 -c "import json,sys
 try: print(json.load(sys.stdin).get('cwd',''))
 except Exception: print('')" 2>/dev/null)
 case "$CWD" in "$HOME/Documents/2-personal/notebook-bot"*) exit 0;; esac

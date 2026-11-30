@@ -9,33 +9,33 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import record as ghi
+import record
 
 
 def install(app, config, store=None, only_if_installed=False):
-    script = Path(ghi.__file__).resolve()
+    script = Path(record.__file__).resolve()
     settings = json.loads(config.read_text(encoding="utf-8")) if config.exists() else {}
     hooks = settings.get("hooks", {})
     start = hooks.get("SessionStart", [])
     if only_if_installed and not any(
         "/automation/sync.sh" in item.get("command", "")
-        and str(ghi.REPO) in item.get("command", "")
+        and str(record.REPO) in item.get("command", "")
         for group in start for item in group.get("hooks", [])
     ):
         return False
     command = [sys.executable, "-I", str(script), "hook", app]
     if store is not None:
         selected = store.expanduser().resolve()
-        os.environ["DAVID_NHAT_KY_DIR"] = str(selected)
-        ghi.store_root()
-        command = ["env", f"DAVID_NHAT_KY_DIR={selected}", *command]
+        os.environ["WORK_LOG_DIRECTORY"] = str(selected)
+        record.store_root()
+        command = ["env", f"WORK_LOG_DIRECTORY={selected}", *command]
     command_text = shlex.join(command)
     marker = f"/work-log/record.py hook {app}"
     updated = False
-    for event in ghi.HOOKS[app]:
+    for event in record.HOOKS[app]:
         groups = hooks.setdefault(event, [])
-        matches = [h for g in groups for h in g.get("hooks", [])
-                   if marker in h.get("command", "").replace("'", "").replace('"', "")]
+        matches = [handler for group in groups for handler in group.get("hooks", [])
+                   if marker in handler.get("command", "").replace("'", "").replace('"', "")]
         if not matches:
             groups.append({"hooks": [{"type": "command", "command": command_text, "timeout": 30}]})
             updated = True
@@ -64,19 +64,19 @@ def main():
     if os.environ.get("BRAIN_TEST_SANDBOX") == "1":   # lượt thử AI: không đụng cấu hình máy thật
         print("Bỏ qua: đang trong lượt thử AI (BRAIN_TEST_SANDBOX=1)."); return 0
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("ung_dung", choices=ghi.HOOKS)
+    cli.add_argument("application", choices=record.HOOKS)
     cli.add_argument("--config", type=Path)
-    cli.add_argument("--store", dest='kho', type=Path)
-    cli.add_argument("--if-brain-installed", dest='da_cai_bo_nao', action="store_true")
+    cli.add_argument("--store", type=Path)
+    cli.add_argument("--if-brain-installed", dest="if_brain_installed", action="store_true")
     options = cli.parse_args()
-    if options.ung_dung == "claude-code":
+    if options.application == "claude-code":
         home = Path(os.environ.get("CLAUDE_CONFIG_DIR", str(Path.home() / ".claude")))
         default = home / "settings.json"
     else:
         home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
         default = home / "hooks.json"
-    if install(options.ung_dung, options.config or default, options.kho, options.da_cai_bo_nao):
-        print(f"Đã cài điểm ghi nhật ký cho {options.ung_dung}.")
+    if install(options.application, options.config or default, options.store, options.if_brain_installed):
+        print(f"Đã cài điểm ghi nhật ký cho {options.application}.")
 
 
 if __name__ == "__main__":

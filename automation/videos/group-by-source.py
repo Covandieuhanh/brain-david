@@ -12,130 +12,131 @@ Xoá bản trên máy là bước riêng, chỉ sau khi --verify đạt (quy tr�
 """
 import hashlib, json, os, shutil, subprocess, sys
 
-BO_THU_MUC = {'node_modules', '.remotion', '.cache', '__pycache__'}
-BO_TEP = {'.DS_Store'}
+SKIPPED_DIRECTORIES = {'node_modules', '.remotion', '.cache', '__pycache__'}
+SKIPPED_FILES = {'.DS_Store'}
 
 
-def tim_drive():
-    lenh = 'source "$1/skills/video-production/edit-video-by-style/scripts/drive-shared.sh" && tim_drive && print -r -- "$G"'
-    goc = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    r = subprocess.run(['zsh', '-c', lenh, '_', goc], capture_output=True, text=True)
-    g = r.stdout.strip()
-    if r.returncode or not os.path.isdir(g):
-        sys.exit('⛔ Không tìm thấy thư mục Drive trên máy này (drive-shared.sh, hàm tim_drive).')
-    return g
+def find_drive_root():
+    # find_drive và biến $DRIVE_DIR là tên trong drive-shared.sh (tập lệnh shell của nhánh dựng video).
+    command = 'source "$1/skills/video-production/edit-video-by-style/scripts/drive-shared.sh" && find_drive && print -r -- "$DRIVE_DIR"'
+    repository_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    result = subprocess.run(['zsh', '-c', command, '_', repository_root], capture_output=True, text=True)
+    drive_root = result.stdout.strip()
+    if result.returncode or not os.path.isdir(drive_root):
+        sys.exit('⛔ Không tìm thấy thư mục Drive trên máy này (drive-shared.sh, hàm find_drive).')
+    return drive_root
 
 
-def can_giu(rel):
+def should_keep(relative_path):
     """Tệp của dự án trên máy cần đưa lên Drive: bỏ tệp tạm dựng lại được từ video gốc và kịch bản."""
-    phan = rel.split('/')
-    if BO_THU_MUC & set(phan) or phan[-1] in BO_TEP:
+    parts = relative_path.split('/')
+    if SKIPPED_DIRECTORIES & set(parts) or parts[-1] in SKIPPED_FILES:
         return False
-    if 'media' in phan[:-1] and phan[-1].lower().endswith(('.mov', '.mp4', '.wav')):   # lớp hiệu ứng, phụ đề, bản gốc đã làm sạch: dựng lại được
+    if 'media' in parts[:-1] and parts[-1].lower().endswith(('.mov', '.mp4', '.wav')):   # lớp hiệu ứng, phụ đề, bản gốc đã làm sạch: dựng lại được
         return False
     return True
 
 
-CO_TREN_DRIVE = set()   # kích thước các video đã có trong videos/ trên Drive: video gốc trùng thì không chép lần nữa
+SIZES_ON_DRIVE = set()   # kích thước các video đã có trong videos/ trên Drive: video gốc trùng thì không chép lần nữa
 
 
-NGUONG_BAM = 64 * 1024 * 1024   # tệp nhỏ hơn thì so mã băm; tệp lớn trên Drive chỉ so tên + kích thước (băm thì phải tải cả tệp về)
+HASH_SIZE_LIMIT = 64 * 1024 * 1024   # tệp nhỏ hơn thì so mã băm; tệp lớn trên Drive chỉ so tên + kích thước (băm thì phải tải cả tệp về)
 
 
-def giong_nhau(a, b):
-    if os.path.getsize(a) != os.path.getsize(b):
+def are_identical(first, second):
+    if os.path.getsize(first) != os.path.getsize(second):
         return False
-    if os.path.getsize(a) > NGUONG_BAM:
+    if os.path.getsize(first) > HASH_SIZE_LIMIT:
         return True
-    bam = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
-    return bam(a) == bam(b)
+    file_hash = lambda path: hashlib.sha256(open(path, 'rb').read()).hexdigest()
+    return file_hash(first) == file_hash(second)
 
 
-def ten_moi(dich, nhan):
-    goc, duoi = os.path.splitext(dich)
-    moi, i = f'{goc}-from-{nhan}{duoi}', 2
-    while os.path.exists(moi):
-        moi, i = f'{goc}-from-{nhan}-{i}{duoi}', i + 1
-    return moi
+def unique_name(destination, label):
+    stem, extension = os.path.splitext(destination)
+    candidate, i = f'{stem}-from-{label}{extension}', 2
+    while os.path.exists(candidate):
+        candidate, i = f'{stem}-from-{label}-{i}{extension}', i + 1
+    return candidate
 
 
-def la_video(f):
-    return f.lower().endswith(('.mp4', '.mov', '.wav', '.m4a', '.mp3'))
+def is_media(file_name):
+    return file_name.lower().endswith(('.mp4', '.mov', '.wav', '.m4a', '.mp3'))
 
 
-def tep_cua(goc):
-    if os.path.isfile(goc):
-        yield os.path.basename(goc), goc
+def files_of(origin_path):
+    if os.path.isfile(origin_path):
+        yield os.path.basename(origin_path), origin_path
         return
-    for r, ds, fs in os.walk(goc):
-        ds[:] = [d for d in ds if d not in BO_THU_MUC]
-        for f in fs:
-            p = os.path.join(r, f)
-            rel = os.path.relpath(p, goc)
-            if can_giu(rel) and not os.path.islink(p):
-                yield rel, p
+    for walk_root, directory_names, file_names in os.walk(origin_path):
+        directory_names[:] = [directory_name for directory_name in directory_names if directory_name not in SKIPPED_DIRECTORIES]
+        for file_name in file_names:
+            path = os.path.join(walk_root, file_name)
+            relative_path = os.path.relpath(path, origin_path)
+            if should_keep(relative_path) and not os.path.islink(path):
+                yield relative_path, path
 
 
-def gop_trong_drive(nguon, dich, lam):
+def merge_within_drive(source, destination, apply):
     """Di chuyển trong Drive: thư mục đích chưa có thì đổi chỗ cả thư mục; có rồi thì gộp từng mục con."""
-    if not os.path.exists(dich):
-        print(f'  chuyển  {nguon} → {dich}')
-        if lam:
-            os.makedirs(os.path.dirname(dich), exist_ok=True)
-            shutil.move(nguon, dich)
+    if not os.path.exists(destination):
+        print(f'  chuyển  {source} → {destination}')
+        if apply:
+            os.makedirs(os.path.dirname(destination), exist_ok=True)
+            shutil.move(source, destination)
         return
-    if os.path.isdir(nguon) and os.path.isdir(dich):
-        for con in sorted(os.listdir(nguon)):
-            if con in BO_TEP:
+    if os.path.isdir(source) and os.path.isdir(destination):
+        for child in sorted(os.listdir(source)):
+            if child in SKIPPED_FILES:
                 continue
-            gop_trong_drive(os.path.join(nguon, con), os.path.join(dich, con), lam)
-        if lam and not [x for x in os.listdir(nguon) if x not in BO_TEP]:
-            shutil.rmtree(nguon)
+            merge_within_drive(os.path.join(source, child), os.path.join(destination, child), apply)
+        if apply and not [name for name in os.listdir(source) if name not in SKIPPED_FILES]:
+            shutil.rmtree(source)
         return
-    if os.path.isfile(nguon) and os.path.isfile(dich) and giong_nhau(nguon, dich):
-        print(f'  trùng   {nguon} (đã có y hệt ở đích, bỏ bản thừa)')
-        if lam:
-            os.remove(nguon)
+    if os.path.isfile(source) and os.path.isfile(destination) and are_identical(source, destination):
+        print(f'  trùng   {source} (đã có y hệt ở đích, bỏ bản thừa)')
+        if apply:
+            os.remove(source)
         return
-    moi = ten_moi(dich, os.path.basename(os.path.dirname(nguon)))
-    print(f'  khác    {nguon} → {moi} (trùng tên, khác nội dung: giữ cả hai)')
-    if lam:
-        shutil.move(nguon, moi)
+    candidate = unique_name(destination, os.path.basename(os.path.dirname(source)))
+    print(f'  khác    {source} → {candidate} (trùng tên, khác nội dung: giữ cả hai)')
+    if apply:
+        shutil.move(source, candidate)
 
 
-def dich_cua(goc, noi, rel):
-    return noi if os.path.isfile(goc) else os.path.join(noi, rel)   # ánh xạ một tệp: đích là đúng đường dẫn ghi trong bảng
+def destination_of(origin_path, target, relative_path):
+    return target if os.path.isfile(origin_path) else os.path.join(target, relative_path)   # ánh xạ một tệp: đích là đúng đường dẫn ghi trong bảng
 
 
-def chep_len_drive(goc, dich, lam):
-    so = 0
-    for rel, p in tep_cua(goc):
-        d = dich_cua(goc, dich, rel)
-        if os.path.exists(d) and giong_nhau(p, d):
+def copy_to_drive(origin_path, destination, apply):
+    count = 0
+    for relative_path, path in files_of(origin_path):
+        destination_path = destination_of(origin_path, destination, relative_path)
+        if os.path.exists(destination_path) and are_identical(path, destination_path):
             continue
-        if os.path.exists(d):
-            d = ten_moi(d, 'local')   # đích đã có tệp khác nội dung: giữ cả hai, không ghi đè
-        if '1-source/' in rel and la_video(p) and os.path.getsize(p) in CO_TREN_DRIVE:
+        if os.path.exists(destination_path):
+            destination_path = unique_name(destination_path, 'local')   # đích đã có tệp khác nội dung: giữ cả hai, không ghi đè
+        if '1-source/' in relative_path and is_media(path) and os.path.getsize(path) in SIZES_ON_DRIVE:
             continue   # video gốc đã có trên Drive
-        so += 1
-        if lam:
-            os.makedirs(os.path.dirname(d), exist_ok=True)
-            shutil.copy2(p, d)
-    print(f'  chép    {goc} → {dich} ({so} tệp)')
+        count += 1
+        if apply:
+            os.makedirs(os.path.dirname(destination_path), exist_ok=True)
+            shutil.copy2(path, destination_path)
+    print(f'  chép    {origin_path} → {destination} ({count} tệp)')
 
 
-def thieu(goc, dich):
-    return [rel for rel, p in tep_cua(goc)
-            if not (os.path.exists(dich_cua(goc, dich, rel)) and os.path.getsize(dich_cua(goc, dich, rel)) == os.path.getsize(p))
-            and not ('1-source/' in rel and la_video(p) and os.path.getsize(p) in CO_TREN_DRIVE)]   # chỉ video gốc mới được coi là đã có ở chỗ khác
+def missing_files(origin_path, destination):
+    return [relative_path for relative_path, path in files_of(origin_path)
+            if not (os.path.exists(destination_of(origin_path, destination, relative_path)) and os.path.getsize(destination_of(origin_path, destination, relative_path)) == os.path.getsize(path))
+            and not ('1-source/' in relative_path and is_media(path) and os.path.getsize(path) in SIZES_ON_DRIVE)]   # chỉ video gốc mới được coi là đã có ở chỗ khác
 
 
-def nap_co_tren_drive(G):
-    for r, ds, fs in os.walk(os.path.join(G, 'videos')):
-        for f in fs:
-            if la_video(f):
+def load_sizes_on_drive(drive_root):
+    for walk_root, directory_names, file_names in os.walk(os.path.join(drive_root, 'videos')):
+        for file_name in file_names:
+            if is_media(file_name):
                 try:
-                    CO_TREN_DRIVE.add(os.path.getsize(os.path.join(r, f)))
+                    SIZES_ON_DRIVE.add(os.path.getsize(os.path.join(walk_root, file_name)))
                 except OSError:
                     pass
 
@@ -143,52 +144,52 @@ def nap_co_tren_drive(G):
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    bang = json.load(open(sys.argv[1], encoding='utf-8'))
-    lam, kiem = '--apply' in sys.argv, '--verify' in sys.argv
-    G = tim_drive()
-    loi = 0
-    for vong in ('drive', 'may'):   # chuyển trong Drive trước, rồi mới chép từ máy (để biết video gốc nào đã có)
-        if vong == 'may':
-            nap_co_tren_drive(G)
-        for m in bang:
-            tu, toi = m['from'], m['to']
-            tren_may = tu.startswith('~')
-            if (vong == 'may') != tren_may:
+    table = json.load(open(sys.argv[1], encoding='utf-8'))
+    apply, verify = '--apply' in sys.argv, '--verify' in sys.argv
+    drive_root = find_drive_root()
+    failed = 0
+    for stage in ('drive', 'local'):   # chuyển trong Drive trước, rồi mới chép từ máy (để biết video gốc nào đã có)
+        if stage == 'local':
+            load_sizes_on_drive(drive_root)
+        for entry in table:
+            origin, target_relative = entry['from'], entry['to']
+            is_local = origin.startswith('~')
+            if (stage == 'local') != is_local:
                 continue
-            if not toi.startswith('videos/'):
-                sys.exit(f'⛔ đích phải nằm trong videos/: {toi}')
-            dich = os.path.join(G, toi)
-            nguon = os.path.expanduser(tu) if tren_may else os.path.join(G, tu)
-            if not os.path.exists(nguon):
-                if kiem and not os.path.exists(dich):
-                    loi = 1
-                    print(f'⛔ {tu}: chỗ cũ không còn mà đích {toi} cũng không có')
-                elif not kiem:
-                    print(f'  · không còn {tu}, bỏ qua')
+            if not target_relative.startswith('videos/'):
+                sys.exit(f'⛔ đích phải nằm trong videos/: {target_relative}')
+            destination = os.path.join(drive_root, target_relative)
+            source = os.path.expanduser(origin) if is_local else os.path.join(drive_root, origin)
+            if not os.path.exists(source):
+                if verify and not os.path.exists(destination):
+                    failed = 1
+                    print(f'⛔ {origin}: chỗ cũ không còn mà đích {target_relative} cũng không có')
+                elif not verify:
+                    print(f'  · không còn {origin}, bỏ qua')
                 continue
-            if os.path.realpath(nguon) == os.path.realpath(dich) or os.path.realpath(dich).startswith(os.path.realpath(nguon) + os.sep) \
-                    or os.path.realpath(nguon).startswith(os.path.realpath(dich) + os.sep):
-                sys.exit(f'⛔ nguồn và đích trùng hoặc lồng nhau: {tu} → {toi}')
-            if '..' in toi.split('/'):
-                sys.exit(f'⛔ đích thoát khỏi videos/: {toi}')
-            noi = dich
-            if kiem:
-                if tren_may:
-                    t = thieu(nguon, noi)
-                    if t:
-                        loi = 1
-                        print(f'⛔ {tu}: {len(t)} tệp chưa có trên Drive, ví dụ {t[:3]}')
+            if os.path.realpath(source) == os.path.realpath(destination) or os.path.realpath(destination).startswith(os.path.realpath(source) + os.sep) \
+                    or os.path.realpath(source).startswith(os.path.realpath(destination) + os.sep):
+                sys.exit(f'⛔ nguồn và đích trùng hoặc lồng nhau: {origin} → {target_relative}')
+            if '..' in target_relative.split('/'):
+                sys.exit(f'⛔ đích thoát khỏi videos/: {target_relative}')
+            target = destination
+            if verify:
+                if is_local:
+                    missing = missing_files(source, target)
+                    if missing:
+                        failed = 1
+                        print(f'⛔ {origin}: {len(missing)} tệp chưa có trên Drive, ví dụ {missing[:3]}')
                 else:
-                    loi = 1
-                    print(f'⛔ {tu}: vẫn còn ở chỗ cũ trên Drive')
-            elif tren_may:
-                chep_len_drive(nguon, noi, lam)
+                    failed = 1
+                    print(f'⛔ {origin}: vẫn còn ở chỗ cũ trên Drive')
+            elif is_local:
+                copy_to_drive(source, target, apply)
             else:
-                gop_trong_drive(nguon, dich, lam)
-    if kiem:
-        print('✓ Mọi mục trong bảng đã nằm đúng chỗ trên Drive' if not loi else '⛔ Còn mục chưa đúng chỗ (xem trên)')
-        sys.exit(loi)
-    if not lam:
+                merge_within_drive(source, destination, apply)
+    if verify:
+        print('✓ Mọi mục trong bảng đã nằm đúng chỗ trên Drive' if not failed else '⛔ Còn mục chưa đúng chỗ (xem trên)')
+        sys.exit(failed)
+    if not apply:
         print('(chỉ in kế hoạch; thêm --apply để làm thật)')
 
 

@@ -31,7 +31,7 @@ ghi rõ là ngoại lệ. Thói quen làm việc chung (hỏi, chạy lệnh, cu
   lời hứa ngoài video, không đặt tiêu đề câu khách sai sự thật.
 - **Nhãn cố định của khung** (không phải lời): "Bản đầy đủ trên kênh …" ở thẻ cuối dẫn về bản đầy đủ, và **lịch phát hành do David cung cấp**
   ("Tập mới mỗi thứ 6") — `project.schedule` (1 video), `STAGE.schedule` (podcast), plan.json `"schedule"` (vlog),
-  `"endcard": {"schedule"}` (highlight). Claude không tự đặt lịch.
+  `"end_card": {"schedule"}` (highlight). Claude không tự đặt lịch.
 - **Lằn ranh** (danh sách theo từng hướng: khối 00 mục 3; gốc `career-strategy.md` 4.7): loại khỏi mọi chữ / clip. Câu chủ chốt liên quan tới
   lằn ranh thì báo David, không tự sửa lời. Ở video dài: cảnh báo trong phiếu lọc và báo cáo, mặc định giữ lời, David quyết định ở bản cuối (khối 00 mục 3).
 - Câu do Whisper bịa đặt ở đoạn không có lời ("Hãy subscribe cho kênh…", "Cảm ơn các bạn đã xem") thì bỏ.
@@ -57,14 +57,14 @@ ghi rõ là ngoại lệ. Thói quen làm việc chung (hỏi, chạy lệnh, cu
 
 ## 3. Phụ đề (một nguồn: `asset-library/caption-styles.js`; cách làm: khối 03)
 - **Video ngắn** — highlight, podcast dọc (mọi độ dài), video 1 người dọc tối đa 90 s: mỗi lần hiện **một cụm trọn ý khoảng 5–8 chữ** (tối đa
-  2 dòng), **cỡ bằng chữ trong thẻ motion graphic** (`ngan_co` 58), chữ thường, viền đen mảnh, không hộp nền, từ khoá màu nhấn, ngay trên
+  2 dòng), **cỡ bằng chữ trong thẻ motion graphic** (`short_font_size` 58), chữ thường, viền đen mảnh, không hộp nền, từ khoá màu nhấn, ngay trên
   thanh thời gian (`ShortLine`). Chế độ này tự bật; chỉ định thủ công `project.short = true|false` (1 video) hoặc `SHORT` trong cut-list.js (ghép).
-- **Video dài, vlog, podcast ngang**: hộp tối, đầy đủ câu, ở đáy vùng an toàn (`SUB`).
-- **Podcast đồ hoạ dọc trích ngắn**: không có dải phụ đề; cả câu đang nói hiện to giữa khung làm đồ hoạ (`chu_chinh`).
+- **Video dài, vlog, podcast ngang**: hộp tối, đầy đủ câu, ở đáy vùng an toàn (`CAPTION_STYLE`).
+- **Podcast đồ hoạ dọc trích ngắn**: không có dải phụ đề; cả câu đang nói hiện to giữa khung làm đồ hoạ (`main_text`).
 - **Mỗi thời điểm một vị trí chữ** (mọi loại, mọi khung): lớp motion graphic có chữ (chữ to, thẻ, nhãn, ô liệt kê, sơ đồ, màn hành động, thẻ
   tiêu đề, màn chốt) đang hiện thì **phụ đề nhường**; hết lớp đó thì phụ đề hiện tiếp đúng cụm đang nói. Không tính dấu góc, tiêu đề ghim, thanh
-  thời gian. Cảnh không có chữ: `props.giuPhuDe = true` để giữ phụ đề. Lý do: người xem không đọc được hai vị trí cùng lúc.
-- **Màu theo nghĩa**: trong `hl`, mục bắt đầu bằng `+` là nên làm (xanh quy trình), `-` là tránh (đỏ), còn lại màu nhấn — chỉ khi lời có cặp nên/tránh.
+  thời gian. Cảnh không có chữ: `props.keepCaptions = true` để giữ phụ đề. Lý do: người xem không đọc được hai vị trí cùng lúc.
+- **Màu theo nghĩa**: trong `highlights`, mục bắt đầu bằng `+` là nên làm (xanh quy trình), `-` là tránh (đỏ), còn lại màu nhấn — chỉ khi lời có cặp nên/tránh.
 - Phụ đề luôn đầy đủ, đúng từng chữ. Không gắn cố định phụ đề vào hình (burn-in) bằng ffmpeg (không có libass).
 
 ## 4. Hình
@@ -80,8 +80,8 @@ ghi rõ là ngoại lệ. Thói quen làm việc chung (hỏi, chạy lệnh, cu
   động hoặc đang đổi khung. Xem thử tại các thời điểm hiệu ứng vào, đang chạy và ra trong kích thước phát hành.
 - **Trình bày ý trong thẻ** (mọi thẻ từ 2 dòng ý, kể cả cảnh tự vẽ): mỗi ý có **gạch đầu dòng**, **viết hoa chữ đầu**, giữa hai ý có **khoảng cách
   rõ** (lớn hơn hẳn khoảng cách giữa hai dòng của cùng một ý), dòng xuống hàng thụt theo chữ — người xem nhìn là đếm được có mấy ý. Mẫu đã làm sẵn:
-  thẻ `side-card` / `the` (`layout.jsx`); người viết kịch bản không tự gõ ký hiệu gạch vào chữ.
-- Chữ tiếng Việt đủ dấu, không chồng dòng (`VN`, chừa 0,5 em trên / 0,32 em dưới).
+  thẻ `side-card` / `card` (`layout.jsx`); người viết kịch bản không tự gõ ký hiệu gạch vào chữ.
+- Chữ tiếng Việt đủ dấu, không chồng dòng (`VIETNAMESE_LINE_METRICS`, chừa 0,5 em trên / 0,32 em dưới).
 - **Nhiều ảnh thật minh hoạ**: mỗi khi lời nhắc tới một nơi, người, vật, việc cụ thể thì ưu tiên ảnh thật, dùng biểu tượng vẽ
   cho ý trừu tượng. **Ảnh chỉ được chụp tại Việt Nam, liên quan người Việt Nam** (đọc mô tả / danh mục ảnh để chắc chắn; tìm kèm
   "Vietnam" / tên tiếng Việt). Không có ảnh Việt Nam hợp giấy phép thì dùng biểu tượng vẽ, không dùng ảnh nước ngoài. Nguồn ghi vào `image-credits.txt`.
@@ -107,8 +107,8 @@ Ghi `<dự án>/publishing/publishing.md`:
 - **Thumbnail** chỉ làm khi video xuất ngang VÀ đăng YouTube; luật và mẫu ở khối 14. **Video dọc**: không ghép bìa trước video (giây đầu
   dành cho câu mở); ghi **mốc khung bìa đề xuất** (giây) để David chọn khi đăng.
 - **Video trên 3 phút đăng YouTube** (với mọi video trên 3 phút, ngang hay dọc, Claude tự quyết theo hướng nội dung và `brand-profiles/channel.json`, ghi trong báo cáo):
-  - **Màn kết YouTube 15–20 s**: 1 video/podcast `project.ytEnd = 20` (ghi sau bước làm sạch — apply-cleanup.py viết lại projects.js);
-    vlog ghép `"ytEnd": 20` trong plan.json. Ghi vào publishing.md: "gắn màn kết trong YouTube Studio: 2 video (trái/phải hoặc
+  - **Màn kết YouTube 15–20 s**: 1 video/podcast `project.youtubeEndSeconds = 20` (ghi sau bước làm sạch — apply-cleanup.py viết lại projects.js);
+    vlog ghép `"youtube_end_seconds": 20` trong plan.json. Ghi vào publishing.md: "gắn màn kết trong YouTube Studio: 2 video (trái/phải hoặc
     trên/dưới) + nút đăng ký (tròn giữa dưới)".
   - **Chương YouTube**: `python3 -I edit-video-by-style/scripts/chapters.py <dự án>` → `publishing/chapters.txt` dán vào mô tả.
   - **Teaser** (câu then chốt, trọn câu, nguyên văn; số câu và độ dài do Claude tự chọn theo nội dung) khi video đủ dài để người xem cần một lời mời xem tiếp (podcast, nói trước camera, vlog nói chuyện): sau render, chọn các câu then chốt (trọn câu,

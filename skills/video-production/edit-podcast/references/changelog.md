@@ -60,7 +60,7 @@ Sau bản đánh giá đối chiếu với kênh lớn (thể loại nói trư�
 
 ## 2026-11-04 — TÁI CẤU TRÚC (David: "tách nhỏ để sửa một chỗ")
 - Kiến trúc 5 lớp: guidelines · identity · profile (tham số từ hình mẫu, script + khung dựng đọc) · khoi (18 khối, nội dung SKILL.md cũ chuyển nguyên văn vào) · asset-library (một bộ thành phần hình) + standard-samples (check-sample.py). SKILL.md thành công thức ngắn gọn (thứ tự khối, bảng phụ thuộc, tiêu chí đạt).
-- 2 TRẠNG THÁI: cảnh `illus` (single/flow/vs/count/list, nhãn tối đa 3 chữ) ở cả 2 khung dựng; lớp chữ đè người tự vẽ toàn màn hình tối đa 4 s; thẻ/hành động bỏ câu trích dài; tiêu đề ghim tắt (hồ sơ highlight `tit_ghim: false`). Thêm 11 biểu tượng. Sao lưu trước tái cấu trúc: `~/.claude/skills/video-production.bak-2026-11-04b`.
+- 2 TRẠNG THÁI: cảnh `illus` (single/flow/vs/count/list, nhãn tối đa 3 chữ) ở cả 2 khung dựng; lớp chữ đè người tự vẽ toàn màn hình tối đa 4 s; thẻ/hành động bỏ câu trích dài; tiêu đề ghim tắt (hồ sơ highlight `pinned_title: false`). Thêm 11 biểu tượng. Sao lưu trước tái cấu trúc: `~/.claude/skills/video-production.bak-2026-11-04b`.
 
 ## 2026-11-05
 - **Học nhịp từ 50 video Hieu Nguyen** (David: học nhịp để chuyển đổi + cách trình bày đơn giản, giữ thẩm mỹ của mình; lời của David nói tự do — không mẫu thu âm). Áp dụng: sơ đồ nói thay lời `diagram` (7 kiểu, có ảnh thật khung bo góc), ít mà sâu cho tập > 5 phút, bản đồ chương tích luỹ + tóm tắt trước màn chốt, thẻ tên tập + số tập, "TẬP n · ngày" ở dải đáy, màn chốt mặc định theo tuyến, mô tả có liên kết tài nguyên. Không áp dụng: bỏ phụ đề in, tắt nhạc (David chỉ muốn học nhịp).

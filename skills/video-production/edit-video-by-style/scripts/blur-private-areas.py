@@ -1,86 +1,94 @@
 #!/usr/bin/env python3
-"""Làm mờ vùng riêng tư trên màn hình máy tính / điện thoại trong video quay CẦM TAY (khối 05).
+"""Làm mờ vùng riêng tư trên màn hình máy tính hoặc điện thoại trong video quay CẦM TAY (khối tránh che người, mục làm mờ).
 
-Bám mặt phẳng màn hình bằng đặc trưng SIFT + phép biến đổi phối cảnh (homography) từ vài khung mẫu, nên vùng mờ đi theo màn hình
-khi máy rung, phóng gần, ra xa. Chỉ làm mờ đúng vùng khai báo; tiếng giữ nguyên.
+Bám mặt phẳng màn hình bằng đặc trưng SIFT và phép biến đổi phối cảnh (homography) từ vài khung mẫu, nên vùng mờ đi theo
+màn hình khi máy rung, phóng gần, ra xa. Chỉ làm mờ đúng vùng khai báo; tiếng giữ nguyên.
 
-Dùng (Python của ~/.cache/edit-video-by-style/face-venv, có OpenCV):
-  python -I blur-private-areas.py <video-vào> <video-ra> <regions.json>
+Cách dùng (Python của ~/.cache/edit-video-by-style/face-venv, có OpenCV):
+  python -I blur-private-areas.py <video vào> <video ra> <regions.json>
 regions.json:
-  {"khoang": [12.5, 56.5],                       # chỉ xử lý trong khoảng giây này của video vào
-   "mau": [{"t": 17.2, "vung": [{"ten": "list", "diem": [[165,640],[525,640],[535,1079],[110,1079]]}]}, …]}
-  t = giây của khung mẫu (trong video vào); diem = 4 góc (điểm ảnh) của vùng cần che trên khung mẫu đó.
-  Cùng "ten" ở nhiều khung mẫu = cùng một vùng: mỗi khung hình lấy khung mẫu khớp tốt nhất. Màn hình cuộn thì thêm khung mẫu mới.
-Ra thêm <video-ra>.log.json (mỗi khung bám được vùng nào). Làm xong PHẢI xem ảnh rải mỗi giây và phóng to chỗ khó.
+  {"range": [12.5, 56.5],                       # chỉ xử lý trong khoảng giây này của video vào
+   "samples": [{"time": 17.2, "regions": [{"name": "list", "points": [[165,640],[525,640],[535,1079],[110,1079]]}]}, …]}
+  time = giây của khung mẫu (trong video vào); points = 4 góc (điểm ảnh) của vùng cần che trên khung mẫu đó.
+  Cùng "name" ở nhiều khung mẫu là cùng một vùng: mỗi khung hình lấy khung mẫu khớp tốt nhất. Màn hình cuộn thì thêm khung mẫu mới.
+Ghi thêm <video ra>.log.json (mỗi khung bám được vùng nào). Làm xong PHẢI xem ảnh rải mỗi giây và phóng to chỗ khó.
 """
 import json, subprocess, sys
 import cv2, numpy as np
 
-vao, ra, cauhinh = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3], encoding='utf-8'))
-W, H, FR = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
-    'stream=width,height,r_frame_rate', '-of', 'csv=p=0', vao], text=True).split()[0].split(',')[:3]
-W, H = int(W), int(H); fps = int(FR.split('/')[0]) / int(FR.split('/')[1])
+input_video, output_video, config = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3], encoding='utf-8'))
+WIDTH, HEIGHT, FRAME_RATE = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+    'stream=width,height,r_frame_rate', '-of', 'csv=p=0', input_video], text=True).split()[0].split(',')[:3]
+WIDTH, HEIGHT = int(WIDTH), int(HEIGHT)
+frames_per_second = int(FRAME_RATE.split('/')[0]) / int(FRAME_RATE.split('/')[1])
 
-def khung(t):
-    p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t), '-i', vao, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'],
-                       capture_output=True, check=True).stdout
-    return np.frombuffer(p, np.uint8).reshape(H, W, 3)
+def frame_at(time):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(time), '-i', input_video, '-frames:v', '1', '-f', 'rawvideo',
+                          '-pix_fmt', 'bgr24', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(HEIGHT, WIDTH, 3)
 
 sift = cv2.SIFT_create(6000)
-def dac_trung(anh):
-    g = cv2.resize(cv2.cvtColor(anh, cv2.COLOR_BGR2GRAY), (W // 2, H // 2))
-    k, d = sift.detectAndCompute(g, None)
-    return (np.float32([x.pt for x in k]) * 2 if k else np.zeros((0, 2), np.float32)), d
+def features(image):
+    gray = cv2.resize(cv2.cvtColor(image, cv2.COLOR_BGR2GRAY), (WIDTH // 2, HEIGHT // 2))
+    keypoints, descriptors = sift.detectAndCompute(gray, None)
+    return (np.float32([keypoint.pt for keypoint in keypoints]) * 2 if keypoints else np.zeros((0, 2), np.float32)), descriptors
 
-MAU = [(dac_trung(khung(m['t'])), m['vung']) for m in cauhinh['mau']]
-TEN = {v['ten'] for m in cauhinh['mau'] for v in m['vung']}
-bf = cv2.BFMatcher()
-def bien_doi(a, b):
-    (pa, da), (pb, db) = a, b
-    if da is None or db is None or len(db) < 8: return None, 0
-    m = [x[0] for x in bf.knnMatch(da, db, k=2) if len(x) == 2 and x[0].distance < 0.75 * x[1].distance]
-    if len(m) < 12: return None, 0
-    Hm, mask = cv2.findHomography(np.float32([pa[x.queryIdx] for x in m]), np.float32([pb[x.trainIdx] for x in m]), cv2.RANSAC, 4)
-    return Hm, (0 if Hm is None else int(mask.sum()))
+SAMPLES = [(features(frame_at(sample['time'])), sample['regions']) for sample in config['samples']]
+REGION_NAMES = {region['name'] for sample in config['samples'] for region in sample['regions']}
+matcher = cv2.BFMatcher()
+def homography(source, target):
+    (source_points, source_descriptors), (target_points, target_descriptors) = source, target
+    if source_descriptors is None or target_descriptors is None or len(target_descriptors) < 8: return None, 0
+    good = [pair[0] for pair in matcher.knnMatch(source_descriptors, target_descriptors, k=2)
+            if len(pair) == 2 and pair[0].distance < 0.75 * pair[1].distance]
+    if len(good) < 12: return None, 0
+    matrix, mask = cv2.findHomography(np.float32([source_points[match.queryIdx] for match in good]),
+                                      np.float32([target_points[match.trainIdx] for match in good]), cv2.RANSAC, 4)
+    return matrix, (0 if matrix is None else int(mask.sum()))
 
-a, b = cauhinh['khoang']
-doc = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', vao, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
-ghi = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', FR, '-i', '-', '-i', vao,
-    '-map', '0:v', '-map', '1:a?', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium',
-    '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'copy', ra], stdin=subprocess.PIPE)
-n, log, cuoi, ho = 0, [], {}, {k: [] for k in TEN}
+range_start, range_end = config['range']
+reader = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', input_video, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
+writer = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{WIDTH}x{HEIGHT}', '-r', FRAME_RATE,
+    '-i', '-', '-i', input_video, '-map', '0:v', '-map', '1:a?', '-vf', 'scale=out_color_matrix=bt709:out_range=tv',
+    '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709',
+    '-color_trc', 'bt709', '-c:a', 'copy', output_video], stdin=subprocess.PIPE)
+frame_number, log, last_seen, uncovered = 0, [], {}, {name: [] for name in REGION_NAMES}
 while True:
-    buf = doc.stdout.read(W * H * 3)
-    if len(buf) < W * H * 3: break
-    f = np.frombuffer(buf, np.uint8).reshape(H, W, 3).copy(); t = n / fps
-    if a <= t <= b:
-        hien = dac_trung(f); tot = {}
-        for mau, vung in MAU:
-            Hm, khop = bien_doi(mau, hien)
-            if Hm is None or khop < 15: continue
-            for ten in {v['ten'] for v in vung}:
-                ds = [cv2.perspectiveTransform(np.float32(v['diem']).reshape(-1, 1, 2), Hm).reshape(-1, 2) for v in vung if v['ten'] == ten]
-                hop_le = all(cv2.isContourConvex(x.astype(np.float32)) and 0 < cv2.contourArea(x.astype(np.float32)) < 0.9 * W * H for x in ds)
-                if hop_le and khop > tot.get(ten, (0, None))[0]: tot[ten] = (khop, ds)
-        for ten in TEN:
-            if ten in tot: cuoi[ten] = (n, tot[ten][1])
-        for ten in TEN:   # ghi lại khoảng KHÔNG che được của từng vùng
-            if ten not in cuoi or n - cuoi[ten][0] > 20:
-                if ho[ten] and t - ho[ten][-1][1] < 0.1: ho[ten][-1][1] = t
-                else: ho[ten].append([t, t])
-        mask = np.zeros((H, W), np.uint8)
-        for m, ds in cuoi.values():
-            if n - m <= 20:   # mất bám ngắn (máy lia nhanh) → giữ vị trí cuối tối đa 20 khung
-                for x in ds: cv2.fillPoly(mask, [np.clip(x, -4000, 6000).astype(np.int32)], 255)
+    buffer = reader.stdout.read(WIDTH * HEIGHT * 3)
+    if len(buffer) < WIDTH * HEIGHT * 3: break
+    frame = np.frombuffer(buffer, np.uint8).reshape(HEIGHT, WIDTH, 3).copy(); time = frame_number / frames_per_second
+    if range_start <= time <= range_end:
+        current = features(frame); best = {}
+        for sample_features, regions in SAMPLES:
+            matrix, inliers = homography(sample_features, current)
+            if matrix is None or inliers < 15: continue
+            for name in {region['name'] for region in regions}:
+                polygons = [cv2.perspectiveTransform(np.float32(region['points']).reshape(-1, 1, 2), matrix).reshape(-1, 2)
+                            for region in regions if region['name'] == name]
+                valid = all(cv2.isContourConvex(polygon.astype(np.float32))
+                            and 0 < cv2.contourArea(polygon.astype(np.float32)) < 0.9 * WIDTH * HEIGHT for polygon in polygons)
+                if valid and inliers > best.get(name, (0, None))[0]: best[name] = (inliers, polygons)
+        for name in REGION_NAMES:
+            if name in best: last_seen[name] = (frame_number, best[name][1])
+        for name in REGION_NAMES:   # ghi lại khoảng KHÔNG che được của từng vùng
+            if name not in last_seen or frame_number - last_seen[name][0] > 20:
+                if uncovered[name] and time - uncovered[name][-1][1] < 0.1: uncovered[name][-1][1] = time
+                else: uncovered[name].append([time, time])
+        mask = np.zeros((HEIGHT, WIDTH), np.uint8)
+        for seen_frame, polygons in last_seen.values():
+            if frame_number - seen_frame <= 20:   # mất bám ngắn (máy lia nhanh) thì giữ vị trí cuối tối đa 20 khung
+                for polygon in polygons: cv2.fillPoly(mask, [np.clip(polygon, -4000, 6000).astype(np.int32)], 255)
         if mask.any():
             mask = cv2.dilate(mask, np.ones((9, 9), np.uint8))
-            mo = cv2.GaussianBlur(cv2.resize(cv2.resize(f, (W // 12, H // 12), interpolation=cv2.INTER_AREA), (W, H)), (0, 0), 6)
-            f[mask > 0] = mo[mask > 0]
-        log.append((round(t, 2), {k: v[0] for k, v in tot.items()}))
-    ghi.stdin.write(f.tobytes()); n += 1
-ghi.stdin.close()
-if ghi.wait() or doc.wait(): sys.exit('⛔ ffmpeg lỗi — không dùng video ra')
-json.dump(log, open(ra + '.log.json', 'w'))
-print('khung', n, '· trong khoảng', len(log), '· khung không bám được vùng nào:', sum(1 for _, x in log if not x))
-for ten, ds in sorted(ho.items()):
-    for x, y in ds: print(f'⚠ vùng "{ten}" KHÔNG được che {x:.2f}–{y:.2f} s → xem khung đoạn này (vùng có thể đã ra khỏi hình)')
+            blurred = cv2.GaussianBlur(cv2.resize(cv2.resize(frame, (WIDTH // 12, HEIGHT // 12), interpolation=cv2.INTER_AREA),
+                                                  (WIDTH, HEIGHT)), (0, 0), 6)
+            frame[mask > 0] = blurred[mask > 0]
+        log.append((round(time, 2), {name: value[0] for name, value in best.items()}))
+    writer.stdin.write(frame.tobytes()); frame_number += 1
+writer.stdin.close()
+if writer.wait() or reader.wait(): sys.exit('⛔ ffmpeg lỗi — không dùng video ra')
+json.dump(log, open(output_video + '.log.json', 'w'))
+print('khung', frame_number, '· trong khoảng', len(log), '· khung không bám được vùng nào:', sum(1 for _, matched in log if not matched))
+for name, ranges in sorted(uncovered.items()):
+    for start, end in ranges:
+        print(f'⚠ vùng "{name}" KHÔNG được che {start:.2f}–{end:.2f} s → xem khung đoạn này (vùng có thể đã ra khỏi hình)')

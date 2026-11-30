@@ -43,7 +43,7 @@ nền tảng, Claude làm chậm, chụp từng bước và sửa README này th
 1. `https://studio.youtube.com/channel/<id>/videos/upload?d=ud` → ô chọn file → `upload` video.
 2. **Chi tiết:** Tiêu đề (tối đa 100 ký tự, theo publishing.md) · Mô tả (tóm ý + "Vấn đề"/"Kết quả" + chương + link nhắn tin trang nếu bài Mời) ·
    Hình thu nhỏ (thumbnail-1.jpg; chỉ video ngang) · "Không, nội dung này không dành cho trẻ em" · Thẻ / ngôn ngữ: Tiếng Việt.
-3. **Thành phần video:** màn hình kết thúc (nếu có `ytEnd`: 2 video + nút đăng ký) · thẻ.
+3. **Thành phần video:** màn hình kết thúc (nếu có `youtubeEndSeconds`: 2 video + nút đăng ký) · thẻ.
 4. **Chế độ hiển thị → Lên lịch** → ngày + giờ (múi giờ Việt Nam, 20:00) → **Lên lịch** (cú bấm cuối).
 5. Sau khi hẹn: ghim bình luận "Vấn đề / Kết quả" (Studio thì Bình luận) khi video đã lên, hoặc Claude nhắc David làm.
 Shorts: video dọc tối đa 3 phút, theo cùng quy trình trên; tiêu đề ngắn + #Shorts không bắt buộc.
@@ -52,7 +52,7 @@ Shorts: video dọc tối đa 3 phút, theo cùng quy trình trên; tiêu đề 
 - **Reels:** `https://business.facebook.com/latest/reels_composer/?asset_id=<page_id>` → "Thêm video" → `upload` → **Mô tả** (caption
   theo giọng David + hashtag 2–3) → **Tiếp** (Chỉnh sửa: ảnh bìa = mốc khung bìa đề xuất) → **Tiếp** (Chia sẻ) → "Lên lịch" → ngày giờ → **Lên lịch**.
 - **Bài viết chữ / ảnh:** Business Suite → Nội dung → Tạo bài viết → trang "<tên trang>" → nội dung → "Lên lịch".
-- Bài **Mời**: kiểm tra trang có nút "Gửi tin nhắn" (Messenger) — link `kenh.fanpage.link_nhan_tin`.
+- Bài **Mời**: kiểm tra trang có nút "Gửi tin nhắn" (Messenger) — link `channels.fanpage.message_link`.
 
 ## TikTok (TikTok Studio) — clip ngắn (khung theo video gốc)
 1. `https://www.tiktok.com/tiktokstudio/upload?from=upload` → "Chọn video" → `upload` (tối đa 30 GB / 60 phút).

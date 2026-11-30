@@ -9,150 +9,151 @@
 # "đã lên mây" = cả thư mục chứa file đó trên Drive đã tải lên xong (check-drive-upload, cùng công cụ save-to-drive.sh dùng; mã
 # com.google.drivefs.item-id trên file không ổn định nên không dùng). Xoá vẫn chỉ bằng save-to-drive.sh (luật "Giữ dung lượng Mac thấp").
 #   python3 automation/check-mac-videos.py         → in bảng
-#   trang http://localhost:8765/mac                → cùng bảng (results-viewer.py gọi kiem())
+#   trang http://localhost:8765/mac                → cùng bảng (results-viewer.py gọi check())
 import os, subprocess, sys
 
-H0 = os.path.expanduser("~")
-MOV = os.environ.get("KIEM_MOVIES") or os.environ.get("VIDEOS_GOC") or os.path.join(H0, "Movies/videos")   # cùng biến với storage-location.sh
-DRIVE = os.environ.get("DRIVE_GOC") or os.path.join(H0, "Library/CloudStorage/GoogleDrive-covandieuhanh@gmail.com/Drive của tôi")
-VID = (".mp4", ".mov", ".m4v", ".mkv")
+HOME_DIRECTORY = os.path.expanduser("~")
+VIDEOS_DIRECTORY = os.environ.get("CHECK_MOVIES_ROOT") or os.environ.get("VIDEOS_ROOT") or os.path.join(HOME_DIRECTORY, "Movies/videos")   # cùng biến với storage-location.sh
+DRIVE = os.environ.get("DRIVE_ROOT") or os.path.join(HOME_DIRECTORY, "Library/CloudStorage/GoogleDrive-covandieuhanh@gmail.com/Drive của tôi")
+VIDEO_EXTENSIONS = (".mp4", ".mov", ".m4v", ".mkv")
 # thư mục trung gian khi dựng: bản chép nguồn, khung tạm, bản thử — dựng lại được, không tính là "bản render"
-TRUNG_GIAN = {"ready-to-post", "motion", "public", "media", "tam", "temporary", "checks", "cat", "cuts", "src", "rekhung", "node_modules", "xem-nhe", "9-luu-cu"}   # keep-old-name: dự án cũ còn tên thư mục trung gian cũ
-NGUON = ("nguon", "source-video", "goc", "raw-render", "raw-export")   # tên file là bản chép nguồn / bản xuất thô
+INTERMEDIATE_DIRECTORIES = {"ready-to-post", "motion", "public", "media", "tam", "temporary", "checks", "cat", "cuts", "src", "rekhung", "node_modules", "xem-nhe", "9-luu-cu"}   # keep-old-name: dự án cũ còn tên thư mục trung gian cũ
+SOURCE_COPY_PREFIXES = ("nguon", "source-video", "sources", "raw-render", "raw-export")   # tên file là bản chép nguồn / bản xuất thô
 
 
-def du(p):
-    t = 0
-    for r, ds, fs in os.walk(p):
-        for f in fs:
-            try: t += os.lstat(os.path.join(r, f)).st_size
+def disk_usage(path):
+    total = 0
+    for root, directories, files in os.walk(path):
+        for file_name in files:
+            try: total += os.lstat(os.path.join(root, file_name)).st_size
             except OSError: pass
-    return t
+    return total
 
 
-def gb(n): return f"{n / 1e9:.1f} GB" if n >= 1e8 else f"{n / 1e6:.0f} MB"
+def human_size(size): return f"{size / 1e9:.1f} GB" if size >= 1e8 else f"{size / 1e6:.0f} MB"
 
 
-BIN = os.path.join(H0, ".cache/edit-video-by-style/drive/check-drive-upload")
-SWIFT = os.path.join(os.path.dirname(os.path.realpath(__file__)), "../skills/video-production/edit-video-by-style/scripts/check-drive-upload.swift")
-_da = {}
+UPLOAD_CHECKER = os.path.join(HOME_DIRECTORY, ".cache/edit-video-by-style/drive/check-drive-upload")
+UPLOAD_CHECKER_SOURCE = os.path.join(os.path.dirname(os.path.realpath(__file__)), "../skills/video-production/edit-video-by-style/scripts/check-drive-upload.swift")
+_upload_cache = {}
 
 
-def len_may(p):   # thư mục chứa file trên Drive không còn file nào chờ tải lên
-    d = os.path.dirname(p)
-    if d not in _da:
-        if not os.path.exists(BIN) and os.path.exists(SWIFT):
-            os.makedirs(os.path.dirname(BIN), exist_ok=True); subprocess.run(["swiftc", "-O", SWIFT, "-o", BIN], capture_output=True)
-        try: _da[d] = "chua_len=0 " in subprocess.run([BIN, d], capture_output=True, text=True, timeout=60).stdout
-        except (OSError, subprocess.TimeoutExpired): _da[d] = False
-    return _da[d]
+def is_uploaded(path):   # thư mục chứa file trên Drive không còn file nào chờ tải lên
+    directory = os.path.dirname(path)
+    if directory not in _upload_cache:
+        if not os.path.exists(UPLOAD_CHECKER) and os.path.exists(UPLOAD_CHECKER_SOURCE):
+            os.makedirs(os.path.dirname(UPLOAD_CHECKER), exist_ok=True); subprocess.run(["swiftc", "-O", UPLOAD_CHECKER_SOURCE, "-o", UPLOAD_CHECKER], capture_output=True)
+        # "pending=0 " là chữ in ra của công cụ check-drive-upload.swift (thuộc nhánh dựng video): số tệp chưa lên mây bằng 0.
+        try: _upload_cache[directory] = "pending=0 " in subprocess.run([UPLOAD_CHECKER, directory], capture_output=True, text=True, timeout=60).stdout
+        except (OSError, subprocess.TimeoutExpired): _upload_cache[directory] = False
+    return _upload_cache[directory]
 
 
-def chi_muc(rels):   # các file video trên Drive của một tập: {(tên), (cỡ)} → đường dẫn
-    ten, co = {}, {}
-    for rel in rels:
-        b = os.path.join(DRIVE, rel)
-        for r, _, fs in os.walk(b):
-            for f in fs:
-                if f.lower().endswith(VID):
-                    p = os.path.join(r, f)
-                    try: s = os.stat(p).st_size
+def drive_index(relative_paths):   # các file video trên Drive của một tập: {(tên), (cỡ)} → đường dẫn
+    by_name_and_size, by_size = {}, {}
+    for relative in relative_paths:
+        base = os.path.join(DRIVE, relative)
+        for root, _, files in os.walk(base):
+            for file_name in files:
+                if file_name.lower().endswith(VIDEO_EXTENSIONS):
+                    path = os.path.join(root, file_name)
+                    try: size = os.stat(path).st_size
                     except OSError: continue
-                    ten.setdefault((f, s), p); co.setdefault(s, p)
-    return ten, co
+                    by_name_and_size.setdefault((file_name, size), path); by_size.setdefault(size, path)
+    return by_name_and_size, by_size
 
 
-def tim(p, idx):
-    s = os.stat(p).st_size
-    return idx[0].get((os.path.basename(p), s)) or idx[1].get(s)
+def find_on_drive(path, index):
+    size = os.stat(path).st_size
+    return index[0].get((os.path.basename(path), size)) or index[1].get(size)
 
 
-def phan_loai(tap):
-    goc, render = [], []
-    la_nguon = os.path.basename(tap) == "source"   # <mã video gốc>/source: mọi video trong đó là video gốc
-    for r, ds, fs in os.walk(tap):
-        rel = os.path.relpath(r, tap).split(os.sep)
-        ds[:] = [d for d in ds if d not in TRUNG_GIAN]
-        for f in fs:
-            if not f.lower().endswith(VID): continue
-            p = os.path.join(r, f)
-            if os.path.getsize(p) < 1e6: continue
-            if la_nguon or rel[0] == "source": goc.append(p)
-            elif not os.path.splitext(f)[0].lower().startswith(NGUON): render.append(p)
-    return goc, render
+def classify(episode):
+    sources, renders = [], []
+    is_source_folder = os.path.basename(episode) == "source"   # <mã video gốc>/source: mọi video trong đó là video gốc
+    for root, directories, files in os.walk(episode):
+        relative = os.path.relpath(root, episode).split(os.sep)
+        directories[:] = [directory for directory in directories if directory not in INTERMEDIATE_DIRECTORIES]
+        for file_name in files:
+            if not file_name.lower().endswith(VIDEO_EXTENSIONS): continue
+            path = os.path.join(root, file_name)
+            if os.path.getsize(path) < 1e6: continue
+            if is_source_folder or relative[0] == "source": sources.append(path)
+            elif not os.path.splitext(file_name)[0].lower().startswith(SOURCE_COPY_PREFIXES): renders.append(path)
+    return sources, renders
 
 
-def cac_tap():   # <mã video gốc>/<ngày>-<tên>, <mã video gốc>/source, vlog/<tên>
-    out = []
-    for n in sorted(os.listdir(MOV)) if os.path.isdir(MOV) else []:
-        p = os.path.join(MOV, n)
-        if os.path.isdir(p) and not n.startswith("."):
-            out += [f"{n}/{m}" for m in sorted(os.listdir(p)) if os.path.isdir(os.path.join(p, m)) and not m.startswith(".")]
-    return out
+def episodes():   # <mã video gốc>/<ngày>-<tên>, <mã video gốc>/source, vlog/<tên>
+    output = []
+    for name in sorted(os.listdir(VIDEOS_DIRECTORY)) if os.path.isdir(VIDEOS_DIRECTORY) else []:
+        path = os.path.join(VIDEOS_DIRECTORY, name)
+        if os.path.isdir(path) and not name.startswith("."):
+            output += [f"{name}/{child}" for child in sorted(os.listdir(path)) if os.path.isdir(os.path.join(path, child)) and not child.startswith(".")]
+    return output
 
 
-def kiem():
+def check():
     rows = []
-    co_drive = os.path.isdir(DRIVE)
-    for rel in cac_tap():
-        tap = os.path.join(MOV, rel); ten = os.path.basename(rel)
-        size = du(tap); goc, render = phan_loai(tap)
-        idx = chi_muc([f"videos/{rel}"] + ([f"videos/{os.path.dirname(rel)}/source"] if os.path.basename(rel) != "source" else [])) if co_drive else ({}, {})   # đúng thư mục tương ứng trên Drive (và video gốc của nhóm)
-        def an_toan(p):
-            d = tim(p, idx); return bool(d) and len_may(d)
-        r_ok = [p for p in render if an_toan(p)]; g_ok = [p for p in goc if an_toan(p)]
-        thieu_r = [os.path.relpath(p, tap) for p in render if p not in r_ok]
-        thieu_g = [os.path.relpath(p, tap) for p in goc if p not in g_ok]
-        het = not thieu_r and not thieu_g
-        rows.append({"tap": rel, "size": size, "render": len(render), "render_ok": len(r_ok), "goc": len(goc), "goc_ok": len(g_ok),
-                     "thieu_render": thieu_r, "thieu_goc": thieu_g,
-                     "ket_luan": ("🗑 thư mục trống — xoá tay được" if size < 1e6 and not render and not goc
-                                  else "✅ an toàn — chuyển bằng save-to-drive.sh là xoá được" if het and (render or goc)
-                                  else "🆕 chưa có bản render nào (đang làm?)" if not render and not goc
+    drive_available = os.path.isdir(DRIVE)
+    for relative in episodes():
+        episode = os.path.join(VIDEOS_DIRECTORY, relative)
+        size = disk_usage(episode); sources, renders = classify(episode)
+        index = drive_index([f"videos/{relative}"] + ([f"videos/{os.path.dirname(relative)}/source"] if os.path.basename(relative) != "source" else [])) if drive_available else ({}, {})   # đúng thư mục tương ứng trên Drive (và video gốc của nhóm)
+        def is_safe(path):
+            drive_path = find_on_drive(path, index); return bool(drive_path) and is_uploaded(drive_path)
+        safe_renders = [path for path in renders if is_safe(path)]; safe_sources = [path for path in sources if is_safe(path)]
+        missing_renders = [os.path.relpath(path, episode) for path in renders if path not in safe_renders]
+        missing_sources = [os.path.relpath(path, episode) for path in sources if path not in safe_sources]
+        all_safe = not missing_renders and not missing_sources
+        rows.append({"episode": relative, "size": size, "renders": len(renders), "safe_renders": len(safe_renders), "sources": len(sources), "safe_sources": len(safe_sources),
+                     "missing_renders": missing_renders, "missing_sources": missing_sources,
+                     "conclusion": ("🗑 thư mục trống — xoá tay được" if size < 1e6 and not renders and not sources
+                                  else "✅ an toàn — chuyển bằng save-to-drive.sh là xoá được" if all_safe and (renders or sources)
+                                  else "🆕 chưa có bản render nào (đang làm?)" if not renders and not sources
                                   else "❌ chưa an toàn — còn file chưa lên Drive"),
-                     "xoa_duoc": size if het and (render or goc) else 0})
-    return {"drive": co_drive, "rows": rows, "cho_dang": cho_dang() if co_drive else []}
+                     "deletable_size": size if all_safe and (renders or sources) else 0})
+    return {"drive": drive_available, "rows": rows, "waiting_to_post": waiting_to_post() if drive_available else []}
 
 
-def cho_dang():
+def waiting_to_post():
     rows = []
-    for t in cac_tap():
-        b = os.path.join(MOV, t, "ready-to-post")
-        if not os.path.isdir(b): continue
-        vids, thieu = [], []
-        for r, _, fs in os.walk(b):
-            for f in fs:
-                if f.startswith(".") or f == "posted.txt": continue
-                p = os.path.join(r, f); rel = os.path.relpath(p, b); d = os.path.join(DRIVE, "videos", t, "ready-to-post", rel)
-                if f.lower().endswith(VID): vids.append(rel)
-                ok = os.path.isfile(d) and os.path.getsize(d) == os.path.getsize(p) and len_may(d)
-                if not ok: thieu.append(rel)
-        rows.append({"tap": t, "size": du(b), "video": sorted(vids), "thieu": thieu,
-                     "ket_luan": "✅ có trên Mac + Drive — sẵn sàng đăng" if not thieu else "⚠️ Drive chưa đủ — chạy ready-to-post.sh send"})
+    for episode in episodes():
+        base = os.path.join(VIDEOS_DIRECTORY, episode, "ready-to-post")
+        if not os.path.isdir(base): continue
+        videos, missing = [], []
+        for root, _, files in os.walk(base):
+            for file_name in files:
+                if file_name.startswith(".") or file_name == "posted.txt": continue
+                path = os.path.join(root, file_name); relative = os.path.relpath(path, base); drive_path = os.path.join(DRIVE, "videos", episode, "ready-to-post", relative)
+                if file_name.lower().endswith(VIDEO_EXTENSIONS): videos.append(relative)
+                uploaded = os.path.isfile(drive_path) and os.path.getsize(drive_path) == os.path.getsize(path) and is_uploaded(drive_path)
+                if not uploaded: missing.append(relative)
+        rows.append({"episode": episode, "size": disk_usage(base), "videos": sorted(videos), "missing": missing,
+                     "conclusion": "✅ có trên Mac + Drive — sẵn sàng đăng" if not missing else "⚠️ Drive chưa đủ — chạy ready-to-post.sh send"})
     return rows
 
 
-def bang(k):
-    if not k["drive"]: return "⚠️ Google Drive chưa mở: không kiểm được. Mở app Google Drive rồi chạy lại."
-    C = k.get("cho_dang") or []
-    L = ["## Chờ đăng (ready-to-post/ trong mỗi tập ở ~/Movies/videos)", ""]
-    if not C: L.append("Không có bản cuối nào chờ đăng.")
+def table(report):
+    if not report["drive"]: return "⚠️ Google Drive chưa mở: không kiểm được. Mở app Google Drive rồi chạy lại."
+    waiting = report.get("waiting_to_post") or []
+    lines = ["## Chờ đăng (ready-to-post/ trong mỗi tập ở ~/Movies/videos)", ""]
+    if not waiting: lines.append("Không có bản cuối nào chờ đăng.")
     else:
-        L += ["| Tập | Video | Dung lượng | Kết luận |", "|---|---|---|---|"]
-        L += [f"| {r['tap']} | {len(r['video'])} | {gb(r['size'])} | {r['ket_luan']} |" for r in C]
-    L += ["", "## Dự án dựng còn trên Mac", ""]
-    if not k["rows"]: return "\n".join(L + ["Không còn — Mac chỉ giữ bản cuối."])
-    L += ["| Tập | Dung lượng | Bản render trên Drive | Bản gốc trên Drive | Kết luận |", "|---|---|---|---|---|"]
-    for r in k["rows"]:
-        L.append(f"| {r['tap']} | {gb(r['size'])} | {r['render_ok']}/{r['render']} | {r['goc_ok']}/{r['goc']} | {r['ket_luan']} |")
-    tong = sum(r["xoa_duoc"] for r in k["rows"])
-    L.append(f"\nXoá được ngay (chạy save-to-drive.sh): **{gb(tong)}**.")
-    for r in k["rows"]:
-        if r["thieu_render"] or r["thieu_goc"]:
-            L.append(f"\n**{r['tap']}** còn thiếu trên Drive:")
-            L += [f"- render: {x}" for x in r["thieu_render"][:8]] + [f"- gốc: {x}" for x in r["thieu_goc"][:8]]
-    return "\n".join(L)
+        lines += ["| Tập | Video | Dung lượng | Kết luận |", "|---|---|---|---|"]
+        lines += [f"| {row['episode']} | {len(row['videos'])} | {human_size(row['size'])} | {row['conclusion']} |" for row in waiting]
+    lines += ["", "## Dự án dựng còn trên Mac", ""]
+    if not report["rows"]: return "\n".join(lines + ["Không còn — Mac chỉ giữ bản cuối."])
+    lines += ["| Tập | Dung lượng | Bản render trên Drive | Bản gốc trên Drive | Kết luận |", "|---|---|---|---|---|"]
+    for row in report["rows"]:
+        lines.append(f"| {row['episode']} | {human_size(row['size'])} | {row['safe_renders']}/{row['renders']} | {row['safe_sources']}/{row['sources']} | {row['conclusion']} |")
+    total = sum(row["deletable_size"] for row in report["rows"])
+    lines.append(f"\nXoá được ngay (chạy save-to-drive.sh): **{human_size(total)}**.")
+    for row in report["rows"]:
+        if row["missing_renders"] or row["missing_sources"]:
+            lines.append(f"\n**{row['episode']}** còn thiếu trên Drive:")
+            lines += [f"- render: {item}" for item in row["missing_renders"][:8]] + [f"- gốc: {item}" for item in row["missing_sources"][:8]]
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":
-    print(bang(kiem()))
+    print(table(check()))

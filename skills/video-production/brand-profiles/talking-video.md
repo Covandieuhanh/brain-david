@@ -10,7 +10,7 @@ Báo cáo: `edit-video-by-style/references/learn-from-20-vietnamese-talking-head
 
 | Khoá | Ý nghĩa |
 |---|---|
-| `cat_lang.nguong_dai_s` | > giá trị này là video dài |
-| `cat_lang.ngan` | cắt khoảng lặng ít nhất `min_s`, chừa `giu_s` mỗi bên; `cat_tieng_dem` = cắt "ờ/ừm" đứng riêng |
-| `cat_lang.dai` | chỉ để liệt kê: video dài không cắt (shared-rules mục 2), `propose-cleanup.py` để mọi cut `ok: false` |
-| `the_tit_mo_s` | độ dài thẻ tiêu đề mở đầu khi David yêu cầu (khối 06) |
+| `silence_cut.long_threshold_seconds` | > giá trị này là video dài |
+| `silence_cut.short` | cắt khoảng lặng ít nhất `min_seconds`, chừa `keep_seconds` mỗi bên; `cut_filler_words` = cắt "ờ/ừm" đứng riêng |
+| `silence_cut.long` | chỉ để liệt kê: video dài không cắt (shared-rules mục 2), `propose-cleanup.py` để mọi cut `ok: false` |
+| `opening_title_card_seconds` | độ dài thẻ tiêu đề mở đầu khi David yêu cầu (khối 06) |

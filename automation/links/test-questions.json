@@ -1,12 +1,12 @@
 [
- {"hoi": "Bảng giá các gói trainer là bao nhiêu?", "tu": ["bảng giá", "trainer"], "dung": ["knowledge-base/career-strategy.md"]},
- {"hoi": "Nhạc nền video để nhỏ hơn giọng bao nhiêu?", "tu": ["nhạc", "LUFS"], "dung": ["knowledge-base/memory/video-music-by-track.md"]},
- {"hoi": "Ý tưởng dùng Telegram cho thành viên ghi ở đâu?", "tu": ["telegram", "thành viên"], "dung": ["projects/idea-list.md"]},
- {"hoi": "Bot Telegram làm được những gì?", "tu": ["bot", "telegram"], "dung": ["knowledge-base/knowledge/telegram-bot.md"]},
- {"hoi": "Phễu bán hàng của gói công nghệ đi thế nào?", "tu": ["phễu", "gói công nghệ"], "dung": ["projects/technology-package-sales-funnel.md"]},
- {"hoi": "Viết bài theo giọng David thì theo luật nào?", "tu": ["giọng", "viết"], "dung": ["skills/video-production/brand-profiles/david-brand-voice.md"]},
- {"hoi": "Thuật ngữ CCL dịch thế nào?", "tu": ["CCL", "thuật ngữ"], "dung": ["knowledge-base/ccl-research.md", "references/ccl/ccl-profile-vietnamese.md"]},
- {"hoi": "Phụ đề video dọc mỗi cụm bao nhiêu chữ?", "tu": ["phụ đề", "cụm"], "dung": ["knowledge-base/memory/video-captions-one-text-spot.md"]},
- {"hoi": "Cài bộ não lên máy mới làm sao?", "tu": ["cài đặt", "máy mới"], "dung": ["setup-guide.md"]},
- {"hoi": "Giáo trình gói dựng video bằng AI gồm những bài nào?", "tu": ["giáo trình", "dựng video"], "dung": ["projects/training-package-ai-video-editing/3-curriculum.md"]}
+ {"question": "Bảng giá các gói trainer là bao nhiêu?", "keywords": ["bảng giá", "trainer"], "expected_files": ["knowledge-base/career-strategy.md"]},
+ {"question": "Nhạc nền video để nhỏ hơn giọng bao nhiêu?", "keywords": ["nhạc", "LUFS"], "expected_files": ["knowledge-base/memory/video-music-by-track.md"]},
+ {"question": "Ý tưởng dùng Telegram cho thành viên ghi ở đâu?", "keywords": ["telegram", "thành viên"], "expected_files": ["projects/idea-list.md"]},
+ {"question": "Bot Telegram làm được những gì?", "keywords": ["bot", "telegram"], "expected_files": ["knowledge-base/knowledge/telegram-bot.md"]},
+ {"question": "Phễu bán hàng của gói công nghệ đi thế nào?", "keywords": ["phễu", "gói công nghệ"], "expected_files": ["projects/technology-package-sales-funnel.md"]},
+ {"question": "Viết bài theo giọng David thì theo luật nào?", "keywords": ["giọng", "viết"], "expected_files": ["skills/video-production/brand-profiles/david-brand-voice.md"]},
+ {"question": "Thuật ngữ CCL dịch thế nào?", "keywords": ["CCL", "thuật ngữ"], "expected_files": ["knowledge-base/ccl-research.md", "references/ccl/ccl-profile-vietnamese.md"]},
+ {"question": "Phụ đề video dọc mỗi cụm bao nhiêu chữ?", "keywords": ["phụ đề", "cụm"], "expected_files": ["knowledge-base/memory/video-captions-one-text-spot.md"]},
+ {"question": "Cài bộ não lên máy mới làm sao?", "keywords": ["cài đặt", "máy mới"], "expected_files": ["setup-guide.md"]},
+ {"question": "Giáo trình gói dựng video bằng AI gồm những bài nào?", "keywords": ["giáo trình", "dựng video"], "expected_files": ["projects/training-package-ai-video-editing/3-curriculum.md"]}
 ]

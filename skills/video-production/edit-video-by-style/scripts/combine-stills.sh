@@ -3,20 +3,20 @@
 # → checks/stills.jpg để Claude xem một lượt. Dùng: combine-stills.sh <dự án>
 set -e
 export PATH=/opt/homebrew/bin:$PATH
-P=${1:?}; C="$P/checks/motion"; G="$P/media/safe-area.png"
-SRC=$(ls "$P"/media/source-video.* | head -1)
-SW=270; MAXC=7
-[ -f "$P/media/background-horizontal.mp4" ] && { SRC="$P/media/background-horizontal.mp4"; SW=640; MAXC=3; }   # pillar: nền ngang đã ghép (column-background.py)
-D="$P/checks/stills-temporary"; rm -rf "${D:?}"; mkdir -p "$D"
+PROJECT_DIR=${1:?}; STILLS_DIR="$PROJECT_DIR/checks/motion"; SAFE_AREA="$PROJECT_DIR/media/safe-area.png"
+SOURCE=$(ls "$PROJECT_DIR"/media/source-video.* | head -1)
+CELL_WIDTH=270; MAX_COLUMNS=7
+[ -f "$PROJECT_DIR/media/background-horizontal.mp4" ] && { SOURCE="$PROJECT_DIR/media/background-horizontal.mp4"; CELL_WIDTH=640; MAX_COLUMNS=3; }   # pillar: nền ngang đã ghép (column-background.py)
+TEMPORARY_DIR="$PROJECT_DIR/checks/stills-temporary"; rm -rf "${TEMPORARY_DIR:?}"; mkdir -p "$TEMPORARY_DIR"
 i=0
-for f in $(ls "$C"/*@*.png | grep -v '/captions@' | sort -t@ -k2 -n); do
-  t=${f##*@}; t=${t%.png}
+for still in $(ls "$STILLS_DIR"/*@*.png | grep -v '/captions@' | sort -t@ -k2 -n); do
+  still_time=${still##*@}; still_time=${still_time%.png}
   # Có ảnh phụ đề cùng mốc (node preview-stills.mjs captions@<giây>) → đè lên cảnh trước khi ghép
-  if [ -f "$C/captions@$t.png" ]; then ffmpeg -v error -y -i "$f" -i "$C/captions@$t.png" -filter_complex overlay -update 1 "$D/_m.png"; f="$D/_m.png"; fi
-  if [ -f "$G" ]; then ffmpeg -v error -y -ss $t -i "$SRC" -i "$f" -i "$G" -filter_complex "[0:v:0][1:v]overlay[a];[a][2:v]overlay,scale=$SW:-2" -frames:v 1 "$D/c$(printf %03d $i).jpg"
-  else ffmpeg -v error -y -ss $t -i "$SRC" -i "$f" -filter_complex "[0:v:0][1:v]overlay,scale=$SW:-2" -frames:v 1 "$D/c$(printf %03d $i).jpg"; fi
+  if [ -f "$STILLS_DIR/captions@$still_time.png" ]; then ffmpeg -v error -y -i "$still" -i "$STILLS_DIR/captions@$still_time.png" -filter_complex overlay -update 1 "$TEMPORARY_DIR/merged.png"; still="$TEMPORARY_DIR/merged.png"; fi
+  if [ -f "$SAFE_AREA" ]; then ffmpeg -v error -y -ss $still_time -i "$SOURCE" -i "$still" -i "$SAFE_AREA" -filter_complex "[0:v:0][1:v]overlay[a];[a][2:v]overlay,scale=$CELL_WIDTH:-2" -frames:v 1 "$TEMPORARY_DIR/cell-$(printf %03d $i).jpg"
+  else ffmpeg -v error -y -ss $still_time -i "$SOURCE" -i "$still" -filter_complex "[0:v:0][1:v]overlay,scale=$CELL_WIDTH:-2" -frames:v 1 "$TEMPORARY_DIR/cell-$(printf %03d $i).jpg"; fi
   i=$((i+1))
 done
-COLS=$(( i < MAXC ? i : MAXC )); ROWS=$(( (i + COLS - 1) / COLS ))
-ffmpeg -v error -y -pattern_type glob -i "$D/c*.jpg" -vf "tile=${COLS}x${ROWS}:padding=6:color=white" "$P/checks/stills.jpg"
-echo "$P/checks/stills.jpg ($i khung)"
+COLUMN_COUNT=$(( i < MAX_COLUMNS ? i : MAX_COLUMNS )); ROW_COUNT=$(( (i + COLUMN_COUNT - 1) / COLUMN_COUNT ))
+ffmpeg -v error -y -pattern_type glob -i "$TEMPORARY_DIR/cell-*.jpg" -vf "tile=${COLUMN_COUNT}x${ROW_COUNT}:padding=6:color=white" "$PROJECT_DIR/checks/stills.jpg"
+echo "$PROJECT_DIR/checks/stills.jpg ($i khung)"

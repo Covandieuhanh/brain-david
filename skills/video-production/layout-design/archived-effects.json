@@ -1,53 +1,53 @@
 {
- "_ghi_chu": "Hiệu ứng tự chế, không có hình mẫu: không chọn cho video mới. Cảnh tự vẽ trong 've' và các kiểu trong 'DuongMay' đã xoá mã (video cũ dựng lại từ lịch sử git); các loại trong 'loai' còn mã vì edit-podcast dùng chung bộ khung. Khoá: loại cảnh, hoặc loại:kiểu. check-effects-have-models.py đọc file này. Học được mẫu thật cho một loại thì viết lại theo bộ nhận diện chung, chụp ảnh thử, David duyệt rồi bỏ loại đó khỏi đây.",
- "loai": [
-  "action",
-  "nhan",
-  "hook",
-  "lower",
-  "kinetic",
-  "listItem",
-  "montage",
-  "recap",
-  "converge",
-  "master",
-  "gens",
-  "build"
- ],
- "ve": [
-  "NhanTram",
-  "MauMach"
- ],
- "DuongMay": [
-  "thay",
-  "so",
-  "nhac",
-  "lat",
-  "nut",
-  "vet",
-  "ghep",
-  "khuon",
-  "buoc",
-  "dai-chuong"
- ],
- "_vi_sao": "David 28/11/2026: \"khi học từ hình mẫu thì thẩm mỹ chuẩn hơn, khi tự xây dựng thì thẩm mỹ hay bị các lỗi nhỏ\". David 30/11/2026: mọi hiệu ứng dùng chung bộ nhận diện Sang Huỳnh, xoá bộ nhận diện và hiệu ứng thừa.",
- "ngoai_le": {
-  "edit-podcast": "giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu podcast hoặc có mẫu khác thay thế (David 28/11/2026); check-effects-have-models.py không chạy cho podcast"
- },
- "bocuc_kieu": {
-  "question": "thẻ câu hỏi học từ reel lời chứng MagentX không thuộc nhóm thành công (dưới 90 nghìn lượt), 28/11/2026"
- },
- "giao_dien_hop_le": [
-  "kenh",
-  "sang-huynh-sang",
-  "sang-huynh-the"
- ],
- "chi_khung_ngang": {
-  "ToaNhanh": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau",
-  "HoiTu": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau",
-  "SoVang": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau",
-  "HaiThe": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau",
-  "TheChao": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau",
-  "TheDocToi": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau"
- }
+  "_note": "Hiệu ứng tự chế, không có hình mẫu: không chọn cho video mới. Cảnh tự vẽ trong 've' và các kiểu trong 'DuongMay' đã xoá mã (video cũ dựng lại từ lịch sử git); các loại trong 'loai' còn mã vì edit-podcast dùng chung bộ khung. Khoá: loại cảnh, hoặc loại:kiểu. check-effects-have-models.py đọc file này. Học được mẫu thật cho một loại thì viết lại theo bộ nhận diện chung, chụp ảnh thử, David duyệt rồi bỏ loại đó khỏi đây.",
+  "scene_types": [
+    "action",
+    "emphasis",
+    "hook",
+    "lower",
+    "kinetic",
+    "listItem",
+    "montage",
+    "recap",
+    "converge",
+    "master",
+    "gens",
+    "build"
+  ],
+  "drawings": [
+    "NhanTram",
+    "MauMach"
+  ],
+  "stitch_line_variants": [
+    "thay",
+    "so",
+    "nhac",
+    "lat",
+    "nut",
+    "vet",
+    "ghep",
+    "khuon",
+    "buoc",
+    "dai-chuong"
+  ],
+  "_reason": "David 28/11/2026: \"khi học từ hình mẫu thì thẩm mỹ chuẩn hơn, khi tự xây dựng thì thẩm mỹ hay bị các lỗi nhỏ\". David 30/11/2026: mọi hiệu ứng dùng chung bộ nhận diện Sang Huỳnh, xoá bộ nhận diện và hiệu ứng thừa.",
+  "exceptions": {
+    "edit-podcast": "giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu podcast hoặc có mẫu khác thay thế (David 28/11/2026); check-effects-have-models.py không chạy cho podcast"
+  },
+  "layout_variants": {
+    "question": "thẻ câu hỏi học từ reel lời chứng MagentX không thuộc nhóm thành công (dưới 90 nghìn lượt), 28/11/2026"
+  },
+  "allowed_themes": [
+    "channel",
+    "sang-huynh-light",
+    "sang-huynh-card"
+  ],
+  "horizontal_only": {
+    "BranchOut": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau",
+    "GatherIn": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau",
+    "BigNumber": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau",
+    "TwoCards": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau",
+    "GreetingCard": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau",
+    "DarkColumn": "học từ video ngang của Sang Huỳnh; ảnh thử khung dọc 30/11/2026 bị tràn mép hoặc chữ chồng nhau"
+  }
 }

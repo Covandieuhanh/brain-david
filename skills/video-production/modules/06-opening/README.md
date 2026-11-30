@@ -6,8 +6,8 @@ description: "Khối 06 phần mở đầu: khung ba đoạn cho mọi video (m�
 
 **Dùng trong:** cả 4
 **Đầu vào:** lời + bản đồ ý
-**Đầu ra:** dòng mở đầu đại diện và dòng intro trong danh sách đoạn `.tsv` · cảnh `IntroTieuDe` (scenes.js) · `intro: {a, b}` (projects.js) · teaser.py (video trên 3 phút)
-**Tham số hồ sơ:** talking-video: the_tit_mo_s, vlog-montage: mo_dau.*, chung: youtube.teaser_*
+**Đầu ra:** dòng mở đầu đại diện và dòng intro trong danh sách đoạn `.tsv` · cảnh `IntroTitle` (scenes.js) · `intro: {start, end}` (projects.js) · teaser.py (video trên 3 phút)
+**Tham số hồ sơ:** talking-video: opening_title_card_seconds, vlog-montage: opening.*, chung: youtube.teaser_*
 **Sửa khối này thì chạy lại:** 05, 17
 
 **File thật (mã nguồn, một bản duy nhất):**
@@ -30,8 +30,8 @@ Mọi video theo khung ba đoạn:
    - Mở đầu đại diện là **đoạn chiếu lặp**, không phải đoạn cắt: video dài vẫn giữ trọn, không bỏ câu nào.
 2. **Intro riêng của video, 3–6 giây:** ba đến năm cảnh đẹp nhất của chính video, nhạc và nhịp theo tông, chữ trên intro chỉ có **TRAINER DAVID CƯỜNG**, không thêm câu nào khác (David xác nhận hai lần 01/12/2026).
    - Cảnh intro là cảnh câm (cột `mute` trong danh sách đoạn), mỗi cảnh khoảng một đến một rưỡi giây, khác nhau thật sự (khác nơi, người, hành động).
-   - Chữ: cảnh tự vẽ `IntroTieuDe` (`custom/intro-title.jsx`), mặc định `title` là "TRAINER" rơi vào, `big` là "DAVID CƯỜNG" đập to, `eyebrow` bỏ trống; không ghi câu đắt hay chữ nào khác vào intro (câu đắt nằm ở đoạn mở đầu đại diện và phụ đề).
-   - Nhạc: ghi `intro: {a, b}` (giây bắt đầu, giây kết thúc của intro trong video đã ghép) vào `projects.js`; lệnh xuất tăng nhạc lên khoảng 10 dB trong cửa sổ này, ngoài cửa sổ nhạc trở về mức dưới giọng.
+   - Chữ: cảnh tự vẽ `IntroTitle` (`custom/intro-title.jsx`), mặc định `title` là "TRAINER" rơi vào, `big` là "DAVID CƯỜNG" đập to, `eyebrow` bỏ trống; không ghi câu đắt hay chữ nào khác vào intro (câu đắt nằm ở đoạn mở đầu đại diện và phụ đề).
+   - Nhạc: ghi `intro: {start, end}` (giây bắt đầu, giây kết thúc của intro trong video đã ghép) vào `projects.js`; lệnh xuất tăng nhạc lên khoảng 10 dB trong cửa sổ này, ngoài cửa sổ nhạc trở về mức dưới giọng.
    - Tên TRAINER DAVID CƯỜNG chỉ dùng trong intro; dấu góc và các nơi khác giữ như cũ.
 3. **Nội dung chính.**
 
@@ -48,8 +48,8 @@ Mọi video theo khung ba đoạn:
   source.mp4	60	61.4	mute
   source.mp4	0	93
   ```
-  Rồi đặt cảnh `IntroTieuDe` trong `scenes.js` phủ đúng cửa sổ intro và ghi `intro: {a, b}` trong `projects.js`.
+  Rồi đặt cảnh `IntroTitle` trong `scenes.js` phủ đúng cửa sổ intro và ghi `intro: {start, end}` trong `projects.js`.
 - **Video dài trên 3 phút và podcast:** mở đầu đại diện là một ý trọn, tối đa khoảng 30 giây, làm sau khi render bằng `teaser.py` (câu then chốt nguyên văn, trọn câu); intro riêng đặt ngay sau teaser theo cùng cách.
 - **Vlog:** đoạn ghép mở vlog (multi-segment-video 2d) chính là intro riêng; câu then chốt giữ tiếng đứng trước làm mở đầu đại diện.
 - **Highlight:** thẻ câu đắt nguyên văn 0–2,5 giây trên khoảnh khắc mở đầu (`cut-highlights` luật 7), không intro.
-- Thẻ chữ mở đầu được phép đè lên người trong 0–2,5 giây (khối 05 vẫn chuyển sang toàn màn hình nếu thẻ che mặt hoặc thân trên). `hook` hai dòng ở khung ngang đang bị cắt mất dòng hai: khung ngang dùng `IntroTieuDe`.
+- Thẻ chữ mở đầu được phép đè lên người trong 0–2,5 giây (khối 05 vẫn chuyển sang toàn màn hình nếu thẻ che mặt hoặc thân trên). `hook` hai dòng ở khung ngang đang bị cắt mất dòng hai: khung ngang dùng `IntroTitle`.

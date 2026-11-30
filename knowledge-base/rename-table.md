@@ -1104,3 +1104,16 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | bia | cover | ảnh, đoạn bìa |
 | loi | speech | lời (thư mục, tệp lời) |
 | tam | temporary | tệp, thư mục tạm |
+| spreadsheet | contact-sheet | bảng ghép ảnh xem nhanh các trang slide (đổi lần hai, sau `bang-tinh`) |
+| nguong.txt | threshold.txt | ngưỡng lặng của bước làm sạch |
+| a-loc.wav | audio-filtered.wav | tiếng đã lọc để chép lại lời ảo |
+| tieng16k.wav | speech-16k.wav | tiếng 16 kHz của podcast |
+| cuts.new.json | cut-points-new.json | đề xuất cắt mới khi đã có bản cũ |
+| cat-vlog.md | vlog-cuts.md | bảng cắt vlog |
+| lift_faces.json | lift-faces.json | mặt dò được để nâng khung |
+| links_tmp | links-temporary | thư mục tạm của bảng liên kết |
+| ke-hoach-thu.json | test-plan.json | kế hoạch đoạn thử |
+| ghep-kho | combine-effect-library | tiền tố thư mục tạm ghép kho hiệu ứng |
+| khong-teaser | without-teaser | hậu tố bản không có teaser |
+| machine-test-thu-may | machine-test | dự án thử máy |
+| thu-the | test-card | mã cảnh thử máy |

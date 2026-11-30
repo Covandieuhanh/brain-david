@@ -1,9 +1,9 @@
 {
- "cx": 0.0957,
- "cy": 0.016,
- "sw": 1.0822,
- "sh": 0.8345,
- "m": 0.7043,
- "nguong": 0.9,
- "do_tren": "255 khung, 278 cặp mặt; Vision có mà máy khác thiếu 26, máy khác thêm 34"
+ "center_x_offset": 0.0957,
+ "center_y_offset": 0.016,
+ "width_scale": 1.0822,
+ "height_scale": 0.8345,
+ "mouth_scale": 0.7043,
+ "threshold": 0.9,
+ "measured_on": "255 khung, 278 cặp mặt; Vision có mà máy khác thiếu 26, máy khác thêm 34"
 }

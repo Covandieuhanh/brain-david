@@ -20,105 +20,105 @@ In mỗi phiên đã đóng một dòng: <screen><TAB><lý do>
 import glob, json, os, re, subprocess, sys, time
 
 DATA = os.path.expanduser("~/Documents/2-personal/notebook-bot")
-TT = os.path.join(DATA, ".status")
-DU_AN = os.path.expanduser("~/.claude/projects/-Users-moon-Documents-brain-david")
-NGAN, DAI = 20 * 60, 12 * 3600
+STATUS_DIRECTORY = os.path.join(DATA, ".status")
+PROJECT_HISTORY_DIRECTORY = os.path.expanduser("~/.claude/projects/-Users-moon-Documents-brain-david")
+SHORT_IDLE_SECONDS, LONG_IDLE_SECONDS = 20 * 60, 12 * 3600
 
 
-def chay(*lenh):
-    return subprocess.run(lenh, capture_output=True, text=True).stdout
+def run(*command):
+    return subprocess.run(command, capture_output=True, text=True).stdout
 
 
-def man_hinh():
+def screen_sessions():
     """{pid screen: tên screen} của các screen schedule-* và task-*"""
-    kq = {}
-    for m in re.finditer(r"^\s*(\d+)\.((?:schedule|task)-\S+)\s", chay("screen", "-ls"), re.M):
-        kq[int(m.group(1))] = m.group(2)
-    return kq
+    result = {}
+    for match in re.finditer(r"^\s*(\d+)\.((?:schedule|task)-\S+)\s", run("screen", "-ls"), re.M):
+        result[int(match.group(1))] = match.group(2)
+    return result
 
 
-def phien_claude():
+def claude_sessions():
     """{pid cha (screen): dữ liệu phiên} từ ~/.claude/sessions/*.json của tiến trình còn sống"""
-    kq = {}
-    for f in glob.glob(os.path.expanduser("~/.claude/sessions/*.json")):
+    result = {}
+    for file_path in glob.glob(os.path.expanduser("~/.claude/sessions/*.json")):
         try:
-            d = json.load(open(f))
-            pid = int(d["pid"])
+            record = json.load(open(file_path))
+            pid = int(record["pid"])
             os.kill(pid, 0)
         except (ValueError, KeyError, OSError):
             continue
-        cha = pid  # screen -> bash -c -> claude: leo vài đời tiến trình cha, ghi cho mọi đời
+        parent = pid  # screen -> bash -c -> claude: leo vài đời tiến trình cha, ghi cho mọi đời
         for _ in range(4):
-            cha = chay("ps", "-o", "ppid=", "-p", str(cha)).strip()
-            if not cha.isdigit() or int(cha) <= 1:
+            parent = run("ps", "-o", "ppid=", "-p", str(parent)).strip()
+            if not parent.isdigit() or int(parent) <= 1:
                 break
-            cha = int(cha)
-            kq.setdefault(cha, d)
-    return kq
+            parent = int(parent)
+            result.setdefault(parent, record)
+    return result
 
 
-def david_da_nhan(sid):
+def david_typed(session_id):
     """David gõ thêm vào phiên (ngoài lời giao đầu tiên) thì giữ phiên lâu hơn."""
-    f = os.path.join(DU_AN, f"{sid}.jsonl")
-    if not os.path.exists(f):
+    file_path = os.path.join(PROJECT_HISTORY_DIRECTORY, f"{session_id}.jsonl")
+    if not os.path.exists(file_path):
         return False
-    so = 0
-    for l in open(f, encoding="utf-8", errors="ignore"):
+    count = 0
+    for line in open(file_path, encoding="utf-8", errors="ignore"):
         try:
-            d = json.loads(l)
+            record = json.loads(line)
         except ValueError:
             continue
-        if d.get("type") != "user" or d.get("isMeta"):
+        if record.get("type") != "user" or record.get("isMeta"):
             continue
-        c = d.get("message", {}).get("content")
-        if isinstance(c, str) and c.strip() and not c.startswith("<"):
-            so += 1
-        elif isinstance(c, list) and any(isinstance(x, dict) and x.get("type") == "text" and not x.get("text", "").startswith("<") for x in c):
-            so += 1
-    return so > 1
+        content = record.get("message", {}).get("content")
+        if isinstance(content, str) and content.strip() and not content.startswith("<"):
+            count += 1
+        elif isinstance(content, list) and any(isinstance(x, dict) and x.get("type") == "text" and not x.get("text", "").startswith("<") for x in content):
+            count += 1
+    return count > 1
 
 
-def trang_thai_viec(n):
+def task_status(task_number):
     try:
-        for l in open(os.path.join(DATA, "assigned-tasks.md"), encoding="utf-8"):
-            if l.startswith(f"| {n} |"):
-                return l.rstrip().rstrip("|").split("|")[-1].strip()
+        for line in open(os.path.join(DATA, "assigned-tasks.md"), encoding="utf-8"):
+            if line.startswith(f"| {task_number} |"):
+                return line.rstrip().rstrip("|").split("|")[-1].strip()
     except OSError:
         pass
     return ""
 
 
-def lich_con_cho(ten_viec):
+def schedule_still_waiting(task_name):
     try:
-        return any(l.split("|")[1] == ten_viec for l in open(os.path.join(TT, "check-schedule")) if l.count("|") >= 3)
+        return any(line.split("|")[1] == task_name for line in open(os.path.join(STATUS_DIRECTORY, "check-schedule")) if line.count("|") >= 3)
     except OSError:
         return False
 
 
 def main():
-    thu = "--dry-run" in sys.argv
-    bay = time.time()
-    phien = phien_claude()
-    for spid, ten in man_hinh().items():
-        d = phien.get(spid)
-        if not d or d.get("status") != "idle":
+    dry_run = "--dry-run" in sys.argv
+    now = time.time()
+    sessions = claude_sessions()
+    for screen_pid, screen_name in screen_sessions().items():
+        record = sessions.get(screen_pid)
+        if not record or record.get("status") != "idle":
             continue  # đang làm, hoặc không đọc được trạng thái: để yên
-        nghi = bay - d.get("statusUpdatedAt", bay * 1000) / 1000
-        ly_do = ""
-        if nghi > DAI:
-            ly_do = f"rảnh {int(nghi // 3600)} giờ"
-        elif nghi > NGAN and ten.startswith("schedule-"):
-            if not david_da_nhan(d.get("sessionId", "")) and not lich_con_cho(ten[len("schedule-"):]):
-                ly_do = f"lịch xong, rảnh {int(nghi // 60)} phút"
-        elif nghi > NGAN and ten.startswith("task-"):
-            tt = trang_thai_viec(ten[len("task-"):])
-            if tt.startswith("xong") or tt.startswith("đã đóng"):
-                ly_do = f"việc {tt}, rảnh {int(nghi // 60)} phút"
-        if not ly_do:
+        idle = now - record.get("statusUpdatedAt", now * 1000) / 1000
+        reason = ""
+        if idle > LONG_IDLE_SECONDS:
+            reason = f"rảnh {int(idle // 3600)} giờ"
+        elif idle > SHORT_IDLE_SECONDS and screen_name.startswith("schedule-"):
+            if not david_typed(record.get("sessionId", "")) and not schedule_still_waiting(screen_name[len("schedule-"):]):
+                reason = f"lịch xong, rảnh {int(idle // 60)} phút"
+        elif idle > SHORT_IDLE_SECONDS and screen_name.startswith("task-"):
+            status = task_status(screen_name[len("task-"):])
+            if status.startswith("xong") or status.startswith("đã đóng"):
+                reason = f"việc {status}, rảnh {int(idle // 60)} phút"
+        if not reason:
             continue
-        if not thu:
-            chay("screen", "-S", f"{spid}.{ten}", "-X", "quit")
-        print(f"{spid}.{ten}\t{ly_do}")
+        if not dry_run:
+            run("screen", "-S", f"{screen_pid}.{screen_name}", "-X", "quit")
+        print(f"{screen_pid}.{screen_name}\t{reason}")
 
 
 if __name__ == "__main__":

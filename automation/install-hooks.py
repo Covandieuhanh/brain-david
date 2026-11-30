@@ -8,10 +8,10 @@ import json, os, subprocess, sys
 if os.environ.get('BRAIN_TEST_SANDBOX') == '1':   # lượt thử AI (automation/portability/test-ai.sh): không đụng cấu hình máy thật
     print('Bỏ qua: đang trong lượt thử AI (BRAIN_TEST_SANDBOX=1), không cài vào máy thật.'); sys.exit(0)
 repo = os.path.abspath(sys.argv[1])
-p = os.path.expanduser("~/.claude/settings.json")
-cfg = json.load(open(p)) if os.path.exists(p) else {}
-hooks = cfg.setdefault("hooks", {})
-can = {
+settings_path = os.path.expanduser("~/.claude/settings.json")
+settings = json.load(open(settings_path)) if os.path.exists(settings_path) else {}
+hooks = settings.setdefault("hooks", {})
+wanted_hooks = {
     # chỉ dòng cảnh báo (⛔ xung đột, ⚠ mất mạng) đi vào phiên để Claude báo David; còn lại im lặng
     "SessionStart": (f'bash "{repo}/automation/sync.sh" --pull 2>&1 | grep -E "⛔|⚠" ; true', '/automation/sync.sh" --'),
     "SessionEnd": (f'bash "{repo}/automation/sync-hook.sh"', '/automation/sync-hook.sh"'),
@@ -22,45 +22,45 @@ can = {
 }
 # Máy chỉ dựng video (--video-only: Windows/WSL2, Mac khác; David 20/11/2026): chỉ đồng bộ + tự học, bỏ hook Telegram
 # (bot, lịch tự chạy chỉ ở Mac chính).
-CHI_VIDEO = "--video-only" in sys.argv
-if not CHI_VIDEO:
+VIDEO_ONLY = "--video-only" in sys.argv
+if not VIDEO_ONLY:
     pass  # Hook Telegram cũ (duyệt từ xa, hộp thư phiên, cổng duyệt phiên việc) đã bỏ: một bot Thư ký, giao việc và duyệt quyền làm trong app Claude.
 # Tự học: cuối phiên ghi tín hiệu (lời David sửa, skill dùng, lỗi) cho skill continuous-learning, không gọi AI.
-can["SessionEnd#continuous-learning"] = (f'python3 -I "{repo}/automation/continuous-learning/record-signals.py"', '/automation/continuous-learning/record-signals.py"')
-cho = {}
+wanted_hooks["SessionEnd#continuous-learning"] = (f'python3 -I "{repo}/automation/continuous-learning/record-signals.py"', '/automation/continuous-learning/record-signals.py"')
+timeouts = {}
 # Hook trỏ vào tệp không còn trong repo (đổi tên, xoá) thì bỏ trước khi ghi hook mới
 sys.path.insert(0, os.path.join(repo, "automation"))
-from stale_hooks import bo_hook_gay
-bo_hook_gay(hooks, repo)
-for khoa, (cmd, dau) in can.items():
-    su_kien = khoa.split("#")[0]
-    ds = hooks.setdefault(su_kien, [])
-    co = [h for g in ds for h in g.get("hooks", []) if dau in h.get("command", "")]
-    for h in co: h["command"] = cmd          # đã có thì cập nhật lệnh theo bản mới
-    if not co:
-        g = {"hooks": [{"type": "command", "command": cmd, "timeout": cho.get(su_kien, 30)}]}
-        if su_kien in ("PermissionRequest", "PostToolUse", "PreToolUse"): g["matcher"] = "*"
-        ds.append(g)
-    print(f"Hook {su_kien}: {cmd}")
-bo_hook_gay(hooks, repo)   # gộp lệnh trùng sinh ra khi cập nhật lệnh cũ theo dấu nhận
+from stale_hooks import remove_broken_hooks
+remove_broken_hooks(hooks, repo)
+for key, (command, marker) in wanted_hooks.items():
+    event = key.split("#")[0]
+    groups = hooks.setdefault(event, [])
+    existing = [hook for group in groups for hook in group.get("hooks", []) if marker in hook.get("command", "")]
+    for hook in existing: hook["command"] = command          # đã có thì cập nhật lệnh theo bản mới
+    if not existing:
+        group = {"hooks": [{"type": "command", "command": command, "timeout": timeouts.get(event, 30)}]}
+        if event in ("PermissionRequest", "PostToolUse", "PreToolUse"): group["matcher"] = "*"
+        groups.append(group)
+    print(f"Hook {event}: {command}")
+remove_broken_hooks(hooks, repo)   # gộp lệnh trùng sinh ra khi cập nhật lệnh cũ theo dấu nhận
 # Tự tóm tắt hội thoại sớm hơn (60 % cửa sổ): hội thoại càng dài Claude càng dễ sót (bài học "1000 giờ Claude", 14/11/2026)
-cfg.setdefault("env", {})["CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"] = "60"
+settings.setdefault("env", {})["CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"] = "60"
 print("Tự tóm tắt hội thoại ở 60 % cửa sổ")
 # Tắt tự cập nhật Claude Code: mỗi bản mới là một file mới nên macOS hỏi lại quyền thư mục Tài liệu, làm tắc việc tự chạy.
 # Cập nhật tay mỗi sáng thứ 6 trong lịch weekly-packaging (David 17/11/2026)
-if not CHI_VIDEO:   # máy chỉ dựng video không có lịch thứ 6 → để Claude Code tự cập nhật
-    cfg["env"]["DISABLE_AUTOUPDATER"] = "1"
+if not VIDEO_ONLY:   # máy chỉ dựng video không có lịch thứ 6 → để Claude Code tự cập nhật
+    settings["env"]["DISABLE_AUTOUPDATER"] = "1"
     print("Tắt tự cập nhật Claude Code (cập nhật thứ 6 trong lịch weekly-packaging)")
 # Mọi phiên mở ra đều bật Remote Control để hiện trong app Claude (điện thoại, claude.ai/code) cho David theo dõi (David 14/11/2026)
-cfg["remoteControlAtStartup"] = True
+settings["remoteControlAtStartup"] = True
 print("Mọi phiên tự bật Remote Control (hiện trong app)")
 # Bộ não công ty (Veltrix, kho private riêng): mọi phiên đọc/ghi được, để tự xếp nội dung công ty sang đó (David 18/11/2026)
-cty = os.path.expanduser("~/Documents/brain-veltrix")
-if os.path.isdir(cty):
-    ad = cfg.setdefault("permissions", {}).setdefault("additionalDirectories", [])
-    if cty not in ad: ad.append(cty)
-    print(f"Mọi phiên ghi được bộ não công ty: {cty}")
-json.dump(cfg, open(p, "w"), ensure_ascii=False, indent=2)
+company_brain = os.path.expanduser("~/Documents/brain-veltrix")
+if os.path.isdir(company_brain):
+    additional_directories = settings.setdefault("permissions", {}).setdefault("additionalDirectories", [])
+    if company_brain not in additional_directories: additional_directories.append(company_brain)
+    print(f"Mọi phiên ghi được bộ não công ty: {company_brain}")
+json.dump(settings, open(settings_path, "w"), ensure_ascii=False, indent=2)
 
 subprocess.run([sys.executable, "-I", os.path.join(repo, "automation", "work-log", "install.py"),
-                "claude-code", "--config", p, "--if-brain-installed"], check=True)
+                "claude-code", "--config", settings_path, "--if-brain-installed"], check=True)

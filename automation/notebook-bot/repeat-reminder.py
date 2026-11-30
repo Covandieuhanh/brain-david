@@ -2,114 +2,114 @@
 """Nhắc lặp cho bot-watchdog.sh: đọc task-reminder.md, in các lần nhắc lặp tới giờ trong 60 phút qua chưa gửi.
 Dạng dòng: "- mỗi ngày 06:00 · …" · "- mỗi thứ 2, thứ 5 07:00 · …" · "- mỗi chủ nhật 18:00 · …" · "- mỗi ngày 15 09:00 · …" (hằng tháng) · "- chỉ ngày 2026-11-15 07:00 · …" (một lần, dùng cho nhắc có thẻ máy).
 "hằng"/"hàng" thay "mỗi" cũng được. Dừng: "(đã dừng)" ngay sau "· ".
-Nội dung bắt đầu bằng thẻ máy "[THE] …" (vd [HOI-THOI-QUEN]): in trên một dòng, bot-watchdog gõ vào phiên bot thay vì gửi thẳng.
+Nội dung bắt đầu bằng thẻ máy "[THE] …" (ví dụ [HOI-THOI-QUEN]): in trên một dòng, bot-watchdog gõ vào phiên bot thay vì gửi thẳng.
 Dòng kết bằng "+ việc chưa xong": tin nhắc kèm danh sách việc "[ ]" trong task-list.md (việc không hạn cũng có), bỏ mục "Thói quen…".
 In mỗi lần nhắc một dòng: "<khoá>\t<nội dung>" (xuống dòng trong nội dung thay bằng \x1f); bot-watchdog gửi xong thì ghi khoá vào .status/repeat-reminded.
 Chạy bù (Mac ngủ / mất mạng thì lỡ giờ): mặc định chỉ in lần tới giờ trong 60 phút qua; "--catch-up <phút>" nới cho cả file;
 dòng kết bằng " · bù <N>h" thì lần lỡ còn được in tới N giờ sau giờ hẹn (đuôi này không nằm trong khoá và nội dung).
 Dùng: python3 -I repeat-reminder.py [--catch-up <phút>] <task-reminder.md> <repeat-reminded> [task-list.md]"""
-import datetime as dt, os, re, sys
+import datetime, os, re, sys
 
-DONG = re.compile(r"^- (?:mỗi|hằng|hàng|chỉ) (.+?) (\d{1,2}):(\d{2}) · (.+)$")
-THU = {"2": 0, "3": 1, "4": 2, "5": 3, "6": 4, "7": 5, "hai": 0, "ba": 1, "tư": 2, "năm": 3, "sáu": 4, "bảy": 5}
+LINE_PATTERN = re.compile(r"^- (?:mỗi|hằng|hàng|chỉ) (.+?) (\d{1,2}):(\d{2}) · (.+)$")
+WEEKDAYS = {"2": 0, "3": 1, "4": 2, "5": 3, "6": 4, "7": 5, "hai": 0, "ba": 1, "tư": 2, "năm": 3, "sáu": 4, "bảy": 5}
 
 
-def khop(spec, ngay):
-    s = spec.strip().lower()
-    if s in ("ngày", "sáng", "tối", "chiều", "trưa", "đêm"):
+def matches_day(spec, day):
+    text = spec.strip().lower()
+    if text in ("ngày", "sáng", "tối", "chiều", "trưa", "đêm"):
         return True
-    m = re.fullmatch(r"ngày (\d{4})-(\d{2})-(\d{2})", s)
-    if m:
-        return ngay == dt.date(*map(int, m.groups()))
-    m = re.fullmatch(r"ngày (\d{1,2})", s)
-    if m:
-        return ngay.day == int(m.group(1))
-    thu = set()
-    for p in re.split(r"\s*(?:,|và)\s*", s):
-        p = p.strip()
-        if p in ("chủ nhật", "cn"):
-            thu.add(6)
-        elif p.startswith("thứ "):
-            k = p[4:].strip()
-            if k in THU:
-                thu.add(THU[k])
+    match = re.fullmatch(r"ngày (\d{4})-(\d{2})-(\d{2})", text)
+    if match:
+        return day == datetime.date(*map(int, match.groups()))
+    match = re.fullmatch(r"ngày (\d{1,2})", text)
+    if match:
+        return day.day == int(match.group(1))
+    weekdays = set()
+    for part in re.split(r"\s*(?:,|và)\s*", text):
+        part = part.strip()
+        if part in ("chủ nhật", "cn"):
+            weekdays.add(6)
+        elif part.startswith("thứ "):
+            weekday_name = part[4:].strip()
+            if weekday_name in WEEKDAYS:
+                weekdays.add(WEEKDAYS[weekday_name])
             else:
                 return False
-        elif p:
+        elif part:
             return False
-    return ngay.weekday() in thu
+    return day.weekday() in weekdays
 
 
-KEM = "+ việc chưa xong"
+ATTACH_TASKS = "+ việc chưa xong"
 
 
-def viec_chua_xong(tep, hom_nay):
+def unfinished_tasks(file_path, today):
     """Danh sách việc "[ ]": quá hạn trước, rồi có hạn, rồi không hạn."""
     try:
-        dong = open(tep, encoding="utf-8").read().splitlines()
+        lines = open(file_path, encoding="utf-8").read().splitlines()
     except (OSError, TypeError):
         return []
-    nhom = ([], [], [])
-    for d in dong:
-        m = re.match(r"^- \[ \] (.+)$", d.strip())
-        if not m:
+    groups = ([], [], [])
+    for line in lines:
+        match = re.match(r"^- \[ \] (.+)$", line.strip())
+        if not match:
             continue
-        phan = [x.strip() for x in m.group(1).split(" · ")]
-        ten = phan[0]
-        if ten.lower().startswith("thói quen"):
+        parts = [x.strip() for x in match.group(1).split(" · ")]
+        name = parts[0]
+        if name.lower().startswith("thói quen"):
             continue  # thói quen đã có ba khung hỏi thăm riêng
-        han = next((x[4:].strip() for x in phan[1:] if x.startswith("hạn ")), "")
-        ngay = re.match(r"\d{4}-\d{2}-\d{2}(?: \d{1,2}:\d{2})?", han)
-        han = ngay.group() if ngay else han.split(" (")[0]
-        if ngay and ngay.group()[:10] < f"{hom_nay:%Y-%m-%d}":
-            nhom[0].append(f"• {ten} (quá hạn {han})")
-        elif han:
-            nhom[1].append(f"• {ten} (hạn {han})")
+        deadline = next((x[4:].strip() for x in parts[1:] if x.startswith("hạn ")), "")
+        date_match = re.match(r"\d{4}-\d{2}-\d{2}(?: \d{1,2}:\d{2})?", deadline)
+        deadline = date_match.group() if date_match else deadline.split(" (")[0]
+        if date_match and date_match.group()[:10] < f"{today:%Y-%m-%d}":
+            groups[0].append(f"• {name} (quá hạn {deadline})")
+        elif deadline:
+            groups[1].append(f"• {name} (hạn {deadline})")
         else:
-            nhom[2].append(f"• {ten} (chưa có hạn)")
-    return nhom[0] + nhom[1] + nhom[2]
+            groups[2].append(f"• {name} (chưa có hạn)")
+    return groups[0] + groups[1] + groups[2]
 
 
 def main():
-    arg = sys.argv[1:]
-    bu_mac_dinh = 60
-    if arg[:1] == ["--catch-up"]:
-        bu_mac_dinh, arg = int(arg[1]), arg[2:]
-    tep, da = arg[0], arg[1]
-    tep_viec = arg[2] if len(arg) > 2 else os.path.join(os.path.dirname(tep), "task-list.md")
+    arguments = sys.argv[1:]
+    default_catch_up = 60
+    if arguments[:1] == ["--catch-up"]:
+        default_catch_up, arguments = int(arguments[1]), arguments[2:]
+    file_path, sent_file = arguments[0], arguments[1]
+    task_file = arguments[2] if len(arguments) > 2 else os.path.join(os.path.dirname(file_path), "task-list.md")
     try:
-        dong = open(tep, encoding="utf-8").read().splitlines()
+        lines = open(file_path, encoding="utf-8").read().splitlines()
     except OSError:
         return
     try:
-        da_gui = set(open(da, encoding="utf-8").read().splitlines())
+        sent = set(open(sent_file, encoding="utf-8").read().splitlines())
     except OSError:
-        da_gui = set()
-    bay = dt.datetime.now().replace(second=0, microsecond=0)
-    for d in dong:
-        m = DONG.match(d.strip())
-        if not m or m.group(4).startswith("(đã "):
+        sent = set()
+    now = datetime.datetime.now().replace(second=0, microsecond=0)
+    for line in lines:
+        match = LINE_PATTERN.match(line.strip())
+        if not match or match.group(4).startswith("(đã "):
             continue
-        spec, h, p, nd = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)
-        bu = bu_mac_dinh
-        mb = re.search(r"\s*·\s*bù (\d+)\s*h$", nd)
-        if mb:
-            bu, nd = int(mb.group(1)) * 60, nd[: mb.start()]
-        for lui in range(bu // 1440 + 2):  # hôm nay và các ngày trước còn trong hạn bù
-            ngay = bay.date() - dt.timedelta(days=lui)
-            luc = dt.datetime.combine(ngay, dt.time(h % 24, p % 60))
-            if not (bay - dt.timedelta(minutes=bu) <= luc <= bay) or not khop(spec, ngay):
+        spec, hour, minute, content = match.group(1), int(match.group(2)), int(match.group(3)), match.group(4)
+        catch_up = default_catch_up
+        catch_up_match = re.search(r"\s*·\s*bù (\d+)\s*h$", content)
+        if catch_up_match:
+            catch_up, content = int(catch_up_match.group(1)) * 60, content[: catch_up_match.start()]
+        for days_back in range(catch_up // 1440 + 2):  # hôm nay và các ngày trước còn trong hạn bù
+            day = now.date() - datetime.timedelta(days=days_back)
+            moment = datetime.datetime.combine(day, datetime.time(hour % 24, minute % 60))
+            if not (now - datetime.timedelta(minutes=catch_up) <= moment <= now) or not matches_day(spec, day):
                 continue
-            khoa = f"{luc:%Y-%m-%d %H:%M} | {nd}"
-            if khoa not in da_gui:
-                tin = nd
-                if nd.endswith(KEM):
-                    ds = viec_chua_xong(tep_viec, bay.date())
-                    tin = nd[: -len(KEM)].rstrip(" ·.") + "\n\n" + (
-                        "Việc chưa xong:\n" + "\n".join(ds) if ds else "Không còn việc nào chưa xong.")
-                if tin.startswith("["):  # thẻ máy: bot-watchdog gõ vào phiên bot, phải nằm trên một dòng
-                    tin = re.sub(r"\s*\n+\s*", " / ", tin)
-                print(f"{khoa}\t{tin.replace(chr(10), chr(31))}")
+            key = f"{moment:%Y-%m-%d %H:%M} | {content}"
+            if key not in sent:
+                message = content
+                if content.endswith(ATTACH_TASKS):
+                    tasks = unfinished_tasks(task_file, now.date())
+                    message = content[: -len(ATTACH_TASKS)].rstrip(" ·.") + "\n\n" + (
+                        "Việc chưa xong:\n" + "\n".join(tasks) if tasks else "Không còn việc nào chưa xong.")
+                if message.startswith("["):  # thẻ máy: bot-watchdog gõ vào phiên bot, phải nằm trên một dòng
+                    message = re.sub(r"\s*\n+\s*", " / ", message)
+                print(f"{key}\t{message.replace(chr(10), chr(31))}")
 
 
 if __name__ == "__main__":

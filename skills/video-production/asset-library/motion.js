@@ -14,50 +14,50 @@
 import {Easing, interpolate} from 'remotion';
 
 export const EASE = {
-  vao: Easing.out(Easing.exp),            // đến nơi: đuôi dài
-  vaoMem: Easing.out(Easing.poly(4)),     // đến nơi, êm hơn (quart)
+  enter: Easing.out(Easing.exp),            // đến nơi: đuôi dài
+  enterSoft: Easing.out(Easing.poly(4)),     // đến nơi, êm hơn (quart)
   camera: Easing.inOut(Easing.quad),      // zoom/đẩy khung, đổi màu nền
-  ra: Easing.in(Easing.cubic),            // rời đi / zoom xuyên: tăng tốc
+  exit: Easing.in(Easing.cubic),            // rời đi / zoom xuyên: tăng tốc
 };
 
 // giây → khung
-export const k = (giay, fps) => Math.round(giay * fps);
+export const toFrames = (seconds, fps) => Math.round(seconds * fps);
 
-const kep = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
-export const tien = (f, a, dai, e = EASE.vao) => interpolate(f, [a, a + Math.max(1, dai)], [0, 1], {...kep, easing: e});
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
+export const progress = (frame, startFrame, duration, easing = EASE.enter) => interpolate(frame, [startFrame, startFrame + Math.max(1, duration)], [0, 1], {...clamp, easing});
 
-// Lò xo theo ζ (độ tắt dần) thay vì số damping trần: cau_hinh(0.8) → {damping, stiffness, mass} cho spring() của Remotion.
-export const loXo = (zeta = 0.8, stiffness = 140, mass = 0.7) => ({damping: 2 * zeta * Math.sqrt(stiffness * mass), stiffness, mass});
+// Lò xo theo ζ (độ tắt dần) thay vì số damping trần: springConfig(0.8) → {damping, stiffness, mass} cho spring() của Remotion.
+export const springConfig = (zeta = 0.8, stiffness = 140, mass = 0.7) => ({damping: 2 * zeta * Math.sqrt(stiffness * mass), stiffness, mass});
 
-// VÀO + RA của một khối: trả {opacity, filter, scale} cho style. hai khoá vao, ra tính bằng khung. kieu: 'mo' (mờ nhoè → nét) · 'phong' (hơi to → vừa).
-export const vaoRa = (f, d, {vao = 9, ra = 5, mo = 10, kieu = 'mo'} = {}) => {
-  const i = tien(f, 0, vao), o = 1 - tien(f, d - ra, ra, EASE.ra);
-  const blur = mo * (1 - i) + mo * 0.8 * (1 - o);
-  return {opacity: Math.min(i, o), filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : undefined,
-    scale: kieu === 'phong' ? 1.04 - 0.04 * i : 1};
+// VÀO + RA của một khối: trả {opacity, filter, scale} cho style. hai khoá enter, exit tính bằng khung hình. variant: 'blur' (mờ nhoè → nét) · 'zoom' (hơi to → vừa).
+export const enterExit = (frame, totalFrames, {enter = 9, exit = 5, blurAmount = 10, variant = 'blur'} = {}) => {
+  const enterProgress = progress(frame, 0, enter), exitProgress = 1 - progress(frame, totalFrames - exit, exit, EASE.exit);
+  const blur = blurAmount * (1 - enterProgress) + blurAmount * 0.8 * (1 - exitProgress);
+  return {opacity: Math.min(enterProgress, exitProgress), filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : undefined,
+    scale: variant === 'zoom' ? 1.04 - 0.04 * enterProgress : 1};
 };
 
 // CHỮ HIỆN TỪNG TỪ — ba kiểu, đổi kiểu giữa các cảnh để không lặp:
-//  'mo'   từng từ: mờ 6 px → nét, trong suốt → rõ, 0,13 s, cách nhau ~0,067 s, không dịch chỗ
-//  'muc'  từng từ: xám nhạt → màu chữ, cách nhau 0,07–0,1 s, không dịch chỗ
-//  'dong' cả dòng: mờ 8 px → nét trong 0,13–0,2 s
-// tu(f, a, i, fps, kieu) → style cho từ thứ i (a = khung bắt đầu của cả dòng).
-export const tu = (f, a, i, fps, kieu = 'mo') => {
-  if (kieu === 'dong') {
-    const p = tien(f, a, k(0.18, fps));
-    return {opacity: p, filter: p < 1 ? `blur(${(8 * (1 - p)).toFixed(2)}px)` : undefined};
+//  'blur'   từng từ: mờ 6 px → nét, trong suốt → rõ, 0,13 s, cách nhau ~0,067 s, không dịch chỗ
+//  'ink'  từng từ: xám nhạt → màu chữ, cách nhau 0,07–0,1 s, không dịch chỗ
+//  'line' cả dòng: mờ 8 px → nét trong 0,13–0,2 s
+// wordStyle(frame, startFrame, i, fps, variant) → style cho từ thứ i (startFrame = khung hình bắt đầu của cả dòng).
+export const wordStyle = (frame, startFrame, i, fps, variant = 'blur') => {
+  if (variant === 'line') {
+    const wordProgress = progress(frame, startFrame, toFrames(0.18, fps));
+    return {opacity: wordProgress, filter: wordProgress < 1 ? `blur(${(8 * (1 - wordProgress)).toFixed(2)}px)` : undefined};
   }
-  if (kieu === 'muc') {
-    const p = tien(f, a + i * k(0.085, fps), k(0.2, fps), EASE.vaoMem);
-    return {opacity: 0.22 + 0.78 * p};
+  if (variant === 'ink') {
+    const wordProgress = progress(frame, startFrame + i * toFrames(0.085, fps), toFrames(0.2, fps), EASE.enterSoft);
+    return {opacity: 0.22 + 0.78 * wordProgress};
   }
-  const p = tien(f, a + i * Math.max(1, k(0.067, fps)), Math.max(2, k(0.13, fps)));
-  return {opacity: p, filter: p < 1 ? `blur(${(6 * (1 - p)).toFixed(2)}px)` : undefined};
+  const wordProgress = progress(frame, startFrame + i * Math.max(1, toFrames(0.067, fps)), Math.max(2, toFrames(0.13, fps)));
+  return {opacity: wordProgress, filter: wordProgress < 1 ? `blur(${(6 * (1 - wordProgress)).toFixed(2)}px)` : undefined};
 };
 
 // Chọn kiểu chữ hiện theo cảnh (cố định theo id → render lại vẫn ra một kiểu, nhưng các cảnh khác nhau thì khác kiểu).
-const KIEU = ['mo', 'muc', 'dong'];
-export const kieuChu = (id = '', uuTien) => uuTien || KIEU[[...String(id)].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7) % KIEU.length];
+const WORD_STYLES = ['blur', 'ink', 'line'];
+export const pickWordStyle = (id = '', preferred) => preferred || WORD_STYLES[[...String(id)].reduce((hash, character) => (hash * 31 + character.charCodeAt(0)) >>> 0, 7) % WORD_STYLES.length];
 
 // Thời gian đọc tối thiểu (giây) của một dòng chữ.
-export const docDu = (chu = '') => 0.5 + 0.3 * String(chu).trim().split(/\s+/).filter(Boolean).length;
+export const readingTime = (text = '') => 0.5 + 0.3 * String(text).trim().split(/\s+/).filter(Boolean).length;

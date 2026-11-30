@@ -3,20 +3,20 @@ from pathlib import Path
 from docx import Document
 from docx.shared import Pt, RGBColor
 
-png = Path(sys.argv[1]); out = Path(sys.argv[2])
-meta = json.loads((png / "meta.json").read_text())
-d = Document()
-st = d.styles["Normal"]; st.font.name = "Arial"; st.font.size = Pt(11)
-d.add_heading("Ghi chú trainer · Dựng video bằng AI trên máy tính", 0)
-d.add_paragraph("Đi kèm 8 file slide .pptx cùng thư mục. Mỗi mục: số slide · tiêu đề · ghi chú trainer.")
-for n, m in meta.items():
-    d.add_heading(m["title"], 1)
-    for i, s in enumerate(m["slides"], 1):
-        first = s["text"].split("\n")
-        head = " · ".join(x for x in first[:2] if x.strip())
-        p = d.add_paragraph()
-        r = p.add_run(f"Slide {i} · {head}"); r.bold = True; r.font.color.rgb = RGBColor(0xB0, 0x4A, 0x12)
-        note = s["note"].replace("Ghi chú trainer:", "").strip()
-        d.add_paragraph(note if note else "(không có ghi chú)")
-f = out / "trainer-notes-8-lessons.docx"
-d.save(f); print(f)
+image_directory = Path(sys.argv[1]); output_directory = Path(sys.argv[2])
+metadata = json.loads((image_directory / "metadata.json").read_text())
+document = Document()
+normal_style = document.styles["Normal"]; normal_style.font.name = "Arial"; normal_style.font.size = Pt(11)
+document.add_heading("Ghi chú trainer · Dựng video bằng AI trên máy tính", 0)
+document.add_paragraph("Đi kèm 8 file slide .pptx cùng thư mục. Mỗi mục: số slide · tiêu đề · ghi chú trainer.")
+for lesson_number, lesson in metadata.items():
+    document.add_heading(lesson["title"], 1)
+    for slide_index, slide_data in enumerate(lesson["slides"], 1):
+        text_lines = slide_data["text"].split("\n")
+        heading = " · ".join(line for line in text_lines[:2] if line.strip())
+        paragraph = document.add_paragraph()
+        run = paragraph.add_run(f"Slide {slide_index} · {heading}"); run.bold = True; run.font.color.rgb = RGBColor(0xB0, 0x4A, 0x12)
+        note = slide_data["note"].replace("Ghi chú trainer:", "").strip()
+        document.add_paragraph(note if note else "(không có ghi chú)")
+output_path = output_directory / "trainer-notes-8-lessons.docx"
+document.save(output_path); print(output_path)

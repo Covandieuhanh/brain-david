@@ -20,7 +20,7 @@ Luật phát hành chung (3 tiêu đề, thumbnail, khung bìa, màn kết, chư
 ## Luật kênh David (`brand-profiles/channel.json`, áp cho mọi bài lên kênh thương hiệu)
 - **Lịch:** thứ Ba + thứ Sáu 20:00 giờ Việt Nam (lịch gợi ý; David tự hẹn giờ bằng chức năng có sẵn của nền tảng).
 - **Mô tả / caption:** tóm ý theo lời David và câu kết theo kiểu dẫn dắt của bài (khối 08); bài kiểu **Mời** thêm link nhắn tin của trang
-  (`kenh.fanpage.link_nhan_tin`). YouTube thêm chương nếu > 3 phút. Giọng văn + hashtag: `brand-profiles/david-brand-voice.md`.
+  (`channels.fanpage.message_link`). YouTube thêm chương nếu > 3 phút. Giọng văn + hashtag: `brand-profiles/david-brand-voice.md`.
 - **Bình luận ghim (mọi kênh)** theo kiểu dẫn dắt của bài (khối 08); câu mẫu bài Không: "Bạn đang ở đâu? Bình luận **Vấn đề** (vì sao
   chưa làm được) hoặc **Kết quả** (làm được thì kết quả là gì)." Clip ngắn thêm cuối: "Bản đầy đủ: [link YouTube]". Mẫu đã duyệt: `../19-posting/posting-plan-template.md`.
 - **Không ghi lên video:** số tập, ngày ghi âm, thông tin phát hành. **Đo:** số người nhắn "gỡ" (khối 16), không lấy lượt xem làm thước đo chính.
@@ -28,7 +28,7 @@ Luật phát hành chung (3 tiêu đề, thumbnail, khung bìa, màn kết, chư
 ## Cách làm — video thường (làm video, podcast, vlog)
 Người dựng ghi `publishing/publishing.md` (3 tiêu đề, mô tả, hashtag) và mốc khung bìa đề xuất · **video xuất ngang VÀ David đăng YouTube** (đã hỏi
 lúc đầu): ít nhất 2 thumbnail khác ý tưởng do ChatGPT tạo từ khung thật (khối 14, `packaging-standard.md` mục 5; dự phòng `thumbnail.sh`), xem bản @160. Video dọc:
-không làm thumbnail. Video dài hơn 3 phút đăng YouTube: `project.ytEnd = 20` trước render (màn kết), `teaser.py` (> 10 phút) rồi `chapters.py`.
+không làm thumbnail. Video dài hơn 3 phút đăng YouTube: `project.youtubeEndSeconds = 20` trước render (màn kết), `teaser.py` (> 10 phút) rồi `chapters.py`.
 Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md` (điền phần đầu).
 Gửi `final-video.mp4` (kèm thumbnail nếu có) (SendUserFile). Báo cáo ngắn gọn bằng tiếng Việt: danh sách cảnh theo mốc thời gian, nếu có ảnh
 thì kèm nội dung `image-credits.txt` (dán vào mô tả bài đăng), tên riêng/chữ chưa chắc chính tả, đã kiểm tra gì, chưa kiểm tra gì (ví dụ

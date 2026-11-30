@@ -21,7 +21,7 @@ David duyệt ngày 29/11/2026: "cần lời văn quy chuẩn để không cần
 
 ## Bảng tên đầy đủ
 
-Nguồn duy nhất là phần đầu `automation/wording/standalone-wording.py` (biến `QUY_TRINH`, `DIEM`, `LUAT`, `TANG`, `KHOI`, `VIEC_HOC`, `VIEC_GOM`). Ví dụ:
+Nguồn duy nhất là phần đầu `automation/wording/standalone-wording.py` (biến `PROCESS_NAMES`, `APPROVAL_POINTS`, `RULES`, `LAYERS`, `BLOCKS`, `LEARNING_TASKS`, `COLLECTION_TASKS`). Ví dụ:
 
 | Cách viết tắt cũ | Viết đủ |
 |---|---|
@@ -32,7 +32,7 @@ Nguồn duy nhất là phần đầu `automation/wording/standalone-wording.py` 
 | số khối của tư duy gốc | khối 1 (Bóc tách) · khối 2 (Hành động) · khối 3 (Học và thay đổi) · khối 4 (Nghiên cứu và phát triển) |
 | "lá" của cây quy trình | quy trình (một việc cụ thể trong cây quy trình) | <!-- keep-old-name -->
 
-Thêm quy trình mới vào cây quy trình thì thêm tên đầy đủ của nó vào biến `QUY_TRINH` trong cùng lần sửa.
+Thêm quy trình mới vào cây quy trình thì thêm tên đầy đủ của nó vào biến `PROCESS_NAMES` trong cùng lần sửa.
 
 ## Các bước
 

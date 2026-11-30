@@ -77,7 +77,7 @@ description: "Nghiên cứu 10 video highlight dọc lượt xem cao (03/11) cho
 **`edit-video-by-style` (chế độ ghép clip / game show)**
 - **G. Cảnh phản ứng:** khi có người thứ hai (khán giả, người dẫn, bạn đồng hành) thì chèn 0,8–1,5 s mặt họ ngay sau câu then chốt, kiểu Jay, Rap Việt.
 - **H. Ô chữ theo người nói:** mỗi người một màu ô (kiểu GaryVee) cho cảnh hội thoại trong vlog.
-- **I. Nhịp ghép mục tiêu 2,2–2,7 s/cảnh** cho đoạn `soi`; đoạn `lang` 4–6 s.
+- **I. Nhịp ghép mục tiêu 2,2–2,7 s/cảnh** cho đoạn `lively`; đoạn `calm` 4–6 s.
 - **J. Bằng chứng:** khi người nói nêu kết quả hay con số, ưu tiên hình chụp hoặc tư liệu thật làm bằng chứng, nếu có trong clip gốc.
 
 **Cần David quyết riêng**
@@ -89,7 +89,7 @@ description: "Nghiên cứu 10 video highlight dọc lượt xem cao (03/11) cho
 
 ## 6. Giao diện đo The Diary Of A CEO (28/11/2026)
 
-Đo từ short i2EyQ1eo6O0 (tải tạm để đo, đã xoá). Số đo màu và font dưới đây chỉ là tư liệu: kho vẽ `DuongMay` thẻ tên và câu then chốt theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0); từ mẫu này chỉ lấy bố cục, vị trí so với mặt và thứ tự hiện.
+Đo từ short i2EyQ1eo6O0 (tải tạm để đo, đã xoá). Số đo màu và font dưới đây chỉ là tư liệu: kho vẽ `StitchLine` thẻ tên và câu then chốt theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0); từ mẫu này chỉ lấy bố cục, vị trí so với mặt và thứ tự hiện.
 
 - Thẻ tên: không tấm nền; dòng nhỏ trắng in hoa, tên to trắng đậm in hoa, dòng khách vàng #F5E62E in hoa nhỏ ngay dưới; góc trên trái.
 - Câu đắt: hộp trắng #FFFFFF ôm sát chữ, bo góc nhỏ; chữ đen #111111 in hoa đậm bản rộng (font gần nhất: Be Vietnam Pro 700), đặt dưới mặt.

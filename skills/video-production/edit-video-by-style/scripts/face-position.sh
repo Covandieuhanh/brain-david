@@ -5,16 +5,16 @@
 # Chạy lại face-position.py mỗi khi sửa mốc cảnh trong scenes.js (không cần dò lại mặt).
 set -e
 export PATH=/opt/homebrew/bin:$PATH
-SKILL=${0:A:h:h}
-P=${1:?thiếu thư mục dự án}
-O="$P/checks/faces"; mkdir -p "$O"
-V="$P/media/source-video.mp4"
-BIN="$SKILL/scripts/detect-faces.sh"   # Vision trên Mac, YuNet + MediaPipe ở máy khác (cùng định dạng)
-if [ ! -f "$O/faces.json" ] || [ "$V" -nt "$O/faces.json" ]; then
-  rm -rf "${O:?}/f"; mkdir -p "$O/f"
-  ffmpeg -v error -y -i "$V" -vf "fps=2,scale=360:-2" -q:v 5 "$O/f/f_%05d.jpg"
-  zsh "$BIN" "$O/f" "$O/faces.json"
-  rm -rf "${O:?}/f"
+SKILL_DIR=${0:A:h:h}
+PROJECT_DIR=${1:?thiếu thư mục dự án}
+FACES_DIR="$PROJECT_DIR/checks/faces"; mkdir -p "$FACES_DIR"
+VIDEO="$PROJECT_DIR/media/source-video.mp4"
+DETECTOR="$SKILL_DIR/scripts/detect-faces.sh"   # Vision trên Mac, YuNet + MediaPipe ở máy khác (cùng định dạng)
+if [ ! -f "$FACES_DIR/faces.json" ] || [ "$VIDEO" -nt "$FACES_DIR/faces.json" ]; then
+  rm -rf "${FACES_DIR:?}/frames"; mkdir -p "$FACES_DIR/frames"
+  ffmpeg -v error -y -i "$VIDEO" -vf "fps=2,scale=360:-2" -q:v 5 "$FACES_DIR/frames/frame-%05d.jpg"
+  zsh "$DETECTOR" "$FACES_DIR/frames" "$FACES_DIR/faces.json"
+  rm -rf "${FACES_DIR:?}/frames"
 fi
-python3 -I "$SKILL/scripts/emphasis-position.py" "$P"     # điểm nhấn trên người → motion/src/faces.js (cả khung ngang)
-python3 -I "$SKILL/scripts/face-position.py" "$P"
+python3 -I "$SKILL_DIR/scripts/emphasis-position.py" "$PROJECT_DIR"     # điểm nhấn trên người → motion/src/faces.js (cả khung ngang)
+python3 -I "$SKILL_DIR/scripts/face-position.py" "$PROJECT_DIR"

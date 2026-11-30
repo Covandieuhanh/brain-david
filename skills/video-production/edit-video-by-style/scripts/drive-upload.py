@@ -10,99 +10,100 @@ Mã thoát: 0 mọi tệp đã lên mây · 1 còn tệp chưa xác nhận đư�
 """
 import argparse, hashlib, os, shutil, sqlite3, sys, tempfile, time, unicodedata
 
-ap = argparse.ArgumentParser()
-ap.add_argument('may'); ap.add_argument('drive')
-ap.add_argument("--wait", dest='cho', type=int, default=0)
-ap.add_argument("--exclude", dest='bo', nargs='*', default=[])          # tên tệp hoặc thư mục bỏ qua
-a = ap.parse_args()
-chuan = lambda s: unicodedata.normalize('NFC', s)
-BO = {x.lower() for x in a.bo} | {'desktop.ini'}
+parser = argparse.ArgumentParser()
+parser.add_argument('local_dir'); parser.add_argument('drive_path')
+parser.add_argument("--wait", dest='wait_seconds', type=int, default=0)
+parser.add_argument("--exclude", dest='excluded_names', nargs='*', default=[])          # tên tệp hoặc thư mục bỏ qua
+arguments = parser.parse_args()
+normalize = lambda text: unicodedata.normalize('NFC', text)
+EXCLUDED = {name.lower() for name in arguments.excluded_names} | {'desktop.ini'}
 
 
-def tep_tren_may():
-    ra = {}
-    for goc, thu_muc, tep in os.walk(a.may):
-        thu_muc[:] = [t for t in thu_muc if t.lower() not in BO]
-        for t in tep:
-            if t.lower() in BO:
+def local_files():
+    files = {}
+    for root, directories, file_names in os.walk(arguments.local_dir):
+        directories[:] = [directory for directory in directories if directory.lower() not in EXCLUDED]
+        for file_name in file_names:
+            if file_name.lower() in EXCLUDED:
                 continue
-            p = os.path.join(goc, t)
-            h = hashlib.md5()
-            with open(p, 'rb') as f:
-                for khoi in iter(lambda: f.read(1 << 22), b''):
-                    h.update(khoi)
-            ra[chuan(os.path.relpath(p, a.may).replace('\\', '/'))] = (os.path.getsize(p), h.hexdigest().encode())
-    return ra
+            path = os.path.join(root, file_name)
+            digest = hashlib.md5()
+            with open(path, 'rb') as file:
+                for block in iter(lambda: file.read(1 << 22), b''):
+                    digest.update(block)
+            files[normalize(os.path.relpath(path, arguments.local_dir).replace('\\', '/'))] = (os.path.getsize(path), digest.hexdigest().encode())
+    return files
 
 
-def doc_drive():
+def read_drive():
     """→ {đường dẫn tương đối trong thư mục đích: [(mã, dung lượng phía mây, bản ghi)]}"""
-    goc = os.path.join(os.environ['LOCALAPPDATA'], 'Google', 'DriveFS')
-    tk = [d for d in os.listdir(goc) if d.isdigit()]
-    if len(tk) != 1:
-        raise RuntimeError('ứng dụng Drive có %d tài khoản, công cụ cần đúng 1' % len(tk))
-    tam = tempfile.mkdtemp()
+    drive_root = os.path.join(os.environ['LOCALAPPDATA'], 'Google', 'DriveFS')
+    accounts = [directory for directory in os.listdir(drive_root) if directory.isdigit()]
+    if len(accounts) != 1:
+        raise RuntimeError('ứng dụng Drive có %d tài khoản, công cụ cần đúng 1' % len(accounts))
+    temporary_dir = tempfile.mkdtemp()
     try:
-        for t in ('metadata_sqlite_db', 'metadata_sqlite_db-wal', 'metadata_sqlite_db-shm'):
-            p = os.path.join(goc, tk[0], t)
-            if os.path.exists(p):
-                shutil.copy(p, tam)
-        c = sqlite3.connect(os.path.join(tam, 'metadata_sqlite_db'))
-        c.text_factory = lambda b: b.decode('utf-8', 'surrogateescape')
+        for file_name in ('metadata_sqlite_db', 'metadata_sqlite_db-wal', 'metadata_sqlite_db-shm'):
+            path = os.path.join(drive_root, accounts[0], file_name)
+            if os.path.exists(path):
+                shutil.copy(path, temporary_dir)
+        connection = sqlite3.connect(os.path.join(temporary_dir, 'metadata_sqlite_db'))
+        connection.text_factory = lambda raw: raw.decode('utf-8', 'surrogateescape')
         try:
-            muc = {r[0]: r for r in c.execute('select stable_id, id, local_title, is_folder, file_size, trashed, is_tombstone from items')}
-            cha = dict(c.execute('select item_stable_id, parent_stable_id from stable_parents'))
-            dau = '/' + chuan(a.drive.strip('/')) + '/'
-            ra = {}
-            for s, r in muc.items():
-                if r[3] or r[5] or r[6]:
+            items = {row[0]: row for row in connection.execute('select stable_id, id, local_title, is_folder, file_size, trashed, is_tombstone from items')}
+            parents = dict(connection.execute('select item_stable_id, parent_stable_id from stable_parents'))
+            prefix = '/' + normalize(arguments.drive_path.strip('/')) + '/'
+            found = {}
+            for stable_id, row in items.items():
+                if row[3] or row[5] or row[6]:
                     continue
-                ten, x = [], s
-                while x in muc and len(ten) < 40:
-                    ten.append(muc[x][2] or ''); x = cha.get(x)
-                day = '/' + chuan('/'.join(reversed(ten)))
-                # ten[-1] là gốc "My Drive": đường dẫn đích phải bắt đầu ngay dưới gốc
-                phan = day.split('/', 2)
-                if len(phan) < 3 or not ('/' + phan[2]).startswith(dau):
+                names, current = [], stable_id
+                while current in items and len(names) < 40:
+                    names.append(items[current][2] or ''); current = parents.get(current)
+                full_path = '/' + normalize('/'.join(reversed(names)))
+                # names[-1] là gốc "My Drive": đường dẫn đích phải bắt đầu ngay dưới gốc
+                parts = full_path.split('/', 2)
+                if len(parts) < 3 or not ('/' + parts[2]).startswith(prefix):
                     continue
-                (ban_ghi,) = c.execute('select proto from items where stable_id=?', (s,)).fetchone()
-                if not isinstance(ban_ghi, bytes):
-                    ban_ghi = str(ban_ghi).encode('utf-8', 'surrogateescape')
-                ra.setdefault(('/' + phan[2])[len(dau):], []).append((str(r[1]), r[4], ban_ghi))
-            return ra
+                (record,) = connection.execute('select proto from items where stable_id=?', (stable_id,)).fetchone()
+                if not isinstance(record, bytes):
+                    record = str(record).encode('utf-8', 'surrogateescape')
+                found.setdefault(('/' + parts[2])[len(prefix):], []).append((str(row[1]), row[4], record))
+            return found
         finally:
-            c.close()
+            connection.close()
     finally:
-        shutil.rmtree(tam, ignore_errors=True)
+        shutil.rmtree(temporary_dir, ignore_errors=True)
 
 
 def main():
-    may = tep_tren_may()
-    if not may:
-        print('✗ không có tệp nào để kiểm ở ' + a.may); return 3
-    het = time.time() + a.cho
-    bao = 0
+    local = local_files()
+    if not local:
+        print('✗ không có tệp nào để kiểm ở ' + arguments.local_dir); return 3
+    deadline = time.time() + arguments.wait_seconds
+    last_report = 0
     while True:
         try:
-            tren = doc_drive()
-        except Exception as e:                       # cấu trúc đổi, tệp đang bị khoá…
-            tren, loi = None, e
-        if tren is not None:
-            con = [t for t, (co, md5) in may.items()
-                   if not any(not ma.startswith('local') and cd == co and md5 in bg for ma, cd, bg in tren.get(t, []))]
-            if not con:
-                print('✓ ĐÃ LÊN MÂY: %d/%d tệp, khớp dung lượng và mã MD5' % (len(may), len(may))); return 0
-        if time.time() >= het:
+            on_drive = read_drive()
+        except Exception as error:                       # cấu trúc đổi, tệp đang bị khoá…
+            on_drive, read_error = None, error
+        if on_drive is not None:
+            remaining = [path for path, (size, md5) in local.items()
+                         if not any(not cloud_id.startswith('local') and cloud_size == size and md5 in record
+                                    for cloud_id, cloud_size, record in on_drive.get(path, []))]
+            if not remaining:
+                print('✓ ĐÃ LÊN MÂY: %d/%d tệp, khớp dung lượng và mã MD5' % (len(local), len(local))); return 0
+        if time.time() >= deadline:
             break
-        if time.time() - bao >= 60:
-            bao = time.time()
-            print('  đợi Drive tải lên… còn %s' % (len(con) if tren is not None else '?'), flush=True)
+        if time.time() - last_report >= 60:
+            last_report = time.time()
+            print('  đợi Drive tải lên… còn %s' % (len(remaining) if on_drive is not None else '?'), flush=True)
         time.sleep(10)
-    if tren is None:
-        print('✗ KHÔNG KIỂM ĐƯỢC trạng thái trên mây: %s' % loi); return 3
-    print('✗ CHƯA xác nhận được %d/%d tệp đã lên mây:' % (len(con), len(may)))
-    for t in con[:20]:
-        print('   - ' + t)
+    if on_drive is None:
+        print('✗ KHÔNG KIỂM ĐƯỢC trạng thái trên mây: %s' % read_error); return 3
+    print('✗ CHƯA xác nhận được %d/%d tệp đã lên mây:' % (len(remaining), len(local)))
+    for path in remaining[:20]:
+        print('   - ' + path)
     return 1
 
 

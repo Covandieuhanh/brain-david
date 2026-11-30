@@ -114,13 +114,13 @@ vẫn hơn cảnh đẹp mà trống.
 - Đoạn **trầm quá** (đi bộ không lời, chờ, lặp cảnh) thì **tua 1,5–2×** kèm nhạc, mỗi lần còn khoảng 3–6 s — giữ cảm giác hành trình thay vì
   cắt hẳn; đoạn có lời/cảm xúc thì phát thường.
 - Không để quá 20–30 s trôi qua không đổi gì (cảnh mới, nơi mới, điểm nhấn, thẻ chặng).
-- **Nhịp cắt mục tiêu** (đo trên 10 Shorts nhiều lượt xem nhất, `cut-highlights/references/learn-from-leading-videos.md`): đoạn `soi` có lời
-  khoảng 2,2–2,7 s/cảnh (vlog GaryVee 2,3 · tin Dat Bike 2,2 · Hormozi 2,7); đoạn `lang` 4–6 s/cảnh. Một người nói liền thì không cần
+- **Nhịp cắt mục tiêu** (đo trên 10 Shorts nhiều lượt xem nhất, `cut-highlights/references/learn-from-leading-videos.md`): đoạn `lively` (sôi động) có lời
+  khoảng 2,2–2,7 s/cảnh (vlog GaryVee 2,3 · tin Dat Bike 2,2 · Hormozi 2,7); đoạn `calm` (lắng) 4–6 s/cảnh. Một người nói liền thì không cần
   cắt dày — nhịp đến từ phụ đề và điểm nhấn.
-- Video ít nhất 5 phút chia **chặng theo nơi chốn** (thẻ chương `DuongMay` kiểu `lon`, chữ lấy từ lời hoặc tên nơi thật).
+- Video ít nhất 5 phút chia **chặng theo nơi chốn** (thẻ chương `StitchLine` cỡ lớn, chữ lấy từ lời hoặc tên nơi thật).
 
 **Tông bắt buộc khớp cảnh** (nhạc theo tuyến nội dung, khối 09): mỗi đoạn tông theo cảnh của nó — vui, khám phá, leo dốc
- thì `soi`; tâm linh, ngắm cảnh lặng, tâm sự thì `lang` (không pháo giấy/boom/pop, chữ hiện chậm, nhạc piano). Đổi cảnh thì đổi tông;
+ thì `lively`; tâm linh, ngắm cảnh lặng, tâm sự thì `calm` (không pháo giấy/boom/pop, chữ hiện chậm, nhạc piano). Đổi cảnh thì đổi tông;
 không áp một tông cho cả video khi cảnh không khớp.
 
 Kế hoạch ghép ghi rõ: tổng thời lượng nguồn và tổng thời lượng video, bảng đoạn bỏ (clip, giây, lý do: hỏng / trùng / đầu-cuối clip) và đoạn tua.
@@ -142,15 +142,15 @@ Chuẩn tham khảo: kênh Jessie Luong (youtube.com/@jessieluongchannel), học
    bảng tên điện), cảm xúc — KHÔNG quá 2 cảnh mặt người quay cận (vlog tự quay toàn selfie dễ ra 9 cảnh giống nhau). Chọn từ
    `checks/segments/` hoặc tờ 1 khung/giây của clip; mỗi cảnh vẫn xuất hiện lại ở đúng chỗ trong video. Chụp thử từng cảnh bằng `preview-stills.mjs` để soát.
    - kiểu 3 (7 trên 20 vlog Việt đã học — Lâm Vlog, Bắp Sam, SAM, Thương Lê): video có câu nêu NHIỆM VỤ / THỬ THÁCH / LỜI HỨA ("hôm nay
-     mình sẽ…", "24 giờ…", luật + phần thưởng) thì câu đó lên đầu (0–5 s) kèm thẻ câu đắt `DuongMay` ghi tiền cược nguyên văn (thời gian, số lượng, giải), rồi mới hành trình.
+     mình sẽ…", "24 giờ…", luật + phần thưởng) thì câu đó lên đầu (0–5 s) kèm thẻ câu đắt `StitchLine` ghi tiền cược nguyên văn (thời gian, số lượng, giải), rồi mới hành trình.
    Cảnh câm đoạn ghép: 2 phách bài intro ≈ 1,06 s — đúng nhịp 1,0–1,9 s của vlog Việt top (Khoai Lang Thang, Quang Linh, Kẻ Du Mục).
    **Flycam / cảnh rộng nhất** của chuyến ưu tiên làm cảnh đầu đoạn ghép và cảnh mở mỗi nơi mới (Khoai Lang Thang Cao Bằng, Quang Linh).
 2. **Chào + bối cảnh** ngay sau mở đầu: câu chào / giới thiệu chuyến của người quay — đang ở đâu, mấy giờ, đi với ai, vì sao, hôm
    nay làm gì. Không có câu chào thì dùng câu nói bối cảnh rõ nhất. Không viết thêm lời.
 3. **Hành trình theo thời gian:** mỗi điểm gồm: tới nơi, gọi tên (lời và thẻ địa điểm), xem/thử, rồi phản ứng; đoạn đi đường không lời
    tua thành đoạn chuyển chạy nhạc (cột `x<tốc độ>` của danh sách đoạn); giữ đoạn đùa với người trong đoàn.
-3b. **Hiệu ứng theo lời (bắt buộc với vlog nói chuyện nhiều):** chọn theo chẩn đoán, chỉ trong kho có mẫu: cụm then chốt dùng câu đắt `DuongMay`
-   (nguyên văn, tối đa 4–5 chữ), lời liệt kê dùng thẻ bên `bocuc side-card`. Mật độ theo nội dung, vài kiểu hợp nhất; chữ không che mặt,
+3b. **Hiệu ứng theo lời (bắt buộc với vlog nói chuyện nhiều):** chọn theo chẩn đoán, chỉ trong kho có mẫu: cụm then chốt dùng câu đắt `StitchLine`
+   (nguyên văn, tối đa 4–5 chữ), lời liệt kê dùng thẻ bên `layout side-card`. Mật độ theo nội dung, vài kiểu hợp nhất; chữ không che mặt,
    không đè phụ đề (bước tránh che người). Chụp thử từng hiệu ứng bằng `preview-stills.mjs` trước render.
    **Âm lượng:** giọng mỗi clip đã cân về −20 LUFS lúc tạo dự án; nhạc theo chuẩn âm lượng chung (khối 09) — không chỉnh thủ công.
 4. **Kết bằng lời của chính người quay** (20–40 s): tổng kết chuyến, rồi cảm xúc / lời khuyên, rồi hẹn lần sau, rồi chào; cảnh toàn đẹp
@@ -165,9 +165,9 @@ quay lại), chờ đợi thừa. Kết quả có thể chỉ còn 50% tổng ng
 tổng thời lượng video và lý do bỏ từng phần.
 Mạch (chọn phần hợp với độ dài và nội dung):
 1. **Teaser 3–4 s**: khoảnh khắc ấn tượng nhất (thường là cảm xúc cộng câu nói hay) kèm chữ nhấn nguyên văn. Không thẻ "TẬP NÀY CÓ GÌ?".
-2. **Tiêu đề 2,5–3 s**: thẻ câu đắt `DuongMay` trên dải cảnh câm, ghi tên chương trình hoặc lời trích, tên nơi.
+2. **Tiêu đề 2,5–3 s**: thẻ câu đắt `StitchLine` trên dải cảnh câm, ghi tên chương trình hoặc lời trích, tên nơi.
 3. **2–4 "vòng" — CHỈ vlog THỬ THÁCH/game** (0/12 vlog du lịch Việt top có thẻ vòng; vlog du lịch dùng thẻ chương theo nơi chốn
-   + chương YouTube `chapters.py`), mỗi vòng mở bằng thẻ chương `DuongMay` kiểu `lon` (tên vòng nguyên văn) — chia theo diễn biến thật
+   + chương YouTube `chapters.py`), mỗi vòng mở bằng thẻ chương `StitchLine` kiểu `headline` (tên vòng nguyên văn) — chia theo diễn biến thật
    (đến nơi, rồi gặp nhân vật, rồi khoảnh khắc chính, và tiếp tục như vậy), không bịa đặt sự kiện.
 4. **Phát lại** khoảnh khắc cảm xúc nhất: thêm dòng `x0.4` kèm `mute` vào danh sách đoạn ngay sau đoạn đó.
 5. **Kết**: lời tổng kết của chính người quay (mục 2d.4) thì màn chốt câu đắt nguyên văn. Không lời mời do Claude viết.
@@ -187,9 +187,9 @@ zsh $SKILL/scripts/create-video.sh vlog-<tên> "<thư mục chọn cảnh>/segme
 ```
 Từ đây đi đủ phiếu như mọi video: chép lời nguồn đã nối, phụ đề, chẩn đoán, kịch bản cảnh **chỉ chọn trong kho có mẫu** (`../../layout-design/selection-guide.md`;
 `check-effects-have-models.py` chặn kiểu đã lưu trữ), tránh che người, chụp thử, `render-layers.mjs`, `export-final.py`, `check-final.py`. Giới thiệu nhân vật dùng
-cảnh tự vẽ `ve` `DuongMay` thẻ tên (mẫu The Diary Of A CEO); thẻ tiêu đề trên dải cảnh câm dùng câu đắt `DuongMay` với chữ nguyên văn hoặc tên chương trình, tên nơi.
+cảnh tự vẽ `drawing` `StitchLine` thẻ tên (mẫu The Diary Of A CEO); thẻ tiêu đề trên dải cảnh câm dùng câu đắt `StitchLine` với chữ nguyên văn hoặc tên chương trình, tên nơi.
 **Không hiện ghi chú kỹ thuật lên video** (shared-rules mục 4): không nhãn tốc độ, không "SLOW-MO", không thông số máy quay.
-Nhạc theo tuyến nội dung (khối 09: `tuyen` trong `motion/src/projects.js`), Claude tự chọn.
+Nhạc theo tuyến nội dung (khối 09: `route` trong `motion/src/projects.js`), Claude tự chọn.
 
 ### 5. Phát hành, giao và sửa theo góp ý
 Vlog đăng YouTube dài hơn 3 phút: màn kết YouTube và `chapters.py` (chương theo nơi chốn). Chuyến dài hơn 25 phút: đề xuất tách phần (mỗi phần một video) — Claude

@@ -3,51 +3,51 @@
 # Chặn khi: (1) quy trình trỏ tới file không có · (2) quy trình không ghi "Điểm duyệt" hoặc "Tiêu chí nghiệm thu" · (3) file quy trình riêng (references/) thiếu
 # mục "Điểm duyệt" hoặc "Tiêu chí nghiệm thu" · (4) một SKILL.md dùng chung thiếu mục "Tiêu chí nghiệm thu" · (5) một SKILL.md dùng chung không có quy trình nào trong cây.
 import os, re, sys
-R = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
-CAY = os.path.join(R, 'process-tree.md')
-loi = []
-if not os.path.exists(CAY):
+REPO = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+TREE_FILE = os.path.join(REPO, 'process-tree.md')
+errors = []
+if not os.path.exists(TREE_FILE):
     sys.exit('⛔ thiếu process-tree.md (cây quy trình)')
-s = open(CAY, encoding='utf-8').read()
-co_muc = lambda p, ten: bool(re.search(rf'^#+\s*{ten}|^\*\*{ten}', open(p, encoding='utf-8').read(), re.M | re.I))
+text = open(TREE_FILE, encoding='utf-8').read()
+has_section = lambda path, title: bool(re.search(rf'^#+\s*{title}|^\*\*{title}', open(path, encoding='utf-8').read(), re.M | re.I))
 
-trong_cay, so_la = set(), 0
-for dong in s.splitlines():
-    m = re.match(r'^\|\s*([A-Z]\d+)\s*\|(.*)\|\s*$', dong)
-    if not m:
+files_in_tree, leaf_count = set(), 0
+for line in text.splitlines():
+    match = re.match(r'^\|\s*([A-Z]\d+)\s*\|(.*)\|\s*$', line)
+    if not match:
         continue
-    so_la += 1
-    la, cot = m.group(1), [c.strip() for c in m.group(2).split('|')]
-    if len(cot) < 4:
-        loi.append(f'{la}: thiếu cột (Việc · Quy trình · Điểm duyệt · Tiêu chí nghiệm thu)')
+    leaf_count += 1
+    leaf, columns = match.group(1), [cell.strip() for cell in match.group(2).split('|')]
+    if len(columns) < 4:
+        errors.append(f'{leaf}: thiếu cột (Việc · Quy trình · Điểm duyệt · Tiêu chí nghiệm thu)')
         continue
-    if not cot[-2]:
-        loi.append(f'{la}: chưa ghi "Điểm duyệt" (điểm duyệt kế hoạch bốn phần / điểm duyệt gửi tin, tài khoản và xoá / điểm duyệt thông tin về David ở bước nào, hoặc "không có")')
-    if not cot[-1]:
-        loi.append(f'{la}: chưa ghi "Tiêu chí nghiệm thu"')
-    for link in re.findall(r'\]\(([^)#\s]+)', dong):
-        p = os.path.normpath(os.path.join(R, link))
-        if not os.path.exists(p):
-            loi.append(f'{la}: trỏ tới file không có — {link}')
+    if not columns[-2]:
+        errors.append(f'{leaf}: chưa ghi "Điểm duyệt" (điểm duyệt kế hoạch bốn phần / điểm duyệt gửi tin, tài khoản và xoá / điểm duyệt thông tin về David ở bước nào, hoặc "không có")')
+    if not columns[-1]:
+        errors.append(f'{leaf}: chưa ghi "Tiêu chí nghiệm thu"')
+    for link in re.findall(r'\]\(([^)#\s]+)', line):
+        path = os.path.normpath(os.path.join(REPO, link))
+        if not os.path.exists(path):
+            errors.append(f'{leaf}: trỏ tới file không có — {link}')
             continue
-        trong_cay.add(p)
+        files_in_tree.add(path)
         if '/references/' in link and link.endswith('.md'):
-            for ten in ('Điểm duyệt', 'Tiêu chí nghiệm thu'):
-                if not co_muc(p, ten):
-                    loi.append(f'{la}: file quy trình thiếu mục "{ten}" — {link}')
+            for title in ('Điểm duyệt', 'Tiêu chí nghiệm thu'):
+                if not has_section(path, title):
+                    errors.append(f'{leaf}: file quy trình thiếu mục "{title}" — {link}')
 
-for goc, _, files in os.walk(os.path.join(R, 'skills')):
-    if 'node_modules' in goc or 'SKILL.md' not in files:
+for directory, _, files in os.walk(os.path.join(REPO, 'skills')):
+    if 'node_modules' in directory or 'SKILL.md' not in files:
         continue
-    p = os.path.join(goc, 'SKILL.md'); rel = os.path.relpath(p, R)
-    if not co_muc(p, 'Tiêu chí nghiệm thu'):
-        loi.append(f'{rel}: thiếu mục "Tiêu chí nghiệm thu"')
-    if os.path.normpath(p) not in trong_cay:
-        loi.append(f'{rel}: chưa có quy trình nào trong cây quy trình (process-tree.md mục 3)')
+    path = os.path.join(directory, 'SKILL.md'); relative = os.path.relpath(path, REPO)
+    if not has_section(path, 'Tiêu chí nghiệm thu'):
+        errors.append(f'{relative}: thiếu mục "Tiêu chí nghiệm thu"')
+    if os.path.normpath(path) not in files_in_tree:
+        errors.append(f'{relative}: chưa có quy trình nào trong cây quy trình (process-tree.md mục 3)')
 
-if loi:
+if errors:
     print('⛔ Cây quy trình chưa đạt (process-tree.md):')
-    for l in loi:
-        print('  -', l)
+    for error in errors:
+        print('  -', error)
     sys.exit(1)
-print(f'✓ Cây quy trình đạt: {so_la} quy trình, {len(trong_cay)} file quy trình; mọi quy trình có điểm duyệt và "Tiêu chí nghiệm thu", mọi skill dùng chung có đường vào')
+print(f'✓ Cây quy trình đạt: {leaf_count} quy trình, {len(files_in_tree)} file quy trình; mọi quy trình có điểm duyệt và "Tiêu chí nghiệm thu", mọi skill dùng chung có đường vào')

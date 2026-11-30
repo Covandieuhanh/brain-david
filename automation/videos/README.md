@@ -32,7 +32,7 @@ David xác nhận hai lần ngày 29/11/2026: "ok làm và sửa quy trình gom 
    - Mục trên Drive ghi đường dẫn dưới "Drive của tôi"; mục trên máy ghi bắt đầu bằng `~/`.
    - Kết quả cũ đã được bản làm lại của cùng video gốc thay thế (luật "luôn lấy bản mới nhất") thì không đưa vào bảng; video gốc của nó đã có trên Drive.
 4. **Chạy thử rồi làm thật:** `python3 -I automation/videos/group-by-source.py <bảng.json>` in kế hoạch; thêm `--apply` để làm. Công cụ chuyển trong Drive trước (gộp thư mục, không tải lại), rồi chép phần còn thiếu từ máy lên (bỏ tệp tạm dựng lại được).
-5. **Kiểm:** `group-by-source.py <bảng.json> --verify` phải báo mọi mục đã đúng chỗ; xoá thư mục cũ đã trống trên Drive; chạy `check-drive-upload` (hàm `da_len` trong `drive-shared.sh`) cho `videos/` tới khi `chua_len=0`.
+5. **Kiểm:** `group-by-source.py <bảng.json> --verify` phải báo mọi mục đã đúng chỗ; xoá thư mục cũ đã trống trên Drive; chạy `check-drive-upload` (hàm `check_uploaded` trong `drive-shared.sh`) cho `videos/` tới khi `pending=0`.
 6. **Xoá trên máy** chỉ sau bước 5: thư mục tập cũ, bản chờ đăng cũ, video gốc trong Downloads đã có trên Drive cùng kích thước. Bản nén khác kích thước mà bản gốc đầy đủ đã có trên Drive thì cũng xoá.
 7. **Báo David:** dung lượng đã giải phóng, tệp nào đã tải bổ sung, mục nào bỏ qua và vì sao.
 
@@ -43,5 +43,5 @@ David xác nhận hai lần ngày 29/11/2026: "ok làm và sửa quy trình gom 
 ## Tiêu chí nghiệm thu
 
 - `group-by-source.py <bảng.json> --verify` đạt; Drive không còn `deliverables/`, `mac-backup/video/`, `source-footage/`.
-- `check-drive-upload` báo `chua_len=0` cho `videos/` trước khi xoá trên máy.
+- `check-drive-upload` báo `pending=0` cho `videos/` trước khi xoá trên máy.
 - Máy không còn `~/Movies/episode-*`, `~/Movies/ready-to-post/`; trang xem kết quả (`automation/results-viewer.py`) vẫn hiện đủ các tập từ Drive.

@@ -23,11 +23,11 @@ Mỗi trang có clip đối chiếu, đặc tả và liên kết mã nguồn. Kh
    gạch chữ cũ thì hiện chữ mới ("không cần biết CODE · chẳng cần dựng video · chỉ cần PROMPT"), danh sách hiện từng dòng, lưới
    ảnh nhỏ hiện dần. Thẻ sáng hoặc tối tuỳ đoạn. → `side-card`.
 2. **Người vào ô bo góc:** video quay mặt thu thành ô nhỏ ở góc trên, nền đồ hoạ chiếm phần lớn ("Cách 3 · Video quay mặt"). → `person-box`.
-3. **Người nằm trong thẻ:** thẻ "Bước 2 · Quay" chứa chính video quay mặt, nằm giữa chuỗi 3 bước. → `ve` · `NguoiTrongThe`.
-4. **Màn chương:** số to mờ "03" phía sau, nhãn nhỏ "CÁCH 3", tên phần to, dòng cuối màu nhấn. → `chuong`.
-5. **Màn hình máy trong khung, chú thích đánh số** ở góc dưới trái ("① Chọn thư mục · nơi AI làm việc"); thẻ lời nhắc phóng to đè lên. → `ve` · `GoLenh` (thẻ gõ lệnh) và `SoiSang` (soi vùng màn hình).
-6. **Tổng quan:** tít nhỏ trên + tít to giữa + hàng 3 thẻ; thẻ đang nói sáng lên, thẻ khác mờ đi; nhãn "làm từ…" dưới mỗi thẻ. → `ve` · `HangThe`.
-7. **Vòng lặp:** vòng tròn "V1 · Xem lại → Góp ý → Sửa" và đếm vòng ở góc. → gần `diagram` `vong`.
+3. **Người nằm trong thẻ:** thẻ "Bước 2 · Quay" chứa chính video quay mặt, nằm giữa chuỗi 3 bước. → `drawing` · `PersonCards`.
+4. **Màn chương:** số to mờ "03" phía sau, nhãn nhỏ "CÁCH 3", tên phần to, dòng cuối màu nhấn. → `chapter`.
+5. **Màn hình máy trong khung, chú thích đánh số** ở góc dưới trái ("① Chọn thư mục · nơi AI làm việc"); thẻ lời nhắc phóng to đè lên. → `drawing` · `TypedPrompt` (thẻ gõ lệnh) và `Spotlight` (soi vùng màn hình).
+6. **Tổng quan:** tít nhỏ trên + tít to giữa + hàng 3 thẻ; thẻ đang nói sáng lên, thẻ khác mờ đi; nhãn "làm từ…" dưới mỗi thẻ. → `drawing` · `CardRow`.
+7. **Vòng lặp:** vòng tròn "V1 · Xem lại → Góp ý → Sửa" và đếm vòng ở góc. → gần `diagram` `rings`.
 8. Phụ đề nhỏ ở góc dưới trái khi người toàn khung (không dùng: kênh giữ phụ đề của mình).
 
 ## Nhịp
@@ -65,32 +65,32 @@ Rà toàn tập bằng bảng khung ba giây và mở lại các đoạn dưới
 
 Mã: `edit-video-by-style/assets/remotion-template/src/custom/sang-huynh-sample.jsx`. Vị trí ghi theo phần khung (0–1).
 
-| Mốc mẫu | Cảnh `ve` | Đo được |
+| Mốc mẫu | Cảnh `drawing` | Đo được |
 |---|---|---|
-| 05:00–05:10 | `ToaNhanh` | nền tối chuyển sắc; điểm cam tại (0,17; 0,56) nảy vào; 6 nhánh mảnh vẽ lần lượt khoảng 0,7 giây mỗi nhánh tới x 0,62, nhãn chữ đơn cách; khi chọn: nhánh cũ mờ còn khoảng 30 %, nét đỏ cam vẽ khoảng 1 giây xuống dưới, chấm ✕ + nhãn; nét trắng lên trên, chấm ✓; đường đứt dọc nối hai đầu + chữ to màu nhấn |
-| 01:36–01:41 | `HoiTu` | hai thẻ chip ở y 0,2; dây hội tụ vẽ khoảng 0,6 giây vào chip giữa y 0,44; đường cam dọc + nhãn; thẻ trắng kết quả nảy, dấu ✓ xanh khoảng 0,7 giây sau; chip phụ gạch ngang mờ bên phải |
-| 00:59–01:05 | `SoVang` (+ thanh) | mã tác giả echo-number 3,8 giây: thẻ trượt 40 px và phóng 0,96 thành 1 (0,8 giây, expo), số nảy 0,8 thành 1 (0,6 giây, back 1,6), 6 lớp chữ viền vang ra ±112/224/336 px; mẫu video thêm thanh tiến trình đổi theo số |
-| 02:45–02:54 | `GoLenh` · `SoiSang` | màn hình làm tối, thẻ lệnh giữa (0,12–0,88 bề ngang) gõ khoảng 12–14 chữ mỗi giây; nhãn viên thuốc góc dưới trái; mã tác giả spotlight-magnifier 10 giây: làm mờ 7 px + giảm sáng 50 % trong 0,6 giây, viền vàng vẽ 0,45 giây, phóng vùng 1,3 lần, nhãn từng chữ, đường chỉ 0,5 giây, chấm 0,3 giây |
-| 00:10–00:18 | `HangThe` | hàng 3 thẻ 16:9 giữa khung trên nền tối; thẻ đang nói viền cam, thẻ khác mờ còn khoảng 45 %; nhãn viên thuốc dưới thẻ; tít to hai màu hiện từng chữ |
-| 15:50–15:56 | `HaiThe` | nền kem; dòng tiêu đề có biểu tượng đồng hồ hiện từng chữ, từ cuối màu nhấn, rồi lên trên; thẻ trắng 1 trượt lên, thẻ 2 vào khoảng 1,3 giây sau; số màu nhấn |
-| 18:49–18:55 | `TheChao` | hai thẻ kem bên phải (x 0,66–0,96): thẻ trên nhãn nhỏ + nút đỏ cam nảy lần lượt; thẻ dưới chữ đậm tầng 1, dòng nhỏ, tầng 2 hiện từng chữ với từ cuối màu nhấn; cả cảnh mờ dần cuối |
-| 00:28–00:40 | `TheDocToi` | thẻ dọc tối x 0,655–0,965, y 0,05–0,95, mở từ trên xuống khoảng 0,4 giây; tít to có số màu nhấn; từng hình thu nhỏ + số thứ tự + nhãn sáng lên đúng lúc nói; nút cuối thẻ |
-| bố cục 3 | `NguoiTrongThe` | chuỗi thẻ trắng nối bằng dây đứt cam; thẻ bước có hình chứa chính video người nói |
+| 05:00–05:10 | `BranchOut` | nền tối chuyển sắc; điểm cam tại (0,17; 0,56) nảy vào; 6 nhánh mảnh vẽ lần lượt khoảng 0,7 giây mỗi nhánh tới x 0,62, nhãn chữ đơn cách; khi chọn: nhánh cũ mờ còn khoảng 30 %, nét đỏ cam vẽ khoảng 1 giây xuống dưới, chấm ✕ + nhãn; nét trắng lên trên, chấm ✓; đường đứt dọc nối hai đầu + chữ to màu nhấn |
+| 01:36–01:41 | `GatherIn` | hai thẻ chip ở y 0,2; dây hội tụ vẽ khoảng 0,6 giây vào chip giữa y 0,44; đường cam dọc + nhãn; thẻ trắng kết quả nảy, dấu ✓ xanh khoảng 0,7 giây sau; chip phụ gạch ngang mờ bên phải |
+| 00:59–01:05 | `BigNumber` (+ thanh) | mã tác giả echo-number 3,8 giây: thẻ trượt 40 px và phóng 0,96 thành 1 (0,8 giây, expo), số nảy 0,8 thành 1 (0,6 giây, back 1,6), 6 lớp chữ viền vang ra ±112/224/336 px; mẫu video thêm thanh tiến trình đổi theo số |
+| 02:45–02:54 | `TypedPrompt` · `Spotlight` | màn hình làm tối, thẻ lệnh giữa (0,12–0,88 bề ngang) gõ khoảng 12–14 chữ mỗi giây; nhãn viên thuốc góc dưới trái; mã tác giả spotlight-magnifier 10 giây: làm mờ 7 px + giảm sáng 50 % trong 0,6 giây, viền vàng vẽ 0,45 giây, phóng vùng 1,3 lần, nhãn từng chữ, đường chỉ 0,5 giây, chấm 0,3 giây |
+| 00:10–00:18 | `CardRow` | hàng 3 thẻ 16:9 giữa khung trên nền tối; thẻ đang nói viền cam, thẻ khác mờ còn khoảng 45 %; nhãn viên thuốc dưới thẻ; tít to hai màu hiện từng chữ |
+| 15:50–15:56 | `TwoCards` | nền kem; dòng tiêu đề có biểu tượng đồng hồ hiện từng chữ, từ cuối màu nhấn, rồi lên trên; thẻ trắng 1 trượt lên, thẻ 2 vào khoảng 1,3 giây sau; số màu nhấn |
+| 18:49–18:55 | `GreetingCard` | hai thẻ kem bên phải (x 0,66–0,96): thẻ trên nhãn nhỏ + nút đỏ cam nảy lần lượt; thẻ dưới chữ đậm tầng 1, dòng nhỏ, tầng 2 hiện từng chữ với từ cuối màu nhấn; cả cảnh mờ dần cuối |
+| 00:28–00:40 | `DarkColumn` | thẻ dọc tối x 0,655–0,965, y 0,05–0,95, mở từ trên xuống khoảng 0,4 giây; tít to có số màu nhấn; từng hình thu nhỏ + số thứ tự + nhãn sáng lên đúng lúc nói; nút cuối thẻ |
+| bố cục 3 | `PersonCards` | chuỗi thẻ trắng nối bằng dây đứt cam; thẻ bước có hình chứa chính video người nói |
 
 Ví dụ dùng từng cảnh trên tư liệu thật: `videos/effect-library/2026-11-27-horizontal/montage/segments.json` (bản xem đủ kho hiệu ứng, lá B15).
 
 ## Giao diện đo (28/11/2026, từ khung hình gốc 12:38–17:35)
 
 Số đo ở mục này là nguồn của bộ nhận diện chung cho mọi hiệu ứng trong kho, kể cả hiệu ứng học từ hình mẫu khác (`asset-library/shared-identity.md` mục 0).
-Dùng qua `GIAO_DIEN` trong `library/design-tokens.js`; bảng `MAU_CUA` gắn mỗi loại cảnh với một trong ba biến thể `kenh`, `sang-huynh-sang`, `sang-huynh-the`.
+Dùng qua `THEMES` trong `library/design-tokens.js`; bảng `THEME_OF` gắn mỗi loại cảnh với một trong ba biến thể `channel`, `sang-huynh-light`, `sang-huynh-card`.
 
 | Giao diện | Dùng cho | Số đo |
 |---|---|---|
-| `sang-huynh-sang` | màn đồ hoạ có người trong ô (`bocuc person-box`, sơ đồ và minh hoạ đặt trong ô người) | nền giấy sáng giữa #FAF7F6, mép #EEEBE8 → #E5E1DB, lưới chấm rất mờ; thẻ trắng #FFFFFF bóng mềm nâu; chữ đen than; nhãn nhỏ in hoa giãn chữ màu nhấn; chip đen #201D1A; dấu tích xanh #49725D; khung người viền trắng dày khoảng 5 px |
-| `sang-huynh-the` | thẻ trắng đè lên video (`bocuc side-card`); cảnh tự vẽ đè video dùng biến thể `kenh` (tối) trừ khi bảng `MAU_CUA` ghi khác | thẻ trắng #FFFFFF bóng mềm nâu, chữ đen than #1C1B1A, nhãn nhỏ in hoa màu nhấn #B5604A |
-| `kenh` (bộ tối, trước đây tên `sang-huynh-toi`) | chương lớn, màn chương, thẻ đè video, thành phần cố định | thẻ #30302D, nhãn xám #B0B0AB in hoa, chữ kem #F4F2EE, cụm nhấn màu nhấn; màn chương nền #111111, số to mờ, dòng 2 màu nhấn |
+| `sang-huynh-light` | màn đồ hoạ có người trong ô (`layout person-box`, sơ đồ và minh hoạ đặt trong ô người) | nền giấy sáng giữa #FAF7F6, mép #EEEBE8 → #E5E1DB, lưới chấm rất mờ; thẻ trắng #FFFFFF bóng mềm nâu; chữ đen than; nhãn nhỏ in hoa giãn chữ màu nhấn; chip đen #201D1A; dấu tích xanh #49725D; khung người viền trắng dày khoảng 5 px |
+| `sang-huynh-card` | thẻ trắng đè lên video (`layout side-card`); cảnh tự vẽ đè video dùng biến thể `channel` (tối) trừ khi bảng `THEME_OF` ghi khác | thẻ trắng #FFFFFF bóng mềm nâu, chữ đen than #1C1B1A, nhãn nhỏ in hoa màu nhấn #B5604A |
+| `channel` (bộ tối, trước đây tên `sang-huynh-dark`) | chương lớn, màn chương, thẻ đè video, thành phần cố định | thẻ #30302D, nhãn xám #B0B0AB in hoa, chữ kem #F4F2EE, cụm nhấn màu nhấn; màn chương nền #111111, số to mờ, dòng 2 màu nhấn |
 
-Thẻ cạnh mặt (đo khung 0:21–0:30, 28/11/2026): thẻ cao x 0,63–0,97, y 0,06–0,94, nền kem #F3F1EE hơi trong; chữ dẫn nhỏ xám (khoảng 3 % chiều cao khung) → từ bị gạch chữ hẹp đậm in hoa xám có vạch đỏ (khoảng 8 %) → **từ khoá chính rất to** chữ hẹp đậm in hoa đen (khoảng 12 %) gạch chân màu nhấn → dòng liệt kê nhỏ có biểu tượng nhỏ (khoảng 3 %). Trong `bocuc side-card`: dòng thường = chữ nhỏ, `to: true` = từ khoá chính, `gach` = từ bị gạch; chỉ một từ khoá chính cho mỗi thẻ.
+Thẻ cạnh mặt (đo khung 0:21–0:30, 28/11/2026): thẻ cao x 0,63–0,97, y 0,06–0,94, nền kem #F3F1EE hơi trong; chữ dẫn nhỏ xám (khoảng 3 % chiều cao khung) → từ bị gạch chữ hẹp đậm in hoa xám có vạch đỏ (khoảng 8 %) → **từ khoá chính rất to** chữ hẹp đậm in hoa đen (khoảng 12 %) gạch chân màu nhấn → dòng liệt kê nhỏ có biểu tượng nhỏ (khoảng 3 %). Trong `layout side-card`: dòng thường = chữ nhỏ, `large: true` = từ khoá chính, `strikeAt` = từ bị gạch; chỉ một từ khoá chính cho mỗi thẻ.
 
 Màu nhấn khoá theo hai màu đo được: đất nung #B5604A trên nền sáng, đỏ cá hồi #E79377 trên nền tối. Sang Huỳnh đổi màu nhấn theo từng video, kho không đổi theo.
 Font tiêu đề của mẫu là chữ hẹp đậm giống Barlow Condensed, chữ thường giống Be Vietnam Pro; hai font này là font cố định của cả kho.

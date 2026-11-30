@@ -16,7 +16,7 @@ Khi sửa một cách làm, người sửa chỉ sửa đúng một khối (READ
 | [05-avoid-covering-subject](05-avoid-covering-subject/README.md) | Tránh che người: lớp phủ không chạm mặt + đầu + vai + ngực; không có chỗ → vẽ vào chỗ trống thật (code hiện vẫn tự chuyển toàn màn hình — khối 05 mục Luật), dài theo nội dung | làm video, ghép vlog, highlight người nói |
 | [06-opening](06-opening/README.md) | Mở đầu 0–3 s: câu chạm, thẻ tiêu đề nguyên văn (highlight), đoạn ghép mở vlog, teaser podcast dài | cả 4 |
 | [07-illustration-scenes](07-illustration-scenes/README.md) | Bố cục tự cân, motion graphic kể chuyện, điểm nhấn trên người, minh hoạ, sơ đồ, chuyển động; ảnh thật Việt Nam | cả 4 |
-| [08-ending](08-ending/README.md) | Kết: màn chốt (cta) · thẻ cuối (nhận diện / dẫn bản đầy đủ) · màn kết YouTube 15–20 s · lịch phát | cả 4 |
+| [08-ending](08-ending/README.md) | Kết: màn chốt (callToAction) · thẻ cuối (nhận diện / dẫn bản đầy đủ) · màn kết YouTube 15–20 s · lịch phát | cả 4 |
 | [09-audio](09-audio/README.md) | Âm thanh: nhạc kênh cố định, tiếng ký hiệu, ting, vút; cân giọng −20 LUFS, bản cuối −14 LUFS | cả 4 |
 | [10-brand-identity](10-brand-identity/README.md) | Bộ nhận diện David + phong cách (màu, font, dấu kênh, mẫu tiêu đề); rút phong cách từ video mẫu | cả 4 |
 | [11-montage](11-montage/README.md) | Ghép cảnh từ nhiều clip: hiểu clip, giữ/bỏ, bản đồ liên kết, khung vlog, cut-list.js | ghép vlog, highlight người nói |

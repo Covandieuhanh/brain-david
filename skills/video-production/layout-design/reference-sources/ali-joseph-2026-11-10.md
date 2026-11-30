@@ -20,17 +20,17 @@ David duyệt: "ok học đầy đủ đi, càng nhiều tài nguyên để tu�
 |---|---|---|---|---|
 | 1 | Tít to đứng giữa nền và người, đầu người che phần dưới chữ — chiều sâu | Ali 0:00 | bố cục, chiều sâu | **bỏ** (xem mục 3) |
 | 2 | Bóng người một màu trên nền giấy, chữ phía sau | Joseph minimal 3:00–5:00 | nền, kiểu hình | **bỏ** (xem mục 3) |
-| 3 | Mục lục 1-2-3 hiện dần cạnh người trong ô, mục cũ mờ | Ali 0:15–0:40 | thứ tự hiện | `bocuc` `contents` (có code) |
-| 4 | Thanh tiến trình nối các mẹo, mẹo hiện tại sáng, thẻ tên mẹo | Ali (2) 0:00–3:00 | nối cảnh, nhịp | `bocuc` `progress` (có code) |
-| 5 | Hình vẽ phấn ở mảng tối cạnh người, lớn dần suốt nhiều phút (đường cong → 1, 2, 3 → quy tắc 2 phút) | Ali 1:00–4:00 | bố cục, mạch hình | `bocuc` `beside-person` + `visual-thread.js` (có code) |
-| 6 | Người làm mờ phía sau, đồ hoạ nổi giữa khung — không cắt hẳn sang nền khác | Joseph (cả 3 video) | nền | `phong: 'nguoi-mo'` (có code) |
+| 3 | Mục lục 1-2-3 hiện dần cạnh người trong ô, mục cũ mờ | Ali 0:15–0:40 | thứ tự hiện | `layout` `contents` (có code) |
+| 4 | Thanh tiến trình nối các mẹo, mẹo hiện tại sáng, thẻ tên mẹo | Ali (2) 0:00–3:00 | nối cảnh, nhịp | `layout` `progress` (có code) |
+| 5 | Hình vẽ phấn ở mảng tối cạnh người, lớn dần suốt nhiều phút (đường cong → 1, 2, 3 → quy tắc 2 phút) | Ali 1:00–4:00 | bố cục, mạch hình | `layout` `beside-person` + `visual-thread.js` (có code) |
+| 6 | Người làm mờ phía sau, đồ hoạ nổi giữa khung — không cắt hẳn sang nền khác | Joseph (cả 3 video) | nền | `backgroundStyle: 'blurred-person'` (có code) |
 | 7 | Hai font: chữ thường + một từ nghiêng có chân màu nhấn ("You *won't* need") | Joseph minimal, 17 tips | chữ nhấn | `*từ*` → từ nhấn theo bộ nhận diện chung: chữ `HEAD` đậm, màu nhấn, gạch chân (có code; bỏ chữ nghiêng có chân) |
-| 8 | Kết cấu giấy / hạt cho cảnh lắng | Joseph minimal | nền | `phong: 'hat'` (có code) |
+| 8 | Kết cấu giấy / hạt cho cảnh lắng | Joseph minimal | nền | `backgroundStyle: 'grain'` (có code) |
 | 9 | Mỗi khung một tiêu điểm; tương phản bằng cỡ / màu / hình; màu 60-30-10 | Joseph 17 tips | nguyên tắc | câu soát ở khối 17 |
 | 10 | Đặt chỗ: một vật thì giữa, vật + chữ thì mỗi thứ một bên; tâm khung dành cho người hoặc vật chính | Joseph 17 tips ("placing rules") | bố cục | đã khớp `person-space.js`, ghi để nhớ |
 | 11 | Hàng nhãn viên thuốc có biểu tượng bật quanh người | Ali (2) 2:00 | bố cục | chưa code |
 | 12 | Cảnh đời thường toàn khung + người nói ô nhỏ góc + chữ trích dưới trái | Ali 4:00+ | bố cục | chưa code (cần cảnh quay thêm) |
-| 13 | Một đường kẻ chạy xuyên nhiều cảnh | Joseph minimal | nét riêng | chưa code (làm bằng `ve` + `visual-thread.js`) |
+| 13 | Một đường kẻ chạy xuyên nhiều cảnh | Joseph minimal | nét riêng | chưa code (làm bằng `drawing` + `visual-thread.js`) |
 | 14 | Ảnh tài liệu, tô màu dòng đang nói · trước / sau hai khung | Ali, Joseph | minh chứng | chưa code |
 
 ## 3. Không lấy
@@ -45,7 +45,7 @@ David duyệt: "ok học đầy đủ đi, càng nhiều tài nguyên để tu�
 | `contents` | người trong ô | — | đạt | ô người chạm sát thanh (giống `person-box` cũ) | trong | đạt | đạt |
 | `progress` | — | — | đạt | đạt | trong | đạt | đạt |
 | `beside-person` | không đè ai (person-space.js); thiếu chỗ → `person-box` | — | đạt | đạt | trong | đạt | tự thành `person-box` |
-| `phong` | — | — | đạt | đạt | — | đạt | đạt |
+| `backgroundStyle` | — | — | đạt | đạt | — | đạt | đạt |
 
 **Kiểm không phá:** 10 cảnh cũ (6 ngang, 4 dọc) chụp bằng skill trước khi sửa và sau khi sửa: trùng từng điểm ảnh.
 Chưa kiểm: render video thật có cảnh mới; vlog ghép và podcast chưa có các kiểu này.
@@ -60,7 +60,7 @@ Số đo màu và font dưới đây chỉ là tư liệu: kho vẽ mọi hiệu
 
 | Giao diện | Dùng cho | Số đo |
 |---|---|---|
-| `ali-giay` | `bocuc contents`, `bocuc progress` | nền giấy phẳng #FAF5F2, lưới ô vuông rất mờ; thẻ trắng #FFFFFF bo khoảng 36 px (khung 1080), không viền, bóng rất nhẹ; chấm số san hô #FF9868 số trắng; chữ có chân đậm đen #0E0E0E viết thường (máy không có font của mẫu: dùng Playfair Display 700); mục cũ không mờ; khung người bo góc viền xanh tím #505D91 với vòng sáng #BCC6ED. Thanh tiến trình: đường mảnh san hô, nút chưa tới trắng viền xám, tên ý trong thẻ trắng có nhãn viên thuốc san hô, dòng cuối màu nhấn |
-| `ali-phan` | `bocuc beside-person` | nét phấn trắng vẽ thẳng lên mảng tối của video, không thẻ nền; chỗ nhấn phấn xanh bạc hà #66F2B6. Video của David không có tường tối: thêm mảng tối mềm hình bầu dục dưới hình vẽ để nét phấn nổi |
-| `joseph-giay` | cảnh toàn màn hình `phong: 'hat'` | giấy xám #DCDAD7 lấm tấm hạt sẫm, mực xanh coban #1B24B1 một màu, chữ đen than, chữ thường không in hoa |
-| `joseph-mo` | cảnh toàn màn hình `phong: 'nguoi-mo'` | người làm mờ phía sau, chữ trắng, nhấn xanh coban sáng #3B5BFF |
+| `ali-giay` | `layout contents`, `layout progress` | nền giấy phẳng #FAF5F2, lưới ô vuông rất mờ; thẻ trắng #FFFFFF bo khoảng 36 px (khung 1080), không viền, bóng rất nhẹ; chấm số san hô #FF9868 số trắng; chữ có chân đậm đen #0E0E0E viết thường (máy không có font của mẫu: dùng Playfair Display 700); mục cũ không mờ; khung người bo góc viền xanh tím #505D91 với vòng sáng #BCC6ED. Thanh tiến trình: đường mảnh san hô, nút chưa tới trắng viền xám, tên ý trong thẻ trắng có nhãn viên thuốc san hô, dòng cuối màu nhấn |
+| `ali-phan` | `layout beside-person` | nét phấn trắng vẽ thẳng lên mảng tối của video, không thẻ nền; chỗ nhấn phấn xanh bạc hà #66F2B6. Video của David không có tường tối: thêm mảng tối mềm hình bầu dục dưới hình vẽ để nét phấn nổi |
+| `joseph-giay` | cảnh toàn màn hình `backgroundStyle: 'grain'` | giấy xám #DCDAD7 lấm tấm hạt sẫm, mực xanh coban #1B24B1 một màu, chữ đen than, chữ thường không in hoa |
+| `joseph-mo` | cảnh toàn màn hình `backgroundStyle: 'blurred-person'` | người làm mờ phía sau, chữ trắng, nhấn xanh coban sáng #3B5BFF |

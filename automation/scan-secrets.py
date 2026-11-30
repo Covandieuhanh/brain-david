@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-MAU = {
+PATTERNS = {
     "khoá Anthropic": r"sk-ant-[A-Za-z0-9_-]{10,}",
     "khoá OpenAI": r"\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}",
     "token GitHub": r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}",
@@ -18,42 +18,42 @@ MAU = {
     "gán mật khẩu": r"(?i)(?:password|passwd|mật khẩu|api[_-]?key|client_secret|secret_key)[\"']?\s*[:=]\s*[\"']?[A-Za-z0-9!@#$%^&*_+./-]{8,}",
     "số căn cước": r"(?i)(?:CCCD|căn cước|CMND)\D{0,12}\d{9,12}",
 }
-MAU = {k: re.compile(v) for k, v in MAU.items()}
-TEN_CAM = re.compile(r"(?i)^(\.env(\..*)?|mk\.csv|\.claude\.json.*|cookies?.*|.*\.(pem|key|p12|jsonl|sqlite|mp4|mov))$")
+PATTERNS = {label: re.compile(pattern_text) for label, pattern_text in PATTERNS.items()}
+FORBIDDEN_NAME = re.compile(r"(?i)^(\.env(\..*)?|mk\.csv|\.claude\.json.*|cookies?.*|.*\.(pem|key|p12|jsonl|sqlite|mp4|mov))$")
 # Tài liệu mẫu của skill browser-control có mật khẩu ví dụ, không phải bí mật thật.
-BO_QUA = (os.path.join("skills", "browser-control") + os.sep,)
-THU_MUC_BO_QUA = {".git", "node_modules"}
+SKIPPED_PREFIXES = (os.path.join("skills", "browser-control") + os.sep,)
+SKIPPED_DIRECTORIES = {".git", "node_modules"}
 
 
-def main(goc):
-    loi = []
-    so_file = 0
-    for thu_muc, con, cac_file in os.walk(goc):
-        con[:] = [c for c in con if c not in THU_MUC_BO_QUA]
-        for ten in cac_file:
-            duong = os.path.join(thu_muc, ten)
-            tuong_doi = os.path.relpath(duong, goc)
-            if tuong_doi == os.path.join("automation", "scan-secrets.py"):
+def main(root):
+    findings = []
+    file_count = 0
+    for directory, subdirectories, file_names in os.walk(root):
+        subdirectories[:] = [name for name in subdirectories if name not in SKIPPED_DIRECTORIES]
+        for file_name in file_names:
+            path = os.path.join(directory, file_name)
+            relative = os.path.relpath(path, root)
+            if relative == os.path.join("automation", "scan-secrets.py"):
                 continue
-            so_file += 1
-            if TEN_CAM.match(ten):
-                loi.append((tuong_doi, 0, "tên file bị cấm"))
+            file_count += 1
+            if FORBIDDEN_NAME.match(file_name):
+                findings.append((relative, 0, "tên file bị cấm"))
                 continue
-            if os.path.islink(duong) or tuong_doi.startswith(BO_QUA):
+            if os.path.islink(path) or relative.startswith(SKIPPED_PREFIXES):
                 continue
             try:
-                with open(duong, encoding="utf8") as f:
-                    for so, dong in enumerate(f, 1):
-                        for nhan, mau in MAU.items():
-                            if mau.search(dong):
-                                loi.append((tuong_doi, so, nhan))
+                with open(path, encoding="utf8") as file:
+                    for line_number, line in enumerate(file, 1):
+                        for label, pattern in PATTERNS.items():
+                            if pattern.search(line):
+                                findings.append((relative, line_number, label))
             except (UnicodeDecodeError, OSError):
                 continue  # file nhị phân
-    print(f"Đã quét {so_file} file.")
-    if loi:
+    print(f"Đã quét {file_count} file.")
+    if findings:
         print("DỪNG — nghi có bí mật:")
-        for f, so, nhan in loi:
-            print(f"  {f}:{so} — {nhan}")
+        for file, line_number, label in findings:
+            print(f"  {file}:{line_number} — {label}")
         return 1
     print("Không phát hiện bí mật.")
     return 0

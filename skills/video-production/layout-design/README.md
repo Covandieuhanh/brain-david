@@ -56,9 +56,9 @@ Bước nhẹ (1–3): khi tới các bước đó, Claude nhắc một dòng đ
    **Cách ghi kho:** một file `reference-sources/<source-name>-<ngay>.md` kể học gì từ đâu. Mỗi cách mới thêm một dòng ở `layout.md` hoặc `audio.md`,
    ghi rõ "đã có code" hay "chưa có code", **thêm vào dòng "Đã học" của nguyên lý ở `viewer-needs.md` và một dòng "dạng câu / hình thì cách thể hiện" dưới đúng nguyên lý
    ở bảng 4c của `selection-guide.md`** (cách nào không có dòng ở đó thì không bao giờ được chọn). Không xoá, không sửa nghĩa dòng cũ.
-7. **Viết code khi cần:** thêm `kieu` mới trong `edit-video-by-style/assets/remotion-template/src/components/layout.jsx` (màu nhấn và
-   font lấy từ `C`, `HEAD`, `BODY`; hình động dùng `ease`, `pop`, `Illus`, `Diagram`, `Icon` hoặc `asset-library/motion.js`). Vị trí lấy từ hằng số chung (`SAFE`, `BRAND_TOP`/`BRAND_BOT`,
-   `PF`, `CAP_H`), **không viết số vị trí riêng**.
+7. **Viết code khi cần:** thêm `variant` mới trong `edit-video-by-style/assets/remotion-template/src/components/layout.jsx` (màu nhấn và
+   font lấy từ `COLORS`, `HEAD`, `BODY`; hình động dùng `ease`, `popSpring`, `Illustration`, `Diagram`, `Icon` hoặc `asset-library/motion.js`). Vị trí lấy từ hằng số chung (`SAFE`, `BRAND_TOP`/`BRAND_BOT`,
+   `PODCAST_FRAME`, `CAPTION_HEIGHT`), **không viết số vị trí riêng**.
 8. **Kiểm tra không làm hỏng phần cũ** (bắt buộc trước khi dùng vào video thật):
    - Thành phần mới phải qua đủ các quy tắc chặn đã có: không che mặt · không đè phụ đề · nằm dưới dấu góc · trên thanh thời gian · trong vùng an
      toàn · chữ tiếng Việt đủ dấu, không chồng dòng · chữ nguyên văn.

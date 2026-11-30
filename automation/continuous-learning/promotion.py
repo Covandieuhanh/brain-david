@@ -6,110 +6,110 @@ Khoá gom nhóm: tham chiếu file trong dấu ` `, liên kết [[memory-note]],
 Đề xuất: khoá xuất hiện ở ≥ 2 mục khác ngày → nên có cách làm ở tầng 2 (kiểm xem quy trình đã ghi chưa); ≥ 3 mục khác ngày → đủ điều kiện
 lên tầng 1 (nguyên lý) nếu đã có câu kiểm: vòng tuần tự đưa lên, báo David sau. Dùng: python3 -I automation/continuous-learning/promotion.py [--details]"""
 import os, re, sys, glob, json, subprocess
-R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))); os.chdir(R)
-CHI_TIET = '--details' in sys.argv
-NGAY = re.compile(r'(20\d\d-\d\d-\d\d|\d\d/\d\d/20\d\d)')
-TRICH = re.compile(r'[“"]([^”"]{12,})[”"]')
-THAM = re.compile(r'`([a-z0-9_./-]+\.(?:md|py|sh|mjs|js|json))`|\[\[([a-z0-9-]+)\]\]|(khối [1-4])')
-BO = ('archive', 'node_modules', 'references', 'reference-sources', 'index-catalog.md', 'MEMORY.md')
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))); os.chdir(REPO)
+SHOW_DETAILS = '--details' in sys.argv
+DATE_PATTERN = re.compile(r'(20\d\d-\d\d-\d\d|\d\d/\d\d/20\d\d)')
+QUOTE_PATTERN = re.compile(r'[“"]([^”"]{12,})[”"]')
+REFERENCE_PATTERN = re.compile(r'`([a-z0-9_./-]+\.(?:md|py|sh|mjs|js|json))`|\[\[([a-z0-9-]+)\]\]|(khối [1-4])')
+SKIPPED_PATHS = ('archive', 'node_modules', 'references', 'reference-sources', 'index-catalog.md', 'MEMORY.md')
 
-def muc_tu_file(p):
+def entries_from_file(path):
     """Tách một file sổ thành các mục: dòng gạch đầu dòng có ngày, hoặc đoạn dưới tiêu đề ##."""
-    s = open(p, encoding='utf-8', errors='ignore').read()
-    if os.path.basename(p).startswith(('work-log', 'evidence-log')):
-        return [(d, p) for d in s.split('\n') if d.startswith(('- ', '| 20')) and NGAY.search(d)]
-    if 'common-errors' in p:
-        return [(x.strip(), p) for x in re.split(r'\n## ', s)[1:]]
-    if '/memory/' in p:   # ghi nhớ: cả file là một mục
-        return [(s, p)]
-    return [(d, p) for d in s.split('\n') if d.startswith('| ') and NGAY.search(d)]
+    text = open(path, encoding='utf-8', errors='ignore').read()
+    if os.path.basename(path).startswith(('work-log', 'evidence-log')):
+        return [(line, path) for line in text.split('\n') if line.startswith(('- ', '| 20')) and DATE_PATTERN.search(line)]
+    if 'common-errors' in path:
+        return [(part.strip(), path) for part in re.split(r'\n## ', text)[1:]]
+    if '/memory/' in path:   # ghi nhớ: cả file là một mục
+        return [(text, path)]
+    return [(line, path) for line in text.split('\n') if line.startswith('| ') and DATE_PATTERN.search(line)]
 
-muc = []
-for mau in ['**/changelog.md', '**/common-errors.md', 'projects/content-log/*.md', 'knowledge-base/root-evidence-log.md', 'knowledge-base/memory/*.md']:
-    for p in glob.glob(mau, recursive=True):
-        if any(b in p for b in BO): continue
-        muc += muc_tu_file(p)
-th = os.path.expanduser('~/.claude/continuous-learning/signals.jsonl')
-if os.path.exists(th):
-    for l in open(th, encoding='utf-8', errors='ignore'):
-        try: o = json.loads(l)
+entries = []
+for pattern in ['**/changelog.md', '**/common-errors.md', 'projects/content-log/*.md', 'knowledge-base/root-evidence-log.md', 'knowledge-base/memory/*.md']:
+    for path in glob.glob(pattern, recursive=True):
+        if any(skipped in path for skipped in SKIPPED_PATHS): continue
+        entries += entries_from_file(path)
+signals_file = os.path.expanduser('~/.claude/continuous-learning/signals.jsonl')
+if os.path.exists(signals_file):
+    for line in open(signals_file, encoding='utf-8', errors='ignore'):
+        try: record = json.loads(line)
         except Exception: continue
-        for c in o.get('david_sua', []): muc.append((f'"{c}" ({o.get("luc", "")[:10]})', 'tín hiệu phiên'))
+        for correction in record.get('david_corrections', []): entries.append((f'"{correction}" ({record.get("time", "")[:10]})', 'tín hiệu phiên'))
 
-def khoa(text, la_ghi_nho=False):
+def keys_of(text, is_memory=False):
     """Ghi nhớ trỏ chéo nhau ([[...]], tên file, dòng Gốc khối N) là liên kết, không phải lần lặp: với ghi nhớ chỉ lấy lời trích của David."""
-    ks = set()
-    for a, b, c in ([] if la_ghi_nho else THAM.findall(text)):
-        if a: ks.add(os.path.basename(a))
-        if b: ks.add('[[' + b + ']]')
-        if c: ks.add(c)
-    for q in TRICH.findall(text):
-        tu = re.findall(r'\w+', q.lower())
-        if len(tu) >= 4: ks.add('"' + ' '.join(tu[:4]) + '…"')
-    return ks
+    keys = set()
+    for file_reference, memory_link, block_name in ([] if is_memory else REFERENCE_PATTERN.findall(text)):
+        if file_reference: keys.add(os.path.basename(file_reference))
+        if memory_link: keys.add('[[' + memory_link + ']]')
+        if block_name: keys.add(block_name)
+    for quote in QUOTE_PATTERN.findall(text):
+        words = re.findall(r'\w+', quote.lower())
+        if len(words) >= 4: keys.add('"' + ' '.join(words[:4]) + '…"')
+    return keys
 
-dem = {}
-for text, nguon in muc:
-    ng = NGAY.search(text); ng = ng.group(1) if ng else '?'
-    for k in khoa(text, '/memory/' in nguon):
-        dem.setdefault(k, {'lan': set(), 'nguon': set(), 'vi_du': text[:110]})
-        dem[k]['lan'].add((ng, nguon)); dem[k]['nguon'].add(nguon)
+counts = {}
+for text, source in entries:
+    day = DATE_PATTERN.search(text); day = day.group(1) if day else '?'
+    for key in keys_of(text, '/memory/' in source):
+        counts.setdefault(key, {'occurrences': set(), 'sources': set(), 'example': text[:110]})
+        counts[key]['occurrences'].add((day, source)); counts[key]['sources'].add(source)
 
 # câu kiểm đã có?
-cau_kiem = ''
-for p in ['knowledge-base/quiz/answers.json', 'skills/video-production/layout-design/questions.json']:
-    if os.path.exists(p): cau_kiem += open(p, encoding='utf-8', errors='ignore').read().lower()
-luat = ''
-for p in glob.glob('skills/**/*.md', recursive=True) + ['process-tree.md', 'AGENTS.md']:
-    if any(b in p for b in BO) or 'references/' in p: continue
-    luat += open(p, encoding='utf-8', errors='ignore').read().lower()
+quiz_answers = ''
+for path in ['knowledge-base/quiz/answers.json', 'skills/video-production/layout-design/questions.json']:
+    if os.path.exists(path): quiz_answers += open(path, encoding='utf-8', errors='ignore').read().lower()
+rules_text = ''
+for path in glob.glob('skills/**/*.md', recursive=True) + ['process-tree.md', 'AGENTS.md']:
+    if any(skipped in path for skipped in SKIPPED_PATHS) or 'references/' in path: continue
+    rules_text += open(path, encoding='utf-8', errors='ignore').read().lower()
 
 # Lọc báo nhầm (26/11/2026): khoá đã nằm ở tầng 0 đến tầng 1 (trục, nguyên lý) thì không cần thăng cấp; tên file được nhắc nhiều là do file hay bị sửa, không phải một luật lặp.
 import fnmatch
-TANG = json.load(open('knowledge-base/layers.json', encoding='utf-8'))['quy_tac']
-def tang(p):
-    for m, g in TANG:
-        if fnmatch.fnmatch(p, m): return g
+LAYER_RULES = json.load(open('knowledge-base/layers.json', encoding='utf-8'))['rules']
+def layer_of(path):
+    for pattern, layer in LAYER_RULES:
+        if fnmatch.fnmatch(path, pattern): return layer
     return 2
-def duong_dan(ten):
-    return [p.replace(os.sep, '/') for p in glob.glob('**/' + ten, recursive=True) if not any(b in p for b in BO)]
-def tang_nguon_ghi_nho(ten):
+def paths_of(name):
+    return [path.replace(os.sep, '/') for path in glob.glob('**/' + name, recursive=True) if not any(skipped in path for skipped in SKIPPED_PATHS)]
+def memory_source_layer(name):
     """Ghi nhớ ghi 'Nguồn của luật: `x`' (hoặc trỏ tới file) → tầng thấp nhất của các file nguồn đó."""
-    p = f'knowledge-base/memory/{ten}.md'
-    if not os.path.exists(p): return None
-    s = open(p, encoding='utf-8', errors='ignore').read()
-    dong = [l for l in s.split('\n') if 'guồn của luật' in l or 'Luật nằm' in l] or [s]
-    ts = []
-    for l in dong:
-        for f in re.findall(r'`([A-Za-z0-9_./-]+\.md)`', l) + re.findall(r'\b(AGENTS\.md|CLAUDE\.md|david\.md)\b', l):
-            for q in (duong_dan(os.path.basename(f)) or [f]): ts.append(tang(q))
-    return min(ts) if ts else None
-bo_qua = {'khối tư duy gốc (tầng 0 (trục))': 0, 'file đã ở tầng 0 đến tầng 1 (trục, nguyên lý)': 0, 'file tầng 2 đến tầng 3 (quy trình, dữ liệu) hay bị sửa': 0, 'ghi nhớ đã có nguồn luật ở tầng 0 đến tầng 1 (trục, nguyên lý)': 0}
+    path = f'knowledge-base/memory/{name}.md'
+    if not os.path.exists(path): return None
+    text = open(path, encoding='utf-8', errors='ignore').read()
+    lines = [line for line in text.split('\n') if 'guồn của luật' in line or 'Luật nằm' in line] or [text]
+    layers = []
+    for line in lines:
+        for file in re.findall(r'`([A-Za-z0-9_./-]+\.md)`', line) + re.findall(r'\b(AGENTS\.md|CLAUDE\.md|david\.md)\b', line):
+            for quote in (paths_of(os.path.basename(file)) or [file]): layers.append(layer_of(quote))
+    return min(layers) if layers else None
+skipped = {'khối tư duy gốc (tầng 0 (trục))': 0, 'file đã ở tầng 0 đến tầng 1 (trục, nguyên lý)': 0, 'file tầng 2 đến tầng 3 (quy trình, dữ liệu) hay bị sửa': 0, 'ghi nhớ đã có nguồn luật ở tầng 0 đến tầng 1 (trục, nguyên lý)': 0}
 
-de_xuat = []
-for k, v in dem.items():
-    ngay_khac = len({n for n, _ in v['lan']})
-    if ngay_khac < 2: continue
-    if k.startswith('khối '): bo_qua['khối tư duy gốc (tầng 0 (trục))'] += 1; continue
-    if not k.startswith(('[[', '"')):
-        ps = duong_dan(k)
-        if ps and min(tang(p) for p in ps) <= 1: bo_qua['file đã ở tầng 0 đến tầng 1 (trục, nguyên lý)'] += 1
-        else: bo_qua['file tầng 2 đến tầng 3 (quy trình, dữ liệu) hay bị sửa'] += 1
+proposals = []
+for key, value in counts.items():
+    distinct_days = len({day for day, _ in value['occurrences']})
+    if distinct_days < 2: continue
+    if key.startswith('khối '): skipped['khối tư duy gốc (tầng 0 (trục))'] += 1; continue
+    if not key.startswith(('[[', '"')):
+        paths = paths_of(key)
+        if paths and min(layer_of(path) for path in paths) <= 1: skipped['file đã ở tầng 0 đến tầng 1 (trục, nguyên lý)'] += 1
+        else: skipped['file tầng 2 đến tầng 3 (quy trình, dữ liệu) hay bị sửa'] += 1
         continue
-    if k.startswith('[['):
-        t = tang_nguon_ghi_nho(k.strip('[]'))
-        if t is not None and t <= 1: bo_qua['ghi nhớ đã có nguồn luật ở tầng 0 đến tầng 1 (trục, nguyên lý)'] += 1; continue
-    goc = k.strip('`"[]…').lower()
-    co_cau_kiem = goc[:25] in cau_kiem
-    co_trong_luat = goc[:25] in luat
-    if ngay_khac >= 3: muc_tieu = 'tầng 1 (đủ 3 lần)' + ('' if co_cau_kiem else ', thiếu câu kiểm') + (' — vòng tuần tự đưa lên' if co_cau_kiem else ' — thêm câu kiểm rồi đưa lên')
-    else: muc_tieu = 'tầng 2 (cách làm)' + (' — đã có trong quy trình' if co_trong_luat else ' — chưa thấy trong quy trình')
-    de_xuat.append((ngay_khac, k, muc_tieu, sorted(v['nguon'])[:3], v['vi_du']))
-de_xuat.sort(key=lambda x: -x[0])
-print(f'Đọc {len(muc)} mục sổ · {len(dem)} khoá · {len(de_xuat)} khoá lặp ≥ 2 lần khác ngày cần xem')
-print('Bỏ qua (đã ở đúng tầng): ' + ' · '.join(f'{k} {n}' for k, n in bo_qua.items() if n))
-if not de_xuat: print('Chưa có chủ đề nào lặp đủ để đề xuất thăng cấp.'); sys.exit(0)
+    if key.startswith('[['):
+        source_layer = memory_source_layer(key.strip('[]'))
+        if source_layer is not None and source_layer <= 1: skipped['ghi nhớ đã có nguồn luật ở tầng 0 đến tầng 1 (trục, nguyên lý)'] += 1; continue
+    core = key.strip('`"[]…').lower()
+    has_quiz = core[:25] in quiz_answers
+    in_rules = core[:25] in rules_text
+    if distinct_days >= 3: target = 'tầng 1 (đủ 3 lần)' + ('' if has_quiz else ', thiếu câu kiểm') + (' — vòng tuần tự đưa lên' if has_quiz else ' — thêm câu kiểm rồi đưa lên')
+    else: target = 'tầng 2 (cách làm)' + (' — đã có trong quy trình' if in_rules else ' — chưa thấy trong quy trình')
+    proposals.append((distinct_days, key, target, sorted(value['sources'])[:3], value['example']))
+proposals.sort(key=lambda proposal: -proposal[0])
+print(f'Đọc {len(entries)} mục sổ · {len(counts)} khoá · {len(proposals)} khoá lặp ≥ 2 lần khác ngày cần xem')
+print('Bỏ qua (đã ở đúng tầng): ' + ' · '.join(f'{reason} {count}' for reason, count in skipped.items() if count))
+if not proposals: print('Chưa có chủ đề nào lặp đủ để đề xuất thăng cấp.'); sys.exit(0)
 print('Đề xuất (vòng tuần tự làm theo luật thăng cấp của trục):')
-for n, k, mt, ng, vd in de_xuat[:15 if not CHI_TIET else 60]:
-    print(f'  {n}× {k} → {mt}')
-    if CHI_TIET: print('     nguồn:', ', '.join(os.path.basename(x) for x in ng), '· ví dụ:', vd)
+for day_count, key, target, sources, example in proposals[:15 if not SHOW_DETAILS else 60]:
+    print(f'  {day_count}× {key} → {target}')
+    if SHOW_DETAILS: print('     nguồn:', ', '.join(os.path.basename(source) for source in sources), '· ví dụ:', example)

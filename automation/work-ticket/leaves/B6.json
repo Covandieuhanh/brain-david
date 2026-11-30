@@ -1,252 +1,252 @@
 {
- "la": "B6",
- "ten": "Dựng một video nói trước camera hoặc video demo",
- "quy_trinh": "skills/video-production/edit-video-by-style/SKILL.md",
+ "code": "B6",
+ "name": "Dựng một video nói trước camera hoặc video demo",
+ "process": "skills/video-production/edit-video-by-style/SKILL.md",
  "skill": "skills/video-production/edit-video-by-style",
- "nhac": "Luôn làm từ video gốc trong một dự án mới; chỉ sửa trên bản dựng cũ khi David nói rõ \"sửa\" (khi đó dùng phiếu của chính dự án cũ: bước nào bị đổi thì tự hết hiệu lực và phải làm lại). Chỉ dùng script của repo; không viết script thay thế lệnh xuất hay lệnh chuẩn âm.",
- "dau_ra": [
+ "reminder": "Luôn làm từ video gốc trong một dự án mới; chỉ sửa trên bản dựng cũ khi David nói rõ \"sửa\" (khi đó dùng phiếu của chính dự án cũ: bước nào bị đổi thì tự hết hiệu lực và phải làm lại). Chỉ dùng script của repo; không viết script thay thế lệnh xuất hay lệnh chuẩn âm.",
+ "outputs": [
   "final-video.mp4"
  ],
- "buoc": [
+ "steps": [
   {
    "id": "receive-request",
-   "ten": "Nhận yêu cầu, đặt mục tiêu, tra sổ danh mục",
-   "doc": [
+   "name": "Nhận yêu cầu, đặt mục tiêu, tra sổ danh mục",
+   "read": [
     "{REPO}/process-tree.md",
     "{SKILL}/SKILL.md",
     "{REPO}/skills/video-production/shared-rules.md",
     "{REPO}/skills/video-production/brand-profiles/talking-video.md",
     "{SKILL}/references/common-errors.md"
    ],
-   "ghi": "mục tiêu một dòng · nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · yêu cầu riêng của David"
+   "note": "mục tiêu một dòng · nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · yêu cầu riêng của David"
   },
   {
    "id": "assign-roles",
-   "ten": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
-   "doc": [
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
     "{REPO}/automation/ai-team/README.md"
    ],
-   "ghi": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{GHI}\""
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
    ],
-   "kiem_lai": true,
-   "ap_dung_tu": 1796027720,
-   "chan_buoc_moi": true
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
   },
   {
    "id": "environment",
-   "ten": "Kiểm môi trường dựng",
-   "lenh": "zsh {SKILL}/scripts/check-environment.sh",
-   "kiem": [
+   "name": "Kiểm môi trường dựng",
+   "command": "zsh {SKILL}/scripts/check-environment.sh",
+   "checks": [
     "zsh {SKILL}/scripts/check-environment.sh"
    ],
-   "can": [
+   "depends_on": [
     "receive-request"
    ]
   },
   {
    "id": "create-project",
-   "ten": "Tạo dự án mới từ video gốc, kiểm chiều hiển thị",
-   "lenh": "zsh {SKILL}/scripts/create-project.sh \"<video gốc>\" \"<video mẫu hoặc rỗng>\" <tên-ngắn>",
-   "bang_chung": [
+   "name": "Tạo dự án mới từ video gốc, kiểm chiều hiển thị",
+   "command": "zsh {SKILL}/scripts/create-project.sh \"<video gốc>\" \"<video mẫu hoặc rỗng>\" <tên-ngắn>",
+   "evidence": [
     "motion/src/profile.json"
    ],
-   "kiem": [
-    "python3 -I {SKILL}/scripts/check-source.py {P}"
+   "checks": [
+    "python3 -I {SKILL}/scripts/check-source.py {PROJECT}"
    ]
   },
   {
    "id": "cleanup",
-   "ten": "Làm sạch (video ngắn: cắt phần thừa, câu nói lại, khoảng lặng; video dài không cắt)",
-   "doc": [
+   "name": "Làm sạch (video ngắn: cắt phần thừa, câu nói lại, khoảng lặng; video dài không cắt)",
+   "read": [
     "{REPO}/skills/video-production/modules/02-cleanup/README.md"
    ],
-   "lenh": "zsh {SKILL}/scripts/analyze-cleanup.sh … → sửa checks/cleanup/cut-points.json → python3 -I {SKILL}/scripts/apply-cleanup.py {P}",
-   "bang_chung": [
+   "command": "zsh {SKILL}/scripts/analyze-cleanup.sh … → sửa checks/cleanup/cut-points.json → python3 -I {SKILL}/scripts/apply-cleanup.py {PROJECT}",
+   "evidence": [
     "checks/cleanup/cut-points.json",
     "checks/cleanup/segments.json"
    ],
-   "bo_duoc": "video dài hơn 3 phút (shared-rules mục 2: không cắt, chỉ sửa chiều hình). Clip nổi bật đã cắt sạch bằng cut-highlights.py không bỏ bước này: chạy analyze-cleanup.sh, đặt mọi điểm cắt ok: false, rồi apply-cleanup.py để có mốc từng chữ của chính clip"
+   "skippable_when": "video dài hơn 3 phút (shared-rules mục 2: không cắt, chỉ sửa chiều hình). Clip nổi bật đã cắt sạch bằng cut-highlights.py không bỏ bước này: chạy analyze-cleanup.sh, đặt mọi điểm cắt ok: false, rồi apply-cleanup.py để có mốc từng chữ của chính clip"
   },
   {
    "id": "framing",
-   "ten": "Kế hoạch khung theo chủ thể từng cảnh, nâng khung, ảnh soát khung",
-   "doc": [
+   "name": "Kế hoạch khung theo chủ thể từng cảnh, nâng khung, ảnh soát khung",
+   "read": [
     "{REPO}/skills/video-production/modules/04-framing/README.md"
    ],
-   "lenh": "python3 -I {SKILL}/scripts/lift-frame.py {P} (xem kế hoạch) → ghi đè đoạn demo ở checks/faces/framing-override.json nếu cần → python3 -I {SKILL}/scripts/lift-frame.py {P} apply",
-   "bang_chung": [
+   "command": "python3 -I {SKILL}/scripts/lift-frame.py {PROJECT} (xem kế hoạch) → ghi đè đoạn demo ở checks/faces/framing-override.json nếu cần → python3 -I {SKILL}/scripts/lift-frame.py {PROJECT} apply",
+   "evidence": [
     "checks/faces/framing-plan.json",
     "checks/faces/lift.md"
    ],
-   "mat": "mở checks/faces/framing-check.jpg (khung dọc) hoặc khung gốc: chủ thể từng đoạn đúng chưa (người nói, hai người, màn hình demo), mặt không bị cắt, nền bù không lộ"
+   "visual_review": "mở checks/faces/framing-check.jpg (khung dọc) hoặc khung gốc: chủ thể từng đoạn đúng chưa (người nói, hai người, màn hình demo), mặt không bị cắt, nền bù không lộ"
   },
   {
    "id": "transcribe",
-   "ten": "Chép lời và hiểu video",
-   "doc": [
+   "name": "Chép lời và hiểu video",
+   "read": [
     "{REPO}/skills/video-production/modules/01-transcription/README.md"
    ],
-   "lenh": "zsh {SKILL}/scripts/analyze-video.sh {P}/media/source-video.mp4 {P}/checks/source",
-   "bang_chung": [
+   "command": "zsh {SKILL}/scripts/analyze-video.sh {PROJECT}/media/source-video.mp4 {PROJECT}/checks/source",
+   "evidence": [
     "checks/source/transcript.srt",
     "checks/source/word-timestamps.srt"
    ]
   },
   {
    "id": "captions",
-   "ten": "Phụ đề, soát chữ dễ sai và khớp tiếng",
-   "doc": [
+   "name": "Phụ đề, soát chữ dễ sai và khớp tiếng",
+   "read": [
     "{REPO}/skills/video-production/modules/03-captions/README.md"
    ],
-   "lenh": "python3 -I {SKILL}/scripts/captions.py {P} → sửa từng dòng",
-   "bang_chung": [
+   "command": "python3 -I {SKILL}/scripts/captions.py {PROJECT} → sửa từng dòng",
+   "evidence": [
     "motion/src/captions.js"
    ],
-   "ghi": "đã soát từ dễ nhận sai, dấu, tên riêng, câu phủ định, số liệu; mốc còn chưa chắc"
+   "note": "đã soát từ dễ nhận sai, dấu, tên riêng, câu phủ định, số liệu; mốc còn chưa chắc"
   },
   {
    "id": "diagnosis",
-   "ten": "Chẩn đoán lời và hình (chủ thể, vật mang thông tin, nhịp)",
-   "doc": [
+   "name": "Chẩn đoán lời và hình (chủ thể, vật mang thông tin, nhịp)",
+   "read": [
     "{REPO}/skills/video-production/layout-design/viewer-needs.md",
     "{REPO}/skills/video-production/layout-design/selection-guide.md"
    ],
-   "lenh": "python3 -I {SKILL}/scripts/diagnosis.py {P}",
-   "bang_chung": [
+   "command": "python3 -I {SKILL}/scripts/diagnosis.py {PROJECT}",
+   "evidence": [
     "checks/diagnosis.md",
     "checks/diagnosis.jpg"
    ],
-   "mat": "mở checks/diagnosis.jpg: chủ thể từng cảnh, vật đang mang thông tin (màn hình điện thoại là bằng chứng thì giữ hình), chỗ có rác"
+   "visual_review": "mở checks/diagnosis.jpg: chủ thể từng cảnh, vật đang mang thông tin (màn hình điện thoại là bằng chứng thì giữ hình), chỗ có rác"
   },
   {
    "id": "music-style",
-   "ten": "Phong cách và tuyến nội dung → nhạc nền (project.tuyen)",
-   "doc": [
+   "name": "Phong cách và tuyến nội dung → nhạc nền (project.tuyen)",
+   "read": [
     "{REPO}/skills/video-production/modules/10-brand-identity/README.md",
     "{REPO}/skills/video-production/modules/09-audio/README.md"
    ],
-   "bang_chung": [
+   "evidence": [
     "motion/src/projects.js"
    ],
-   "kiem": [
-    "grep -q 'tuyen' {P}/motion/src/projects.js"
+   "checks": [
+    "grep -q 'tuyen' {PROJECT}/motion/src/projects.js"
    ]
   },
   {
    "id": "scene-plan",
-   "ten": "Kế hoạch cảnh theo nội dung (Cần · Vì · Làm, nguồn kho, màn chốt nguyên văn) và mã cảnh",
-   "doc": [
+   "name": "Kế hoạch cảnh theo nội dung (Cần · Vì · Làm, nguồn kho, màn chốt nguyên văn) và mã cảnh",
+   "read": [
     "{REPO}/skills/video-production/layout-design/layout.md",
     "{REPO}/skills/video-production/modules/07-illustration-scenes/README.md",
     "{REPO}/skills/video-production/modules/08-ending/README.md",
     "{REPO}/skills/video-production/modules/17-quality-control/README.md"
    ],
-   "bang_chung": [
+   "evidence": [
     "scene-plan.md",
     "motion/src/scenes.js",
     "checks/motion-plan.json"
    ],
-   "kiem": [
-    "node {SKILL}/scripts/review-scenes.mjs {P} --official --motion-plan",
-    "python3 -I {SKILL}/scripts/check-effects-have-models.py {P}/motion/src/scenes.js",
-    "python3 -I {SKILL}/scripts/check-motion-review.py {P} plan"
+   "checks": [
+    "node {SKILL}/scripts/review-scenes.mjs {PROJECT} --official --motion-plan",
+    "python3 -I {SKILL}/scripts/check-effects-have-models.py {PROJECT}/motion/src/scenes.js",
+    "python3 -I {SKILL}/scripts/check-motion-review.py {PROJECT} plan"
    ]
   },
   {
    "id": "avoid-covering",
-   "ten": "Dò mặt trên khung đã nâng, đặt lớp phủ tránh che",
-   "doc": [
+   "name": "Dò mặt trên khung đã nâng, đặt lớp phủ tránh che",
+   "read": [
     "{REPO}/skills/video-production/modules/05-avoid-covering-subject/README.md"
    ],
-   "lenh": "zsh {SKILL}/scripts/face-position.sh {P}",
-   "bang_chung": [
+   "command": "zsh {SKILL}/scripts/face-position.sh {PROJECT}",
+   "evidence": [
     "motion/src/faces.js"
    ]
   },
   {
    "id": "trial-preview",
-   "ten": "Chụp thử các cảnh liên tiếp trước khi render",
-   "lenh": "cd {P}/motion && node preview-stills.mjs",
-   "bang_chung": [
+   "name": "Chụp thử các cảnh liên tiếp trước khi render",
+   "command": "cd {PROJECT}/motion && node preview-stills.mjs",
+   "evidence": [
     "checks/motion/**/*"
    ],
-   "kiem": [
-    "node {SKILL}/scripts/review-scenes.mjs {P} --motion-preview"
+   "checks": [
+    "node {SKILL}/scripts/review-scenes.mjs {PROJECT} --motion-preview"
    ],
-   "mat": "xem hai phương án ở nơi có bố cục lặp và ảnh tĩnh các cảnh liên tiếp: bố cục, mặt người nói ở điểm chuyển, chữ một chỗ đọc mỗi lúc, vùng an toàn"
+   "visual_review": "xem hai phương án ở nơi có bố cục lặp và ảnh tĩnh các cảnh liên tiếp: bố cục, mặt người nói ở điểm chuyển, chữ một chỗ đọc mỗi lúc, vùng an toàn"
   },
   {
    "id": "render",
-   "ten": "Render lớp cảnh và xuất bản cuối bằng lệnh xuất chính thức",
-   "doc": [
+   "name": "Render lớp cảnh và xuất bản cuối bằng lệnh xuất chính thức",
+   "read": [
     "{REPO}/skills/video-production/modules/17-quality-control/README.md"
    ],
-   "lenh": "cd {P}/motion && node render-layers.mjs → python3 -I {SKILL}/scripts/export-final.py {P} (video dài có teaser: chạy teaser.py ngay sau lệnh xuất, trước bước soát bản cuối)",
-   "bang_chung": [
+   "command": "cd {PROJECT}/motion && node render-layers.mjs → python3 -I {SKILL}/scripts/export-final.py {PROJECT} (video dài có teaser: chạy teaser.py ngay sau lệnh xuất, trước bước soát bản cuối)",
+   "evidence": [
     "final-video.mp4",
     "checks/export-stamp.json"
    ],
-   "kiem": [
-    "python3 -I {SKILL}/scripts/check-final.py {P} --stamp-only"
+   "checks": [
+    "python3 -I {SKILL}/scripts/check-final.py {PROJECT} --stamp-only"
    ]
   },
   {
    "id": "final-check",
-   "ten": "Soát trên chính file MP4 cuối (giải mã, khung, thời lượng, âm lượng, bảng ảnh mốc dễ lỗi)",
-   "lenh": "python3 -I {SKILL}/scripts/check-final.py {P}",
-   "bang_chung": [
+   "name": "Soát trên chính file MP4 cuối (giải mã, khung, thời lượng, âm lượng, bảng ảnh mốc dễ lỗi)",
+   "command": "python3 -I {SKILL}/scripts/check-final.py {PROJECT}",
+   "evidence": [
     "checks/final/final.json",
     "checks/final/contact-sheet.jpg",
     "checks/final/motion-review.json"
    ],
-   "kiem": [
-    "python3 -I {SKILL}/scripts/check-final.py {P}",
-    "python3 -I {SKILL}/scripts/check-motion-review.py {P} final"
+   "checks": [
+    "python3 -I {SKILL}/scripts/check-final.py {PROJECT}",
+    "python3 -I {SKILL}/scripts/check-motion-review.py {PROJECT} final"
    ],
-   "kiem_lai": true,
-   "mat": "phát MP4 cuối liền mạch với tiếng, đối chiếu từng đoạn ý, ghi mốc và tác dụng chuyển động; xem bảng ảnh để rà mặt, chữ và điểm nối"
+   "recheck": true,
+   "visual_review": "phát MP4 cuối liền mạch với tiếng, đối chiếu từng đoạn ý, ghi mốc và tác dụng chuyển động; xem bảng ảnh để rà mặt, chữ và điểm nối"
   },
   {
    "id": "publishing",
-   "ten": "Gói phát hành: tiêu đề, mô tả, khung bìa, thumbnail khi ngang, mẫu số liệu",
-   "doc": [
+   "name": "Gói phát hành: tiêu đề, mô tả, khung bìa, thumbnail khi ngang, mẫu số liệu",
+   "read": [
     "{REPO}/skills/video-production/modules/15-publishing/README.md",
     "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md"
    ],
-   "bang_chung": [
+   "evidence": [
     "publishing/publishing.md"
    ],
-   "kiem": [
-    "grep -qi 'tiêu đề' {P}/publishing/publishing.md"
+   "checks": [
+    "grep -qi 'tiêu đề' {PROJECT}/publishing/publishing.md"
    ]
   },
   {
    "id": "deliver",
-   "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
-   "sau_dat": true,
-   "lenh": "chép final-video.mp4 + publishing vào <tập>/ready-to-post/long-version/ (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {SKILL}/scripts/ready-to-post.sh send <tập>",
-   "ghi": "đường dẫn đầy đủ của thư mục ready-to-post trong tập (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/ready-to-post)",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"{GHI}\""
+   "name": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
+   "after_pass": true,
+   "command": "chép final-video.mp4 + publishing vào <tập>/ready-to-post/long-version/ (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {SKILL}/scripts/ready-to-post.sh send <tập>",
+   "note": "đường dẫn đầy đủ của thư mục ready-to-post trong tập (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/ready-to-post)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"{NOTE}\""
    ],
-   "ghi_min": 1
+   "note_minimum_length": 1
   },
   {
    "id": "write-back",
-   "ten": "Báo cáo giao, ghi sổ danh mục, sửa quy trình nếu gặp lỗi, đẩy GitHub",
-   "sau_dat": true,
-   "doc": [
+   "name": "Báo cáo giao, ghi sổ danh mục, sửa quy trình nếu gặp lỗi, đẩy GitHub",
+   "after_pass": true,
+   "read": [
     "{SKILL}/references/handover.md",
     "{REPO}/skills/working-standards.md",
     "{REPO}/knowledge-base/business-model.md"
    ],
-   "ghi": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push · phiếu chấm theo ba hướng nghề \"Tài chính: Không có – … · Thị trường: Kết quả – … · Con người: Kết quả – …\", mỗi hướng chọn Kết quả, Vấn đề hoặc Không có kèm lý do (business-model.md mục 5b, cách chấm thứ hai)",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py --content \"{GHI}\""
+   "note": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push · phiếu chấm theo ba hướng nghề \"Tài chính: Không có – … · Thị trường: Kết quả – … · Con người: Kết quả – …\", mỗi hướng chọn Kết quả, Vấn đề hoặc Không có kèm lý do (business-model.md mục 5b, cách chấm thứ hai)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py --content \"{NOTE}\""
    ],
-   "kiem_lai": true
+   "recheck": true
   }
  ]
 }

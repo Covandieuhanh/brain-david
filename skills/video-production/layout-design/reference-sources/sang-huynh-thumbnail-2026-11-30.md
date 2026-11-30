@@ -43,7 +43,7 @@ Bộ nhận diện chung ở `../../asset-library/shared-identity.md` mục 0 (m
 |---|---|
 | Hình | khung của chính video, mặt có cảm xúc; phóng khoảng 1,2 lần lấy gốc ở mép trái để mặt dồn sang phải, chừa nửa trái cho hộp |
 | Lớp tối | dải tối nhẹ từ mép có chữ (độ đậm khoảng 0,55 ở mép, hết ở khoảng 60 % bề ngang) |
-| Hộp | nền `C.bg` #111111 độ đục 0,86, viền 2 px `C.line`, bo góc 22 px, bóng mềm, cách mép 40 px, nằm trong một phần ba phía trên (bài kiểm năm mươi phần trăm, học từ Aprilynne Alter) |
+| Hộp | nền `COLORS.background` #111111 độ đục 0,86, viền 2 px `COLORS.line`, bo góc 22 px, bóng mềm, cách mép 40 px, nằm trong một phần ba phía trên (bài kiểm năm mươi phần trăm, học từ Aprilynne Alter) |
 | Dòng dẫn | Be Vietnam Pro 600, khoảng 38 px, màu chữ chính, chữ thường, nửa câu mở vòng tò mò (phần đóng gói, chỉ nói điều có trong video) |
 | Dòng chính | Barlow Condensed 800, khoảng 116 px, in hoa, màu nhấn `C.accent`, một dòng, tối đa năm chữ, phần đóng gói chỉ nói điều có trong video |
 | Không có | viền chữ đen, dấu "DAVID" góc trên, gạch cam, logo |

@@ -10,7 +10,7 @@ description: "Hồ sơ tham số loại podcast: hình mẫu chính (đồ hoạ
 
 | Khoá | Ý nghĩa |
 |---|---|
-| `topics_doi_s` | "ý đang bàn" đổi mỗi 40–90 s |
-| `phu_hinh_muc_tieu` | hình phủ khoảng 30 % thời lượng, cân theo nội dung (podcast SKILL) |
-| `thua_canh_khi_dai_hon_s` / `thua_canh_s` | tập dài hơn → thưa cảnh hơn trong mức 30 % |
-| `the_chuong` | hiện "PHẦN n" 3 s đầu mỗi ý lớn |
+| `topic_change_seconds` | "ý đang bàn" đổi mỗi 40–90 s |
+| `visual_coverage_target` | hình phủ khoảng 30 % thời lượng, cân theo nội dung (podcast SKILL) |
+| `sparse_scenes_when_longer_than_seconds` / `sparse_scene_seconds` | tập dài hơn → thưa cảnh hơn trong mức 30 % |
+| `chapter_card` | hiện "PHẦN n" 3 s đầu mỗi ý lớn |

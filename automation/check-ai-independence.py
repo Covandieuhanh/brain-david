@@ -12,30 +12,30 @@ AI khác đọc thiếu hoặc làm sai:
   4. Script dùng lệnh hay cú pháp chỉ chạy trên một hệ điều hành (macOS: `sed -i ''`, `stat -f`, `date -j`, `osascript`, `sips`…;
      Linux: `sed -i 's…'` không hậu tố, `stat -c`, `date -d`) mà không có đường lùi trên cùng dòng (`||`, `command -v`, `uname`).
      Windows chạy qua WSL2 (Ubuntu), nên đạt trên macOS và Linux là đạt trên mọi thiết bị (quy trình độc lập thiết bị và AI, mã A12).
-Không kiểm: phần chỉ chạy trên Mac chính (automation/mac-only-list.txt), bộ cài và hook của từng AI (danh sách RIENG_AI), sổ, nhật ký,
+Không kiểm: phần chỉ chạy trên Mac chính (automation/mac-only-list.txt), bộ cài và hook của từng AI (danh sách AI_SPECIFIC_FILES), sổ, nhật ký,
 lưu trữ. Dòng có chữ "chỉ Claude" hoặc "riêng Claude" là lời giải thích có chủ đích, không tính.
 """
 import os, re, sys
 
-R = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
-RIENG_AI = {   # bộ cài, hook, cấu hình của từng AI: được phép nói tới thư mục của AI đó
+REPO = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+AI_SPECIFIC_FILES = {   # bộ cài, hook, cấu hình của từng AI: được phép nói tới thư mục của AI đó
     'automation/install-brain.sh', 'automation/install-hooks.py', 'automation/load-brain.sh', 'automation/sync.sh',
     'automation/sync-hook.sh', 'automation/codex/install-codex.py', 'automation/continuous-learning/record-signals.py',
     'automation/continuous-learning/other-ai-signals.py', 'automation/continuous-learning/count-skills.py', 'automation/continuous-learning/promotion.py',
     'automation/continuous-learning/propose-reductions.py', 'automation/links/check-links.py', 'automation/check-ai-independence.py',
     'knowledge-base/global-instructions.md', 'CLAUDE.md', 'setup-guide.md', 'knowledge-base/glossary.md',
-    'AGENTS.md', 'knowledge-base/index-catalog.md', 'automation/rename/rename.py', 'automation/rename/migrate-device.sh', 'automation/rename/README.md', 'automation/codex/AGENTS.template.md',
+    'AGENTS.md', 'knowledge-base/index-catalog.md', 'automation/rename/rename.py', 'automation/rename/migrate-device.sh', 'automation/rename/migrate-signals.py', 'automation/rename/README.md', 'automation/codex/AGENTS.template.md',
     'automation/portability/clean-install-test.sh', 'automation/portability/test-ai.sh',
 }
-BO_QUA = ('/.git/', '/node_modules/', '/archive/', '/memory/', 'changelog', 'content-log', '/projects/', '/research/',
+SKIPPED_PATHS = ('/.git/', '/node_modules/', '/archive/', '/memory/', 'changelog', 'content-log', '/projects/', '/research/',
           '/references/', '/maps/', '__pycache__', 'common-errors.md', 'evidence-log')
-DUOI = ('.md', '.py', '.sh', '.mjs', '.js', '.jsx', '.json', '.swift')
-SCRIPT = ('.py', '.sh', '.mjs', '.js', '.jsx', '.swift')
-THU_MUC_AI = re.compile(r'(~|\$HOME|process\.env\.HOME[^\n]{0,20}|os\.path\.expanduser\(["\']~)[/"\', ]*\.(claude|codex)/')
-THAY_THE = re.compile(r'\.agents/skills|\.codex/skills.*\.claude|\.claude.*\.codex|<repo|chỉ Claude|riêng Claude|cho Claude|Claude Code đọc|mọi AI')
-MAY = re.compile(r'/Users/[a-z]+/|~/Documents/brain-david|\$HOME/Documents/brain-david')
+EXTENSIONS = ('.md', '.py', '.sh', '.mjs', '.js', '.jsx', '.json', '.swift')
+SCRIPT_EXTENSIONS = ('.py', '.sh', '.mjs', '.js', '.jsx', '.swift')
+AI_DIRECTORY = re.compile(r'(~|\$HOME|process\.env\.HOME[^\n]{0,20}|os\.path\.expanduser\(["\']~)[/"\', ]*\.(claude|codex)/')
+ALTERNATIVE = re.compile(r'\.agents/skills|\.codex/skills.*\.claude|\.claude.*\.codex|<repo|chỉ Claude|riêng Claude|cho Claude|Claude Code đọc|mọi AI')
+MACHINE_PATH = re.compile(r'/Users/[a-z]+/|~/Documents/brain-david|\$HOME/Documents/brain-david')
 # Luật 4: (mẫu chỉ một hệ điều hành, mẫu đường lùi hợp lệ trên cùng dòng)
-HDH = [
+OPERATING_SYSTEM_PATTERNS = [
     (r"sed -i ?''", None),                                         # chỉ BSD: dùng sed -i.bak (chạy cả hai)
     (r"sed -i ['\"]", None),                                       # chỉ GNU: dùng sed -i.bak
     (r"\bstat -f ", r"stat -c"), (r"\bstat -c ", r"stat -f"),
@@ -45,65 +45,65 @@ HDH = [
     (r"\b(osascript|pbcopy|pbpaste|sips|afplay|mdls|launchctl|caffeinate|pmset|diskutil|tmutil|ditto|qlmanage|xdg-open)\b|\bdefaults (read|write)\b|\bopen -a\b",
      r"command -v|uname|Darwin|sys\.platform|platform\.system"),
 ]
-CONG_CU = re.compile(r'\b(SendUserFile|AskUserQuestion|TaskCreate|TodoWrite|SendToProject|ToolSearch|EnterPlanMode|mcp__[A-Za-z_]+)')
+CLAUDE_TOOLS = re.compile(r'\b(SendUserFile|AskUserQuestion|TaskCreate|TodoWrite|SendToProject|ToolSearch|EnterPlanMode|mcp__[A-Za-z_]+)')
 
 
-def rieng_mac():
-    p = os.path.join(R, 'automation/mac-only-list.txt')
-    if not os.path.exists(p):
+def mac_only_paths():
+    path = os.path.join(REPO, 'automation/mac-only-list.txt')
+    if not os.path.exists(path):
         return ()
-    return tuple(l.strip() for l in open(p, encoding='utf-8') if l.strip() and not l.startswith('#'))
+    return tuple(line.strip() for line in open(path, encoding='utf-8') if line.strip() and not line.startswith('#'))
 
 
 def main():
-    rm = rieng_mac()
-    bang = open(os.path.join(R, 'AGENTS.md'), encoding='utf-8').read()
-    bang = bang.split('**Công cụ riêng của từng AI:**')[1].split('**Không chạy được lệnh**')[0] if '**Công cụ riêng của từng AI:**' in bang else ''
-    loi, canh = [], []
-    for goc, ds, fs in os.walk(R):
-        ds[:] = [d for d in ds if d not in ('.git', 'node_modules', '__pycache__')]
-        for f in fs:
-            p = os.path.join(goc, f)
-            rel = os.path.relpath(p, R)
-            if not f.endswith(DUOI) or rel in RIENG_AI or any(b in '/' + rel for b in BO_QUA) or any(rel.startswith(x) for x in rm):
+    mac_only = mac_only_paths()
+    tool_table = open(os.path.join(REPO, 'AGENTS.md'), encoding='utf-8').read()
+    tool_table = tool_table.split('**Công cụ riêng của từng AI:**')[1].split('**Không chạy được lệnh**')[0] if '**Công cụ riêng của từng AI:**' in tool_table else ''
+    errors, warnings = [], []
+    for directory, subdirectories, file_names in os.walk(REPO):
+        subdirectories[:] = [name for name in subdirectories if name not in ('.git', 'node_modules', '__pycache__')]
+        for file_name in file_names:
+            path = os.path.join(directory, file_name)
+            relative = os.path.relpath(path, REPO)
+            if not file_name.endswith(EXTENSIONS) or relative in AI_SPECIFIC_FILES or any(skipped in '/' + relative for skipped in SKIPPED_PATHS) or any(relative.startswith(prefix) for prefix in mac_only):
                 continue
             try:
-                dong = open(p, encoding='utf-8').read().splitlines()
+                lines = open(path, encoding='utf-8').read().splitlines()
             except (UnicodeDecodeError, OSError):
                 continue
-            la_script = f.endswith(SCRIPT)
-            for i, d in enumerate(dong, 1):
-                if THU_MUC_AI.search(d) and not THAY_THE.search(d):
-                    loi.append(f'{rel}:{i}: trỏ vào thư mục riêng của một AI → dùng đường dẫn tính từ repo · {d.strip()[:110]}')
-                if la_script and MAY.search(d) and not d.lstrip().startswith(('#', '//')) and 'brain-david/skills/video-production/edit-video-by-style' not in d:
-                    loi.append(f'{rel}:{i}: ghi cố định thư mục của một máy → tính repo từ vị trí script · {d.strip()[:110]}')
-                if f.endswith('.md'):
-                    for m in CONG_CU.finditer(d):
-                        ten = 'mcp__' if m.group(1).startswith('mcp__') else m.group(1)
-                        if ten not in bang:
-                            loi.append(f'{rel}:{i}: công cụ riêng của Claude "{m.group(1)}" chưa có cách tương đương trong bảng của AGENTS.md')
-    for goc, ds, fs in os.walk(R):                     # luật 4: mọi script dùng chung, kể cả bộ cài và script thử
-        ds[:] = [d for d in ds if d not in ('.git', 'node_modules', '__pycache__')]
-        for f in fs:
-            rel = os.path.relpath(os.path.join(goc, f), R)
-            if not f.endswith(('.sh', '.zsh', '.py', '.mjs', '.js')) or any(rel.startswith(x) for x in rm) or rel == 'automation/check-ai-independence.py':
+            is_script = file_name.endswith(SCRIPT_EXTENSIONS)
+            for i, line in enumerate(lines, 1):
+                if AI_DIRECTORY.search(line) and not ALTERNATIVE.search(line):
+                    errors.append(f'{relative}:{i}: trỏ vào thư mục riêng của một AI → dùng đường dẫn tính từ repo · {line.strip()[:110]}')
+                if is_script and MACHINE_PATH.search(line) and not line.lstrip().startswith(('#', '//')) and 'brain-david/skills/video-production/edit-video-by-style' not in line:
+                    errors.append(f'{relative}:{i}: ghi cố định thư mục của một máy → tính repo từ vị trí script · {line.strip()[:110]}')
+                if file_name.endswith('.md'):
+                    for match in CLAUDE_TOOLS.finditer(line):
+                        tool_name = 'mcp__' if match.group(1).startswith('mcp__') else match.group(1)
+                        if tool_name not in tool_table:
+                            errors.append(f'{relative}:{i}: công cụ riêng của Claude "{match.group(1)}" chưa có cách tương đương trong bảng của AGENTS.md')
+    for directory, subdirectories, file_names in os.walk(REPO):                     # luật 4: mọi script dùng chung, kể cả bộ cài và script thử
+        subdirectories[:] = [name for name in subdirectories if name not in ('.git', 'node_modules', '__pycache__')]
+        for file_name in file_names:
+            relative = os.path.relpath(os.path.join(directory, file_name), REPO)
+            if not file_name.endswith(('.sh', '.zsh', '.py', '.mjs', '.js')) or any(relative.startswith(prefix) for prefix in mac_only) or relative == 'automation/check-ai-independence.py':
                 continue
             try:
-                dong = open(os.path.join(goc, f), encoding='utf-8').read().splitlines()
+                lines = open(os.path.join(directory, file_name), encoding='utf-8').read().splitlines()
             except (UnicodeDecodeError, OSError):
                 continue
-            for i, d in enumerate(dong, 1):
-                if d.lstrip().startswith(('#', '//')):
+            for i, line in enumerate(lines, 1):
+                if line.lstrip().startswith(('#', '//')):
                     continue
-                ma = re.split(r'\s#\s|\s//\s', d)[0]                # bỏ chú thích cuối dòng
-                for mau, lui in HDH:
-                    m = re.search(mau, ma)
-                    if m and not (lui and re.search(lui, ma)):
-                        loi.append(f'{rel}:{i}: lệnh chỉ chạy trên một hệ điều hành ("{m.group(0).strip()}") mà không có đường lùi đúng loại trên cùng dòng → quy trình độc lập thiết bị và AI (mã A12) bước 1 · {d.strip()[:100]}')
+                code = re.split(r'\s#\s|\s//\s', line)[0]                # bỏ chú thích cuối dòng
+                for pattern, fallback in OPERATING_SYSTEM_PATTERNS:
+                    match = re.search(pattern, code)
+                    if match and not (fallback and re.search(fallback, code)):
+                        errors.append(f'{relative}:{i}: lệnh chỉ chạy trên một hệ điều hành ("{match.group(0).strip()}") mà không có đường lùi đúng loại trên cùng dòng → quy trình độc lập thiết bị và AI (mã A12) bước 1 · {line.strip()[:100]}')
                         break
-    if loi:
-        print(f'⛔ Độc lập AI: {len(loi)} chỗ chỉ chạy được trên một AI hoặc một máy:')
-        print('\n'.join('  ' + x for x in loi[:60]))
+    if errors:
+        print(f'⛔ Độc lập AI: {len(errors)} chỗ chỉ chạy được trên một AI hoặc một máy:')
+        print('\n'.join('  ' + error for error in errors[:60]))
         sys.exit(1)
     print('✓ Độc lập máy và AI: phần dùng chung không phụ thuộc thư mục riêng của một AI, một máy hay một hệ điều hành; mọi công cụ riêng của Claude đều có cách tương đương')
 

@@ -1,7 +1,7 @@
 ---
 name: daily-standards-check
 description: Mỗi sáng tự kiểm mọi chuẩn của bộ não (tên tiếng Anh, độc lập máy và AI, liên kết, cây quy trình, bài kiểm, phiếu việc); lệch đâu tự sửa theo đúng quy trình, chỉ báo David khi đã sửa hoặc không tự sửa được.
-nap-gon: co
+compact-load: yes
 ---
 
 Làm việc trong thư mục /Users/moon/Documents/brain-david. Chạy zsh automation/standards-check.sh. In "✅ ĐẠT" thì dừng ngay, không báo ai. Có dòng ⛔ thì mở phiếu (python3 -I automation/work-ticket/work-ticket.py open ROOT ~/.local/share/work-ticket/tasks/standards-fix-<ngày>); bước approval ghi "có quy trình đặt tên và đổi tên (mã A11) hoặc quy trình độc lập thiết bị và AI (mã A12), tự chạy" (quy trình đã có nên không trình bốn phần), rồi sửa từng dòng theo đúng quy trình, không làm gì ngoài quy trình:

@@ -10,8 +10,8 @@ VIỆC ĐANG DỞ → tự bỏ qua, báo ⏸ để Claude hỏi David riêng ph
   · có file kịch bản (cut-list.js, scenes.js, captions.js, projects.js, plan.json, cut-points.json) sửa SAU final-video.mp4 (chưa render lại = đang làm lại);
   · chưa có final-video.mp4.
 
-Giữ:  ready-to-post/ · final-video*.mp4 ở gốc mỗi dự án (2-full-version/, clip-X/; trừ bản -khong-teaser) · mọi thứ trong publishing/ · mọi file chữ
-      (kịch bản, phụ đề, kế hoạch cắt, bài đăng, số liệu, canh.js…).
+Giữ:  ready-to-post/ · final-video*.mp4 ở gốc mỗi dự án (2-full-version/, clip-X/; trừ bản không teaser) · mọi thứ trong publishing/ · mọi file chữ
+      (kịch bản, phụ đề, kế hoạch cắt, bài đăng, số liệu, scenes.js…).
 Bỏ:   node_modules, .remotion, .cache → xoá hẳn (cài lại được).
       Mọi file hình / tiếng / video còn lại (media, motion/public, source-media.mp4, src/, cat/, checks/, bản cũ…)
       → xoá hẳn (file tạm, dựng lại được từ gốc + kịch bản).
@@ -20,134 +20,134 @@ Xong mà không có phần ⏸ → chạy nền: zsh save-to-drive.sh <dự án>
 """
 import os, shutil, subprocess, sys, time
 
-MEDIA = {'.mp4', '.mov', '.m4a', '.wav', '.aac', '.mp3', '.mkv', '.webm', '.mxf', '.png', '.jpg', '.jpeg', '.webp',
+MEDIA_EXTENSIONS = {'.mp4', '.mov', '.m4a', '.wav', '.aac', '.mp3', '.mkv', '.webm', '.mxf', '.png', '.jpg', '.jpeg', '.webp',
          '.gif', '.heic', '.tif', '.tiff', '.psd', '.ttf', '.otf', '.woff', '.woff2', '.pack'}
-XOA_HAN = {'node_modules', '.remotion', '.cache'}
+REMOVE_ENTIRELY = {'node_modules', '.remotion', '.cache'}
 MOVIES = os.path.realpath(os.path.expanduser('~/Movies'))
-VIDEOS = os.path.realpath(os.environ.get('VIDEOS_GOC') or os.path.join(MOVIES, 'videos'))   # gom theo video gốc (storage-location.sh)
-VLOG = os.path.join(VIDEOS, 'vlog')
-KICH_BAN = {'cut-list.js', 'scenes.js', 'captions.js', 'projects.js', 'plan.json', 'cut-points.json'}   # sửa sau bản cuối mà chưa render = đang làm lại
-GOC_VLOG = set()   # gốc các dự án vlog ghép (bản cuối nằm ngay ở gốc)
+VIDEOS = os.path.realpath(os.environ.get('VIDEOS_ROOT') or os.path.join(MOVIES, 'videos'))   # gom theo video gốc (storage-location.sh)
+VLOG_DIR = os.path.join(VIDEOS, 'vlog')
+SCRIPT_FILES = {'cut-list.js', 'scenes.js', 'captions.js', 'projects.js', 'plan.json', 'cut-points.json'}   # sửa sau bản cuối mà chưa render = đang làm lại
+VLOG_ROOTS = set()   # gốc các dự án vlog ghép (bản cuối nằm ngay ở gốc)
 
 
-def co(n):
-    for u in ('B', 'KB', 'MB', 'GB'):
-        if n < 1024: return f'{n:.0f} {u}' if u in ('B', 'KB') else f'{n:.1f} {u}'
-        n /= 1024
-    return f'{n:.1f} TB'
+def human_size(byte_count):
+    for unit in ('B', 'KB', 'MB', 'GB'):
+        if byte_count < 1024: return f'{byte_count:.0f} {unit}' if unit in ('B', 'KB') else f'{byte_count:.1f} {unit}'
+        byte_count /= 1024
+    return f'{byte_count:.1f} TB'
 
 
-def du(p):
-    t = 0
-    for r, ds, fs in os.walk(p):
-        for f in fs:
-            try: t += os.lstat(os.path.join(r, f)).st_size
+def disk_usage(path):
+    total = 0
+    for root, directories, files in os.walk(path):
+        for file_name in files:
+            try: total += os.lstat(os.path.join(root, file_name)).st_size
             except OSError: pass
-    return t
+    return total
 
 
-def la_du_an(d):  # thư mục dự án cần có bản cuối
-    b = os.path.basename(d)
-    return d in GOC_VLOG or b == '2-full-version' or (b.startswith('clip-') and os.path.basename(os.path.dirname(d)) == '3-highlights')
+def is_project(directory):  # thư mục dự án cần có bản cuối
+    base_name = os.path.basename(directory)
+    return directory in VLOG_ROOTS or base_name == '2-full-version' or (base_name.startswith('clip-') and os.path.basename(os.path.dirname(directory)) == '3-highlights')
 
 
-DO = {}   # dự án đang dở → lý do
+IN_PROGRESS = {}   # dự án đang dở → lý do
 
 
-def dang_chay(T):
-    o = subprocess.run(['pgrep', '-fl', T], capture_output=True, text=True).stdout.strip()
-    return [l for l in o.splitlines() if 'clean-episode.py' not in l]
+def running_processes(episode_dir):
+    output = subprocess.run(['pgrep', '-fl', episode_dir], capture_output=True, text=True).stdout.strip()
+    return [line for line in output.splitlines() if 'clean-episode.py' not in line]
 
 
-def quet(T):
-    bo_qua, xoa_han, rac = [], [], []
+def scan(episode_dir):
+    skipped, remove_entirely, temporary_files = [], [], []
     # dự án chưa có bản cuối → bỏ qua cả thư mục (3-highlights: một clip thiếu thì giữ nguồn chung)
-    for r, ds, fs in os.walk(T):
-        ds[:] = [d for d in ds if d not in XOA_HAN]
-        if la_du_an(r) and 'final-video.mp4' not in fs:
-            bo_qua.append(r)
+    for root, directories, files in os.walk(episode_dir):
+        directories[:] = [directory for directory in directories if directory not in REMOVE_ENTIRELY]
+        if is_project(root) and 'final-video.mp4' not in files:
+            skipped.append(root)
     # việc đang dở: tiến trình đang chạy trong dự án, hoặc file chữ sửa sau bản cuối (bỏ qua publishing/, metrics: sửa sau là bình thường)
-    for r, ds, fs in os.walk(T):
-        ds[:] = [d for d in ds if d not in XOA_HAN]
-        if la_du_an(r) and 'final-video.mp4' in fs and r not in bo_qua:
-            mf = os.path.getmtime(os.path.join(r, 'final-video.mp4'))
-            moi = []
-            for r2, ds2, fs2 in os.walk(r):
-                ds2[:] = [d for d in ds2 if d not in XOA_HAN and d != 'publishing']
-                moi += [os.path.join(r2, f) for f in fs2 if f in KICH_BAN and os.path.getmtime(os.path.join(r2, f)) > mf + 120]
-            if moi:
-                bo_qua.append(r); DO[r] = f'{len(moi)} file sửa sau bản cuối, vd. {os.path.relpath(moi[0], r)}'
-    hl = os.path.join(T, '3-highlights')
-    if os.path.isdir(hl):
-        clips = [d for d in os.listdir(hl) if d.startswith('clip-')]
-        if not clips or any(os.path.join(hl, c) in bo_qua for c in clips):
-            bo_qua = [b for b in bo_qua if not b.startswith(hl + os.sep)] + [hl]
-    skip = lambda p: any(p == b or p.startswith(b + os.sep) for b in bo_qua)
-    for r, ds, fs in os.walk(T):
-        if skip(r):
-            ds[:] = []; continue
-        for d in list(ds):
-            if d in XOA_HAN:
-                xoa_han.append(os.path.join(r, d)); ds.remove(d)
-        if r == os.path.join(T, 'ready-to-post') or r.startswith(os.path.join(T, 'ready-to-post') + os.sep):
-            ds[:] = []; continue   # bản cuối để đăng: giữ nguyên
-        if 'publishing' in os.path.relpath(r, T).split(os.sep):
+    for root, directories, files in os.walk(episode_dir):
+        directories[:] = [directory for directory in directories if directory not in REMOVE_ENTIRELY]
+        if is_project(root) and 'final-video.mp4' in files and root not in skipped:
+            final_time = os.path.getmtime(os.path.join(root, 'final-video.mp4'))
+            newer = []
+            for inner_root, inner_directories, inner_files in os.walk(root):
+                inner_directories[:] = [directory for directory in inner_directories if directory not in REMOVE_ENTIRELY and directory != 'publishing']
+                newer += [os.path.join(inner_root, file_name) for file_name in inner_files if file_name in SCRIPT_FILES and os.path.getmtime(os.path.join(inner_root, file_name)) > final_time + 120]
+            if newer:
+                skipped.append(root); IN_PROGRESS[root] = f'{len(newer)} file sửa sau bản cuối, ví dụ {os.path.relpath(newer[0], root)}'
+    highlights_dir = os.path.join(episode_dir, '3-highlights')
+    if os.path.isdir(highlights_dir):
+        clips = [directory for directory in os.listdir(highlights_dir) if directory.startswith('clip-')]
+        if not clips or any(os.path.join(highlights_dir, clip) in skipped for clip in clips):
+            skipped = [base_name for base_name in skipped if not base_name.startswith(highlights_dir + os.sep)] + [highlights_dir]
+    is_skipped = lambda path: any(path == base_name or path.startswith(base_name + os.sep) for base_name in skipped)
+    for root, directories, files in os.walk(episode_dir):
+        if is_skipped(root):
+            directories[:] = []; continue
+        for directory in list(directories):
+            if directory in REMOVE_ENTIRELY:
+                remove_entirely.append(os.path.join(root, directory)); directories.remove(directory)
+        if root == os.path.join(episode_dir, 'ready-to-post') or root.startswith(os.path.join(episode_dir, 'ready-to-post') + os.sep):
+            directories[:] = []; continue   # bản cuối để đăng: giữ nguyên
+        if 'publishing' in os.path.relpath(root, episode_dir).split(os.sep):
             continue
-        for f in fs:
-            p = os.path.join(r, f)
-            if la_du_an(r) and f.startswith('final-video') and f.endswith('.mp4') and 'khong-teaser' not in f:   # vd. complete-video-phone.mp4
+        for file_name in files:
+            path = os.path.join(root, file_name)
+            if is_project(root) and file_name.startswith('final-video') and file_name.endswith('.mp4') and 'without-teaser' not in file_name:   # ví dụ complete-video-phone.mp4
                 continue
-            if os.path.splitext(f)[1].lower() in MEDIA or f.endswith('_tmp'):
-                rac.append(p)
-    return bo_qua, xoa_han, rac
+            if os.path.splitext(file_name)[1].lower() in MEDIA_EXTENSIONS or file_name.endswith('_tmp'):
+                temporary_files.append(path)
+    return skipped, remove_entirely, temporary_files
 
 
 def main():
-    a = sys.argv[1:]
-    thuc = '--delete' in a
-    taps = [os.path.realpath(os.path.expanduser(x)) for x in a if x != '--delete']
-    if not taps: sys.exit(__doc__)
-    tong = 0
-    for T in taps:
-        ten = os.path.basename(T)
-        la_vlog = os.path.dirname(T) == VLOG
-        la_tap = os.path.dirname(os.path.dirname(T)) == VIDEOS and not la_vlog and ten != 'source'
-        if not (la_tap or la_vlog) or not os.path.isdir(T):
-            print(f'✗ {T}: chỉ dọn ~/Movies/videos/<mã video gốc>/<ngày>-<tên> hoặc ~/Movies/videos/vlog/<tên> — bỏ qua'); continue
-        if la_vlog: GOC_VLOG.add(T)
-        ch = dang_chay(T)
-        if ch:
-            print(f'\n== {ten}: ⏸ BỎ QUA CẢ DỰ ÁN — có tiến trình đang chạy (phiên khác đang làm?) → hỏi David\n   ' + '\n   '.join(ch[:3])); continue
-        bo_qua, xoa_han, rac = quet(T)
-        s_han = sum(du(p) for p in xoa_han)
-        s_rac = sum(os.lstat(p).st_size for p in rac)
-        # file liên kết cứng với nơi khác (vd. 1-source) không giải phóng chỗ
-        s_that = sum(os.lstat(p).st_size for p in rac if os.lstat(p).st_nlink == 1)
-        tong += s_han + s_that
-        print(f'\n== {ten}: {co(du(T))} → giải phóng ~{co(s_han + s_that)}')
-        for b in bo_qua:
-            print(f'   ⏸ bỏ qua {os.path.relpath(b, T) if b != T else "cả dự án"}/ ({DO.get(b, "chưa có final-video.mp4")}) → hỏi David')
-        if xoa_han:
-            print(f'   xoá hẳn  {co(s_han):>9}  node_modules / .remotion / .cache ({len(xoa_han)} thư mục)')
-        nhom = {}
-        for p in rac:
-            k = os.path.relpath(os.path.dirname(p), T).split(os.sep)
-            k = os.sep.join(k[:3])
-            n = nhom.setdefault(k, [0, 0]); n[0] += 1; n[1] += os.lstat(p).st_size
-        for k, (n, s) in sorted(nhom.items(), key=lambda x: -x[1][1]):
-            print(f'   xoá tạm  {co(s):>9}  {k}/ ({n} file)')
-        if thuc:
-            for p in xoa_han: shutil.rmtree(p, ignore_errors=True)
-            for p in rac:
-                try: os.remove(p)
+    arguments = sys.argv[1:]
+    really_delete = '--delete' in arguments
+    episodes = [os.path.realpath(os.path.expanduser(argument)) for argument in arguments if argument != '--delete']
+    if not episodes: sys.exit(__doc__)
+    grand_total = 0
+    for episode_dir in episodes:
+        episode_name = os.path.basename(episode_dir)
+        is_vlog = os.path.dirname(episode_dir) == VLOG_DIR
+        is_episode = os.path.dirname(os.path.dirname(episode_dir)) == VIDEOS and not is_vlog and episode_name != 'source'
+        if not (is_episode or is_vlog) or not os.path.isdir(episode_dir):
+            print(f'✗ {episode_dir}: chỉ dọn ~/Movies/videos/<mã video gốc>/<ngày>-<tên> hoặc ~/Movies/videos/vlog/<tên> — bỏ qua'); continue
+        if is_vlog: VLOG_ROOTS.add(episode_dir)
+        running = running_processes(episode_dir)
+        if running:
+            print(f'\n== {episode_name}: ⏸ BỎ QUA CẢ DỰ ÁN — có tiến trình đang chạy (phiên khác đang làm?) → hỏi David\n   ' + '\n   '.join(running[:3])); continue
+        skipped, remove_entirely, temporary_files = scan(episode_dir)
+        removed_size = sum(disk_usage(path) for path in remove_entirely)
+        temporary_size = sum(os.lstat(path).st_size for path in temporary_files)
+        # file liên kết cứng với nơi khác (ví dụ 1-source) không giải phóng chỗ
+        freed_size = sum(os.lstat(path).st_size for path in temporary_files if os.lstat(path).st_nlink == 1)
+        grand_total += removed_size + freed_size
+        print(f'\n== {episode_name}: {human_size(disk_usage(episode_dir))} → giải phóng ~{human_size(removed_size + freed_size)}')
+        for base_name in skipped:
+            print(f'   ⏸ bỏ qua {os.path.relpath(base_name, episode_dir) if base_name != episode_dir else "cả dự án"}/ ({IN_PROGRESS.get(base_name, "chưa có final-video.mp4")}) → hỏi David')
+        if remove_entirely:
+            print(f'   xoá hẳn  {human_size(removed_size):>9}  node_modules / .remotion / .cache ({len(remove_entirely)} thư mục)')
+        groups = {}
+        for path in temporary_files:
+            group_key = os.path.relpath(os.path.dirname(path), episode_dir).split(os.sep)
+            group_key = os.sep.join(group_key[:3])
+            group = groups.setdefault(group_key, [0, 0]); group[0] += 1; group[1] += os.lstat(path).st_size
+        for group_key, (count, size) in sorted(groups.items(), key=lambda item: -item[1][1]):
+            print(f'   xoá tạm  {human_size(size):>9}  {group_key}/ ({count} file)')
+        if really_delete:
+            for path in remove_entirely: shutil.rmtree(path, ignore_errors=True)
+            for path in temporary_files:
+                try: os.remove(path)
                 except OSError: pass
-            for r, ds, fs in os.walk(T, topdown=False):   # bỏ thư mục rỗng
-                if r != T and not os.listdir(r):
-                    try: os.rmdir(r)
+            for root, directories, files in os.walk(episode_dir, topdown=False):   # bỏ thư mục rỗng
+                if root != episode_dir and not os.listdir(root):
+                    try: os.rmdir(root)
                     except OSError: pass
-            if xoa_han or rac: print('   ✓ đã dọn file tạm')
-            if not bo_qua: print(f'   → tiếp: zsh {os.path.dirname(os.path.abspath(__file__))}/save-to-drive.sh "{T}"   (chạy nền)')
-    print(f'\nTổng giải phóng ~{co(tong)}' + ('' if thuc else ' (CHƯA làm gì — chỉ liệt kê)')
+            if remove_entirely or temporary_files: print('   ✓ đã dọn file tạm')
+            if not skipped: print(f'   → tiếp: zsh {os.path.dirname(os.path.abspath(__file__))}/save-to-drive.sh "{episode_dir}"   (chạy nền)')
+    print(f'\nTổng giải phóng ~{human_size(grand_total)}' + ('' if really_delete else ' (CHƯA làm gì — chỉ liệt kê)')
           )
 
 

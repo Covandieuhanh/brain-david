@@ -5,7 +5,7 @@ description: "Bộ nhận diện chung của mọi loại video: vị trí, thà
 # Bộ nhận diện chung — mọi loại video
 
 **Mọi loại video có cùng tiêu chuẩn** (vị trí, thành phần cố định, ngôn ngữ thiết kế). Chỉ **cái gì, lúc nào** của motion graphics là được
-chọn theo loại video và theo từng cảnh; thẩm mỹ theo một bộ nhận diện chung (mục 0). Nguồn code duy nhất: `brand-identity.js` (`khung(W, H)`), `corner-mark.jsx`, `timeline-bar.jsx`, `end-screen-body.jsx`,
+chọn theo loại video và theo từng cảnh; thẩm mỹ theo một bộ nhận diện chung (mục 0). Nguồn code duy nhất: `brand-identity.js` (`frame(width, height)`), `corner-mark.jsx`, `timeline-bar.jsx`, `end-screen-body.jsx`,
 `design-tokens.js`, `brand.json`, `caption-styles.js`, `call-to-action.js`, `icons.jsx`. Mẫu 1 video, podcast, ghép vlog, highlight đều đọc ở đây.
 
 ## 0. Một bộ nhận diện cho cả kho — lấy từ hình mẫu Sang Huỳnh
@@ -23,26 +23,26 @@ thật kiểm qua, còn thẩm mỹ tự dựng hoặc phối nhiều bộ trong
 **Bộ nhận diện** (mã nguồn duy nhất: `design-tokens.js`; số đo gốc: `../layout-design/reference-sources/sang-huynh-claude-graphics-2026-11-07.md`
 mục "Giao diện đo"). Ba biến thể của cùng một bộ, Sang Huỳnh dùng cả ba:
 
-| Biến thể (`giao_dien`) | Dùng cho | Nền | Thẻ | Chữ | Chữ phụ | Màu nhấn |
+| Biến thể (`theme`) | Dùng cho | Nền | Thẻ | Chữ | Chữ phụ | Màu nhấn |
 |---|---|---|---|---|---|---|
-| `kenh` (bộ tối, mặc định) | thẻ đè lên video, màn chương, cảnh toàn màn hình tối, thành phần cố định | #111111 | #30302D | kem #F4F2EE | xám #B0B0AB | đỏ cá hồi #E79377 |
-| `sang-huynh-sang` (bộ sáng kem) | màn đồ hoạ toàn màn hình, người trong ô | kem #ECE9E5, nền giấy sáng giữa tối dần ra mép, lưới chấm rất mờ | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | đất nung #B5604A |
-| `sang-huynh-the` (bộ sáng dạng thẻ) | thẻ trắng đè lên video | không phủ nền, video giữ nguyên | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | đất nung #B5604A |
+| `channel` (bộ tối, mặc định) | thẻ đè lên video, màn chương, cảnh toàn màn hình tối, thành phần cố định | #111111 | #30302D | kem #F4F2EE | xám #B0B0AB | đỏ cá hồi #E79377 |
+| `sang-huynh-light` (bộ sáng kem) | màn đồ hoạ toàn màn hình, người trong ô | kem #ECE9E5, nền giấy sáng giữa tối dần ra mép, lưới chấm rất mờ | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | đất nung #B5604A |
+| `sang-huynh-card` (bộ sáng dạng thẻ) | thẻ trắng đè lên video | không phủ nền, video giữ nguyên | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | đất nung #B5604A |
 
 - **Font:** `HEAD` là Barlow Condensed (chữ hẹp đậm, in hoa) cho tiêu đề và chữ to; `BODY` là Be Vietnam Pro cho chữ thường. Không có font thứ ba.
-- **Từ nhấn:** cùng font `HEAD`, đậm 800, màu nhấn, gạch chân màu nhấn (`nhanStyle` trong `word-reveal.jsx`); mỗi cụm chữ tối đa một chỗ nhấn.
+- **Từ nhấn:** cùng font `HEAD`, đậm 800, màu nhấn, gạch chân màu nhấn (`emphasisStyle` trong `word-reveal.jsx`); mỗi cụm chữ tối đa một chỗ nhấn.
   Không dùng chữ có chân nghiêng để nhấn.
 - **Nét:** nét mảnh, đường nối và biểu tượng vẽ một màu theo chữ hoặc màu nhấn; khung người trong ô viền trắng dày khoảng 5 px ở khung 1080.
 - **Bo góc:** thẻ bo mềm vừa phải, chip và viên thuốc bo tròn; không dùng góc vuông sắc lẫn bo tròn quá mức trong cùng một cảnh.
-- **Bóng:** bóng mềm, không viền cứng; bộ tối bóng đen đậm vừa, hai bộ sáng bóng nâu rất nhẹ (độ đậm ở khoá `bongDo`).
+- **Bóng:** bóng mềm, không viền cứng; bộ tối bóng đen đậm vừa, hai bộ sáng bóng nâu rất nhẹ (độ đậm ở khoá `shadowOpacity`).
 - **Nghĩa màu:** xanh lục là "nên", đỏ là "tránh", dùng cho dấu tích và dấu gạch; hai màu này nằm ở khoá màu "nên" và khoá màu "tránh" trong `design-tokens.js`.
 - **Màu nhấn khoá cứng:** Sang Huỳnh đổi màu nhấn theo từng video; kho khoá theo hai màu đo được (đất nung trên nền sáng, đỏ cá hồi trên nền tối),
   không đổi màu nhấn theo video.
 
 Cách áp dụng:
-1. Mỗi loại cảnh có một biến thể cố định (bảng `MAU_CUA` trong `design-tokens.js`; loại không có trong bảng dùng `kenh`). `props.giao_dien` chỉ
-   nhận ba tên `kenh`, `sang-huynh-sang`, `sang-huynh-the`; công cụ `check-effects-have-models.py` chặn tên khác.
-2. Thành phần cố định ở mục 1 (dấu góc, phụ đề, thanh thời gian, màn chốt, thẻ cuối) cũng vẽ theo bộ tối `kenh` qua token. Intro và thumbnail
+1. Mỗi loại cảnh có một biến thể cố định (bảng `THEME_OF` trong `design-tokens.js`; loại không có trong bảng dùng `channel`). `props.theme` chỉ
+   nhận ba tên `channel`, `sang-huynh-light`, `sang-huynh-card`; công cụ `check-effects-have-models.py` chặn tên khác.
+2. Thành phần cố định ở mục 1 (dấu góc, phụ đề, thanh thời gian, màn chốt, thẻ cuối) cũng vẽ theo bộ tối `channel` qua token. Intro và thumbnail
    có quy trình riêng nên giữ thiết kế đã được David duyệt.
 3. **Học từ hình mẫu khác:** lấy bố cục, vị trí so với người, thứ tự hiện, chuyển động, nhịp; số đo màu và font của mẫu đó chỉ là tư liệu.
    Viết lại một lần trong kho theo bộ nhận diện này, chụp ảnh thử khung dọc và khung ngang, David duyệt rồi mới đưa vào danh mục dùng được.
@@ -60,11 +60,11 @@ Sửa bộ nhận diện (màu, font) là sửa màu chủ đạo và chữ ký 
 
 | Thành phần | Khung dọc 1080×1920 | Khung ngang 1920×1080 | Code |
 |---|---|---|---|
-| Vùng an toàn | x 70–900, y 210–1420 (chừa nút, chữ của Reels/TikTok) | lề 5 % mọi phía (title safe SMPTE 90 %) | `khung().safe` |
-| Dấu góc ● DAVID │ chủ đề (ô nền sẫm đặc `C.nen`) | góc trên trái, top 228 | góc trên trái, top 54 (sát mép vùng an toàn) | `corner-mark.jsx`, `khung().brand` |
-| Thanh thời gian (đã chạy · thanh · còn m:ss) | y 1386, cao 30 — chỉ video dọc dài | y 996, cao 30 (sát đáy, 92–95 % chiều cao) | `timeline-bar.jsx`, `khung().tl` |
-| Phụ đề | luôn chạy, đáy ngay trên thanh thời gian (y 1374) | như dọc (y 982) | `caption-styles.js`, `khung().capBottom` |
-| Màn chốt (`cta`) | câu nguyên văn tối đa 55 ký tự, tick + "ting" | như dọc, ô video 50 % bề ngang, ẩn dấu góc | `call-to-action.js`, `action.jsx` / `show.jsx` |
+| Vùng an toàn | x 70–900, y 210–1420 (chừa nút, chữ của Reels/TikTok) | lề 5 % mọi phía (title safe SMPTE 90 %) | `frame().safe` |
+| Dấu góc ● DAVID │ chủ đề (ô nền sẫm đặc `COLORS.surface`) | góc trên trái, top 228 | góc trên trái, top 54 (sát mép vùng an toàn) | `corner-mark.jsx`, `frame().brand` |
+| Thanh thời gian (đã chạy · thanh · còn m:ss) | y 1386, cao 30 — chỉ video dọc dài | y 996, cao 30 (sát đáy, 92–95 % chiều cao) | `timeline-bar.jsx`, `frame().tl` |
+| Phụ đề | luôn chạy, đáy ngay trên thanh thời gian (y 1374) | như dọc (y 982) | `caption-styles.js`, `frame().captionBottom` |
+| Màn chốt (`callToAction`) | câu nguyên văn tối đa 55 ký tự, tick + "ting" | như dọc, ô video 50 % bề ngang, ẩn dấu góc | `call-to-action.js`, `action.jsx` / `show.jsx` |
 | Thẻ cuối | chỉ video dọc dài: nhận diện / dẫn về bản đầy đủ | nhận diện (chủ đề + DAVID) | `end-screen-body.jsx` |
 | Màn kết YouTube (video dài) | — | 15–20 s, khung chừa 2 video + nút đăng ký | `youtube-end-screen.jsx` |
 
@@ -78,10 +78,10 @@ Luật kèm theo:
 - **Video dọc ngắn** (Reels/TikTok/Shorts — dọc tối đa 90 s, mọi highlight khung dọc, podcast dọc trích ngắn): **không có thanh thời gian, không có thẻ
   cuối**; màn chốt hiện câu nguyên văn ngay trên khung hình (không thu nhỏ video), video kết thúc ở chữ cuối để tự lặp lại. Lý do: nền tảng đã
   có thanh riêng, "còn 0:20" và màn "hết rồi" khiến người xem lướt đi, thẻ cuối làm ngắt vòng lặp. Phần dẫn về bản đầy đủ / mời bình luận
-  đặt ở caption và bình luận ghim. Công cụ tự nhận biết (`nganDoc()` trong `brand-identity.js`, `NGAN_DOC` trong `progress-bar.js`).
-- Chỉ định thủ công: thanh thời gian `project.thanh` / thẻ cuối `project.theCuoi` (mẫu 1 video, podcast) · `export const THANH` /
-  `THE_CUOI` (cut-list.js mẫu ghép).
-- Highlight có thanh của cả tập gốc (`HL.bar`) thì thanh đó thay thế thanh thường, cùng vị trí.
+  đặt ở caption và bình luận ghim. Công cụ tự nhận biết (`isShortVertical()` trong `brand-identity.js`, `SHORT_VERTICAL` trong `progress-bar.js`).
+- Chỉ định thủ công: thanh thời gian `project.timelineBar` / thẻ cuối `project.endCard` (mẫu 1 video, podcast) · `export const TIMELINE_BAR` /
+  `END_CARD` (cut-list.js mẫu ghép).
+- Highlight có thanh của cả tập gốc (`HIGHLIGHTS.bar`) thì thanh đó thay thế thanh thường, cùng vị trí.
 
 ## 2. Phần tự do (motion graphics)
 
@@ -104,4 +104,4 @@ sẫm), căn đáy theo đáy dải phụ đề (lúc này phụ đề nhường
 
 - **Mẫu ghép khung ngang:** vùng an toàn, dấu góc, thanh thời gian, phụ đề, màn chốt (ô video 50 % bề ngang), `pow` (`x`) và thẻ `title`
   `over` đã kiểm ở highlight ngang `episode-marketing-pain-points-and-needs`. Thẻ địa điểm, thẻ tên, thẻ cuối vẫn đặt số theo khung dọc, chưa kiểm;
-  khi làm vlog ngang đầu tiên thì chụp kiểm kỹ và sửa các thành phần đó theo `khung()`.
+  khi làm vlog ngang đầu tiên thì chụp kiểm kỹ và sửa các thành phần đó theo `frame()`.

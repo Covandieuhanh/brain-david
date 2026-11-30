@@ -37,11 +37,11 @@ Hình mẫu đã học và nhật ký: `knowledge-base/role-models/1-personal-im
    diễn giả John Sanei, Jacob Brown, Tony Robbins, Trần Hồng Hải; tránh mẫu rối mắt (hạt lấp lánh, hình khối dồn dập).
 3. **Nhân vật làm trung tâm, cảnh toàn, cảnh ấn tượng nhất:** David ở giữa khung hoặc là điểm nhìn chính; ưu tiên cảnh rộng thấy sân khấu,
    phòng đào tạo có học viên, phòng thu, ký kết, chia sẻ. Một **cảnh nhấn** (cảnh sân khấu lớn nhất) đặt đúng câu cao trào của lời
-   bài hát: lóe trắng ấm, tia sáng tỏa từ giữa, quay chậm 0,6 lần, đẩy máy vào (cột `nhan` trong bảng `CANH`).
-4. **Chuyển cảnh mềm, mỗi lần một kiểu khác** (bảng `CANH`, cột kiểu chuyển; mỗi lần dài 12 khung hình, nửa trước nửa sau điểm cắt):
-   `sang` tan qua vệt sáng ấm · `zoom` phóng xuyên có nhòe · `luot` / `luotNguoc` lướt ngang có nhòe · `loc` quét chéo mép mềm có
-   đường sáng · `mo` mở nét dần · `vong` mở tròn từ giữa có vòng sáng · `quay` xoay phóng nhẹ · `trang` lóe trắng ấm (chỉ cho cảnh nhấn)
-   · `cat` cắt thẳng có chớp nhẹ. Claude không dùng hai kiểu giống nhau liền nhau.
+   bài hát: lóe trắng ấm, tia sáng tỏa từ giữa, quay chậm 0,6 lần, đẩy máy vào (cột `emphasized` trong bảng `SHOTS`).
+4. **Chuyển cảnh mềm, mỗi lần một kiểu khác** (bảng `SHOTS`, cột kiểu chuyển; mỗi lần dài 12 khung hình, nửa trước nửa sau điểm cắt):
+   `bright` tan qua vệt sáng ấm · `zoom` phóng xuyên có nhòe · `slide` / `slideReverse` lướt ngang có nhòe · `diagonal-wipe` quét chéo mép mềm có
+   đường sáng · `blur` mở nét dần · `ring` mở tròn từ giữa có vòng sáng · `rotate` xoay phóng nhẹ · `white-flash` lóe trắng ấm (chỉ cho cảnh nhấn)
+   · `cut` cắt thẳng có chớp nhẹ. Claude không dùng hai kiểu giống nhau liền nhau.
 5. **Nhạc trích trọn câu, có đuôi:** đoạn bắt đầu ở chữ đầu câu (nằm đúng phách), tên DAVID TRẦN hiện ở chữ then chốt của câu hát, sau chữ cuối câu
    nhạc nhỏ dần khoảng 2 giây; tên mờ dần cùng lúc đó.
 6. **Chốt tên kiểu diễn giả:** nền đen ấm, chữ HEAD giãn rộng rồi khép dần, hai vạch cam mảnh mở từ giữa, một vệt sáng quét qua chữ.
@@ -52,8 +52,8 @@ Hình mẫu đã học và nhật ký: `knowledge-base/role-models/1-personal-im
    danh sách cũ để chỉ tải mục mới. Xem nhanh bằng ảnh lưới nhảy thẳng tới mốc thời gian (`ffmpeg -ss <giây> -i <file> -frames:v 1`;
    không dùng bộ lọc `fps` trên video dài). Bỏ video quá mờ (album 15: 400×400), video có chữ in trong hình.
 2. **Chọn khoảng 8–10 cảnh đẹp nhất** theo nguyên lý 3, ghi vào `scene-list.txt`. Thay cảnh về sau: đổi dòng (giữ tên đoạn), cắt
-   lại, xuất lại; không sửa code. Logo của tổ chức khác: `bo-logo` hoặc chọn khoảnh khắc khác, soát từng khung. Quán đông người phía sau:
-   `phai`. Video quay dọc: `horizontal-from-vertical:R` (R = mép trên của khung ngang theo tỉ lệ chiều cao); chụp thử rồi chỉnh R để đầu nằm ở
+   lại, xuất lại; không sửa code. Logo của tổ chức khác: `remove-logo` hoặc chọn khoảnh khắc khác, soát từng khung. Quán đông người phía sau:
+   `right-part`. Video quay dọc: `horizontal-from-vertical:R` (R = mép trên của khung ngang theo tỉ lệ chiều cao); chụp thử rồi chỉnh R để đầu nằm ở
    khoảng một phần ba trên của khung.
 3. **Nhạc có lời, giấy phép rõ:** dùng `cut-highlights/assets/music/intro-with-vocals-1.mp3` (README kho nhạc có đoạn dùng, nhịp, câu
    ghi nguồn). Cần bài mới thì:
@@ -68,10 +68,10 @@ Hình mẫu đã học và nhật ký: `knowledge-base/role-models/1-personal-im
 4. **Cắt đoạn:** `bash assets/intro-template/scene-cut.sh <thư mục source của video gốc> <scene-list.txt> <dự án>/public/scenes` (màu điện ảnh chung nằm
    trong script).
 5. **Dự án dựng:** chép `assets/intro-template/` vào `~/Movies/videos/intro-david-tran/<ngày>-<tên>/3-du-an/`, `npm ci`, chép `sound-effects/sting.wav` vào
-   `public/`. Đổi bài hay số cảnh thì sửa `TONG`, `TEN`, bảng `CANH` trong `src/Intro.jsx`.
+   `public/`. Đổi bài hay số cảnh thì sửa `TOTAL_FRAMES`, `NAME_BEAT`, bảng `SHOTS` trong `src/intro.jsx`.
 6. **Chụp thử ngay giữa từng lần chuyển** (khung = phách cắt × 11,493 − 1) rồi tự soát: `npx remotion still src/index.jsx IntroNgang
    <ra.jpg> --frame=<n> --scale=0.33`.
-7. **Xuất và cân âm:** `npx remotion render src/index.jsx IntroNgang <thô.mp4> --codec=h264 --crf=16`, rồi
+7. **Xuất và cân âm:** `npx remotion render src/index.jsx IntroHorizontal <thô.mp4> --codec=h264 --crf=16`, rồi
    `ffmpeg -i <thô.mp4> -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 256k -movflags +faststart <final>.mp4`.
    Đo âm lượng 3 giây cuối: phải giảm đều (bản 7: −11 xuống dưới −29 dB trong 2 giây).
 8. **Giao:** chép vào `<tập>/ready-to-post/long-version/` (kèm `music-credits.txt`), `zsh scripts/ready-to-post.sh send <tên tập>`, gửi file cho

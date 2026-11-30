@@ -1,143 +1,143 @@
 {
- "_": "THAM SỐ CHUNG cả 4 loại video — học từ 80 video Việt + kênh quốc tế (xem ../guidelines.md). Mỗi file loại (talking-video, vlog-montage, podcast, highlight) GHI ĐÈ khoá trùng tên. Script đọc qua modules/brand_profile.py; khung dựng đọc motion/src/profile.json (chép lúc tạo dự án). Đổi giá trị → ghi lý do + hình mẫu vào file .md cùng tên.",
- "_bo_cuc": "Bố cục KHÔNG có con số bắt buộc (David chốt 2026-11-07): độ dài cảnh, tỷ lệ mặt / đồ hoạ, số cảnh, số chữ nhãn do Claude tự cân theo nội dung từng video — xem ../layout-design/README.md. Con số còn lại ở đây là thẩm mỹ (nhịp hiện / ẩn, cỡ phụ đề) và kỹ thuật (âm lượng, nền tảng).",
- "hai_trang_thai": false,
- "phu_de": {
-  "ngan_max_s": 90,
-  "ngan_co": 58,
-  "ngan_max_chu": 10,
-  "ngan_max_ky_tu": 52,
-  "dai_co": 42
- },
- "canh_minh_hoa": {
-  "giu_sau_s": 1.2,
-  "giu_moi_chu_s": 0.3,
-  "hien_vao_s": 0.5,
-  "mo_ra_s": 0.3
- },
- "youtube": {
-  "video_dai_s": 180,
-  "man_ket_s": 20,
-  "teaser_khi_dai_hon_s": 600,
-  "teaser_s": [
-   15,
-   25
-  ]
- },
- "thumbnail": {
-  "max_chu": 5,
-  "max_tang": 2
- },
- "nhac": {
-  "_": "Nhạc nền theo TUYẾN NỘI DUNG (David chốt 2026-11-05) — project.tuyen / plan.json tuyen BẮT BUỘC, không ghi thì export-final.py dừng",
-  "tuyen": {
-   "vui": {
-    "bai": [
-     "lively-1",
-     "lively-2",
-     "lively-3",
-     "lively-4",
-     "lively-5"
-    ],
-    "khi": "vui, nhận quà / thành quả, năng lượng cao, sự kiện sôi động"
-   },
-   "du_lich": {
-    "bai": [
-     "travel-1",
-     "travel-2"
-    ],
-    "khi": "vlog du lịch, tham quan, đi chơi cùng bạn bè / đoàn (travel-1 mở nhẹ ~18 s rồi lên; travel-2 đều nhịp ngay từ đầu)"
-   },
-   "kham_pha": {
-    "bai": [
-     "explore-1",
-     "explore-2"
-    ],
-    "khi": "phiêu lưu, leo núi, hành trình có cao trào (explore-1 điện ảnh; explore-2 kiểu phim tài liệu tươi)"
-   },
-   "ngam_canh": {
-    "bai": [
-     "sightseeing-1"
-    ],
-    "khi": "ngắm cảnh chậm, thư thái, du lịch một mình (piano)"
-   },
-   "tam_su": {
-    "bai": [
-     "calm-1",
-     "heartfelt-1",
-     "heartfelt-2",
-     "heartfelt-3",
-     "heartfelt-4"
-    ],
-    "khi": "tâm sự, chia sẻ quan điểm, mục tiêu, sứ mệnh, tầm nhìn, truyền cảm hứng, biết ơn"
-   },
-   "mat_mat": {
-    "bai": [
-     "calm-2",
-     "calm-3",
-     "calm-4"
-    ],
-    "khi": "mất mát, chia ly, kỷ niệm buồn, hoài niệm"
-   },
-   "y_nghia": {
-    "bai": [
-     "intro-calm",
-     "meditation-1"
-    ],
-    "khi": "hành hương, tâm linh, từ thiện, hành trình ý nghĩa (lực tăng dần)"
-   },
-   "kien_thuc": {
-    "bai": [
-     "lofi-chill-1",
-     "focus-1",
-     "focus-2",
-     "focus-3",
-     "focus-4"
-    ],
-    "khi": "kiến thức, hướng dẫn, giải thích, mẹo, phân tích thị trường (trung tính, tập trung; lo-fi không lời). Claude vẫn được chọn bài khác trong cả kho theo nội dung (chỉ định thủ công: music)."
-   }
+  "_": "THAM SỐ CHUNG cả 4 loại video — học từ 80 video Việt + kênh quốc tế (xem ../guidelines.md). Mỗi file loại (talking-video, vlog-montage, podcast, highlight) GHI ĐÈ khoá trùng tên. Script đọc qua modules/brand_profile.py; khung dựng đọc motion/src/profile.json (chép lúc tạo dự án). Đổi giá trị → ghi lý do + hình mẫu vào file .md cùng tên.",
+  "_layout": "Bố cục KHÔNG có con số bắt buộc (David chốt 2026-11-07): độ dài cảnh, tỷ lệ mặt / đồ hoạ, số cảnh, số chữ nhãn do Claude tự cân theo nội dung từng video — xem ../layout-design/README.md. Con số còn lại ở đây là thẩm mỹ (nhịp hiện / ẩn, cỡ phụ đề) và kỹ thuật (âm lượng, nền tảng).",
+  "two_states": false,
+  "captions": {
+    "short_max_seconds": 90,
+    "short_font_size": 58,
+    "short_max_words": 10,
+    "short_max_characters": 52,
+    "long_font_size": 42
   },
-  "khoang_trong_duoi_giong_LU": 14,
-  "nen_nguong_duoi_giong_dB": 14,
-  "nen_ty_le": 3,
-  "nen_nha_ms": 400,
-  "khi_noi_duoi_giong_LU_dat": [
-   22,
-   24
-  ],
-  "do_to_cuoi_LUFS": -14,
-  "sai_so_LU": 0.5,
-  "dinh_dB": -1.5,
-  "_chuan_am": "CHUẨN CHUNG MỌI ĐẦU RA, David chốt 2026-11-06 theo 3 clip Đi trainer: nhạc thấp hơn giọng khoảng 23 dB lúc nói, cả bài −14 LUFS. Giọng nhỏ thì kéo lên, nhạc to thì hạ xuống theo mức này.",
-  "muc": {
-   "_": "Hệ số cân từng bài về ~−15 LUFS — MỘT NGUỒN cho mọi script (export-final.py, apply-highlights.py). Thêm bài: đo ebur128 I rồi gain = 10^((−15 − I)/20)",
-   "lively-1": 0.55,
-   "lively-2": 0.5,
-   "calm-1": 1.0,
-   "calm-2": 1.6,
-   "intro-lively": 0.51,
-   "intro-calm": 1.12,
-   "travel-1": 0.55,
-   "travel-2": 0.51,
-   "explore-1": 0.68,
-   "explore-2": 0.72,
-   "sightseeing-1": 1.1,
-   "lofi-chill-1": 1.3,
-   "heartfelt-1": 0.78,
-   "heartfelt-2": 1.4,
-   "heartfelt-3": 4.52,
-   "heartfelt-4": 1.64,
-   "focus-1": 0.65,
-   "focus-2": 1.23,
-   "focus-3": 1.88,
-   "focus-4": 1.08,
-   "calm-3": 6.46,
-   "calm-4": 1.48,
-   "meditation-1": 2.6,
-   "lively-3": 1.82,
-   "lively-4": 1.36,
-   "lively-5": 1.1
+  "illustration_scene": {
+    "hold_after_seconds": 1.2,
+    "hold_per_word_seconds": 0.3,
+    "enter_seconds": 0.5,
+    "exit_seconds": 0.3
   },
-  "intro_tang_dB": 10
- }
+  "youtube": {
+    "long_video_seconds": 180,
+    "end_screen_seconds": 20,
+    "teaser_when_longer_than_seconds": 600,
+    "teaser_seconds": [
+      15,
+      25
+    ]
+  },
+  "thumbnail": {
+    "max_words": 5,
+    "max_lines": 2
+  },
+  "music": {
+    "_": "Nhạc nền theo TUYẾN NỘI DUNG (David chốt 2026-11-05) — project.tuyen / plan.json tuyen BẮT BUỘC, không ghi thì export-final.py dừng",
+    "route": {
+      "joyful": {
+        "tracks": [
+          "lively-1",
+          "lively-2",
+          "lively-3",
+          "lively-4",
+          "lively-5"
+        ],
+        "when": "vui, nhận quà / thành quả, năng lượng cao, sự kiện sôi động"
+      },
+      "travel": {
+        "tracks": [
+          "travel-1",
+          "travel-2"
+        ],
+        "when": "vlog du lịch, tham quan, đi chơi cùng bạn bè / đoàn (travel-1 mở nhẹ ~18 s rồi lên; travel-2 đều nhịp ngay từ đầu)"
+      },
+      "exploration": {
+        "tracks": [
+          "explore-1",
+          "explore-2"
+        ],
+        "when": "phiêu lưu, leo núi, hành trình có cao trào (explore-1 điện ảnh; explore-2 kiểu phim tài liệu tươi)"
+      },
+      "sightseeing": {
+        "tracks": [
+          "sightseeing-1"
+        ],
+        "when": "ngắm cảnh chậm, thư thái, du lịch một mình (piano)"
+      },
+      "heartfelt": {
+        "tracks": [
+          "calm-1",
+          "heartfelt-1",
+          "heartfelt-2",
+          "heartfelt-3",
+          "heartfelt-4"
+        ],
+        "when": "tâm sự, chia sẻ quan điểm, mục tiêu, sứ mệnh, tầm nhìn, truyền cảm hứng, biết ơn"
+      },
+      "loss": {
+        "tracks": [
+          "calm-2",
+          "calm-3",
+          "calm-4"
+        ],
+        "when": "mất mát, chia ly, kỷ niệm buồn, hoài niệm"
+      },
+      "meaningful": {
+        "tracks": [
+          "intro-calm",
+          "meditation-1"
+        ],
+        "when": "hành hương, tâm linh, từ thiện, hành trình ý nghĩa (lực tăng dần)"
+      },
+      "knowledge": {
+        "tracks": [
+          "lofi-chill-1",
+          "focus-1",
+          "focus-2",
+          "focus-3",
+          "focus-4"
+        ],
+        "when": "kiến thức, hướng dẫn, giải thích, mẹo, phân tích thị trường (trung tính, tập trung; lo-fi không lời). Claude vẫn được chọn bài khác trong cả kho theo nội dung (chỉ định thủ công: music)."
+      }
+    },
+    "ducking_gap_LU": 14,
+    "ducking_threshold_dB": 14,
+    "ducking_ratio": 3,
+    "ducking_release_ms": 400,
+    "speech_ducking_target_LU": [
+      22,
+      24
+    ],
+    "final_loudness_LUFS": -14,
+    "tolerance_LU": 0.5,
+    "true_peak_dB": -1.5,
+    "_loudness_standard": "CHUẨN CHUNG MỌI ĐẦU RA, David chốt 2026-11-06 theo 3 clip Đi trainer: nhạc thấp hơn giọng khoảng 23 dB lúc nói, cả bài −14 LUFS. Giọng nhỏ thì kéo lên, nhạc to thì hạ xuống theo mức này.",
+    "level": {
+      "_": "Hệ số cân từng bài về ~−15 LUFS — MỘT NGUỒN cho mọi script (export-final.py, apply-highlights.py). Thêm bài: đo ebur128 I rồi gain = 10^((−15 − I)/20)",
+      "lively-1": 0.55,
+      "lively-2": 0.5,
+      "calm-1": 1.0,
+      "calm-2": 1.6,
+      "intro-lively": 0.51,
+      "intro-calm": 1.12,
+      "travel-1": 0.55,
+      "travel-2": 0.51,
+      "explore-1": 0.68,
+      "explore-2": 0.72,
+      "sightseeing-1": 1.1,
+      "lofi-chill-1": 1.3,
+      "heartfelt-1": 0.78,
+      "heartfelt-2": 1.4,
+      "heartfelt-3": 4.52,
+      "heartfelt-4": 1.64,
+      "focus-1": 0.65,
+      "focus-2": 1.23,
+      "focus-3": 1.88,
+      "focus-4": 1.08,
+      "calm-3": 6.46,
+      "calm-4": 1.48,
+      "meditation-1": 2.6,
+      "lively-3": 1.82,
+      "lively-4": 1.36,
+      "lively-5": 1.1
+    },
+    "intro_boost_dB": 10
+  }
 }

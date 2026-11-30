@@ -1,91 +1,91 @@
 {
- "la": "MONTAGE",
- "ten": "Dựng ghép nhiều đoạn — chỉ để dựng lại dự án cũ đã tạo bằng khuôn ghép",
- "quy_trinh": "skills/video-production/edit-video-by-style/references/multi-segment-video.md",
+ "code": "MONTAGE",
+ "name": "Dựng ghép nhiều đoạn — chỉ để dựng lại dự án cũ đã tạo bằng khuôn ghép",
+ "process": "skills/video-production/edit-video-by-style/references/multi-segment-video.md",
  "skill": "skills/video-production/edit-video-by-style",
- "nhac": "Dự án mới không mở phiếu này: mọi video đi qua khuôn dựng duy nhất (create-video.sh, phiếu quy trình dựng video tự quay (mã B6)); nhiều đoạn ghép là danh sách đoạn .tsv. Phiếu này chỉ dùng khi David nói \"sửa\" một dự án cũ có motion/src/cut-list.js. Chỉ dùng export-show.mjs của dự án cũ để xuất bản cuối.",
- "dau_ra": [
+ "reminder": "Dự án mới không mở phiếu này: mọi video đi qua khuôn dựng duy nhất (create-video.sh, phiếu quy trình dựng video tự quay (mã B6)); nhiều đoạn ghép là danh sách đoạn .tsv. Phiếu này chỉ dùng khi David nói \"sửa\" một dự án cũ có motion/src/cut-list.js. Chỉ dùng export-show.mjs của dự án cũ để xuất bản cuối.",
+ "outputs": [
   "final-video.mp4"
  ],
- "buoc": [
+ "steps": [
   {
    "id": "cut-list",
-   "ten": "Danh sách cắt (đoạn, mốc, lời) viết từ phương án đã chọn",
-   "doc": [
+   "name": "Danh sách cắt (đoạn, mốc, lời) viết từ phương án đã chọn",
+   "read": [
     "{SKILL}/archive/README.md",
     "{SKILL}/references/multi-segment-video.md",
     "{REPO}/skills/video-production/modules/11-montage/README.md"
    ],
-   "bang_chung": [
+   "evidence": [
     "motion/src/cut-list.js"
    ]
   },
   {
    "id": "framing",
-   "ten": "Nâng khung từng đoạn (khung dọc) hoặc khung ngang theo skill",
-   "lenh": "python3 -I {SKILL}/scripts/lift-frame.py {P}",
-   "bang_chung": [
+   "name": "Nâng khung từng đoạn (khung dọc) hoặc khung ngang theo skill",
+   "command": "python3 -I {SKILL}/scripts/lift-frame.py {PROJECT}",
+   "evidence": [
     "checks/faces/lift.md"
    ],
-   "bo_duoc": "khung ngang (cut-highlights mục Highlight ngang: không nâng khung)",
-   "mat": "xem khung từng đoạn: chủ thể đúng, mặt không bị cắt"
+   "skippable_when": "khung ngang (cut-highlights mục Highlight ngang: không nâng khung)",
+   "visual_review": "xem khung từng đoạn: chủ thể đúng, mặt không bị cắt"
   },
   {
    "id": "diagnosis",
-   "ten": "Chẩn đoán lời và hình",
-   "lenh": "python3 -I {SKILL}/scripts/diagnosis.py {P}",
-   "bang_chung": [
+   "name": "Chẩn đoán lời và hình",
+   "command": "python3 -I {SKILL}/scripts/diagnosis.py {PROJECT}",
+   "evidence": [
     "checks/diagnosis.md"
    ],
-   "doc": [
+   "read": [
     "{REPO}/skills/video-production/layout-design/selection-guide.md"
    ]
   },
   {
    "id": "scene-plan",
-   "ten": "Kế hoạch cảnh (Cần · Vì · Làm), màn chốt nguyên văn",
-   "bang_chung": [
+   "name": "Kế hoạch cảnh (Cần · Vì · Làm), màn chốt nguyên văn",
+   "evidence": [
     "scene-plan.md"
    ],
-   "kiem": [
-    "node {SKILL}/scripts/review-scenes.mjs {P} --official",
-    "test ! -f {P}/motion/src/scenes.js || python3 -I {SKILL}/scripts/check-effects-have-models.py {P}/motion/src/scenes.js"
+   "checks": [
+    "node {SKILL}/scripts/review-scenes.mjs {PROJECT} --official",
+    "test ! -f {PROJECT}/motion/src/scenes.js || python3 -I {SKILL}/scripts/check-effects-have-models.py {PROJECT}/motion/src/scenes.js"
    ]
   },
   {
    "id": "trial-preview",
-   "ten": "Chụp thử đủ lớp",
-   "lenh": "cd {P}/motion && node stills.mjs <giây> <giây> …",
-   "bang_chung": [
+   "name": "Chụp thử đủ lớp",
+   "command": "cd {PROJECT}/motion && node stills.mjs <giây> <giây> …",
+   "evidence": [
     "checks/stills/*.jpg"
    ],
-   "mat": "xem ảnh tĩnh: phụ đề, thẻ tiêu đề nguyên văn, mặt, vùng an toàn"
+   "visual_review": "xem ảnh tĩnh: phụ đề, thẻ tiêu đề nguyên văn, mặt, vùng an toàn"
   },
   {
    "id": "render",
-   "ten": "Xuất bản cuối bằng export-show.mjs",
-   "lenh": "cd {P}/motion && node export-show.mjs",
-   "bang_chung": [
+   "name": "Xuất bản cuối bằng export-show.mjs",
+   "command": "cd {PROJECT}/motion && node export-show.mjs",
+   "evidence": [
     "final-video.mp4",
     "checks/export-stamp.json"
    ],
-   "kiem": [
-    "python3 -I {SKILL}/scripts/check-final.py {P} --stamp-only"
+   "checks": [
+    "python3 -I {SKILL}/scripts/check-final.py {PROJECT} --stamp-only"
    ]
   },
   {
    "id": "final-check",
-   "ten": "Soát trên chính file MP4 cuối",
-   "lenh": "python3 -I {SKILL}/scripts/check-final.py {P}",
-   "bang_chung": [
+   "name": "Soát trên chính file MP4 cuối",
+   "command": "python3 -I {SKILL}/scripts/check-final.py {PROJECT}",
+   "evidence": [
     "checks/final/final.json",
     "checks/final/contact-sheet.jpg"
    ],
-   "kiem": [
-    "python3 -I {SKILL}/scripts/check-final.py {P}"
+   "checks": [
+    "python3 -I {SKILL}/scripts/check-final.py {PROJECT}"
    ],
-   "kiem_lai": true,
-   "mat": "mở checks/final/contact-sheet.jpg: chỗ nối, phụ đề, màn chốt; nghe chỗ nối"
+   "recheck": true,
+   "visual_review": "mở checks/final/contact-sheet.jpg: chỗ nối, phụ đề, màn chốt; nghe chỗ nối"
   }
  ]
 }

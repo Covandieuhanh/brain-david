@@ -3,13 +3,13 @@
 // type: hook (thẻ tít 0–2,5 s, CHỈ khi David yêu cầu — khối 06) · lower · kinetic · card · montage · recap · converge · master (xem references/scene-design.md)
 import project from './projects.js';
 
-export const FPS = project.fpsNum / project.fpsDen;
-export const W = project.width;
-export const H = project.height;
-export const fr = (sec) => Math.round(sec * FPS);
+export const FPS = project.fpsNumerator / project.fpsDenominator;
+export const WIDTH = project.width;
+export const HEIGHT = project.height;
+export const secondsToFrames = (seconds) => Math.round(seconds * FPS);
 
 export const SCENES = [
-  // {id: 's01-gioi-thieu', type: 'lower', start: 0.3, end: 5.6, props: {name: 'TÊN', role: 'Chủ đề video'}},
+  // {id: 's01-introduction', type: 'lower', start: 0.3, end: 5.6, props: {name: 'TÊN', role: 'Chủ đề video'}},
 ];
 
 // Chỉ dùng cho PODCAST (project.podcast — skill edit-podcast): sân khấu nền chạy suốt video (components/stage.jsx).
@@ -23,9 +23,9 @@ export const TOPICS = [];
 // CHƯƠNG YOUTUBE (David duyệt 2026-11-04): [{at: giây, text: 'Tên chương — trích lời'}] cho video dài; trống → chapters.py lấy TOPICS
 export const CHAPTERS = [];
 // Bảng ghi chú chạy (video dày thông tin — layout-design/selection-guide.md): tên phần + ý chính nguyên văn cộng dồn theo lời
-// export const GHI_CHU = [{phan: 'Tự ra quyết định', at: 0, y: [{text: 'một tuần đào tạo từ A đến Z', at: 12.4}]}];
-export const GHI_CHU = [];
-export const GHI_CHU_O = null;   // {x, y, w, h} 0–1 khi không có khung chủ thể và muốn ép chỗ
+// export const NOTES = [{section: 'Tự ra quyết định', at: 0, points: [{text: 'một tuần đào tạo từ A đến Z', at: 12.4}]}];
+export const NOTES = [];
+export const NOTES_BOX = null;   // {x, y, width, height} 0–1 khi không có khung chủ thể và muốn ép chỗ
 
 // Chỉ dùng khi xuất ngang từ gốc dọc (output.js layout 'pillar'): chữ hai bên khung, chạy suốt video.
 // keywords: từ khoá của ý đang nói (đổi theo từng đoạn, ≤ 3 từ); points: danh sách ý, tích dần theo lời (≤ 9 mục, ≤ 4 từ/mục)

@@ -64,7 +64,7 @@ Mỗi video: Claude bỏ quảng cáo, đọc mô tả và chương, phát 6× b
   hình chỉ khi có **con số / so sánh / danh sách** (10.800 · 1 triệu đô · 108…), tối đa khoảng 1 cảnh / 1–2 phút. Podcast ngắn / bản dọc giữ kiểu hiện tại.
 - **HN-2 · Phụ đề podcast ngang YouTube:** không in lên hình; xuất `captions.srt` (đã sửa chính tả) để tải lên YouTube làm CC. Bản
   dọc / highlight vẫn in phụ đề (người xem lướt không bật tiếng).
-- **HN-3 · Nhạc podcast:** chỉ intro (mở 3–5 s) + outro + lướt nhẹ ở chỗ chuyển chương; tắt hẳn dưới lời (hồ sơ `nhac` thêm mức "tắt khi nói" cho podcast).
+- **HN-3 · Nhạc podcast:** chỉ intro (mở 3–5 s) + outro + lướt nhẹ ở chỗ chuyển chương; tắt hẳn dưới lời (hồ sơ `music` thêm mức "tắt khi nói" cho podcast).
 - **HN-4 · Mở đầu:** bỏ hook chữ to; 0–3 s = thẻ tên tập + số tập trên nhạc intro, rồi vào lời David tự nhiên.
 - **HN-5 · Đáy màn hình:** thêm số tập + ngày phát hành vào dải đáy (tên tập · TẬP n · ngày · DAVID) cạnh thanh tiến độ sẵn có.
 - **HN-6 · Màn chốt podcast:** kind `share` mặc định cho tuyến tâm sự ("Nếu thấy hữu ích, gửi cho một người thân nhé") thay vì câu hỏi bình luận.

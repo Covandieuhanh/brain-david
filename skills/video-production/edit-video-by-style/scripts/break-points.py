@@ -7,24 +7,24 @@ Vì sao: mốc từng từ của whisper lệch 0,5–2 s (tập marketing 19/11
 dễ cụt chữ. Cắt ở chỗ ngắt tiếng, rồi chép lời lại đoạn đã ghép để nghe chữ đầu / cuối từng mối (khối 13)."""
 import array, math, subprocess, sys, shutil
 
-ff = shutil.which('ffmpeg') or '/opt/homebrew/bin/ffmpeg'
-src = sys.argv[1]
-for w in sys.argv[2:]:
-    c = float(w); a = max(0, c - 2); b = c + 2
-    raw = subprocess.run([ff, '-v', 'error', '-ss', f'{a:.2f}', '-t', f'{b - a:.2f}', '-i', src, '-vn', '-ac', '1', '-ar', '16000',
+ffmpeg_path = shutil.which('ffmpeg') or '/opt/homebrew/bin/ffmpeg'
+source_path = sys.argv[1]
+for argument in sys.argv[2:]:
+    cut_time = float(argument); window_start = max(0, cut_time - 2); window_end = cut_time + 2
+    raw = subprocess.run([ffmpeg_path, '-v', 'error', '-ss', f'{window_start:.2f}', '-t', f'{window_end - window_start:.2f}', '-i', source_path, '-vn', '-ac', '1', '-ar', '16000',
                           '-af', 'highpass=f=150,lowpass=f=3900', '-f', 's16le', '-'], capture_output=True).stdout
-    x = array.array('h', raw); n = 320   # 20 ms
-    db = [20 * math.log10((math.sqrt(sum(v * v for v in x[i:i + n]) / n) + 1) / 32768) for i in range(0, len(x) - n, n)]
-    if not db: print(f'{c}: không đọc được tiếng'); continue
-    nen = sorted(db)[len(db) // 5]; lo = nen + 4          # nhỏ = trong 4 dB trên nền ồn
-    runs, s0 = [], None
-    for i, d in enumerate(db + [0]):
-        if d <= lo and s0 is None: s0 = i
-        if (d > lo or i == len(db)) and s0 is not None:
-            if (i - s0) * 0.02 >= 0.15: runs.append((a + s0 * 0.02, a + i * 0.02))
-            s0 = None
-    truoc = max((r for r in runs if (r[0] + r[1]) / 2 <= c), key=lambda r: r[1], default=None)
-    sau = min((r for r in runs if (r[0] + r[1]) / 2 > c), key=lambda r: r[0], default=None)
-    bar = ''.join('#' if d > lo + 8 else '+' if d > lo else '.' for d in db[::2][:80])
-    f = lambda r: f'{(r[0] + r[1]) / 2:.2f} (lặng {r[1] - r[0]:.2f} s)' if r else 'không có'
-    print(f'{c:.2f}: cắt trước → {f(truoc)} · cắt sau → {f(sau)}\n   {a:.1f} |{bar}| {b:.1f}')
+    samples = array.array('h', raw); window_size = 320   # 20 ms
+    levels_decibel = [20 * math.log10((math.sqrt(sum(value * value for value in samples[i:i + window_size]) / window_size) + 1) / 32768) for i in range(0, len(samples) - window_size, window_size)]
+    if not levels_decibel: print(f'{cut_time}: không đọc được tiếng'); continue
+    noise_floor = sorted(levels_decibel)[len(levels_decibel) // 5]; quiet_threshold = noise_floor + 4          # nhỏ = trong 4 dB trên nền ồn
+    runs, run_start = [], None
+    for i, level in enumerate(levels_decibel + [0]):
+        if level <= quiet_threshold and run_start is None: run_start = i
+        if (level > quiet_threshold or i == len(levels_decibel)) and run_start is not None:
+            if (i - run_start) * 0.02 >= 0.15: runs.append((window_start + run_start * 0.02, window_start + i * 0.02))
+            run_start = None
+    before = max((run for run in runs if (run[0] + run[1]) / 2 <= cut_time), key=lambda run: run[1], default=None)
+    after = min((run for run in runs if (run[0] + run[1]) / 2 > cut_time), key=lambda run: run[0], default=None)
+    bar = ''.join('#' if level > quiet_threshold + 8 else '+' if level > quiet_threshold else '.' for level in levels_decibel[::2][:80])
+    describe = lambda run: f'{(run[0] + run[1]) / 2:.2f} (lặng {run[1] - run[0]:.2f} s)' if run else 'không có'
+    print(f'{cut_time:.2f}: cắt trước → {describe(before)} · cắt sau → {describe(after)}\n   {window_start:.1f} |{bar}| {window_end:.1f}')

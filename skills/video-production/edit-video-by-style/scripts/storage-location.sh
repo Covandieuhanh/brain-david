@@ -10,70 +10,70 @@
 #   ~/Movies/videos/vlog/<tên>/                                          vlog ghép nhiều video gốc (tên ngắn bắt đầu bằng vlog-)
 # Trên Drive: cùng đường dẫn, bắt đầu từ thư mục videos/ của "Drive của tôi".
 # Mã video gốc: tên máy quay chữ thường kèm ngày quay (dji-0056-2511). Không đọc được tên máy quay thì dùng tên tệp gốc viết gọn;
-# đặt MA_GOC=<mã> để chỉ định tay. Video ghép từ nhiều video gốc: thư mục theo tên sản phẩm, danh sách video gốc ghi ở sources.md.
-# Dùng: source storage-location.sh; P=$(noi_luu <tên-ngắn> [video gốc])
+# đặt SOURCE_VIDEO_ID=<mã> để chỉ định tay. Video ghép từ nhiều video gốc: thư mục theo tên sản phẩm, danh sách video gốc ghi ở sources.md.
+# Dùng: source storage-location.sh; PROJECT_DIR=$(storage_path <tên-ngắn> [video gốc])
 #   tên "highlight-<tên>-<id>" = clip của tập <tên>; "vlog-<tên>" = vlog; tên khác = bản dài của tập <tên>.
-VIDEOS=${${VIDEOS_GOC:-$HOME/Movies/videos}:A}   # đường dẫn thật (bỏ lối tắt) để so khớp với đường dẫn người dùng đưa vào
+VIDEOS=${${VIDEOS_ROOT:-$HOME/Movies/videos}:A}   # đường dẫn thật (bỏ lối tắt) để so khớp với đường dẫn người dùng đưa vào
 
-ma_video_goc() {   # ma_video_goc <tệp video gốc> → mã thư mục video gốc
-  [ -n "${MA_GOC:-}" ] && { print -r -- "$MA_GOC"; return 0; }
-  local f=${1:t:r} ngay
-  if [[ ${f:u} =~ 'DJI_([0-9]{8})[0-9]*_([0-9]{4})' ]]; then   # Video_…_DJI_20261125153713_0056_D… hoặc DJI_20261107151404_0004_D
-    ngay=${match[1]}; print -r -- "dji-${match[2]}-${ngay[7,8]}${ngay[5,6]}"; return 0
+source_video_id() {   # source_video_id <tệp video gốc> → mã thư mục video gốc
+  [ -n "${SOURCE_VIDEO_ID:-}" ] && { print -r -- "$SOURCE_VIDEO_ID"; return 0; }
+  local file_stem=${1:t:r} date_digits
+  if [[ ${file_stem:u} =~ 'DJI_([0-9]{8})[0-9]*_([0-9]{4})' ]]; then   # Video_…_DJI_20261125153713_0056_D… hoặc DJI_20261107151404_0004_D
+    date_digits=${match[1]}; print -r -- "dji-${match[2]}-${date_digits[7,8]}${date_digits[5,6]}"; return 0
   fi
-  if [[ ${f:u} =~ '^DJI_([0-9]{4})$' ]]; then print -r -- "dji-${match[1]}"; return 0; fi
-  if [[ ${f:l} =~ '^dji_mimo_([0-9]{8})_([0-9]{4})' ]]; then ngay=${match[1]}; print -r -- "dji-mimo-${match[2]}-${ngay[7,8]}${ngay[5,6]}"; return 0; fi   # giờ quay + ngày: hai video cùng ngày không trùng mã
-  if [[ ${f:u} =~ '^IMG_?([0-9]+)$' ]]; then print -r -- "img-${match[1]}"; return 0; fi
-  python3 -I -c 'import re,sys,unicodedata as u; s=u.normalize("NFD",sys.argv[1].lower().replace("đ","d")); s="".join(c for c in s if not u.combining(c)); print(re.sub(r"[^a-z0-9]+","-",s).strip("-"))' "$f"   # tên tệp viết gọn: bỏ dấu, chữ thường, gạch nối
+  if [[ ${file_stem:u} =~ '^DJI_([0-9]{4})$' ]]; then print -r -- "dji-${match[1]}"; return 0; fi
+  if [[ ${file_stem:l} =~ '^dji_mimo_([0-9]{8})_([0-9]{4})' ]]; then date_digits=${match[1]}; print -r -- "dji-mimo-${match[2]}-${date_digits[7,8]}${date_digits[5,6]}"; return 0; fi   # giờ quay + ngày: hai video cùng ngày không trùng mã
+  if [[ ${file_stem:u} =~ '^IMG_?([0-9]+)$' ]]; then print -r -- "img-${match[1]}"; return 0; fi
+  python3 -I -c 'import re, sys, unicodedata; text = unicodedata.normalize("NFD", sys.argv[1].lower().replace("đ", "d")); text = "".join(character for character in text if not unicodedata.combining(character)); print(re.sub(r"[^a-z0-9]+", "-", text).strip("-"))' "$file_stem"   # tên tệp viết gọn: bỏ dấu, chữ thường, gạch nối
 }
 
-tim_tap() {   # tim_tap <tên tập | đường dẫn> [mã video gốc] → đường dẫn thư mục tập
+find_episode() {   # find_episode <tên tập | đường dẫn> [mã video gốc] → đường dẫn thư mục tập
   # mã thoát: 0 thấy đúng một · 1 không thấy · 2 thấy nhiều tập cùng tên (phải ghi đường dẫn đầy đủ hoặc mã video gốc)
-  local N=$1 MA=${2:-*} kq
-  [ -d "$N" ] && { print -r -- ${N:A}; return 0; }
-  N=${N#episode-}
-  kq=( "$VIDEOS"/${~MA}/<->-<->-<->-$N(N/) )
-  [ "$MA" = '*' ] && kq+=( "$VIDEOS"/vlog/$N(N/) )
-  (( ${#kq} == 1 )) && { print -r -- $kq[1]; return 0; }
-  (( ${#kq} > 1 )) && { print -u2 -- "✗ nhiều tập cùng tên \"$N\": ${kq[*]} — ghi đường dẫn đầy đủ"; return 2; }
+  local name=$1 video_id=${2:-*} matches
+  [ -d "$name" ] && { print -r -- ${name:A}; return 0; }
+  name=${name#episode-}
+  matches=( "$VIDEOS"/${~video_id}/<->-<->-<->-$name(N/) )
+  [ "$video_id" = '*' ] && matches+=( "$VIDEOS"/vlog/$name(N/) )
+  (( ${#matches} == 1 )) && { print -r -- $matches[1]; return 0; }
+  (( ${#matches} > 1 )) && { print -u2 -- "✗ nhiều tập cùng tên \"$name\": ${matches[*]} — ghi đường dẫn đầy đủ"; return 2; }
   return 1
 }
 
-tap_moi() {   # tap_moi <video gốc> <tên tập> → đường dẫn tập mới (chưa tạo thư mục)
-  print -r -- "$VIDEOS/$(ma_video_goc "$1")/$(date +%F)-${2#episode-}"
+new_episode_path() {   # new_episode_path <video gốc> <tên tập> → đường dẫn tập mới (chưa tạo thư mục)
+  print -r -- "$VIDEOS/$(source_video_id "$1")/$(date +%F)-${2#episode-}"
 }
 
-duong_drive() {   # duong_drive <thư mục trên máy dưới ~/Movies/videos> → đường dẫn tương đối dưới "Drive của tôi"
+drive_path() {   # drive_path <thư mục trên máy dưới ~/Movies/videos> → đường dẫn tương đối dưới "Drive của tôi"
   print -r -- "videos/${1#$VIDEOS/}"
 }
 
-noi_luu() {
-  local N=$1 SRC=${2:-} R B
-  case $N in
-    highlight-*) R=${N#highlight-}
-                 if [[ -n $SRC && ${SRC:A} == $VIDEOS/*/<->-<->-<->-*/3-highlights/* ]]; then   # đầu vào nằm sẵn trong 3-highlights của một tập: lấy đúng tập đó
-                   B=${${SRC:A}%%/3-highlights/*}
-                 else B=$(tim_tap "${R%-*}") || { print -u2 -- "✗ không xác định được tập ${R%-*}"; return 1; }; fi
-                 print -r -- "$B/3-highlights/clip-${R##*-}";;
-    vlog-*)      print -r -- "$VIDEOS/vlog/${N#vlog-}";;
-    *)           if [ -n "$SRC" ]; then   # biết video gốc: chỉ tìm trong thư mục video gốc đó, không lẫn với tập cùng tên của video gốc khác
-                   B=$(tim_tap "$N" "$(ma_video_goc "$SRC")"); local m=$?
-                   (( m == 2 )) && return 1
-                   (( m == 1 )) && B=$(tap_moi "$SRC" "$N")
-                 else B=$(tim_tap "$N") || { print -u2 -- "✗ không xác định được tập $N (tập mới cần video gốc để biết mã video gốc)"; return 1; }; fi
-                 print -r -- "$B/2-full-version";;
+storage_path() {
+  local name=$1 source=${2:-} rest episode_dir
+  case $name in
+    highlight-*) rest=${name#highlight-}
+                 if [[ -n $source && ${source:A} == $VIDEOS/*/<->-<->-<->-*/3-highlights/* ]]; then   # đầu vào nằm sẵn trong 3-highlights của một tập: lấy đúng tập đó
+                   episode_dir=${${source:A}%%/3-highlights/*}
+                 else episode_dir=$(find_episode "${rest%-*}") || { print -u2 -- "✗ không xác định được tập ${rest%-*}"; return 1; }; fi
+                 print -r -- "$episode_dir/3-highlights/clip-${rest##*-}";;
+    vlog-*)      print -r -- "$VIDEOS/vlog/${name#vlog-}";;
+    *)           if [ -n "$source" ]; then   # biết video gốc: chỉ tìm trong thư mục video gốc đó, không lẫn với tập cùng tên của video gốc khác
+                   episode_dir=$(find_episode "$name" "$(source_video_id "$source")"); local find_status=$?
+                   (( find_status == 2 )) && return 1
+                   (( find_status == 1 )) && episode_dir=$(new_episode_path "$source" "$name")
+                 else episode_dir=$(find_episode "$name") || { print -u2 -- "✗ không xác định được tập $name (tập mới cần video gốc để biết mã video gốc)"; return 1; }; fi
+                 print -r -- "$episode_dir/2-full-version";;
   esac
 }
 
 # Đặt video gốc vào source/ của thư mục video gốc (liên kết cứng, không tốn chỗ; khác ổ thì chép). Bỏ qua clip và vlog.
-luu_goc() {   # luu_goc <video gốc> <tên ngắn> <đường dẫn dự án bản dài>
-  local SRC=$1 N=$2 P=$3 D
-  case $N in highlight-*|vlog-*) return 0;; esac
-  D=${P:h:h}/source; mkdir -p "$D"
-  if [ -e "$D/${SRC:t}" ]; then   # cùng tên: chỉ dùng lại khi đúng cùng kích thước, khác thì giữ cả hai
-    [ $(wc -c < "$D/${SRC:t}") = $(wc -c < "$SRC") ] && return 0
-    local k=2; while [ -e "$D/${SRC:t:r}-$k.${SRC:e}" ]; do k=$((k + 1)); done
-    ln "$SRC" "$D/${SRC:t:r}-$k.${SRC:e}" 2>/dev/null || cp "$SRC" "$D/${SRC:t:r}-$k.${SRC:e}"; return 0
+store_source_video() {   # store_source_video <video gốc> <tên ngắn> <đường dẫn dự án bản dài>
+  local source=$1 name=$2 project_dir=$3 source_dir
+  case $name in highlight-*|vlog-*) return 0;; esac
+  source_dir=${project_dir:h:h}/source; mkdir -p "$source_dir"
+  if [ -e "$source_dir/${source:t}" ]; then   # cùng tên: chỉ dùng lại khi đúng cùng kích thước, khác thì giữ cả hai
+    [ $(wc -c < "$source_dir/${source:t}") = $(wc -c < "$source") ] && return 0
+    local suffix=2; while [ -e "$source_dir/${source:t:r}-$suffix.${source:e}" ]; do suffix=$((suffix + 1)); done
+    ln "$source" "$source_dir/${source:t:r}-$suffix.${source:e}" 2>/dev/null || cp "$source" "$source_dir/${source:t:r}-$suffix.${source:e}"; return 0
   fi
-  ln "$SRC" "$D/${SRC:t}" 2>/dev/null || cp "$SRC" "$D/${SRC:t}"
+  ln "$source" "$source_dir/${source:t}" 2>/dev/null || cp "$source" "$source_dir/${source:t}"
 }

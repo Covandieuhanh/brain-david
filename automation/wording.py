@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Bảng thay từ khẩu ngữ → thuật ngữ chuẩn (nguồn duy nhất: knowledge-base/glossary.md mục "Thuật ngữ trong văn bản").
 Dùng bởi check-wording.py (quét, và --fix để thay). Không đụng vào lời trích trong ngoặc kép (lời David, lời nguồn) và dòng trích dẫn (> ).
-Thêm từ mới: thêm một cặp vào THAY (thứ tự: cụm dài trước cụm ngắn) và một dòng vào bảng thuật ngữ."""
+Thêm từ mới: thêm một cặp vào REPLACEMENTS (thứ tự: cụm dài trước cụm ngắn) và một dòng vào bảng thuật ngữ."""
 import re, unicodedata
 
 # (từ cũ, từ chuẩn) — cụm dài đứng trước cụm ngắn cùng gốc
-THAY = [
+REPLACEMENTS = [
  ('Không móc được vào', 'Không liên kết được với'), ('móc được vào', 'liên kết được với'), ('móc vào', 'liên kết với'), ('Móc vào', 'Liên kết với'),
  ('Nhà duy nhất của', 'Nguồn duy nhất của'), ('nhà duy nhất của', 'nguồn duy nhất của'), ('nhà duy nhất', 'nguồn duy nhất'), ('Nhà duy nhất', 'Nguồn duy nhất'),
  ('Một ý một nhà', 'Một ý một nguồn duy nhất'), ('một ý một nhà', 'một ý một nguồn duy nhất'), ('mỗi ý chỉ **một nhà**', 'mỗi ý chỉ **một nguồn duy nhất**'),
@@ -36,7 +36,7 @@ THAY = [
  ('báo xong khi', 'báo hoàn thành khi'), ('Báo xong khi', 'Báo hoàn thành khi'), ('## Xong khi', '## Tiêu chí nghiệm thu'), ('**Xong khi', '**Tiêu chí nghiệm thu'), ('| Xong khi |', '| Tiêu chí nghiệm thu |'), ('Xong khi:', 'Tiêu chí nghiệm thu:'), ('Xong khi', 'Hoàn thành khi'), ('xong khi', 'hoàn thành khi'),
  ('bắt chước', 'học theo'), ('Bắt chước', 'Học theo'), ('mối nối', 'điểm nối'), ('Mối nối', 'Điểm nối'), ('Nhà luật', 'Nguồn luật'), ('Câu then chốt nhất', 'Câu then chốt'), ('câu then chốt nhất', 'câu then chốt'),
 ]
-REGEX = [
+REGEX_REPLACEMENTS = [
  (r'\bép tay\b', 'chỉ định thủ công'), (r'\bÉp tay\b', 'Chỉ định thủ công'), (r'\bbằng tay\b(?! chân)', 'thủ công'),
  (r'\bca đó\b', 'trường hợp đó'), (r'nhật ký ca\b', 'nhật ký trường hợp'), (r'\bThêm ca\b', 'Thêm trường hợp'),
  (r'\b(các|một|nhiều|từng|mỗi|\d+) ca\b', r'\1 trường hợp'), (r'\b(Các|Một|Nhiều|Từng|Mỗi) ca\b', r'\1 trường hợp'),
@@ -44,44 +44,44 @@ REGEX = [
  (r'\bkhuôn\b', 'mẫu'), (r'\bKhuôn\b', 'Mẫu'),
 ]
 # cụm giữ nguyên (không phải khẩu ngữ, hoặc nghĩa khác): thay bằng dấu giữ chỗ trước, trả lại sau
-GIU = ['bịa đặt', 'nhà ở xã hội', 'nhà sử học', 'nhà đào tạo', 'nhà sáng lập', 'nhà đầu tư', 'nhà nghiên cứu', 'nhà khoa học', 'nhà văn', 'nhà báo', 'nhà thiết kế', 'nhà phát triển', 'nhà sản xuất', 'nhà cung cấp', 'nhà quản lý', 'nhà lãnh đạo', 'nhà tuyển dụng', 'nhà tư vấn', 'nhà chiến lược', 'nhà phân tích', 'nhà tiếp thị', 'nhà huấn luyện', 'nhà kinh tế', 'nhà tâm lý', 'nhà xuất bản', 'nhà hàng', 'nhà máy', 'nhà kho', 'điệp khúc', 'nhạc khúc', 'dập khuôn', 'rập khuôn', 'khuôn áo', 'Khuôn:', 'máy đo giải pháp', 'bằng tay chân', 'chỗ nói vấp', 'khuôn hình', 'khuôn mặt', 'khuôn khổ', 'khuôn mẫu', 'Khuôn hình', 'Khuôn mặt', 'ca khúc', 'băng dính', 'phần cứng', 'cắt cứng', 'liên kết cứng', 'soi gương', 'soi tỏ', 'check-wording', 'soat', 'soi-']
+PROTECTED_PHRASES = ['bịa đặt', 'nhà ở xã hội', 'nhà sử học', 'nhà đào tạo', 'nhà sáng lập', 'nhà đầu tư', 'nhà nghiên cứu', 'nhà khoa học', 'nhà văn', 'nhà báo', 'nhà thiết kế', 'nhà phát triển', 'nhà sản xuất', 'nhà cung cấp', 'nhà quản lý', 'nhà lãnh đạo', 'nhà tuyển dụng', 'nhà tư vấn', 'nhà chiến lược', 'nhà phân tích', 'nhà tiếp thị', 'nhà huấn luyện', 'nhà kinh tế', 'nhà tâm lý', 'nhà xuất bản', 'nhà hàng', 'nhà máy', 'nhà kho', 'điệp khúc', 'nhạc khúc', 'dập khuôn', 'rập khuôn', 'khuôn áo', 'Khuôn:', 'máy đo giải pháp', 'bằng tay chân', 'chỗ nói vấp', 'khuôn hình', 'khuôn mặt', 'khuôn khổ', 'khuôn mẫu', 'Khuôn hình', 'Khuôn mặt', 'ca khúc', 'băng dính', 'phần cứng', 'cắt cứng', 'liên kết cứng', 'soi gương', 'soi tỏ', 'check-wording', 'soat', 'soi-']
 # từ cũ để quét (chỉ báo, không thay): cụm còn sót sau khi thay
-TU_CU = ['móc vào', 'nhà duy nhất', 'một nhà', 'nhà của', 'luật đi lên', 'gác cổng', 'người đọc lạnh', 'đến tận nơi xem', 'sửa tay', 'ép tay', 'bằng tay',
+OLD_PHRASES = ['móc vào', 'nhà duy nhất', 'một nhà', 'nhà của', 'luật đi lên', 'gác cổng', 'người đọc lạnh', 'đến tận nơi xem', 'sửa tay', 'ép tay', 'bằng tay',
          'máy kiểm', 'máy đo', 'máy chấm', 'luật đang sống', 'câu đắt', 'chỗ vấp', 'chỗ kẹt', 'làm dở', 'nhẹ máy', 'giữ mac nhẹ', 'trôi nổi', 'file nặng', 'đụng tới',
          'dính tới', 'soi bằng', 'ca thật', 'ca mẫu', 'số cứng', 'lịch cứng', 'bắt chước', 'mối nối', 'chỗ kẹt', 'nhà nên ở', 'đề xuất nhà', 'nhà luật', 'xong khi']
 
-_Q = re.compile(r'("[^"]*"|“[^”]*”|`[^`]*`)')   # lời trích và mã inline: giữ nguyên
-_QJ = re.compile(r'(\\"[^"]*?\\")')   # trong JSON: lời trích nằm giữa hai \" (đã thoát)
+_QUOTE_PATTERN = re.compile(r'("[^"]*"|“[^”]*”|`[^`]*`)')   # lời trích và mã inline: giữ nguyên
+_JSON_QUOTE_PATTERN = re.compile(r'(\\"[^"]*?\\")')   # trong JSON: lời trích nằm giữa hai \" (đã thoát)
 
-def _thay_doan(s):
-    for i, g in enumerate(GIU): s = s.replace(g, f'\x00{i}\x00')
-    for a, b in THAY: s = s.replace(a, b)
-    for a, b in REGEX: s = re.sub(a, b, s)
-    for i, g in enumerate(GIU): s = s.replace(f'\x00{i}\x00', g)
-    return s
+def _replace_segment(text):
+    for i, phrase in enumerate(PROTECTED_PHRASES): text = text.replace(phrase, f'\x00{i}\x00')
+    for old, new in REPLACEMENTS: text = text.replace(old, new)
+    for old, new in REGEX_REPLACEMENTS: text = re.sub(old, new, text)
+    for i, phrase in enumerate(PROTECTED_PHRASES): text = text.replace(f'\x00{i}\x00', phrase)
+    return text
 
-def thay_dong(d, bao_ve_trich=True):
-    if bao_ve_trich and d.lstrip().startswith('>'): return d
-    if d.startswith('description:'): return _thay_doan(d)   # mô tả đầu file: không phải lời trích
-    if not bao_ve_trich: return _thay_doan(d)
-    phan = _Q.split(d)
-    return ''.join(p if i % 2 else _thay_doan(p) for i, p in enumerate(phan))
+def replace_line(line, protect_quotes=True):
+    if protect_quotes and line.lstrip().startswith('>'): return line
+    if line.startswith('description:'): return _replace_segment(line)   # mô tả đầu file: không phải lời trích
+    if not protect_quotes: return _replace_segment(line)
+    parts = _QUOTE_PATTERN.split(line)
+    return ''.join(part if i % 2 else _replace_segment(part) for i, part in enumerate(parts))
 
-def dong_ap_dung(d, loai):
+def line_applies(line, kind):
     """Dòng nào được thay/quét: file mã chỉ chú thích và thông báo; file khác mọi dòng."""
-    if loai != 'code': return True
-    t = d.lstrip()
-    return t.startswith(('#', '//', '"""', '* ', '/*')) or 'print(' in d or 'echo ' in d or 'sys.exit(' in d or 'console.log(' in d
+    if kind != 'code': return True
+    stripped = line.lstrip()
+    return stripped.startswith(('#', '//', '"""', '* ', '/*')) or 'print(' in line or 'echo ' in line or 'sys.exit(' in line or 'console.log(' in line
 
-def thay_van_ban(s, loai):
-    """loai: 'md' (bảo vệ trích), 'json' (thay hết trong chuỗi), 'code' (chỉ dòng chú thích và thông báo). Chữ đưa về dạng NFC."""
-    s = unicodedata.normalize('NFC', s)
-    ra = []
-    for d in s.split('\n'):
-        t = d.lstrip()
-        if loai == 'code':
-            ra.append(thay_dong(d, bao_ve_trich=False) if dong_ap_dung(d, loai) else d)
-        elif loai == 'json':
-            phan = _QJ.split(d); ra.append(''.join(p if i % 2 else _thay_doan(p) for i, p in enumerate(phan)))
-        else: ra.append(thay_dong(d, bao_ve_trich=True))
-    return '\n'.join(ra)
+def replace_text(text, kind):
+    """kind: 'md' (bảo vệ trích), 'json' (thay hết trong chuỗi), 'code' (chỉ dòng chú thích và thông báo). Chữ đưa về dạng NFC."""
+    text = unicodedata.normalize('NFC', text)
+    output = []
+    for line in text.split('\n'):
+        stripped = line.lstrip()
+        if kind == 'code':
+            output.append(replace_line(line, protect_quotes=False) if line_applies(line, kind) else line)
+        elif kind == 'json':
+            parts = _JSON_QUOTE_PATTERN.split(line); output.append(''.join(part if i % 2 else _replace_segment(part) for i, part in enumerate(parts)))
+        else: output.append(replace_line(line, protect_quotes=True))
+    return '\n'.join(output)

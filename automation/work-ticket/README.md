@@ -6,7 +6,7 @@ description: "Quy trình phiếu việc (mã A10) — phiếu việc: buộc m�
 
 **Vì sao có:** luật viết bằng chữ thì AI nào cũng có thể đọc sót hay bỏ bước. Codex đã bỏ bước "đi lại từ video gốc, chọn hiệu ứng theo nội dung" dù đã đọc skill (đợt dựng DJI 0057, 27–28/11/2026). Phiếu việc chuyển quy trình từ "đọc rồi nhớ làm" thành **công cụ kiểm tra từng bước**: chưa đủ bước thì không đánh dấu được bước sau, không qua được cổng giao.
 
-Máy bảo đảm **đủ bước, đúng thứ tự, đủ bằng chứng, đúng file đã kiểm**. Máy không bảo đảm **đẹp, đúng ý**: phần đó nằm ở các bước "mat" (cần mắt xem), AI ghi rõ đã xem gì, thấy gì.
+Máy bảo đảm **đủ bước, đúng thứ tự, đủ bằng chứng, đúng file đã kiểm**. Máy không bảo đảm **đẹp, đúng ý**: phần đó nằm ở các bước có `"visual_review": true` (cần mắt xem), AI ghi rõ đã xem gì, thấy gì.
 
 ## Khi nào dùng
 
@@ -14,7 +14,7 @@ Mọi việc cần đầu ra, với mọi AI. Câu hỏi nhanh, tra cứu, trao 
 
 ## Đầu vào
 
-Quy trình của việc (tra ở [cây quy trình](../../process-tree.md)) và thư mục dự án. Quy trình đã có danh sách bước: `B1`, `B6`, `B7`, `B8`, `MONTAGE` (quy trình ghép nhiều video, chỉ để dựng lại dự án cũ tạo bằng khuôn ghép; dự án mới đi qua khuôn dựng duy nhất và mã B6), `GOC` (quy trình gốc bảy bước cho mọi việc chưa có danh sách bước riêng, kể cả việc chưa có quy trình). Danh sách bước nằm ở `leaves/<mã quy trình>.json`.
+Quy trình của việc (tra ở [cây quy trình](../../process-tree.md)) và thư mục dự án. Quy trình đã có danh sách bước: `B1`, `B6`, `B7`, `B8`, `MONTAGE` (quy trình ghép nhiều video, chỉ để dựng lại dự án cũ tạo bằng khuôn ghép; dự án mới đi qua khuôn dựng duy nhất và mã B6), `ROOT` (quy trình gốc bảy bước cho mọi việc chưa có danh sách bước riêng, kể cả việc chưa có quy trình). Danh sách bước nằm ở `leaves/<mã quy trình>.json`.
 
 ## Các bước
 
@@ -22,7 +22,7 @@ Quy trình của việc (tra ở [cây quy trình](../../process-tree.md)) và t
 2. **Làm từng bước:** `work-ticket.py next <thư mục>` in bước kế tiếp: file phải đọc trọn, lệnh của repo, bằng chứng phải có, lệnh kiểm phải đạt. Làm xong thì `work-ticket.py done <thư mục> <bước>` (bước cần mắt xem thêm `--seen "đã xem gì, thấy gì"`, bước cần ghi thêm `--note "…"`). Bước được phép bỏ: `work-ticket.py skip <thư mục> <bước> --reason "…"`.
 3. **Kiểm cả phiếu:** `work-ticket.py check <thư mục>`. Đạt thì vân tay đầu ra (file video cuối) vào sổ đạt của máy (`~/.local/share/work-ticket/passed.jsonl`).
 4. **Bước sau khi đạt** (giao, ghi lại): giao video chỉ qua `ready-to-post.sh send <tập>`; lệnh này chạy cổng giao `work-ticket.py delivery-check` và từ chối video không phải đầu ra của phiếu đạt.
-5. **Góp ý của David** (quy trình sửa video theo góp ý, mã B13): sửa trong chính dự án; bước nào có bằng chứng bị đổi thì tự hết hiệu lực cùng mọi bước dựa vào nó; `tiep` chỉ đúng bước phải làm lại.
+5. **Góp ý của David** (quy trình sửa video theo góp ý, mã B13): sửa trong chính dự án; bước nào có bằng chứng bị đổi thì tự hết hiệu lực cùng mọi bước dựa vào nó; lệnh `next` chỉ đúng bước phải làm lại.
 
 **Máy tự bắt:** nhảy bước · thiếu bằng chứng · lệnh kiểm chưa đạt · bỏ bước bắt buộc · bằng chứng đổi sau khi đánh dấu (đổi điểm cắt thì khung, phụ đề, cảnh, render, soát hết hiệu lực) · bản cuối không do lệnh xuất của repo làm ra (`checks/export-stamp.json`) hoặc bị sửa sau khi xuất · cảnh trong `scenes.js` không có trong bản xuất · kế hoạch cảnh thiếu chẩn đoán hay lập luận (`review-scenes.mjs --official`, chạy cả trong lệnh xuất chính thức) · video giao không qua phiếu · báo cáo giao thiếu phiếu chấm ba phạm trù Tài chính, Thị trường, Con người (`check-three-categories.py`, [business-model.md](../../knowledge-base/business-model.md) mục 5b) · bước Phân vai thiếu phần việc, thiếu tên AI hợp lệ hoặc thiếu lý do (`check-role-assignment.py`, [quy trình đội AI](../ai-team/README.md) mục "Phân vai tự động").
 
@@ -41,5 +41,5 @@ Không có điểm duyệt kế hoạch bốn phần (đây là cách làm của
 
 ## Lỗi hay gặp
 
-- Thêm bước cho quy trình: sửa `leaves/<mã quy trình>.json` (bằng chứng chọn file mà bước sau **không sửa lại**, nếu không bước đó luôn hết hiệu lực) rồi chạy bài kiểm. Chèn bước vào giữa quy trình thì bước liền sau ghi `"can": [<mã bước liền trước cũ>]` để phiếu đang mở không bị hết hiệu lực, và bước mới ghi `"ap_dung_tu": <mốc thời gian Unix>` để phiếu đã đạt trước mốc đó (tính theo lần đạt đầu tiên của đúng lần mở phiếu, `checks/ticket-passed.json`) không bị đòi làm lại; phiếu đang dở vẫn phải làm bước mới. Bước ghi `"chan_buoc_moi": true` (như bước Phân vai) phải xong trước khi đánh dấu bất kỳ bước nào phía sau chưa từng làm; bước đã làm trước vẫn giữ hiệu lực.
+- Thêm bước cho quy trình: sửa `leaves/<mã quy trình>.json` (bằng chứng chọn file mà bước sau **không sửa lại**, nếu không bước đó luôn hết hiệu lực) rồi chạy bài kiểm. Chèn bước vào giữa quy trình thì bước liền sau ghi `"depends_on": [<mã bước liền trước cũ>]` để phiếu đang mở không bị hết hiệu lực, và bước mới ghi `"applies_from": <mốc thời gian Unix>` để phiếu đã đạt trước mốc đó (tính theo lần đạt đầu tiên của đúng lần mở phiếu, `checks/ticket-passed.json`) không bị đòi làm lại; phiếu đang dở vẫn phải làm bước mới. Bước ghi `"blocks_new_steps": true` (như bước Phân vai) phải xong trước khi đánh dấu bất kỳ bước nào phía sau chưa từng làm; bước đã làm trước vẫn giữ hiệu lực.
 - Bằng chứng là file lớn: vân tay nhanh (cỡ, 8 MB đầu và cuối); đầu ra giao luôn dùng vân tay đầy đủ.

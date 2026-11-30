@@ -1,19 +1,19 @@
 {
  "_": "Video 1 người nói trước camera — hình mẫu chính: dài = Wynn Trần, Nguyễn Hữu Trí; ngắn = Huỳnh Duy Khương, BS Tùng. Xem talking-video.md.",
- "cat_lang": {
-  "nguong_dai_s": 180,
-  "ngan": {
-   "min_s": 0.45,
-   "giu_s": 0.12,
-   "cat_tieng_dem": true
+ "silence_cut": {
+  "long_threshold_seconds": 180,
+  "short": {
+   "min_seconds": 0.45,
+   "keep_seconds": 0.12,
+   "cut_filler_words": true
   },
-  "dai": {
-   "min_s": 1.2,
-   "giu_s": 0.25,
-   "cat_tieng_dem": false
+  "long": {
+   "min_seconds": 1.2,
+   "keep_seconds": 0.25,
+   "cut_filler_words": false
   }
  },
- "the_tit_mo_s": [
+ "opening_title_card_seconds": [
   0,
   2.5
  ]

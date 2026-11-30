@@ -35,10 +35,10 @@ description: "Nguồn học 12 kênh video dọc giải thích thành công (30/
 | # | Nguyên lý | Thấy ở | Nối với luật có sẵn |
 |---|---|---|---|
 | 1 | **Hình chỉ hiện khi mang đúng ý đang nói**: con số, so sánh, bước, bằng chứng, độ lớn. Câu không có các ý đó thì chỉ có người nói và phụ đề | cả 12 kênh; Codie Sanchez và Ali Abdaal phần lớn là người nói | `skills/working-standards.md` mục 0.4 (phù hợp với nội dung là tiêu chí cao nhất), `selection-guide.md` bước 4a |
-| 2 | **Bảng cộng dồn cho danh sách**: một bảng đứng yên, mỗi mục được nói thì thêm vào bảng, người xem luôn biết đã qua bao nhiêu và còn bao nhiêu | Ali Abdaal (bảng Skip · Read · Study), Mrwhosetheboss (bảng điểm), Matt Wolfe (danh sách việc đánh dấu) | bảng ghi chú chạy `GHI_CHU`, `bocuc progress` |
-| 3 | **Phép tính hiện từng bước theo lời**: mỗi con số được nói thì hiện một dòng, dòng cuối là kết quả | Mark Tilbury (chuỗi số mỗi cảnh một số), Humphrey Yang (thẻ hoá đơn "HOW IT WORKS") | `ve SoVang` (một con số) |
-| 4 | **So sánh đặt cạnh nhau cùng lúc**: dấu đúng và dấu sai, thanh dài và thanh ngắn, giá gốc và giá sau giảm | Jeff Su (12/12 dấu đúng so với dấu sai đỏ), Humphrey Yang (giá thị trường so với giá của bạn) | `illus vs`, `diagram cot` |
-| 5 | **Bằng chứng được đánh dấu**: màn hình thật, bài đăng thật, đồ vật thật, có khung hoặc tô sáng đúng chỗ đang nói | Duy Thẩm (khung đỏ trên màn hình điện thoại), Matt Wolfe (thẻ trích bài đăng có tô sáng cụm then chốt), Mark Tilbury (máy tính bỏ túi thật) | `ve SoiSang`, `diagram anh` |
+| 2 | **Bảng cộng dồn cho danh sách**: một bảng đứng yên, mỗi mục được nói thì thêm vào bảng, người xem luôn biết đã qua bao nhiêu và còn bao nhiêu | Ali Abdaal (bảng Skip · Read · Study), Mrwhosetheboss (bảng điểm), Matt Wolfe (danh sách việc đánh dấu) | bảng ghi chú chạy `NOTES`, `layout progress` |
+| 3 | **Phép tính hiện từng bước theo lời**: mỗi con số được nói thì hiện một dòng, dòng cuối là kết quả | Mark Tilbury (chuỗi số mỗi cảnh một số), Humphrey Yang (thẻ hoá đơn "HOW IT WORKS") | `drawing BigNumber` (một con số) |
+| 4 | **So sánh đặt cạnh nhau cùng lúc**: dấu đúng và dấu sai, thanh dài và thanh ngắn, giá gốc và giá sau giảm | Jeff Su (12/12 dấu đúng so với dấu sai đỏ), Humphrey Yang (giá thị trường so với giá của bạn) | `illustration versus`, `diagram columns` |
+| 5 | **Bằng chứng được đánh dấu**: màn hình thật, bài đăng thật, đồ vật thật, có khung hoặc tô sáng đúng chỗ đang nói | Duy Thẩm (khung đỏ trên màn hình điện thoại), Matt Wolfe (thẻ trích bài đăng có tô sáng cụm then chốt), Mark Tilbury (máy tính bỏ túi thật) | `drawing Spotlight`, `diagram photo` |
 | 6 | **Độ lớn lạ thì so với vật quen**: nam châm nặng bằng một chiếc máy bay 747 chở đầy khách | Cleo Abram | nguyên lý Lời kèm hình |
 | 7 | **Thuật ngữ có lời giải nhỏ ngay dưới**: tên viết tắt mở ra thành chữ đầy đủ, khái niệm khó có một dòng giải thích nhỏ | Humphrey Yang (E·S·P·P thành Employee Stock Purchase Plan), Alex Hormozi (lời giải nhỏ dưới phụ đề) | phụ đề |
 | 8 | **Nền trơn, ít màu**: mỗi kênh một nền và hai đến ba màu nhấn, nên mắt chỉ nhìn vào nội dung | Varun Mayya nền đen `#000000` (64 % diện tích), Jeff Su nền xám rất tối `#141414`, Humphrey Yang nền xanh lá `#387037` có lưới mờ | luật nền kênh (`brand-identity.md`) |
@@ -51,11 +51,11 @@ Số đo màu và font dưới đây chỉ là tư liệu: kho vẽ mọi hiệu
 | # | Cách | Dấu hiệu nhận ra (trong lời / hình gốc) | Không dùng khi | Loại | Số đo giao diện của mẫu |
 |---|---|---|---|---|---|
 | A | **Bảng cộng dồn** (Ali Abdaal, Mrwhosetheboss): tiêu đề bảng ở trên, các cột hoặc dòng trống sẵn, mỗi mục được nói thì bay vào đúng chỗ | lời liệt kê **ít nhất 3 mục cùng loại** được xếp vào nhóm hoặc được chấm điểm ("cuốn này nên bỏ qua, cuốn này nên đọc"; "AI này được 9 điểm") | mục chỉ nhắc lướt trong một câu · kể chuyện | lớp thông tin + thứ tự hiện | Ali Abdaal: bảng ở 0–30 % chiều cao, người ở dưới; bìa sách hiện cạnh đầu rồi bay vào cột |
-| B | **Chuỗi phép tính** (Mark Tilbury, Humphrey Yang): mỗi con số được nói hiện một dòng, có vạch kẻ trước dòng kết quả | lời có **ít nhất 2 con số nối bằng phép tính** ("lương 120 nghìn, lấy 10 %, mỗi năm 12 nghìn") | chỉ một con số (dùng `ve SoVang`) | thẻ | Humphrey Yang: thẻ trắng chiếm khoảng 75 % chiều ngang, chữ số đen đậm nghiêng, dòng kết quả to hơn, nền xanh lá `#387037`; Mark Tilbury: số vàng to giữa khung, mỗi cảnh một số |
+| B | **Chuỗi phép tính** (Mark Tilbury, Humphrey Yang): mỗi con số được nói hiện một dòng, có vạch kẻ trước dòng kết quả | lời có **ít nhất 2 con số nối bằng phép tính** ("lương 120 nghìn, lấy 10 %, mỗi năm 12 nghìn") | chỉ một con số (dùng `drawing BigNumber`) | thẻ | Humphrey Yang: thẻ trắng chiếm khoảng 75 % chiều ngang, chữ số đen đậm nghiêng, dòng kết quả to hơn, nền xanh lá `#387037`; Mark Tilbury: số vàng to giữa khung, mỗi cảnh một số |
 | C | **Lưới dấu đúng và dấu sai** (Jeff Su): ô vuông bo góc điền dần dấu đúng xanh, đặt trên bảng so sánh có dấu sai đỏ | lời **so một thứ với các thứ khác theo một tiêu chí đếm được** ("làm đúng cả 12 yêu cầu", "các mô hình khác bỏ sót") | so cảm nhận, không đếm được | sơ đồ | thẻ `#1f1f1f` bo góc trên nền `#141414`, rộng khoảng 75 % khung, ở 12–30 % chiều cao; nhãn chữ đơn cách viết hoa nhỏ màu xanh hoặc đỏ; số đếm "12/12" góc phải |
 | D | **Thanh tiến độ so sánh** (Jeff Su): mỗi dòng một thanh và phần trăm, dòng cần nhấn đổi màu | lời có **2–4 con số cùng đơn vị cần so độ lớn** | con số không cùng đơn vị | sơ đồ | thanh xám trên thẻ tối; thanh của thứ được khen màu tím có độ chuyển; "VS" nhỏ giữa hai thẻ |
-| E | **Ba đầu vào hội tụ thành một** (Jeff Su): ba ô biểu tượng ở trên, ba đường cong gặp nhau ở một nút, nút sinh ra kết quả bên dưới | lời "**gom A, B, C lại thành một**" | chỉ hai đầu vào (dùng `ve HoiTu` có sẵn) | sơ đồ | đường cong mảnh màu xanh dương, vàng, tím; nút tròn viền xanh lá |
-| F | **Hai chặng nối nhau** (Jeff Su): "chặng đầu" với công cụ A, "chặng cuối" với công cụ B | lời chia việc thành **giai đoạn trước và giai đoạn sau** có người hoặc công cụ khác nhau | quy trình nhiều hơn 3 bước (dùng `diagram chuoi`) | sơ đồ | như dòng C |
+| E | **Ba đầu vào hội tụ thành một** (Jeff Su): ba ô biểu tượng ở trên, ba đường cong gặp nhau ở một nút, nút sinh ra kết quả bên dưới | lời "**gom A, B, C lại thành một**" | chỉ hai đầu vào (dùng `drawing GatherIn` có sẵn) | sơ đồ | đường cong mảnh màu xanh dương, vàng, tím; nút tròn viền xanh lá |
+| F | **Hai chặng nối nhau** (Jeff Su): "chặng đầu" với công cụ A, "chặng cuối" với công cụ B | lời chia việc thành **giai đoạn trước và giai đoạn sau** có người hoặc công cụ khác nhau | quy trình nhiều hơn 3 bước (dùng `diagram chain`) | sơ đồ | như dòng C |
 | G | **Thẻ giá trước và sau** (Humphrey Yang): thẻ "giá thị trường" rồi thẻ "giá của bạn", nhãn phần trăm giảm | lời có **giá gốc và giá sau ưu đãi**, hoặc trước và sau một thay đổi có số | không có hai con số | thẻ | thẻ trắng nhỏ bo góc, chữ đen nghiêng đậm |
 | H | **Biểu đồ đường tự vẽ** (Humphrey Yang): trục Giá và Thời gian, đường vàng vẽ dần theo lời, vùng có gạch chéo cho phần chênh | lời kể **một con số thay đổi theo thời gian** ("lúc đầu 100, cuối kỳ 130") | không có diễn biến theo thời gian | sơ đồ | đường vàng, chấm tròn ở điểm đầu và cuối, vùng gạch chéo xanh nhạt, nền xanh lá có lưới |
 | I | **Thẻ thông tin chồng cạnh đầu** (Humphrey Yang): tên công ty, con số hiện thành thẻ trắng nhỏ ngay cạnh mặt, thẻ sau chồng lên thẻ trước | lời nêu **tên riêng hoặc con số người xem cần nhớ** khi người nói vẫn trên hình | câu không có tên hay số | chữ cạnh người | thẻ trắng bo góc, có biểu tượng nhỏ bên trái, ở khoảng 65–70 % chiều cao, trên phụ đề |
@@ -85,19 +85,19 @@ Số đo màu và font dưới đây chỉ là tư liệu: kho vẽ mọi hiệu
 
 | Thành phần | Có sẵn hay chưa | Việc cần làm | Dấu hiệu ghi vào `selection-guide.md` |
 |---|---|---|---|
-| A · bảng cộng dồn | `GHI_CHU`, `bocuc progress` có sẵn | dùng ngay; loại `listItem`, `recap` vẫn lưu trữ vì mã chưa đo theo mẫu | ít nhất 3 mục cùng loại được xếp nhóm hoặc chấm điểm |
+| A · bảng cộng dồn | `NOTES`, `layout progress` có sẵn | dùng ngay; loại `listItem`, `recap` vẫn lưu trữ vì mã chưa đo theo mẫu | ít nhất 3 mục cùng loại được xếp nhóm hoặc chấm điểm |
 | B · chuỗi phép tính | chưa có mã đúng mẫu (`card` lưu trữ) | viết lại `card` theo số đo Humphrey Yang trước khi dùng | ít nhất 2 con số nối bằng phép tính |
-| C, D, E, F · sơ đồ tối | chưa có mã đúng mẫu (`diagram` lưu trữ); `ve HoiTu` có sẵn cho hai đầu vào | viết lại `diagram` theo số đo Jeff Su trước khi dùng | so đếm được · 2–4 số cùng đơn vị · gom ba thành một · hai chặng |
+| C, D, E, F · sơ đồ tối | chưa có mã đúng mẫu (`diagram` lưu trữ); `drawing GatherIn` có sẵn cho hai đầu vào | viết lại `diagram` theo số đo Jeff Su trước khi dùng | so đếm được · 2–4 số cùng đơn vị · gom ba thành một · hai chặng |
 | G, H · thẻ giá, biểu đồ đường | chưa có mã đúng mẫu | viết theo số đo Humphrey Yang | giá trước và sau · số thay đổi theo thời gian |
 | I · thẻ cạnh đầu | `side-card` có sẵn | dùng ngay | tên riêng hoặc con số cần nhớ |
 | J · giải nghĩa thuật ngữ | chưa có | thêm dòng nhỏ dưới phụ đề, chỉ khi người nói tự giải nghĩa | chữ viết tắt hoặc thuật ngữ được người nói giải thích |
-| K, L · nhãn bộ phận, so độ lớn | chưa có mã đúng mẫu (`illus` lưu trữ) | viết lại `illus` theo số đo Cleo Abram trước khi dùng | gọi tên bộ phận · con số lớn có vật so sánh do người nói đưa |
-| M · thẻ trích bằng chứng | `DuongMay` câu then chốt (mẫu The Diary Of A CEO), `diagram anh` lưu trữ | dùng câu then chốt cho lời dẫn; ảnh chụp nguồn thì chờ mã đúng mẫu | dẫn lời người hoặc tổ chức có thật kèm ảnh chụp |
-| N · màn hình có khung | `ve SoiSang`, `ve GoLenh` có sẵn | dùng ngay | quay màn hình, nói đúng chỗ đang hiện |
+| K, L · nhãn bộ phận, so độ lớn | chưa có mã đúng mẫu (`illustration` lưu trữ) | viết lại `illustration` theo số đo Cleo Abram trước khi dùng | gọi tên bộ phận · con số lớn có vật so sánh do người nói đưa |
+| M · thẻ trích bằng chứng | `StitchLine` câu then chốt (mẫu The Diary Of A CEO), `diagram photo` lưu trữ | dùng câu then chốt cho lời dẫn; ảnh chụp nguồn thì chờ mã đúng mẫu | dẫn lời người hoặc tổ chức có thật kèm ảnh chụp |
+| N · màn hình có khung | `drawing Spotlight`, `drawing TypedPrompt` có sẵn | dùng ngay | quay màn hình, nói đúng chỗ đang hiện |
 | O · nút sáng lần lượt | chưa có | viết theo số đo Varun Mayya | chuỗi hành động của người dùng |
-| P · từ khoá to | `hl` trong phụ đề, `ve SoVang` có sẵn | dùng ngay | con số hoặc chữ quyết định nghĩa |
+| P · từ khoá to | `highlights` trong phụ đề, `drawing BigNumber` có sẵn | dùng ngay | con số hoặc chữ quyết định nghĩa |
 
-Loại cảnh đã có hình mẫu thật nhưng mã chưa viết lại theo số đo được chuyển từ danh sách lưu trữ sang mục "chưa đo mẫu" trong `archived-effects.json` (`diagram`, `illus`, `card`); công cụ kiểm tra vẫn chặn tới khi mã đúng mẫu.
+Loại cảnh đã có hình mẫu thật nhưng mã chưa viết lại theo số đo được chuyển từ danh sách lưu trữ sang mục "chưa đo mẫu" trong `archived-effects.json` (`diagram`, `illustration`, `card`); công cụ kiểm tra vẫn chặn tới khi mã đúng mẫu.
 
 ## 5. Đối chiếu chặn cũ
 

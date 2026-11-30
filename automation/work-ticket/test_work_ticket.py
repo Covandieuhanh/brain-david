@@ -7,220 +7,220 @@ import json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PV = HERE / 'work-ticket.py'
-LA = {"la": "THU", "ten": "quy trình thử", "skill": ".", "dau_ra": ["ra.mp4"], "buoc": [
-    {"id": "a", "ten": "bước a", "bang_chung": ["a.txt"]},
-    {"id": "b", "ten": "bước b", "bang_chung": ["b.txt"], "kiem": ["test -s {P}/b.txt"], "bo_duoc": "khi không cần b"},
-    {"id": "c", "ten": "bước c", "bang_chung": ["ra.mp4"], "mat": "xem ra.mp4"},
-    {"id": "d", "ten": "giao", "sau_dat": True, "ghi": "tên"}]}
+WORK_TICKET_SCRIPT = HERE / 'work-ticket.py'
+TEST_LEAF = {"code": "TEST", "name": "quy trình thử", "skill": ".", "outputs": ["output.mp4"], "steps": [
+    {"id": "a", "name": "bước a", "evidence": ["a.txt"]},
+    {"id": "b", "name": "bước b", "evidence": ["b.txt"], "checks": ["test -s {PROJECT}/b.txt"], "skippable_when": "khi không cần b"},
+    {"id": "c", "name": "bước c", "evidence": ["output.mp4"], "visual_review": "xem output.mp4"},
+    {"id": "d", "name": "giao", "after_pass": True, "note": "tên"}]}
 
 
-class PhieuViec(unittest.TestCase):
+class WorkTicketTest(unittest.TestCase):
     def setUp(self):
-        self.t = tempfile.TemporaryDirectory()
-        r = Path(self.t.name)
-        (r / 'leaves').mkdir(); (r / 'leaves/THU.json').write_text(json.dumps(LA), encoding='utf-8')
-        self.env = {**os.environ, 'PHIEU_VIEC_THU': '1', 'PHIEU_VIEC_LA': str(r / 'leaves'), 'PHIEU_VIEC_SO': str(r / 'so')}
-        self.P = r / 'projects'
+        self.temporary_directory = tempfile.TemporaryDirectory()
+        root = Path(self.temporary_directory.name)
+        (root / 'leaves').mkdir(); (root / 'leaves/TEST.json').write_text(json.dumps(TEST_LEAF), encoding='utf-8')
+        self.env = {**os.environ, 'WORK_TICKET_TEST': '1', 'WORK_TICKET_LEAVES': str(root / 'leaves'), 'WORK_TICKET_STORE': str(root / 'store')}
+        self.project = root / 'projects'
 
     def tearDown(self):
-        self.t.cleanup()
+        self.temporary_directory.cleanup()
 
-    def pv(self, *a):
-        return subprocess.run([sys.executable, '-I', str(PV), *map(str, a)], capture_output=True, text=True, env=self.env)
+    def run_ticket(self, *arguments):
+        return subprocess.run([sys.executable, '-I', str(WORK_TICKET_SCRIPT), *map(str, arguments)], capture_output=True, text=True, env=self.env)
 
-    def viet(self, ten, noi='x'):
-        (self.P / ten).write_text(noi)
+    def write_file(self, name, content='x'):
+        (self.project / name).write_text(content)
 
-    def test_dung_thu_tu_thi_dat_va_cong_giao(self):
-        self.assertEqual(self.pv('open', 'THU', self.P).returncode, 0)
-        self.viet('a.txt'); self.assertEqual(self.pv('done', self.P, 'a').returncode, 0)
-        self.viet('b.txt'); self.assertEqual(self.pv('done', self.P, 'b').returncode, 0)
-        self.viet('ra.mp4', 'video')
-        self.assertEqual(self.pv('done', self.P, 'c').returncode, 1)                      # thiếu ghi chú mắt xem
-        self.assertEqual(self.pv('done', self.P, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ').returncode, 0)
-        self.assertEqual(self.pv('done', self.P, 'd', '--note', 'tap').returncode, 1)     # bước sau khi đạt: chưa kiem
-        r = self.pv('check', self.P); self.assertEqual(r.returncode, 0, r.stdout)
-        self.assertIn('Còn bước sau khi đạt', r.stdout)
-        giao = Path(self.t.name) / 'giao'; giao.mkdir()
-        (giao / 'ban.mp4').write_text('video')
-        self.assertEqual(self.pv('delivery-check', giao).returncode, 0)                       # đúng file đã kiểm (đổi tên vẫn nhận)
-        (giao / 'leaves.mp4').write_text('video khác')
-        self.assertEqual(self.pv('delivery-check', giao).returncode, 1)                       # video chưa qua phiếu
+    def test_correct_order_passes_and_delivery_gate(self):
+        self.assertEqual(self.run_ticket('open', 'TEST', self.project).returncode, 0)
+        self.write_file('a.txt'); self.assertEqual(self.run_ticket('done', self.project, 'a').returncode, 0)
+        self.write_file('b.txt'); self.assertEqual(self.run_ticket('done', self.project, 'b').returncode, 0)
+        self.write_file('output.mp4', 'video')
+        self.assertEqual(self.run_ticket('done', self.project, 'c').returncode, 1)                      # thiếu ghi chú mắt xem
+        self.assertEqual(self.run_ticket('done', self.project, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ').returncode, 0)
+        self.assertEqual(self.run_ticket('done', self.project, 'd', '--note', 'tap').returncode, 1)     # bước sau khi đạt: chưa kiểm phiếu
+        result = self.run_ticket('check', self.project); self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn('Còn bước sau khi đạt', result.stdout)
+        delivery = Path(self.temporary_directory.name) / 'delivery'; delivery.mkdir()
+        (delivery / 'copy.mp4').write_text('video')
+        self.assertEqual(self.run_ticket('delivery-check', delivery).returncode, 0)                       # đúng file đã kiểm (đổi tên vẫn nhận)
+        (delivery / 'leaves.mp4').write_text('video khác')
+        self.assertEqual(self.run_ticket('delivery-check', delivery).returncode, 1)                       # video chưa qua phiếu
 
-    def test_nhay_buoc_bi_chan(self):
-        self.pv('open', 'THU', self.P)
-        self.viet('a.txt'); self.viet('b.txt')
-        r = self.pv('done', self.P, 'b')
-        self.assertEqual(r.returncode, 1); self.assertIn('bước nền "a"', r.stdout)
+    def test_skipping_ahead_is_blocked(self):
+        self.run_ticket('open', 'TEST', self.project)
+        self.write_file('a.txt'); self.write_file('b.txt')
+        result = self.run_ticket('done', self.project, 'b')
+        self.assertEqual(result.returncode, 1); self.assertIn('bước nền "a"', result.stdout)
 
-    def test_thieu_bang_chung_bi_chan(self):
-        self.pv('open', 'THU', self.P)
-        r = self.pv('done', self.P, 'a')
-        self.assertEqual(r.returncode, 1); self.assertIn('thiếu bằng chứng', r.stdout)
+    def test_missing_evidence_is_blocked(self):
+        self.run_ticket('open', 'TEST', self.project)
+        result = self.run_ticket('done', self.project, 'a')
+        self.assertEqual(result.returncode, 1); self.assertIn('thiếu bằng chứng', result.stdout)
 
-    def test_bo_buoc(self):
-        self.pv('open', 'THU', self.P)
-        self.viet('a.txt'); self.pv('done', self.P, 'a')
-        self.assertEqual(self.pv('skip', self.P, 'a', '--reason', 'không muốn làm bước này').returncode, 1)   # bắt buộc
-        self.assertEqual(self.pv('skip', self.P, 'b', '--reason', 'ngắn').returncode, 1)                       # lý do quá ngắn
-        self.assertEqual(self.pv('skip', self.P, 'b', '--reason', 'video dài, không cần làm sạch').returncode, 0)
+    def test_skip_step(self):
+        self.run_ticket('open', 'TEST', self.project)
+        self.write_file('a.txt'); self.run_ticket('done', self.project, 'a')
+        self.assertEqual(self.run_ticket('skip', self.project, 'a', '--reason', 'không muốn làm bước này').returncode, 1)   # bắt buộc
+        self.assertEqual(self.run_ticket('skip', self.project, 'b', '--reason', 'ngắn').returncode, 1)                       # lý do quá ngắn
+        self.assertEqual(self.run_ticket('skip', self.project, 'b', '--reason', 'video dài, không cần làm sạch').returncode, 0)
 
-    def test_doi_bang_chung_thi_het_hieu_luc(self):
-        self.pv('open', 'THU', self.P)
-        self.viet('a.txt'); self.pv('done', self.P, 'a')
-        self.viet('b.txt'); self.pv('done', self.P, 'b')
-        self.viet('ra.mp4', 'video'); self.pv('done', self.P, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
-        self.viet('a.txt', 'đổi điểm cắt')
-        r = self.pv('check', self.P)
-        self.assertEqual(r.returncode, 1)
-        self.assertIn('a · bước a · expired', r.stdout)
-        self.assertIn('c · bước c · expired', r.stdout)      # bước phụ thuộc cũng hết hiệu lực
+    def test_changed_evidence_expires_steps(self):
+        self.run_ticket('open', 'TEST', self.project)
+        self.write_file('a.txt'); self.run_ticket('done', self.project, 'a')
+        self.write_file('b.txt'); self.run_ticket('done', self.project, 'b')
+        self.write_file('output.mp4', 'video'); self.run_ticket('done', self.project, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
+        self.write_file('a.txt', 'đổi điểm cắt')
+        result = self.run_ticket('check', self.project)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('a · bước a · expired', result.stdout)
+        self.assertIn('c · bước c · expired', result.stdout)      # bước phụ thuộc cũng hết hiệu lực
 
-    def test_file_doi_sau_khi_kiem_thi_cong_giao_chan(self):
-        self.pv('open', 'THU', self.P)
-        self.viet('a.txt'); self.pv('done', self.P, 'a'); self.viet('b.txt'); self.pv('done', self.P, 'b')
-        self.viet('ra.mp4', 'video'); self.pv('done', self.P, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
-        self.assertEqual(self.pv('check', self.P).returncode, 0)
-        giao = Path(self.t.name) / 'giao'; giao.mkdir()
-        (giao / 'ban.mp4').write_text('video sửa thủ công sau khi kiểm')
-        self.assertEqual(self.pv('delivery-check', giao).returncode, 1)
+    def test_file_changed_after_check_blocked_at_delivery(self):
+        self.run_ticket('open', 'TEST', self.project)
+        self.write_file('a.txt'); self.run_ticket('done', self.project, 'a'); self.write_file('b.txt'); self.run_ticket('done', self.project, 'b')
+        self.write_file('output.mp4', 'video'); self.run_ticket('done', self.project, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
+        self.assertEqual(self.run_ticket('check', self.project).returncode, 0)
+        delivery = Path(self.temporary_directory.name) / 'delivery'; delivery.mkdir()
+        (delivery / 'copy.mp4').write_text('video sửa thủ công sau khi kiểm')
+        self.assertEqual(self.run_ticket('delivery-check', delivery).returncode, 1)
 
-    def lam_dat(self):
-        self.pv('open', 'THU', self.P)
-        self.viet('a.txt'); self.pv('done', self.P, 'a'); self.viet('b.txt'); self.pv('done', self.P, 'b')
-        self.viet('ra.mp4', 'video'); self.pv('done', self.P, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
-        self.assertEqual(self.pv('check', self.P).returncode, 0)
-        giao = Path(self.t.name) / 'giao'; giao.mkdir(exist_ok=True)
-        (giao / 'ban.mp4').write_text('video')
-        return giao
+    def make_passed_ticket(self):
+        self.run_ticket('open', 'TEST', self.project)
+        self.write_file('a.txt'); self.run_ticket('done', self.project, 'a'); self.write_file('b.txt'); self.run_ticket('done', self.project, 'b')
+        self.write_file('output.mp4', 'video'); self.run_ticket('done', self.project, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
+        self.assertEqual(self.run_ticket('check', self.project).returncode, 0)
+        delivery = Path(self.temporary_directory.name) / 'delivery'; delivery.mkdir(exist_ok=True)
+        (delivery / 'copy.mp4').write_text('video')
+        return delivery
 
-    def test_sua_sau_khi_dat_thi_cong_giao_chan(self):
-        giao = self.lam_dat()
-        self.assertEqual(self.pv('delivery-check', giao).returncode, 0)
-        self.viet('b.txt', 'sửa phụ đề sau khi đạt')                                     # không làm lại, không xuất lại
-        r = self.pv('delivery-check', giao)
-        self.assertEqual(r.returncode, 1); self.assertIn('hết hiệu lực sau khi đạt', r.stdout)
+    def test_edit_after_pass_blocked_at_delivery(self):
+        delivery = self.make_passed_ticket()
+        self.assertEqual(self.run_ticket('delivery-check', delivery).returncode, 0)
+        self.write_file('b.txt', 'sửa phụ đề sau khi đạt')                                     # không làm lại, không xuất lại
+        result = self.run_ticket('delivery-check', delivery)
+        self.assertEqual(result.returncode, 1); self.assertIn('hết hiệu lực sau khi đạt', result.stdout)
 
-    def test_ban_xem_nhe_theo_ban_dai(self):
-        giao = self.lam_dat()
-        (giao / 'preview-ban.mp4').write_text('nhẹ')
-        self.assertEqual(self.pv('delivery-check', giao).returncode, 0)
-        (giao / 'preview-other.mp4').write_text('nhẹ')
-        self.assertEqual(self.pv('delivery-check', giao).returncode, 1)
-        (giao / 'preview-other.mp4').unlink(); (giao / '.an.mov').write_text('ẩn')
-        self.assertEqual(self.pv('delivery-check', giao).returncode, 1)                      # file ẩn cũng bị kiểm
+    def test_preview_follows_full_version(self):
+        delivery = self.make_passed_ticket()
+        (delivery / 'preview-copy.mp4').write_text('nhẹ')
+        self.assertEqual(self.run_ticket('delivery-check', delivery).returncode, 0)
+        (delivery / 'preview-other.mp4').write_text('nhẹ')
+        self.assertEqual(self.run_ticket('delivery-check', delivery).returncode, 1)
+        (delivery / 'preview-other.mp4').unlink(); (delivery / '.hidden.mov').write_text('ẩn')
+        self.assertEqual(self.run_ticket('delivery-check', delivery).returncode, 1)                      # file ẩn cũng bị kiểm
 
-    def test_doi_la_phai_co_ly_do(self):
-        la2 = dict(LA, la='SHORT', buoc=[{'id': 'x', 'ten': 'một bước'}])
-        (Path(self.t.name) / 'leaves/SHORT.json').write_text(json.dumps(la2), encoding='utf-8')
-        self.pv('open', 'THU', self.P)
-        self.assertEqual(self.pv('open', 'SHORT', self.P, '--fresh').returncode, 1)
-        self.assertEqual(self.pv('open', 'SHORT', self.P, '--fresh', '--change-leaf', 'mở nhầm quy trình, việc này là quy trình ngắn').returncode, 0)
+    def test_changing_leaf_requires_reason(self):
+        short_leaf = dict(TEST_LEAF, code='SHORT', steps=[{'id': 'x', 'name': 'một bước'}])
+        (Path(self.temporary_directory.name) / 'leaves/SHORT.json').write_text(json.dumps(short_leaf), encoding='utf-8')
+        self.run_ticket('open', 'TEST', self.project)
+        self.assertEqual(self.run_ticket('open', 'SHORT', self.project, '--fresh').returncode, 1)
+        self.assertEqual(self.run_ticket('open', 'SHORT', self.project, '--fresh', '--change-leaf', 'mở nhầm quy trình, việc này là quy trình ngắn').returncode, 0)
 
-    def test_la_thu_khong_qua_cong_that(self):
-        env = {k: v for k, v in self.env.items() if k != 'PHIEU_VIEC_THU'}
-        r = subprocess.run([sys.executable, '-I', str(PV), 'mo', 'THU', self.P], capture_output=True, text=True, env=env)
-        self.assertEqual(r.returncode, 2)                                                 # ngoài bài kiểm: không đọc quy trình ở thư mục lạ
+    def test_test_leaf_rejected_outside_test(self):
+        env = {check: v for check, v in self.env.items() if check != 'WORK_TICKET_TEST'}
+        result = subprocess.run([sys.executable, '-I', str(WORK_TICKET_SCRIPT), 'open', 'TEST', self.project], capture_output=True, text=True, env=env)
+        self.assertEqual(result.returncode, 2)                                                 # ngoài bài kiểm: không đọc quy trình ở thư mục lạ
 
-    def test_phieu_cham_ba_pham_tru(self):
-        kiem = HERE / 'check-three-categories.py'
-        chay = lambda ghi: subprocess.run([sys.executable, '-I', str(kiem), ghi], capture_output=True, text=True).returncode
-        self.assertEqual(chay('Tài chính: Kết quả – tốn 20 phút · Thị trường: Vấn đề – chưa có lời khách · Con người: Kết quả – dùng ngay'), 0)
-        self.assertEqual(chay('Tài chính: Kết quả · Thị trường: Vấn đề'), 1)                      # thiếu Con người
-        self.assertEqual(chay('Tài chính: tốt · Thị trường: Kết quả · Con người: Kết quả'), 1)     # Tài chính chưa phán định
-        self.assertEqual(chay('Tài chính: Kết quả · Thị trường: Vấn đề · Con người: Kết quả'), 1)  # thiếu bằng chứng
-        self.assertEqual(chay('Tài chính: Kết quả hoặc Vấn đề – … · Thị trường: … · Con người: …'), 1)  # chép nguyên mẫu
-        noi_dung = lambda ghi: subprocess.run([sys.executable, '-I', str(kiem), '--content', ghi], capture_output=True, text=True).returncode
-        mau = 'Tài chính: Không có – video không nói về giao dịch · Thị trường: Kết quả – đoạn 2:10 về tự động hoá · Con người: Kết quả – màn chốt về tự chủ'
-        self.assertEqual(noi_dung(mau), 0)                                                          # nội dung: được ghi Không có
-        self.assertEqual(chay(mau), 1)                                                              # xử lý vấn đề: phải đủ ba phạm trù
-        self.assertEqual(noi_dung('Tài chính: Không có · Thị trường: Kết quả – đoạn 2:10 về tự động hoá · Con người: Kết quả – màn chốt'), 1)  # Không có phải kèm lý do
-        self.assertEqual(chay('Tài chính: Kết quả – tốn 20 phút · Tài chính: Vấn đề – sai hết rồi · Thị trường: Vấn đề – chưa có lời khách · Con người: Kết quả – dùng ngay'), 1)  # chấm một phạm trù hai lần
-        self.assertEqual(noi_dung('Tài chính: Không có – Kết quả – đoạn về giao dịch · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 1)  # hai phán định
-        self.assertEqual(noi_dung('Tài chính: Không có – video chỉ nói về thị trường: cách chăm khách · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 0)  # tên hướng trong lý do không phải nhãn
-        self.assertEqual(noi_dung('Tài chính: Không có – … … … · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 1)  # lý do rỗng
-        self.assertEqual(chay('Nội dung: ' + mau), 0)
-        self.assertEqual(chay('Đã kiểm: kiểm thử đạt. Tài chính: Kết quả – không chi tiền · Thị trường: Vấn đề – chưa giao thật · Con người: Kết quả – dùng ngay được'), 0)  # nhãn sau dấu chấm hết câu                                               # bài đăng lẻ qua quy trình gốc
-        self.assertEqual(chay('**Tài chính**: Kết quả – tốn 20 phút · **Thị trường**: Vấn đề – chưa có lời khách · **Con người**: Kết quả – dùng ngay'), 0)
-        for ten, bid in [('ROOT', 'deliver'), ('B1', 'write-back'), ('B6', 'write-back'), ('B7', 'write-back'), ('B8', 'write-back')]:
-            d = json.loads((HERE / 'leaves' / f'{ten}.json').read_text(encoding='utf-8'))
-            b = next(x for x in d['buoc'] if x['id'] == bid)
-            self.assertTrue(any('check-three-categories.py' in k for k in b.get('kiem', [])), f'{ten}:{bid} thiếu kiểm phiếu chấm')
-            self.assertTrue(b.get('kiem_lai'), f'{ten}:{bid} phải kiểm lại cả phiếu cũ')
+    def test_three_category_scorecard(self):
+        checker = HERE / 'check-three-categories.py'
+        run_checker = lambda note: subprocess.run([sys.executable, '-I', str(checker), note], capture_output=True, text=True).returncode
+        self.assertEqual(run_checker('Tài chính: Kết quả – tốn 20 phút · Thị trường: Vấn đề – chưa có lời khách · Con người: Kết quả – dùng ngay'), 0)
+        self.assertEqual(run_checker('Tài chính: Kết quả · Thị trường: Vấn đề'), 1)                      # thiếu Con người
+        self.assertEqual(run_checker('Tài chính: tốt · Thị trường: Kết quả · Con người: Kết quả'), 1)     # Tài chính chưa phán định
+        self.assertEqual(run_checker('Tài chính: Kết quả · Thị trường: Vấn đề · Con người: Kết quả'), 1)  # thiếu bằng chứng
+        self.assertEqual(run_checker('Tài chính: Kết quả hoặc Vấn đề – … · Thị trường: … · Con người: …'), 1)  # chép nguyên mẫu
+        run_content_checker = lambda note: subprocess.run([sys.executable, '-I', str(checker), '--content', note], capture_output=True, text=True).returncode
+        sample = 'Tài chính: Không có – video không nói về giao dịch · Thị trường: Kết quả – đoạn 2:10 về tự động hoá · Con người: Kết quả – màn chốt về tự chủ'
+        self.assertEqual(run_content_checker(sample), 0)                                                          # nội dung: được ghi Không có
+        self.assertEqual(run_checker(sample), 1)                                                              # xử lý vấn đề: phải đủ ba phạm trù
+        self.assertEqual(run_content_checker('Tài chính: Không có · Thị trường: Kết quả – đoạn 2:10 về tự động hoá · Con người: Kết quả – màn chốt'), 1)  # Không có phải kèm lý do
+        self.assertEqual(run_checker('Tài chính: Kết quả – tốn 20 phút · Tài chính: Vấn đề – sai hết rồi · Thị trường: Vấn đề – chưa có lời khách · Con người: Kết quả – dùng ngay'), 1)  # chấm một phạm trù hai lần
+        self.assertEqual(run_content_checker('Tài chính: Không có – Kết quả – đoạn về giao dịch · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 1)  # hai phán định
+        self.assertEqual(run_content_checker('Tài chính: Không có – video chỉ nói về thị trường: cách chăm khách · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 0)  # tên hướng trong lý do không phải nhãn
+        self.assertEqual(run_content_checker('Tài chính: Không có – … … … · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 1)  # lý do rỗng
+        self.assertEqual(run_checker('Nội dung: ' + sample), 0)
+        self.assertEqual(run_checker('Đã kiểm: kiểm thử đạt. Tài chính: Kết quả – không chi tiền · Thị trường: Vấn đề – chưa giao thật · Con người: Kết quả – dùng ngay được'), 0)  # nhãn sau dấu chấm hết câu                                               # bài đăng lẻ qua quy trình gốc
+        self.assertEqual(run_checker('**Tài chính**: Kết quả – tốn 20 phút · **Thị trường**: Vấn đề – chưa có lời khách · **Con người**: Kết quả – dùng ngay'), 0)
+        for name, step_id in [('ROOT', 'deliver'), ('B1', 'write-back'), ('B6', 'write-back'), ('B7', 'write-back'), ('B8', 'write-back')]:
+            leaf_data = json.loads((HERE / 'leaves' / f'{name}.json').read_text(encoding='utf-8'))
+            step = next(candidate for candidate in leaf_data['steps'] if candidate['id'] == step_id)
+            self.assertTrue(any('check-three-categories.py' in check for check in step.get('checks', [])), f'{name}:{step_id} thiếu kiểm phiếu chấm')
+            self.assertTrue(step.get('recheck'), f'{name}:{step_id} phải kiểm lại cả phiếu cũ')
 
-    def test_phan_vai(self):
-        kiem = HERE / 'check-role-assignment.py'
-        chay = lambda ghi: subprocess.run([sys.executable, '-I', str(kiem), ghi], capture_output=True, text=True).returncode
-        self.assertEqual(chay('Dựng video: tự làm vì skill dựng có sẵn · Đọc thử tiêu đề: giao ChatGPT vì cần người xem lạ độc lập'), 0)
-        self.assertEqual(chay('Soát mã cảnh: giao cho Codex vì cảnh chuyển động phức tạp'), 0)
-        self.assertEqual(chay('Dựng: tự làm'), 1)                                   # thiếu lý do
-        self.assertEqual(chay('Ảnh bìa: giao Midjourney vì đẹp hơn nhiều'), 1)      # AI không có trong đội
-        self.assertEqual(chay('làm hết'), 1)                                        # không ghi ai làm
-        self.assertEqual(chay('Dựng: tự làm vì … …'), 1)                             # lý do rỗng
-        self.assertEqual(chay('tự làm vì abcdef ghi gì'), 1)                         # thiếu tên phần việc
-        self.assertEqual(chay('Dựng: tự làm vì lý do lý do'), 1)                     # lý do giữ chỗ
-        self.assertEqual(chay('Dựng video: Claude tự làm vì skill dựng có sẵn'), 0)
-        for ten in ['ROOT', 'B1', 'B6', 'B7', 'B8']:
-            d = json.loads((HERE / 'leaves' / f'{ten}.json').read_text(encoding='utf-8'))
-            ids = [x['id'] for x in d['buoc']]
-            self.assertEqual(ids[1], 'assign-roles', f'{ten}: bước Phân vai phải nằm ngay sau bước đầu')
-            b = d['buoc'][1]
-            self.assertTrue(any('check-role-assignment.py' in k for k in b.get('kiem', [])), f'{ten}: thiếu bộ kiểm phân vai')
-            self.assertTrue(b.get('ap_dung_tu') and b.get('kiem_lai') and b.get('chan_buoc_moi'))
-            self.assertEqual(d['buoc'][2].get('can'), [ids[0]], f'{ten}: bước sau Phân vai phải dựa vào bước đầu để phiếu đang mở không hết hiệu lực')
+    def test_role_assignment(self):
+        checker = HERE / 'check-role-assignment.py'
+        run_checker = lambda note: subprocess.run([sys.executable, '-I', str(checker), note], capture_output=True, text=True).returncode
+        self.assertEqual(run_checker('Dựng video: tự làm vì skill dựng có sẵn · Đọc thử tiêu đề: giao ChatGPT vì cần người xem lạ độc lập'), 0)
+        self.assertEqual(run_checker('Soát mã cảnh: giao cho Codex vì cảnh chuyển động phức tạp'), 0)
+        self.assertEqual(run_checker('Dựng: tự làm'), 1)                                   # thiếu lý do
+        self.assertEqual(run_checker('Ảnh bìa: giao Midjourney vì đẹp hơn nhiều'), 1)      # AI không có trong đội
+        self.assertEqual(run_checker('làm hết'), 1)                                        # không ghi ai làm
+        self.assertEqual(run_checker('Dựng: tự làm vì … …'), 1)                             # lý do rỗng
+        self.assertEqual(run_checker('tự làm vì abcdef ghi gì'), 1)                         # thiếu tên phần việc
+        self.assertEqual(run_checker('Dựng: tự làm vì lý do lý do'), 1)                     # lý do giữ chỗ
+        self.assertEqual(run_checker('Dựng video: Claude tự làm vì skill dựng có sẵn'), 0)
+        for name in ['ROOT', 'B1', 'B6', 'B7', 'B8']:
+            leaf_data = json.loads((HERE / 'leaves' / f'{name}.json').read_text(encoding='utf-8'))
+            ids = [candidate['id'] for candidate in leaf_data['steps']]
+            self.assertEqual(ids[1], 'assign-roles', f'{name}: bước Phân vai phải nằm ngay sau bước đầu')
+            step = leaf_data['steps'][1]
+            self.assertTrue(any('check-role-assignment.py' in check for check in step.get('checks', [])), f'{name}: thiếu bộ kiểm phân vai')
+            self.assertTrue(step.get('applies_from') and step.get('recheck') and step.get('blocks_new_steps'))
+            self.assertEqual(leaf_data['steps'][2].get('depends_on'), [ids[0]], f'{name}: bước sau Phân vai phải dựa vào bước đầu để phiếu đang mở không hết hiệu lực')
 
-    def test_chen_buoc_moi_khong_pha_phieu(self):
-        self.pv('open', 'THU', self.P)
-        self.viet('a.txt'); self.pv('done', self.P, 'a')
-        self.viet('b.txt'); self.pv('done', self.P, 'b')
-        self.viet('ra.mp4', 'video'); self.pv('done', self.P, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
-        self.assertEqual(self.pv('check', self.P).returncode, 0)
+    def test_inserted_step_keeps_passed_ticket(self):
+        self.run_ticket('open', 'TEST', self.project)
+        self.write_file('a.txt'); self.run_ticket('done', self.project, 'a')
+        self.write_file('b.txt'); self.run_ticket('done', self.project, 'b')
+        self.write_file('output.mp4', 'video'); self.run_ticket('done', self.project, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
+        self.assertEqual(self.run_ticket('check', self.project).returncode, 0)
         import time
-        moi = {"id": "m", "ten": "bước mới", "ghi": "ghi", "ap_dung_tu": time.time() + 5}
-        la = {**LA, "buoc": [LA['buoc'][0], moi, {**LA['buoc'][1], "can": ["a"]}, *LA['buoc'][2:]]}
-        (Path(self.t.name) / 'leaves/THU.json').write_text(json.dumps(la), encoding='utf-8')
-        self.assertEqual(self.pv('check', self.P).returncode, 0)                    # phiếu đã đạt trước mốc: không đòi làm lại
-        (self.P / 'checks/ticket-passed.json').unlink()
-        r = self.pv('check', self.P); self.assertEqual(r.returncode, 1)              # phiếu đang dở: phải làm bước mới
-        self.assertNotIn('expired', (self.P / 'checks/work-ticket.md').read_text(encoding='utf-8'))  # bước cũ không hết hiệu lực
-        self.assertEqual(self.pv('done', self.P, 'm', '--note', 'đã ghi phân vai đủ').returncode, 0)
-        self.assertEqual(self.pv('check', self.P).returncode, 0)
-        lan_dau = json.loads((self.P / 'checks/ticket-passed.json').read_text())['dat_lan_dau']
-        self.assertEqual(self.pv('check', self.P).returncode, 0)                     # kiểm lại không đổi mốc đạt lần đầu
-        self.assertEqual(json.loads((self.P / 'checks/ticket-passed.json').read_text())['dat_lan_dau'], lan_dau)
+        new_step = {"id": "m", "name": "bước mới", "note": "note", "applies_from": time.time() + 5}
+        leaf = {**TEST_LEAF, "steps": [TEST_LEAF['steps'][0], new_step, {**TEST_LEAF['steps'][1], "depends_on": ["a"]}, *TEST_LEAF['steps'][2:]]}
+        (Path(self.temporary_directory.name) / 'leaves/TEST.json').write_text(json.dumps(leaf), encoding='utf-8')
+        self.assertEqual(self.run_ticket('check', self.project).returncode, 0)                    # phiếu đã đạt trước mốc: không đòi làm lại
+        (self.project / 'checks/ticket-passed.json').unlink()
+        result = self.run_ticket('check', self.project); self.assertEqual(result.returncode, 1)              # phiếu đang dở: phải làm bước mới
+        self.assertNotIn('expired', (self.project / 'checks/work-ticket.md').read_text(encoding='utf-8'))  # bước cũ không hết hiệu lực
+        self.assertEqual(self.run_ticket('done', self.project, 'm', '--note', 'đã ghi phân vai đủ').returncode, 0)
+        self.assertEqual(self.run_ticket('check', self.project).returncode, 0)
+        first_passed = json.loads((self.project / 'checks/ticket-passed.json').read_text())['first_passed_at']
+        self.assertEqual(self.run_ticket('check', self.project).returncode, 0)                     # kiểm lại không đổi mốc đạt lần đầu
+        self.assertEqual(json.loads((self.project / 'checks/ticket-passed.json').read_text())['first_passed_at'], first_passed)
 
-    def test_phieu_mo_lai_khong_dung_dau_dat_cu_va_buoc_chan(self):
+    def test_reopened_ticket_ignores_old_pass_and_blocking_step(self):
         import time
-        self.pv('open', 'THU', self.P)
-        self.viet('a.txt'); self.pv('done', self.P, 'a')
-        self.viet('b.txt'); self.pv('done', self.P, 'b')
-        self.viet('ra.mp4', 'video'); self.pv('done', self.P, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
-        self.assertEqual(self.pv('check', self.P).returncode, 0)
-        moi = {"id": "m", "ten": "bước mới", "ghi": "ghi", "ap_dung_tu": time.time() + 5, "chan_buoc_moi": True}
-        la = {**LA, "buoc": [LA['buoc'][0], moi, {**LA['buoc'][1], "can": ["a"]}, *LA['buoc'][2:]]}
-        (Path(self.t.name) / 'leaves/THU.json').write_text(json.dumps(la), encoding='utf-8')
-        self.pv('open', 'THU', self.P, '--fresh')
-        self.pv('done', self.P, 'a')
-        self.assertEqual(self.pv('done', self.P, 'b').returncode, 1)                 # bước chặn: chưa phân vai thì không làm bước mới
-        self.assertEqual(self.pv('check', self.P).returncode, 1)                     # dấu đạt của lần mở trước không miễn trừ
+        self.run_ticket('open', 'TEST', self.project)
+        self.write_file('a.txt'); self.run_ticket('done', self.project, 'a')
+        self.write_file('b.txt'); self.run_ticket('done', self.project, 'b')
+        self.write_file('output.mp4', 'video'); self.run_ticket('done', self.project, 'c', '--seen', 'đã xem đầu giữa cuối, mặt rõ')
+        self.assertEqual(self.run_ticket('check', self.project).returncode, 0)
+        new_step = {"id": "m", "name": "bước mới", "note": "note", "applies_from": time.time() + 5, "blocks_new_steps": True}
+        leaf = {**TEST_LEAF, "steps": [TEST_LEAF['steps'][0], new_step, {**TEST_LEAF['steps'][1], "depends_on": ["a"]}, *TEST_LEAF['steps'][2:]]}
+        (Path(self.temporary_directory.name) / 'leaves/TEST.json').write_text(json.dumps(leaf), encoding='utf-8')
+        self.run_ticket('open', 'TEST', self.project, '--fresh')
+        self.run_ticket('done', self.project, 'a')
+        self.assertEqual(self.run_ticket('done', self.project, 'b').returncode, 1)                 # bước chặn: chưa phân vai thì không làm bước mới
+        self.assertEqual(self.run_ticket('check', self.project).returncode, 1)                     # dấu đạt của lần mở trước không miễn trừ
 
-    def test_ghi_chu_khong_chay_lenh(self):
-        la = {**LA, "buoc": [{"id": "a", "ten": "giao", "ghi": "báo cáo", "kiem": ['test "{GHI}" = "a \\$HOME \\`id\\`"']}]}
-        (Path(self.t.name) / 'leaves/THU.json').write_text(json.dumps(la), encoding='utf-8')
-        self.pv('open', 'THU', self.P)
-        self.assertEqual(self.pv('done', self.P, 'a', '--note', 'a $HOME `id`').returncode, 0)   # ký tự đặc biệt giữ nguyên chữ
+    def test_note_is_not_executed(self):
+        leaf = {**TEST_LEAF, "steps": [{"id": "a", "name": "giao", "note": "báo cáo", "checks": ['test "{NOTE}" = "a \\$HOME \\`id\\`"']}]}
+        (Path(self.temporary_directory.name) / 'leaves/TEST.json').write_text(json.dumps(leaf), encoding='utf-8')
+        self.run_ticket('open', 'TEST', self.project)
+        self.assertEqual(self.run_ticket('done', self.project, 'a', '--note', 'a $HOME `id`').returncode, 0)   # ký tự đặc biệt giữ nguyên chữ
 
-    def test_moi_la_dung_khung(self):
-        for f in sorted((HERE / 'leaves').glob('*.json')):
-            d = json.loads(f.read_text(encoding='utf-8'))
-            self.assertEqual(d['la'], f.stem, f.name)
-            ids = [b['id'] for b in d['buoc']]
-            self.assertEqual(len(ids), len(set(ids)), f.name)
-            for b in d['buoc']:
-                self.assertTrue(b.get('ten'), f'{f.name}:{b["id"]}')
-                for k in b.get('can', []):
-                    self.assertIn(k, ids, f'{f.name}:{b["id"]} dựa vào bước không có')
+    def test_every_leaf_has_valid_structure(self):
+        for leaf_file in sorted((HERE / 'leaves').glob('*.json')):
+            leaf_data = json.loads(leaf_file.read_text(encoding='utf-8'))
+            self.assertEqual(leaf_data['code'], leaf_file.stem, leaf_file.name)
+            ids = [step['id'] for step in leaf_data['steps']]
+            self.assertEqual(len(ids), len(set(ids)), leaf_file.name)
+            for step in leaf_data['steps']:
+                self.assertTrue(step.get('name'), f'{leaf_file.name}:{step["id"]}')
+                for dependency in step.get('depends_on', []):
+                    self.assertIn(dependency, ids, f'{leaf_file.name}:{step["id"]} dựa vào bước không có')
 
 
 if __name__ == '__main__':

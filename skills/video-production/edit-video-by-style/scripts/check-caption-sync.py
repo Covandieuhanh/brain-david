@@ -10,70 +10,72 @@ không có phụ đề; soát chữ không bắt được, phải render lại b
 - Thử bản gốc trước; dính câu ảo "Hãy subscribe cho kênh…" (whisper hay bịa ở chỗ quán ồn) thì thử bản lọc dải tiếng, rồi bản tăng âm.
   Lọc trước không tốt hơn: ở tập trên, bản lọc ảo giác nhiều hơn bản gốc.
 - Mỗi mốc lấy từ khúc không ảo giác có tâm gần nhất; ghép chữ phụ đề với chữ chép lại (difflib) → lệch của từng dòng."""
-import argparse, difflib, glob, json, os, re, shutil, statistics as st, subprocess, sys, tempfile, unicodedata
+import argparse, difflib, glob, json, os, re, shutil, statistics, subprocess, sys, tempfile, unicodedata
 
-ap = argparse.ArgumentParser()
-ap.add_argument('nguon'); ap.add_argument('phude')
-ap.add_argument("--from", dest='tu', type=float, default=None); ap.add_argument("--to", dest='den', type=float, default=None)
-ap.add_argument("--fix", dest='sua', default=None); ap.add_argument('--model', default=os.path.expanduser('~/whisper-models/ggml-large-v3-turbo.bin'))
-A = ap.parse_args()
-norm = lambda s: re.sub(r'[^\w]', '', unicodedata.normalize('NFC', s.lower()))
-S = json.load(open(A.phude))
-if not S: sys.exit('phụ đề rỗng')
-a0 = A.tu if A.tu is not None else max(0, S[0][0] - 2); a1 = A.den if A.den is not None else S[-1][1] + 2
-S = [list(x) for x in S if a0 - 0.05 <= x[0] < a1]
-tmp = tempfile.mkdtemp(prefix='khop-tieng-')
-ff = shutil.which('ffmpeg') or '/opt/homebrew/bin/ffmpeg'; wc = shutil.which('whisper-cli') or '/opt/homebrew/bin/whisper-cli'
+parser = argparse.ArgumentParser()
+parser.add_argument('source'); parser.add_argument('captions')
+parser.add_argument("--from", dest='from_time', type=float, default=None); parser.add_argument("--to", dest='to_time', type=float, default=None)
+parser.add_argument("--fix", dest='fix_path', default=None); parser.add_argument('--model', default=os.path.expanduser('~/whisper-models/ggml-large-v3-turbo.bin'))
+arguments = parser.parse_args()
+normalize = lambda text: re.sub(r'[^\w]', '', unicodedata.normalize('NFC', text.lower()))
+captions = json.load(open(arguments.captions))
+if not captions: sys.exit('phụ đề rỗng')
+range_start = arguments.from_time if arguments.from_time is not None else max(0, captions[0][0] - 2)
+range_end = arguments.to_time if arguments.to_time is not None else captions[-1][1] + 2
+captions = [list(line) for line in captions if range_start - 0.05 <= line[0] < range_end]
+temporary_dir = tempfile.mkdtemp(prefix='caption-sync-')
+ffmpeg_path = shutil.which('ffmpeg') or '/opt/homebrew/bin/ffmpeg'; whisper_path = shutil.which('whisper-cli') or '/opt/homebrew/bin/whisper-cli'
 
-def chep(a):
-    f = os.path.join(tmp, f'{a:.2f}')
-    for af in ('anull', 'highpass=f=150,lowpass=f=3900', 'volume=2,highpass=f=100'):
-        subprocess.run([ff, '-v', 'error', '-y', '-ss', f'{a:.2f}', '-t', '20', '-i', A.nguon, '-ac', '1', '-ar', '16000', '-af', af, f + '.wav'])
-        subprocess.run([wc, '-m', A.model, '-l', 'vi', '-np', '-mc', '0', '-ml', '1', '-sow', '-ojf', '-of', f, '-f', f + '.wav'],
+def transcribe_chunk(chunk_start):
+    base_path = os.path.join(temporary_dir, f'{chunk_start:.2f}')
+    for audio_filter in ('anull', 'highpass=f=150,lowpass=f=3900', 'volume=2,highpass=f=100'):
+        subprocess.run([ffmpeg_path, '-v', 'error', '-y', '-ss', f'{chunk_start:.2f}', '-t', '20', '-i', arguments.source, '-ac', '1', '-ar', '16000', '-af', audio_filter, base_path + '.wav'])
+        subprocess.run([whisper_path, '-m', arguments.model, '-l', 'vi', '-np', '-mc', '0', '-ml', '1', '-sow', '-ojf', '-of', base_path, '-f', base_path + '.wav'],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        try: d = json.load(open(f + '.json'))
+        try: data = json.load(open(base_path + '.json'))
         except Exception: continue
-        if not any('subscribe' in t['text'].lower() for t in d['transcription']):
-            return [(a + t['offsets']['from'] / 1000, a + t['offsets']['to'] / 1000, norm(t['text'])) for t in d['transcription'] if norm(t['text'])]
+        if not any('subscribe' in token['text'].lower() for token in data['transcription']):
+            return [(chunk_start + token['offsets']['from'] / 1000, chunk_start + token['offsets']['to'] / 1000, normalize(token['text']))
+                    for token in data['transcription'] if normalize(token['text'])]
     return None   # cả ba bản đều ảo giác → bỏ khúc
 
-CH = {}
-for base in (a0, a0 + 7.5):
-    a = base
-    while a < a1:
-        r = chep(a)
-        if r is not None: CH[a] = r
-        a += 15
-shutil.rmtree(tmp, ignore_errors=True)
-best = lambda t: min((c for c in CH if c <= t < c + 20), key=lambda c: abs(t - (c + 10)), default=None)
-W = sorted(w for c, ws in CH.items() for w in ws if best(w[0]) == c)
+chunks = {}
+for base in (range_start, range_start + 7.5):
+    chunk_start = base
+    while chunk_start < range_end:
+        result = transcribe_chunk(chunk_start)
+        if result is not None: chunks[chunk_start] = result
+        chunk_start += 15
+shutil.rmtree(temporary_dir, ignore_errors=True)
+best_chunk = lambda seconds: min((start for start in chunks if start <= seconds < start + 20), key=lambda start: abs(seconds - (start + 10)), default=None)
+heard_words = sorted(word for start, words in chunks.items() for word in words if best_chunk(word[0]) == start)
 
-sw, own = [], []
-for k, (_, _, t) in enumerate(S):
-    for w in t.split():
-        if norm(w): sw.append(norm(w)); own.append(k)
-sm = difflib.SequenceMatcher(None, sw, [w[2] for w in W], autojunk=False); hit = {}
-for b in sm.get_matching_blocks():
-    for j in range(b.size): hit[b.a + j] = W[b.b + j]
-rows, lech = [], []
-for k, (a, b, t) in enumerate(S):
-    idx = [i for i, o in enumerate(own) if o == k]; m = [i for i in idx if i in hit]
-    if len(m) < max(1, 0.6 * len(idx)): continue
-    s = hit[m[0]][0] - 0.22 * (m[0] - idx[0]); d = s - a
-    rows.append((k, a, s, d, t))
-    if abs(d) > 3: lech.append((k, a, s, d, t))
-md = [f'# Phụ đề khớp tiếng — {os.path.basename(A.phude)} ({a0:.0f}–{a1:.0f} s)',
-      f'{len(S)} dòng · đo được {len(rows)} · lệch trung vị {st.median([r[3] for r in rows]) if rows else 0:+.2f} s · '
-      f'lệch 1,5–3 s: {sum(1 for r in rows if 1.5 < abs(r[3]) <= 3)} (sai số chép lời, nghe lại nếu dồn một chỗ) · **lệch > 3 s: {len(lech)}**', '',
-      '| giây phụ đề | giây nghe được | lệch | chữ |', '|---|---|---|---|']
-md += [f'| {a:.2f} | {s:.2f} | {d:+.2f} | {t} |' for _, a, s, d, t in rows if abs(d) > 1.5]
-out = os.path.splitext(A.phude)[0] + '.sync-check.md'
-open(out, 'w', encoding='utf-8').write('\n'.join(md) + '\n'); print('\n'.join(md[:3])); print(out)
-if A.sua:
-    N = [list(x) for x in S]
-    for k, a, s, d, t in lech:
-        dur = N[k][1] - N[k][0]; N[k][0] = round(s, 2); N[k][1] = round(s + dur, 2)
-    N.sort(key=lambda x: x[0])
-    for i in range(len(N) - 1): N[i][1] = round(min(max(N[i][1], N[i][0] + 0.7), N[i + 1][0]), 2)
-    json.dump(N, open(A.sua, 'w'), ensure_ascii=False, indent=0); print('→', A.sua, f'(thay {len(lech)} dòng)')
-sys.exit(1 if lech else 0)
+caption_words, owner_lines = [], []
+for line_index, (_, _, text) in enumerate(captions):
+    for word in text.split():
+        if normalize(word): caption_words.append(normalize(word)); owner_lines.append(line_index)
+matcher = difflib.SequenceMatcher(None, caption_words, [word[2] for word in heard_words], autojunk=False); hits = {}
+for block in matcher.get_matching_blocks():
+    for j in range(block.size): hits[block.a + j] = heard_words[block.b + j]
+rows, offsets = [], []
+for line_index, (start, end, text) in enumerate(captions):
+    word_indexes = [i for i, owner in enumerate(owner_lines) if owner == line_index]; matched = [i for i in word_indexes if i in hits]
+    if len(matched) < max(1, 0.6 * len(word_indexes)): continue
+    heard_start = hits[matched[0]][0] - 0.22 * (matched[0] - word_indexes[0]); offset = heard_start - start
+    rows.append((line_index, start, heard_start, offset, text))
+    if abs(offset) > 3: offsets.append((line_index, start, heard_start, offset, text))
+report = [f'# Phụ đề khớp tiếng — {os.path.basename(arguments.captions)} ({range_start:.0f}–{range_end:.0f} s)',
+          f'{len(captions)} dòng · đo được {len(rows)} · lệch trung vị {statistics.median([row[3] for row in rows]) if rows else 0:+.2f} s · '
+          f'lệch 1,5–3 s: {sum(1 for row in rows if 1.5 < abs(row[3]) <= 3)} (sai số chép lời, nghe lại nếu dồn một chỗ) · **lệch > 3 s: {len(offsets)}**', '',
+          '| giây phụ đề | giây nghe được | lệch | chữ |', '|---|---|---|---|']
+report += [f'| {start:.2f} | {heard_start:.2f} | {offset:+.2f} | {text} |' for _, start, heard_start, offset, text in rows if abs(offset) > 1.5]
+out = os.path.splitext(arguments.captions)[0] + '.sync-check.md'
+open(out, 'w', encoding='utf-8').write('\n'.join(report) + '\n'); print('\n'.join(report[:3])); print(out)
+if arguments.fix_path:
+    fixed = [list(line) for line in captions]
+    for line_index, start, heard_start, offset, text in offsets:
+        duration = fixed[line_index][1] - fixed[line_index][0]; fixed[line_index][0] = round(heard_start, 2); fixed[line_index][1] = round(heard_start + duration, 2)
+    fixed.sort(key=lambda line: line[0])
+    for i in range(len(fixed) - 1): fixed[i][1] = round(min(max(fixed[i][1], fixed[i][0] + 0.7), fixed[i + 1][0]), 2)
+    json.dump(fixed, open(arguments.fix_path, 'w'), ensure_ascii=False, indent=0); print('→', arguments.fix_path, f'(thay {len(offsets)} dòng)')
+sys.exit(1 if offsets else 0)

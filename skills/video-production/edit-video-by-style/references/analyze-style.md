@@ -19,10 +19,10 @@ Cần thì cắt thêm khung ở mốc cụ thể: `ffmpeg -ss <giây> -i refere
 
 | Hạng mục | Câu hỏi | Ghi vào |
 |---|---|---|
-| Màu | Mẫu dùng nền tối hay sáng? (chỉ để chọn biến thể `kenh` hay `sang-huynh-sang`; số màu của mẫu chỉ là tư liệu) | biến thể `giao_dien`, không sửa `C` |
+| Màu | Mẫu dùng nền tối hay sáng? (chỉ để chọn biến thể `channel` hay `sang-huynh-light`; số màu của mẫu chỉ là tư liệu) | biến thể `theme`, không sửa `COLORS` |
 | Chữ | Cỡ tương đối, chữ hiện từng từ hay cả khối, chỗ nhấn ở đâu? (font cố định `HEAD` Barlow Condensed và `BODY` Be Vietnam Pro; từ nhấn là `HEAD` đậm màu nhấn gạch chân) | kịch bản cảnh |
 | Thẻ | Thẻ đặt ở đâu, xếp các dòng thế nào, có nhãn nhỏ phía trên không? (bo góc, viền, bóng theo bộ nhận diện chung) | bố cục component |
-| Chuyển động | Bật nảy (spring) hay trượt mượt? Nhanh (tối đa 8 khung) hay chậm? Chữ hiện từng từ, từng dòng hay cả khối? Có đường kẻ tự vẽ, số đếm chạy không? | `pop`, `ease`, thời lượng vào/ra |
+| Chuyển động | Bật nảy (spring) hay trượt mượt? Nhanh (tối đa 8 khung) hay chậm? Chữ hiện từng từ, từng dòng hay cả khối? Có đường kẻ tự vẽ, số đếm chạy không? | `popSpring`, `ease`, thời lượng vào/ra |
 | Loại cảnh | Có cảnh toàn màn hình không? Biểu đồ, sơ đồ, dòng thời gian, danh sách tick, so sánh 2 cột, ảnh dồn dập? | chọn loại cảnh / viết component mới |
 | Vị trí | Lớp phủ đặt cạnh mặt, dưới mặt hay giữa? (dù mẫu thế nào, KHÔNG che mặt người nói — `face-position.sh` xử lý việc này) | bố cục component; vị trí từng cảnh = position.js |
 | Mật độ | Trung bình bao nhiêu giây có một hiệu ứng? Bao nhiêu % thời lượng là toàn màn hình? | nhịp trong scenes.js |
@@ -51,7 +51,7 @@ Font cố định của mọi hiệu ứng là Barlow Condensed (`HEAD`, chữ t
 ## Khi mẫu khác hẳn template
 
 Template chỉ là điểm xuất phát. Nếu mẫu dùng thứ template không có (ví dụ phụ đề chạy theo từng chữ, khung ảnh polaroid,
-nhãn dán emoji, hiệu ứng zoom vào mặt, chia đôi màn hình), Claude viết component mới trong `components/` (hoặc cảnh tự vẽ `ve`, khối 07) theo bộ nhận diện chung, đăng ký trong
+nhãn dán emoji, hiệu ứng zoom vào mặt, chia đôi màn hình), Claude viết component mới trong `components/` (hoặc cảnh tự vẽ `drawing`, khối 07) theo bộ nhận diện chung, đăng ký trong
 `source.jsx` (TYPES), chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng.
 Hiệu ứng tác động lên chính video gốc (zoom mặt, cắt nhịp, đổi màu) không làm bằng clip phủ được — làm trong
 `export-final.py` bằng filter ffmpeg (ví dụ `zoompan`/`crop` theo đoạn).

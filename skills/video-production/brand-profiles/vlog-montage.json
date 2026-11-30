@@ -1,20 +1,20 @@
 {
  "_": "Vlog ghép nhiều clip — hình mẫu chính: Khoai Lang Thang + Jessie Luong. Xem vlog-montage.md.",
- "mo_dau": {
-  "canh_cam_phach": 2,
-  "max_canh_mat_can": 2
+ "opening": {
+  "thrilling_scenes": 2,
+  "max_close_up_scenes": 2
  },
- "nhip_cat_s": {
-  "soi": [
+ "cut_rhythm_seconds": {
+  "lively": [
    2.2,
    2.7
   ],
-  "lang": [
+  "calm": [
    4,
    6
   ]
  },
- "the_vong": "chi_thu_thach",
- "tach_phan_khi_dai_hon_s": 1500,
- "nhac_duoi_giong_LU": 23
+ "round_card": "challenge_only",
+ "split_parts_when_longer_than_seconds": 1500,
+ "music_ducking_LU": 23
 }

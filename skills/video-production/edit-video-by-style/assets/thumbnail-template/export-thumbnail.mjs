@@ -5,12 +5,12 @@ import {fileURLToPath} from 'node:url';
 import {bundle} from '@remotion/bundler';
 import {renderStill, selectComposition} from '@remotion/renderer';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const [json, out] = process.argv.slice(2);
+const templateDirectory = path.dirname(fileURLToPath(import.meta.url));
+const [json, outputPath] = process.argv.slice(2);
 const inputProps = JSON.parse(json);
 // public riêng (chỉ ảnh nền) — không để bundler chép cả public/ của dự án (clip video nặng)
-const serveUrl = await bundle({entryPoint: path.join(here, 'entry.jsx'), publicDir: path.join(here, 'public')});
-const comp = await selectComposition({serveUrl, id: 'thumbnail', inputProps});
-await renderStill({serveUrl, composition: comp, frame: 0, output: path.resolve(out), imageFormat: 'png', inputProps});
+const serveUrl = await bundle({entryPoint: path.join(templateDirectory, 'entry.jsx'), publicDir: path.join(templateDirectory, 'public')});
+const composition = await selectComposition({serveUrl, id: 'thumbnail', inputProps});
+await renderStill({serveUrl, composition, frame: 0, output: path.resolve(outputPath), imageFormat: 'png', inputProps});
 fs.rmSync(serveUrl, {recursive: true, force: true});
-console.log('ok', out);
+console.log('ok', outputPath);

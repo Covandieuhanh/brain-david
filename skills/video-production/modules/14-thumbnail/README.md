@@ -24,7 +24,7 @@ description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang, chỉ dùng
   cho video này) — không bao giờ lấy mặt, cảnh, ảnh từ video / dự án khác, kể cả khi "đẹp hơn" hay thuận tiện (trường hợp thumbnail podcast từng
   lấy mặt từ vlog Miếu Bà Cam là sai). AI không hỏi "lấy ảnh từ video cũ" như một lựa chọn. Podcast không mặt: theo mẫu dưới (hình vẽ
   theo nội dung là ngoại lệ duy nhất của luật lấy khung từ video).
-- Lệnh bản dự phòng: `THUMB_TOP=<px> zsh edit-video-by-style/scripts/thumbnail.sh "$P" <giây | cN@giây | ảnh> "<dòng dẫn>" "<DÒNG CHÍNH>" <số> [left|right] [vị trí] [phóng]`.
+- Lệnh bản dự phòng: `THUMBNAIL_TOP=<px> zsh edit-video-by-style/scripts/thumbnail.sh "$P" <giây | cN@giây | ảnh> "<dòng dẫn>" "<DÒNG CHÍNH>" <số> [left|right] [vị trí] [mức phóng]`.
 - Ảnh ChatGPT lưu bằng ảnh chụp vùng phóng to (không tải tệp khi David chưa cho phép), xuất 1280×720 về `publishing/thumbnail-N.jpg` kèm bản @160.
 
 ## Mẫu ảnh bìa podcast không mặt (mẫu: `standard-samples/thumbnail-podcast/standard.jpg`)
@@ -39,8 +39,8 @@ Video chỉ có tiếng thì bìa **không có mặt người**, kể cả ảnh
 - Rà soát bản @160: người xem đọc được tiêu đề và nhận ra hình.
 
 ```bash
-THUMB_HINH=list THUMB_TAG=PODCAST zsh edit-video-by-style/scripts/thumbnail.sh "$P" - "MÌNH GIỎI" "CÁI GÌ?" 1
+THUMBNAIL_ICON=list THUMBNAIL_TAG=PODCAST zsh edit-video-by-style/scripts/thumbnail.sh "$P" - "MÌNH GIỎI" "CÁI GÌ?" 1
 ```
-`THUMB_HINH` = `list` hoặc tên trong `ICONS` của `asset-library/icons.jsx` (puzzle, target, people, tree...). Khi thiếu hình phù hợp, người dựng vẽ thêm vào `ICONS`. Nền và hình nằm ở `assets/thumbnail-template/podcast-visuals.jsx`.
+`THUMBNAIL_ICON` = `list` hoặc tên trong `ICONS` của `asset-library/icons.jsx` (puzzle, target, people, tree...). Khi thiếu hình phù hợp, người dựng vẽ thêm vào `ICONS`. Nền và hình nằm ở `assets/thumbnail-template/podcast-visuals.jsx`.
 
 **Căn cứ:** 5 kênh podcast không mặt có lượt xem cao (Better Version, Tri Kỷ Cảm Xúc, Hieu Nguyen, Vì sao thế nhỉ!, Tư Duy Và Sách) đều dùng hình theo nội dung cộng câu ngắn. Chỉ là mẫu nhỏ, có thể thử thêm bằng Test & Compare của YouTube.

@@ -18,15 +18,15 @@ description: "Lỗi thường gặp riêng khi dựng podcast và cách tránh."
 - Khi cần numpy, `install-python.sh` cài vào `~/.cache/edit-video-by-style/podcast-venv` (python của hệ thống không có numpy).
 
 ## Render
-- Sân khấu `nen` render mất khoảng 1,5× thời lượng (60 s thành 93 s). Đổi TOPICS/STAGE/speakers thì phải
-  render lại `nen` (tốn nhiều thời gian) nên Claude chốt kỹ ở bước chụp thử.
+- Sân khấu `background` render mất khoảng 1,5× thời lượng (60 s thành 93 s). Đổi TOPICS/STAGE/speakers thì phải
+  render lại `background` (tốn nhiều thời gian) nên Claude chốt kỹ ở bước chụp thử.
 - Khung ngang ban đầu được làm theo kiểu pillar (sân khấu dọc ở giữa + chữ hai bên) thì David không muốn: **khung ngang là thiết kế toàn khung**.
   Hiện tại projects.js dùng 1920×1080, `theme.js` giữ SAFE dọc (dải lớp phủ 830×435) khi `podcast`, `podcast-frame.js` cung cấp hình học của khung thật.
 - Dải lớp phủ căn giữa khung ngang thì chạm vòng micro bên phải; căn giữa khung dọc thì lệch sang cột nút (vùng an toàn dọc không cân:
   lề phải 180), nên dải lớp phủ căn trái theo vùng an toàn ở cả hai khung.
 - Cảnh toàn màn hình của bản dọc vẽ theo toạ độ 1080×1920 thì bị vỡ ở khung ngang. Mỗi loại cảnh cần bản ngang riêng (full-screen-horizontal.jsx).
 - Khung ngang: tên người nói đặt dưới ý đang bàn (y 600) bị thẻ hoặc chữ lớn đè lên, nên tên được đặt dưới vòng micro bên phải (lớp phủ căn trái không chạm tới).
-- `render-layers.mjs` không có tham số thì render cả `nen`; `render-layers.mjs <id>` chỉ render cảnh đó.
+- `render-layers.mjs` không có tham số thì render cả `background`; `render-layers.mjs <id>` chỉ render cảnh đó.
 - Khi chụp thử cảnh có `start` sau mốc chụp, bản xem trước lấy khung 0 (trống) — mốc chụp phải nằm trong cảnh.
 
 ## Chữ tiếng Việt

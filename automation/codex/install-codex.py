@@ -14,80 +14,80 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 HOME = Path.home()
-SK = HOME / '.agents/skills'
-CX = HOME / '.codex'
-SAO = CX / 'backups' / f'install-codex-{time.strftime("%Y%m%d-%H%M%S")}'
-PY = 'python3'   # tên lệnh, không ghi đường dẫn có số phiên bản (nâng cấp Python không làm gãy hook)
+SKILLS_DIRECTORY = HOME / '.agents/skills'
+CODEX_DIRECTORY = HOME / '.codex'
+BACKUP_DIRECTORY = CODEX_DIRECTORY / 'backups' / f'install-codex-{time.strftime("%Y%m%d-%H%M%S")}'
+PYTHON = 'python3'   # tên lệnh, không ghi đường dẫn có số phiên bản (nâng cấp Python không làm gãy hook)
 
 
-def sao_luu(p):
-    SAO.mkdir(parents=True, exist_ok=True)
-    shutil.move(str(p), str(SAO / p.name))
-    print(f'  sao lưu {p} → {SAO / p.name}')
+def back_up(path):
+    BACKUP_DIRECTORY.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(path), str(BACKUP_DIRECTORY / path.name))
+    print(f'  sao lưu {path} → {BACKUP_DIRECTORY / path.name}')
 
 
 # 1. skill
-rieng = set()
-pr = REPO / 'automation/mac-only-list.txt'
-if pr.exists():
-    rieng = {l.strip().rstrip('/') for l in pr.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')}
-SK.mkdir(parents=True, exist_ok=True)
-ten_dung = set()
-for f in sorted(REPO.glob('skills/**/SKILL.md')):
-    d = f.parent
-    rel = str(d.relative_to(REPO))
-    if any(rel == r or rel.startswith(r + '/') for r in rieng):
+mac_only = set()
+mac_only_list = REPO / 'automation/mac-only-list.txt'
+if mac_only_list.exists():
+    mac_only = {line.strip().rstrip('/') for line in mac_only_list.read_text(encoding='utf-8').splitlines() if line.strip() and not line.startswith('#')}
+SKILLS_DIRECTORY.mkdir(parents=True, exist_ok=True)
+used_names = set()
+for skill_file in sorted(REPO.glob('skills/**/SKILL.md')):
+    skill_directory = skill_file.parent
+    relative = str(skill_directory.relative_to(REPO))
+    if any(relative == prefix or relative.startswith(prefix + '/') for prefix in mac_only):
         continue
-    ten = d.name
-    ten_dung.add(ten)
-    dich = SK / ten
-    if dich.is_symlink() and Path(os.readlink(dich)).resolve() == d.resolve():
+    name = skill_directory.name
+    used_names.add(name)
+    target = SKILLS_DIRECTORY / name
+    if target.is_symlink() and Path(os.readlink(target)).resolve() == skill_directory.resolve():
         continue
-    if dich.exists() or dich.is_symlink():
-        sao_luu(dich)
-    dich.symlink_to(d)
-    print(f'  skill {ten} → {d}')
-for p in SK.iterdir():   # bí danh cũ trỏ vào repo dưới tên khác: bỏ để không trùng skill
-    if p.is_symlink() and p.name not in ten_dung and str(REPO) in str(Path(os.readlink(p)).resolve()):
-        sao_luu(p)
+    if target.exists() or target.is_symlink():
+        back_up(target)
+    target.symlink_to(skill_directory)
+    print(f'  skill {name} → {skill_directory}')
+for path in SKILLS_DIRECTORY.iterdir():   # bí danh cũ trỏ vào repo dưới tên khác: bỏ để không trùng skill
+    if path.is_symlink() and path.name not in used_names and str(REPO) in str(Path(os.readlink(path)).resolve()):
+        back_up(path)
 
 # 2. AGENTS.md toàn cục
 import re
-mau = (REPO / 'automation/codex/AGENTS.template.md').read_text(encoding='utf-8')
-mau = re.sub(r'\A---\n.*?\n---\n+', '', mau, flags=re.S).replace('{REPO}', str(REPO))   # bỏ phần mô tả đầu file
-ag = CX / 'AGENTS.md'
-CX.mkdir(exist_ok=True)
-if not ag.exists() or ag.read_text(encoding='utf-8') != mau:
-    if ag.exists():
-        SAO.mkdir(parents=True, exist_ok=True); shutil.copy2(ag, SAO / 'AGENTS.md')
-    ag.write_text(mau, encoding='utf-8')
-    print(f'  ghi {ag}')
+template = (REPO / 'automation/codex/AGENTS.template.md').read_text(encoding='utf-8')
+template = re.sub(r'\A---\n.*?\n---\n+', '', template, flags=re.S).replace('{REPO}', str(REPO))   # bỏ phần mô tả đầu file
+agents_file = CODEX_DIRECTORY / 'AGENTS.md'
+CODEX_DIRECTORY.mkdir(exist_ok=True)
+if not agents_file.exists() or agents_file.read_text(encoding='utf-8') != template:
+    if agents_file.exists():
+        BACKUP_DIRECTORY.mkdir(parents=True, exist_ok=True); shutil.copy2(agents_file, BACKUP_DIRECTORY / 'AGENTS.md')
+    agents_file.write_text(template, encoding='utf-8')
+    print(f'  ghi {agents_file}')
 
 # 3. hook
-hf = CX / 'hooks.json'
-cfg = json.loads(hf.read_text(encoding='utf-8')) if hf.exists() else {}
-hooks = cfg.setdefault('hooks', {})
-can = {
-    'SessionStart': (f'{PY} -I {REPO}/automation/codex/session-start-load.py', ('session-start-load.py', 'david-brain-session-start.py')),
-    'UserPromptSubmit': (f'{PY} -I {REPO}/automation/work-ticket/ticket-reminder.py', ('ticket-reminder.py',)),
+hooks_file = CODEX_DIRECTORY / 'hooks.json'
+configuration = json.loads(hooks_file.read_text(encoding='utf-8')) if hooks_file.exists() else {}
+hooks = configuration.setdefault('hooks', {})
+wanted_hooks = {
+    'SessionStart': (f'{PYTHON} -I {REPO}/automation/codex/session-start-load.py', ('session-start-load.py', 'david-brain-session-start.py')),
+    'UserPromptSubmit': (f'{PYTHON} -I {REPO}/automation/work-ticket/ticket-reminder.py', ('ticket-reminder.py',)),
 }
 sys.path.insert(0, str(Path(REPO) / 'automation'))   # hook trỏ vào tệp không còn trong repo thì bỏ trước khi ghi hook mới
-from stale_hooks import bo_hook_gay
-bo_hook_gay(hooks, REPO)
-for su_kien, (cmd, dau) in can.items():
-    ds = hooks.setdefault(su_kien, [])
-    co = [h for g in ds for h in g.get('hooks', []) if any(x in h.get('command', '') for x in dau)]
-    for h in co:
-        h['command'] = cmd
-    if not co:
-        ds.append({'hooks': [{'type': 'command', 'command': cmd, 'timeout': 10}]})
-    print(f'  hook {su_kien}: {cmd}')
-if hf.exists():
-    SAO.mkdir(parents=True, exist_ok=True); shutil.copy2(hf, SAO / 'hooks.json')
-hf.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+from stale_hooks import remove_broken_hooks
+remove_broken_hooks(hooks, REPO)
+for event, (command, markers) in wanted_hooks.items():
+    groups = hooks.setdefault(event, [])
+    existing = [hook for group in groups for hook in group.get('hooks', []) if any(marker in hook.get('command', '') for marker in markers)]
+    for hook in existing:
+        hook['command'] = command
+    if not existing:
+        groups.append({'hooks': [{'type': 'command', 'command': command, 'timeout': 10}]})
+    print(f'  hook {event}: {command}')
+if hooks_file.exists():
+    BACKUP_DIRECTORY.mkdir(parents=True, exist_ok=True); shutil.copy2(hooks_file, BACKUP_DIRECTORY / 'hooks.json')
+hooks_file.write_text(json.dumps(configuration, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 # Nhật ký phiên Codex: chưa có thì cài (đã có thì giữ nguyên lệnh, kể cả kho nhật ký David đã chọn)
-if not any('/work-log/record.py' in h.get('command', '') and 'codex' in h.get('command', '')
-           for ds in hooks.values() for g in ds for h in g.get('hooks', [])):
+if not any('/work-log/record.py' in hook.get('command', '') and 'codex' in hook.get('command', '')
+           for groups in hooks.values() for group in groups for hook in group.get('hooks', [])):
     import subprocess
     subprocess.run([sys.executable, '-I', str(REPO / 'automation' / 'work-log' / 'install.py'), 'codex'], check=False)
 print('Xong. Mở phiên Codex mới; lần đầu vào /hooks chọn Trust cho hook mới.')

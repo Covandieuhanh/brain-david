@@ -6,7 +6,7 @@ description: "Thiết kế kịch bản cảnh motion graphics: chọn bố cụ
 
 > Chọn bố cục theo `../../layout-design/` và khối 07 (bố cục tự cân, không con số bắt buộc). File này là bảng loại cảnh + props + cách
 > trích chữ. Lớp chữ to / thẻ có câu trích dài là kiểu cũ — khung dựng tự đổi chúng thành toàn màn hình, không câu trích; cảnh mới ưu
-> tiên `illus`, `nhan`, `bocuc`, `diagram`, `ve`.
+> tiên `illustration`, `emphasis`, `layout`, `diagram`, `drawing`.
 
 ## Các loại cảnh có sẵn trong template
 
@@ -14,13 +14,13 @@ description: "Thiết kế kịch bản cảnh motion graphics: chọn bố cụ
 |---|---|---|---|
 | `hook` | chữ (V4) | Thẻ tít 0–3 s — chỉ khi David yêu cầu (khối 06), chữ nguyên văn | eyebrow, lines[2], accentLine |
 | `lower` | chữ (V4) | Giới thiệu người nói khi họ tự nói tên | name, role |
-| `illus` | **toàn màn hình** | Mọi ý cần hình: biểu tượng vẽ động single / flow / vs / count / list + nhãn tối đa 3 chữ; phụ đề vẫn chạy (khối 07) | mode, items[{icon, at, label?, good?}], label, num |
-| `nhan` | **điểm nhấn trên người** | Câu then chốt / điểm chốt cảm xúc / lúc muốn người xem nhìn vào người nói (không zoom): làm tối viền, chữ nhấn tối đa 4 chữ trích lời hoặc biểu tượng nhỏ bật cạnh mặt (bên phía trống; khung dọc → dưới cằm). 2–5 s. Phụ đề vẫn chạy | text ('DÒNG 1\nDÒNG 2', dòng cuối màu nhấn), icon, at (giây bật), toi (true) |
+| `illustration` | **toàn màn hình** | Mọi ý cần hình: biểu tượng vẽ động single / flow / versus / count / list + nhãn tối đa 3 chữ; phụ đề vẫn chạy (khối 07) | mode, items[{icon, at, label?, good?}], label, num |
+| `emphasis` | **điểm nhấn trên người** | Câu then chốt / điểm chốt cảm xúc / lúc muốn người xem nhìn vào người nói (không zoom): làm tối viền, chữ nhấn tối đa 4 chữ trích lời hoặc biểu tượng nhỏ bật cạnh mặt (bên phía trống; khung dọc → dưới cằm). 2–5 s. Phụ đề vẫn chạy | text ('DÒNG 1\nDÒNG 2', dòng cuối màu nhấn), icon, at (giây bật), toi (true) |
 | `listItem` | nhãn (V4) | Người nói ĐẾM ý (ít nhất 3): số tròn màu nhấn + cụm việc nguyên văn, 2,5–4 s mỗi ý (học bác sĩ Tùng, HDK) | n, of (tuỳ chọn), text |
 | `kinetic` | chữ (V4) | Một câu khẳng định then chốt, tối đa 5 từ/dòng, 2 dòng | lines[] (in hoa, có dấu chấm cuối tạo cảm giác chốt) |
 | `action` | màn hành động (toàn cảnh) | Người nói nêu việc người xem làm được → biểu tượng vẽ dần trong vòng + ô tick bật lúc `doneAt` + NGUYÊN VĂN câu (`**cụm**` nhấn); phụ đề tạm ẩn. 1–2 / video, 3–5 s | icon, quote, quoteAt, doneAt, eyebrow (chỉ khi trích được) |
-| `cta` | màn chốt (toàn cảnh, khoảng 4 s cuối MỌI video) | Video lùi vào khung bo góc phía trên + biểu tượng theo kiểu (tick nhỏ + tiếng ting sau 1,6 s) + câu chốt NGUYÊN VĂN câu David nói cuối video (khối 08); phụ đề nhường. Podcast: chỉ ô câu chốt giữa sân khấu | text, kind (comment · save · follow · share) |
-| `card` | thẻ (V3) | Thông tin có cấu trúc. variant: `year` (mốc năm, đếm lùi), `job` (ảnh + tiêu đề), `marketing` (biểu đồ tăng), `years4` (số lớn + thanh tiến độ), `daily` (đồng hồ + nhãn), `steps` (danh sách tick theo lời; `n` = nhãn số tuỳ chọn), `early` (2 đường so sánh), `vs` (2 dòng trước/sau: rows[{tag,title,note,at,hi}]), `ages` (các mốc số bật lần lượt + nhãn gạch: ages[{v,at}], unit, pill, pillAt), `quote` (eyebrow + câu trích + footer) | eyebrow, title, footer, footerAt, ... |
+| `callToAction` | màn chốt (toàn cảnh, khoảng 4 s cuối MỌI video) | Video lùi vào khung bo góc phía trên + biểu tượng theo kiểu (tick nhỏ + tiếng ting sau 1,6 s) + câu chốt NGUYÊN VĂN câu David nói cuối video (khối 08); phụ đề nhường. Podcast: chỉ ô câu chốt giữa sân khấu | text, kind (comment · save · follow · share) |
+| `card` | thẻ (V3) | Thông tin có cấu trúc. variant: `year` (mốc năm, đếm lùi), `job` (ảnh + tiêu đề), `marketing` (biểu đồ tăng), `years4` (số lớn + thanh tiến độ), `daily` (đồng hồ + nhãn), `steps` (danh sách tick theo lời; `n` = nhãn số tuỳ chọn), `early` (2 đường so sánh), `versus` (2 dòng trước/sau: rows[{tag,title,note,at,hi}]), `ages` (các mốc số bật lần lượt + nhãn gạch: ages[{v,at}], unit, pill, pillAt), `quote` (eyebrow + câu trích + footer) | eyebrow, title, footer, footerAt, ... |
 | `montage` | toàn màn hình (V2) | Liệt kê nhanh nhiều thứ cụ thể có ảnh (nghề, địa điểm, sản phẩm) — mỗi mục ít nhất 1,3 s | eyebrow, items[{n,label,photo,at,kicker}], total (số đếm "n / total"), counter: false (bỏ số đếm khi chỉ 2–3 ảnh không phải danh sách) |
 | `recap` | toàn màn hình | Tổng kết một con số lớn + các mục đã kể | jobs[], subtitle, subtitleAt |
 | `converge` | toàn màn hình | Nhiều thứ → một điểm chung → các hệ quả | jobs[], mergeAt, outputs[{label,at}] |
@@ -29,7 +29,7 @@ description: "Thiết kế kịch bản cảnh motion graphics: chọn bố cụ
 | `build` | toàn màn hình | Lộ trình từng bước dựng như tầng nhà (bước 1 = móng) | eyebrow, steps[{n,label,at}] |
 
 Các variant/loại cảnh này sinh ra từ nội dung một video cụ thể. Video mới có nội dung khác thì tạo variant mới cùng
-ngôn ngữ thiết kế (ví dụ `card` variant `quote`, `stat`, `compare`, `map`; full-screen `timeline`, `checklist`, `vs`).
+ngôn ngữ thiết kế (ví dụ `card` variant `quote`, `stat`, `compare`, `map`; full-screen `timeline`, `checklist`, `versus`).
 Đổi tên prop cho hợp nội dung — `jobs` chỉ là tên lịch sử, nghĩa là "các mục".
 
 ## Mở đầu 3 giây
@@ -45,7 +45,7 @@ Claude đọc transcript, đánh dấu các "khoảnh khắc" theo thứ tự ư
 2. **Liệt kê ít nhất 3 thứ cụ thể** thì dùng `montage` (có ảnh) hoặc `card steps` (trừu tượng).
 3. **Câu chốt / quan điểm** ("không phải ngẫu nhiên", "rất rõ") thì dùng `kinetic`.
 4. **Khái niệm trừu tượng, quan hệ nhân quả, so sánh** thì cảnh toàn màn hình dạng sơ đồ.
-5. **Lời giao việc** thì dùng `action`; câu cuối thì dùng màn chốt `cta` nguyên văn (khối 08).
+5. **Lời giao việc** thì dùng `action`; câu cuối thì dùng màn chốt `callToAction` nguyên văn (khối 08).
 Dùng `lower` nếu người nói giới thiệu tên.
 
 ## Quy tắc
@@ -88,7 +88,7 @@ hồ, biểu đồ, biểu tượng vẽ…) ở giữa. `quote` (nếu dùng) =
 chỉ sửa chính tả Whisper; không tóm tắt, không diễn đạt lại); câu trích dài thì khung dựng tự bỏ, chỉ giữ hình + nhãn. `**cụm**` = tô
 màu nhấn (từ khoá, con số). `quoteAt` = mốc bắt đầu câu. Chữ trong khung thẻ (eyebrow/title/footer) giữ ngắn. Độ dài theo ý chính,
 không kéo cả đoạn dài.
-Ví dụ: `{type: 'card', start: 33.1, end: 40.0, props: {variant: 'vs', eyebrow: 'ĐI VÀO BUỔI ĐÊM', rows: [...],
+Ví dụ: `{type: 'card', start: 33.1, end: 40.0, props: {variant: 'versus', eyebrow: 'ĐI VÀO BUỔI ĐÊM', rows: [...],
 quote: 'Ngày trước là đi **xe xăng** thì … chuyển sang đi **VF6, VF7** của công ty thì **đỡ hơn rất nhiều**', quoteAt: 33.4}}`
 
 ## Ô chữ tóm ý được ưa thích

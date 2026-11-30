@@ -28,17 +28,17 @@ Danh sách loại lấy từ các video kênh đã làm (`projects/content-catal
 
 | Loại (`Loại:`) | Nhận ra bằng | Nhu cầu chính của người xem | Nguyên lý ưu tiên | Mức hình · nhịp · nhạc | Tránh |
 |---|---|---|---|---|---|
-| `day-ky-nang` — dạy kỹ năng, chia sẻ kiến thức | có vấn đề → cách làm → bước; nhiều liệt kê, con số, "đầu tiên… sau đó…" | **hiểu + nhớ** để làm theo | Chia đoạn, Biết trước, Lời kèm hình, Báo hiệu | hình vừa phải ở ý khó (bước, so sánh, con số); nhịp đều; nhạc `kien_thuc` | dựng hình cho cả câu dễ; chữ dài trên hình |
-| `chia-se-quan-diem` — quan điểm, lý do, góc nhìn | "tôi nghĩ", "lý do là", lập luận A vì B; ít bước | **hiểu lập luận + tin** người nói | Báo hiệu (chỗ chốt), Lời kèm hình (quan hệ vì–nên), Tin | hình thưa, ở chỗ chuyển ý và câu chốt; nhịp chậm vừa | biến quan điểm thành "bước"; minh hoạ tự đặt |
-| `storytelling` — chuyện đời, hành trình | thời gian quá khứ, "hồi đó", cảm xúc, nhân vật | **cảm** rồi mới hiểu bài học | Cảm xúc, Mặt người nói, Tinh gọn | rất ít hình; chữ nhấn ở đỉnh cảm xúc; nền hạt / người mờ; nhạc `tam_su` / `y_nghia`, chuyển cảnh lắng | sơ đồ giữa lúc kể; nhạc sôi động |
-| `suy-ngam` — độc thoại, podcast một người | nói liền, ít nhìn vào bước cụ thể, câu hỏi tự vấn | **theo kịp mạch** suy nghĩ | Chia đoạn, Báo hiệu, Giọng trò chuyện | chủ đề đang bàn + màn chương; hình ở câu then chốt; nhịp chậm | phủ hình liên tục |
+| `skill-teaching` — dạy kỹ năng, chia sẻ kiến thức | có vấn đề → cách làm → bước; nhiều liệt kê, con số, "đầu tiên… sau đó…" | **hiểu + nhớ** để làm theo | Chia đoạn, Biết trước, Lời kèm hình, Báo hiệu | hình vừa phải ở ý khó (bước, so sánh, con số); nhịp đều; nhạc `knowledge` | dựng hình cho cả câu dễ; chữ dài trên hình |
+| `opinion-sharing` — quan điểm, lý do, góc nhìn | "tôi nghĩ", "lý do là", lập luận A vì B; ít bước | **hiểu lập luận + tin** người nói | Báo hiệu (chỗ chốt), Lời kèm hình (quan hệ vì–nên), Tin | hình thưa, ở chỗ chuyển ý và câu chốt; nhịp chậm vừa | biến quan điểm thành "bước"; minh hoạ tự đặt |
+| `storytelling` — chuyện đời, hành trình | thời gian quá khứ, "hồi đó", cảm xúc, nhân vật | **cảm** rồi mới hiểu bài học | Cảm xúc, Mặt người nói, Tinh gọn | rất ít hình; chữ nhấn ở đỉnh cảm xúc; nền hạt / người mờ; nhạc `heartfelt` / `meaningful`, chuyển cảnh lắng | sơ đồ giữa lúc kể; nhạc sôi động |
+| `reflection` — độc thoại, podcast một người | nói liền, ít nhìn vào bước cụ thể, câu hỏi tự vấn | **theo kịp mạch** suy nghĩ | Chia đoạn, Báo hiệu, Giọng trò chuyện | chủ đề đang bàn + màn chương; hình ở câu then chốt; nhịp chậm | phủ hình liên tục |
 | `conversations` — trò chuyện, phỏng vấn hai người | hai giọng, hỏi – đáp | **biết ai đang nói gì, trả lời cho câu nào** | Báo hiệu (thẻ câu hỏi, tên), Gần chỗ, Mặt người nói | thẻ cạnh người nói; ô người bám đúng người; nhạc theo cảm xúc chủ đạo | che mặt người kia; hình toàn khung lâu |
-| `loi-chung` — lời chứng học viên, khách hàng | một người kể kết quả với David / khoá học | **tin** (người thật, vai trò thật, kết quả thật) | Tin, Mặt người nói, Báo hiệu (tên · vai trò) | giữ người là chính; thẻ tên + vai trò; minh chứng (ảnh, trước/sau) nếu có | lời quảng cáo tự đặt; số liệu không do họ nói |
+| `testimonial` — lời chứng học viên, khách hàng | một người kể kết quả với David / khoá học | **tin** (người thật, vai trò thật, kết quả thật) | Tin, Mặt người nói, Báo hiệu (tên · vai trò) | giữ người là chính; thẻ tên + vai trò; minh chứng (ảnh, trước/sau) nếu có | lời quảng cáo tự đặt; số liệu không do họ nói |
 | `vlog` — đời thường, sự kiện | nhiều cảnh, di chuyển, ít lời liền | **cảm không khí + theo được hành trình** | Cảm xúc, Chia đoạn (vòng, nơi chốn), Giữ chú ý | thẻ nơi chốn, tên vòng; nhạc theo không khí; mẫu ghép | thẻ kiến thức dày |
-| `huong-dan-man-hinh` — quay màn hình, thao tác, cuộc gọi | chủ thể là màn hình / người không nhìn camera | **thấy đúng chỗ đang thao tác + giữ được ý** | Gần chỗ, Báo hiệu, Chia đoạn | khung chủ thể + bảng ghi chú chạy; nhãn sát chỗ thao tác | che vùng thao tác; hình rời màn hình lâu |
-| `meo-ngan` — mẹo nhanh dọc, một ý | tối đa 90 s, dọc, một lời khuyên | **bắt được ý trong vài giây + nhớ** | Giữ chú ý, Báo hiệu (từ khoá to), Tinh gọn | mỗi thời điểm một điểm nhìn; hình lớn ít chữ; nhịp nhanh, nhạc `vui` hoặc theo cảm xúc | nhiều lớp cùng lúc |
+| `screen-tutorial` — quay màn hình, thao tác, cuộc gọi | chủ thể là màn hình / người không nhìn camera | **thấy đúng chỗ đang thao tác + giữ được ý** | Gần chỗ, Báo hiệu, Chia đoạn | khung chủ thể + bảng ghi chú chạy; nhãn sát chỗ thao tác | che vùng thao tác; hình rời màn hình lâu |
+| `quick-tip` — mẹo nhanh dọc, một ý | tối đa 90 s, dọc, một lời khuyên | **bắt được ý trong vài giây + nhớ** | Giữ chú ý, Báo hiệu (từ khoá to), Tinh gọn | mỗi thời điểm một điểm nhìn; hình lớn ít chữ; nhịp nhanh, nhạc `joyful` hoặc theo cảm xúc | nhiều lớp cùng lúc |
 
-Một video có thể **kết hợp** hai loại (ví dụ: kể chuyện rồi rút bài học = `storytelling` → `day-ky-nang`): ghi loại chính và đoạn đổi loại.
+Một video có thể **kết hợp** hai loại (ví dụ: kể chuyện rồi rút bài học = `storytelling` → `skill-teaching`): ghi loại chính và đoạn đổi loại.
 Clip highlight lấy loại của đoạn gốc.
 
 ## 2. Mười hai nguyên lý (Richard Mayer, *Multimedia Learning*)
@@ -77,7 +77,7 @@ Tên tiếng Anh giữ đúng nguồn, mỗi tên **một** bản dịch (dùng 
 
 ### Chia đoạn — Segmenting Principle
 - **Cái khó:** nội dung dài liền một mạch thì người xem mệt và mất mạch.
-- **Làm:** chia phần (chương, tiến trình ý, mục lục tích luỹ); một hình lớn dần qua các ý nối nhau (`chuoi`, `build-layers`, `visual-thread.js`); mẫu lặp cho danh sách (`right-or-wrong`).
+- **Làm:** chia phần (chương, tiến trình ý, mục lục tích luỹ); một hình lớn dần qua các ý nối nhau (`chain`, `build-layers`, `visual-thread.js`); mẫu lặp cho danh sách (`right-or-wrong`).
 - **Phản tác dụng khi:** chia nhỏ quá mức video ngắn một ý thành nhiều màn.
 
 ### Biết trước — Pre-training Principle
@@ -95,7 +95,7 @@ Tên tiếng Anh giữ đúng nguồn, mỗi tên **một** bản dịch (dùng 
 
 ### Lời kèm hình — Multimedia Principle
 - **Cái khó:** ý trừu tượng (quan hệ, cấu trúc, con số) chỉ nghe thì khó giữ.
-- **Làm:** dựng hình cho đúng **cấu trúc của câu**: tầng bậc thì `tang`; trong ra ngoài thì `vong`; từ … thành thì `from-to`; bước thì `chuoi`; so sánh thì `vs`, `right-or-wrong`; con số thì `count`.
+- **Làm:** dựng hình cho đúng **cấu trúc của câu**: tầng bậc thì `layers`; trong ra ngoài thì `rings`; từ … thành thì `from-to`; bước thì `chain`; so sánh thì `versus`, `right-or-wrong`; con số thì `count`.
 - **Phản tác dụng khi:** hình chỉ lặp lại lời mà không thêm cấu trúc (biểu tượng chỉ để trang trí).
 
 ### Giọng trò chuyện — Personalization Principle
@@ -109,7 +109,7 @@ Tên tiếng Anh giữ đúng nguồn, mỗi tên **một** bản dịch (dùng 
 ### Mặt người nói — Image Principle
 - **Nguồn nói:** thêm hình người nói lên màn **không tự làm** người xem hiểu bài hơn.
 - **Ở kênh này:** vẫn giữ mặt David phần lớn thời gian vì nhu cầu **Tin** và **Cảm xúc** (mục 3), không vì hiểu. Hệ quả: khi đoạn
-  cần hiểu (hình phức tạp), được phép thu người vào ô (`person-box`, `circle-box`, `nguoi_duoi`) để nhường chỗ cho hình.
+  cần hiểu (hình phức tạp), được phép thu người vào ô (`person-box`, `circle-box`, `personAtBottom`) để nhường chỗ cho hình.
 - **Phản tác dụng khi:** giấu mặt ở đoạn kể chuyện, lời mời, cảm xúc.
 
 ## 3. Bốn nhu cầu ngoài Mayer
@@ -127,12 +127,12 @@ Mayer đo việc **hiểu**. Video trên mạng còn phải được **xem tới
 
 Trong mục `## Chẩn đoán` (cùng các dòng của `selection-guide.md`):
 ```
-Loại: day-ky-nang vì <dấu hiệu thấy ở lời / hình> · cần chính: hiểu + nhớ
+Loại: skill-teaching vì <dấu hiệu thấy ở lời / hình> · cần chính: hiểu + nhớ
 ```
 Ngay dưới, **mỗi cảnh một dòng** (cảnh cố định như dấu kênh, tiêu đề, màn chốt thì không cần):
 ```
-- s03 · Cần: Chia đoạn · Vì: 5 bước kể liền, chỉ nghe sẽ lạc bước 3 · Làm: diagram chuoi, bước đang nói sáng
-- s04 · Cần: Cảm xúc · Vì: đỉnh câu chuyện, cần thấy mặt · Làm: nhan làm tối nhẹ, chữ nhấn một từ
+- s03 · Cần: Chia đoạn · Vì: 5 bước kể liền, chỉ nghe sẽ lạc bước 3 · Làm: diagram chain, bước đang nói sáng
+- s04 · Cần: Cảm xúc · Vì: đỉnh câu chuyện, cần thấy mặt · Làm: emphasis làm tối nhẹ, chữ nhấn một từ
 ```
 `Cần:` dùng đúng tên ở mục 2–3 (danh sách cho công cụ đọc: `principles.json`). Công cụ kiểm tra: thiếu `Loại:` hoặc không cảnh nào có dòng `Cần:` thì P0
 (không render); một cảnh thiếu dòng, hoặc tên nguyên lý / loại không có trong danh sách thì P1.

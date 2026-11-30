@@ -31,7 +31,7 @@ theo độ cử động của miệng. **Hai người ngồi xa máy quay (mặt
 8 s) đều sai nhiều thì đặt khung cố định vào người nói chính, dùng `follow: true` để bám theo khi người đó dịch chỗ, chỉ chuyển sang người
 kia ở những câu chắc chắn là của họ (nghe lại để xác nhận); xem `camera-shots.jpg` trước khi chạy `apply`. Xem `checks/reframe/subject-track.jpg` (ô màu cho biết ai là ai), `plan.md` (shot, người, ✓/?),
 `camera-shots.jpg` (khung vàng là phần giữ lại). Sửa `plan.json` khi cần: shot đánh dấu `?` thì đọc câu nói để biết ai nói;
-người bị khung cắt nửa mặt thì đặt `cx` (0–1); slide, cảnh rộng hoặc vật cần thấy thì đặt `target: "wide"`; người đi lại thì đặt `follow: true`.
+người bị khung cắt nửa mặt thì đặt `center_x` (0–1); slide, cảnh rộng hoặc vật cần thấy thì đặt `target: "wide"`; người đi lại thì đặt `follow: true`.
 Sau khi sửa, chạy `python3 -I $SKILL/scripts/reframe-plan.py "$P" sheet` để xem lại. Rồi chạy:
 ```bash
 python3 -I $SKILL/scripts/reframe-plan.py "$P" apply  # → source-video.mp4 dọc 1080×1920; bản ngang giữ là source-video-horizontal.mp4
@@ -61,8 +61,8 @@ Khi chủ thể cần xem (màn hình điện thoại hoặc laptop, bảng, v�
 chủ thể thành **khung bo góc viền màu nhấn trên nền kênh**; phần khung còn lại dành cho phụ đề, bảng ghi chú chạy, cảnh đặt cạnh chủ thể. Khung xuất
 giữ nguyên. Chạy sau bước làm sạch, trước `face-position.sh`:
 ```bash
-python3 -I $SKILL/scripts/subject-frame.py "$P" luoi [giây …]   # → checks/frames/grid.jpg (lưới 10 %) — đọc toạ độ chủ thể
-# ghi checks/frames.json: {"phia": "trai", "vung": [{"tu": 0, "x": 312, "y": 45, "w": 700, "h": 990}, {"tu": 271.8, "x": 442, "y": 45}]}
+python3 -I $SKILL/scripts/subject-frame.py "$P" grid [giây …]   # → checks/frames/grid.jpg (lưới 10 %) — đọc toạ độ chủ thể
+# ghi checks/frames.json: {"side": "left", "regions": [{"from": 0, "x": 312, "y": 45, "width": 700, "height": 990}, {"from": 271.8, "x": 442, "y": 45}]}
 python3 -I $SKILL/scripts/subject-frame.py "$P" apply           # → source-video.mp4 mới (bản trước: source-video-before-reframe.mp4) + motion/src/frames.js
 ```
 Máy quay dịch chỗ thì thêm vùng theo mốc giây (cùng w, h). `emphasis-position.py` đọc `frames.js`: "người" chính là khung chủ thể (không cần Vision phát hiện khuôn mặt
@@ -79,7 +79,7 @@ nguồn và `source-video.mp4` (ffmpeg sẽ ghi đè lên chính file nguồn; s
 
 **Podcast: khung ngang là thiết kế toàn khung 16:9** — sân khấu, lớp phủ, cảnh toàn màn hình đều được vẽ cho khung ngang;
 KHÔNG chia 3 cột kiểu pillar, KHÔNG dùng `set-output.py`/`SIDES`/`two-sides`. David muốn khung khác khung nguồn thì dùng
-tham số thứ 3 của create-podcast.sh (`doc` | `ngang`). Đổi khung sau khi đã dựng thì sửa `width/height` trong `motion/src/projects.js`
+tham số thứ 3 của create-podcast.sh (`vertical` | `horizontal`). Đổi khung sau khi đã dựng thì sửa `width/height` trong `motion/src/projects.js`
 (1080×1920 ↔ 1920×1080), chụp thử lại, render lại tất cả. Hình học của hai khung nằm ở `motion/src/podcast-frame.js`.
 Khung ngang có bản riêng cho `montage`, `gens`, `build` (full-screen-horizontal.jsx); `recap`, `converge`, `master` chỉ có bản dọc nên
 không dùng ở khung ngang. Thẻ, chữ to, hook vẫn vẽ trên dải 830×435 như cũ; `Place` phóng 1,25× và đặt canh trái phía trên.

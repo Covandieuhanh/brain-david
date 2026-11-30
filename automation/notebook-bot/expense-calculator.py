@@ -10,68 +10,68 @@ Dùng:
 """
 import os, re, sys
 
-SO = os.path.expanduser("~/Documents/2-personal/notebook-bot/finance.md")
-DONG = re.compile(r"^- (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) · (NHẬP|XUẤT|TỒN) · (.*)$")
+LEDGER_FILE = os.path.expanduser("~/Documents/2-personal/notebook-bot/finance.md")
+LINE_PATTERN = re.compile(r"^- (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) · (NHẬP|XUẤT|TỒN) · (.*)$")
 
 
-def tien(s):
-    m = re.search(r"(\d{1,3}(?:\.\d{3})+|\d+)\s*đ", s)
-    return int(m.group(1).replace(".", "")) if m else None
+def amount(text):
+    match = re.search(r"(\d{1,3}(?:\.\d{3})+|\d+)\s*đ", text)
+    return int(match.group(1).replace(".", "")) if match else None
 
 
-def dd(n):
-    return f"{n:,}".replace(",", ".") + "đ"
+def format_money(number):
+    return f"{number:,}".replace(",", ".") + "đ"
 
 
-def doc():
-    kq = []
-    for l in open(SO, encoding="utf-8"):
-        m = DONG.match(l.strip())
-        if not m:
+def read_ledger():
+    entries = []
+    for line in open(LEDGER_FILE, encoding="utf-8"):
+        match = LINE_PATTERN.match(line.strip())
+        if not match:
             continue
-        ngay, gio, loai, phan = m.groups()
-        ngoai = "không tính vào tồn" in phan or "[ngoài-tồn]" in phan
-        if loai == "TỒN":
-            mt = re.search(r"tổng (\d{1,3}(?:\.\d{3})+|\d+)\s*đ", phan)
-            if mt:
-                so = int(mt.group(1).replace(".", ""))
+        day, time_text, kind, rest = match.groups()
+        outside_balance = "không tính vào tồn" in rest or "[ngoài-tồn]" in rest
+        if kind == "TỒN":
+            total_match = re.search(r"tổng (\d{1,3}(?:\.\d{3})+|\d+)\s*đ", rest)
+            if total_match:
+                value = int(total_match.group(1).replace(".", ""))
             else:
-                a = re.search(r"tiền mặt (\d{1,3}(?:\.\d{3})+|\d+)\s*đ", phan)
-                b = re.search(r"ngân hàng (\d{1,3}(?:\.\d{3})+|\d+)\s*đ", phan)
-                so = sum(int(x.group(1).replace(".", "")) for x in (a, b) if x)
+                cash_match = re.search(r"tiền mặt (\d{1,3}(?:\.\d{3})+|\d+)\s*đ", rest)
+                bank_match = re.search(r"ngân hàng (\d{1,3}(?:\.\d{3})+|\d+)\s*đ", rest)
+                value = sum(int(item.group(1).replace(".", "")) for item in (cash_match, bank_match) if item)
         else:
-            so = tien(phan.split(" · ")[0]) or tien(phan)
-        if so is not None:
-            kq.append((f"{ngay} {gio}", loai, so, ngoai, phan.split(" · ", 1)[-1][:60]))
-    return kq
+            value = amount(rest.split(" · ")[0]) or amount(rest)
+        if value is not None:
+            entries.append((f"{day} {time_text}", kind, value, outside_balance, rest.split(" · ", 1)[-1][:60]))
+    return entries
 
 
 def main():
-    a = sys.argv[1:]
-    dong = doc()
-    if "--from" in a:
-        tu = a[a.index("--from") + 1]
-        den = a[a.index("--to") + 1] if "--to" in a else "9999-12-31"
-        chon = [d for d in dong if tu <= d[0][:10] <= den and d[1] != "TỒN"]
-        nhap = sum(d[2] for d in chon if d[1] == "NHẬP" and not d[3])
-        xuat = sum(d[2] for d in chon if d[1] == "XUẤT" and not d[3])
-        print(f"Từ {tu} tới {den if den[0] != '9' else 'nay'}: NHẬP {dd(nhap)} ({sum(1 for d in chon if d[1]=='NHẬP' and not d[3])} dòng) · "
-              f"XUẤT {dd(xuat)} ({sum(1 for d in chon if d[1]=='XUẤT' and not d[3])} dòng) · chênh {dd(nhap - xuat)}")
-        lon = sorted((d for d in chon if d[1] == "XUẤT" and not d[3]), key=lambda d: -d[2])[:3]
-        if lon:
-            print("Chi lớn nhất: " + "; ".join(f"{d[0][:10]} {dd(d[2])} {d[4]}" for d in lon))
+    arguments = sys.argv[1:]
+    entries = read_ledger()
+    if "--from" in arguments:
+        start_day = arguments[arguments.index("--from") + 1]
+        end_day = arguments[arguments.index("--to") + 1] if "--to" in arguments else "9999-12-31"
+        selected = [entry for entry in entries if start_day <= entry[0][:10] <= end_day and entry[1] != "TỒN"]
+        income = sum(entry[2] for entry in selected if entry[1] == "NHẬP" and not entry[3])
+        expense = sum(entry[2] for entry in selected if entry[1] == "XUẤT" and not entry[3])
+        print(f"Từ {start_day} tới {end_day if end_day[0] != '9' else 'nay'}: NHẬP {format_money(income)} ({sum(1 for entry in selected if entry[1]=='NHẬP' and not entry[3])} dòng) · "
+              f"XUẤT {format_money(expense)} ({sum(1 for entry in selected if entry[1]=='XUẤT' and not entry[3])} dòng) · chênh {format_money(income - expense)}")
+        largest = sorted((entry for entry in selected if entry[1] == "XUẤT" and not entry[3]), key=lambda entry: -entry[2])[:3]
+        if largest:
+            print("Chi lớn nhất: " + "; ".join(f"{entry[0][:10]} {format_money(entry[2])} {entry[4]}" for entry in largest))
     else:
-        moc = [i for i, d in enumerate(dong) if d[1] == "TỒN"]
-        if not moc:
+        balance_indexes = [index for index, entry in enumerate(entries) if entry[1] == "TỒN"]
+        if not balance_indexes:
             print("Sổ chưa có dòng TỒN."); return
-        i = moc[-1]; m = dong[i]
-        sau = dong[i + 1:]
-        nhap = sum(d[2] for d in sau if d[1] == "NHẬP" and not d[3])
-        xuat = sum(d[2] for d in sau if d[1] == "XUẤT" and not d[3])
-        print(f"Mốc TỒN {m[0]}: {dd(m[2])} · sau mốc NHẬP {dd(nhap)}, XUẤT {dd(xuat)} · tồn theo sổ {dd(m[2] + nhap - xuat)}")
-    ngoai = [d for d in dong if d[3]]
-    if ngoai:
-        print("Không tính vào tồn: " + "; ".join(f"{d[0][:10]} {d[1]} {dd(d[2])}" for d in ngoai[-5:]))
+        index = balance_indexes[-1]; match = entries[index]
+        after = entries[index + 1:]
+        income = sum(entry[2] for entry in after if entry[1] == "NHẬP" and not entry[3])
+        expense = sum(entry[2] for entry in after if entry[1] == "XUẤT" and not entry[3])
+        print(f"Mốc TỒN {match[0]}: {format_money(match[2])} · sau mốc NHẬP {format_money(income)}, XUẤT {format_money(expense)} · tồn theo sổ {format_money(match[2] + income - expense)}")
+    outside_balance = [entry for entry in entries if entry[3]]
+    if outside_balance:
+        print("Không tính vào tồn: " + "; ".join(f"{entry[0][:10]} {entry[1]} {format_money(entry[2])}" for entry in outside_balance[-5:]))
 
 
 if __name__ == "__main__":

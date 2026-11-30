@@ -2,22 +2,22 @@
 # Ra media/safe-area.png — dùng để kiểm tra khung hình (check-frames.sh, chụp thử).
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _shared import load, safe_zone, font_he_thong
+from _shared import load, safe_zone, system_font_path
 from PIL import Image, ImageDraw, ImageFont
 
-P = os.path.expanduser(sys.argv[1])
-o = load(P)["out"]; W, H = o["width"], o["height"]
-Z = safe_zone(W, H); L, R, T, B = Z["left"], Z["right"], Z["top"], Z["bottom"]
-img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-d = ImageDraw.Draw(img)
+project_dir = os.path.expanduser(sys.argv[1])
+output = load(project_dir)["output_frame"]; width, height = output["width"], output["height"]
+zone = safe_zone(width, height); left, right, top, bottom = zone["left"], zone["right"], zone["top"], zone["bottom"]
+image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+draw = ImageDraw.Draw(image)
 red = (255, 40, 40, 90)
-d.rectangle((0, 0, W - 1, T), fill=red); d.rectangle((0, B, W - 1, H - 1), fill=red)
-d.rectangle((0, T, L, B), fill=(255, 40, 40, 40)); d.rectangle((R, T, W - 1, B), fill=red)
-for x in range(L, R, 30):
-    for y in (T, B): d.line((x, y, min(x + 15, R), y), fill=(255, 255, 255, 220), width=3)
-for y in range(T, B, 30):
-    for x in (L, R): d.line((x, y, x, min(y + 15, B)), fill=(255, 255, 255, 220), width=3)
-f = ImageFont.truetype(font_he_thong(), round(W * 0.032))
-d.text((W // 2, (B + H) // 2), "Tiêu đề, mô tả, nút của nền tảng", font=f, fill=(255, 255, 255, 230), anchor="mm")
-if H > W: d.text(((R + W) // 2, H * 0.43), "Nút\nthích\nbình\nluận", font=f, fill=(255, 255, 255, 230), anchor="mm", align="center")
-out = os.path.join(P, "media/safe-area.png"); img.save(out); print(out)
+draw.rectangle((0, 0, width - 1, top), fill=red); draw.rectangle((0, bottom, width - 1, height - 1), fill=red)
+draw.rectangle((0, top, left, bottom), fill=(255, 40, 40, 40)); draw.rectangle((right, top, width - 1, bottom), fill=red)
+for x in range(left, right, 30):
+    for y in (top, bottom): draw.line((x, y, min(x + 15, right), y), fill=(255, 255, 255, 220), width=3)
+for y in range(top, bottom, 30):
+    for x in (left, right): draw.line((x, y, x, min(y + 15, bottom)), fill=(255, 255, 255, 220), width=3)
+font = ImageFont.truetype(system_font_path(), round(width * 0.032))
+draw.text((width // 2, (bottom + height) // 2), "Tiêu đề, mô tả, nút của nền tảng", font=font, fill=(255, 255, 255, 230), anchor="mm")
+if height > width: draw.text(((right + width) // 2, height * 0.43), "Nút\nthích\nbình\nluận", font=font, fill=(255, 255, 255, 230), anchor="mm", align="center")
+out = os.path.join(project_dir, "media/safe-area.png"); image.save(out); print(out)

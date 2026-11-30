@@ -6,30 +6,31 @@ import json, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../scripts"))
 from _shared import node_env
 
-P = os.path.expanduser(sys.argv[1])
-M = os.path.join(P, "motion")
-ENV = node_env()
-cites = json.loads(subprocess.check_output(["node", "-e",
+project_dir = os.path.expanduser(sys.argv[1])
+motion_dir = os.path.join(project_dir, "motion")
+NODE_ENVIRONMENT = node_env()
+# Khoá SEGS, cite, start, dur, audio, clip, from, to, label là lược đồ cut-list.js của khuôn dựng (JavaScript đọc) nên giữ nguyên.
+citations = json.loads(subprocess.check_output(["node", "-e",
     "import('./src/cut-list.js').then(m=>console.log(JSON.stringify(m.SEGS.filter(s=>s.cite))))"],
-    cwd=M, env=ENV, stderr=subprocess.DEVNULL))
-if not cites:
+    cwd=motion_dir, env=NODE_ENVIRONMENT, stderr=subprocess.DEVNULL))
+if not citations:
     sys.exit("Chưa có đoạn trích dẫn nào trong cut-list.js")
-mids = [f"{s['start'] + s['dur'] / 2:.2f}" for s in cites]
-subprocess.run(["node", "stills.mjs", *mids], cwd=M, env=ENV, check=True, capture_output=True)
-tmp = os.path.join(P, "checks", "links_tmp"); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
-for k, (s, t) in enumerate(zip(cites, mids)):
-    face = os.path.join(tmp, f"a{k}.jpg")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['audio']['from'] + 0.3:.2f}", "-i",
-                    os.path.join(M, "public", "video-segments", s["audio"]["clip"] + ".mp4"), "-frames:v", "1",
-                    "-vf", "scale=360:-2", "-update", "1", face], check=True, env=ENV)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", face, "-i", os.path.join(P, "checks", "stills", f"{t}.jpg"),
+midpoints = [f"{segment['start'] + segment['duration'] / 2:.2f}" for segment in citations]
+subprocess.run(["node", "stills.mjs", *midpoints], cwd=motion_dir, env=NODE_ENVIRONMENT, check=True, capture_output=True)
+temporary_dir = os.path.join(project_dir, "checks", "links-temporary"); shutil.rmtree(temporary_dir, ignore_errors=True); os.makedirs(temporary_dir)
+for index, (segment, midpoint) in enumerate(zip(citations, midpoints)):
+    face_path = os.path.join(temporary_dir, f"a{index}.jpg")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{segment['audio']['from'] + 0.3:.2f}", "-i",
+                    os.path.join(motion_dir, "public", "video-segments", segment["audio"]["clip"] + ".mp4"), "-frames:v", "1",
+                    "-vf", "scale=360:-2", "-update", "1", face_path], check=True, env=NODE_ENVIRONMENT)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", face_path, "-i", os.path.join(project_dir, "checks", "stills", f"{midpoint}.jpg"),
                     "-filter_complex", "[1:v]scale=360:-2[b];[0:v][b]hstack=2,pad=iw+20:ih+20:10:10:white",
-                    "-update", "1", os.path.join(tmp, f"r{k:02d}.jpg")], check=True, env=ENV)
-cols = 1 if len(cites) < 3 else 2
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", os.path.join(tmp, "r*.jpg"), "-vf",
-                f"tile={cols}x{-(-len(cites) // cols)}:color=white", "-update", "1", os.path.join(P, "checks", "links.jpg")],
-               check=True, env=ENV)
-for k, s in enumerate(cites, 1):
-    print(f"{k}. {s['audio']['clip']} {s['audio']['from']:.1f}s → {s['clip']} {s['from']:.1f}–{s['to']:.1f}s"
-          f" ({s['dur']:.1f}s){'  «' + s['cite']['label'] + '»' if s['cite'].get('label') else ''}")
-print(os.path.join(P, "checks", "links.jpg"))
+                    "-update", "1", os.path.join(temporary_dir, f"r{index:02d}.jpg")], check=True, env=NODE_ENVIRONMENT)
+columns = 1 if len(citations) < 3 else 2
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", os.path.join(temporary_dir, "r*.jpg"), "-vf",
+                f"tile={columns}x{-(-len(citations) // columns)}:color=white", "-update", "1", os.path.join(project_dir, "checks", "links.jpg")],
+               check=True, env=NODE_ENVIRONMENT)
+for number, segment in enumerate(citations, 1):
+    print(f"{number}. {segment['audio']['clip']} {segment['audio']['from']:.1f}s → {segment['clip']} {segment['from']:.1f}–{segment['to']:.1f}s"
+          f" ({segment['duration']:.1f}s){'  «' + segment['cite']['label'] + '»' if segment['cite'].get('label') else ''}")
+print(os.path.join(project_dir, "checks", "links.jpg"))

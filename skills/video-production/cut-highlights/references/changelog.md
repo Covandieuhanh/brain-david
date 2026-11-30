@@ -18,17 +18,17 @@ description: "Nhật ký thay đổi skill cắt đoạn nổi bật: quyết đ
 
 ## Tái bản 3 — 14/11/2026: bản luật viết lại từ bảng projects/upgrades/republish-3-video.md
 - Claude bỏ dấu ngày, lời kể, chỗ ngược luật khỏi bản luật; mục "Nhật ký" cuối SKILL.md chuyển về đây:
-- 2026-11-10 · David chốt: clip dọc bỏ thanh thời gian và thẻ cuối, màn chốt trên hình (shared-rules 5); `highlight-cut-list.py` vẫn ghi ENDCARD nhưng mẫu tự bỏ (`nganDoc`).
+- 2026-11-10 · David chốt: clip dọc bỏ thanh thời gian và thẻ cuối, màn chốt trên hình (shared-rules 5); `highlight-cut-list.py` vẫn ghi ENDCARD nhưng mẫu tự bỏ (`isShortVertical`).
 - 2026-11-08 · chuẩn hoá (`projects/standardize-skills.md` bước 3): mọi chữ nguyên văn, tít là cụm then chốt nhất, bỏ "tít báo" (N3); màn chốt một luật cả hai nhánh, không có câu kêu gọi thì không dừng (N13); thẻ cuối "Bản đầy đủ trên kênh …", không nút phát, bỏ câu gợi tò mò Claude viết (N14); phụ đề cụm 5–8 chữ (N5); bỏ số nhịp/mật độ (N6); "kho nhạc kênh" (N7); gộp mẫu podcast dọc vào kịch bản 7B; đọc trước 3 file; bước nhẹ 0–1; sửa link tài liệu; rút mô tả; thêm "Tiêu chí nghiệm thu". Chi tiết các quyết định trước: `references/changelog.md`.
 
 ## Tái bản 2 — 10/11/2026: bản luật viết lại từ bảng projects/upgrades/restructure-2-video.md
 - Nguồn luật bỏ phóng xen kẽ ở điểm cắt là shared-rules mục 2 (kèm lý do); khối 02, brand-profiles/highlights.md, cat-highlight luật 8 trỏ về đó. shared-rules mục 8 trỏ thói quen chung (hỏi, lệnh nền, mật khẩu, báo cáo), chỉ giữ phần riêng video. Claude bỏ câu chép ở gotchas, multichannel-distribution; sửa đường trỏ "hình của chính video" về khối 14; viết lại 6 câu mà công cụ đo khớp nhầm ("thay cho", "THAY", tên file có ngày).
 
 ## 10/11/2026 — Bỏ phóng xen kẽ 1,08× ở điểm cắt
-- David xem đoạn thử episode-thu-tai-ban-video-1: "tôi không thích mấy đoạn zoom giật ra giật vào", nên chốt "bỏ 1 giữ 2": bỏ mặc định phóng xen kẽ 1,08× ở mỗi điểm cắt (mọi loại video), giữ zoom dồn chậm vào mặt ở câu then chốt (`nhan` zoom, câu `"zoom": true`). Claude sửa: luật 8, bước 7A, `brand-profiles/highlights.json` `phong_xen_ke: 1.0`, `highlight-cut-list.py` chỉ phóng khi > 1.
+- David xem đoạn thử episode-thu-tai-ban-video-1: "tôi không thích mấy đoạn zoom giật ra giật vào", nên chốt "bỏ 1 giữ 2": bỏ mặc định phóng xen kẽ 1,08× ở mỗi điểm cắt (mọi loại video), giữ zoom dồn chậm vào mặt ở câu then chốt (`emphasis` zoom, câu `"zoom": true`). Claude sửa: luật 8, bước 7A, `brand-profiles/highlights.json` `alternating_zoom: 1.0`, `highlight-cut-list.py` chỉ phóng khi > 1.
 
 ## Tái bản 1 — 10/11/2026: bản luật viết lại từ bảng projects/upgrades/restructure-video-1.md
-- Luật 11 chỉ còn "không thẻ cuối, không thanh thời gian"; tiêu đề ghim mặc định tắt (`tit_ghim: false`, bật `"pin": true`); không có câu kêu gọi thì không dừng (khối 13 sửa theo luật 4); ghim theo kiểu dẫn dắt + link bản đầy đủ.
+- Luật 11 chỉ còn "không thẻ cuối, không thanh thời gian"; tiêu đề ghim mặc định tắt (`pinned_title: false`, bật `"pin": true`); không có câu kêu gọi thì không dừng (khối 13 sửa theo luật 4); ghim theo kiểu dẫn dắt + link bản đầy đủ.
 - David "Đồng ý cả 5", câu 2: mẫu 7B bỏ "hình dày theo từng cụm lời", hình theo ý cần hiểu; 3 clip Đi trainer vẫn là mẫu về cách dựng.
 
 ## 2026-11-03
@@ -71,7 +71,7 @@ description: "Nhật ký thay đổi skill cắt đoạn nổi bật: quyết đ
 - Người dùng hỏi "xem riêng highlight có đủ kích thích tìm bản đầy đủ không?" câu trả lời là chưa: clip giải hết (vấn đề, rồi cách, rồi bằng chứng, rồi
   lời mời), thiếu kết quả lớn ("sống thọ… không bị bệnh tật nhiều"), câu mở là lời than chung, kết bị chùng xuống, nên luật 10 **chừa một
   ý cho bản đầy đủ** + chấm điểm câu mở (bất ngờ/kết quả lớn > câu hỏi day dứt > nỗi đau > lời than). Claude không thêm nhãn "BẢN ĐẦY ĐỦ".
-- **Nhịp game show, MỘT skill hai tông** (`soi` sôi động / `lang` lắng; đổi tông giữa chừng được — "1 video có thể vừa có lúc
+- **Nhịp game show, MỘT skill hai tông** (`lively` sôi động / `calm` lắng; đổi tông giữa chừng được — "1 video có thể vừa có lúc
   truyền tải thông tin tích cực, vừa có tâm sự"). Video mẫu "Ngày nhận xe" chỉ là mẫu về nhịp, giữ mọi luật cũ; không cần tên vòng.
   Highlight người nói chuyển sang khung ghép clip của edit-video-by-style (`montage-template`: thêm `HL` thanh tập gốc, đoạn `jump`
   có chip tua, `TONE`, `MUSIC.tracks`) — script `highlight-cut-list.py` viết sẵn cut-list.js từ options.json. Podcast: `apply-highlights.py` ghi tông +
@@ -94,7 +94,7 @@ description: "Nhật ký thay đổi skill cắt đoạn nổi bật: quyết đ
 - Lời kêu gọi là câu mệnh lệnh/giao việc nguyên văn (video đầu bảng gần như không có "hãy bình luận"); thang câu mở thêm "tiền cược",
   "kết quả trước, quá khứ sau", "câu đố cho người xem", "con số danh sách". Vòng lặp thành mặc định khi clip tối đa 35 s có cặp câu.
   Độ dài cho tới 120 s chỉ với câu chuyện hồi hộp có đáp án cuối.
-- edit-video-by-style (multi-segment-video.md): nhịp cắt mục tiêu `soi` 2,2–2,7 s / `lang` 4–6 s; cảnh phản ứng 0,8–1,5 s sau câu then chốt;
+- edit-video-by-style (multi-segment-video.md): nhịp cắt mục tiêu `lively` 2,2–2,7 s / `calm` 4–6 s; cảnh phản ứng 0,8–1,5 s sau câu then chốt;
   `who: 1|2` viền ô phụ đề theo người nói (show.jsx `Caption`); ưu tiên bằng chứng thật khi nêu kết quả/con số.
 
 ## 2026-11-04
@@ -122,7 +122,7 @@ Sau bản đánh giá đối chiếu với kênh lớn (thể loại nói trư�
 
 ## 2026-11-04 — TÁI CẤU TRÚC (David: "tách nhỏ để sửa một chỗ")
 - Kiến trúc 5 lớp: guidelines · identity · profile (tham số từ hình mẫu, script + khung dựng đọc) · khoi (18 khối, nội dung SKILL.md cũ chuyển nguyên văn vào) · asset-library (một bộ thành phần hình) + standard-samples (check-sample.py). SKILL.md thành công thức ngắn gọn (thứ tự khối, bảng phụ thuộc, tiêu chí đạt).
-- 2 TRẠNG THÁI: cảnh `illus` (single/flow/vs/count/list, nhãn tối đa 3 chữ) ở cả 2 khung dựng; lớp chữ đè người tự vẽ toàn màn hình tối đa 4 s; thẻ/hành động bỏ câu trích dài; tiêu đề ghim tắt (hồ sơ highlight `tit_ghim: false`). Thêm 11 biểu tượng. Sao lưu trước tái cấu trúc: `~/.claude/skills/video-production.bak-2026-11-04b`.
+- 2 TRẠNG THÁI: cảnh `illus` (single/flow/vs/count/list, nhãn tối đa 3 chữ) ở cả 2 khung dựng; lớp chữ đè người tự vẽ toàn màn hình tối đa 4 s; thẻ/hành động bỏ câu trích dài; tiêu đề ghim tắt (hồ sơ highlight `pinned_title: false`). Thêm 11 biểu tượng. Sao lưu trước tái cấu trúc: `~/.claude/skills/video-production.bak-2026-11-04b`.
 
 ## 2026-11-06 — clip DJI_16
 - Nhạc + tiếng hiệu ứng highlight tính theo giọng như video dài; bỏ tiếng ký hiệu khi vào lời ngay giây 0 (đo Clip 1: lúc ngừng nói −19,5 dB, đang nói −17 dB; file thu −35 LUFS).

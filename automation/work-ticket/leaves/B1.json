@@ -1,103 +1,103 @@
 {
- "la": "B1",
- "ten": "Một tài nguyên thành bản dài, clip, bài đăng (phân phối đa kênh)",
- "quy_trinh": "skills/video-production/multichannel-distribution/SKILL.md",
+ "code": "B1",
+ "name": "Một tài nguyên thành bản dài, clip, bài đăng (phân phối đa kênh)",
+ "process": "skills/video-production/multichannel-distribution/SKILL.md",
  "skill": "skills/video-production/multichannel-distribution",
- "nhac": "Phiếu này đặt ở thư mục tập ~/Movies/videos/<mã video gốc>/<ngày>-<tên> (gom theo video gốc). Mỗi sản phẩm (bản dài quy trình dựng video tự quay (mã B6)/B7, clip quy trình cắt đoạn nổi bật (mã B8)) có phiếu riêng trong dự án của nó và phải đạt. Claude không đăng; chỉ chuẩn bị gói đăng.",
- "dau_ra": [],
- "buoc": [
+ "reminder": "Phiếu này đặt ở thư mục tập ~/Movies/videos/<mã video gốc>/<ngày>-<tên> (gom theo video gốc). Mỗi sản phẩm (bản dài quy trình dựng video tự quay (mã B6)/B7, clip quy trình cắt đoạn nổi bật (mã B8)) có phiếu riêng trong dự án của nó và phải đạt. Claude không đăng; chỉ chuẩn bị gói đăng.",
+ "outputs": [],
+ "steps": [
   {
    "id": "receive-resources",
-   "ten": "Nhận tài nguyên, tra sổ danh mục, chép lời theo phân đoạn",
-   "doc": [
+   "name": "Nhận tài nguyên, tra sổ danh mục, chép lời theo phân đoạn",
+   "read": [
     "{REPO}/process-tree.md",
     "{SKILL}/SKILL.md",
     "{SKILL}/references/receive-resources.md",
     "{REPO}/skills/video-production/shared-rules.md"
    ],
-   "bang_chung": [
+   "evidence": [
     "../source/*"
    ],
-   "ghi": "nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · mục tiêu"
+   "note": "nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · mục tiêu"
   },
   {
    "id": "assign-roles",
-   "ten": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
-   "doc": [
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
     "{REPO}/automation/ai-team/README.md"
    ],
-   "ghi": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{GHI}\""
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
    ],
-   "kiem_lai": true,
-   "ap_dung_tu": 1796027720,
-   "chan_buoc_moi": true
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
   },
   {
    "id": "filter-by-direction",
-   "ten": "Lọc và phân theo ba hướng nghề, ghi nhật ký nội dung",
-   "doc": [
+   "name": "Lọc và phân theo ba hướng nghề, ghi nhật ký nội dung",
+   "read": [
     "{REPO}/skills/video-production/modules/00-content-screening/README.md"
    ],
-   "bang_chung": [
+   "evidence": [
     "**/direction-split.md"
    ],
-   "can": [
+   "depends_on": [
     "receive-resources"
    ]
   },
   {
    "id": "long-version",
-   "ten": "Dựng bản dài theo loại nguồn: video người nói theo quy trình dựng video tự quay (mã B6), podcast theo quy trình dựng podcast thành video đồ hoạ (mã B7); phiếu việc của bản dài phải đạt",
-   "ghi": "đường dẫn dự án bản dài (một hoặc nhiều, cách nhau bằng dấu ;)",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-children.py \"{GHI}\""
+   "name": "Dựng bản dài theo loại nguồn: video người nói theo quy trình dựng video tự quay (mã B6), podcast theo quy trình dựng podcast thành video đồ hoạ (mã B7); phiếu việc của bản dài phải đạt",
+   "note": "đường dẫn dự án bản dài (một hoặc nhiều, cách nhau bằng dấu ;)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-children.py \"{NOTE}\""
    ]
   },
   {
    "id": "clip",
-   "ten": "Clip ngắn (quy trình cắt đoạn nổi bật, mã B8), phiếu từng clip đạt, hoặc lý do không có clip",
-   "ghi": "đường dẫn thư mục 3-highlights, hoặc \"none: <lý do>\"",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-children.py \"{GHI}\""
+   "name": "Clip ngắn (quy trình cắt đoạn nổi bật, mã B8), phiếu từng clip đạt, hoặc lý do không có clip",
+   "note": "đường dẫn thư mục 3-highlights, hoặc \"none: <lý do>\"",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-children.py \"{NOTE}\""
    ]
   },
   {
    "id": "post",
-   "ten": "Bài đăng từng kênh theo giọng David, gói đăng đủ",
-   "doc": [
+   "name": "Bài đăng từng kênh theo giọng David, gói đăng đủ",
+   "read": [
     "{REPO}/skills/video-production/modules/15-publishing/README.md",
     "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md"
    ],
-   "bang_chung": [
+   "evidence": [
     "../**/publishing/publishing.md"
    ]
   },
   {
    "id": "deliver",
-   "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
-   "sau_dat": false,
-   "lenh": "chép bản cuối, clip, thumbnail, publishing.md vào <tập>/ready-to-post/ (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
-   "ghi": "đường dẫn đầy đủ của thư mục ready-to-post trong tập (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/ready-to-post)",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"{GHI}\""
+   "name": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
+   "after_pass": false,
+   "command": "chép bản cuối, clip, thumbnail, publishing.md vào <tập>/ready-to-post/ (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
+   "note": "đường dẫn đầy đủ của thư mục ready-to-post trong tập (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/ready-to-post)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"{NOTE}\""
    ],
-   "ghi_min": 1
+   "note_minimum_length": 1
   },
   {
    "id": "write-back",
-   "ten": "Báo cáo giao, ghi sổ danh mục, sửa quy trình nếu gặp lỗi, đẩy GitHub",
-   "sau_dat": false,
-   "doc": [
+   "name": "Báo cáo giao, ghi sổ danh mục, sửa quy trình nếu gặp lỗi, đẩy GitHub",
+   "after_pass": false,
+   "read": [
     "{REPO}/skills/working-standards.md",
     "{REPO}/knowledge-base/business-model.md"
    ],
-   "ghi": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push · phiếu chấm theo ba hướng nghề \"Tài chính: Không có – … · Thị trường: Kết quả – … · Con người: Kết quả – …\", mỗi hướng chọn Kết quả, Vấn đề hoặc Không có kèm lý do (business-model.md mục 5b, cách chấm thứ hai)",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py --content \"{GHI}\""
+   "note": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push · phiếu chấm theo ba hướng nghề \"Tài chính: Không có – … · Thị trường: Kết quả – … · Con người: Kết quả – …\", mỗi hướng chọn Kết quả, Vấn đề hoặc Không có kèm lý do (business-model.md mục 5b, cách chấm thứ hai)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py --content \"{NOTE}\""
    ],
-   "kiem_lai": true
+   "recheck": true
   }
  ]
 }

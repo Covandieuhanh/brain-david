@@ -52,13 +52,13 @@ def safe(value):
         return value
     kind = value.get("type")
     if isinstance(kind, str) and (kind in INTERNAL or value.get("channel") == "analysis" or value.get("phase") == "analysis"):
-        return {"type": kind, "nhat_ky": "đã loại nội dung suy luận nội bộ"}
+        return {"type": kind, "work_log_note": "đã loại nội dung suy luận nội bộ"}
     if isinstance(kind, str) and kind in MEDIA:
         return {**{k: safe(value[k]) for k in ("type", "id", "file_id", "name", "mime_type", "path")
-                   if k in value}, "nhat_ky": "chỉ ghi tham chiếu, không sao chép phương tiện"}
+                   if k in value}, "work_log_note": "chỉ ghi tham chiếu, không sao chép phương tiện"}
     if any(isinstance(value.get(k), str) and PRIVATE_FILE.search(value[k])
            for k in ("file_path", "path", "command")):
-        return {"nhat_ky": "đã loại nội dung thao tác với tệp cấu hình bí mật"}
+        return {"work_log_note": "đã loại nội dung thao tác với tệp cấu hình bí mật"}
     result = {}
     for key, item in value.items():
         normalized = key.lower().replace("-", "_")
@@ -87,9 +87,10 @@ def locked(path):
 
 
 def store_root():
-    selected = Path(os.environ.get("DAVID_NHAT_KY_DIR", str(HOME_STATE / "work-log")))
+    # Máy đã cài móc kèm kho riêng trước đợt đổi tên vẫn truyền tên biến cũ cho tới khi cài lại móc.
+    selected = Path(os.environ.get("WORK_LOG_DIRECTORY") or os.environ.get("DAVID_NHAT_KY_DIR") or str(HOME_STATE / "work-log"))  # keep-old-name
     root = selected.expanduser().resolve()
-    if root == REPO or REPO in root.parents or any((p / ".git").exists() for p in (root, *root.parents)):
+    if root == REPO or REPO in root.parents or any((folder / ".git").exists() for folder in (root, *root.parents)):
         raise ValueError("Thư mục nhật ký phải nằm ngoài kho Git.")
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     return root
@@ -138,20 +139,21 @@ def collect(source, session, hook, transcript=None, text=None, coverage="hook", 
     path = folder / (session_key + ".jsonl")
     with locked(path) as log:
         last = last_event(log)
-        cursor = last.get("vi_tri_nguon", 0)
-        generation = last.get("dot_nguon", 0)
-        sequence = last.get("thu_tu", 0)
+        # Tệp nhật ký ghi trước đợt đổi tên khoá vẫn đọc được vị trí cũ, để móc đang chạy không ghi lại cả lịch sử.
+        cursor = last.get("source_position", last.get("vi_tri_nguon", 0))  # keep-old-name
+        generation = last.get("source_generation", last.get("dot_nguon", 0))  # keep-old-name
+        sequence = last.get("sequence", last.get("thu_tu", 0))  # keep-old-name
 
         def append(kind, payload):
             nonlocal sequence
             sequence += 1
             log.seek(0, os.SEEK_END)
             log.write(encoded({
-                "phien_ban": 1, "su_kien": f"{device}:{source_key}:{session_key}:{sequence}",
-                "thu_tu": sequence, "nguon": source, "phien": session, "thiet_bi": device,
-                "may": socket.gethostname(), "viec": work_id, "luc_ghi": datetime.now(timezone.utc).isoformat(),
-                "loai": kind, "vi_tri_nguon": cursor, "dot_nguon": generation,
-                "du_lieu": safe(payload),
+                "version": 1, "event_id": f"{device}:{source_key}:{session_key}:{sequence}",
+                "sequence": sequence, "source": source, "session": session, "device": device,
+                "host": socket.gethostname(), "task": work_id, "recorded_at": datetime.now(timezone.utc).isoformat(),
+                "kind": kind, "source_position": cursor, "source_generation": generation,
+                "data": safe(payload),
             }))
 
         if transcript and transcript.is_file():
@@ -160,30 +162,30 @@ def collect(source, session, hook, transcript=None, text=None, coverage="hook", 
                 if limit < cursor:
                     cursor = 0
                     generation += 1
-                    append("nguon_bat_dau_lai", {"ly_do": "Nguyên bản ngắn hơn vị trí đã ghi."})
+                    append("source_restarted", {"reason": "Nguyên bản ngắn hơn vị trí đã ghi."})
                 incoming.seek(cursor)
                 while cursor < limit:
                     line = incoming.readline(limit - cursor)
-                    if not line or (not line.endswith(b"\n") and coverage != "nhap-jsonl"):
+                    if not line or (not line.endswith(b"\n") and coverage != "import-jsonl"):
                         break
                     cursor += len(line)
                     try:
                         entry = json.loads(line)
                     except (ValueError, UnicodeError):
-                        append("dong_nguon_khong_doc_duoc", {"so_byte": len(line)})
+                        append("unreadable_source_line", {"byte_count": len(line)})
                         continue
-                    append("lich_su_nguon", entry)
-            recorded = "da_doc_den_vi_tri_nguon"
+                    append("source_history", entry)
+            recorded = "read_to_source_position"
         elif text is not None:
             if cursor == 0:
                 cursor = len(text.encode())
-                append("van_ban_nguon", text)
-            recorded = "van_ban_nhap"
+                append("source_text", text)
+            recorded = "imported_text"
         else:
-            recorded = "khong_co_tep_nguon"
+            recorded = "no_source_file"
         # Mỗi điểm gọi ghi một sự kiện riêng, kể cả khi nguồn chưa kịp cập nhật lịch sử.
         if coverage == "hook" or not last:
-            append("moc_ghi", {"muc_bao_phu": recorded, "su_kien_ung_dung": hook})
+            append("recording_checkpoint", {"coverage": recorded, "application_event": hook})
         log.flush()
         os.fsync(log.fileno())
     return path
@@ -196,10 +198,10 @@ def main():
     hook.add_argument("source", choices=HOOKS)
     ingest = commands.add_parser("import")
     ingest.add_argument("file", type=Path)
-    ingest.add_argument("--source", dest='nguon', required=True)
-    ingest.add_argument("--session", dest='phien', required=True)
+    ingest.add_argument("--source", required=True)
+    ingest.add_argument("--session", required=True)
     ingest.add_argument("--text", action="store_true")
-    ingest.add_argument("--task", dest='viec')
+    ingest.add_argument("--task")
     options = cli.parse_args()
     if options.action == "hook":
         payload = json.load(sys.stdin)
@@ -208,18 +210,18 @@ def main():
             raise ValueError("Ứng dụng không cung cấp mã phiên.")
         filename = payload.get("transcript_path")
         collect(options.source, session, payload, Path(filename) if filename else None,
-                work_id=os.environ.get("DAVID_NHAT_KY_VIEC"))
+                work_id=os.environ.get("WORK_LOG_TASK_ID"))
     else:
         source = options.file.expanduser().resolve(strict=True)
-        mode = "nhap-van-ban" if options.text else "nhap-jsonl"
+        mode = "import-text" if options.text else "import-jsonl"
         # Gắn mã nội dung vào bản nhập để nhập lại cùng dữ liệu không tạo dòng trùng.
         digest = hashlib.sha256()
         with source.open("rb") as file:
             for chunk in iter(lambda: file.read(1024 * 1024), b""):
                 digest.update(chunk)
-        print(collect(options.nguon, options.phien, {}, None if options.text else source,
+        print(collect(options.source, options.session, {}, None if options.text else source,
                       source.read_text(encoding="utf-8") if options.text else None,
-                      mode, hashlib.sha256((mode + ":" + digest.hexdigest()).encode()).hexdigest(), options.viec))
+                      mode, hashlib.sha256((mode + ":" + digest.hexdigest()).encode()).hexdigest(), options.task))
 
 
 if __name__ == "__main__":

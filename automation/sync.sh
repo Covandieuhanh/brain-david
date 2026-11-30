@@ -13,79 +13,79 @@
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO"
-CHE_DO="${1:---push}"
-gc() { git "$@"; }
+MODE="${1:---push}"
+run_git() { git "$@"; }
 
 # Bỏ khối loại trừ phần riêng cũ trong .git/info/exclude (chế độ hai repo trước 29/11/2026)
-ex="$REPO/.git/info/exclude"
-[ -f "$ex" ] && grep -q '# >>> mac-only-list' "$ex" && sed -i.bak '/# >>> mac-only-list/,/# <<< mac-only-list/d' "$ex" && rm -f "$ex.bak"
+EXCLUDE_FILE="$REPO/.git/info/exclude"
+[ -f "$EXCLUDE_FILE" ] && grep -q '# >>> mac-only-list' "$EXCLUDE_FILE" && sed -i.bak '/# >>> mac-only-list/,/# <<< mac-only-list/d' "$EXCLUDE_FILE" && rm -f "$EXCLUDE_FILE.bak"
 
-kiem_loi_tat() {
-  local CL="$HOME/.claude" thieu=0
-  for p in "$CL/david.md" "$CL/CLAUDE.md" "$CL/skills/video-production" "$CL/skills/requirements-gathering" "$CL/skills/browser-control"; do
-    [ -L "$p" ] || { echo "⚠ $p không phải lối tắt vào repo — chạy: bash $REPO/automation/install-brain.sh $REPO"; thieu=1; }
+check_shortcuts() {
+  local CLAUDE_DIRECTORY="$HOME/.claude" missing=0
+  for shortcut in "$CLAUDE_DIRECTORY/david.md" "$CLAUDE_DIRECTORY/CLAUDE.md" "$CLAUDE_DIRECTORY/skills/video-production" "$CLAUDE_DIRECTORY/skills/requirements-gathering" "$CLAUDE_DIRECTORY/skills/browser-control"; do
+    [ -L "$shortcut" ] || { echo "⚠ $shortcut không phải lối tắt vào repo — chạy: bash $REPO/automation/install-brain.sh $REPO"; missing=1; }
   done
   return 0
 }
 
 # Nhiều máy cùng đẩy (Mac + các máy dựng video, 20/11/2026): kéo về trước, git tự gộp khi hai máy sửa khác chỗ.
-# Hai máy sửa trùng một dòng → huỷ lần gộp (repo về nguyên trạng, không mất bản nào), ghi sổ XUNG_DOT; đầu phiên sau Claude thấy và báo David.
-XUNG_DOT="$HOME/.claude/logs/brain-conflict.txt"
-keo() {   # keo <lệnh git> <tên repo>
-  local G=$1 TEN=$2 tep
-  $G fetch -q origin || { echo "⚠ Không kết nối được GitHub ($TEN), bỏ qua bước kéo."; return 0; }
-  local loi
-  if ! loi=$($G pull -q --rebase --autostash origin main 2>&1); then
-    tep=$($G diff --name-only --diff-filter=U 2>/dev/null | tr '\n' ' ')
-    $G rebase --abort >/dev/null 2>&1
-    if [ -z "$tep" ]; then
+# Hai máy sửa trùng một dòng → huỷ lần gộp (repo về nguyên trạng, không mất bản nào), ghi sổ CONFLICT_LOG; đầu phiên sau Claude thấy và báo David.
+CONFLICT_LOG="$HOME/.claude/logs/brain-conflict.txt"
+pull_from_github() {   # pull_from_github <lệnh git> <tên repo>
+  local git_command=$1 repository_name=$2 conflicted_files
+  $git_command fetch -q origin || { echo "⚠ Không kết nối được GitHub ($repository_name), bỏ qua bước kéo."; return 0; }
+  local output
+  if ! output=$($git_command pull -q --rebase --autostash origin main 2>&1); then
+    conflicted_files=$($git_command diff --name-only --diff-filter=U 2>/dev/null | tr '\n' ' ')
+    $git_command rebase --abort >/dev/null 2>&1
+    if [ -z "$conflicted_files" ]; then
       # Không có file trùng chỗ: không phải xung đột (git đang bận vì phiên khác cùng chạy, khoá index…). Thử lại một lần;
       # vẫn lỗi thì chỉ cảnh báo nhẹ, lần sau tự kéo (28/11/2026: báo "⛔ xung đột" giả nhiều lần qua bot Sổ nhớ).
       sleep 5
-      if loi=$($G pull -q --rebase --autostash origin main 2>&1); then return 0; fi
-      tep=$($G diff --name-only --diff-filter=U 2>/dev/null | tr '\n' ' ')
-      $G rebase --abort >/dev/null 2>&1
-      if [ -z "$tep" ]; then
-        mkdir -p "$(dirname "$XUNG_DOT")"
-        echo "$(date '+%F %H:%M') kéo $TEN chưa được (không phải xung đột): $(printf '%s' "$loi" | tr '\n' ' ' | cut -c1-200)" >> "$(dirname "$XUNG_DOT")/pull-failed.txt"
-        echo "⚠ Chưa kéo được bản mới của $TEN (git đang bận, không phải xung đột); lần sau tự kéo lại."
+      if output=$($git_command pull -q --rebase --autostash origin main 2>&1); then return 0; fi
+      conflicted_files=$($git_command diff --name-only --diff-filter=U 2>/dev/null | tr '\n' ' ')
+      $git_command rebase --abort >/dev/null 2>&1
+      if [ -z "$conflicted_files" ]; then
+        mkdir -p "$(dirname "$CONFLICT_LOG")"
+        echo "$(date '+%F %H:%M') kéo $repository_name chưa được (không phải xung đột): $(printf '%s' "$output" | tr '\n' ' ' | cut -c1-200)" >> "$(dirname "$CONFLICT_LOG")/pull-failed.txt"
+        echo "⚠ Chưa kéo được bản mới của $repository_name (git đang bận, không phải xung đột); lần sau tự kéo lại."
         return 0
       fi
     fi
-    mkdir -p "$(dirname "$XUNG_DOT")"
-    echo "$(date '+%F %H:%M') máy $(hostname -s 2>/dev/null || hostname) và GitHub ($TEN) cùng sửa trùng chỗ: ${tep:-(không rõ file)}. Bản trên máy vẫn giữ nguyên, chưa đẩy." >> "$XUNG_DOT"
-    echo "⛔ Xung đột khi kéo về $TEN (hai máy sửa trùng chỗ): ${tep:-xem git status}. Đã huỷ gộp, repo giữ nguyên bản trên máy. Nhờ Claude gộp thủ công rồi chạy lại sync.sh."
+    mkdir -p "$(dirname "$CONFLICT_LOG")"
+    echo "$(date '+%F %H:%M') máy $(hostname -s 2>/dev/null || hostname) và GitHub ($repository_name) cùng sửa trùng chỗ: ${conflicted_files:-(không rõ file)}. Bản trên máy vẫn giữ nguyên, chưa đẩy." >> "$CONFLICT_LOG"
+    echo "⛔ Xung đột khi kéo về $repository_name (hai máy sửa trùng chỗ): ${conflicted_files:-xem git status}. Đã huỷ gộp, repo giữ nguyên bản trên máy. Nhờ Claude gộp thủ công rồi chạy lại sync.sh."
     exit 1
   fi
 }
 
-day() {   # day <lệnh git> <tên repo> <thông điệp>
-  local G=$1 TEN=$2
-  if ! $G diff --cached --quiet; then
-    $G status --short | grep -v '^??' | tail -30
-    $G commit -q -m "$3 $(date '+%F %H:%M')"
+push_to_github() {   # push_to_github <lệnh git> <tên repo> <thông điệp>
+  local git_command=$1 repository_name=$2
+  if ! $git_command diff --cached --quiet; then
+    $git_command status --short | grep -v '^??' | tail -30
+    $git_command commit -q -m "$3 $(date '+%F %H:%M')"
   fi
-  keo "$G" "$TEN"
-  if [ -n "$($G log origin/main..HEAD --oneline 2>/dev/null)" ]; then
-    $G push -q origin main && echo "Đã đẩy lên GitHub ($TEN)." || { echo "⚠ Đẩy lên GitHub thất bại ($TEN)."; exit 1; }
+  pull_from_github "$git_command" "$repository_name"
+  if [ -n "$($git_command log origin/main..HEAD --oneline 2>/dev/null)" ]; then
+    $git_command push -q origin main && echo "Đã đẩy lên GitHub ($repository_name)." || { echo "⚠ Đẩy lên GitHub thất bại ($repository_name)."; exit 1; }
   else
-    echo "Máy và GitHub đã giống nhau ($TEN)."
+    echo "Máy và GitHub đã giống nhau ($repository_name)."
   fi
 }
 
-case "$CHE_DO" in
+case "$MODE" in
   --pull)
     # Bot Sổ nhớ (có TELEGRAM_STATE_DIR) không dùng nội dung repo và tự dọn phiên 10 phút một lần: không kéo, không báo đồng bộ.
     [ -n "${TELEGRAM_STATE_DIR:-}" ] && exit 0
-    [ -s "$XUNG_DOT" ] && { echo "⛔ Lần đồng bộ trước bị xung đột, bộ não máy này CHƯA lên GitHub:"; cat "$XUNG_DOT"; }
-    keo gc brain-david
+    [ -s "$CONFLICT_LOG" ] && { echo "⛔ Lần đồng bộ trước bị xung đột, bộ não máy này CHƯA lên GitHub:"; cat "$CONFLICT_LOG"; }
+    pull_from_github run_git brain-david
     if [ -f "$REPO/automation/work-log/install.py" ]; then
       python3 -I "$REPO/automation/work-log/install.py" claude-code --if-brain-installed ||
         echo "⚠ Chưa cài được nhật ký phiên Claude Code."
     fi
-    rm -f "$XUNG_DOT"; kiem_loi_tat; echo "Đã kéo bản mới nhất từ GitHub." ;;
+    rm -f "$CONFLICT_LOG"; check_shortcuts; echo "Đã kéo bản mới nhất từ GitHub." ;;
   --push)
-    kiem_loi_tat
+    check_shortcuts
     python3 -I "$REPO/automation/scan-secrets.py" "$REPO" || { echo "⛔ Quét thấy bí mật, không đẩy."; exit 1; }
     python3 -I "$REPO/automation/links/check-links.py" || { echo "⛔ Có link gãy (knowledge-base/link-conventions.md), sửa rồi đẩy lại."; exit 1; }
     python3 -I "$REPO/automation/check-process-tree.py" || { echo "⛔ Cây quy trình chưa đạt (process-tree.md mục 2): việc gì cũng phải có quy trình, điểm duyệt, Tiêu chí nghiệm thu, sửa rồi đẩy lại."; exit 1; }
@@ -95,13 +95,13 @@ case "$CHE_DO" in
     python3 -I "$REPO/automation/check-wording.py" || true
     python3 -I "$REPO/automation/wording/standalone-wording.py" || { echo "⛔ Lời văn tự đủ nghĩa (luật ngôn ngữ chuẩn trong AGENTS.md): gọi đủ tên thay cho mã, số luật, số tầng; chạy automation/wording/standalone-wording.py --all --apply rồi đọc lại, sửa rồi đẩy lại."; exit 1; }
     # Vòng tuần (continuous-learning Việc 1 (nhìn lại tuần)) quá 7 ngày thì nhắc, không chặn
-    VT=$(ls "$REPO/projects/continuous-learning/" 2>/dev/null | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort | tail -1 | cut -c1-10)
-    if [ -n "$VT" ] && [ $(( ( $(date +%s) - $(date -d "$VT" +%s 2>/dev/null || date -j -f %Y-%m-%d "$VT" +%s) ) / 86400 )) -gt 7 ]; then echo "⚠ Vòng tuần gần nhất $VT, đã quá 7 ngày: chạy bash automation/continuous-learning/weekly-cycle.sh"; fi
+    LAST_WEEKLY_REVIEW=$(ls "$REPO/projects/continuous-learning/" 2>/dev/null | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort | tail -1 | cut -c1-10)
+    if [ -n "$LAST_WEEKLY_REVIEW" ] && [ $(( ( $(date +%s) - $(date -d "$LAST_WEEKLY_REVIEW" +%s 2>/dev/null || date -j -f %Y-%m-%d "$LAST_WEEKLY_REVIEW" +%s) ) / 86400 )) -gt 7 ]; then echo "⚠ Vòng tuần gần nhất $LAST_WEEKLY_REVIEW, đã quá 7 ngày: chạy bash automation/continuous-learning/weekly-cycle.sh"; fi
     # Sổ tay riêng (chỉ trên máy, không lên GitHub): kiểm + sinh chỉ mục, không chặn đẩy.
     [ -d "$HOME/Documents/2-personal/notebook-bot" ] && { python3 -I "$REPO/automation/links/check-links.py" --root "$HOME/Documents/2-personal/notebook-bot" || true; }
-    gc add -A
-    day gc brain-david "Cập nhật bộ não"
-    rm -f "$XUNG_DOT" ;;
+    run_git add -A
+    push_to_github run_git brain-david "Cập nhật bộ não"
+    rm -f "$CONFLICT_LOG" ;;
   *)
-    echo "⛔ sync.sh: cờ lạ \"$CHE_DO\" (dùng --pull hoặc --push). Máy cài trước 29/11/2026: chạy bash automation/rename/migrate-device.sh"; exit 2 ;;
+    echo "⛔ sync.sh: cờ lạ \"$MODE\" (dùng --pull hoặc --push). Máy cài trước 29/11/2026: chạy bash automation/rename/migrate-device.sh"; exit 2 ;;
 esac

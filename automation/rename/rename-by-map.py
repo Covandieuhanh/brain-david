@@ -14,114 +14,114 @@ Không đi vào: .git, node_modules, __pycache__, .obsidian, .venv. Mặc địn
 """
 import json, os, re, sys, unicodedata
 
-BO_QUA = {'.git', 'node_modules', '__pycache__', '.obsidian', '.venv'}
-DUOI_CHU = {'.md', '.js', '.ts', '.html', '.css', '.json', '.sh', '.py', '.txt', '.yml', '.yaml', '.plist'}
+SKIPPED_DIRECTORIES = {'.git', 'node_modules', '__pycache__', '.obsidian', '.venv'}
+TEXT_EXTENSIONS = {'.md', '.js', '.ts', '.html', '.css', '.json', '.sh', '.py', '.txt', '.yml', '.yaml', '.plist'}
 
 
-GIU = re.compile(r'\.claude/(channels|projects|backups)/[^\s`"\')]*|com\.david\.[a-z-]+|github\.com/[^\s`"\')]*')   # thư mục khoá bot, nhãn lịch, địa chỉ ngoài: giữ nguyên
+PROTECTED_PATTERN = re.compile(r'\.claude/(channels|projects|backups)/[^\s`"\')]*|com\.david\.[a-z-]+|github\.com/[^\s`"\')]*')   # thư mục khoá bot, nhãn lịch, địa chỉ ngoài: giữ nguyên
 
 
-def doi_dong(dong, cap):
-    giu = []
-    def cat_ra(m):
-        giu.append(m.group(0)); return f'\0{len(giu) - 1}\0'
-    dong = GIU.sub(cat_ra, dong)
-    dong = doi_tung_ten(dong, cap)
-    return re.sub(r'\0(\d+)\0', lambda m: giu[int(m.group(1))], dong)
+def rename_in_line(line, pairs):
+    protected = []
+    def cut_out(match):
+        protected.append(match.group(0)); return f'\0{len(protected) - 1}\0'
+    line = PROTECTED_PATTERN.sub(cut_out, line)
+    line = rename_each_name(line, pairs)
+    return re.sub(r'\0(\d+)\0', lambda match: protected[int(match.group(1))], line)
 
 
-def doi_tung_ten(dong, cap):
-    for cu in sorted(cap, key=len, reverse=True):
-        moi = cap[cu]
-        if '-' in cu or '.' in cu:     # tên có gạch nối hoặc kèm đuôi tệp: thay ở mọi chỗ
-            dong = re.sub(r'(?<![A-Za-z0-9_.-])' + re.escape(cu) + r'(?![A-Za-z0-9_-])', moi, dong)
+def rename_each_name(line, pairs):
+    for old in sorted(pairs, key=len, reverse=True):
+        new_name = pairs[old]
+        if '-' in old or '.' in old:     # tên có gạch nối hoặc kèm đuôi tệp: thay ở mọi chỗ
+            line = re.sub(r'(?<![A-Za-z0-9_.-])' + re.escape(old) + r'(?![A-Za-z0-9_-])', new_name, line)
         else:                           # tên một từ: chỉ thay khi nằm trong đường dẫn
-            dong = re.sub(r'(?<=/)' + re.escape(cu) + r'(?=[/"\'`)\s]|$)', moi, dong)
-            dong = re.sub(r'(?<![A-Za-z0-9_./-])' + re.escape(cu) + r'(?=/)', moi, dong)
-    return dong
+            line = re.sub(r'(?<=/)' + re.escape(old) + r'(?=[/"\'`)\s]|$)', new_name, line)
+            line = re.sub(r'(?<![A-Za-z0-9_./-])' + re.escape(old) + r'(?=/)', new_name, line)
+    return line
 
 
-def ten_moi(ten, bang, cha=''):
-    ten, cha = unicodedata.normalize('NFC', ten), unicodedata.normalize('NFC', cha)   # macOS và Drive lưu tên có dấu dạng tách (NFD)
-    if f'{cha}/{ten}' in bang:                # khoá "thư mục cha/tên": cùng một tên, nghĩa khác theo chỗ
-        return bang[f'{cha}/{ten}']
-    if ten in bang:
-        return bang[ten]
-    goc, duoi = os.path.splitext(ten)
-    if duoi and f'{cha}/{goc}' in bang:
-        return bang[f'{cha}/{goc}'] + duoi
-    if duoi and goc in bang:
-        return bang[goc] + duoi
+def new_name_for(name, table, parent=''):
+    name, parent = unicodedata.normalize('NFC', name), unicodedata.normalize('NFC', parent)   # macOS và Drive lưu tên có dấu dạng tách (NFD)
+    if f'{parent}/{name}' in table:                # khoá "thư mục cha/tên": cùng một tên, nghĩa khác theo chỗ
+        return table[f'{parent}/{name}']
+    if name in table:
+        return table[name]
+    stem, extension = os.path.splitext(name)
+    if extension and f'{parent}/{stem}' in table:
+        return table[f'{parent}/{stem}'] + extension
+    if extension and stem in table:
+        return table[stem] + extension
     return None
 
 
 def main():
-    a = sys.argv[1:]
-    bo = set(BO_QUA)
-    while '--skip' in a:
-        i = a.index('--skip'); bo.add(unicodedata.normalize('NFC', a[i + 1])); del a[i:i + 2]
-    ds = [x for x in a if not x.startswith('--')]
-    lam = '--apply' in sys.argv
-    sua_noi_dung = '--content' in sys.argv
-    if len(ds) < 2:
+    arguments = sys.argv[1:]
+    skipped = set(SKIPPED_DIRECTORIES)
+    while '--skip' in arguments:
+        i = arguments.index('--skip'); skipped.add(unicodedata.normalize('NFC', arguments[i + 1])); del arguments[i:i + 2]
+    positional = [argument for argument in arguments if not argument.startswith('--')]
+    apply = '--apply' in sys.argv
+    edit_content = '--content' in sys.argv
+    if len(positional) < 2:
         print(__doc__); sys.exit(2)
-    bang = {unicodedata.normalize('NFC', k): v for k, v in json.load(open(ds[0], encoding='utf-8')).items() if k != v}
-    doi, trung, lien_ket = [], [], 0
-    for goc_quet in ds[1:]:
-        for g, thu_muc, tep in os.walk(goc_quet, topdown=False):
-            if any(unicodedata.normalize('NFC', p) in bo for p in g[len(goc_quet):].split(os.sep)):
+    table = {unicodedata.normalize('NFC', key): value for key, value in json.load(open(positional[0], encoding='utf-8')).items() if key != value}
+    renamed, conflicts, edited_file_count = [], [], 0
+    for scan_root in positional[1:]:
+        for directory, subdirectories, files in os.walk(scan_root, topdown=False):
+            if any(unicodedata.normalize('NFC', part) in skipped for part in directory[len(scan_root):].split(os.sep)):
                 continue
-            for ten in tep + thu_muc:
-                if unicodedata.normalize('NFC', ten) in bo:
+            for name in files + subdirectories:
+                if unicodedata.normalize('NFC', name) in skipped:
                     continue
-                moi = ten_moi(ten, bang, os.path.basename(g))
-                if not moi:
+                new_name = new_name_for(name, table, os.path.basename(directory))
+                if not new_name:
                     continue
-                cu_p, moi_p = os.path.join(g, ten), os.path.join(g, moi)
-                if os.path.exists(moi_p) and not os.path.samefile(moi_p, cu_p):   # samefile: đổi chữ hoa thành thường trên ổ không phân biệt hoa thường
-                    trung.append(f'{cu_p} → {moi}'); continue
-                doi.append((cu_p, moi_p))
-                if lam:
-                    os.rename(cu_p, moi_p)
+                old_path, new_path = os.path.join(directory, name), os.path.join(directory, new_name)
+                if os.path.exists(new_path) and not os.path.samefile(new_path, old_path):   # samefile: đổi chữ hoa thành thường trên ổ không phân biệt hoa thường
+                    conflicts.append(f'{old_path} → {new_name}'); continue
+                renamed.append((old_path, new_path))
+                if apply:
+                    os.rename(old_path, new_path)
         # cặp tên cũ → tên mới đã đổi trong lần quét này (dùng cho --content)
-        cap = {}
-        for c, mo in doi:
-            a, b = os.path.basename(c), os.path.basename(mo)
-            cap[a] = b
-            ga, da = os.path.splitext(a)
-            gb, db = os.path.splitext(b)
-            if da and da == db:
-                cap.setdefault(ga, gb)
+        pairs = {}
+        for old_path, new_path in renamed:
+            old_name, new_file_name = os.path.basename(old_path), os.path.basename(new_path)
+            pairs[old_name] = new_file_name
+            old_stem, old_extension = os.path.splitext(old_name)
+            new_stem, new_extension = os.path.splitext(new_file_name)
+            if old_extension and old_extension == new_extension:
+                pairs.setdefault(old_stem, new_stem)
         # liên kết Obsidian [[tên ghi chú]]: chỉ đổi theo ghi chú .md đã đổi tên thật trong lần quét này (ghi chú bị trùng thì không)
-        lien = {os.path.splitext(os.path.basename(c))[0]: os.path.splitext(os.path.basename(mo))[0]
-                for c, mo in doi if c.endswith('.md')}
+        note_links = {os.path.splitext(os.path.basename(old_path))[0]: os.path.splitext(os.path.basename(new_path))[0]
+                for old_path, new_path in renamed if old_path.endswith('.md')}
         # liên kết kiểu Obsidian trong ghi chú
-        for g, thu_muc, tep in os.walk(goc_quet):
-            thu_muc[:] = [d for d in thu_muc if unicodedata.normalize('NFC', d) not in bo]
-            for ten in tep:
-                la_md = ten.endswith('.md')
-                if not la_md and not (sua_noi_dung and os.path.splitext(ten)[1] in DUOI_CHU):
+        for directory, subdirectories, files in os.walk(scan_root):
+            subdirectories[:] = [subdirectory for subdirectory in subdirectories if unicodedata.normalize('NFC', subdirectory) not in skipped]
+            for name in files:
+                is_markdown = name.endswith('.md')
+                if not is_markdown and not (edit_content and os.path.splitext(name)[1] in TEXT_EXTENSIONS):
                     continue
-                p = os.path.join(g, ten)
+                path = os.path.join(directory, name)
                 try:
-                    s = open(p, encoding='utf-8').read()
+                    text = open(path, encoding='utf-8').read()
                 except (OSError, UnicodeDecodeError):
                     continue
-                n = re.sub(r'\[\[([^\]|#]+)', lambda m: '[[' + lien.get(m.group(1).strip(), m.group(1)), s) if la_md else s
-                if sua_noi_dung and cap:
-                    n = '\n'.join(l if 'keep-old-name' in l else doi_dong(l, cap) for l in n.split('\n'))
-                if n != s:
-                    lien_ket += 1
-                    if lam:
-                        open(p, 'w', encoding='utf-8').write(n)
-    for c, m in doi[:40]:
-        print(f'  {c} → {os.path.basename(m)}')
-    print(f'Đổi tên: {len(doi)} · sửa liên kết ghi chú: {lien_ket} tệp · trùng tên: {len(trung)}')
-    for t in trung[:20]:
-        print('  TRÙNG ' + t)
-    if not lam:
+                new_text = re.sub(r'\[\[([^\]|#]+)', lambda match: '[[' + note_links.get(match.group(1).strip(), match.group(1)), text) if is_markdown else text
+                if edit_content and pairs:
+                    new_text = '\n'.join(line_text if 'keep-old-name' in line_text else rename_in_line(line_text, pairs) for line_text in new_text.split('\n'))
+                if new_text != text:
+                    edited_file_count += 1
+                    if apply:
+                        open(path, 'w', encoding='utf-8').write(new_text)
+    for old_path, new_path in renamed[:40]:
+        print(f'  {old_path} → {os.path.basename(new_path)}')
+    print(f'Đổi tên: {len(renamed)} · sửa liên kết ghi chú: {edited_file_count} tệp · trùng tên: {len(conflicts)}')
+    for conflict in conflicts[:20]:
+        print('  TRÙNG ' + conflict)
+    if not apply:
         print('(xem trước: chưa đổi gì; thêm --apply để đổi)')
-    sys.exit(1 if trung else 0)
+    sys.exit(1 if conflicts else 0)
 
 
 if __name__ == '__main__':

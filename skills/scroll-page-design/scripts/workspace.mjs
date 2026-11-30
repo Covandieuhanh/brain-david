@@ -82,7 +82,7 @@ export function ensure(cwd = process.cwd()) {
   fs.mkdirSync(p.lab, { recursive: true });
   let seeded = false;
   if (!fs.existsSync(p.fingerprints)) {
-    const seed = path.join(SKILL, "templates", "recognition-signs.md");
+    const seed = path.join(SKILL, "samples", "recognition-signs.md");
     fs.copyFileSync(seed, p.fingerprints);
     seeded = true;
   }

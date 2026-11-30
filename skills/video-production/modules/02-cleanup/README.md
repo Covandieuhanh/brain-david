@@ -7,7 +7,7 @@ description: "Khối 02 làm sạch video: cắt thừa đầu cuối, câu nói
 **Dùng trong:** làm video, highlight (cắt lặng trong câu)
 **Đầu vào:** media/source-video-raw.*
 **Đầu ra:** media/source-video.mp4 (bản sạch) + checks/cleanup/{cut-points.json, cut-points.md, segments.json}
-**Tham số hồ sơ:** talking-video: cat_lang.*, highlight: cat_lang.*
+**Tham số hồ sơ:** talking-video: silence_cut.*, highlight: silence_cut.*
 **Sửa khối này thì chạy lại:** 01 (chép lời trên bản sạch), 03, 04, 05, mọi mốc cảnh (dời theo segments.json)
 
 **File thật (code, một bản duy nhất):**

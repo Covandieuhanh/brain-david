@@ -1,10 +1,10 @@
 #!/bin/bash
 set -e
 cd "$(dirname "$0")"
-APP=~/Applications/"Mở Tài Liệu.app"
-rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS"
-swiftc -O -parse-as-library main.swift presentation.swift print-and-edit.swift -o "$APP/Contents/MacOS/MoTaiLieu"
-cat > "$APP/Contents/Info.plist" <<PL
+APPLICATION=~/Applications/"Mở Tài Liệu.app"
+rm -rf "$APPLICATION"; mkdir -p "$APPLICATION/Contents/MacOS"
+swiftc -O -parse-as-library main.swift presentation.swift print-and-edit.swift -o "$APPLICATION/Contents/MacOS/MoTaiLieu"
+cat > "$APPLICATION/Contents/Info.plist" <<PLIST_CONTENT
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
@@ -23,6 +23,6 @@ cat > "$APP/Contents/Info.plist" <<PL
 <key>LSItemContentTypes</key><array><string>public.content</string><string>public.data</string></array>
 </dict></array>
 </dict></plist>
-PL
-codesign --force -s - "$APP"
-echo "OK: $APP"
+PLIST_CONTENT
+codesign --force -s - "$APPLICATION"
+echo "OK: $APPLICATION"

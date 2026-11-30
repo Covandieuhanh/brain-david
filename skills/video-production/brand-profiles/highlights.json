@@ -1,26 +1,26 @@
 {
- "_": "Highlight (clip ngắn kéo người xem về bản đầy đủ) — hình mẫu chính: clip Have A Sip + Sao Việt 24H; quốc tế DOAC / Jay Shetty. Xem highlights.md.",
- "cat_lang": {
-  "trong_cau_min_s": 0.45,
-  "giu_s": 0.12,
-  "bien_cau_s": 0.25,
-  "gop_cau_lien_s": 0.6,
-  "lang_sau_cau_hoi_s": 1.0
- },
- "phong_xen_ke": 1.0,
- "tit_ghim": false,
- "the_cuoi_s": 1.8,
- "phan_ung_s": [
-  0.8,
-  1.5
- ],
- "nhac_chu_chinh": {
-  "_": "Podcast đồ hoạ dọc trích ngắn. David chọn sau khi nghe thử 2 mức, 2026-11-06: nhạc thấp hơn giọng khoảng 23 dB lúc đang nói, nén nhẹ, chạy liền qua màn hình cuối",
-  "duoi_giong": 14,
-  "ty_le": 3,
-  "nha_ms": 400
- },
- "man_cuoi_s": 3.0,
- "man_cuoi_kenh": "Trainer David Trần",
- "_chon_y": "David chốt 2026-11-07: không có số cố định cho độ dài và số clip; theo bốn câu chọn ý trong cut-highlights/SKILL.md."
+  "_": "Highlight (clip ngắn kéo người xem về bản đầy đủ) — hình mẫu chính: clip Have A Sip + Sao Việt 24H; quốc tế DOAC / Jay Shetty. Xem highlights.md.",
+  "silence_cut": {
+    "within_sentence_min_seconds": 0.45,
+    "keep_seconds": 0.12,
+    "sentence_edge_seconds": 0.25,
+    "join_sentence_gap_seconds": 0.6,
+    "pause_after_question_seconds": 1.0
+  },
+  "alternating_zoom": 1.0,
+  "pinned_title": false,
+  "end_card_seconds": 1.8,
+  "reaction_seconds": [
+    0.8,
+    1.5
+  ],
+  "main_speaker_music": {
+    "_": "Podcast đồ hoạ dọc trích ngắn. David chọn sau khi nghe thử 2 mức, 2026-11-06: nhạc thấp hơn giọng khoảng 23 dB lúc đang nói, nén nhẹ, chạy liền qua màn hình cuối",
+    "ducking_gap_LU": 14,
+    "ratio": 3,
+    "release_ms": 400
+  },
+  "final_screen_seconds": 3.0,
+  "channel_end_screen": "Trainer David Trần",
+  "_idea_selection": "David chốt 2026-11-07: không có số cố định cho độ dài và số clip; theo bốn câu chọn ý trong cut-highlights/SKILL.md."
 }

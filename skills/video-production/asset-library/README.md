@@ -13,14 +13,14 @@ description: "Thư viện hình dùng chung cho cả 4 loại video: file, việ
 | `icons.jsx` | biểu tượng nét vẽ dần (Icon, Pictogram) | 07 |
 | `youtube-end-screen.jsx` | màn kết YouTube 15–20 s | 08 |
 | `illustration.jsx` | cảnh minh hoạ toàn màn hình | 07 |
-| `diagram.jsx` | sơ đồ nói thay lời: tang, vong, moc, cot, luoi, from-to, build-layers, state-change, handoff, anh | 07 |
+| `diagram.jsx` | sơ đồ nói thay lời: layers, rings, timeline, columns, grid, from-to, build-layers, state-change, handoff, photo | 07 |
 | `end-screen-body.jsx` | nội dung bên trong thẻ cuối (gạch nhận diện, BẢN ĐẦY ĐỦ TRÊN KÊNH…, tên, người nói, lịch phát; không logo nền tảng) | 08 |
-| `brand-identity.js` | **bộ nhận diện chung**: vùng an toàn ngang/dọc, vị trí dấu góc, thanh thời gian, đáy phụ đề (`khung(W, H)`) — xem `shared-identity.md` | 10 |
+| `brand-identity.js` | **bộ nhận diện chung**: vùng an toàn ngang/dọc, vị trí dấu góc, thanh thời gian, đáy phụ đề (`frame(width, height)`) — xem `shared-identity.md` | 10 |
 | `corner-mark.jsx` | dấu góc ● DAVID │ chủ đề | 10 |
 | `timeline-bar.jsx` | thanh thời gian ở đáy: đã chạy · thanh · còn m:ss | 10 |
 | `motion.js` | easing theo vai, vào/ra mờ nhoè, chữ hiện từng từ (3 kiểu), lò xo theo ζ, thời gian đọc | 07 |
 | `word-reveal.jsx` | một dòng chữ hiện từng từ theo kiểu của `motion.js`, không dịch chỗ | 07 |
-| `visual-thread.js` | **mạch hình**: một hình kể chuyện vẽ tiếp qua nhiều cảnh tự vẽ (`buoc`, `tu_buoc`, `moc_buoc`) và nét vẽ dần `net()` | 07 |
+| `visual-thread.js` | **mạch hình**: một hình kể chuyện vẽ tiếp qua nhiều cảnh tự vẽ (`step`, `fromStep`, `stepMarks`) và nét vẽ dần `strokeReveal()` | 07 |
 
 Cách nối: `remotion-template/src/library` (khuôn dựng duy nhất) là **lối tắt** trỏ về thư mục này; lúc tạo dự án, `create-project.sh` /
 `create-podcast.sh` chép **bản thật** (`cp -RL`) vào `motion/src/library/` — dự án cũ giữ nguyên bản lúc tạo, dự án mới

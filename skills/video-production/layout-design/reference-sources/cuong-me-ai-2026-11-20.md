@@ -25,8 +25,8 @@ loè loẹt gây phân tán sự chú ý"*. Vì vậy lần này **học nguyên
 ## 3. Nâng cấp vào hệ có sẵn
 | Có sẵn | Nâng cấp | File | Code |
 |---|---|---|---|
-| `diagram` | kiểu `chuoi` (chuỗi bước nối dây, chấm chạy chỉ hướng, bước đang nói sáng, bước cũ mờ) · `mot_diem: true` cho `tang`, `cot` (sáng đúng mục đang nói thay vì mục cố định) | `library/diagram.jsx` | có |
-| `person-box` | `nguoi_duoi: true` ở khung dọc: người xuống nửa dưới, hình nửa trên | `components/layout.jsx` | có |
+| `diagram` | kiểu `chain` (chuỗi bước nối dây, chấm chạy chỉ hướng, bước đang nói sáng, bước cũ mờ) · `singlePoint: true` cho `layers`, `columns` (sáng đúng mục đang nói thay vì mục cố định) | `library/diagram.jsx` | có |
+| `person-box` | `personAtBottom: true` ở khung dọc: người xuống nửa dưới, hình nửa trên | `components/layout.jsx` | có |
 | `selection-guide.md` | bước 4a: chỉ dựng hình khi ý khó hiểu nếu chỉ nghe; dòng `Tiết chế:` trong chẩn đoán | `layout-design/selection-guide.md` | — |
 | `review-scenes.mjs` | soát: nhãn > 4 chữ · hình phủ > 45 % thời lượng · thiếu dòng `Tiết chế:` | `scripts/review-scenes.mjs` | có |
 
@@ -40,13 +40,13 @@ Nguồn cho Claude tự xem lại từng khung và chấm điểm, đạt 8/10 m
 theo thang có thể thêm sau nếu David muốn.
 
 ## 6. Kiểm không phá
-Thành phần cũ không đổi khi không bật cờ mới (`mot_diem`, `nguoi_duoi` mặc định tắt; `chuoi` là kiểu mới). Kết quả chụp thử: mục 7.
+Thành phần cũ không đổi khi không bật cờ mới (`singlePoint`, `personAtBottom` mặc định tắt; `chain` là kiểu mới). Kết quả chụp thử: mục 7.
 
 ## 7. Kết quả kiểm (20/11/2026)
 - Dự án thử tạm (dọc 1080×1920 + ngang 1920×1080, khuôn 1 video), vì các dự án mẫu chuẩn (`standard-samples/samples.json`) đã chuyển lên Drive.
-- **Phần cũ y nguyên:** `diagram tang`, `diagram cot`, `bocuc person-box` (thẻ), `bocuc contents`, chụp trước và sau khi sửa ở cả hai khung thì SSIM 1,000 (8/8 ảnh).
-- **Phần mới đã xem ảnh:** `chuoi` dọc (cột) và ngang (hàng), đang chạy dây và đủ bước · `tang` + `mot_diem` · `person-box` + `nguoi_duoi`
-  (dọc: hình trên, người dưới; ngang: cờ bị bỏ qua, `chuoi` lồng trong ô tự xếp cột, không tràn vào ô người — đã sửa sau lần chụp đầu).
-- **Máy soát:** thử đúng 3 báo mới (nhãn 7 chữ thì P1 · thiếu `Tiết chế:` thì P1 · hình phủ 63 % thì P1) và gợi ý `mot_diem` (P2).
-- **Chưa kiểm:** video người nói dọc thật có dữ liệu khuôn mặt (ô người ở `nguoi_duoi` sẽ theo khung người thật) · render video trọn ·
-  khuôn ghép và podcast (dùng chung `diagram.jsx` nên có `chuoi`, chưa chụp) · `check-sample.py` (dự án mẫu không còn trên Mac).
+- **Phần cũ y nguyên:** `diagram layers`, `diagram columns`, `layout person-box` (thẻ), `layout contents`, chụp trước và sau khi sửa ở cả hai khung thì SSIM 1,000 (8/8 ảnh).
+- **Phần mới đã xem ảnh:** `chain` dọc (cột) và ngang (hàng), đang chạy dây và đủ bước · `layers` + `singlePoint` · `person-box` + `personAtBottom`
+  (dọc: hình trên, người dưới; ngang: cờ bị bỏ qua, `chain` lồng trong ô tự xếp cột, không tràn vào ô người — đã sửa sau lần chụp đầu).
+- **Máy soát:** thử đúng 3 báo mới (nhãn 7 chữ thì P1 · thiếu `Tiết chế:` thì P1 · hình phủ 63 % thì P1) và gợi ý `singlePoint` (P2).
+- **Chưa kiểm:** video người nói dọc thật có dữ liệu khuôn mặt (ô người ở `personAtBottom` sẽ theo khung người thật) · render video trọn ·
+  khuôn ghép và podcast (dùng chung `diagram.jsx` nên có `chain`, chưa chụp) · `check-sample.py` (dự án mẫu không còn trên Mac).

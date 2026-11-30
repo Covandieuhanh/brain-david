@@ -12,11 +12,11 @@ hình mẫu ở [solved-cases.md](../solved-cases.md) (không trùng các trư�
 - Mỗi lần sửa `viewer-needs.md`, `selection-guide.md`, `solved-cases.md`.
 
 ## Cách làm (AI tự làm, không hỏi)
-1. Đọc `../viewer-needs.md`, `../selection-guide.md` (bảng 4c), `../solved-cases.md`. **Không mở `dap_an` trong questions.json** khi làm bài.
-2. Với mỗi đoạn trong `questions.json` (đọc `id`, `loai`, `khung`, `doan`), viết một dòng vào `answer-sheet.json`:
-   `{"id": "d01", "can": "<tên nguyên lý ở principles.json>", "lam": "<cách làm: tên kiểu trong kho, hoặc 'giữ người' / 'cảnh thật' / 'cắt chờ'>", "vi": "<cái khó của người xem>"}`.
+1. Đọc `../viewer-needs.md`, `../selection-guide.md` (bảng 4c), `../solved-cases.md`. **Không mở `answer` trong questions.json** khi làm bài.
+2. Với mỗi đoạn trong mảng `segments` của `questions.json` (đọc `id`, `type`, `frame`, `text`), viết một dòng vào `answer-sheet.json`:
+   `{"id": "d01", "principle": "<tên nguyên lý ở principles.json>", "approach": "<cách làm: tên kiểu trong kho, hoặc 'giữ người' / 'cảnh thật' / 'cắt chờ'>", "reason": "<cái khó của người xem>"}`.
 3. Chấm: `python3 -I grade.py answer-sheet.json` cho kết quả mỗi đoạn ✓ / ✗ kèm lý do; **đạt ít nhất 8/10** nghĩa là AI trên thiết bị này lập luận được.
-4. Nếu chưa đạt, AI đọc lại `solved-cases.md` phần "Rút ra theo loại", làm lại một lần; nếu vẫn chưa đạt thì gửi các đoạn ✗ (kèm dòng `vi`) cho David chấm.
+4. Nếu chưa đạt, AI đọc lại `solved-cases.md` phần "Rút ra theo loại", làm lại một lần; nếu vẫn chưa đạt thì gửi các đoạn ✗ (kèm dòng `reason`) cho David chấm.
    Khi David thấy đáp án sai thì `questions.json` được sửa lại (đáp án là cách nghĩ, không phải chân lý).
 5. **Bộ kiểm mở rộng dần:** với lỗi dựng nào David phải sửa (sai nguyên lý, sai cách thể hiện), AI thêm một đoạn vào `questions.json` từ chính trường hợp đó
    (trục `knowledge-base/knowledge-axis.md` mục 4). Không bỏ đoạn cũ khi chưa ghi lý do vào sổ.

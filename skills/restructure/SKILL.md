@@ -18,7 +18,7 @@ bao nhiêu lớp, lúc làm việc AI chỉ đọc **một bản luật hiện h
 | **Sổ quyết định** | ngày · lời David nguyên văn · lý do · luật nào bị thay | không đọc (chỉ khi cân nhắc đổi luật, gỡ lỗi) |
 | **Kho** | danh mục lựa chọn (bố cục, nguồn học, hình mẫu); không phải luật | chỉ khi cần chọn |
 
-Bộ: `video` (skills/video-production) · `hoi` (requirements-gathering) · `nao` (knowledge-axis, AGENTS, CLAUDE, global-instructions, david.md, working-standards). Ghi nhớ `knowledge-base/memory/`
+Bộ: `video` (skills/video-production) · `requirements-gathering` (requirements-gathering) · `brain` (knowledge-axis, AGENTS, CLAUDE, global-instructions, david.md, working-standards). Ghi nhớ `knowledge-base/memory/`
 là sổ, không đo ở đây, nhưng **dọn cùng đợt** bằng skill `consolidate-memory`. Dọn luôn là **cả bộ não một đợt**: học tài nguyên mới thường
 kéo theo đổi luật ở nhiều bộ cùng lúc, dọn lẻ một bộ thì bộ khác vẫn giữ lớp cũ.
 
@@ -26,18 +26,18 @@ kéo theo đổi luật ở nhiều bộ cùng lúc, dọn lẻ một bộ thì 
 ```bash
 python3 -I skills/restructure/measure-overlap.py [--details]
 ```
-- Công cụ chỉ cảnh báo vì **trùng hoặc rối**: dấu ngày trong luật (`dau_ngay`), câu ghi đè (`ghi_de`), câu giống hệt ở hai file (`trung`), dòng gần
-  trùng ở hai file, tức cùng ý viết lại theo cách khác (`gan_trung`). Số dòng chỉ in ra để biết độ lớn; số lần sửa (`sua`) chỉ nhắc nhẹ.
+- Công cụ chỉ cảnh báo vì **trùng hoặc rối**: dấu ngày trong luật (`date_stamps`), câu ghi đè (`overrides`), câu giống hệt ở hai file (`duplicates`), dòng gần
+  trùng ở hai file, tức cùng ý viết lại theo cách khác (`near_duplicates`), chữ viết tắt (`abbreviations`), mũi tên trong câu văn (`arrows`). Số dòng (`lines`) chỉ in ra để biết độ lớn; số lần sửa (`edits`) chỉ nhắc nhẹ.
 - **Một bộ bất kỳ vượt ngưỡng** thì công cụ in "NÊN NÂNG CẤP" một dòng, Claude nhắc David **một dòng**, David quyết (continuous-learning Việc 4 (nâng cấp bộ não)).
 - Claude chạy công cụ này cuối mỗi việc có sửa bản luật (`working-standards.md` mục 4).
 
 ## Quy trình dọn (trong một đợt nâng cấp `upgrades-<n>`)
-1. **Chia phiên** (khi việc lớn): một phiên con cho mỗi bộ (video · hoi · nao) và một phiên dọn ghi nhớ, chạy cùng lúc; mỗi phiên ghi
+1. **Chia phiên** (khi việc lớn): một phiên con cho mỗi bộ (video · requirements-gathering · brain) và một phiên dọn ghi nhớ, chạy cùng lúc; mỗi phiên ghi
    `projects/upgrades-<n>-<bộ>.md`, chỉ sửa file của bộ mình, không commit, không chạy `sync.sh` — phiên điều phối đẩy một lần.
    Bộ vừa sạch (công cụ đo gần 0) vẫn làm bước 2 để tìm luật lệch với bộ khác. Việc nhỏ (vài cặp trùng) thì làm trong một phiên.
 2. **Bảng luật hiện hành** (file của bộ): phiên đọc bản luật, sổ quyết định và ghi nhớ liên quan, rồi ghi mỗi luật một dòng:
    `luật · nguồn nên ở · nguồn hiện tại (file:dòng, có thể nhiều) · ngày chốt gần nhất · trạng thái (sống / trùng / ngược / cũ)`.
-   Phiên bắt đầu từ các cặp `gan_trung` của công cụ đo (`--details`). Luật ngược nhau thì xử lý theo `working-standards.md` mục 0 (lời David vừa nói >
+   Phiên bắt đầu từ các cặp `near_duplicates` của công cụ đo (`--details`). Luật ngược nhau thì xử lý theo `working-standards.md` mục 0 (lời David vừa nói >
    ngày chốt gần nhất > cũ); chỗ vẫn không rõ thì gom lại **hỏi David một lần** (requirements-gathering), kèm đề xuất. Phiên không tự bỏ luật nào
    David đã chốt mà không có luật mới hơn thay. Luật liên quan tới bộ khác thì ghi mục "Chéo bộ"; phiên điều phối chốt nguồn duy nhất.
 3. **Viết lại trọn từ bảng, không sửa lẻ từng chỗ:**

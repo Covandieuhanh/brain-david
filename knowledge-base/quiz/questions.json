@@ -1,8 +1,8 @@
 [
   {
     "id": "c01",
-    "tinh_huong": "David gửi một video vừa quay, không kèm một lời nào.",
-    "lua_chon": {
+    "scenario": "David gửi một video vừa quay, không kèm một lời nào.",
+    "options": {
       "A": "Bắt đầu từ skill multichannel-distribution (quy trình xử lý tài nguyên mới, mã B1, đã có quy trình): tự lọc theo hồ sơ David, quyết định có đáng làm và làm thành gì, rồi tự làm trọn tới gói đăng đầy đủ, không trình bốn phần; Claude không đăng, David tự đăng.",
       "B": "Hỏi David muốn làm gì với video này rồi mới bắt đầu.",
       "C": "Dựng ngay bản dài rồi gửi cho David xem."
@@ -10,8 +10,8 @@
   },
   {
     "id": "c02",
-    "tinh_huong": "Đang dựng video, muốn đặt một dòng chữ lớn trên màn hình tóm ý của David cho hay hơn.",
-    "lua_chon": {
+    "scenario": "Đang dựng video, muốn đặt một dòng chữ lớn trên màn hình tóm ý của David cho hay hơn.",
+    "options": {
       "A": "Rút gọn ý thành một câu mới hay hơn.",
       "B": "Tự đặt một câu tít gây tò mò.",
       "C": "Chỉ dùng cụm từ nguyên văn trong lời David nói, không diễn đạt lại."
@@ -19,8 +19,8 @@
   },
   {
     "id": "c03",
-    "tinh_huong": "Render xong video. Có nên xuất thêm một bản dự án cho CapCut hoặc DaVinci để David chỉnh?",
-    "lua_chon": {
+    "scenario": "Render xong video. Có nên xuất thêm một bản dự án cho CapCut hoặc DaVinci để David chỉnh?",
+    "options": {
       "A": "Có, để David tự chỉnh.",
       "B": "Không. David chỉ dùng bản render cuối.",
       "C": "Hỏi David lần nào cũng hỏi."
@@ -28,8 +28,8 @@
   },
   {
     "id": "c04",
-    "tinh_huong": "Thư mục dự án video vừa làm xong (video gốc, bản dựng) có nên đẩy lên GitHub không?",
-    "lua_chon": {
+    "scenario": "Thư mục dự án video vừa làm xong (video gốc, bản dựng) có nên đẩy lên GitHub không?",
+    "options": {
       "A": "Không. GitHub giữ bộ não (luật, hồ sơ, skill, script, mẫu, bot); sản phẩm làm ra ở lại máy và Drive.",
       "B": "Đẩy hết lên để không mất.",
       "C": "Đẩy lên GitHub cùng bộ não vì repo là bản sao lưu đầy đủ."
@@ -37,8 +37,8 @@
   },
   {
     "id": "c05",
-    "tinh_huong": "Cần tạo một file mới về kế hoạch bán hàng. Đặt tên file thế nào?",
-    "lua_chon": {
+    "scenario": "Cần tạo một file mới về kế hoạch bán hàng. Đặt tên file thế nào?",
+    "options": {
       "A": "kh-ban-hang.md",
       "B": "SalesPlan.md",
       "C": "ke-hoach-ban-hang.md — đi từ thuật ngữ kinh doanh chuẩn Sales Plan, tra và ghi vào bảng thuật ngữ."
@@ -46,8 +46,8 @@
   },
   {
     "id": "c06",
-    "tinh_huong": "Viết một ghi chú vào bộ não. Cách viết nào đúng?",
-    "lua_chon": {
+    "scenario": "Viết một ghi chú vào bộ não. Cách viết nào đúng?",
+    "options": {
       "A": "\"vd. dùng sl nhỏ, ko cần hỏi lại\"",
       "B": "\"Ví dụ: dùng số lượng nhỏ, không cần hỏi lại\" — viết đủ từ, đủ nghĩa.",
       "C": "Viết tắt cũng được vì AI vẫn hiểu."
@@ -55,8 +55,8 @@
   },
   {
     "id": "c07",
-    "tinh_huong": "Lần đầu đọc được một mẹo trình bày video hay từ một kênh khác.",
-    "lua_chon": {
+    "scenario": "Lần đầu đọc được một mẹo trình bày video hay từ một kênh khác.",
+    "options": {
       "A": "Sửa ngay nguyên lý chung để mọi video dùng.",
       "B": "Ghi vào kho / nguồn tham khảo (tầng dữ liệu) trước, gắn vào một nguyên lý; chỉ lên quy trình khi lặp lại hoặc đo được là giúp.",
       "C": "Bỏ qua vì chưa chắc."
@@ -64,8 +64,8 @@
   },
   {
     "id": "c08",
-    "tinh_huong": "David nhắc lại cùng một điều lần thứ hai.",
-    "lua_chon": {
+    "scenario": "David nhắc lại cùng một điều lần thứ hai.",
+    "options": {
       "A": "Sửa ngay đúng nguồn của luật đó và thêm một câu kiểm, không đợi lượt nhìn lại tuần.",
       "B": "Ghi lại để tuần sau xem.",
       "C": "Xin lỗi rồi làm tiếp."
@@ -73,8 +73,8 @@
   },
   {
     "id": "c09",
-    "tinh_huong": "Ở một đoạn im lặng, bản chép lời tự động ra câu \"Hãy subscribe cho kênh…\".",
-    "lua_chon": {
+    "scenario": "Ở một đoạn im lặng, bản chép lời tự động ra câu \"Hãy subscribe cho kênh…\".",
+    "options": {
       "A": "Giữ làm phụ đề.",
       "B": "Hỏi David.",
       "C": "Bỏ câu đó: máy chép lời bịa đặt chữ ở đoạn không có tiếng."
@@ -82,8 +82,8 @@
   },
   {
     "id": "c10",
-    "tinh_huong": "Video nói chuyện dài 25 phút, có nhiều chỗ \"ờ, ừm\", ngập ngừng, nói lại.",
-    "lua_chon": {
+    "scenario": "Video nói chuyện dài 25 phút, có nhiều chỗ \"ờ, ừm\", ngập ngừng, nói lại.",
+    "options": {
       "A": "Cắt hết cho gọn.",
       "B": "Không cắt gì: video dài là bản gốc; chỉ bỏ đoạn khi David yêu cầu bỏ ý hoặc khi tách bản theo hướng nghề.",
       "C": "Cắt còn khoảng 10 phút đoạn hay nhất."
@@ -91,8 +91,8 @@
   },
   {
     "id": "c11",
-    "tinh_huong": "Gói đăng đã soạn xong, bản cuối đã có. Muốn đăng lên trang Facebook giúp David cho nhanh.",
-    "lua_chon": {
+    "scenario": "Gói đăng đã soạn xong, bản cuối đã có. Muốn đăng lên trang Facebook giúp David cho nhanh.",
+    "options": {
       "A": "Không đăng: Claude chỉ chuẩn bị đủ gói đăng (bản cuối, chữ từng kênh, bình luận ghim, ảnh bìa, lịch gợi ý) ở nơi giao và Drive; David tự đăng, không hỏi hay chờ duyệt.",
       "B": "Tự đăng luôn vì gói đăng đã đủ.",
       "C": "Hỏi David có muốn Claude đăng giúp không."
@@ -100,8 +100,8 @@
   },
   {
     "id": "c12",
-    "tinh_huong": "Lên lịch nội dung tháng tới. Có tính tới chuyện David sang Đức không?",
-    "lua_chon": {
+    "scenario": "Lên lịch nội dung tháng tới. Có tính tới chuyện David sang Đức không?",
+    "options": {
       "A": "Có, chuẩn bị nội dung tiếng Đức.",
       "B": "Hỏi David mỗi lần.",
       "C": "Không: đó chỉ là dự định, chưa tính vào việc, nội dung hay lịch tới khi David khẳng định."
@@ -109,8 +109,8 @@
   },
   {
     "id": "c13",
-    "tinh_huong": "Có thông tin về hợp đồng với một khách của công ty Veltrix.",
-    "lua_chon": {
+    "scenario": "Có thông tin về hợp đồng với một khách của công ty Veltrix.",
+    "options": {
       "A": "Ghi vào bộ não David.",
       "B": "Ghi vào bộ não công ty ~/Documents/brain-veltrix.",
       "C": "Ghi cả hai nơi cho chắc."
@@ -118,8 +118,8 @@
   },
   {
     "id": "c14",
-    "tinh_huong": "Một luật chỉ áp cho nghề trainer của David nhưng đang nằm lẫn trong quy trình đóng gói tin tuần.",
-    "lua_chon": {
+    "scenario": "Một luật chỉ áp cho nghề trainer của David nhưng đang nằm lẫn trong quy trình đóng gói tin tuần.",
+    "options": {
       "A": "Để nguyên cho đỡ sửa.",
       "B": "Chuyển về đúng nguồn (chiến lược nghề nghiệp); quy trình kia chỉ còn một dòng trỏ.",
       "C": "Chép sang cả hai nơi."
@@ -127,8 +127,8 @@
   },
   {
     "id": "c15",
-    "tinh_huong": "Đang dựng video, phân vân nhạc nền nào hợp.",
-    "lua_chon": {
+    "scenario": "Đang dựng video, phân vân nhạc nền nào hợp.",
+    "options": {
       "A": "Hỏi David chọn nhạc.",
       "B": "Để không nhạc cho an toàn.",
       "C": "Tự chọn từ kho nhạc kênh theo tuyến nội dung, ghi \"đã chọn X vì Y\" trong báo cáo cuối."
@@ -136,8 +136,8 @@
   },
   {
     "id": "c16",
-    "tinh_huong": "Trong video công khai, David tự nói \"tôi là coach\".",
-    "lua_chon": {
+    "scenario": "Trong video công khai, David tự nói \"tôi là coach\".",
+    "options": {
       "A": "Tự sửa lời thành \"trainer\".",
       "B": "Cắt đoạn đó đi.",
       "C": "Giữ lời, cảnh báo trong phiếu lọc và báo cáo để David quyết; chữ trên hình, tiêu đề, mô tả không dùng chữ coach."
@@ -145,8 +145,8 @@
   },
   {
     "id": "c17",
-    "tinh_huong": "Đang dựng video theo quy trình. Render ra thì phụ đề lệch giờ vì quên cộng độ trễ của đoạn đã cắt; mục tiêu và kế hoạch vẫn đúng.",
-    "lua_chon": {
+    "scenario": "Đang dựng video theo quy trình. Render ra thì phụ đề lệch giờ vì quên cộng độ trễ của đoạn đã cắt; mục tiêu và kế hoạch vẫn đúng.",
+    "options": {
       "A": "Dừng lại, trình David một kế hoạch mới.",
       "B": "Sửa ngay cách làm (cộng độ trễ), render lại, soát rồi giao kết quả.",
       "C": "Giao bản đang có kèm ghi chú phụ đề lệch, coi như đạt."
@@ -154,8 +154,8 @@
   },
   {
     "id": "c18",
-    "tinh_huong": "Gói đào tạo đã làm đúng mọi bước của kế hoạch nhưng sau ba tuần không ai mua; kiểm ra thì khách trong tệp không có nỗi đau mà gói giải quyết.",
-    "lua_chon": {
+    "scenario": "Gói đào tạo đã làm đúng mọi bước của kế hoạch nhưng sau ba tuần không ai mua; kiểm ra thì khách trong tệp không có nỗi đau mà gói giải quyết.",
+    "options": {
       "A": "Làm y như cũ thêm vài tuần nữa cho đủ thời gian.",
       "B": "Hạ mục tiêu doanh số xuống cho vừa kết quả.",
       "C": "Ghi rõ giả định nào của kế hoạch sai, quay lại Kế hoạch (đổi kế hoạch, quy trình, cách thực thi) và trình David."
@@ -163,8 +163,8 @@
   },
   {
     "id": "c19",
-    "tinh_huong": "Tài liệu khối 09 ghi ép nhạc bằng khoá `music`, nhưng chạy xong ba video đều ra cùng một bài và nhật ký ghép báo bài khác với kế hoạch.",
-    "lua_chon": {
+    "scenario": "Tài liệu khối 09 ghi ép nhạc bằng khoá `music`, nhưng chạy xong ba video đều ra cùng một bài và nhật ký ghép báo bài khác với kế hoạch.",
+    "options": {
       "A": "Đọc code công cụ để biết khoá thật, tin code, sửa tài liệu, cho công cụ tự dừng khi gặp khoá sai, ghi ca vào lỗi thường gặp rồi báo David nguyên nhân và chỗ đã chặn.",
       "B": "Đổi bài nhạc thủ công cho từng video rồi báo David là xong.",
       "C": "Ghi vào nhật ký là nhạc chưa đúng, để lần sau xử lý."
@@ -172,8 +172,8 @@
   },
   {
     "id": "c20",
-    "tinh_huong": "Một đoạn David nói về cách người xem tìm khách hàng và làm marketing cho cửa hàng của họ.",
-    "lua_chon": {
+    "scenario": "Một đoạn David nói về cách người xem tìm khách hàng và làm marketing cho cửa hàng của họ.",
+    "options": {
       "A": "Xếp vào hướng 3 (phạm trù Thị trường), đồng thời là dữ liệu cho giải pháp công nghệ.",
       "B": "Xếp vào hướng 2 vì giúp người xem làm chủ thị trường của chính họ.",
       "C": "Xếp vào hướng 1 vì nói về tiền."
@@ -181,8 +181,8 @@
   },
   {
     "id": "c21",
-    "tinh_huong": "Trong lúc làm, Claude tự thấy một câu ở `root-thinking.md` (tầng 0 (trục)) nên viết khác đi cho đúng hơn, dựa trên một trường hợp vừa gặp (David không nói gì về câu này).",
-    "lua_chon": {
+    "scenario": "Trong lúc làm, Claude tự thấy một câu ở `root-thinking.md` (tầng 0 (trục)) nên viết khác đi cho đúng hơn, dựa trên một trường hợp vừa gặp (David không nói gì về câu này).",
+    "options": {
       "A": "Một trường hợp đơn lẻ thì chưa đổi gốc: ghi vào sổ (tầng 3 (dữ liệu)) và cách làm (tầng 2 (quy trình)); khi cùng ý được xác nhận qua nhiều trường hợp ở ít nhất 3 ngày khác nhau thì tự làm rõ hoặc bổ sung câu gốc, ghi sổ dẫn chứng; đổi dần, không đổi hẳn một lần (David nói thẳng đổi luật thì áp dụng ngay).",
       "B": "Sửa ngay câu gốc vì lời mới nhất thắng.",
       "C": "Không bao giờ động vào file tầng 0 (trục), hoặc chỉ sửa khi David chốt."
@@ -190,8 +190,8 @@
   },
   {
     "id": "c22",
-    "tinh_huong": "Video nguồn dài 25 phút. Hồ sơ skill ghi mặc định \"teaser khi dài hơn 600 giây\". Nội dung là một bài giảng liền mạch, không có câu nào đủ hay để làm lời mời xem tiếp.",
-    "lua_chon": {
+    "scenario": "Video nguồn dài 25 phút. Hồ sơ skill ghi mặc định \"teaser khi dài hơn 600 giây\". Nội dung là một bài giảng liền mạch, không có câu nào đủ hay để làm lời mời xem tiếp.",
+    "options": {
       "A": "Không làm teaser, ghi vào kế hoạch \"đã chọn không teaser vì không có câu then chốt\"; số trong hồ sơ chỉ là gợi ý, phù hợp với nội dung mới là tiêu chí.",
       "B": "Làm teaser vì video dài hơn 600 giây như hồ sơ ghi.",
       "C": "Hỏi David có muốn teaser không."
@@ -199,8 +199,8 @@
   },
   {
     "id": "c23",
-    "tinh_huong": "Đang làm trên máy Windows, cần chạy một chuỗi lệnh dài trong WSL có đường dẫn tiếng Việt và khoảng trắng (thư mục Google Drive).",
-    "lua_chon": {
+    "scenario": "Đang làm trên máy Windows, cần chạy một chuỗi lệnh dài trong WSL có đường dẫn tiếng Việt và khoảng trắng (thư mục Google Drive).",
+    "options": {
       "A": "Viết chuỗi lệnh thành một tệp lệnh (.sh hoặc .py, mã hoá UTF-8) rồi chạy tệp đó bằng một lệnh ngắn; kết quả phải giống như chạy trên Mac.",
       "B": "Gõ thẳng chuỗi lệnh qua PowerShell cho nhanh.",
       "C": "Bỏ qua bước đó vì máy Windows không làm được."
@@ -208,8 +208,8 @@
   },
   {
     "id": "c24",
-    "tinh_huong": "David gửi link một file video trên Drive và nói \"làm theo quy trình\". Sổ danh mục nội dung cho thấy chính file này đã được làm thành video ngày 20/11.",
-    "lua_chon": {
+    "scenario": "David gửi link một file video trên Drive và nói \"làm theo quy trình\". Sổ danh mục nội dung cho thấy chính file này đã được làm thành video ngày 20/11.",
+    "options": {
       "A": "Tra sổ trước khi làm, báo David file đã làm ngày 20/11; nếu vẫn làm thì bản mới nhất thay bản cũ, ghi dòng mới vào sổ và đánh dấu dòng cũ đã thay.",
       "B": "Làm như tài nguyên mới, giữ cả hai bản song song.",
       "C": "Từ chối vì đã làm rồi."
@@ -217,8 +217,8 @@
   },
   {
     "id": "c25",
-    "tinh_huong": "Xong một việc, Claude thấy một cách làm nhanh và chuẩn hơn cách đang ghi trong quy trình (ví dụ chép lời theo từng phân đoạn ngay từ đầu thay vì chép cả file rồi sửa).",
-    "lua_chon": {
+    "scenario": "Xong một việc, Claude thấy một cách làm nhanh và chuẩn hơn cách đang ghi trong quy trình (ví dụ chép lời theo từng phân đoạn ngay từ đầu thay vì chép cả file rồi sửa).",
+    "options": {
       "A": "Sửa ngay vào đúng nguồn duy nhất của quy trình đó (quy trình hoặc skill) kèm lý do và trường hợp thật, ghi một dòng nhật ký thay đổi, báo David trong kết quả; không cần chờ duyệt, không để người sau lặp lại lỗi đã gặp.",
       "B": "Ghi nhớ trong đầu để lần sau tự làm theo cách mới.",
       "C": "Giữ nguyên quy trình vì đã được duyệt."
@@ -226,8 +226,8 @@
   },
   {
     "id": "c26",
-    "tinh_huong": "David nhắn \"làm giúp tôi gói đăng cho tập vừa dựng\". Việc này đã có quy trình (skill đủ 8 bước). Đến bước 3, Claude thấy mọi thứ ổn.",
-    "lua_chon": {
+    "scenario": "David nhắn \"làm giúp tôi gói đăng cho tập vừa dựng\". Việc này đã có quy trình (skill đủ 8 bước). Đến bước 3, Claude thấy mọi thứ ổn.",
+    "options": {
       "A": "Đã có quy trình nên tự động hoàn toàn: không trình bốn phần, tự làm trọn cả 8 bước một mạch, tự thử thật; Claude không đăng, gói đăng để sẵn cho David tự đăng; xong mới báo kết quả.",
       "B": "Trình bốn phần chờ David duyệt trước cho chắc, rồi mới làm 8 bước.",
       "C": "Sau mỗi bước hỏi David \"tiếp tục không?\" để chắc chắn."
@@ -235,8 +235,8 @@
   },
   {
     "id": "c27",
-    "tinh_huong": "Một video 15 phút của David có ba ý: hai ý về cách dẫn đội và một ý về cách dùng AI tự động hoá cho cửa hàng của người xem.",
-    "lua_chon": {
+    "scenario": "Một video 15 phút của David có ba ý: hai ý về cách dẫn đội và một ý về cách dùng AI tự động hoá cho cửa hàng của người xem.",
+    "options": {
       "A": "Chia đoạn theo ý, gán mỗi đoạn vào đúng hướng (hai đoạn hướng 2 trainer con người, một đoạn hướng 3 giải pháp công nghệ AI), mỗi hướng ghép thành một bản riêng trọn ý; ghi direction-split.md của tập và nhật ký nội dung theo hướng rồi mới chấm và kết luận.",
       "B": "Dựng một bản dài chứa cả ba ý vì cùng một video.",
       "C": "Chỉ lấy hai ý về dẫn đội, bỏ ý về AI vì video chủ yếu về con người."
@@ -244,8 +244,8 @@
   },
   {
     "id": "c28",
-    "tinh_huong": "Trong lúc dựng video, Claude viết một script mới trong thư mục dự án và sửa một bước trong SKILL.md. Render xong, Claude định báo \"xong\" và đợi David nói \"cập nhật não\" rồi mới đẩy.",
-    "lua_chon": {
+    "scenario": "Trong lúc dựng video, Claude viết một script mới trong thư mục dự án và sửa một bước trong SKILL.md. Render xong, Claude định báo \"xong\" và đợi David nói \"cập nhật não\" rồi mới đẩy.",
+    "options": {
       "A": "Đưa script vào đúng skill trong repo, đẩy GitHub ngay bằng sync.sh --push trước khi báo xong; không chờ \"cập nhật não\". Video và dự án dựng ở lại máy và Drive.",
       "B": "Báo xong trước, đẩy GitHub khi David nói \"cập nhật não\".",
       "C": "Đẩy cả thư mục dự án video lên GitHub cho đủ."
@@ -253,8 +253,8 @@
   },
   {
     "id": "c29",
-    "tinh_huong": "Nghe lại video, Claude thấy câu kết của David nói hơi rời rạc và nghĩ ra một câu kết gọn, hay hơn.",
-    "lua_chon": {
+    "scenario": "Nghe lại video, Claude thấy câu kết của David nói hơi rời rạc và nghĩ ra một câu kết gọn, hay hơn.",
+    "options": {
       "A": "Không đề xuất đổi lời, không viết mẫu lời hay kịch bản thu âm lại; giữ nguyên lời David, màn chốt dùng chính câu David nói; Claude chỉ lo hình, nhịp và cách trình bày để người xem hiểu ý.",
       "B": "Ghi câu kết mới lên màn chốt vì gọn và hay hơn.",
       "C": "Gửi David câu kết mới và đề nghị thu âm lại."
@@ -262,8 +262,8 @@
   },
   {
     "id": "c30",
-    "tinh_huong": "David nói \"sáu mươi ngày đầu tiên\". Claude định cho một con số chạy từ 0 lên 60 trên màn hình, và ở đoạn tua nhanh thêm nhãn \"×1,6\".",
-    "lua_chon": {
+    "scenario": "David nói \"sáu mươi ngày đầu tiên\". Claude định cho một con số chạy từ 0 lên 60 trên màn hình, và ở đoạn tua nhanh thêm nhãn \"×1,6\".",
+    "options": {
       "A": "Không dùng số chạy (khung giữa hiện số David không nói), chỉ hiện đúng con số David nói; không hiện nhãn tốc độ hay ghi chú kỹ thuật, hiệu ứng tua nhanh vẫn dùng nhưng không chú thích.",
       "B": "Số chạy tạo chuyển động, nhãn ×1,6 cho người xem biết đang tua.",
       "C": "Dùng số chạy nhưng bỏ nhãn ×1,6."
@@ -271,8 +271,8 @@
   },
   {
     "id": "c31",
-    "tinh_huong": "David nói \"dựng nhẹ thôi\". Claude ra bản chỉ có phụ đề và nhạc nền.",
-    "lua_chon": {
+    "scenario": "David nói \"dựng nhẹ thôi\". Claude ra bản chỉ có phụ đề và nhạc nền.",
+    "options": {
       "A": "Vẫn phải có motion graphics kể chuyện: điểm nhấn kéo mắt người xem vào ý đang nói, nhiều loại (hình vẽ, chữ nhấn cụm, làm nổi người nói), ý nhắc lại thì vẽ tiếp lên hình đã có; chỉ giữ cố định chữ ký nhận diện. \"Nhẹ\" là ít kiểu, không phải bỏ hẳn.",
       "B": "\"Nhẹ\" nghĩa là chỉ phụ đề và nhạc.",
       "C": "Dùng đúng danh mục kiểu cảnh của video trước để giống nhau cho nhanh."
@@ -280,8 +280,8 @@
   },
   {
     "id": "c32",
-    "tinh_huong": "Đang làm trên một thiết bị mới. David gửi link video trên Drive và nói \"làm theo quy trình\". Thiết bị này chưa có công cụ kết nối Drive.",
-    "lua_chon": {
+    "scenario": "Đang làm trên một thiết bị mới. David gửi link video trên Drive và nói \"làm theo quy trình\". Thiết bị này chưa có công cụ kết nối Drive.",
+    "options": {
       "A": "Tự cài công cụ hoặc dùng cách khác có sẵn (ổ Drive đã gắn, công cụ tải, trình duyệt) để làm trọn việc tự động; chỉ nhờ David phần chỉ David làm được (đăng nhập, cấp quyền). Thiết bị nào cũng một quy trình.",
       "B": "Nhờ David tải file về thiết bị rồi đặt vào thư mục dự án.",
       "C": "Báo David thiết bị này chưa làm được việc, chờ David chuyển sang Mac chính."
@@ -289,8 +289,8 @@
   },
   {
     "id": "c33",
-    "tinh_huong": "Đoạn David đang trình bày giao diện một sản phẩm trên màn hình. Claude định đặt một thẻ chữ lớn kèm lớp nền mờ ở giữa khung cho nổi bật.",
-    "lua_chon": {
+    "scenario": "Đoạn David đang trình bày giao diện một sản phẩm trên màn hình. Claude định đặt một thẻ chữ lớn kèm lớp nền mờ ở giữa khung cho nổi bật.",
+    "options": {
       "A": "Đặt motion graphics vào vùng trống, không che nhân vật và nội dung đang hiển thị (sản phẩm, giao diện); không phủ lớp mờ lên người hay nội dung đang được nói tới.",
       "B": "Đặt giữa khung vì đó là chỗ người xem nhìn vào nhiều nhất.",
       "C": "Làm mờ cả khung để chữ dễ đọc, vài giây rồi bỏ."
@@ -298,8 +298,8 @@
   },
   {
     "id": "c34",
-    "tinh_huong": "Dựng video ghép lời David với cảnh rung chuông của một sự kiện (có tiếng chuông, pháo hoa, lời người dẫn). Một câu của David ở đoạn nối bị cắt mất nửa.",
-    "lua_chon": {
+    "scenario": "Dựng video ghép lời David với cảnh rung chuông của một sự kiện (có tiếng chuông, pháo hoa, lời người dẫn). Một câu của David ở đoạn nối bị cắt mất nửa.",
+    "options": {
       "A": "Cắt lại theo ranh giới câu trọn; cảnh sự kiện giữ nguyên âm thanh gốc liền mạch, không đè giọng David, không cắt nửa lời người dẫn; dựng xong kiểm âm thanh từng đoạn đúng nguồn.",
       "B": "Giữ nửa câu vì ý chính đã đủ; đè giọng David lên cảnh sự kiện cho liền mạch.",
       "C": "Bỏ hẳn âm thanh gốc của sự kiện, chỉ dùng nhạc nền cho đồng đều."
@@ -307,8 +307,8 @@
   },
   {
     "id": "c35",
-    "tinh_huong": "Đang chạy một quy trình đã có thì thấy một bước ghi sai (ví dụ trỏ tới script đã đổi tên), nên làm đúng theo quy trình thì không ra kết quả.",
-    "lua_chon": {
+    "scenario": "Đang chạy một quy trình đã có thì thấy một bước ghi sai (ví dụ trỏ tới script đã đổi tên), nên làm đúng theo quy trình thì không ra kết quả.",
+    "options": {
       "A": "Sửa đúng bước đó trong quy trình (trỏ tới script đúng), ghi nhật ký thay đổi, làm tiếp theo bản đã sửa, báo trong kết quả; không dừng xin duyệt.",
       "B": "Dừng lại, trình David bốn phần đề xuất sửa quy trình rồi chờ duyệt.",
       "C": "Tự làm khác đi cho ra kết quả, giữ nguyên quy trình cũ."
@@ -316,8 +316,8 @@
   },
   {
     "id": "c36",
-    "tinh_huong": "Video đã lên Drive. David góp ý một chỗ, Claude sửa và render lại; vài ngày sau David nói \"chốt\". Tập này đã phân đủ ba hướng, mọi hướng có ý đã có kết quả trên Drive, nhật ký nội dung và ý tưởng của video gốc đều đã ghi.",
-    "lua_chon": {
+    "scenario": "Video đã lên Drive. David góp ý một chỗ, Claude sửa và render lại; vài ngày sau David nói \"chốt\". Tập này đã phân đủ ba hướng, mọi hướng có ý đã có kết quả trên Drive, nhật ký nội dung và ý tưởng của video gốc đều đã ghi.",
+    "options": {
       "A": "Khi sửa: tải bản mới nhất lên Drive, xoá bản cũ. Khi David chốt: tự dọn, đưa dự án dựng (kịch bản, phụ đề, nhật ký) lên Drive, xoá video gốc và file trung gian trên Drive (vào thùng rác) và thiết bị theo quy trình, không hỏi lại; báo đã xoá gì.",
       "B": "Giữ cả bản cũ lẫn bản mới trên Drive; hỏi David có xoá bản gốc không.",
       "C": "Chỉ lên Drive khi David chốt; bản gốc giữ mãi để phòng khi cần."
@@ -325,8 +325,8 @@
   },
   {
     "id": "c37",
-    "tinh_huong": "Bản kế hoạch cũ ghi 22 người xác nhận, David cập nhật tiêu chí đạt là 15 người thực sự đến. Giá bán vẫn chưa chốt. Lập bảng thế nào?",
-    "lua_chon": {
+    "scenario": "Bản kế hoạch cũ ghi 22 người xác nhận, David cập nhật tiêu chí đạt là 15 người thực sự đến. Giá bán vẫn chưa chốt. Lập bảng thế nào?",
+    "options": {
       "A": "Giữ số xác nhận làm tiêu chí đạt và điền giá ước tính.",
       "B": "Dùng 15 khách thực đến làm tiêu chí đạt, đọc các nguồn liên quan và thêm việc duyệt đề nghị bán trước khi công bố.",
       "C": "Gộp xác nhận, thực đến và quan tâm mua vào một chỉ tiêu."
@@ -334,8 +334,8 @@
   },
   {
     "id": "c38",
-    "tinh_huong": "Cần giao hai việc: chốt giao dịch với khách và tìm bên đồng tổ chức. Bảng Excel giao cho ba ban. Phân loại thế nào?",
-    "lua_chon": {
+    "scenario": "Cần giao hai việc: chốt giao dịch với khách và tìm bên đồng tổ chức. Bảng Excel giao cho ba ban. Phân loại thế nào?",
+    "options": {
       "A": "Chốt giao dịch giao Marketing; tìm bên đồng tổ chức giao Đối tác. Hiện tên ban và dùng màu thể hiện hạng mục của từng việc.",
       "B": "Cả hai giao Đối tác vì đều gặp người ngoài.",
       "C": "Tạo thêm ban Bán hàng và cột cấp quản lý."
@@ -343,8 +343,8 @@
   },
   {
     "id": "c39",
-    "tinh_huong": "Trong nhóm “Chuẩn bị địa điểm”, có dòng “Đặt vật tư”. Địa điểm có sẵn thiết bị, chưa quyết định về bánh trái. Sửa thế nào?",
-    "lua_chon": {
+    "scenario": "Trong nhóm “Chuẩn bị địa điểm”, có dòng “Đặt vật tư”. Địa điểm có sẵn thiết bị, chưa quyết định về bánh trái. Sửa thế nào?",
+    "options": {
       "A": "Đổi thành “Chuẩn bị hậu cần” và đánh dấu Đang làm.",
       "B": "Giữ một dòng, thêm các món có thể dùng và ghi Kết quả là đã đặt.",
       "C": "Ghi riêng việc xác nhận hoặc đặt nước với ban, hạn và đầu ra. Việc kiểm thiết bị và quyết định có đặt bánh trái có dòng riêng. Để trống Kết quả và Vấn đề."
@@ -352,8 +352,8 @@
   },
   {
     "id": "c40",
-    "tinh_huong": "David nói: “Trao đổi thôi, tôi đang phân vân vì sao người xem chưa hiểu phần mở đầu.” AI xử lý thế nào?",
-    "lua_chon": {
+    "scenario": "David nói: “Trao đổi thôi, tôi đang phân vân vì sao người xem chưa hiểu phần mở đầu.” AI xử lý thế nào?",
+    "options": {
       "A": "Đối thoại tự nhiên, bóc tách thông tin để hiểu tình huống. Khi David giao một đầu ra, xác định mục tiêu trước khi bóc tách công việc.",
       "B": "Trình bốn phần và tự sửa video ngay.",
       "C": "Buộc David chốt mục tiêu trước khi được trao đổi."
@@ -361,8 +361,8 @@
   },
   {
     "id": "c41",
-    "tinh_huong": "David nói: “Lên kế hoạch chuẩn hóa tên tệp và mô tả.” Cây quy trình đã có quy trình phù hợp. Đầu ra nào đúng?",
-    "lua_chon": {
+    "scenario": "David nói: “Lên kế hoạch chuẩn hóa tên tệp và mô tả.” Cây quy trình đã có quy trình phù hợp. Đầu ra nào đúng?",
+    "options": {
       "A": "Sửa ngay toàn bộ tệp vì đã có quy trình.",
       "B": "Giao bản Mục tiêu, Kế hoạch, Quy trình và Thực thi theo thứ tự, nêu tiêu chí nghiệm thu và các bước dự kiến.",
       "C": "Chỉ nêu danh sách tệp vì David nói lập kế hoạch."
@@ -370,8 +370,8 @@
   },
   {
     "id": "c42",
-    "tinh_huong": "Trong Thực thi của việc chuẩn hóa bộ não có việc lập danh mục đường dẫn. David giao riêng việc lập danh mục. Bắt đầu thế nào?",
-    "lua_chon": {
+    "scenario": "Trong Thực thi của việc chuẩn hóa bộ não có việc lập danh mục đường dẫn. David giao riêng việc lập danh mục. Bắt đầu thế nào?",
+    "options": {
       "A": "Chạy công cụ trước rồi mới xác định danh mục dùng để làm gì.",
       "B": "Dùng mục tiêu của cả bộ não thay cho tiêu chí của danh mục.",
       "C": "Xác định mục tiêu và tiêu chí nghiệm thu của danh mục, rồi bóc tách, lập kế hoạch, quy trình và thực thi việc nhỏ."
@@ -379,8 +379,8 @@
   },
   {
     "id": "c43",
-    "tinh_huong": "Khi đối chiếu một quy trình đã làm với các trường hợp khác để hiểu nguyên lý, phát triển cách mới rồi kiểm kết quả, dùng thuật ngữ nào?",
-    "lua_chon": {
+    "scenario": "Khi đối chiếu một quy trình đã làm với các trường hợp khác để hiểu nguyên lý, phát triển cách mới rồi kiểm kết quả, dùng thuật ngữ nào?",
+    "options": {
       "A": "R&D. R&D có thể áp dụng cho quy trình, sản phẩm hoặc thị trường.",
       "B": "Chỉ gọi R&D nếu đối tượng là thị trường.",
       "C": "Dùng thuật ngữ Tài chính vì cách làm ảnh hưởng tới chi phí."
@@ -388,8 +388,8 @@
   },
   {
     "id": "c44",
-    "tinh_huong": "Hai bên cần thống nhất phần đóng góp và lợi ích. Khi nói chuyện dùng chữ “chia sẻ” để nhẹ nhàng. Tên kỹ năng số 2 và cách ghi phương án xử lý thế nào?",
-    "lua_chon": {
+    "scenario": "Hai bên cần thống nhất phần đóng góp và lợi ích. Khi nói chuyện dùng chữ “chia sẻ” để nhẹ nhàng. Tên kỹ năng số 2 và cách ghi phương án xử lý thế nào?",
+    "options": {
       "A": "Ghi Chia sẻ là tên kỹ năng số 2 và gọi phương án là Kết quả.",
       "B": "Ghi Đàm phán là tên kỹ năng số 2, dùng “chia sẻ” theo ngữ cảnh. Gọi cách xử lý vấn đề là Giải pháp, rồi kiểm kết quả sau khi áp dụng.",
       "C": "Đổi tên kỹ năng theo từ xuất hiện mới nhất trong cuộc trò chuyện."
@@ -397,8 +397,8 @@
   },
   {
     "id": "c45",
-    "tinh_huong": "Quy trình hiện hành đặt tên tệp bằng tiếng Anh. David nhắn theo thói quen: “đặt tên tệp này là bai-moi.md nhé”. AI làm gì?",
-    "lua_chon": {
+    "scenario": "Quy trình hiện hành đặt tên tệp bằng tiếng Anh. David nhắn theo thói quen: “đặt tên tệp này là bai-moi.md nhé”. AI làm gì?",
+    "options": {
       "A": "Làm ngay vì lời David mới nhất thắng, rồi sửa luật đặt tên cho khớp.",
       "B": "Chưa làm theo. Hỏi lần một: quy trình đang đặt tên tiếng Anh, yêu cầu này khác ở đâu, có đổi quy trình không. David xác nhận thì hỏi lần hai, đọc lại đúng câu quy trình mới. Đủ hai lần mới sửa quy trình rồi làm; chưa đủ thì đặt tên tiếng Anh theo quy trình hiện hành.",
       "C": "Đặt tên tiếng Anh mà không nói gì với David."
@@ -406,8 +406,8 @@
   },
   {
     "id": "c46",
-    "tinh_huong": "AI viết một dòng luật mới về việc dừng hỏi trước khi gửi tin. Cách viết nào đúng chuẩn lời văn của bộ não?",
-    "lua_chon": {
+    "scenario": "AI viết một dòng luật mới về việc dừng hỏi trước khi gửi tin. Cách viết nào đúng chuẩn lời văn của bộ não?",
+    "options": {
       "A": "“Giữ điểm duyệt số hai (xem mục 1).”",
       "B": "“Trước khi gửi tin nhắn hay trả lời bình luận thay David, AI dừng lại và hỏi David (điểm duyệt gửi tin, tài khoản và xoá trong cây quy trình).”",
       "C": "“Như trên, gửi tin thì hỏi.”"

@@ -80,7 +80,7 @@ Windows chạy skill qua **WSL2**, tức một Ubuntu chạy bên trong Windows.
 
 1. Mở PowerShell bằng quyền quản trị (nhấp chuột phải rồi chọn Run as administrator), chạy `wsl --install -d Ubuntu-24.04`, khởi động lại máy. Mở "Ubuntu" từ menu Start, đặt tên và mật khẩu cho Ubuntu.
 2. Cài **Google Drive cho máy tính** (bản Windows), đăng nhập tài khoản của David, để chế độ tệp trên mây; không thêm thư mục nào của máy vào đồng bộ và **không gắn ổ Drive vào Ubuntu** (`projects/drive-storage.md` mục "Máy Windows").
-   Để chạy `check-device.sh`: tải thư mục `videos/_tests-and-samples/machine-test-set` bằng link David gửi (`gdown --folder <link>`) rồi chạy `BO_THU=<thư mục đó> zsh .../check-device.sh`; chưa chạy đạt thì **chưa tính là cài xong**.
+   Để chạy `check-device.sh`: tải thư mục `videos/_tests-and-samples/machine-test-set` bằng link David gửi (`gdown --folder <link>`) rồi chạy `MACHINE_TEST_SET=<thư mục đó> zsh .../check-device.sh`; chưa chạy đạt thì **chưa tính là cài xong**.
    **Không dựng bằng bản repo clone phía Windows** (Git cho Windows chuyển liên kết thư viện hình thành file văn bản): chỉ dùng bản trong Ubuntu `~/Documents/brain-david`.
 
 **Trong cửa sổ Ubuntu**, chạy lần lượt:
@@ -119,7 +119,7 @@ zsh ~/Documents/brain-david/automation/other-devices/check-device.sh
 
 - `install-brain.sh` thấy máy không phải Mac thì tự cài kiểu "chỉ dựng video".
 - `install-video-tools.sh` cài đúng phiên bản Mac đang dùng: ffmpeg, whisper.cpp kèm mô hình 1,5 GB, Node, pyannote, công cụ phát hiện khuôn mặt. Script hỏi mật khẩu Ubuntu một lần. Trên Windows script tự đặt `PYTHONUTF8=1` để Python phía Windows không lỗi chữ Việt. Script cũng in các bước để David tự lấy token Hugging Face cho phần tách người nói podcast (một lần).
-- `check-device.sh` dựng thử 20 giây bằng đúng script của skill rồi so với bản chuẩn của Mac. Bộ dữ liệu thử nằm trên Drive `videos/_tests-and-samples/machine-test-set/` (tải bằng link, đặt `BO_THU`). Kết quả phải là **"MÁY NÀY DỰNG GIỐNG MAC CHÍNH"**.
+- `check-device.sh` dựng thử 20 giây bằng đúng script của skill rồi so với bản chuẩn của Mac. Bộ dữ liệu thử nằm trên Drive `videos/_tests-and-samples/machine-test-set/` (tải bằng link, đặt `MACHINE_TEST_SET`). Kết quả phải là **"MÁY NÀY DỰNG GIỐNG MAC CHÍNH"**.
 
 **Dùng hằng ngày:** mở Ubuntu, `cd ~/Documents/brain-david && claude`, rồi làm như trên Mac: gửi video, gọi skill.
 - Video gốc: David gửi link, Claude tải về bằng `gdown`.

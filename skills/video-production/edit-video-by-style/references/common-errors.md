@@ -28,7 +28,7 @@ description: "Lỗi thường gặp khi dựng video (ffmpeg, Remotion, Whisper�
   là im lặng ("Không thấy lời nói thật"). Ngưỡng hiện nay lấy min(nền + 12, điểm giữa nền và lời nói).
 
 ## Remotion
-- Cảnh chiếu lại video gốc (`bocuc` person-box, `cta`) đọc khung từ file gốc lớn (1,6 GB) thì quá hạn chờ 28 s khi máy tính bận. render-layers.mjs
+- Cảnh chiếu lại video gốc (`layout` person-box, `callToAction`) đọc khung từ file gốc lớn (1,6 GB) thì quá hạn chờ 28 s khi máy tính bận. render-layers.mjs
   đã đặt `timeoutInMilliseconds: 240000`, 2 luồng cho cảnh có video; lỗi giữa chừng thì `TIEP=1 node render-layers.mjs` chạy tiếp. Chỉ render
   mỗi lúc MỘT dự án (8 GB RAM).
 - Không đặt `"type": "module"` trong package.json — import không đuôi (`./scenes`) sẽ hỏng.
@@ -109,12 +109,12 @@ description: "Lỗi thường gặp khi dựng video (ffmpeg, Remotion, Whisper�
 
 ## Chữ tiếng Việt (chữ to)
 - Barlow Condensed in hoa, `lineHeight` khoảng 1 và khung `overflow: hidden` chừa cố định 34/30 px nên ở cỡ 140–150 px dấu chồng dòng dưới
-  chạm dòng trên ("NGẪU", "NHIỀU"), dấu nặng bị cắt ("BỊ" thành "BI"). Đã sửa cho CẢ HAI skill bằng `VN` (podcast-frame.js: giãn 1,14, chừa
-  0,5 em trên / 0,32 em dưới; chữ to tối đa 120, hook tối đa 118). Component chữ to mới phải dùng `VN`. Luôn kiểm ảnh chụp phóng to Ầ Ễ Ỗ Ị Ự.
+  chạm dòng trên ("NGẪU", "NHIỀU"), dấu nặng bị cắt ("BỊ" thành "BI"). Đã sửa cho CẢ HAI skill bằng `VIETNAMESE_LINE_METRICS` (podcast-frame.js: giãn 1,14, chừa
+  0,5 em trên / 0,32 em dưới; chữ to tối đa 120, hook tối đa 118). Component chữ to mới phải dùng `VIETNAMESE_LINE_METRICS`. Luôn kiểm ảnh chụp phóng to Ầ Ễ Ỗ Ị Ự.
 
-- **Hai dòng chữ to xếp chồng** cần khe `VN.gap` = 0,24 cỡ chữ (trước 0,1): dấu nặng dòng trên và dấu chồng dòng dưới chạm nhau
+- **Hai dòng chữ to xếp chồng** cần khe `VIETNAMESE_LINE_METRICS.gap` = 0,24 cỡ chữ (trước 0,1): dấu nặng dòng trên và dấu chồng dòng dưới chạm nhau
   ("MỘT NGÀY" / "RẤT LÀ ĐẶC BIỆT" — dấu dưới Ộ chạm dấu Ấ, người dùng chỉ ra). Nhãn có thể tự xuống dòng dùng
-  `lineHeight: VN.lh + VN.gap`. Ngoại lệ: dòng nằm trong ô màu (hook) đã có đệm riêng thì khe 0,06 (khe lớn đẩy ô lấn sóng âm).
+  `lineHeight: VIETNAMESE_LINE_METRICS.lh + VIETNAMESE_LINE_METRICS.gap`. Ngoại lệ: dòng nằm trong ô màu (hook) đã có đệm riêng thì khe 0,06 (khe lớn đẩy ô lấn sóng âm).
 - **Chữ to đứng ngay sau một dòng/khối khác** (kicker, vạch màu, "BƯỚC n", khung ảnh) phải chừa phía trên `aboveGap(size)` =
   0,4 cỡ chữ cho dấu chồng — đã gặp (IMG_3196, cảnh "cái cây"): "GỐC RỄ" đè lên dòng "Phải nuôi đến cả năm trời", và dòng đó
   lại chạm mép dưới khung ảnh (chữ đặt sát mép ảnh). Montage dọc hiện nay: ảnh y 440–1010, chữ bắt đầu 1044 (cách ảnh 34 px), chữ to
@@ -122,11 +122,11 @@ description: "Lỗi thường gặp khi dựng video (ffmpeg, Remotion, Whisper�
 
 - **Lớp phủ tràn xuống dải phụ đề**: ô có nội dung cao hơn dải lớp phủ (435 px trong toạ độ component) thì khi đặt sát trên phụ đề,
   phần thừa nằm dưới phụ đề (người dùng chỉ ra: "10 TRIỆU" bị phụ đề đè). `Place` hiện nay có mép chặn bắt buộc (`Clip`) ở đỉnh dải phụ
-  đề (dọc tự quay y 1280; podcast `PF.contentBottom`). Mép chặn chỉ là lưới an toàn: phần tràn sẽ bị CẮT — component phải tự
+  đề (dọc tự quay y 1280; podcast `PODCAST_FRAME.contentBottom`). Mép chặn chỉ là lưới an toàn: phần tràn sẽ bị CẮT — component phải tự
   vừa dải (CardShell có maxHeight); chụp thử thấy chữ/hình bị cắt ở đáy thì rút nội dung hoặc giảm cỡ.
 
 ## Template dùng chung với podcast
-- `podcast-frame.js`, `stage.jsx`, `timeline.jsx`, `full-screen-horizontal.jsx`, `icons.jsx`, composition `nen` thuộc skill edit-podcast;
+- `podcast-frame.js`, `stage.jsx`, `timeline.jsx`, `full-screen-horizontal.jsx`, `icons.jsx`, composition `background` thuộc skill edit-podcast;
   mọi nhánh podcast chỉ bật khi `project.podcast`. Sửa template thì chụp thử cả một dự án tự quay (ví dụ: edit-img0499) lẫn một
   dự án podcast (dọc và ngang) trước khi coi là xong.
 - `theme.js`: SAFE dọc cố định (bottom 1420, rộng 830) — đúng cho mọi dự án dọc 1080×1920 (apply-cleanup.py luôn đưa về khung này).
@@ -179,8 +179,8 @@ description: "Lỗi thường gặp khi dựng video (ffmpeg, Remotion, Whisper�
 - export-final.py: chỉ số đầu vào của màn nguồn ảnh phải đếm sau mọi tiếng hiệu ứng (trước đây cố định n + 1 thì sai khi có ting).
 - Highlight ở video người nói: phụ đề lên 40 px nhường thanh tập gốc thì dải lớp phủ phải dừng sớm 40 px (CAP_H = 180 trong layout.js
   + face-position.py khi highlights.js có dữ liệu), không thì ô chữ (hook) chạm phụ đề 2 dòng (gặp ở IMG_3196). Sửa CAP_H ở một nơi thì sửa cả hai.
-- Highlight người nói dựng bằng montage-template: sửa `show.jsx` phần `HL/TONE/MUSIC.tracks/jump` thì chụp thử cả
-  một dự án vlog thường (`edit-vlog-nhan-xe`) để chắc không đổi gì khi `HL = null`.
+- Highlight người nói dựng bằng montage-template: sửa `show.jsx` phần `HIGHLIGHTS/TONE/MUSIC.tracks/jump` thì chụp thử cả
+  một dự án vlog thường (`edit-vlog-nhan-xe`) để chắc không đổi gì khi `HIGHLIGHTS = null`.
 - Nhạc Pixabay to nhỏ rất khác nhau (−9 … −20 LUFS) nên đặt `gain` theo bài (highlight-cut-list.py / apply-highlights.py `GAIN`), đo lại khi thêm bài.
 - Pixabay chặn tải bằng curl / fetch thẳng CDN (403) — Claude nhờ người dùng bấm "Free download"; không vượt qua chặn này.
 
@@ -197,7 +197,7 @@ description: "Lỗi thường gặp khi dựng video (ffmpeg, Remotion, Whisper�
   lớp (vlog-cut-list.py in sẵn mốc), không chụp lúc mới hiện.
 - Sửa `asset-library/` khi dự án ĐÃ tạo: dự án giữ bản chép thật (`cp -RL`) nên chép file vừa sửa vào `<dự án>/motion/src/library/` rồi mới chụp/render (đã gặp: Illus lưới 2 cột chưa vào dự án VF3).
 
-## Điểm nhấn trên người `nhan`
+## Điểm nhấn trên người `emphasis`
 - Selfie vừa đi vừa quay: mặt xê dịch 30–40% chiều ngang trong một cảnh thì đặt chữ theo trung vị mặt sẽ đè mặt. `emphasis-position.py` ghi
   khoảng mặt (`l`, `r` = phân vị 10/90 suốt cảnh), emphasis.jsx đặt chữ ngoài khoảng đó và chừa 0,3 bề rộng mặt.
 - Khung ngang KHÔNG đặt chữ dưới cằm (đè miệng và phụ đề). Hết chỗ thì chữ tự thu cỡ cho vừa; chữ dài thì ngắt 2 dòng (tối đa 9 ký tự / dòng) để giữ cỡ to.
@@ -209,19 +209,19 @@ Nguyên nhân gốc chung: template được dựng cho khung dọc trước; c�
 người nói chưa từng chạy với dấu góc. Lỗi không do bài học video mẫu xoá gì; riêng `layout.jsx` (từ bài học) đã chép số 300/320 theo giả định cũ.
 - **Dấu góc thấp:** `top: 228` là số của khung dọc, được dùng luôn cho khung ngang (21% chiều cao). Nay `BRAND_TOP` theo khung (`theme.js`).
 - **Điểm nhấn đè dấu góc** ("TỪ 98 ĐẾN 2002"): `emphasis.jsx` chỉ tránh mặt. Nay chữ cạnh mặt không lên trên `BRAND_BOT + 24`.
-- **Màn chốt ngang đè dấu góc:** ô video 56% bề ngang và dấu góc vẫn vẽ. Nay ô 50%, dấu góc ẩn trong `cta` khung ngang, thẻ kết thúc trên thanh thời gian.
-- **Thiếu thanh thời gian:** từng chỉ bật cho podcast và highlight. Nay bật cho mọi video dài (`src/progress-bar.js`), phụ đề lên trên thanh (`CAP_H` +40).
+- **Màn chốt ngang đè dấu góc:** ô video 56% bề ngang và dấu góc vẫn vẽ. Nay ô 50%, dấu góc ẩn trong `callToAction` khung ngang, thẻ kết thúc trên thanh thời gian.
+- **Thiếu thanh thời gian:** từng chỉ bật cho podcast và highlight. Nay bật cho mọi video dài (`src/progress-bar.js`), phụ đề lên trên thanh (`CAPTION_HEIGHT` +40).
 - Soát: chụp `captions@<giây>` cùng cảnh để thấy dấu góc và thanh; với khung ngang luôn chụp ít nhất một cảnh điểm nhấn, một bố cục, màn chốt.
 
 ## Video nhiều người / phỏng vấn (video "5 nguyên tắc", 2 người ngồi bàn)
 - Bản cũ chỉ giữ MẶT LỚN NHẤT thì không biết có người thứ hai: thẻ `side-card` đè mặt khách, ô `person-box` (ô đứng, tâm theo mặt chủ) cắt
   nửa mặt khách. Nay `emphasis-position.py` ghi mọi người và người đang nói; graphic đi qua `library/person-space.js`.
-- Người quay nghiêng: Vision hay mất mặt nên `emphasis-position.py` lấy chỗ ngồi quen của người đó (`uoc: true`). Máy quay di chuyển nhiều
+- Người quay nghiêng: Vision hay mất mặt nên `emphasis-position.py` lấy chỗ ngồi quen của người đó (`estimated: true`). Máy quay di chuyển nhiều
   (vlog đi bộ 2 người) thì cách gom chỗ ngồi theo bề ngang không còn đúng — soát kỹ khung.
 - Ghép giọng với người: so cử động miệng của mỗi người với MỨC THƯỜNG của chính họ (mặt nghiêng có số đo miệng nhỏ hơn hẳn).
-- Thẻ tên khách: `bam: 'trai'|'phai'` — lúc giới thiệu người đang nói là chủ, nhưng thẻ phải nằm cạnh khách.
-- Khung ngang: `lower` (thẻ tên dưới) không hiện chữ, `action` đẩy câu trích ra ngoài vùng an toàn nên dùng `nhan` (thẻ tên) và
-  `bocuc` `person-box` + `the` (câu hành động) cho tới khi hai cảnh đó được làm lại cho khung ngang.
+- Thẻ tên khách: `anchor: 'left'|'right'` — lúc giới thiệu người đang nói là chủ, nhưng thẻ phải nằm cạnh khách.
+- Khung ngang: `lower` (thẻ tên dưới) không hiện chữ, `action` đẩy câu trích ra ngoài vùng an toàn nên dùng `emphasis` (thẻ tên) và
+  `layout` `person-box` + `card` (câu hành động) cho tới khi hai cảnh đó được làm lại cho khung ngang.
 - teaser.py: mỗi đoạn một đầu vào riêng; dùng chung một đầu vào cho nhiều nhánh thì ffmpeg giữ cả video trong bộ nhớ, video 14 phút bị SIGKILL.
 
 ## Video cuộc gọi hợp tác (mất 4–5 giờ thay vì khoảng 1 giờ) — đã chặn
@@ -229,11 +229,11 @@ người nói chưa từng chạy với dấu góc. Lỗi không do bài học v
 |---|---|---|
 | Tự đổi khung sang dọc khi David chỉ nói "tập trung vào điện thoại" | làm lại từ đầu (khoảng 2 giờ) | SKILL "Đầu vào": khung chỉ đổi khi David nói rõ khung |
 | "Tập trung vào một vùng" làm bằng cắt-phóng cả khung | rác (bàn, sổ, tường) vẫn còn quanh điện thoại | `selection-guide.md` bước 2 → khung chủ thể `subject-frame.py` |
-| Chỉ dùng vài kiểu cảnh quen, video dày ý mà giữa các cảnh chỉ còn phụ đề | người xem khó theo dõi | `selection-guide.md` + `diagnosis.py` → bảng ghi chú chạy `GHI_CHU` |
+| Chỉ dùng vài kiểu cảnh quen, video dày ý mà giữa các cảnh chỉ còn phụ đề | người xem khó theo dõi | `selection-guide.md` + `diagnosis.py` → bảng ghi chú chạy `NOTES` |
 | Thử kiểu cảnh bằng chụp/render: `kinetic`, `action`, `card` > 4 dòng lỗi ở khung ngang | khoảng 45 phút đổi kiểu nhiều vòng | `review-scenes.mjs` P0/P1 theo khung |
-| Cảnh `illus` bắt đầu 4 s trước phần tử đầu | 4 s nền tối che người, không chữ (bị bỏ sót tới bản cuối) | `review-scenes.mjs` P0 "màn trống đầu cảnh" |
+| Cảnh `illustration` bắt đầu 4 s trước phần tử đầu | 4 s nền tối che người, không chữ (bị bỏ sót tới bản cuối) | `review-scenes.mjs` P0 "màn trống đầu cảnh" |
 | Vision không dò mặt trong màn hình điện thoại → đặt hình sai phía | chỉnh thủ công faces.js | `emphasis-position.py` đọc `frames.js` |
-| Ghép bản cuối khi `render-layers.mjs` còn render thẻ cuối | bản cuối mất màn kết YouTube 20 s, ghép lại 30 phút | khoá `.dang-render` + `export-final.py` kiểm đủ lớp |
+| Ghép bản cuối khi `render-layers.mjs` còn render thẻ cuối | bản cuối mất màn kết YouTube 20 s, ghép lại 30 phút | khoá `.rendering` + `export-final.py` kiểm đủ lớp |
 | `normalize-loudness.py` chặn đỉnh −2,0 dB mà AAC đẩy lên −1,0 | 3 lượt không đạt; mổ xẻ giữa chừng khoảng 40 phút | hạ ngưỡng theo phần vượt, tối đa 6 lượt; SKILL "Nhịp làm": lỗi skill ghi `checks/skill-errors.md`, làm tiếp |
 | `renderStill` màn chốt quá hạn 28 s (đọc khung từ video gốc 1,6 GB) | chụp thử hỏng | `preview-stills.mjs` timeout 240 s |
 | Tạo liên kết cứng giữa bản nguồn và `source-video.mp4` rồi ffmpeg ghi ra `source-video.mp4` | ffmpeg cắt rỗng chính nguồn, mất bản sạch (dựng lại từ bản thô) | `subject-frame.py` xoá đích trùng nguồn; **không bao giờ `ln` file nguồn vào tên file đích** |
@@ -243,8 +243,8 @@ người nói chưa từng chạy với dấu góc. Lỗi không do bài học v
 
 
 ## Khung chủ thể (frames.js) và cảnh có sẵn
-- `nhan` có chữ / biểu tượng: emphasis.jsx đặt cạnh mặt trong khung gốc thì với khung chủ thể chữ rơi vào khe giữa khung và cột, bị cắt
-  (episode-busy-all-day). `bocuc side-card` không có chỗ thì tự chuyển `person-box` với thẻ trống. Dùng cảnh tự vẽ đặt vào cột trống: chữ nhấn
+- `emphasis` có chữ / biểu tượng: emphasis.jsx đặt cạnh mặt trong khung gốc thì với khung chủ thể chữ rơi vào khe giữa khung và cột, bị cắt
+  (episode-busy-all-day). `layout side-card` không có chỗ thì tự chuyển `person-box` với thẻ trống. Dùng cảnh tự vẽ đặt vào cột trống: chữ nhấn
   `custom/chu-cot.jsx`, ảnh thật `custom/anh-canh.jsx` (cùng công thức bangO) — mẫu ở `videos/dji-0015-1211/2026-11-12-busy-all-day/2-full-version/motion/src/custom/`.
 - `montage` khung ngang (MontageL) tràn ảnh xuống vùng phụ đề / vùng đỏ, mất nhãn thì không dùng; nhiều ảnh nối nhau dùng `AnhCanh` (items).
 - Công cụ kiểm tra báo P2 "cùng kiểu ve liền nhau" cả khi hai component khác nhau (ảnh / chữ) — Claude ghi lý do ở scene-plan.md.
@@ -255,8 +255,8 @@ người nói chưa từng chạy với dấu góc. Lỗi không do bài học v
 - Soát lại tên ảnh trong credits.tsv sau khi tải (ví dụ: "office dog…" — ảnh tối có con chó) và logo hãng ở chính giữa (vô-lăng Mercedes) thì đổi.
 
 ## Nhạc chỉ định thủ công không có hiệu lực (25/11/2026, buổi DJI_0031)
-- **Hiện tượng:** chọn ba bài cho ba video nhưng cả ba ra cùng một bài (bài đầu tuyến `kien_thuc`).
-- **Nguyên nhân gốc:** tài liệu khối 09 và chú thích trong `export-final.py` ghi khoá `music`, còn code đọc khoá `nhac`, nên tài liệu lệch code; script gặp khoá lạ thì bỏ qua im lặng; quy trình không có bước đối chiếu "nhạc đã áp" với kế hoạch, chỉ thấy nhờ tình cờ đọc nhật ký ghép.
+- **Hiện tượng:** chọn ba bài cho ba video nhưng cả ba ra cùng một bài (bài đầu tuyến `knowledge`).
+- **Nguyên nhân gốc:** tài liệu khối 09 và chú thích trong `export-final.py` ghi khoá `music`, còn code đọc khoá `music`, nên tài liệu lệch code; script gặp khoá lạ thì bỏ qua im lặng; quy trình không có bước đối chiếu "nhạc đã áp" với kế hoạch, chỉ thấy nhờ tình cờ đọc nhật ký ghép.
 - **Loại:** cách làm (học một vòng): kế hoạch chọn nhạc đúng, công cụ và tài liệu sai.
 - **Đã chặn:** sửa tài liệu khối 09 và chú thích; script dừng hẳn khi thấy khoá `music`; sau ghép đối chiếu dòng "nhạc nền: …" với `scene-plan.md`.
 - **Bài học chung:** tài liệu và code không khớp nhau thì tin code và sửa tài liệu ngay; công cụ không được âm thầm bỏ qua điều nó không hiểu.

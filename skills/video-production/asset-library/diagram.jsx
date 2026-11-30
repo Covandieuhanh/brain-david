@@ -1,336 +1,336 @@
-// SƠ ĐỒ NÓI THAY LỜI (David chốt 2026-11-05, khối 07): khác `Illus` (biểu tượng + nhãn), mỗi cảnh là MỘT hình diễn tả TRỌN một câu
+// SƠ ĐỒ NÓI THAY LỜI (David chốt 2026-11-05, khối 07): khác `Illustration` (biểu tượng + nhãn), mỗi cảnh là MỘT hình diễn tả TRỌN một câu
 // nói — cấu trúc của câu (tầng bậc, trong→ngoài, trước→sau, tăng dần, từ→thành) hiện thành hình. Học cách TRÌNH BÀY đơn giản của
 // Hieu Nguyen (một ý / màn, xây dần theo lời), giữ thẩm mỹ của bộ nhận diện. Toàn màn hình, phụ đề vẫn chạy. Mọi chữ TRÍCH lời.
-// props chung: mode, label (tiêu đề ≤ 4 chữ, hiện trên cùng, tuỳ chọn), items[{at, value?, label, sub?}], start, len
-//   'tang'    tầng / kim tự tháp — items từ TRÊN xuống (ít → nhiều): {value: '108', label: 'LÃNH ĐẠO'}
-//   'vong'    vòng đồng tâm — items từ TRONG ra NGOÀI: {label: 'BÊN TRONG'} … ngoài cùng = lớn nhất
-//   'moc'     mốc thời gian trái → phải: {value: '2016', label: 'HƯỚNG DẪN'}
-//   'cot'     biểu đồ cột tăng dần: {value: 10800, label: 'THÀNH VIÊN', show?: '10.800'} (chiều cao theo căn bậc của value)
-//   'luoi'    lưới đếm: {total: 80, items: [{at, upto: 30, label: '30 NĂM'}]} — ô tô dần tới upto (vd. 80 năm cuộc đời)
-//   'from-to' từ → thành: items[0] = trước (mờ), items[1] = sau (cam); {label, sub?, icon?}
-//   'build-layers' xây từ GỐC lên (khối 07, 2026-11-06) — items từ DƯỚI lên: {label, sub?}; ô trống hiện sẵn, mỗi tầng chỉ sáng đúng lúc nhắc (tầng sau xây trên tầng trước)
-//   'state-change' MỘT vật giữ nguyên, trạng thái đổi: items[0] = trước (xám), items[1] = sau (cam); {label, sub?, icon?} — bỏ icon ở items[1] = giữ hình cũ
+// props chung: mode, label (tiêu đề ≤ 4 chữ, hiện trên cùng, tuỳ chọn), items[{at, value?, label, subtext?}], start, lengthInFrames
+//   'layers'    tầng / kim tự tháp — items từ TRÊN xuống (ít → nhiều): {value: '108', label: 'LÃNH ĐẠO'}
+//   'rings'    vòng đồng tâm — items từ TRONG ra NGOÀI: {label: 'BÊN TRONG'} … ngoài cùng = lớn nhất
+//   'timeline'     mốc thời gian trái → phải: {value: '2016', label: 'HƯỚNG DẪN'}
+//   'columns'     biểu đồ cột tăng dần: {value: 10800, label: 'THÀNH VIÊN', show?: '10.800'} (chiều cao theo căn bậc của value)
+//   'grid'    lưới đếm: {total: 80, items: [{at, fillTo: 30, label: '30 NĂM'}]} — ô tô dần tới fillTo (ví dụ 80 năm cuộc đời)
+//   'from-to' từ → thành: items[0] = trước (mờ), items[1] = sau (cam); {label, subtext?, icon?}
+//   'build-layers' xây từ GỐC lên (khối 07, 2026-11-06) — items từ DƯỚI lên: {label, subtext?}; ô trống hiện sẵn, mỗi tầng chỉ sáng đúng lúc nhắc (tầng sau xây trên tầng trước)
+//   'state-change' MỘT vật giữ nguyên, trạng thái đổi: items[0] = trước (xám), items[1] = sau (cam); {label, subtext?, icon?} — bỏ icon ở items[1] = giữ hình cũ
 //   'handoff' việc đi từ bên này sang bên kia: items[0] = bên giao, items[cuối] = bên nhận {label, icon}; giữa = các việc được chuyển {icon, label, at}
-//   'chuoi'   CHUỖI BƯỚC (học Cường Mê AI, 20/11/2026): quy trình 3–6 bước kể liền một mạch. Bước hiện đúng lúc nói, dây nối từ bước
+//   'chain'   CHUỖI BƯỚC (học Cường Mê AI, 20/11/2026): quy trình 3–6 bước kể liền một mạch. Bước hiện đúng lúc nói, dây nối từ bước
 //             trước chạy tới (chấm sáng ở đầu dây chỉ hướng), bước đang nói viền cam, bước đã qua mờ. Dọc: cột trên → dưới · ngang: hàng
 //             trái → phải (lồng trong bố cục thì luôn cột dọc). items: [{at, label (1–3 chữ nguyên văn), icon?}]
-// mot_diem: true (tang, cot) — chỉ mục đang nói sáng cam, mục khác nhạt (nguyên lý "một chỗ sáng", selection-guide.md bước 4a). Mặc định tắt.
-//   'anh'     ảnh thật trong khung bo góc: {photo: 'x.jpg' (motion/public/images/), label, sub?, credit: 'Tác giả · CC BY-SA', ratio?: 3/4, pos?: '50% 30%'}
+// singlePoint: true ('layers', 'columns') — chỉ mục đang nói sáng cam, mục khác nhạt (nguyên lý "một chỗ sáng", selection-guide.md bước 4a). Mặc định tắt.
+//   'photo'     ảnh thật trong khung bo góc: {photo: 'x.jpg' (motion/public/images/), label, subtext?, credit: 'Tác giả · CC BY-SA', ratio?: 3/4, position?: '50% 30%'}
 //             — chỉ ảnh giấy phép mở dùng thương mại (Wikimedia/Openverse) hoặc ảnh David gửi; ghi nguồn vào mô tả (image-credits.txt)
-// Vùng vẽ như Illus: dọc 10–56% chiều cao · ngang 12–80% (chừa phụ đề + thanh thời gian).
+// Vùng vẽ như Illustration: dọc 10–56% chiều cao · ngang 12–80% (chừa phụ đề + thanh thời gian).
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, interpolateColors, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {BODY, C, HEAD, ease} from './design-tokens';
+import {BODY, COLORS, HEAD, ease} from './design-tokens';
 import {Icon} from './icons';
-import {NenPhong, usePhong} from './scene-background';
+import {SceneBackground, useBackground} from './scene-background';
 
-const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
-const UP = {textTransform: 'uppercase', fontFamily: HEAD, fontWeight: 800, lineHeight: 1.15, paddingTop: '0.12em'};
-const fit = (txt, width, max) => Math.min(max, width / (Math.max(4, (txt || '').length) * 0.46));   // Barlow Condensed in hoa có dấu ≈ 0,46 em/ký tự
+const clampOptions = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
+const HEADING_TEXT = {textTransform: 'uppercase', fontFamily: HEAD, fontWeight: 800, lineHeight: 1.15, paddingTop: '0.12em'};
+const fit = (text, width, max) => Math.min(max, width / (Math.max(4, (text || '').length) * 0.46));   // Barlow Condensed in hoa có dấu ≈ 0,46 em/ký tự
 
-export const Diagram = ({mode = 'tang', items = [], label = '', total = 0, start = 0, len, nen = true, mot_diem = false}) => {   // nen=false: không vẽ nền (lồng trong bố cục BoCuc)
-  const f = useCurrentFrame();
-  const {fps, width: W, height: H, durationInFrames} = useVideoConfig();
-  const Lf = len || durationInFrames;
-  const land = W > H, M = Math.min(W, H);
-  const rel = (t) => Math.round(((t ?? start) - start) * fps);
-  const sp = (a) => spring({frame: f - a, fps, config: {damping: 15, stiffness: 140, mass: 0.7}});
-  const out = interpolate(f, [Lf - 5, Lf], [1, 0], cl);   // ra ngắn hơn vào ~40%
-  const area = {left: W * 0.07, width: W * 0.86, top: H * (land ? 0.12 : 0.1), height: H * (land ? 0.68 : 0.46)};
-  const AW = area.width, AH = area.height;
-  const head = label ? M * (land ? 0.06 : 0.07) : 0;
-  const bodyH = AH - (label ? head * 1.9 : 0);
+export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, start = 0, lengthInFrames, surface = true, singlePoint = false}) => {   // surface=false: không vẽ nền (lồng trong bố cục Layout)
+  const frame = useCurrentFrame();
+  const {fps, width: videoWidth, height: videoHeight, durationInFrames} = useVideoConfig();
+  const lengthFrames = lengthInFrames || durationInFrames;
+  const isLandscape = videoWidth > videoHeight, shortSide = Math.min(videoWidth, videoHeight);
+  const relativeFrame = (seconds) => Math.round(((seconds ?? start) - start) * fps);
+  const springIn = (startFrame) => spring({frame: frame - startFrame, fps, config: {damping: 15, stiffness: 140, mass: 0.7}});
+  const fadeOut = interpolate(frame, [lengthFrames - 5, lengthFrames], [1, 0], clampOptions);   // ra ngắn hơn vào ~40%
+  const area = {left: videoWidth * 0.07, width: videoWidth * 0.86, top: videoHeight * (isLandscape ? 0.12 : 0.1), height: videoHeight * (isLandscape ? 0.68 : 0.46)};
+  const areaWidth = area.width, areaHeight = area.height;
+  const headingSize = label ? shortSide * (isLandscape ? 0.06 : 0.07) : 0;
+  const bodyHeight = areaHeight - (label ? headingSize * 1.9 : 0);
   let body = null;
-  const curI = items.filter((it) => f >= rel(it.at)).length - 1;   // mục đang nói (mot_diem, chuoi)
+  const currentIndex = items.filter((item) => frame >= relativeFrame(item.at)).length - 1;   // mục đang nói (singlePoint, sequence)
 
-  if (mode === 'tang') {   // kim tự tháp ngược: dòng trên hẹp (ít), dòng dưới rộng (nhiều)
-    const n = Math.max(1, items.length), gap = bodyH * 0.05, rh = (bodyH - gap * (n - 1)) / n;
-    body = items.map((it, i) => {
-      const p = sp(rel(it.at)), w = AW * (0.58 + 0.42 * (n === 1 ? 1 : i / (n - 1))), hl = mot_diem ? i === curI : i === 0;
+  if (mode === 'layers') {   // kim tự tháp ngược: dòng trên hẹp (ít), dòng dưới rộng (nhiều)
+    const count = Math.max(1, items.length), gap = bodyHeight * 0.05, rowHeight = (bodyHeight - gap * (count - 1)) / count;
+    body = items.map((item, i) => {
+      const progress = springIn(relativeFrame(item.at)), rowWidth = areaWidth * (0.58 + 0.42 * (count === 1 ? 1 : i / (count - 1))), highlighted = singlePoint ? i === currentIndex : i === 0;
       return (
-        <div key={i} style={{position: 'absolute', left: (AW - w) / 2, top: i * (rh + gap), width: w, height: rh, borderRadius: rh * 0.22,
-          background: hl ? C.accent : `rgba(${C.accentRgb},${0.1 + 0.1 * (n - 1 - i) / Math.max(1, n - 1)})`, border: `2px solid ${mot_diem && !hl ? `rgba(${C.accentRgb},0.4)` : C.accent}`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: rh * 0.35, opacity: Math.min(1, p * 1.4),
-          transform: `scaleX(${0.6 + 0.4 * p})`}}>
-          {it.value && <div style={{...UP, fontSize: rh * 0.56, color: hl ? C.bg : C.accent, fontVariantNumeric: 'tabular-nums'}}>{it.value}</div>}
-          <div style={{...UP, fontSize: Math.min(rh * 0.34, w * 0.6 / Math.max(4, (it.label || '').length * 0.5)), color: hl ? C.bg : mot_diem ? C.muted : C.text, whiteSpace: 'nowrap'}}>{it.label}</div>
+        <div key={i} style={{position: 'absolute', left: (areaWidth - rowWidth) / 2, top: i * (rowHeight + gap), width: rowWidth, height: rowHeight, borderRadius: rowHeight * 0.22,
+          background: highlighted ? COLORS.accent : `rgba(${COLORS.accentRgb},${0.1 + 0.1 * (count - 1 - i) / Math.max(1, count - 1)})`, border: `2px solid ${singlePoint && !highlighted ? `rgba(${COLORS.accentRgb},0.4)` : COLORS.accent}`,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: rowHeight * 0.35, opacity: Math.min(1, progress * 1.4),
+          transform: `scaleX(${0.6 + 0.4 * progress})`}}>
+          {item.value && <div style={{...HEADING_TEXT, fontSize: rowHeight * 0.56, color: highlighted ? COLORS.background : COLORS.accent, fontVariantNumeric: 'tabular-nums'}}>{item.value}</div>}
+          <div style={{...HEADING_TEXT, fontSize: Math.min(rowHeight * 0.34, rowWidth * 0.6 / Math.max(4, (item.label || '').length * 0.5)), color: highlighted ? COLORS.background : singlePoint ? COLORS.muted : COLORS.text, whiteSpace: 'nowrap'}}>{item.label}</div>
         </div>
       );
     });
-  } else if (mode === 'vong') {   // vòng đồng tâm: trong → ngoài, nhãn đặt ở đỉnh mỗi vòng
-    const n = Math.max(1, items.length), R = Math.min(AW, bodyH) / 2, cx = AW / 2, cy = bodyH / 2;
-    body = items.map((it, i) => {
-      const r = R * (0.36 + 0.64 * (n === 1 ? 1 : i / (n - 1))), p = sp(rel(it.at));
+  } else if (mode === 'rings') {   // vòng đồng tâm: trong → ngoài, nhãn đặt ở đỉnh mỗi vòng
+    const count = Math.max(1, items.length), outerRadius = Math.min(areaWidth, bodyHeight) / 2, centerX = areaWidth / 2, centerY = bodyHeight / 2;
+    body = items.map((item, i) => {
+      const radius = outerRadius * (0.36 + 0.64 * (count === 1 ? 1 : i / (count - 1))), progress = springIn(relativeFrame(item.at));
       return (
         <React.Fragment key={i}>
-          <div style={{position: 'absolute', left: cx - r, top: cy - r, width: r * 2, height: r * 2, borderRadius: r,
-            border: `${i === 0 ? 0 : 3}px solid ${C.accent}`, background: i === 0 ? C.accent : 'transparent',
-            opacity: Math.min(1, p * 1.3) * (i === 0 ? 1 : 0.35 + 0.65 * (1 - i / n)), transform: `scale(${0.7 + 0.3 * p})`}} />
-          <div style={{position: 'absolute', left: cx - r, width: r * 2, top: i === 0 ? cy - R * 0.08 : cy - r + R * 0.06, textAlign: 'center',
-            ...UP, fontSize: R * (i === 0 ? 0.13 : 0.1), color: i === 0 ? C.bg : C.text, opacity: ease(f, rel(it.at) + 6, rel(it.at) + 14)}}>{it.label}</div>
+          <div style={{position: 'absolute', left: centerX - radius, top: centerY - radius, width: radius * 2, height: radius * 2, borderRadius: radius,
+            border: `${i === 0 ? 0 : 3}px solid ${COLORS.accent}`, background: i === 0 ? COLORS.accent : 'transparent',
+            opacity: Math.min(1, progress * 1.3) * (i === 0 ? 1 : 0.35 + 0.65 * (1 - i / count)), transform: `scale(${0.7 + 0.3 * progress})`}} />
+          <div style={{position: 'absolute', left: centerX - radius, width: radius * 2, top: i === 0 ? centerY - outerRadius * 0.08 : centerY - radius + outerRadius * 0.06, textAlign: 'center',
+            ...HEADING_TEXT, fontSize: outerRadius * (i === 0 ? 0.13 : 0.1), color: i === 0 ? COLORS.background : COLORS.text, opacity: ease(frame, relativeFrame(item.at) + 6, relativeFrame(item.at) + 14)}}>{item.label}</div>
         </React.Fragment>
       );
     }).reverse();   // vẽ vòng ngoài trước để vòng trong nằm trên
-  } else if (mode === 'moc') {   // mốc thời gian: đường kẻ chạy theo lời, mỗi mốc một chấm + giá trị + nhãn
-    const n = Math.max(1, items.length), y = bodyH * 0.45, pad = AW * 0.06, step = (AW - pad * 2) / Math.max(1, n - 1);
-    const lastA = rel(items[n - 1]?.at), firstA = rel(items[0]?.at);
-    const lineP = interpolate(f, [firstA, Math.max(firstA + 1, lastA)], [0, 1], cl);
+  } else if (mode === 'timeline') {   // mốc thời gian: đường kẻ chạy theo lời, mỗi mốc một chấm + giá trị + nhãn
+    const count = Math.max(1, items.length), y = bodyHeight * 0.45, padding = areaWidth * 0.06, step = (areaWidth - padding * 2) / Math.max(1, count - 1);
+    const lastStart = relativeFrame(items[count - 1]?.at), firstStart = relativeFrame(items[0]?.at);
+    const lineProgress = interpolate(frame, [firstStart, Math.max(firstStart + 1, lastStart)], [0, 1], clampOptions);
     body = (
       <>
-        <div style={{position: 'absolute', left: pad, top: y - 3, width: (AW - pad * 2) * (n === 1 ? 1 : lineP), height: 6, borderRadius: 3, background: C.accent}} />
-        {items.map((it, i) => {
-          const x = n === 1 ? AW / 2 : pad + i * step, p = sp(rel(it.at)), cur = i === items.filter((q) => f >= rel(q.at)).length - 1;
-          const sz = M * (land ? 0.045 : 0.05);
+        <div style={{position: 'absolute', left: padding, top: y - 3, width: (areaWidth - padding * 2) * (count === 1 ? 1 : lineProgress), height: 6, borderRadius: 3, background: COLORS.accent}} />
+        {items.map((item, i) => {
+          const x = count === 1 ? areaWidth / 2 : padding + i * step, progress = springIn(relativeFrame(item.at)), isCurrent = i === items.filter((other) => frame >= relativeFrame(other.at)).length - 1;
+          const dotSize = shortSide * (isLandscape ? 0.045 : 0.05);
           return (
-            <div key={i} style={{position: 'absolute', left: x - AW * 0.12, width: AW * 0.24, top: 0, height: bodyH, opacity: Math.min(1, p * 1.4)}}>
-              {it.value && <div style={{position: 'absolute', bottom: bodyH - y + sz, width: '100%', textAlign: 'center', ...UP,
-                fontSize: M * (land ? 0.075 : 0.085), color: cur ? C.accent : C.text}}>{it.value}</div>}
-              <div style={{position: 'absolute', left: AW * 0.12 - sz / 2, top: y - sz / 2, width: sz, height: sz, borderRadius: sz,
-                background: cur ? C.accent : C.bg, border: `4px solid ${C.accent}`, transform: `scale(${p})`,
-                boxShadow: cur ? `0 0 30px ${C.accent}` : 'none'}} />
-              <div style={{position: 'absolute', top: y + sz, width: '100%', textAlign: 'center', ...UP, fontSize: M * (land ? 0.036 : 0.04),
-                color: C.text}}>{it.label}{it.sub && <div style={{fontFamily: BODY, fontWeight: 500, textTransform: 'none', fontSize: '0.7em',
-                  color: C.muted, marginTop: 6}}>{it.sub}</div>}</div>
+            <div key={i} style={{position: 'absolute', left: x - areaWidth * 0.12, width: areaWidth * 0.24, top: 0, height: bodyHeight, opacity: Math.min(1, progress * 1.4)}}>
+              {item.value && <div style={{position: 'absolute', bottom: bodyHeight - y + dotSize, width: '100%', textAlign: 'center', ...HEADING_TEXT,
+                fontSize: shortSide * (isLandscape ? 0.075 : 0.085), color: isCurrent ? COLORS.accent : COLORS.text}}>{item.value}</div>}
+              <div style={{position: 'absolute', left: areaWidth * 0.12 - dotSize / 2, top: y - dotSize / 2, width: dotSize, height: dotSize, borderRadius: dotSize,
+                background: isCurrent ? COLORS.accent : COLORS.background, border: `4px solid ${COLORS.accent}`, transform: `scale(${progress})`,
+                boxShadow: isCurrent ? `0 0 30px ${COLORS.accent}` : 'none'}} />
+              <div style={{position: 'absolute', top: y + dotSize, width: '100%', textAlign: 'center', ...HEADING_TEXT, fontSize: shortSide * (isLandscape ? 0.036 : 0.04),
+                color: COLORS.text}}>{item.label}{item.subtext && <div style={{fontFamily: BODY, fontWeight: 500, textTransform: 'none', fontSize: '0.7em',
+                  color: COLORS.muted, marginTop: 6}}>{item.subtext}</div>}</div>
             </div>
           );
         })}
       </>
     );
-  } else if (mode === 'cot') {   // cột tăng dần — chiều cao theo căn bậc (số chênh hàng trăm lần vẫn nhìn được)
-    const n = Math.max(1, items.length), mx = Math.max(...items.map((it) => Math.sqrt(Math.max(0, it.value || 0))), 1);
-    const gap = AW * 0.04, cw = Math.min(AW * 0.22, (AW - gap * (n - 1)) / n), x0 = (AW - (cw * n + gap * (n - 1))) / 2;
-    const base = bodyH * 0.8, maxH = bodyH * 0.58;
-    body = items.map((it, i) => {
-      const a = rel(it.at), p = interpolate(f, [a, a + 18], [0, 1], {...cl, easing: (x) => 1 - Math.pow(1 - x, 3)});
-      const h = Math.max(10, maxH * Math.sqrt(Math.max(0, it.value || 0)) / mx) * p, hl = mot_diem ? i === curI : i === n - 1;
+  } else if (mode === 'columns') {   // cột tăng dần — chiều cao theo căn bậc (số chênh hàng trăm lần vẫn nhìn được)
+    const count = Math.max(1, items.length), maxRoot = Math.max(...items.map((item) => Math.sqrt(Math.max(0, item.value || 0))), 1);
+    const gap = areaWidth * 0.04, columnWidth = Math.min(areaWidth * 0.22, (areaWidth - gap * (count - 1)) / count), x0 = (areaWidth - (columnWidth * count + gap * (count - 1))) / 2;
+    const base = bodyHeight * 0.8, maxHeight = bodyHeight * 0.58;
+    body = items.map((item, i) => {
+      const startFrame = relativeFrame(item.at), progress = interpolate(frame, [startFrame, startFrame + 18], [0, 1], {...clampOptions, easing: (x) => 1 - Math.pow(1 - x, 3)});
+      const columnHeight = Math.max(10, maxHeight * Math.sqrt(Math.max(0, item.value || 0)) / maxRoot) * progress, highlighted = singlePoint ? i === currentIndex : i === count - 1;
       return (
         <React.Fragment key={i}>
-          <div style={{position: 'absolute', left: x0 + i * (cw + gap), top: base - h, width: cw, height: h, borderRadius: `${cw * 0.12}px ${cw * 0.12}px 0 0`,
-            background: hl ? C.accent : `rgba(${C.accentRgb},0.35)`}} />
-          <div style={{position: 'absolute', left: x0 + i * (cw + gap) - gap / 2, width: cw + gap, top: base - h - M * 0.075, textAlign: 'center', ...UP,
-            fontSize: M * (land ? 0.055 : 0.06), color: hl ? C.accent : mot_diem ? C.muted : C.text, opacity: ease(f, a + 10, a + 18)}}>{it.show ?? it.value}</div>
-          <div style={{position: 'absolute', left: x0 + i * (cw + gap) - gap / 2, width: cw + gap, top: base + M * 0.015, textAlign: 'center', ...UP,
-            fontSize: M * (land ? 0.032 : 0.036), color: C.muted, opacity: ease(f, a, a + 8)}}>{it.label}</div>
+          <div style={{position: 'absolute', left: x0 + i * (columnWidth + gap), top: base - columnHeight, width: columnWidth, height: columnHeight, borderRadius: `${columnWidth * 0.12}px ${columnWidth * 0.12}px 0 0`,
+            background: highlighted ? COLORS.accent : `rgba(${COLORS.accentRgb},0.35)`}} />
+          <div style={{position: 'absolute', left: x0 + i * (columnWidth + gap) - gap / 2, width: columnWidth + gap, top: base - columnHeight - shortSide * 0.075, textAlign: 'center', ...HEADING_TEXT,
+            fontSize: shortSide * (isLandscape ? 0.055 : 0.06), color: highlighted ? COLORS.accent : singlePoint ? COLORS.muted : COLORS.text, opacity: ease(frame, startFrame + 10, startFrame + 18)}}>{item.show ?? item.value}</div>
+          <div style={{position: 'absolute', left: x0 + i * (columnWidth + gap) - gap / 2, width: columnWidth + gap, top: base + shortSide * 0.015, textAlign: 'center', ...HEADING_TEXT,
+            fontSize: shortSide * (isLandscape ? 0.032 : 0.036), color: COLORS.muted, opacity: ease(frame, startFrame, startFrame + 8)}}>{item.label}</div>
         </React.Fragment>
       );
     });
-  } else if (mode === 'luoi') {   // lưới đếm: total ô, tô dần tới `upto` của từng mốc
-    const T = Math.max(1, total), cols = Math.ceil(Math.sqrt(T * (AW / bodyH) * (land ? 1 : 0.9))), rows = Math.ceil(T / cols);
-    const cell = Math.min(AW / cols, bodyH * 0.78 / rows), g = cell * 0.18, x0 = (AW - cell * cols) / 2;
-    const marks = items.map((it) => ({a: rel(it.at), upto: it.upto || 0}));
-    const filled = (k) => { let v = -1; for (const m of marks) if (f >= m.a) v = Math.max(v, Math.min(m.upto, Math.floor((f - m.a) / 1.2))); return k < v; };
-    const cur = items.filter((it) => f >= rel(it.at)).pop();
+  } else if (mode === 'grid') {   // lưới đếm: total ô, tô dần tới `fillTo` của từng mốc
+    const cellCount = Math.max(1, total), cols = Math.ceil(Math.sqrt(cellCount * (areaWidth / bodyHeight) * (isLandscape ? 1 : 0.9))), rows = Math.ceil(cellCount / cols);
+    const cell = Math.min(areaWidth / cols, bodyHeight * 0.78 / rows), cellGap = cell * 0.18, x0 = (areaWidth - cell * cols) / 2;
+    const marks = items.map((item) => ({startFrame: relativeFrame(item.at), fillTo: item.fillTo || 0}));
+    const filled = (cellIndex) => { let filledUpTo = -1; for (const mark of marks) if (frame >= mark.startFrame) filledUpTo = Math.max(filledUpTo, Math.min(mark.fillTo, Math.floor((frame - mark.startFrame) / 1.2))); return cellIndex < filledUpTo; };
+    const currentItem = items.filter((item) => frame >= relativeFrame(item.at)).pop();
     body = (
       <>
-        {Array.from({length: T}).map((_, k) => (
-          <div key={k} style={{position: 'absolute', left: x0 + (k % cols) * cell + g / 2, top: Math.floor(k / cols) * cell + g / 2, width: cell - g,
-            height: cell - g, borderRadius: (cell - g) * 0.25, background: filled(k) ? C.accent : `rgba(${C.sangRgb},0.08)`}} />
+        {Array.from({length: cellCount}).map((_, cellIndex) => (
+          <div key={cellIndex} style={{position: 'absolute', left: x0 + (cellIndex % cols) * cell + cellGap / 2, top: Math.floor(cellIndex / cols) * cell + cellGap / 2, width: cell - cellGap,
+            height: cell - cellGap, borderRadius: (cell - cellGap) * 0.25, background: filled(cellIndex) ? COLORS.accent : `rgba(${COLORS.lightRgb},0.08)`}} />
         ))}
-        {cur && <div style={{position: 'absolute', left: 0, width: AW, top: rows * cell + bodyH * 0.04, textAlign: 'center', ...UP,
-          fontSize: M * (land ? 0.05 : 0.055), color: C.text}}>{cur.label}</div>}
+        {currentItem && <div style={{position: 'absolute', left: 0, width: areaWidth, top: rows * cell + bodyHeight * 0.04, textAlign: 'center', ...HEADING_TEXT,
+          fontSize: shortSide * (isLandscape ? 0.05 : 0.055), color: COLORS.text}}>{currentItem.label}</div>}
       </>
     );
   } else if (mode === 'from-to') {   // từ → thành
-    const [a, b] = items, pw = AW * 0.38, ph = bodyH * 0.78, y = (bodyH - ph) / 2;
-    const panel = (it, x, after) => {
-      if (!it) return null;
-      const p = sp(rel(it.at));
+    const [beforeItem, afterItem] = items, panelWidth = areaWidth * 0.38, panelHeight = bodyHeight * 0.78, y = (bodyHeight - panelHeight) / 2;
+    const panel = (item, x, after) => {
+      if (!item) return null;
+      const progress = springIn(relativeFrame(item.at));
       return (
-        <div style={{position: 'absolute', left: x, top: y, width: pw, height: ph, borderRadius: M * 0.03, opacity: Math.min(1, p * 1.3) * (after ? 1 : 0.6),
-          background: after ? `rgba(${C.accentRgb},0.14)` : `rgba(${C.sangRgb},0.05)`, border: `3px solid ${after ? C.accent : C.dim}`,
-          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: ph * 0.06, transform: `translateY(${(1 - p) * 40}px)`}}>
-          {it.icon && <Icon name={it.icon} size={ph * 0.32} at={rel(it.at)} stroke={3} />}
-          <div style={{...UP, fontSize: ph * 0.13, color: after ? C.accent : C.text, textAlign: 'center', padding: '0 4%'}}>{it.label}</div>
-          {it.sub && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: ph * 0.065, color: C.muted, textAlign: 'center', padding: '0 6%'}}>{it.sub}</div>}
+        <div style={{position: 'absolute', left: x, top: y, width: panelWidth, height: panelHeight, borderRadius: shortSide * 0.03, opacity: Math.min(1, progress * 1.3) * (after ? 1 : 0.6),
+          background: after ? `rgba(${COLORS.accentRgb},0.14)` : `rgba(${COLORS.lightRgb},0.05)`, border: `3px solid ${after ? COLORS.accent : COLORS.dim}`,
+          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: panelHeight * 0.06, transform: `translateY(${(1 - progress) * 40}px)`}}>
+          {item.icon && <Icon name={item.icon} size={panelHeight * 0.32} at={relativeFrame(item.at)} stroke={3} />}
+          <div style={{...HEADING_TEXT, fontSize: panelHeight * 0.13, color: after ? COLORS.accent : COLORS.text, textAlign: 'center', padding: '0 4%'}}>{item.label}</div>
+          {item.subtext && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: panelHeight * 0.065, color: COLORS.muted, textAlign: 'center', padding: '0 6%'}}>{item.subtext}</div>}
         </div>
       );
     };
-    const ap = b ? ease(f, rel(b.at) - 8, rel(b.at)) : 0;
+    const arrowProgress = afterItem ? ease(frame, relativeFrame(afterItem.at) - 8, relativeFrame(afterItem.at)) : 0;
     body = (
       <>
-        {panel(a, 0, false)}
-        <svg width={AW * 0.16} height={ph * 0.3} viewBox="0 0 100 40" style={{position: 'absolute', left: pw + AW * 0.04, top: y + ph * 0.35, opacity: ap}}>
-          <path d="M5 20 H85 M68 6 L88 20 L68 34" fill="none" stroke={C.accent} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"
-            strokeDasharray="140" strokeDashoffset={140 * (1 - ap)} />
+        {panel(beforeItem, 0, false)}
+        <svg width={areaWidth * 0.16} height={panelHeight * 0.3} viewBox="0 0 100 40" style={{position: 'absolute', left: panelWidth + areaWidth * 0.04, top: y + panelHeight * 0.35, opacity: arrowProgress}}>
+          <path d="M5 20 H85 M68 6 L88 20 L68 34" fill="none" stroke={COLORS.accent} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"
+            strokeDasharray="140" strokeDashoffset={140 * (1 - arrowProgress)} />
         </svg>
-        {panel(b, AW - pw, true)}
+        {panel(afterItem, areaWidth - panelWidth, true)}
       </>
     );
   } else if (mode === 'build-layers') {   // xây từ gốc lên: ô trống hiện sẵn, tầng sáng đúng lúc nhắc; tầng đang nói = cam đặc
-    const n = Math.max(1, items.length), gap = bodyH * 0.04, rh = (bodyH - gap * (n - 1)) / n;
-    const lit = items.filter((it) => f >= rel(it.at)).length;
-    body = items.map((it, i) => {
-      const a = rel(it.at), p = sp(a), cur = i === lit - 1;
-      const w = AW * (1 - 0.3 * (n === 1 ? 0 : i / (n - 1))), x = (AW - w) / 2, y = (n - 1 - i) * (rh + gap);
+    const count = Math.max(1, items.length), gap = bodyHeight * 0.04, rowHeight = (bodyHeight - gap * (count - 1)) / count;
+    const lit = items.filter((item) => frame >= relativeFrame(item.at)).length;
+    body = items.map((item, i) => {
+      const startFrame = relativeFrame(item.at), progress = springIn(startFrame), isCurrent = i === lit - 1;
+      const rowWidth = areaWidth * (1 - 0.3 * (count === 1 ? 0 : i / (count - 1))), x = (areaWidth - rowWidth) / 2, y = (count - 1 - i) * (rowHeight + gap);
       return (
         <React.Fragment key={i}>
-          <div style={{position: 'absolute', left: x, top: y, width: w, height: rh, borderRadius: rh * 0.16, border: `3px dashed ${C.dim}`, boxSizing: 'border-box'}} />
-          <div style={{position: 'absolute', left: x, top: y, width: w, height: rh, borderRadius: rh * 0.16, boxSizing: 'border-box',
-            background: cur ? C.accent : `rgba(${C.accentRgb},0.16)`, border: `2px solid ${C.accent}`, opacity: Math.min(1, p * 1.4),
-            transform: `translateY(${(1 - p) * rh * 0.45}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
-            <div style={{...UP, fontSize: fit(it.label, w * 0.88, rh * 0.42), color: cur ? C.bg : C.text, whiteSpace: 'nowrap'}}>{it.label}</div>
-            {it.sub && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: rh * 0.15, color: cur ? C.bg : C.muted}}>{it.sub}</div>}
+          <div style={{position: 'absolute', left: x, top: y, width: rowWidth, height: rowHeight, borderRadius: rowHeight * 0.16, border: `3px dashed ${COLORS.dim}`, boxSizing: 'border-box'}} />
+          <div style={{position: 'absolute', left: x, top: y, width: rowWidth, height: rowHeight, borderRadius: rowHeight * 0.16, boxSizing: 'border-box',
+            background: isCurrent ? COLORS.accent : `rgba(${COLORS.accentRgb},0.16)`, border: `2px solid ${COLORS.accent}`, opacity: Math.min(1, progress * 1.4),
+            transform: `translateY(${(1 - progress) * rowHeight * 0.45}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+            <div style={{...HEADING_TEXT, fontSize: fit(item.label, rowWidth * 0.88, rowHeight * 0.42), color: isCurrent ? COLORS.background : COLORS.text, whiteSpace: 'nowrap'}}>{item.label}</div>
+            {item.subtext && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: rowHeight * 0.15, color: isCurrent ? COLORS.background : COLORS.muted}}>{item.subtext}</div>}
           </div>
         </React.Fragment>
       );
     });
   } else if (mode === 'state-change') {   // một vật đứng yên, màu tràn từ giữa ra + nhãn đổi: trước (xám) → sau (cam)
-    const [a, b] = items, ta = rel(a?.at), tb = b ? rel(b.at) : 1e9, pIn = sp(ta);
-    const flip = interpolate(f, [tb, tb + 12], [0, 1], {...cl, easing: Easing.inOut(Easing.quad)}), sw = ease(f, tb, tb + 5);
-    const S = Math.min(AW, bodyH) * 0.62, cx = AW / 2, cy = S / 2 + bodyH * 0.02, col = interpolateColors(flip, [0, 1], [C.dim, C.accent]);
-    const nameOf = (it, on, blur) => it && (
-      <div style={{position: 'absolute', left: 0, width: AW, top: S + bodyH * 0.07, textAlign: 'center', opacity: on, filter: `blur(${blur}px)`}}>
-        <div style={{...UP, fontSize: fit(it.label, AW * 0.94, M * (land ? 0.075 : 0.095)), color: it === b ? C.accent : C.text}}>{it.label}</div>
-        {it.sub && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: M * 0.032, color: C.muted, marginTop: M * 0.008}}>{it.sub}</div>}
+    const [beforeItem, afterItem] = items, beforeStart = relativeFrame(beforeItem?.at), afterStart = afterItem ? relativeFrame(afterItem.at) : 1e9, enterProgress = springIn(beforeStart);
+    const flip = interpolate(frame, [afterStart, afterStart + 12], [0, 1], {...clampOptions, easing: Easing.inOut(Easing.quad)}), swapProgress = ease(frame, afterStart, afterStart + 5);
+    const circleSize = Math.min(areaWidth, bodyHeight) * 0.62, centerX = areaWidth / 2, centerY = circleSize / 2 + bodyHeight * 0.02, ringColor = interpolateColors(flip, [0, 1], [COLORS.dim, COLORS.accent]);
+    const nameLabel = (item, shown, blur) => item && (
+      <div style={{position: 'absolute', left: 0, width: areaWidth, top: circleSize + bodyHeight * 0.07, textAlign: 'center', opacity: shown, filter: `blur(${blur}px)`}}>
+        <div style={{...HEADING_TEXT, fontSize: fit(item.label, areaWidth * 0.94, shortSide * (isLandscape ? 0.075 : 0.095)), color: item === afterItem ? COLORS.accent : COLORS.text}}>{item.label}</div>
+        {item.subtext && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: shortSide * 0.032, color: COLORS.muted, marginTop: shortSide * 0.008}}>{item.subtext}</div>}
       </div>
     );
     body = (
       <>
-        <div style={{position: 'absolute', left: cx - S * 1.5, top: cy - S * 1.5, width: S * 3, height: S * 3, borderRadius: S * 1.5,
-          background: `radial-gradient(circle, rgba(${C.accentRgb},0.3), transparent 68%)`, opacity: flip, transform: `scale(${0.25 + 0.75 * flip})`}} />
-        <div style={{position: 'absolute', left: cx - S / 2, top: cy - S / 2, width: S, height: S, borderRadius: S, boxSizing: 'border-box', border: `4px solid ${col}`,
-          background: flip > 0 ? `rgba(${C.accentRgb},${0.12 * flip})` : `rgba(${C.sangRgb},0.04)`, opacity: Math.min(1, pIn * 1.4), transform: `scale(${0.85 + 0.15 * pIn})`}}>
-          {a?.icon && <div style={{position: 'absolute', left: S * 0.18, top: S * 0.18, opacity: b?.icon ? 1 - sw : 1, filter: `grayscale(${1 - flip}) brightness(${0.75 + 0.25 * flip})`}}>
-            <Icon name={a.icon} size={S * 0.64} at={ta} stroke={2.8} /></div>}
-          {b?.icon && f >= tb && <div style={{position: 'absolute', left: S * 0.18, top: S * 0.18, opacity: sw}}>
-            <Icon name={b.icon} size={S * 0.64} at={tb} stroke={2.8} /></div>}
+        <div style={{position: 'absolute', left: centerX - circleSize * 1.5, top: centerY - circleSize * 1.5, width: circleSize * 3, height: circleSize * 3, borderRadius: circleSize * 1.5,
+          background: `radial-gradient(circle, rgba(${COLORS.accentRgb},0.3), transparent 68%)`, opacity: flip, transform: `scale(${0.25 + 0.75 * flip})`}} />
+        <div style={{position: 'absolute', left: centerX - circleSize / 2, top: centerY - circleSize / 2, width: circleSize, height: circleSize, borderRadius: circleSize, boxSizing: 'border-box', border: `4px solid ${ringColor}`,
+          background: flip > 0 ? `rgba(${COLORS.accentRgb},${0.12 * flip})` : `rgba(${COLORS.lightRgb},0.04)`, opacity: Math.min(1, enterProgress * 1.4), transform: `scale(${0.85 + 0.15 * enterProgress})`}}>
+          {beforeItem?.icon && <div style={{position: 'absolute', left: circleSize * 0.18, top: circleSize * 0.18, opacity: afterItem?.icon ? 1 - swapProgress : 1, filter: `grayscale(${1 - flip}) brightness(${0.75 + 0.25 * flip})`}}>
+            <Icon name={beforeItem.icon} size={circleSize * 0.64} at={beforeStart} stroke={2.8} /></div>}
+          {afterItem?.icon && frame >= afterStart && <div style={{position: 'absolute', left: circleSize * 0.18, top: circleSize * 0.18, opacity: swapProgress}}>
+            <Icon name={afterItem.icon} size={circleSize * 0.64} at={afterStart} stroke={2.8} /></div>}
         </div>
-        {nameOf(a, Math.min(1, pIn * 1.4) * (1 - sw), 8 * sw)}
-        {nameOf(b, sw, 8 * (1 - sw))}
+        {nameLabel(beforeItem, Math.min(1, enterProgress * 1.4) * (1 - swapProgress), 8 * swapProgress)}
+        {nameLabel(afterItem, swapProgress, 8 * (1 - swapProgress))}
       </>
     );
   } else if (mode === 'handoff') {   // việc rời bên giao, đi theo đường cong (đường cam chạy theo), lọt vào bên nhận rồi nằm lại; bên giao nhẹ dần
-    const n = items.length, A = items[0] || {}, Z = n > 1 ? items[n - 1] : {}, moved = items.slice(1, -1);
-    const ns = Math.min(AW * 0.34, bodyH * 0.42), yN = Math.max(0, (bodyH - ns * 2.05) / 2), xZ = AW - ns, cyN = yN + ns / 2;
-    const TR = 24, xFrom = ns / 2, xTo = xZ + ns / 2, arc = ns * 0.3;   // 0,8 s, đủ để mắt theo kịp
-    const land1 = (it) => rel(it.at) + TR, done = moved.filter((it) => f >= land1(it));
-    const cur = moved.filter((it) => f >= rel(it.at) - 6).pop();
-    const lastLand = done.length ? land1(done[done.length - 1]) : -99;
-    const bump = done.length ? 1 + 0.06 * (1 - ease(f, lastLand, lastLand + 12)) : 1;   // bên nhận đón việc một lần rồi đứng yên
-    const ripple = done.length ? ease(f, lastLand, lastLand + 16) : 1;
-    const lighten = moved.length ? done.length / moved.length : 0;
-    const node = (it, x, after, sc = 1, op = 1) => (
-      <div style={{position: 'absolute', left: x, top: yN, width: ns, opacity: op * Math.min(1, sp(rel(it.at)) * 1.4)}}>
-        <div style={{position: 'relative', width: ns, height: ns, borderRadius: ns, boxSizing: 'border-box', border: `4px solid ${after ? C.accent : C.dim}`,
-          background: after ? `rgba(${C.accentRgb},0.14)` : `rgba(${C.sangRgb},0.05)`, transform: `scale(${sc})`}}>
-          {it.icon && <div style={{position: 'absolute', left: ns * 0.2, top: ns * 0.2}}><Icon name={it.icon} size={ns * 0.6} at={rel(it.at)} stroke={3} /></div>}
+    const count = items.length, giverItem = items[0] || {}, receiverItem = count > 1 ? items[count - 1] : {}, movedItems = items.slice(1, -1);
+    const nodeSize = Math.min(areaWidth * 0.34, bodyHeight * 0.42), nodeTop = Math.max(0, (bodyHeight - nodeSize * 2.05) / 2), receiverX = areaWidth - nodeSize, nodeCenterY = nodeTop + nodeSize / 2;
+    const TRAVEL_FRAMES = 24, fromX = nodeSize / 2, toX = receiverX + nodeSize / 2, arc = nodeSize * 0.3;   // 0,8 s, đủ để mắt theo kịp
+    const landingFrame = (item) => relativeFrame(item.at) + TRAVEL_FRAMES, landedItems = movedItems.filter((item) => frame >= landingFrame(item));
+    const currentItem = movedItems.filter((item) => frame >= relativeFrame(item.at) - 6).pop();
+    const lastLanding = landedItems.length ? landingFrame(landedItems[landedItems.length - 1]) : -99;
+    const bump = landedItems.length ? 1 + 0.06 * (1 - ease(frame, lastLanding, lastLanding + 12)) : 1;   // bên nhận đón việc một lần rồi đứng yên
+    const ripple = landedItems.length ? ease(frame, lastLanding, lastLanding + 16) : 1;
+    const lighten = movedItems.length ? landedItems.length / movedItems.length : 0;
+    const node = (item, x, after, nodeScale = 1, nodeOpacity = 1) => (
+      <div style={{position: 'absolute', left: x, top: nodeTop, width: nodeSize, opacity: nodeOpacity * Math.min(1, springIn(relativeFrame(item.at)) * 1.4)}}>
+        <div style={{position: 'relative', width: nodeSize, height: nodeSize, borderRadius: nodeSize, boxSizing: 'border-box', border: `4px solid ${after ? COLORS.accent : COLORS.dim}`,
+          background: after ? `rgba(${COLORS.accentRgb},0.14)` : `rgba(${COLORS.lightRgb},0.05)`, transform: `scale(${nodeScale})`}}>
+          {item.icon && <div style={{position: 'absolute', left: nodeSize * 0.2, top: nodeSize * 0.2}}><Icon name={item.icon} size={nodeSize * 0.6} at={relativeFrame(item.at)} stroke={3} /></div>}
         </div>
-        <div style={{...UP, textAlign: 'center', fontSize: fit(it.label, ns * 1.1, M * (land ? 0.05 : 0.06)), color: after ? C.accent : C.text, marginTop: ns * 0.05}}>{it.label}</div>
+        <div style={{...HEADING_TEXT, textAlign: 'center', fontSize: fit(item.label, nodeSize * 1.1, shortSide * (isLandscape ? 0.05 : 0.06)), color: after ? COLORS.accent : COLORS.text, marginTop: nodeSize * 0.05}}>{item.label}</div>
       </div>
     );
-    const U0 = 0.14, U1 = 0.86;   // đi từ mép bên giao tới mép bên nhận, không che biểu tượng ở hai đầu
-    const uOf = (t) => U0 + (U1 - U0) * t;
-    const pos = (t) => { const u = uOf(t); return [xFrom + (xTo - xFrom) * u, cyN - 4 * arc * u * (1 - u)]; };   // đúng theo đường cong bên dưới
-    const curve = `M${xFrom} ${cyN} Q${(xFrom + xTo) / 2} ${cyN - arc * 2} ${xTo} ${cyN}`;
-    const inFlight = moved.filter((it) => f >= rel(it.at) - 6 && f < land1(it) + 8).pop();
-    const tLine = inFlight ? interpolate(f, [rel(inFlight.at), land1(inFlight)], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)}) : 0;
-    const lineOp = inFlight ? ease(f, rel(inFlight.at) - 6, rel(inFlight.at)) * (1 - ease(f, land1(inFlight), land1(inFlight) + 8)) : 0;
+    const PATH_START = 0.14, PATH_END = 0.86;   // đi từ mép bên giao tới mép bên nhận, không che biểu tượng ở hai đầu
+    const pathPosition = (fraction) => PATH_START + (PATH_END - PATH_START) * fraction;
+    const pointAt = (fraction) => { const position = pathPosition(fraction); return [fromX + (toX - fromX) * position, nodeCenterY - 4 * arc * position * (1 - position)]; };   // đúng theo đường cong bên dưới
+    const curve = `M${fromX} ${nodeCenterY} Q${(fromX + toX) / 2} ${nodeCenterY - arc * 2} ${toX} ${nodeCenterY}`;
+    const inFlight = movedItems.filter((item) => frame >= relativeFrame(item.at) - 6 && frame < landingFrame(item) + 8).pop();
+    const flightProgress = inFlight ? interpolate(frame, [relativeFrame(inFlight.at), landingFrame(inFlight)], [0, 1], {...clampOptions, easing: Easing.inOut(Easing.cubic)}) : 0;
+    const lineOpacity = inFlight ? ease(frame, relativeFrame(inFlight.at) - 6, relativeFrame(inFlight.at)) * (1 - ease(frame, landingFrame(inFlight), landingFrame(inFlight) + 8)) : 0;
     body = (
       <>
-        <svg width={AW} height={bodyH} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-          <mask id="delivery-path" maskUnits="userSpaceOnUse" x={-AW} y={-bodyH} width={AW * 3} height={bodyH * 3}>   {/* đường dừng ở mép hai vòng tròn */}
-            <rect x={-AW} y={-bodyH} width={AW * 3} height={bodyH * 3} fill="white" />
-            <circle cx={xFrom} cy={cyN} r={ns / 2 + 8} fill="black" /><circle cx={xTo} cy={cyN} r={ns / 2 + 8} fill="black" />
+        <svg width={areaWidth} height={bodyHeight} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+          <mask id="delivery-path" maskUnits="userSpaceOnUse" x={-areaWidth} y={-bodyHeight} width={areaWidth * 3} height={bodyHeight * 3}>   {/* đường dừng ở mép hai vòng tròn */}
+            <rect x={-areaWidth} y={-bodyHeight} width={areaWidth * 3} height={bodyHeight * 3} fill="white" />
+            <circle cx={fromX} cy={nodeCenterY} r={nodeSize / 2 + 8} fill="black" /><circle cx={toX} cy={nodeCenterY} r={nodeSize / 2 + 8} fill="black" />
           </mask>
           <g mask="url(#delivery-path)">
-          <path d={curve} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="4 14" strokeLinecap="round" opacity={0.8} />
-          <path d={curve} pathLength={1} fill="none" stroke={C.accent} strokeWidth={5} strokeLinecap="round" strokeDasharray="1 1" strokeDashoffset={1 - uOf(tLine)} opacity={lineOp} />
+          <path d={curve} fill="none" stroke={COLORS.dim} strokeWidth={3} strokeDasharray="4 14" strokeLinecap="round" opacity={0.8} />
+          <path d={curve} pathLength={1} fill="none" stroke={COLORS.accent} strokeWidth={5} strokeLinecap="round" strokeDasharray="1 1" strokeDashoffset={1 - pathPosition(flightProgress)} opacity={lineOpacity} />
           </g>
         </svg>
-        {node(A, 0, false, 1, 1 - 0.45 * lighten)}
-        {node(Z, xZ, true, bump)}
-        {done.length > 0 && ripple < 1 && <div style={{position: 'absolute', left: xZ + ns / 2 - ns / 2, top: yN, width: ns, height: ns, borderRadius: ns, boxSizing: 'border-box',
-          border: `4px solid ${C.accent}`, opacity: 0.7 * (1 - ripple), transform: `scale(${1 + 0.35 * ripple})`}} />}
-        {moved.map((it, i) => {
-          const a = rel(it.at);
-          if (f < a - 6 || f >= a + TR) return null;
-          const t = interpolate(f, [a, a + TR], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)}), [x, y] = pos(t), S = ns * 0.46;
-          const scale = ease(f, a - 6, a, 0.55, 1) * interpolate(t, [0.72, 1], [1, 0.5], cl);   // nhô ra khỏi bên giao · thu nhỏ khi lọt vào bên nhận
+        {node(giverItem, 0, false, 1, 1 - 0.45 * lighten)}
+        {node(receiverItem, receiverX, true, bump)}
+        {landedItems.length > 0 && ripple < 1 && <div style={{position: 'absolute', left: receiverX + nodeSize / 2 - nodeSize / 2, top: nodeTop, width: nodeSize, height: nodeSize, borderRadius: nodeSize, boxSizing: 'border-box',
+          border: `4px solid ${COLORS.accent}`, opacity: 0.7 * (1 - ripple), transform: `scale(${1 + 0.35 * ripple})`}} />}
+        {movedItems.map((item, i) => {
+          const startFrame = relativeFrame(item.at);
+          if (frame < startFrame - 6 || frame >= startFrame + TRAVEL_FRAMES) return null;
+          const fraction = interpolate(frame, [startFrame, startFrame + TRAVEL_FRAMES], [0, 1], {...clampOptions, easing: Easing.inOut(Easing.cubic)}), [x, y] = pointAt(fraction), circleSize = nodeSize * 0.46;
+          const scale = ease(frame, startFrame - 6, startFrame, 0.55, 1) * interpolate(fraction, [0.72, 1], [1, 0.5], clampOptions);   // nhô ra khỏi bên giao · thu nhỏ khi lọt vào bên nhận
           return (
-            <div key={i} style={{position: 'absolute', left: x - S / 2, top: y - S / 2, width: S, height: S, borderRadius: S, boxSizing: 'border-box', background: C.accent,
-              boxShadow: `0 14px 40px rgba(${C.bongRgb},0.5)`, opacity: ease(f, a - 6, a - 2) * (1 - ease(f, a + TR - 3, a + TR)), transform: `scale(${scale})`,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.bg}}>
-              <div style={{filter: 'brightness(0)'}}><Icon name={it.icon} size={S * 0.62} at={-99} stroke={3.6} /></div>
+            <div key={i} style={{position: 'absolute', left: x - circleSize / 2, top: y - circleSize / 2, width: circleSize, height: circleSize, borderRadius: circleSize, boxSizing: 'border-box', background: COLORS.accent,
+              boxShadow: `0 14px 40px rgba(${COLORS.shadowRgb},0.5)`, opacity: ease(frame, startFrame - 6, startFrame - 2) * (1 - ease(frame, startFrame + TRAVEL_FRAMES - 3, startFrame + TRAVEL_FRAMES)), transform: `scale(${scale})`,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', color: COLORS.background}}>
+              <div style={{filter: 'brightness(0)'}}><Icon name={item.icon} size={circleSize * 0.62} at={-99} stroke={3.6} /></div>
             </div>
           );
         })}
-        <div style={{position: 'absolute', left: xZ - ns * 0.1, width: ns * 1.2, top: yN + ns * 1.38, display: 'flex', justifyContent: 'center', gap: ns * 0.05}}>
-          {done.map((it, i) => { const p = sp(land1(it)); return <div key={i} style={{opacity: Math.min(1, p * 1.4), transform: `scale(${0.6 + 0.4 * p})`}}><Icon name={it.icon} size={ns * 0.24} at={-99} stroke={4} /></div>; })}
+        <div style={{position: 'absolute', left: receiverX - nodeSize * 0.1, width: nodeSize * 1.2, top: nodeTop + nodeSize * 1.38, display: 'flex', justifyContent: 'center', gap: nodeSize * 0.05}}>
+          {landedItems.map((item, i) => { const progress = springIn(landingFrame(item)); return <div key={i} style={{opacity: Math.min(1, progress * 1.4), transform: `scale(${0.6 + 0.4 * progress})`}}><Icon name={item.icon} size={nodeSize * 0.24} at={-99} stroke={4} /></div>; })}
         </div>
-        {moved.map((it, i) => {   // tên việc: đổi bằng mờ nhoè ngắn, không đè lên nhau
-          const next = moved[i + 1], o = ease(f, rel(it.at) - 6, rel(it.at) + 2) * (next ? 1 - ease(f, rel(next.at) - 8, rel(next.at) - 4) : 1);
-          return o > 0 && <div key={i} style={{position: 'absolute', left: 0, width: AW, top: yN + ns * 1.74, textAlign: 'center', ...UP,
-            fontSize: fit(it.label, AW * 0.92, M * (land ? 0.07 : 0.085)), color: C.text, opacity: o, filter: `blur(${(1 - o) * 8}px)`}}>{it.label}</div>;
+        {movedItems.map((item, i) => {   // tên việc: đổi bằng mờ nhoè ngắn, không đè lên nhau
+          const next = movedItems[i + 1], opacity = ease(frame, relativeFrame(item.at) - 6, relativeFrame(item.at) + 2) * (next ? 1 - ease(frame, relativeFrame(next.at) - 8, relativeFrame(next.at) - 4) : 1);
+          return opacity > 0 && <div key={i} style={{position: 'absolute', left: 0, width: areaWidth, top: nodeTop + nodeSize * 1.74, textAlign: 'center', ...HEADING_TEXT,
+            fontSize: fit(item.label, areaWidth * 0.92, shortSide * (isLandscape ? 0.07 : 0.085)), color: COLORS.text, opacity, filter: `blur(${(1 - opacity) * 8}px)`}}>{item.label}</div>;
         })}
       </>
     );
-  } else if (mode === 'chuoi') {   // chuỗi bước: hiện theo lời, dây chạy từ bước trước tới, một chỗ sáng
-    const n = Math.max(1, items.length), doc = !land || !nen;   // lồng trong bố cục (cạnh người / ô người) → xếp dọc cho vừa cột
-    const gap = doc ? bodyH * 0.07 : AW * 0.05;
-    const bw = doc ? Math.min(AW * 0.78, bodyH * (land ? 0.9 : 2)) : (AW - gap * (n - 1)) / n, bh = doc ? Math.min((bodyH - gap * (n - 1)) / n, bodyH * 0.2) : Math.min(bodyH * 0.5, bw * 0.62);
-    const x0 = doc ? (AW - bw) / 2 : 0, y0 = doc ? (bodyH - (bh * n + gap * (n - 1))) / 2 : (bodyH - bh) / 2;
-    const at = (i) => doc ? [x0, y0 + i * (bh + gap)] : [x0 + i * (bw + gap), y0];
-    const RUN = 9;   // dây chạy ~0,3 s trước khi bước mới hiện
-    const lines = items.slice(1).map((it, j) => {
-      const i = j + 1, a = rel(it.at), t = interpolate(f, [a - RUN, a], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
-      const [px, py] = at(i - 1), [qx, qy] = at(i);
-      const A = doc ? [px + bw / 2, py + bh] : [px + bw, py + bh / 2], B = doc ? [qx + bw / 2, qy] : [qx, qy + bh / 2];
-      const hx = A[0] + (B[0] - A[0]) * t, hy = A[1] + (B[1] - A[1]) * t, dot = M * 0.012, on = f >= a - RUN;
+  } else if (mode === 'chain') {   // chuỗi bước: hiện theo lời, dây chạy từ bước trước tới, một chỗ sáng
+    const count = Math.max(1, items.length), vertical = !isLandscape || !surface;   // lồng trong bố cục (cạnh người / ô người) → xếp dọc cho vừa cột
+    const gap = vertical ? bodyHeight * 0.07 : areaWidth * 0.05;
+    const boxWidth = vertical ? Math.min(areaWidth * 0.78, bodyHeight * (isLandscape ? 0.9 : 2)) : (areaWidth - gap * (count - 1)) / count, boxHeight = vertical ? Math.min((bodyHeight - gap * (count - 1)) / count, bodyHeight * 0.2) : Math.min(bodyHeight * 0.5, boxWidth * 0.62);
+    const x0 = vertical ? (areaWidth - boxWidth) / 2 : 0, y0 = vertical ? (bodyHeight - (boxHeight * count + gap * (count - 1))) / 2 : (bodyHeight - boxHeight) / 2;
+    const at = (i) => vertical ? [x0, y0 + i * (boxHeight + gap)] : [x0 + i * (boxWidth + gap), y0];
+    const RUN_FRAMES = 9;   // dây chạy ~0,3 s trước khi bước mới hiện
+    const lines = items.slice(1).map((item, j) => {
+      const i = j + 1, startFrame = relativeFrame(item.at), fraction = interpolate(frame, [startFrame - RUN_FRAMES, startFrame], [0, 1], {...clampOptions, easing: Easing.inOut(Easing.cubic)});
+      const [previousX, previousY] = at(i - 1), [nextX, nextY] = at(i);
+      const startPoint = vertical ? [previousX + boxWidth / 2, previousY + boxHeight] : [previousX + boxWidth, previousY + boxHeight / 2], endPoint = vertical ? [nextX + boxWidth / 2, nextY] : [nextX, nextY + boxHeight / 2];
+      const headX = startPoint[0] + (endPoint[0] - startPoint[0]) * fraction, headY = startPoint[1] + (endPoint[1] - startPoint[1]) * fraction, dotRadius = shortSide * 0.012, shown = frame >= startFrame - RUN_FRAMES;
       return (
         <React.Fragment key={'l' + i}>
-          <div style={{position: 'absolute', left: Math.min(A[0], B[0]) - (doc ? 2 : 0), top: Math.min(A[1], B[1]) - (doc ? 0 : 2),
-            width: doc ? 4 : Math.abs(B[0] - A[0]), height: doc ? Math.abs(B[1] - A[1]) : 4, borderRadius: 2, background: C.line, opacity: f >= rel(items[i - 1].at) ? 1 : 0}} />
-          <div style={{position: 'absolute', left: A[0] - (doc ? 2 : 0), top: A[1] - (doc ? 0 : 2), width: doc ? 4 : hx - A[0], height: doc ? hy - A[1] : 4,
-            borderRadius: 2, background: C.accent, opacity: on ? 1 : 0}} />
-          {on && t < 1 && <div style={{position: 'absolute', left: hx - dot, top: hy - dot, width: dot * 2, height: dot * 2, borderRadius: dot,
-            background: C.accent, boxShadow: `0 0 ${dot * 3}px ${C.accent}`}} />}
+          <div style={{position: 'absolute', left: Math.min(startPoint[0], endPoint[0]) - (vertical ? 2 : 0), top: Math.min(startPoint[1], endPoint[1]) - (vertical ? 0 : 2),
+            width: vertical ? 4 : Math.abs(endPoint[0] - startPoint[0]), height: vertical ? Math.abs(endPoint[1] - startPoint[1]) : 4, borderRadius: 2, background: COLORS.line, opacity: frame >= relativeFrame(items[i - 1].at) ? 1 : 0}} />
+          <div style={{position: 'absolute', left: startPoint[0] - (vertical ? 2 : 0), top: startPoint[1] - (vertical ? 0 : 2), width: vertical ? 4 : headX - startPoint[0], height: vertical ? headY - startPoint[1] : 4,
+            borderRadius: 2, background: COLORS.accent, opacity: shown ? 1 : 0}} />
+          {shown && fraction < 1 && <div style={{position: 'absolute', left: headX - dotRadius, top: headY - dotRadius, width: dotRadius * 2, height: dotRadius * 2, borderRadius: dotRadius,
+            background: COLORS.accent, boxShadow: `0 0 ${dotRadius * 3}px ${COLORS.accent}`}} />}
         </React.Fragment>
       );
     });
-    const boxes = items.map((it, i) => {
-      const a = rel(it.at), p = sp(a), cur = i === curI, cu = i < curI, [x, y] = at(i);
-      const fsz = fit(it.label, bw * (it.icon ? 0.62 : 0.86), Math.min(bh * 0.36, M * (land ? 0.05 : 0.065)));
+    const boxes = items.map((item, i) => {
+      const startFrame = relativeFrame(item.at), progress = springIn(startFrame), isCurrent = i === currentIndex, isPast = i < currentIndex, [x, y] = at(i);
+      const fontSize = fit(item.label, boxWidth * (item.icon ? 0.62 : 0.86), Math.min(boxHeight * 0.36, shortSide * (isLandscape ? 0.05 : 0.065)));
       return (
-        <div key={i} style={{position: 'absolute', left: x, top: y, width: bw, height: bh, borderRadius: Math.min(bh, bw) * 0.18, boxSizing: 'border-box',
-          background: cur ? C.accentSoft : C.card, border: `${cur ? 3 : 2}px solid ${cur ? C.accent : C.line}`,
-          boxShadow: cur ? `0 0 ${M * 0.05}px rgba(${C.accentRgb},0.28)` : `0 20px 60px rgba(${C.bongRgb},0.45)`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: bh * 0.18, padding: `0 ${bh * 0.2}px`,
-          opacity: Math.min(1, p * 1.4) * (cu ? 0.5 : 1), transform: `translateY(${(1 - p) * bh * 0.25}px) scale(${0.94 + 0.06 * p})`}}>
-          {it.icon && <div style={{flex: 'none'}}><Icon name={it.icon} size={bh * 0.48} at={a} stroke={3} /></div>}
-          <div style={{...UP, fontSize: fsz, color: cur ? C.text : cu ? C.muted : C.text, whiteSpace: 'nowrap'}}>{it.label}</div>
+        <div key={i} style={{position: 'absolute', left: x, top: y, width: boxWidth, height: boxHeight, borderRadius: Math.min(boxHeight, boxWidth) * 0.18, boxSizing: 'border-box',
+          background: isCurrent ? COLORS.accentSoft : COLORS.card, border: `${isCurrent ? 3 : 2}px solid ${isCurrent ? COLORS.accent : COLORS.line}`,
+          boxShadow: isCurrent ? `0 0 ${shortSide * 0.05}px rgba(${COLORS.accentRgb},0.28)` : `0 20px 60px rgba(${COLORS.shadowRgb},0.45)`,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: boxHeight * 0.18, padding: `0 ${boxHeight * 0.2}px`,
+          opacity: Math.min(1, progress * 1.4) * (isPast ? 0.5 : 1), transform: `translateY(${(1 - progress) * boxHeight * 0.25}px) scale(${0.94 + 0.06 * progress})`}}>
+          {item.icon && <div style={{flex: 'none'}}><Icon name={item.icon} size={boxHeight * 0.48} at={startFrame} stroke={3} /></div>}
+          <div style={{...HEADING_TEXT, fontSize, color: isCurrent ? COLORS.text : isPast ? COLORS.muted : COLORS.text, whiteSpace: 'nowrap'}}>{item.label}</div>
         </div>
       );
     });
     body = <>{lines}{boxes}</>;
-  } else if (mode === 'anh') {   // ẢNH THẬT trong khung bo góc + nhãn + nguồn
-    const it = items[0] || {}, p = sp(rel(it.at));
-    const ph = bodyH * (it.label ? 0.8 : 0.95), pw = Math.min(AW * 0.9, ph * (it.ratio || (land ? 16 / 9 : 4 / 3))), x = (AW - pw) / 2;   // it.ratio: 3/4 cho chân dung
-    const kb = 1;   // không zoom ảnh (13/11/2026 — David: bỏ zoom vào / ra)
+  } else if (mode === 'photo') {   // ẢNH THẬT trong khung bo góc + nhãn + nguồn
+    const item = items[0] || {}, progress = springIn(relativeFrame(item.at));
+    const panelHeight = bodyHeight * (item.label ? 0.8 : 0.95), panelWidth = Math.min(areaWidth * 0.9, panelHeight * (item.ratio || (isLandscape ? 16 / 9 : 4 / 3))), x = (areaWidth - panelWidth) / 2;   // it.ratio: 3/4 cho chân dung
+    const photoScale = 1;   // không zoom ảnh (13/11/2026 — David: bỏ zoom vào / ra)
     body = (
       <>
-        <div style={{position: 'absolute', left: x, top: 0, width: pw, height: ph, borderRadius: M * 0.035, overflow: 'hidden',
-          boxShadow: `0 30px 80px rgba(${C.bongRgb},0.55), 0 0 0 3px ${C.accent}55`, opacity: Math.min(1, p * 1.3), transform: `scale(${0.92 + 0.08 * p})`}}>
-          {it.photo && <Img src={staticFile(`images/${it.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: it.pos || '50% 35%', transform: `scale(${kb})`}} />}
-          {it.credit && <div style={{position: 'absolute', right: 12, bottom: 10, fontFamily: BODY, fontSize: M * 0.016, color: 'rgba(255,255,255,0.75)',
-            textShadow: `0 1px 4px rgba(${C.bongRgb},0.8)`}}>{it.credit}</div>}
+        <div style={{position: 'absolute', left: x, top: 0, width: panelWidth, height: panelHeight, borderRadius: shortSide * 0.035, overflow: 'hidden',
+          boxShadow: `0 30px 80px rgba(${COLORS.shadowRgb},0.55), 0 0 0 3px ${COLORS.accent}55`, opacity: Math.min(1, progress * 1.3), transform: `scale(${0.92 + 0.08 * progress})`}}>
+          {item.photo && <Img src={staticFile(`images/${item.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: item.position || '50% 35%', transform: `scale(${photoScale})`}} />}
+          {item.credit && <div style={{position: 'absolute', right: 12, bottom: 10, fontFamily: BODY, fontSize: shortSide * 0.016, color: 'rgba(255,255,255,0.75)',
+            textShadow: `0 1px 4px rgba(${COLORS.shadowRgb},0.8)`}}>{item.credit}</div>}
         </div>
-        {it.label && <div style={{position: 'absolute', left: 0, width: AW, top: ph + bodyH * 0.05, textAlign: 'center', ...UP,
-          fontSize: M * (land ? 0.05 : 0.055), color: C.text, opacity: ease(f, rel(it.at) + 8, rel(it.at) + 16)}}>{it.label}
-          {it.sub && <span style={{color: C.accent}}> · {it.sub}</span>}</div>}
+        {item.label && <div style={{position: 'absolute', left: 0, width: areaWidth, top: panelHeight + bodyHeight * 0.05, textAlign: 'center', ...HEADING_TEXT,
+          fontSize: shortSide * (isLandscape ? 0.05 : 0.055), color: COLORS.text, opacity: ease(frame, relativeFrame(item.at) + 8, relativeFrame(item.at) + 16)}}>{item.label}
+          {item.subtext && <span style={{color: COLORS.accent}}> · {item.subtext}</span>}</div>}
       </>
     );
   }
 
-  const first = items.length ? rel(items[0].at) : 0;
+  const first = items.length ? relativeFrame(items[0].at) : 0;
   return (
-    <AbsoluteFill style={{opacity: Math.min(ease(f, 0, 8), out)}}>
-      {nen && (usePhong().phong ? <NenPhong glow={false} /> : <AbsoluteFill style={{background: C.bg}} />)}
-      <AbsoluteFill style={{background: `radial-gradient(circle at 50% ${land ? 40 : 36}%, rgba(${C.accentRgb},0.17), transparent 62%)`}} />
+    <AbsoluteFill style={{opacity: Math.min(ease(frame, 0, 8), fadeOut)}}>
+      {surface && (useBackground().backgroundStyle ? <SceneBackground glow={false} /> : <AbsoluteFill style={{background: COLORS.background}} />)}
+      <AbsoluteFill style={{background: `radial-gradient(circle at 50% ${isLandscape ? 40 : 36}%, rgba(${COLORS.accentRgb},0.17), transparent 62%)`}} />
       <div style={{position: 'absolute', ...area}}>
-        {label && <div style={{position: 'absolute', left: 0, width: AW, top: 0, textAlign: 'center', ...UP, fontSize: head, color: C.text,
-          opacity: ease(f, Math.min(first, 4), Math.min(first, 4) + 10)}}>{label}
-          <div style={{width: M * 0.1, height: 6, borderRadius: 3, background: C.accent, margin: `${head * 0.25}px auto 0`}} /></div>}
-        <div style={{position: 'absolute', left: 0, top: label ? head * 1.9 : 0, width: AW, height: bodyH}}>{body}</div>
+        {label && <div style={{position: 'absolute', left: 0, width: areaWidth, top: 0, textAlign: 'center', ...HEADING_TEXT, fontSize: headingSize, color: COLORS.text,
+          opacity: ease(frame, Math.min(first, 4), Math.min(first, 4) + 10)}}>{label}
+          <div style={{width: shortSide * 0.1, height: 6, borderRadius: 3, background: COLORS.accent, margin: `${headingSize * 0.25}px auto 0`}} /></div>}
+        <div style={{position: 'absolute', left: 0, top: label ? headingSize * 1.9 : 0, width: areaWidth, height: bodyHeight}}>{body}</div>
       </div>
     </AbsoluteFill>
   );

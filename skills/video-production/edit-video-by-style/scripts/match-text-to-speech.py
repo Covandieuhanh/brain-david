@@ -3,133 +3,137 @@
 
   python3 -I match-text-to-speech.py <scenes.js> <word-timestamps.srt> [--fix]
 
-- Đọc SCENES trong scenes.js; mọi mục có chữ (text, label, chu, ten, value, lon) kèm `at`, và cặp `<khoá>` + `<khoá>_at` (ví dụ nhan + nhan_at).
+- Đọc SCENES trong scenes.js; mọi mục có chữ (text, label, name, value, headline) kèm `at`, và cặp `<khoá>` + `<khoá>At` (ví dụ label + labelAt).
 - Tìm cụm chữ đầu của mục (tối đa 3 từ, bỏ dấu *) trong bản mốc từng từ quanh cảnh, lấy lần nói gần `at` nhất.
-- In mục lệch (hiện sớm hơn lời quá 0,25 giây hoặc trễ quá 0,6 giây) và mục không tìm thấy trong lời (chữ không nguyên văn — luật 3 — hoặc lời chép sai).
-- --fix: dời `at` về lúc nói trừ 0,05 giây (khoá cùng mục trùng giá trị `at` cũ như sang_tu dời theo), ghi lại scenes.js. Mục đã khai
-  `"khop": false` thì giữ nguyên (mốc theo cử chỉ hoặc hình, không theo lời).
+- In mục lệch (hiện sớm hơn lời quá 0,25 giây hoặc trễ quá 0,6 giây) và mục không tìm thấy trong lời (chữ không nguyên văn theo
+  luật video đúng nguyên văn lời David, hoặc lời chép sai).
+- --fix: dời `at` về lúc nói trừ 0,05 giây (khoá cùng mục trùng giá trị `at` cũ như litFrom dời theo), ghi lại scenes.js. Mục đã khai
+  `"matchesSpeech": false` thì giữ nguyên (mốc theo cử chỉ hoặc hình, không theo lời).
 Bản mốc từng từ phải là của CHÍNH video sẽ xuất. Video ghép nhiều đoạn: dùng bản chép từng đoạn (`combine-effect-library-segments.py --transcribe`).
 """
 import json, re, subprocess, sys, unicodedata
 
-CHU = ('text', 'chu', 'ten', 'lon', 'value', 'label')   # value trước label: mốc thời gian, cột hiện lúc nói con số
-SOM, TRE, TRUOC = 0.25, 0.6, 0.05
+TEXT_KEYS = ('text', 'name', 'headline', 'value', 'label')   # value đứng trước label: mốc thời gian, cột hiện lúc nói con số
+EARLY_LIMIT, LATE_LIMIT, LEAD_TIME = 0.25, 0.6, 0.05
 
-def chuan(s):
-    return re.sub(r'[^\w]', '', unicodedata.normalize('NFC', s.lower()))
+def normalize(text):
+    return re.sub(r'[^\w]', '', unicodedata.normalize('NFC', text.lower()))
 
-def doc_tu(p):
-    ra = []
-    for b in re.split(r'\n\s*\n', open(p, encoding='utf-8').read().strip()):
-        l = b.strip().split('\n')
-        m = re.match(r'(\d+):(\d+):(\d+)[,.](\d+)', l[1]) if len(l) >= 3 else None
-        if not m:
+def read_words(path):
+    words = []
+    for block in re.split(r'\n\s*\n', open(path, encoding='utf-8').read().strip()):
+        lines = block.strip().split('\n')
+        match = re.match(r'(\d+):(\d+):(\d+)[,.](\d+)', lines[1]) if len(lines) >= 3 else None
+        if not match:
             continue
-        t = int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3]) + int(m[4]) / 1000
-        for x in ' '.join(l[2:]).split():
-            if chuan(x):
-                ra.append((t, chuan(x)))
-    return ra
+        time = int(match[1]) * 3600 + int(match[2]) * 60 + int(match[3]) + int(match[4]) / 1000
+        for token in ' '.join(lines[2:]).split():
+            if normalize(token):
+                words.append((time, normalize(token)))
+    return words
 
-def tim(tu, cum, at):
-    """Lần nói cụm `cum` gần `at` nhất; khớp ít nhất 2/3 từ đầu (1/1 khi cụm một từ)."""
-    can = len(cum) if len(cum) < 3 else 2
-    hop = []
-    for i in range(len(tu)):
-        khop = sum(1 for j, w in enumerate(cum) if i + j < len(tu) and tu[i + j][1] == w)
-        if tu[i][1] == cum[0] and khop >= can or khop >= max(can, len(cum)):
-            hop.append(tu[i][0])
-    return min(hop, key=lambda x: abs(x - at)) if hop else None
+def find_spoken_time(words, phrase, at):
+    """Lần nói cụm `phrase` gần `at` nhất; khớp ít nhất 2 trên 3 từ đầu (1 trên 1 khi cụm một từ)."""
+    required = len(phrase) if len(phrase) < 3 else 2
+    candidates = []
+    for index in range(len(words)):
+        matched = sum(1 for offset, word in enumerate(phrase) if index + offset < len(words) and words[index + offset][1] == word)
+        if words[index][1] == phrase[0] and matched >= required or matched >= max(required, len(phrase)):
+            candidates.append(words[index][0])
+    return min(candidates, key=lambda time: abs(time - at)) if candidates else None
 
-def muc(o, ra):
-    if isinstance(o, dict):
-        if o.get('khop') is not False:
-            for k in CHU:
-                if isinstance(o.get(k), str) and isinstance(o.get('at'), (int, float)):
-                    ra.append((o, k, 'at'))
+def collect_items(node, items):
+    if isinstance(node, dict):
+        if node.get('matchesSpeech') is not False:
+            for key in TEXT_KEYS:
+                if isinstance(node.get(key), str) and isinstance(node.get('at'), (int, float)):
+                    items.append((node, key, 'at'))
                     break
-            for k, v in o.items():
-                if isinstance(v, str) and isinstance(o.get(k + '_at'), (int, float)):
-                    ra.append((o, k, k + '_at'))
-        for v in o.values():
-            muc(v, ra)
-    elif isinstance(o, list):
-        for v in o:
-            muc(v, ra)
+            for key, value in node.items():
+                if isinstance(value, str) and isinstance(node.get(key + 'At'), (int, float)):
+                    items.append((node, key, key + 'At'))
+        for value in node.values():
+            collect_items(value, items)
+    elif isinstance(node, list):
+        for value in node:
+            collect_items(value, items)
 
-def doc_canh(js):
+def read_scenes(javascript):
     """SCENES trong scenes.js: JSON (bản ghép tự sinh) hoặc object JavaScript viết tay (đọc qua node)."""
-    m = re.search(r'export const SCENES = (\[.*?\n\]);', js, flags=re.S)
+    match = re.search(r'export const SCENES = (\[.*?\n\]);', javascript, flags=re.S)
     try:
-        return m, json.loads(m.group(1))
+        return match, json.loads(match.group(1))
     except ValueError:
-        r = subprocess.run(['node', '-e', 'process.stdout.write(JSON.stringify(' + m.group(1) + '))'], capture_output=True, text=True)
-        if r.returncode != 0:
-            sys.exit('Không đọc được SCENES: ' + r.stderr[-600:])
-        return m, json.loads(r.stdout)
+        result = subprocess.run(['node', '-e', 'process.stdout.write(JSON.stringify(' + match.group(1) + '))'], capture_output=True, text=True)
+        if result.returncode != 0:
+            sys.exit('Không đọc được SCENES: ' + result.stderr[-600:])
+        return match, json.loads(result.stdout)
 
-def thay_moc(khoi, chu, kt, cu, moi):
-    """Đổi `kt: cu` gần chuỗi `chu` nhất ngay trong file (giữ chú thích, cách viết của file); trả khối mới hoặc None."""
-    q = json.dumps(chu, ensure_ascii=False)[1:-1]
-    so = re.escape(f'{cu:g}') + (r'(?:\.0+)?' if float(cu).is_integer() else '') + r'(?![\d.])'   # 220 viết trong file là 220.0
-    mau = re.compile(r'(["\']?\b' + re.escape(kt) + r'\b["\']?\s*:\s*)' + so)
-    vt = [mm.start() for mm in re.finditer(re.escape(q), khoi)]
+def replace_timestamp(block, text, timestamp_key, old_value, new_value):
+    """Đổi `timestamp_key: old_value` gần chuỗi `text` nhất ngay trong tệp (giữ chú thích và cách viết của tệp);
+    trả về khối mới hoặc None."""
+    quoted = json.dumps(text, ensure_ascii=False)[1:-1]
+    number_pattern = (re.escape(f'{old_value:g}') + (r'(?:\.0+)?' if float(old_value).is_integer() else '')
+                      + r'(?![\d.])')   # 220 viết trong tệp có thể là 220.0
+    key_pattern = re.compile(r'(["\']?\b' + re.escape(timestamp_key) + r'\b["\']?\s*:\s*)' + number_pattern)
+    text_positions = [found.start() for found in re.finditer(re.escape(quoted), block)]
     best = None
-    for v in vt:
-        for mm in mau.finditer(khoi, max(0, v - 400), v + 400 + len(q)):
-            d = abs(mm.start() - v)
-            if best is None or d < best[0]:
-                best = (d, mm)
+    for position in text_positions:
+        for found in key_pattern.finditer(block, max(0, position - 400), position + 400 + len(quoted)):
+            distance = abs(found.start() - position)
+            if best is None or distance < best[0]:
+                best = (distance, found)
     if not best:
         return None
-    mm = best[1]
-    return khoi[:mm.start()] + mm.group(1) + f'{moi:g}' + khoi[mm.end():]
+    found = best[1]
+    return block[:found.start()] + found.group(1) + f'{new_value:g}' + block[found.end():]
 
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
-    cj, sua = sys.argv[1], '--fix' in sys.argv
-    TU = doc_tu(sys.argv[2])
-    js = open(cj, encoding='utf-8').read()
-    m, SC = doc_canh(js)
-    khoi = m.group(1)
-    lech = khong = da_sua = 0
-    for c in SC:
-        tu = [x for x in TU if c['start'] - 2 <= x[0] <= c['end'] + 1]
-        ra = []
-        muc(c.get('props', {}), ra)
-        for o, k, kt in ra:
-            cum = [chuan(x) for x in o[k].replace('*', '').split() if chuan(x)][:3]
-            if not cum:
+    scenes_js_path, fix = sys.argv[1], '--fix' in sys.argv
+    ALL_WORDS = read_words(sys.argv[2])
+    javascript = open(scenes_js_path, encoding='utf-8').read()
+    match, scenes = read_scenes(javascript)
+    block = match.group(1)
+    mismatched = not_found = fixed = 0
+    for scene in scenes:
+        nearby_words = [word for word in ALL_WORDS if scene['start'] - 2 <= word[0] <= scene['end'] + 1]
+        items = []
+        collect_items(scene.get('props', {}), items)
+        for node, text_key, timestamp_key in items:
+            phrase = [normalize(token) for token in node[text_key].replace('*', '').split() if normalize(token)][:3]
+            if not phrase:
                 continue
-            at = o[kt]
-            g = tim(tu, cum, at)
-            if g is None:
-                khong += 1
-                print(f'?  {c["id"]:22} "{o[k]}" ({kt} {at}): không thấy trong lời — chữ phải nguyên văn, hoặc lời chép sai')
+            at = node[timestamp_key]
+            spoken = find_spoken_time(nearby_words, phrase, at)
+            if spoken is None:
+                not_found += 1
+                print(f'?  {scene["id"]:22} "{node[text_key]}" ({timestamp_key} {at}): không thấy trong lời — chữ phải nguyên văn, hoặc lời chép sai')
                 continue
-            d = at - g
-            if d < -SOM or d > TRE:
-                lech += 1
-                moi = round(g - TRUOC, 2)
-                print(f'!  {c["id"]:22} "{o[k]}" {kt} {at} — lời {g:.2f} (lệch {d:+.1f})' + (f' → {moi}' if sua else ''))
-                if sua:
-                    for kk, vv in list(o.items()):
-                        if isinstance(vv, (int, float)) and not isinstance(vv, bool) and abs(vv - at) < 1e-6:
-                            k2 = thay_moc(khoi, o[k], kk, vv, moi)
-                            if k2 is None:
-                                print(f'   ↳ không tìm được chỗ ghi {kk} trong file — sửa thủ công')
+            difference = at - spoken
+            if difference < -EARLY_LIMIT or difference > LATE_LIMIT:
+                mismatched += 1
+                new_time = round(spoken - LEAD_TIME, 2)
+                print(f'!  {scene["id"]:22} "{node[text_key]}" {timestamp_key} {at} — lời {spoken:.2f} (lệch {difference:+.1f})'
+                      + (f' → {new_time}' if fix else ''))
+                if fix:
+                    for key, value in list(node.items()):
+                        if isinstance(value, (int, float)) and not isinstance(value, bool) and abs(value - at) < 1e-6:
+                            new_block = replace_timestamp(block, node[text_key], key, value, new_time)
+                            if new_block is None:
+                                print(f'   ↳ không tìm được chỗ ghi {key} trong tệp — sửa thủ công')
                                 continue
-                            khoi = k2
-                            o[kk] = moi
-                    da_sua += 1
-                    if moi < c['start'] + 0.1:
-                        print(f'   ↳ mốc mới trước lúc cảnh bắt đầu ({c["start"]}): dời start của cảnh hoặc chọn đoạn rộng hơn')
-    print(f'Mục lệch: {lech} · không thấy trong lời: {khong}' + (f' · đã sửa {da_sua}' if sua else ''))
-    if sua and da_sua:
-        js = js[:m.start(1)] + khoi + js[m.end(1):]
-        open(cj, 'w', encoding='utf-8').write(js)
-    sys.exit(1 if (lech and not sua) or khong else 0)
+                            block = new_block
+                            node[key] = new_time
+                    fixed += 1
+                    if new_time < scene['start'] + 0.1:
+                        print(f'   ↳ mốc mới trước lúc cảnh bắt đầu ({scene["start"]}): dời start của cảnh hoặc chọn đoạn rộng hơn')
+    print(f'Mục lệch: {mismatched} · không thấy trong lời: {not_found}' + (f' · đã sửa {fixed}' if fix else ''))
+    if fix and fixed:
+        javascript = javascript[:match.start(1)] + block + javascript[match.end(1):]
+        open(scenes_js_path, 'w', encoding='utf-8').write(javascript)
+    sys.exit(1 if (mismatched and not fix) or not_found else 0)
 
 if __name__ == '__main__':
     main()

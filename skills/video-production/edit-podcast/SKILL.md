@@ -30,22 +30,22 @@ Luật chung về video ở `../shared-rules.md` (chữ nguyên văn, không c�
 - **Không cắt gì** (shared-rules mục 2): giữ cả khoảng lặng, ngập ngừng, câu nói lại, phần đầu và phần cuối. Nội dung chạm lằn ranh chỉ được cảnh báo ở phiếu lọc, David
   quyết định. Riêng highlight podcast thì cắt sạch (skill cut-highlights, `create-podcast.sh … trim-excess`).
 - **Kích thước vừa phải** (không phóng to lại): lớp phủ 1,08× (ngang) / 0,88× (dọc), cảnh toàn màn hình 0,88×, chữ lớn tối đa 120 px,
-  ý đang bàn tối đa 118 (ngang) / 104 (dọc). **Phụ đề:** ngang 36 px; dọc cụm 5–8 chữ cỡ 58 (shared-rules mục 3). Chữ lớn dùng `VN` (podcast-frame.js), không dùng `lineHeight: 1`.
-- **Khung ba đoạn** (khối 06): mở đầu đại diện là teaser nguyên văn (`teaser.py`, một ý trọn nguyên văn, tối đa khoảng 30 giây với tập trên 3 phút, chiếu lặp, tập vẫn giữ trọn), rồi intro riêng 3–6 giây (`IntroTieuDe` chỉ có chữ "TRAINER DAVID CƯỜNG" trên cảnh minh hoạ đẹp nhất của tập), rồi nội dung. Không bìa ghép trước video. Ảnh bìa là **thumbnail** ở bước
+  ý đang bàn tối đa 118 (ngang) / 104 (dọc). **Phụ đề:** ngang 36 px; dọc cụm 5–8 chữ cỡ 58 (shared-rules mục 3). Chữ lớn dùng `VIETNAMESE_LINE_METRICS` (podcast-frame.js), không dùng `lineHeight: 1`.
+- **Khung ba đoạn** (khối 06): mở đầu đại diện là teaser nguyên văn (`teaser.py`, một ý trọn nguyên văn, tối đa khoảng 30 giây với tập trên 3 phút, chiếu lặp, tập vẫn giữ trọn), rồi intro riêng 3–6 giây (`IntroTitle` chỉ có chữ "TRAINER DAVID CƯỜNG" trên cảnh minh hoạ đẹp nhất của tập), rồi nội dung. Không bìa ghép trước video. Ảnh bìa là **thumbnail** ở bước
   phát hành, chỉ khi xuất ngang VÀ đăng YouTube; video dọc chọn khung bìa khi đăng. `COVER` chỉ bật khi David yêu cầu.
 - **Không ghi số tập, ngày ghi âm hay bất kỳ thông tin phát hành nào lên video** — Claude không đặt `STAGE.episode`, không hỏi; dải đáy chỉ có thanh thời gian.
 - **Thanh thời gian** nằm ở đáy vùng an toàn (thời gian đã chạy · "còn m:ss") suốt video, trên mọi cảnh — trừ podcast dọc trích ngắn: không có thanh thời gian, không có thẻ cuối (`asset-library/shared-identity.md` mục 1).
-- **Màn chốt** `cta` cuối video: ô câu chốt giữa sân khấu là **nguyên văn câu David nói cuối tập** (shared-rules 1). "Vấn đề / Kết quả"
+- **Màn chốt** `callToAction` cuối video: ô câu chốt giữa sân khấu là **nguyên văn câu David nói cuối tập** (shared-rules 1). "Vấn đề / Kết quả"
   chỉ dùng ở bài đăng; "gỡ" chỉ đưa lên video khi David nói trong tập.
 - Claude không làm bản cho app chỉnh sửa (CapCut/DaVinci); sau khi David chốt: bản cuối vào `<tập>/ready-to-post/` + `ready-to-post.sh send <tên tập>`, dọn file tạm rồi đưa dự án lên Drive (`clean-episode.py` rồi `save-to-drive.sh`, khối 17).
 - **Học nhịp từ 50 video Hieu Nguyen** (`references/learn-from-hieu-nguyen-50.md` — học nhịp và cách trình bày; lời là của David, không
   thêm lời, không dùng lời mẫu):
-  - **Mật độ hình:** hình phủ **khoảng 30% thời lượng** (`phu_hinh_muc_tieu`), không cố định: đoạn khó hiểu hoặc quan trọng thì dày
+  - **Mật độ hình:** hình phủ **khoảng 30% thời lượng** (`visual_coverage_target`), không cố định: đoạn khó hiểu hoặc quan trọng thì dày
     hơn, đoạn nhẹ thì thưa hơn; không để trống lâu ở phần đầu; không phủ kín. Đoạn chạm lằn ranh không vẽ hình.
   - **Ngoại lệ tạm (David 28/11/2026):** podcast giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu podcast hoặc có mẫu khác thay thế
     được; video người nói chỉ dùng hiệu ứng có mẫu (`asset-library/shared-identity.md` mục 0).
   - **Loại cảnh:** ưu tiên **sơ đồ nói thay lời** (`diagram`, khối 07) cho câu có cấu trúc, hoặc **ảnh thật trong khung bo góc** (`diagram` mode
-    `anh`) khi lời nói nhắc tới người / nơi / tổ chức có thật. `illus` cho câu ngắn không có cấu trúc. Giữa các cảnh: sân khấu + phụ đề.
+    `photo`) khi lời nói nhắc tới người / nơi / tổ chức có thật. `illustration` cho câu ngắn không có cấu trúc. Giữa các cảnh: sân khấu + phụ đề.
   - **Bản đồ chương tích luỹ** (tự bật khi có ít nhất 3 TOPICS và tập dài): mỗi phần thêm thẻ số + tên phần; trước màn chốt, sân khấu hiện cả bản đồ làm phần tóm tắt.
   - **Mô tả**: 2–3 đoạn tóm tắt (ý của David) + chương + liên kết tới tập liên quan + liên kết tài nguyên do David cung cấp.
   - **Mục tiêu cuối**: để người xem *thấy hành động*, câu giao việc cụ thể nhất của tập có màn `action`.
@@ -53,7 +53,7 @@ Luật chung về video ở `../shared-rules.md` (chữ nguyên văn, không c�
   - **Thẻ chương**: sân khấu tự hiện "PHẦN n" ở đầu mỗi `TOPICS` (khi có ít nhất 2 TOPICS); `chapters.py` ghi chương YouTube từ TOPICS.
   - **Teaser** là mở đầu đại diện (khối 06): sau render, Claude chạy `teaser.py` với 2–3 câu then chốt cùng tông cả tập (trọn câu, nguyên văn).
   - **Thumbnail theo mẫu cố định** cho mọi tập, không có số tập, không có khuôn mặt — mẫu ở khối 14.
-  - **Nền "lắng"** cho tập tâm sự / thiền: `STAGE.bg = [{at: 0, src: 'background-1.jpg'}, …]` (ảnh hoặc tranh do David cung cấp hoặc có giấy phép, trong
+  - **Nền "lắng"** cho tập tâm sự / thiền: `STAGE.background = [{at: 0, src: 'background-1.jpg'}, …]` (ảnh hoặc tranh do David cung cấp hoặc có giấy phép, trong
     `motion/public/`) — chuyển động rất chậm, phủ tối; nếu không có thì dùng lưới tối mặc định.
   - Tập rất dài được giảm mật độ cảnh trong mức 30%: sân khấu + thẻ chương + TOPICS là đủ.
   - Tài liệu podcast QUAY NGƯỜI để dùng sau này: `references/podcast-filmed-people.md`.
@@ -65,7 +65,7 @@ Luật chung về video ở `../shared-rules.md` (chữ nguyên văn, không c�
 | 2 | Chép lời + phụ đề *(chép lời là bước nhẹ)* | [01](../modules/01-transcription/README.md) · [03](../modules/03-captions/README.md) |
 | 2b | Thumbnail (ngang + YouTube): mẫu không có khuôn mặt gồm nền hoạ tiết + một hình theo ý của tập + tiêu đề ngắn + "DAVID · PODCAST", không lộ các bước giải pháp | [14](../modules/14-thumbnail/README.md) |
 | 3 | Tách lượt người nói (`PY=$(zsh $SKILL/scripts/install-python.sh)` → `$PY $SKILL/scripts/split-speaker-turns.py "$P" [số người]` — **podcast 1 người ghi `1`**, nếu không ghi thì cách dự phòng mặc định là 2 người) · sóng âm (`$PY $SKILL/scripts/audio-envelope.py "$P"`) · sân khấu, TOPICS, PHẦN n, nền lắng | [12](../modules/12-podcast-stage/README.md) |
-| 4 | Phong cách · **tuyến nội dung → nhạc nền** (`project.tuyen`, bắt buộc) | [10](../modules/10-brand-identity/README.md) · [09](../modules/09-audio/README.md) |
+| 4 | Phong cách · **tuyến nội dung → nhạc nền** (`project.route`, bắt buộc) | [10](../modules/10-brand-identity/README.md) · [09](../modules/09-audio/README.md) |
 | 5–6 | Chẩn đoán (`python3 -I $BASE/scripts/diagnosis.py "$P"` + mục `## Chẩn đoán` trong `scene-plan.md`, thiếu thì công cụ chặn render) → tự chọn lớp thông tin, kiểu cảnh ([selection-guide](../layout-design/selection-guide.md)) · cảnh minh hoạ (bố cục tự cân) · màn chốt nguyên văn | [07](../modules/07-illustration-scenes/README.md) · [08](../modules/08-ending/README.md) |
 | 7–9 | Chụp thử → Claude tự rà soát → render → kiểm (mục dưới) | [17](../modules/17-quality-control/README.md) · [09](../modules/09-audio/README.md) |
 | 10 | Phát hành: teaser khi tập đủ dài, chương, màn kết, số liệu | [15](../modules/15-publishing/README.md) · [16](../modules/16-metrics-analysis/README.md) |
@@ -73,7 +73,7 @@ Luật chung về video ở `../shared-rules.md` (chữ nguyên văn, không c�
 ### 1. Môi trường + dự án
 ```bash
 zsh $BASE/scripts/check-environment.sh
-zsh $SKILL/scripts/create-podcast.sh "<file tiếng hoặc video>" <tên-ngắn> [doc|ngang]   # → ~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version (gốc vào <mã video gốc>/source/), dòng cuối = $P
+zsh $SKILL/scripts/create-podcast.sh "<file tiếng hoặc video>" <tên-ngắn> [vertical|horizontal]   # → ~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version (gốc vào <mã video gốc>/source/), dòng cuối = $P
 ```
 Script lấy phần âm thanh (bỏ hình), giữ nguyên toàn bộ (`trim-excess` ở tham số 4 mới cắt khoảng lặng đầu/cuối, chỉ dùng cho clip highlight; ghi `checks/source-trim.txt`),
 tạo `media/audio.wav` + `audio.m4a`, chép template của skill gốc, `projects.js` có `podcast: true`, khung theo nguồn (hoặc theo tham số 3).
@@ -98,7 +98,7 @@ Theo khối 07 + `../shared-rules.md` mục 4: lời nói nhắc tới nơi, ng�
 ```bash
 zsh $SKILL/scripts/stills-podcast.sh "$P" nen@<giây> <id>@<giây> ...     # sân khấu + cảnh + phụ đề cùng mốc → checks/stills.jpg
 ```
-Claude chụp mỗi cảnh ở khoảnh khắc nhiều nội dung nhất + vài mốc chỉ có sân khấu (`nen@…`) ở các TOPICS và lúc đổi người nói. Kiểm: chữ tràn, dấu bị
+Claude chụp mỗi cảnh ở khoảnh khắc nhiều nội dung nhất + vài mốc chỉ có sân khấu (`background@…`) ở các TOPICS và lúc đổi người nói. Kiểm: chữ tràn, dấu bị
 cắt, hai dòng chữ chồng nhau hoặc chạm khung ảnh/biểu tượng (chữ lớn đặt sau dòng khác thì chừa `aboveGap`), màu sóng âm đúng người nói, ý
 đang bàn khớp lời nói, lớp phủ không chạm sóng âm/vòng micro (ngang), thanh thời gian và phụ đề không bị che, không có gì tràn vùng đỏ.
 Claude sửa tới khi đạt rồi render ngay.
@@ -127,14 +127,14 @@ cảnh + TOPICS theo mốc, `image-credits.txt` nếu có ảnh, đã kiểm gì
 | Sửa | Chạy lại |
 |---|---|
 | captions.js | `node render-layers.mjs captions` → export-final.py |
-| STAGE / TOPICS / speakers / envelope | `node render-layers.mjs nen` → podcast-background.py → export-final.py |
+| STAGE / TOPICS / speakers / envelope | `node render-layers.mjs background` → podcast-background.py → export-final.py |
 | một cảnh (scenes.js) | `node render-layers.mjs <id>` → export-final.py |
-| thêm / bớt / dời cảnh (scenes.js): sân khấu tự ẩn chữ chủ đề theo danh sách cảnh | `node render-layers.mjs <các id> nen` → podcast-background.py → export-final.py. Bỏ `nen` sẽ lộ chữ sau thẻ; ảnh chụp thử KHÔNG thấy lỗi này, phải kiểm bản cuối |
+| thêm / bớt / dời cảnh (scenes.js): sân khấu tự ẩn chữ chủ đề theo danh sách cảnh | `node render-layers.mjs <các id> background` → podcast-background.py → export-final.py. Bỏ `background` sẽ lộ chữ sau thẻ; ảnh chụp thử KHÔNG thấy lỗi này, phải kiểm bản cuối |
 | final-video (teaser) | chapters.py |
 
 ## Sửa theo góp ý
 - Một cảnh thì sửa `scenes.js`, rồi chạy `node render-layers.mjs <id>`, rồi `export-final.py`.
-- TOPICS / STAGE / người nói / sóng âm thì chạy `node render-layers.mjs nen`, rồi `podcast-background.py`, rồi `export-final.py`.
+- TOPICS / STAGE / người nói / sóng âm thì chạy `node render-layers.mjs background`, rồi `podcast-background.py`, rồi `export-final.py`.
 - Phụ đề / thanh thời gian thì chạy `node render-layers.mjs captions`, rồi `export-final.py`.
 - Thumbnail thì chạy lại `thumbnail.sh` với chữ/ảnh mới (không cần render video).
 

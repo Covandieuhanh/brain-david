@@ -12,101 +12,101 @@ Cách dò (đọc lịch sử phiên bot, ~/.claude/projects/<đường dẫn s�
 - tin đã được đưa lại bằng khối [TIN-SOT] (chứa "#N") mà lượt sau khối đó không lỗi thì coi là đã xử lý.
 
 Lệnh:
-  missed-messages.py liet-ke [--days 3]   in tin sót, mỗi dòng: message_id<TAB>giờ Mac<TAB>nội dung (một dòng)
-  missed-messages.py khoi [--days 3]      in khối [TIN-SOT] để bot-watchdog gõ vào phiên bot (trống nếu không có)
+  missed-messages.py list [--days 3]      in tin sót, mỗi dòng: message_id<TAB>giờ Mac<TAB>nội dung (một dòng)
+  missed-messages.py block [--days 3]     in khối [TIN-SOT] để bot-watchdog gõ vào phiên bot (trống nếu không có)
   missed-messages.py usage-limit              in "1" nếu lượt gần nhất của bot là lỗi hạn mức / lỗi API, không thì "0"
 """
 import glob, json, os, re, sys, time
 from datetime import datetime, timezone
 
-THU_MUC = os.path.expanduser("~/.claude/projects/") + re.sub(r"[^A-Za-z0-9]", "-", os.path.expanduser("~/Documents/2-personal/notebook-bot"))   # thư mục phiên Claude của bot: đường dẫn bot đổi ký tự lạ thành "-"
-KENH = re.compile(r'<channel source="plugin:telegram:telegram"[^>]*message_id="(\d+)"[^>]*ts="([^"]+)"[^>]*>\n?(.*?)\n?</channel>', re.S)
+SESSION_DIRECTORY = os.path.expanduser("~/.claude/projects/") + re.sub(r"[^A-Za-z0-9]", "-", os.path.expanduser("~/Documents/2-personal/notebook-bot"))   # thư mục phiên Claude của bot: đường dẫn bot đổi ký tự lạ thành "-"
+CHANNEL_PATTERN = re.compile(r'<channel source="plugin:telegram:telegram"[^>]*message_id="(\d+)"[^>]*ts="([^"]+)"[^>]*>\n?(.*?)\n?</channel>', re.S)
 
 
-def noi_dung(d):
-    c = d.get("message", {}).get("content")
-    if isinstance(c, str):
-        return c
-    if isinstance(c, list):
-        return "\n".join(x.get("text", "") if isinstance(x, dict) else str(x) for x in c)
+def message_text(record):
+    content = record.get("message", {}).get("content")
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(x.get("text", "") if isinstance(x, dict) else str(x) for x in content)
     return ""
 
 
-def gio_mac(ts):
+def mac_time(timestamp):
     try:
-        return datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone().strftime("%Y-%m-%d %H:%M")
+        return datetime.fromisoformat(timestamp.replace("Z", "+00:00")).astimezone().strftime("%Y-%m-%d %H:%M")
     except ValueError:
-        return ts
+        return timestamp
 
 
-def quet(ngay):
-    moc = time.time() - ngay * 86400
-    tin, da_xu_ly = {}, set()
-    for f in glob.glob(os.path.join(THU_MUC, "*.jsonl")):
-        if os.path.getmtime(f) < moc:
+def scan(days):
+    cutoff = time.time() - days * 86400
+    messages, handled = {}, set()
+    for file_path in glob.glob(os.path.join(SESSION_DIRECTORY, "*.jsonl")):
+        if os.path.getmtime(file_path) < cutoff:
             continue
-        nghi = time.time() - os.path.getmtime(f) > 600
-        dong = []
-        for l in open(f, encoding="utf-8", errors="ignore"):
+        idle = time.time() - os.path.getmtime(file_path) > 600
+        records = []
+        for line in open(file_path, encoding="utf-8", errors="ignore"):
             try:
-                d = json.loads(l)
+                record = json.loads(line)
             except ValueError:
                 continue
-            if d.get("type") in ("user", "assistant"):
-                dong.append(d)
-        for i, d in enumerate(dong):
-            if d["type"] != "user":
+            if record.get("type") in ("user", "assistant"):
+                records.append(record)
+        for i, record in enumerate(records):
+            if record["type"] != "user":
                 continue
-            s = noi_dung(d)
-            sau = next((x for x in dong[i + 1:] if x["type"] == "assistant"), None)
-            loi = sau is None and nghi or (sau is not None and bool(sau.get("isApiErrorMessage")))
-            chua_ro = sau is None and not nghi  # phiên đang xử lý dở
-            if "[TIN-SOT]" in s:
-                if sau is not None and not sau.get("isApiErrorMessage"):
-                    da_xu_ly.update(re.findall(r"#(\d+)", s))
+            text = message_text(record)
+            reply = next((x for x in records[i + 1:] if x["type"] == "assistant"), None)
+            failed = reply is None and idle or (reply is not None and bool(reply.get("isApiErrorMessage")))
+            pending = reply is None and not idle  # phiên đang xử lý dở
+            if "[TIN-SOT]" in text:
+                if reply is not None and not reply.get("isApiErrorMessage"):
+                    handled.update(re.findall(r"#(\d+)", text))
                 continue
-            for m in KENH.finditer(s):
-                mid, ts, nd = m.group(1), m.group(2), m.group(3).strip()
-                if datetime.fromisoformat(ts.replace("Z", "+00:00")).timestamp() < moc:
+            for match in CHANNEL_PATTERN.finditer(text):
+                message_id, timestamp, body = match.group(1), match.group(2), match.group(3).strip()
+                if datetime.fromisoformat(timestamp.replace("Z", "+00:00")).timestamp() < cutoff:
                     continue
-                cu = tin.get(mid)
-                ok = not loi and not chua_ro
+                previous = messages.get(message_id)
+                ok = not failed and not pending
                 # cùng một tin có thể hiện ở nhiều file (phiên tiếp tục): một lần xử lý được là đủ
-                tin[mid] = {"ts": ts, "nd": nd, "ok": ok or (cu or {}).get("ok", False)}
-    return [(mid, v) for mid, v in sorted(tin.items(), key=lambda x: x[1]["ts"])
-            if not v["ok"] and mid not in da_xu_ly]
+                messages[message_id] = {"timestamp": timestamp, "body": body, "ok": ok or (previous or {}).get("ok", False)}
+    return [(message_id, entry) for message_id, entry in sorted(messages.items(), key=lambda x: x[1]["timestamp"])
+            if not entry["ok"] and message_id not in handled]
 
 
-def han_muc():
-    fs = sorted(glob.glob(os.path.join(THU_MUC, "*.jsonl")), key=os.path.getmtime)[-3:]
-    cuoi = None
-    for f in fs:
-        for l in open(f, encoding="utf-8", errors="ignore"):
+def usage_limit_status():
+    files = sorted(glob.glob(os.path.join(SESSION_DIRECTORY, "*.jsonl")), key=os.path.getmtime)[-3:]
+    last = None
+    for file_path in files:
+        for line in open(file_path, encoding="utf-8", errors="ignore"):
             try:
-                d = json.loads(l)
+                record = json.loads(line)
             except ValueError:
                 continue
-            if d.get("type") == "assistant":
-                cuoi = (d.get("timestamp", ""), bool(d.get("isApiErrorMessage")))
-    return "1" if cuoi and cuoi[1] else "0"
+            if record.get("type") == "assistant":
+                last = (record.get("timestamp", ""), bool(record.get("isApiErrorMessage")))
+    return "1" if last and last[1] else "0"
 
 
 def main():
-    a = sys.argv[1:] or ["liet-ke"]
-    ngay = float(a[a.index("--days") + 1]) if "--days" in a else 3
-    if a[0] == "usage-limit":
-        print(han_muc()); return
-    sot = quet(ngay)
-    if a[0] == "liet-ke":
-        for mid, v in sot:
-            print(f"{mid}\t{gio_mac(v['ts'])}\t{' / '.join(v['nd'].splitlines())}")
-    elif a[0] == "khoi" and sot:
-        dong = [f"- #{mid} · {gio_mac(v['ts'])} · {' / '.join(v['nd'].splitlines())}" for mid, v in sot]
+    arguments = sys.argv[1:] or ["list"]
+    days = float(arguments[arguments.index("--days") + 1]) if "--days" in arguments else 3
+    if arguments[0] == "usage-limit":
+        print(usage_limit_status()); return
+    missed = scan(days)
+    if arguments[0] == "list":
+        for message_id, entry in missed:
+            print(f"{message_id}\t{mac_time(entry['timestamp'])}\t{' / '.join(entry['body'].splitlines())}")
+    elif arguments[0] == "block" and missed:
+        records = [f"- #{message_id} · {mac_time(entry['timestamp'])} · {' / '.join(entry['body'].splitlines())}" for message_id, entry in missed]
         print("[TIN-SOT] Các tin dưới đây David nhắn bot lúc Claude hết hạn mức hoặc lỗi, chưa được xử lý. "
               "Xử lý từng tin như tin thường, ghi theo giờ gốc của tin (không theo giờ bây giờ). "
               "Trước khi ghi, Grep inbox/ theo đúng giờ và nội dung: tin nào đã có thì bỏ qua. "
               "Xong trả lời David MỘT tin gộp bắt đầu bằng \"📥 Đã xử lý bù n tin anh nhắn lúc Claude hết hạn mức:\", "
-              "mỗi tin một dòng (giờ · đã ghi vào đâu).\n" + "\n".join(dong))
+              "mỗi tin một dòng (giờ · đã ghi vào đâu).\n" + "\n".join(records))
 
 
 if __name__ == "__main__":

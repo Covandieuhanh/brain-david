@@ -1,17 +1,17 @@
 {
-  "_mo_ta": "Danh sách tên hợp lệ cho dòng 'Loại:' và 'Cần:' trong scene-plan.md. Nguồn của nội dung: viewer-needs.md. review-scenes.mjs đọc file này — sửa tên thì sửa cả hai.",
-  "loai": {
-    "day-ky-nang": "Dạy kỹ năng, chia sẻ kiến thức",
-    "chia-se-quan-diem": "Chia sẻ quan điểm, lý do, góc nhìn",
+  "_description": "Danh sách tên hợp lệ cho dòng 'Loại:' và 'Cần:' trong scene-plan.md. Nguồn của nội dung: viewer-needs.md. review-scenes.mjs đọc file này — sửa tên thì sửa cả hai.",
+  "types": {
+    "skill-teaching": "Dạy kỹ năng, chia sẻ kiến thức",
+    "opinion-sharing": "Chia sẻ quan điểm, lý do, góc nhìn",
     "storytelling": "Kể chuyện đời, hành trình",
-    "suy-ngam": "Độc thoại suy ngẫm, podcast một người",
+    "reflection": "Độc thoại suy ngẫm, podcast một người",
     "conversations": "Trò chuyện, phỏng vấn hai người",
-    "loi-chung": "Lời chứng học viên, khách",
+    "testimonial": "Lời chứng học viên, khách",
     "vlog": "Vlog đời thường, sự kiện",
-    "huong-dan-man-hinh": "Quay màn hình, hướng dẫn thao tác, cuộc gọi",
-    "meo-ngan": "Mẹo nhanh dọc ngắn, một ý"
+    "screen-tutorial": "Quay màn hình, hướng dẫn thao tác, cuộc gọi",
+    "quick-tip": "Mẹo nhanh dọc ngắn, một ý"
   },
-  "nguyen_ly": {
+  "principles": {
     "Tinh gọn": "Coherence Principle",
     "Báo hiệu": "Signaling Principle",
     "Không trùng kênh": "Redundancy Principle",

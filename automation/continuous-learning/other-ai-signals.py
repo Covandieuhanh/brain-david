@@ -8,58 +8,58 @@ AI khác chưa có trình đọc riêng: xuất lịch sử trò chuyện rồi 
 import glob, importlib.util, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location('gth', os.path.join(HERE, 'record-signals.py'))
-gth = importlib.util.module_from_spec(spec); spec.loader.exec_module(gth)   # dùng chung mẫu nhận lời sửa và nơi ghi
-DA = os.path.join(os.path.dirname(gth.RA), 'other-ai-read.txt')
-NGUON = os.environ.get('CODEX_SESSIONS', os.path.expanduser('~/.codex/sessions'))
+spec = importlib.util.spec_from_file_location('record_signals', os.path.join(HERE, 'record-signals.py'))
+record_signals = importlib.util.module_from_spec(spec); spec.loader.exec_module(record_signals)   # dùng chung mẫu nhận lời sửa và nơi ghi
+READ_LIST_FILE = os.path.join(os.path.dirname(record_signals.SIGNALS_FILE), 'other-ai-read.txt')
+SESSIONS_DIRECTORY = os.environ.get('CODEX_SESSIONS', os.path.expanduser('~/.codex/sessions'))
 
 
-def doc_codex(f):
-    luot, sua, loi, skill, cwd = 0, [], 0, {}, ''
-    for l in open(f, encoding='utf-8', errors='ignore'):
+def read_codex_session(f):
+    turns, corrections, errors, skill, cwd = 0, [], 0, {}, ''
+    for line in open(f, encoding='utf-8', errors='ignore'):
         try:
-            d = json.loads(l)
+            record = json.loads(line)
         except Exception:
             continue
-        p = d.get('payload') or {}
-        if d.get('type') == 'session_meta':
-            cwd = p.get('cwd', '')
-        if d.get('type') == 'response_item' and p.get('type') == 'message' and p.get('role') == 'user':
-            s = ' '.join(c.get('text', '') for c in p.get('content') or [] if isinstance(c, dict)).strip()
-            if not s or s.startswith(('<', '#', 'The following is the Codex agent history')) or 'AGENTS.md' in s[:80] or len(s) > 2000:
+        payload = record.get('payload') or {}
+        if record.get('type') == 'session_meta':
+            cwd = payload.get('cwd', '')
+        if record.get('type') == 'response_item' and payload.get('type') == 'message' and payload.get('role') == 'user':
+            text = ' '.join(part.get('text', '') for part in payload.get('content') or [] if isinstance(part, dict)).strip()
+            if not text or text.startswith(('<', '#', 'The following is the Codex agent history')) or 'AGENTS.md' in text[:80] or len(text) > 2000:
                 continue   # bỏ lời hệ thống và lời của bộ duyệt tự động
-            luot += 1
-            if gth.SUA.search(s):
-                sua.append(s[:300])
-        if d.get('type') == 'response_item' and p.get('type') in ('function_call', 'custom_tool_call'):
-            for k in gth.DUONG.findall(str(p.get('arguments') or p.get('input') or '')):
-                if any(os.path.exists(os.path.join(gth.REPO, 'skills', *x, 'SKILL.md')) for x in ((k,), ('video-production', k))):
-                    skill[k] = 1
-        if d.get('type') == 'response_item' and p.get('type') in ('function_call_output', 'custom_tool_call_output'):
-            if re.search(r'"exit_code":\s*[1-9]|Process exited with code [1-9]', str(p.get('output', ''))[:400]):
-                loi += 1
-    return luot, sua, loi, skill, cwd
+            turns += 1
+            if record_signals.CORRECTION_PATTERN.search(text):
+                corrections.append(text[:300])
+        if record.get('type') == 'response_item' and payload.get('type') in ('function_call', 'custom_tool_call'):
+            for skill_name in record_signals.SKILL_PATH_PATTERN.findall(str(payload.get('arguments') or payload.get('input') or '')):
+                if any(os.path.exists(os.path.join(record_signals.REPO, 'skills', *parts, 'SKILL.md')) for parts in ((skill_name,), ('video-production', skill_name))):
+                    skill[skill_name] = 1
+        if record.get('type') == 'response_item' and payload.get('type') in ('function_call_output', 'custom_tool_call_output'):
+            if re.search(r'"exit_code":\s*[1-9]|Process exited with code [1-9]', str(payload.get('output', ''))[:400]):
+                errors += 1
+    return turns, corrections, errors, skill, cwd
 
 
 def main():
-    da = set() if '--all' in sys.argv or not os.path.exists(DA) else set(open(DA, encoding='utf-8').read().split())
-    moi = 0
-    os.makedirs(os.path.dirname(gth.RA), exist_ok=True)
-    for f in sorted(glob.glob(os.path.join(NGUON, '**/*.jsonl'), recursive=True)):
-        ten = os.path.basename(f)
-        if ten in da or time.time() - os.path.getmtime(f) < 600:   # phiên còn đang mở (sửa trong 10 phút) thì để lần sau
+    already_read = set() if '--all' in sys.argv or not os.path.exists(READ_LIST_FILE) else set(open(READ_LIST_FILE, encoding='utf-8').read().split())
+    new_count = 0
+    os.makedirs(os.path.dirname(record_signals.SIGNALS_FILE), exist_ok=True)
+    for f in sorted(glob.glob(os.path.join(SESSIONS_DIRECTORY, '**/*.jsonl'), recursive=True)):
+        name = os.path.basename(f)
+        if name in already_read or time.time() - os.path.getmtime(f) < 600:   # phiên còn đang mở (sửa trong 10 phút) thì để lần sau
             continue
-        luot, sua, loi, skill, cwd = doc_codex(f)
-        da.add(ten)
-        if luot == 0:
+        turns, corrections, errors, skill, cwd = read_codex_session(f)
+        already_read.add(name)
+        if turns == 0:
             continue
-        with open(gth.RA, 'a', encoding='utf-8') as x:
-            x.write(json.dumps({'luc': time.strftime('%Y-%m-%d %H:%M', time.localtime(os.path.getmtime(f))), 'ai': 'codex',
-                                'phien': ten[:-6], 'tieu_de': '', 'cwd': cwd, 'luot_david': luot, 'skill': skill,
-                                'loi_cong_cu': loi, 'loi_theo_cong_cu': {}, 'david_sua': sua[-15:]}, ensure_ascii=False) + '\n')
-        moi += 1
-    open(DA, 'w', encoding='utf-8').write('\n'.join(sorted(da)) + '\n')
-    print(f'tín hiệu từ AI khác: {moi} phiên Codex mới → {gth.RA}')
+        with open(record_signals.SIGNALS_FILE, 'a', encoding='utf-8') as output:
+            output.write(json.dumps({'time': time.strftime('%Y-%m-%d %H:%M', time.localtime(os.path.getmtime(f))), 'ai': 'codex',
+                                'session': name[:-6], 'title': '', 'cwd': cwd, 'david_turns': turns, 'skill': skill,
+                                'tool_errors': errors, 'tool_errors_by_name': {}, 'david_corrections': corrections[-15:]}, ensure_ascii=False) + '\n')
+        new_count += 1
+    open(READ_LIST_FILE, 'w', encoding='utf-8').write('\n'.join(sorted(already_read)) + '\n')
+    print(f'tín hiệu từ AI khác: {new_count} phiên Codex mới → {record_signals.SIGNALS_FILE}')
 
 
 if __name__ == '__main__':

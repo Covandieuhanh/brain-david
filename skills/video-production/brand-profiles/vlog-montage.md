@@ -10,9 +10,9 @@ Báo cáo: `edit-video-by-style/references/learn-from-20-vietnamese-vlogs.md`.
 
 | Khoá | Ý nghĩa |
 |---|---|
-| `mo_dau.canh_cam_phach` | mỗi cảnh câm đoạn ghép mở đầu dài mấy phách nhạc (2 phách ≈ 1,06 s) |
-| `mo_dau.max_canh_mat_can` | tối đa cảnh selfie cận trong đoạn ghép |
-| `nhip_cat_s.soi / lang` | nhịp cắt mục tiêu đoạn sôi động / lắng |
-| `the_vong` | `chi_thu_thach` = thẻ vòng chỉ cho vlog thử thách |
-| `tach_phan_khi_dai_hon_s` | chuyến dài hơn → đề xuất tách P1/P2 |
-| `nhac_duoi_giong_LU` | nhạc thấp hơn giọng bao nhiêu LU khi có lời |
+| `opening.thrilling_scenes` | mỗi cảnh câm đoạn ghép mở đầu dài mấy phách nhạc (2 phách ≈ 1,06 s) |
+| `opening.max_close_up_scenes` | tối đa cảnh selfie cận trong đoạn ghép |
+| `cut_rhythm_seconds.lively / calm` | nhịp cắt mục tiêu đoạn sôi động / lắng |
+| `round_card` | `challenge_only` = thẻ vòng chỉ cho vlog thử thách |
+| `split_parts_when_longer_than_seconds` | chuyến dài hơn → đề xuất tách P1/P2 |
+| `music_ducking_LU` | nhạc thấp hơn giọng bao nhiêu LU khi có lời |

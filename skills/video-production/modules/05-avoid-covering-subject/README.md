@@ -7,7 +7,7 @@ description: "Khối 05 tránh che chủ thể: lớp phủ không chạm mặt 
 **Dùng trong:** làm video, ghép vlog, highlight người nói
 **Đầu vào:** checks/faces/*.json + scenes.js / cut-list.js
 **Đầu ra:** position.js (1 video) · protection.js (ghép) + checks/faces/{placement,guard}.md
-**Tham số hồ sơ:** chung: `hai_trang_thai` (false nghĩa là bố cục tự cân). Không có mức trần số giây, không có tỷ lệ mặt bắt buộc
+**Tham số hồ sơ:** chung: `two_states` (false nghĩa là bố cục tự cân). Không có mức trần số giây, không có tỷ lệ mặt bắt buộc
 **Sửa khối này thì chạy lại:** 17 (render lại các cảnh đã đổi vị trí)
 
 **File thật (mã nguồn, một bản duy nhất):**
@@ -21,8 +21,8 @@ description: "Khối 05 tránh che chủ thể: lớp phủ không chạm mặt 
 - Kiểm vùng từng mặt đi qua và đường chuyển động của lớp phủ, kể cả lúc vào và ra. Xem dải khung sát điểm chuyển từ chính MP4 cuối. Khi không có khoảng trống ổn định, tách chữ khỏi ô hình hoặc giữ hình gốc và phụ đề. Khi thu khung giữ toàn cảnh, giữ hình sắc nét và chỉ hiện thẻ sau khi hình đã nhường chỗ.
 - Lớp phủ (loại không toàn màn hình) **không chạm mặt + đầu + vai + ngực** của người nói; chỉ chạm tay, bụng hoặc nền thì được.
 - Không có vị trí hay cỡ nào tránh được thì **không chuyển sang toàn màn hình, không làm mờ người**: người dựng xem ảnh chụp ở đầu, giữa và cuối
-  cảnh, tìm khoảng trống thật (trần nhà, cửa kính, tường, khoảng trên đầu) rồi viết cảnh tự vẽ `ve` có vị trí `o` (mẫu:
-  `stitch-line.jsx` trong `assets/remotion-template/src/custom/`); rút gọn chữ cho vừa chỗ. Chỉ dùng toàn màn hình khi đoạn đó không có người trên hình (`khong_nguoi: true`).
+  cảnh, tìm khoảng trống thật (trần nhà, cửa kính, tường, khoảng trên đầu) rồi viết cảnh tự vẽ `drawing` có vị trí `o` (mẫu:
+  `stitch-line.jsx` trong `assets/remotion-template/src/custom/`); rút gọn chữ cho vừa chỗ. Chỉ dùng toàn màn hình khi đoạn đó không có người trên hình (`noPerson: true`).
   **Lưu ý mã nguồn hiện tại (24/11/2026):** `face-position.py` (1 video) và `protect-overlay.py` (ghép) vẫn TỰ chuyển lớp phủ che mặt sang toàn màn
   hình theo quyết định cũ ngày 04/11; mã nguồn chưa đổi, chờ David quyết định trên Mac chính. Trong lúc chờ, người dựng đọc `placement.md` / `guard.md`, lớp nào báo
   "→ toàn màn hình" thì người dựng đặt lại vào khoảng trống thật như trên rồi chạy lại, không để công cụ tự chuyển. Các khối 06, 07 và bảng khối
@@ -36,7 +36,7 @@ description: "Khối 05 tránh che chủ thể: lớp phủ không chạm mặt 
 - Lệnh: với 1 video chạy `zsh edit-video-by-style/scripts/face-position.sh "$P"` sau mỗi lần sửa scenes.js; với ghép chạy `python3 -I edit-video-by-style/scripts/lift-frame.py "$P"`
   rồi `python3 -I edit-video-by-style/scripts/protect-overlay.py "$P"` sau mỗi lần sửa cut-list.js. Đọc bảng `checks/faces/placement.md` / `guard.md`.
 - Bố cục do khối 07 chọn; khối này đảm nhận thẻ tiêu đề mở đầu (highlight) và các lớp được chỉ định thủ công bằng `place`.
-- Cảnh `nhan` và `bocuc` không đi qua face-position.py: `emphasis-position.py` (được gọi trong face-position.sh) ghi **mọi người** trong khung + **người đang nói** vào `motion/src/faces.js`; `src/library/person-space.js` tìm khoảng trống quanh mọi người, emphasis.jsx / layout.jsx đặt đồ hoạ sát người đang nói, co cỡ theo chỗ trống, không đè lên ai. Khung dọc hẹp thì đặt dưới cằm; khung ngang không đặt dưới cằm.
+- Cảnh `emphasis` và `layout` không đi qua face-position.py: `emphasis-position.py` (được gọi trong face-position.sh) ghi **mọi người** trong khung + **người đang nói** vào `motion/src/faces.js`; `src/library/person-space.js` tìm khoảng trống quanh mọi người, emphasis.jsx / layout.jsx đặt đồ hoạ sát người đang nói, co cỡ theo chỗ trống, không đè lên ai. Khung dọc hẹp thì đặt dưới cằm; khung ngang không đặt dưới cằm.
 
 ## Làm mờ vùng riêng tư trên màn hình được quay
 Video quay màn hình máy tính hay điện thoại: trước khi dựng, mở vài khung **cỡ lớn** và tìm thứ người ngoài không được đọc: đường link thư mục

@@ -4,21 +4,21 @@ chưa đạt (quy trình phiếu việc, mã A10). Chỉ đọc, không chặn. 
 import json, os, subprocess, sys
 from pathlib import Path
 
-PV = Path(__file__).resolve().parent / 'work-ticket.py'
+WORK_TICKET_SCRIPT = Path(__file__).resolve().parent / 'work-ticket.py'
 try:
-    vao = json.load(sys.stdin)
+    hook_input = json.load(sys.stdin)
 except Exception:
-    vao = {}
-if str(vao.get('cwd', '')).startswith(os.path.expanduser('~/Documents/2-personal/notebook-bot')) or os.environ.get('TELEGRAM_STATE_DIR'):
+    hook_input = {}
+if str(hook_input.get('cwd', '')).startswith(os.path.expanduser('~/Documents/2-personal/notebook-bot')) or os.environ.get('TELEGRAM_STATE_DIR'):
     sys.exit(0)   # phiên bot Sổ nhớ: luật riêng, tiết kiệm token
-mo = subprocess.run([sys.executable, '-I', str(PV), 'open-list'], capture_output=True, text=True).stdout.strip().splitlines()[:5]
-chu = (f'LUẬT PHIẾU VIỆC (bắt buộc với mọi AI dùng bộ não của David): việc nào cần tạo ra đầu ra thì AI mở phiếu việc trước khi làm bằng lệnh '
-       f'`python3 -I {PV} open <mã quy trình> <thư mục dự án>`. Mã quy trình tra trong cây quy trình `process-tree.md`; '
+open_tickets = subprocess.run([sys.executable, '-I', str(WORK_TICKET_SCRIPT), 'open-list'], capture_output=True, text=True).stdout.strip().splitlines()[:5]
+context_text = (f'LUẬT PHIẾU VIỆC (bắt buộc với mọi AI dùng bộ não của David): việc nào cần tạo ra đầu ra thì AI mở phiếu việc trước khi làm bằng lệnh '
+       f'`python3 -I {WORK_TICKET_SCRIPT} open <mã quy trình> <thư mục dự án>`. Mã quy trình tra trong cây quy trình `process-tree.md`; '
        f'việc chưa có quy trình riêng thì dùng mã ROOT của quy trình gốc. Lệnh tạo dự án video tự mở phiếu việc. '
        f'AI làm theo lệnh `next`, đọc trọn tệp mà lệnh đó chỉ, đánh dấu từng bước bằng lệnh `done`; '
        f'AI không báo hoàn thành khi lệnh `check` chưa đạt; video chỉ được giao bằng lệnh `ready-to-post.sh send`. '
        f'Câu hỏi nhanh, tra cứu và trao đổi thì không cần phiếu việc. '
        f'Yêu cầu nào của David khác quy trình hiện hành thì AI hỏi xác nhận hai lần trước khi đổi quy trình.')
-if mo:
-    chu += ' Phiếu đang mở chưa xong:\n' + '\n'.join(mo)
-print(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': chu}}, ensure_ascii=False))
+if open_tickets:
+    context_text += ' Phiếu đang mở chưa xong:\n' + '\n'.join(open_tickets)
+print(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': context_text}}, ensure_ascii=False))

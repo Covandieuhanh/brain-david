@@ -6,67 +6,67 @@ Mã thoát 1 khi lệch chiều, thiếu tiếng, không giải mã được khu
 """
 import glob, json, os, re, subprocess, sys
 
-P = os.path.expanduser(sys.argv[1]) if len(sys.argv) > 1 else sys.exit('cách dùng: check-source.py <dự án>')
+project_dir = os.path.expanduser(sys.argv[1]) if len(sys.argv) > 1 else sys.exit('cách dùng: check-source.py <dự án>')
 ENV = {**os.environ, 'PATH': '/opt/homebrew/bin:' + os.environ.get('PATH', '')}
 
 
-def probe(f):
-    r = subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', f],
+def probe(path):
+    result = subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', path],
                        capture_output=True, text=True, env=ENV)
-    if r.returncode:
-        sys.exit(f'⛔ ffprobe không đọc được {f}: {r.stderr.strip()[:200]}')
-    return json.loads(r.stdout)
+    if result.returncode:
+        sys.exit(f'⛔ ffprobe không đọc được {path}: {result.stderr.strip()[:200]}')
+    return json.loads(result.stdout)
 
 
-def hien_thi(d):
-    v = next((s for s in d['streams'] if s.get('codec_type') == 'video'), None) or sys.exit('⛔ không có luồng hình')
-    w, h, rot = int(v['width']), int(v['height']), 0
-    for sd in v.get('side_data_list', []) or []:
-        if 'rotation' in sd:
-            rot = int(float(sd['rotation']))
-    rot = int(v.get('tags', {}).get('rotate', rot) or rot)
-    if abs(rot) % 180 == 90:
-        w, h = h, w
-    co_tieng = any(s.get('codec_type') == 'audio' for s in d['streams'])
-    return w, h, rot, co_tieng, float(d['format'].get('duration', 0))
+def display_info(probe_data):
+    video_stream = next((stream for stream in probe_data['streams'] if stream.get('codec_type') == 'video'), None) or sys.exit('⛔ không có luồng hình')
+    width, height, rotation = int(video_stream['width']), int(video_stream['height']), 0
+    for side_data in video_stream.get('side_data_list', []) or []:
+        if 'rotation' in side_data:
+            rotation = int(float(side_data['rotation']))
+    rotation = int(video_stream.get('tags', {}).get('rotate', rotation) or rotation)
+    if abs(rotation) % 180 == 90:
+        width, height = height, width
+    has_audio = any(stream.get('codec_type') == 'audio' for stream in probe_data['streams'])
+    return width, height, rotation, has_audio, float(probe_data['format'].get('duration', 0))
 
 
-loi, so = [], {}
-tho = sorted(glob.glob(os.path.join(P, 'media/source-video-raw.*')) + glob.glob(os.path.join(P, 'media/source-video.*')))
-goc = next((f for f in tho if 'source-video-raw.' in f), None) or next((f for f in tho if not f.endswith('.mp4')), None) \
-    or next(iter(tho), None)
-if not goc:
+errors, measurements = [], {}
+candidates = sorted(glob.glob(os.path.join(project_dir, 'media/source-video-raw.*')) + glob.glob(os.path.join(project_dir, 'media/source-video.*')))
+original_path = next((path for path in candidates if 'source-video-raw.' in path), None) or next((path for path in candidates if not path.endswith('.mp4')), None) \
+    or next(iter(candidates), None)
+if not original_path:
     sys.exit('⛔ không thấy media/source-video-raw.* hay source-video.* (chạy create-project.sh)')
-w, h, rot, tieng, dur = hien_thi(probe(goc))
-so['nguon'] = {'file': os.path.basename(goc), 'hien_thi': [w, h], 'xoay': rot, 'tieng': tieng, 'giay': round(dur, 2)}
-if not tieng:
-    loi.append('video gốc không có tiếng')
-r = subprocess.run(['ffmpeg', '-v', 'error', '-i', goc, '-frames:v', '1', '-f', 'null', '-'], capture_output=True, text=True, env=ENV)
-if r.returncode:
-    loi.append('không giải mã được khung đầu: ' + r.stderr.strip()[:160])
+width, height, rotation, has_audio, duration = display_info(probe(original_path))
+measurements['source'] = {'file': os.path.basename(original_path), 'display_size': [width, height], 'rotation': rotation, 'has_audio': has_audio, 'seconds': round(duration, 2)}
+if not has_audio:
+    errors.append('video gốc không có tiếng')
+result = subprocess.run(['ffmpeg', '-v', 'error', '-i', original_path, '-frames:v', '1', '-f', 'null', '-'], capture_output=True, text=True, env=ENV)
+if result.returncode:
+    errors.append('không giải mã được khung đầu: ' + result.stderr.strip()[:160])
 
-da = os.path.join(P, 'motion/src/projects.js')
-if os.path.exists(da):
-    t = open(da, encoding='utf-8').read()
-    m = re.search(r'width:\s*(\d+),\s*height:\s*(\d+)', t)
-    if m:
-        dw, dh = int(m.group(1)), int(m.group(2))
-        so['du_an'] = [dw, dh]
-        doi_khung = 'layout' in t or os.path.exists(os.path.join(P, 'checks/reframe/plan.json'))
-        if (dw > dh) != (w > h) and not doi_khung:
-            loi.append(f'projects.js {dw}×{dh} khác chiều hiển thị của nguồn {w}×{h} (xoay {rot}°) mà không có kế hoạch đổi khung')
-chuan = os.path.join(P, 'media/source-video.mp4')
-if os.path.exists(chuan) and chuan != goc:
-    cw, ch, crot, _, _ = hien_thi(probe(chuan))
-    so['ban_chuan'] = [cw, ch, crot]
-    if (cw > ch) != (w > h) and not os.path.exists(os.path.join(P, 'checks/reframe/plan.json')):
-        loi.append(f'bản chuẩn hoá {cw}×{ch} khác chiều nguồn {w}×{h}')
-    if crot:
-        loi.append(f'bản chuẩn hoá vẫn còn cờ xoay {crot}° (phải xoay hẳn vào điểm ảnh một lần)')
+projects_path = os.path.join(project_dir, 'motion/src/projects.js')
+if os.path.exists(projects_path):
+    projects_text = open(projects_path, encoding='utf-8').read()
+    match = re.search(r'width:\s*(\d+),\s*height:\s*(\d+)', projects_text)
+    if match:
+        project_width, project_height = int(match.group(1)), int(match.group(2))
+        measurements['project_size'] = [project_width, project_height]
+        has_reframe = 'layout' in projects_text or os.path.exists(os.path.join(project_dir, 'checks/reframe/plan.json'))
+        if (project_width > project_height) != (width > height) and not has_reframe:
+            errors.append(f'projects.js {project_width}×{project_height} khác chiều hiển thị của nguồn {width}×{height} (xoay {rotation}°) mà không có kế hoạch đổi khung')
+normalized_path = os.path.join(project_dir, 'media/source-video.mp4')
+if os.path.exists(normalized_path) and normalized_path != original_path:
+    normalized_width, normalized_height, normalized_rotation, _, _ = display_info(probe(normalized_path))
+    measurements['normalized'] = [normalized_width, normalized_height, normalized_rotation]
+    if (normalized_width > normalized_height) != (width > height) and not os.path.exists(os.path.join(project_dir, 'checks/reframe/plan.json')):
+        errors.append(f'bản chuẩn hoá {normalized_width}×{normalized_height} khác chiều nguồn {width}×{height}')
+    if normalized_rotation:
+        errors.append(f'bản chuẩn hoá vẫn còn cờ xoay {normalized_rotation}° (phải xoay hẳn vào điểm ảnh một lần)')
 
-os.makedirs(os.path.join(P, 'checks'), exist_ok=True)
-json.dump({**so, 'loi': loi}, open(os.path.join(P, 'checks/source-media.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print(f"nguồn {so['nguon']['file']}: hiển thị {w}×{h}, xoay {rot}°, {dur:.1f} s, tiếng {'có' if tieng else 'không'}")
-if loi:
-    print('⛔ ' + '\n⛔ '.join(loi)); sys.exit(1)
+os.makedirs(os.path.join(project_dir, 'checks'), exist_ok=True)
+json.dump({**measurements, 'errors': errors}, open(os.path.join(project_dir, 'checks/source-media.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(f"nguồn {measurements['source']['file']}: hiển thị {width}×{height}, xoay {rotation}°, {duration:.1f} s, tiếng {'có' if has_audio else 'không'}")
+if errors:
+    print('⛔ ' + '\n⛔ '.join(errors)); sys.exit(1)
 print('✓ nguồn đạt')

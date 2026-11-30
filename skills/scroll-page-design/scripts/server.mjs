@@ -35,11 +35,11 @@ const TYPES = {
   ".js": "text/javascript; charset=utf-8", ".json": "application/json",
   ".mp4": "video/mp4", ".webm": "video/webm",
   ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg",
-  ".svg": "image/svg+xml", ".woff2": "fonts/woff2",
+  ".svg": "image/svg+xml", ".woff2": "font/woff2",
 };
 
 http.createServer((req, res) => {
-  // A malformed escape (e.g. /%E0%quy trình nâng cấp bộ não (mã A4)%A) makes decodeURIComponent throw, which
+  // A malformed escape (for example a percent sign followed by an incomplete byte) makes decodeURIComponent throw, which
   // would otherwise take the whole server down.
   let url;
   try { url = decodeURIComponent(req.url.split("?")[0]); }

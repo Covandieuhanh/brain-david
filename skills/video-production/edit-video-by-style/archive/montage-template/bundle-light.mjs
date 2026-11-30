@@ -6,27 +6,27 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-export async function bundleNhe(entry) {
-  const pub = path.resolve('public');
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'public-nhe-'));
-  const big = [];
-  const walk = (rel = '') => {
-    for (const e of fs.readdirSync(path.join(pub, rel), {withFileTypes: true})) {
-      const r = path.join(rel, e.name);
-      if (e.isDirectory()) { fs.mkdirSync(path.join(tmp, r), {recursive: true}); walk(r); }
-      else if (fs.statSync(path.join(pub, r)).size > 50e6) big.push(r);
-      else fs.copyFileSync(path.join(pub, r), path.join(tmp, r));
+export async function bundleLight(entry) {
+  const publicDirectory = path.resolve('public');
+  const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'public-light-'));
+  const largeFiles = [];
+  const walk = (relativeDirectory = '') => {
+    for (const directoryEntry of fs.readdirSync(path.join(publicDirectory, relativeDirectory), {withFileTypes: true})) {
+      const relativePath = path.join(relativeDirectory, directoryEntry.name);
+      if (directoryEntry.isDirectory()) { fs.mkdirSync(path.join(temporaryDirectory, relativePath), {recursive: true}); walk(relativePath); }
+      else if (fs.statSync(path.join(publicDirectory, relativePath)).size > 50e6) largeFiles.push(relativePath);
+      else fs.copyFileSync(path.join(publicDirectory, relativePath), path.join(temporaryDirectory, relativePath));
     }
   };
   walk();
-  const serveUrl = await bundle({entryPoint: path.resolve(entry), publicDir: tmp});
-  for (const r of big) {
-    const dst = path.join(serveUrl, 'public', r);
-    fs.mkdirSync(path.dirname(dst), {recursive: true});
-    fs.rmSync(dst, {force: true});
-    try { fs.linkSync(path.join(pub, r), dst); }
-    catch { fs.copyFileSync(path.join(pub, r), dst, fs.constants.COPYFILE_FICLONE); }   // khác ổ: bản sao APFS (không tốn chỗ nếu cùng ổ APFS)
+  const serveUrl = await bundle({entryPoint: path.resolve(entry), publicDir: temporaryDirectory});
+  for (const relativePath of largeFiles) {
+    const destination = path.join(serveUrl, 'public', relativePath);
+    fs.mkdirSync(path.dirname(destination), {recursive: true});
+    fs.rmSync(destination, {force: true});
+    try { fs.linkSync(path.join(publicDirectory, relativePath), destination); }
+    catch { fs.copyFileSync(path.join(publicDirectory, relativePath), destination, fs.constants.COPYFILE_FICLONE); }   // khác ổ: bản sao APFS (không tốn chỗ nếu cùng ổ APFS)
   }
-  fs.rmSync(tmp, {recursive: true, force: true});
+  fs.rmSync(temporaryDirectory, {recursive: true, force: true});
   return serveUrl;
 }

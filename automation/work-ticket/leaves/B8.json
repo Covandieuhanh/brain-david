@@ -1,110 +1,110 @@
 {
- "la": "B8",
- "ten": "Cắt đoạn nổi bật thành clip ngắn",
- "quy_trinh": "skills/video-production/cut-highlights/SKILL.md",
+ "code": "B8",
+ "name": "Cắt đoạn nổi bật thành clip ngắn",
+ "process": "skills/video-production/cut-highlights/SKILL.md",
  "skill": "skills/video-production/cut-highlights",
- "nhac": "Clip cùng khung với video gốc; mọi chữ là nguyên văn lời người nói. Mỗi clip dựng trong dự án riêng bằng khuôn dựng duy nhất (create-video.sh, phiếu quy trình dựng video tự quay (mã B6); nguồn podcast thì phiếu quy trình dựng podcast thành video đồ hoạ (mã B7)) và phải đạt trước khi giao.",
- "dau_ra": [],
- "buoc": [
+ "reminder": "Clip cùng khung với video gốc; mọi chữ là nguyên văn lời người nói. Mỗi clip dựng trong dự án riêng bằng khuôn dựng duy nhất (create-video.sh, phiếu quy trình dựng video tự quay (mã B6); nguồn podcast thì phiếu quy trình dựng podcast thành video đồ hoạ (mã B7)) và phải đạt trước khi giao.",
+ "outputs": [],
+ "steps": [
   {
    "id": "receive-request",
-   "ten": "Nhận yêu cầu, đặt mục tiêu, tra sổ danh mục",
-   "doc": [
+   "name": "Nhận yêu cầu, đặt mục tiêu, tra sổ danh mục",
+   "read": [
     "{REPO}/process-tree.md",
     "{SKILL}/SKILL.md",
     "{REPO}/skills/video-production/modules/13-select-highlights/README.md",
     "{REPO}/skills/video-production/shared-rules.md"
    ],
-   "ghi": "mục tiêu một dòng · nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · yêu cầu riêng của David"
+   "note": "mục tiêu một dòng · nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · yêu cầu riêng của David"
   },
   {
    "id": "assign-roles",
-   "ten": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
-   "doc": [
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
     "{REPO}/automation/ai-team/README.md"
    ],
-   "ghi": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{GHI}\""
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
    ],
-   "kiem_lai": true,
-   "ap_dung_tu": 1796027720,
-   "chan_buoc_moi": true
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
   },
   {
    "id": "create-project",
-   "ten": "Tạo dự án highlight, bản đồ cả video",
-   "lenh": "zsh {SKILL}/scripts/create-highlights.sh <video dài | dự án gốc> <tên-ngắn>",
-   "bang_chung": [
+   "name": "Tạo dự án highlight, bản đồ cả video",
+   "command": "zsh {SKILL}/scripts/create-highlights.sh <video dài | dự án gốc> <tên-ngắn>",
+   "evidence": [
     "type.txt",
     "checks/source/*.srt"
    ],
-   "can": [
+   "depends_on": [
     "receive-request"
    ]
   },
   {
    "id": "select-ideas",
-   "ten": "Tự chọn ý theo bốn câu (bối cảnh, ý trọn, mang về, chừa lại), chọn câu, lời kêu gọi",
-   "bang_chung": [
+   "name": "Tự chọn ý theo bốn câu (bối cảnh, ý trọn, mang về, chừa lại), chọn câu, lời kêu gọi",
+   "evidence": [
     "options.json"
    ],
-   "ghi": "mỗi clip: ý trọn gì, vì sao hiểu được khi xem riêng; ý loại vì sao"
+   "note": "mỗi clip: ý trọn gì, vì sao hiểu được khi xem riêng; ý loại vì sao"
   },
   {
    "id": "trial-cut-check",
-   "ten": "Cắt thử, kiểm lời từng clip",
-   "lenh": "python3 -I {SKILL}/scripts/cut-highlights.py {P}",
-   "bang_chung": [
+   "name": "Cắt thử, kiểm lời từng clip",
+   "command": "python3 -I {SKILL}/scripts/cut-highlights.py {PROJECT}",
+   "evidence": [
     "cuts/*.mp4"
    ],
-   "mat": "nghe từng clip cắt thử: câu đầu, câu cuối trọn, không mất ý"
+   "visual_review": "nghe từng clip cắt thử: câu đầu, câu cuối trọn, không mất ý"
   },
   {
    "id": "build-clips",
-   "ten": "Dựng từng clip trong dự án riêng bằng khuôn dựng duy nhất, mỗi phiếu clip đạt",
-   "ghi": "đường dẫn thư mục chứa các dự án clip (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/3-highlights)",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-children.py \"{GHI}\""
+   "name": "Dựng từng clip trong dự án riêng bằng khuôn dựng duy nhất, mỗi phiếu clip đạt",
+   "note": "đường dẫn thư mục chứa các dự án clip (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/3-highlights)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-children.py \"{NOTE}\""
    ],
-   "lenh": "zsh {REPO}/skills/video-production/edit-video-by-style/scripts/create-video.sh highlight-<tập>-<mã> {P}/cuts/<mã>.mp4 → làm theo phiếu của clip; sau bước chép lời chạy python3 -I {SKILL}/scripts/apply-highlights.py {P} <mã> <dự án clip> để có nhạc theo tông"
+   "command": "zsh {REPO}/skills/video-production/edit-video-by-style/scripts/create-video.sh highlight-<tập>-<mã> {PROJECT}/cuts/<mã>.mp4 → làm theo phiếu của clip; sau bước chép lời chạy python3 -I {SKILL}/scripts/apply-highlights.py {PROJECT} <mã> <dự án clip> để có nhạc theo tông"
   },
   {
    "id": "publishing",
-   "ten": "Phát hành clip: lịch đăng, khung bìa, mô tả, bình luận ghim dẫn về bản đầy đủ",
-   "doc": [
+   "name": "Phát hành clip: lịch đăng, khung bìa, mô tả, bình luận ghim dẫn về bản đầy đủ",
+   "read": [
     "{REPO}/skills/video-production/modules/15-publishing/README.md",
     "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md"
    ],
-   "bang_chung": [
+   "evidence": [
     "publishing/*.md"
    ],
-   "kiem": []
+   "checks": []
   },
   {
    "id": "deliver",
-   "ten": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
-   "sau_dat": true,
-   "lenh": "chép final-video.mp4 của từng clip vào <tập>/ready-to-post/highlight/ với tên clip-<id>.mp4 (mỗi clip một tên, không ghi đè) (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
-   "ghi": "đường dẫn đầy đủ của thư mục ready-to-post trong tập (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/ready-to-post)",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"{GHI}\""
+   "name": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
+   "after_pass": true,
+   "command": "chép final-video.mp4 của từng clip vào <tập>/ready-to-post/highlight/ với tên clip-<id>.mp4 (mỗi clip một tên, không ghi đè) (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
+   "note": "đường dẫn đầy đủ của thư mục ready-to-post trong tập (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/ready-to-post)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"{NOTE}\""
    ],
-   "ghi_min": 1
+   "note_minimum_length": 1
   },
   {
    "id": "write-back",
-   "ten": "Báo cáo giao, ghi sổ danh mục, sửa quy trình nếu gặp lỗi, đẩy GitHub",
-   "sau_dat": true,
-   "doc": [
+   "name": "Báo cáo giao, ghi sổ danh mục, sửa quy trình nếu gặp lỗi, đẩy GitHub",
+   "after_pass": true,
+   "read": [
     "{REPO}/skills/working-standards.md",
     "{REPO}/knowledge-base/business-model.md"
    ],
-   "ghi": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push · phiếu chấm theo ba hướng nghề \"Tài chính: Không có – … · Thị trường: Kết quả – … · Con người: Kết quả – …\", mỗi hướng chọn Kết quả, Vấn đề hoặc Không có kèm lý do (business-model.md mục 5b, cách chấm thứ hai)",
-   "kiem": [
-    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py --content \"{GHI}\""
+   "note": "đã ghi sổ danh mục · đã sửa quy trình chỗ nào (hoặc không cần) · đã chạy sync.sh --push · phiếu chấm theo ba hướng nghề \"Tài chính: Không có – … · Thị trường: Kết quả – … · Con người: Kết quả – …\", mỗi hướng chọn Kết quả, Vấn đề hoặc Không có kèm lý do (business-model.md mục 5b, cách chấm thứ hai)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py --content \"{NOTE}\""
    ],
-   "kiem_lai": true
+   "recheck": true
   }
  ]
 }

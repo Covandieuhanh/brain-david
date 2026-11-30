@@ -1,12 +1,13 @@
 import Foundation
-// Giải phóng bản cache trên Mac của file Drive đã lên mây (file vẫn còn trên Drive).
-var ok = 0, fail = 0
-for arg in CommandLine.arguments.dropFirst() {
-  let e = FileManager.default.enumerator(at: URL(fileURLWithPath: arg), includingPropertiesForKeys: [.isRegularFileKey, .ubiquitousItemIsUploadedKey])
-  while let u = e?.nextObject() as? URL {
-    let v = try? u.resourceValues(forKeys: [.isRegularFileKey, .ubiquitousItemIsUploadedKey])
-    guard v?.isRegularFile == true, v?.ubiquitousItemIsUploaded == true else { continue }
-    do { try FileManager.default.evictUbiquitousItem(at: u); ok += 1 } catch { fail += 1 }
+// Giải phóng bản lưu tạm trên Mac của tệp Drive đã lên mây (tệp vẫn còn trên Drive).
+// In ra một dòng "freed=<số tệp đã giải phóng> failed=<số tệp lỗi>".
+var freedCount = 0, failedCount = 0
+for argument in CommandLine.arguments.dropFirst() {
+  let enumerator = FileManager.default.enumerator(at: URL(fileURLWithPath: argument), includingPropertiesForKeys: [.isRegularFileKey, .ubiquitousItemIsUploadedKey])
+  while let fileURL = enumerator?.nextObject() as? URL {
+    let values = try? fileURL.resourceValues(forKeys: [.isRegularFileKey, .ubiquitousItemIsUploadedKey])
+    guard values?.isRegularFile == true, values?.ubiquitousItemIsUploaded == true else { continue }
+    do { try FileManager.default.evictUbiquitousItem(at: fileURL); freedCount += 1 } catch { failedCount += 1 }
   }
 }
-print("giai_phong=\(ok) loi=\(fail)")
+print("freed=\(freedCount) failed=\(failedCount)")

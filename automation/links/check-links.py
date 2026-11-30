@@ -24,10 +24,10 @@ Dùng:
 """
 import os, re, sys, glob
 
-NAO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+BRAIN = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 # Bộ não — file nạp mỗi phiên, hồ sơ David, trang GitHub, file bị chép thành lời nhắc: không thêm khối mô tả, mô tả ghi ở đây.
-MIEN_MO_TA = {
+DESCRIPTION_EXEMPTIONS = {
     "AGENTS.md": "Cửa vào cho mọi AI: thứ tự đọc, sáu luật không được phá, bảng chọn skill theo việc.",
     "CLAUDE.md": "Cấu hình Claude Code của repo: nạp AGENTS.md.",
     "GEMINI.md": "Lối vào cho Gemini và Antigravity: trỏ về AGENTS.md, luật phiếu việc.",
@@ -39,176 +39,176 @@ MIEN_MO_TA = {
     "automation/notebook-bot/bot-rules.md": "Luật bot Sổ nhớ Telegram (chép thành CLAUDE.md của bot): ghi gì, trả lời thế nào, tin nhắn tổng hợp.",
     "knowledge-base/memory/MEMORY.md": "Mục lục bộ nhớ Claude Code: mỗi ghi nhớ một dòng, nhóm quy tắc / bộ não / video / thiết bị.",
 }
-BO_QUA = ("/node_modules/", "/assets/")
+SKIPPED_PATHS = ("/node_modules/", "/assets/")
 # Dữ liệu thô chép lại từ nơi khác (kho gom theo ngày): không kiểm link bên trong.
-THO = ("data-store/days/",)
+RAW_DATA_PATHS = ("data-store/days/",)
 
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 WIKI = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
 
 
-def cau_hinh():
+def configuration():
     if "--root" in sys.argv:
-        goc = os.path.abspath(os.path.expanduser(sys.argv[sys.argv.index("--root") + 1]))
-        la_nao = goc == NAO
+        root = os.path.abspath(os.path.expanduser(sys.argv[sys.argv.index("--root") + 1]))
+        is_brain = root == BRAIN
     else:
-        goc, la_nao = NAO, True
-    if la_nao:
-        return goc, "knowledge-base/index-catalog.md", lambda f: f.startswith("maps/"), MIEN_MO_TA, {"AGENTS.md", "CLAUDE.md", "README.md"}
-    return goc, "index-catalog.md", lambda f: f == "maps.md", {}, {"CLAUDE.md", "maps.md"}
+        root, is_brain = BRAIN, True
+    if is_brain:
+        return root, "knowledge-base/index-catalog.md", lambda file: file.startswith("maps/"), DESCRIPTION_EXEMPTIONS, {"AGENTS.md", "CLAUDE.md", "README.md"}
+    return root, "index-catalog.md", lambda file: file == "maps.md", {}, {"CLAUDE.md", "maps.md"}
 
 
-def ds_file(goc):
+def list_files(root):
     out = []
-    for f in glob.glob(f"{goc}/**/*.md", recursive=True):
-        rel = os.path.relpath(f, goc)
-        if any(p.startswith(".") for p in rel.split(os.sep)) or any(b in f for b in BO_QUA) or os.path.islink(f):
+    for file in glob.glob(f"{root}/**/*.md", recursive=True):
+        relative = os.path.relpath(file, root)
+        if any(part.startswith(".") for part in relative.split(os.sep)) or any(skipped in file for skipped in SKIPPED_PATHS) or os.path.islink(file):
             continue
-        out.append(rel)
+        out.append(relative)
     return sorted(out)
 
 
-def mo_ta_dau_file(text):
+def front_matter_description(text):
     if text.startswith("---\n"):
         end = text.find("\n---", 4)
-        m = re.search(r"^description:\s*(.+)$", text[4:end], re.M)
-        if m:
-            return m.group(1).strip().strip('"').strip("'").replace('\\"', '"')
+        match = re.search(r"^description:\s*(.+)$", text[4:end], re.M)
+        if match:
+            return match.group(1).strip().strip('"').strip("'").replace('\\"', '"')
     return None
 
 
-def tieu_de(text):
-    for l in text.splitlines():
-        if l.startswith("# "):
-            return l[2:].strip()
+def first_heading(text):
+    for line in text.splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
     return ""
 
 
-def tang_cua(goc, f, _c={}):
+def layer_of(root, file, _cache={}):
     """Tầng của file theo knowledge-base/layers.json (trục tri thức mục 2); không có bảng thì None."""
     import fnmatch, json
-    if 'q' not in _c:
-        p = os.path.join(goc, "knowledge-base", "layers.json")
-        _c['q'] = json.load(open(p, encoding="utf-8"))["quy_tac"] if os.path.exists(p) else []
-    for mau, t in _c['q']:
-        if fnmatch.fnmatch(f, mau) or (mau.endswith("/**") and f.startswith(mau[:-2])) or (mau.startswith("**/") and fnmatch.fnmatch(os.path.basename(f), mau[3:])):
-            return t
+    if 'q' not in _cache:
+        layers_path = os.path.join(root, "knowledge-base", "layers.json")
+        _cache['q'] = json.load(open(layers_path, encoding="utf-8"))["rules"] if os.path.exists(layers_path) else []
+    for pattern, layer in _cache['q']:
+        if fnmatch.fnmatch(file, pattern) or (pattern.endswith("/**") and file.startswith(pattern[:-2])) or (pattern.startswith("**/") and fnmatch.fnmatch(os.path.basename(file), pattern[3:])):
+            return layer
     return None
 
 def main():
-    goc, chi_muc, la_ban_do, mien, goc_vao = cau_hinh()
-    goc_vao = goc_vao | {chi_muc}
-    chi_tiet = "--details" in sys.argv
+    root, index_file, is_map, exemptions, entry_files = configuration()
+    entry_files = entry_files | {index_file}
+    details = "--details" in sys.argv
     # ghi nhớ riêng máy (device-*, không lên GitHub): ngoài chỉ mục để chỉ mục ở mọi máy giống hệt nhau
-    la_rieng = lambda f: goc == NAO and os.path.basename(f).startswith("device-")
-    tat_ca = [f for f in ds_file(goc) if f != chi_muc]
-    files = [f for f in tat_ca if not la_rieng(f)]          # vào chỉ mục, đồ thị
-    rieng = [f for f in tat_ca if la_rieng(f)]              # ghi nhớ riêng máy: chỉ kiểm link gãy
-    fset = set(files)
+    is_device_note = lambda file: root == BRAIN and os.path.basename(file).startswith("device-")
+    all_files = [file for file in list_files(root) if file != index_file]
+    files = [file for file in all_files if not is_device_note(file)]          # vào chỉ mục, đồ thị
+    device_notes = [file for file in all_files if is_device_note(file)]              # ghi nhớ riêng máy: chỉ kiểm link gãy
+    file_set = set(files)
     stem = {}
-    for f in files:
-        stem.setdefault(os.path.splitext(os.path.basename(f))[0], []).append(f)
-    toi = {f: set() for f in files}
-    mo_ta_ban_do = {}
-    gay = []
-    text = {f: open(os.path.join(goc, f), encoding="utf-8", errors="ignore").read() for f in files}
+    for file in files:
+        stem.setdefault(os.path.splitext(os.path.basename(file))[0], []).append(file)
+    incoming = {file: set() for file in files}
+    map_descriptions = {}
+    broken = []
+    text = {file: open(os.path.join(root, file), encoding="utf-8", errors="ignore").read() for file in files}
 
-    def noi(nguon, dich, dong=None):
-        if dich in toi and dich != nguon:
-            toi[dich].add(nguon)
-            if dong and la_ban_do(nguon) and " — " in dong and dich not in mo_ta_ban_do:
-                mo_ta_ban_do[dich] = dong.split(" — ", 1)[1].strip()
+    def connect(source, target, line=None):
+        if target in incoming and target != source:
+            incoming[target].add(source)
+            if line and is_map(source) and " — " in line and target not in map_descriptions:
+                map_descriptions[target] = line.split(" — ", 1)[1].strip()
 
-    for f in rieng:
-        text[f] = open(os.path.join(goc, f), encoding="utf-8", errors="ignore").read()
-    for f in files + rieng:
-        if f.startswith(THO):
+    for file in device_notes:
+        text[file] = open(os.path.join(root, file), encoding="utf-8", errors="ignore").read()
+    for file in files + device_notes:
+        if file.startswith(RAW_DATA_PATHS):
             continue
-        chung = f not in rieng
-        for dong in CODE.sub("", text[f]).splitlines():
-            for m in LINK.finditer(dong):
-                t = m.group(1).split("#")[0].split("?")[0]
-                if not t or re.match(r"^[a-z]+:", t) or t.startswith(("~", "/", "<", "$")):
+        is_shared = file not in device_notes
+        for line in CODE.sub("", text[file]).splitlines():
+            for match in LINK.finditer(line):
+                link = match.group(1).split("#")[0].split("?")[0]
+                if not link or re.match(r"^[a-z]+:", link) or link.startswith(("~", "/", "<", "$")):
                     continue
-                dich = os.path.normpath(os.path.join(os.path.dirname(f), t))
-                duong = os.path.join(goc, dich)
-                if os.path.basename(dich).startswith("device-"):
+                target = os.path.normpath(os.path.join(os.path.dirname(file), link))
+                target_path = os.path.join(root, target)
+                if os.path.basename(target).startswith("device-"):
                     continue                                    # ghi nhớ riêng máy: máy khác không có là đúng, không tính
-                elif not os.path.exists(duong):
-                    gay.append((f, t))
-                elif not chung:
+                elif not os.path.exists(target_path):
+                    broken.append((file, link))
+                elif not is_shared:
                     continue                                    # link từ ghi nhớ riêng máy: chỉ cần không gãy
-                elif os.path.isdir(duong):
-                    con = [c for c in fset if os.path.dirname(c) == dich]
-                    for cand in ("README.md", "SKILL.md"):
-                        if os.path.join(dich, cand) in fset:
-                            con = [os.path.join(dich, cand)]
+                elif os.path.isdir(target_path):
+                    children = [child for child in file_set if os.path.dirname(child) == target]
+                    for candidate in ("README.md", "SKILL.md"):
+                        if os.path.join(target, candidate) in file_set:
+                            children = [os.path.join(target, candidate)]
                             break
-                    for c in con:
-                        noi(f, c, dong)
+                    for child in children:
+                        connect(file, child, line)
                 else:
-                    noi(f, dich, dong)
-            for m in WIKI.finditer(dong) if chung else ():
-                ten = m.group(1).strip()
-                ten = ten[:-3] if ten.endswith(".md") else ten
-                ung = stem.get(os.path.basename(ten))
-                if not ung:
-                    gay.append((f, f"[[{ten}]]"))
-                for d in ung or []:
-                    noi(f, d)
+                    connect(file, target, line)
+            for match in WIKI.finditer(line) if is_shared else ():
+                name = match.group(1).strip()
+                name = name[:-3] if name.endswith(".md") else name
+                matches = stem.get(os.path.basename(name))
+                if not matches:
+                    broken.append((file, f"[[{name}]]"))
+                for description in matches or []:
+                    connect(file, description)
 
-    desc = {}
-    for f in files:
-        d = mo_ta_dau_file(text[f]) or mien.get(f) or mo_ta_ban_do.get(f)
-        desc[f] = (d, True) if d else (tieu_de(text[f]), False)
-    mo_coi = [f for f in files if not toi[f] and f not in goc_vao]
-    thieu = [f for f in files if not desc[f][1]]
+    descriptions = {}
+    for file in files:
+        description = front_matter_description(text[file]) or exemptions.get(file) or map_descriptions.get(file)
+        descriptions[file] = (description, True) if description else (first_heading(text[file]), False)
+    orphans = [file for file in files if not incoming[file] and file not in entry_files]
+    missing_description = [file for file in files if not descriptions[file][1]]
     # Ghi nhớ phải có dòng "Gốc:" liên kết với một khối của root-thinking.md (link-conventions.md; trục tri thức mục 4 câu 4).
-    thieu_goc = [f for f in files if f.startswith("knowledge-base/memory/") and "/archive/" not in f and os.path.basename(f) != "MEMORY.md"
-                 and not re.search(r"^Gốc:", text[f], re.M)]
+    missing_root = [file for file in files if file.startswith("knowledge-base/memory/") and "/archive/" not in file and os.path.basename(file) != "MEMORY.md"
+                 and not re.search(r"^Gốc:", text[file], re.M)]
 
-    nhom = {}
-    for f in files:
-        nhom.setdefault(f.split("/")[0] if "/" in f else "(gốc)", []).append(f)
-    ten_kho = "bộ não" if goc == NAO else os.path.basename(goc)
-    luat = "[link-conventions.md](link-conventions.md)" if goc == NAO else "`knowledge-base/link-conventions.md` trong bộ não"
-    dong = [
+    groups = {}
+    for file in files:
+        groups.setdefault(file.split("/")[0] if "/" in file else "(gốc)", []).append(file)
+    store_name = "bộ não" if root == BRAIN else os.path.basename(root)
+    rules_link = "[link-conventions.md](link-conventions.md)" if root == BRAIN else "`knowledge-base/link-conventions.md` trong bộ não"
+    index_lines = [
         "---",
-        f"description: Chỉ mục tự sinh của {ten_kho} — mỗi file .md một dòng (đường dẫn, tầng theo trục tri thức, mô tả, số file nối tới); Claude grep file này trước khi tìm toàn bộ.",
+        f"description: Chỉ mục tự sinh của {store_name} — mỗi file .md một dòng (đường dẫn, tầng theo trục tri thức, mô tả, số file nối tới); Claude grep file này trước khi tìm toàn bộ.",
         "---",
         "",
-        f"# Chỉ mục {ten_kho}",
+        f"# Chỉ mục {store_name}",
         "",
-        f"> Máy tự sinh (`automation/links/check-links.py`), **không sửa tay**. Cách dùng: `grep -i \"<từ khoá>\" {chi_muc}`. Luật: {luat}.",
+        f"> Máy tự sinh (`automation/links/check-links.py`), **không sửa tay**. Cách dùng: `grep -i \"<từ khoá>\" {index_file}`. Luật: {rules_link}.",
         "",
     ]
-    for g in sorted(nhom):
-        dong += [f"## {g}", ""]
-        for f in nhom[g]:
-            rel = os.path.relpath(f, os.path.dirname(chi_muc) or ".")
-            t = tang_cua(goc, f)
-            dong.append(f"- [{f}]({rel}) — " + (f"tầng {t} ({ {0: 'trục', 1: 'nguyên lý', 2: 'quy trình', 3: 'dữ liệu'}.get(int(t), '')}) · " if t is not None else "") + f"{desc[f][0]} · ←{len(toi[f])}")
-        dong.append("")
-    noi_dung = "\n".join(dong)
-    p = os.path.join(goc, chi_muc)
-    if not os.path.exists(p) or open(p, encoding="utf-8").read() != noi_dung:
-        open(p, "w", encoding="utf-8").write(noi_dung)
+    for group in sorted(groups):
+        index_lines += [f"## {group}", ""]
+        for file in groups[group]:
+            relative = os.path.relpath(file, os.path.dirname(index_file) or ".")
+            layer = layer_of(root, file)
+            index_lines.append(f"- [{file}]({relative}) — " + (f"tầng {layer} ({ {0: 'trục', 1: 'nguyên lý', 2: 'quy trình', 3: 'dữ liệu'}.get(int(layer), '')}) · " if layer is not None else "") + f"{descriptions[file][0]} · ←{len(incoming[file])}")
+        index_lines.append("")
+    content = "\n".join(index_lines)
+    index_path = os.path.join(root, index_file)
+    if not os.path.exists(index_path) or open(index_path, encoding="utf-8").read() != content:
+        open(index_path, "w", encoding="utf-8").write(content)
 
-    print(f"Liên kết {ten_kho}: {len(files) + 1} file · link gãy {len(gay)} · mồ côi {len(mo_coi)} · thiếu mô tả {len(thieu)}"
-          + (f" · ghi nhớ thiếu dòng Gốc {len(thieu_goc)}" if goc == NAO else ""))
-    for f, t in gay:
-        print(f"  ✗ gãy: {f} → {t}")
-    if chi_tiet:
-        for f in mo_coi:
-            print(f"  · mồ côi: {f}")
-        for f in thieu:
-            print(f"  · thiếu mô tả: {f}")
-        for f in thieu_goc:
-            print(f"  · thiếu Gốc: {f}")
-    elif mo_coi or thieu or thieu_goc:
+    print(f"Liên kết {store_name}: {len(files) + 1} file · link gãy {len(broken)} · mồ côi {len(orphans)} · thiếu mô tả {len(missing_description)}"
+          + (f" · ghi nhớ thiếu dòng Gốc {len(missing_root)}" if root == BRAIN else ""))
+    for file, link in broken:
+        print(f"  ✗ gãy: {file} → {link}")
+    if details:
+        for file in orphans:
+            print(f"  · mồ côi: {file}")
+        for file in missing_description:
+            print(f"  · thiếu mô tả: {file}")
+        for file in missing_root:
+            print(f"  · thiếu Gốc: {file}")
+    elif orphans or missing_description or missing_root:
         print("  (thêm --details để xem từng file mồ côi / thiếu mô tả)")
-    sys.exit(1 if gay or thieu_goc else 0)
+    sys.exit(1 if broken or missing_root else 0)
 
 
 if __name__ == "__main__":

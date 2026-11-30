@@ -2,14 +2,14 @@
 """PHIẾU VIỆC: buộc mọi AI (Claude, Codex, AI khác) đi đủ từng bước của một quy trình trong cây quy trình, theo đúng thứ tự,
 có bằng chứng, và chặn giao kết quả khi còn bước thiếu (quy trình phiếu việc, mã A10, process-tree.md).
 
-Cách dùng (P là thư mục dự án, hoặc thư mục bất kỳ cho việc không có dự án):
+Cách dùng (<P> là thư mục dự án, hoặc thư mục bất kỳ cho việc không có dự án):
   work-ticket.py open <mã quy trình> <P> [--fresh]        mở phiếu theo danh sách bước của quy trình (automation/work-ticket/leaves/<mã quy trình>.json);
                                            --fresh: bỏ phiếu cũ, làm lại từ đầu
   work-ticket.py next <P>                   in bước kế tiếp: làm gì, đọc file nào, lệnh nào, bằng chứng nào
   work-ticket.py done <P> <bước> [--seen "đã xem gì, thấy gì"] [--note "nội dung"]
                                            đánh dấu một bước đã làm: kiểm thứ tự, bằng chứng, lệnh kiểm; bước cần mắt xem
                                            phải có --seen, bước cần ghi phải có --note
-  work-ticket.py skip <P> <bước> --reason "…"  bỏ một bước được phép bỏ (quy trình ghi "bo_duoc"), phải có lý do
+  work-ticket.py skip <P> <bước> --reason "…"  bỏ một bước được phép bỏ (quy trình ghi "skippable_when"), phải có lý do
   work-ticket.py check <P>                   kiểm cả phiếu: bước thiếu, bằng chứng đổi sau khi đánh dấu (bước đó và các bước
                                            phụ thuộc hết hiệu lực), lệnh kiểm cuối; đạt thì ghi dấu vân tay đầu ra vào sổ đạt
   work-ticket.py status <P>             bảng trạng thái từng bước
@@ -17,76 +17,79 @@ Cách dùng (P là thư mục dự án, hoặc thư mục bất kỳ cho việc 
   work-ticket.py open-list                    phiếu mở trong 3 ngày qua chưa đạt (hook đầu lượt dùng để nhắc)
 
 Mã thoát: 0 đạt · 1 chưa đạt (in lý do và cách sửa) · 2 sai cách dùng.
-Máy chỉ bảo đảm ĐỦ BƯỚC và ĐỦ BẰNG CHỨNG. Phần đẹp, đúng ý vẫn cần mắt xem: bước "mat" ghi riêng điều đã xem.
+Máy chỉ bảo đảm ĐỦ BƯỚC và ĐỦ BẰNG CHỨNG. Phần đẹp, đúng ý vẫn cần mắt xem: bước "visual_review" ghi riêng điều đã xem.
 Chỉ dùng thư viện chuẩn của Python để chạy được trên mọi thiết bị.
 """
 import glob, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-LA_GOC = Path(__file__).resolve().parent / 'leaves'
-# Thư mục quy trình khác chỉ dùng cho bài kiểm (PHIEU_VIEC_THU=1); đầu ra kiểm bằng quy trình thử không được cổng giao nhận
-LA_DIR = Path(os.environ['PHIEU_VIEC_LA']) if os.environ.get('PHIEU_VIEC_THU') == '1' and os.environ.get('PHIEU_VIEC_LA') else LA_GOC
-SO = Path(os.environ.get('PHIEU_VIEC_SO', Path.home() / '.local/share/work-ticket'))
-TEN_PHIEU = 'checks/work-ticket.json'
-LON = 64 << 20          # file lớn hơn 64 MB: vân tay nhanh (cỡ + 8 MB đầu + 8 MB cuối) cho bằng chứng trung gian
+DEFAULT_LEAVES_DIRECTORY = Path(__file__).resolve().parent / 'leaves'
+# Thư mục quy trình khác chỉ dùng cho bài kiểm (WORK_TICKET_TEST=1); đầu ra kiểm bằng quy trình thử không được cổng giao nhận
+LEAVES_DIRECTORY = Path(os.environ['WORK_TICKET_LEAVES']) if os.environ.get('WORK_TICKET_TEST') == '1' and os.environ.get('WORK_TICKET_LEAVES') else DEFAULT_LEAVES_DIRECTORY
+STORE = Path(os.environ.get('WORK_TICKET_STORE', Path.home() / '.local/share/work-ticket'))
+TICKET_FILE = 'checks/work-ticket.json'
+LARGE_FILE_BYTES = 64 << 20          # file lớn hơn 64 MB: vân tay nhanh (cỡ + 8 MB đầu + 8 MB cuối) cho bằng chứng trung gian
 
 
-def thoat(msg, ma=1):
-    print(msg)
-    sys.exit(ma)
+def exit_with(message, code=1):
+    print(message)
+    sys.exit(code)
 
 
-def sha_day_du(f):
-    h = hashlib.sha256()
-    with open(f, 'rb') as x:
-        for khoi in iter(lambda: x.read(1 << 20), b''):
-            h.update(khoi)
-    return h.hexdigest()
+def full_sha256(file_path):
+    digest = hashlib.sha256()
+    with open(file_path, 'rb') as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
-def van_tay_file(f):
-    n = os.path.getsize(f)
-    if n <= LON:
-        return sha_day_du(f)
-    h = hashlib.sha256(str(n).encode())
-    with open(f, 'rb') as x:
-        h.update(x.read(8 << 20)); x.seek(-(8 << 20), 2); h.update(x.read())
-    return 'nhanh:' + h.hexdigest()
+def file_fingerprint(file_path):
+    size = os.path.getsize(file_path)
+    if size <= LARGE_FILE_BYTES:
+        return full_sha256(file_path)
+    digest = hashlib.sha256(str(size).encode())
+    with open(file_path, 'rb') as handle:
+        digest.update(handle.read(8 << 20)); handle.seek(-(8 << 20), 2); digest.update(handle.read())
+    return 'fast:' + digest.hexdigest()
 
 
-def doc_la(la):
-    f = LA_DIR / f'{la}.json'
-    if not f.exists():
-        co = ', '.join(sorted(p.stem for p in LA_DIR.glob('*.json')))
-        thoat(f'⛔ quy trình "{la}" chưa có danh sách bước. Quy trình có sẵn: {co}. Việc chưa có danh sách bước riêng thì mở phiếu quy trình gốc (mã ROOT).', 2)
-    d = json.loads(f.read_text(encoding='utf-8'))
-    ids = [b['id'] for b in d['buoc']]
+def read_leaf(leaf):
+    file_path = LEAVES_DIRECTORY / f'{leaf}.json'
+    if not file_path.exists():
+        available = ', '.join(sorted(leaf_file.stem for leaf_file in LEAVES_DIRECTORY.glob('*.json')))
+        exit_with(f'⛔ quy trình "{leaf}" chưa có danh sách bước. Quy trình có sẵn: {available}. Việc chưa có danh sách bước riêng thì mở phiếu quy trình gốc (mã ROOT).', 2)
+    data = json.loads(file_path.read_text(encoding='utf-8'))
+    ids = [step['id'] for step in data['steps']]
     if len(ids) != len(set(ids)):
-        thoat(f'⛔ {f.name}: trùng mã bước', 2)
-    return d
+        exit_with(f'⛔ {file_path.name}: trùng mã bước', 2)
+    return data
 
 
-def thay(s, P, la, ghi=''):
-    skill = REPO / la.get('skill', '.')
-    return (s.replace('{P}', str(P)).replace('{SKILL}', str(skill)).replace('{REPO}', str(REPO))
-            .replace('{GHI}', (ghi or '').strip().replace('"', '').replace('\\', '\\\\').replace('$', '\\$').replace('`', '\\`')))
+def substitute(text, project, leaf, note=''):
+    skill = REPO / leaf.get('skill', '.')
+    return (text.replace('{PROJECT}', str(project)).replace('{SKILL}', str(skill)).replace('{REPO}', str(REPO))
+            .replace('{NOTE}', (note or '').strip().replace('"', '').replace('\\', '\\\\').replace('$', '\\$').replace('`', '\\`')))
 
 
-def doc_phieu(P):
-    f = P / TEN_PHIEU
-    if not f.exists():
-        thoat(f'⛔ {P} chưa có phiếu việc. Mở phiếu trước khi làm: python3 -I {REPO}/automation/work-ticket/work-ticket.py open <mã quy trình> "{P}"')
-    return json.loads(f.read_text(encoding='utf-8'))
+def read_ticket(project):
+    file_path = project / TICKET_FILE
+    if not file_path.exists():
+        exit_with(f'⛔ {project} chưa có phiếu việc. Mở phiếu trước khi làm: python3 -I {REPO}/automation/work-ticket/work-ticket.py open <mã quy trình> "{project}"')
+    ticket = json.loads(file_path.read_text(encoding='utf-8'))
+    if 'leaf' not in ticket:   # phiếu tạo trước đợt đổi tên khoá ngày 01/12/2026
+        exit_with(f'⛔ Phiếu ở {project} còn tên khoá cũ (trước đợt đổi tên). Chuyển phiếu sang tên mới: python3 -I {REPO}/automation/rename/migrate-tickets.py "{project}"')
+    return ticket
 
 
-def ghi_phieu(P, ph):
-    f = P / TEN_PHIEU
-    f.parent.mkdir(parents=True, exist_ok=True)
-    tam = f.with_suffix('.tam')
-    tam.write_text(json.dumps(ph, ensure_ascii=False, indent=1), encoding='utf-8')
-    tam.replace(f)
-    (P / 'checks/work-ticket.md').write_text(bang(P, ph, doc_la(ph['la'])), encoding='utf-8')
+def write_ticket(project, ticket):
+    file_path = project / TICKET_FILE
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = file_path.with_suffix('.temporary')
+    temporary.write_text(json.dumps(ticket, ensure_ascii=False, indent=1), encoding='utf-8')
+    temporary.replace(file_path)
+    (project / 'checks/work-ticket.md').write_text(table(project, ticket, read_leaf(ticket['leaf'])), encoding='utf-8')
 
 
 def commit():
@@ -97,377 +100,381 @@ def commit():
         return 'chưa xác định'
 
 
-def bang_chung(b, P, la):
+def collect_evidence(step, project, leaf):
     """Trả (dict file → vân tay, danh sách mẫu không khớp file nào)."""
-    vt, thieu = {}, []
-    for mau in b.get('bang_chung', []):
-        hop = sorted(f for f in glob.glob(str(P / thay(mau, P, la)), recursive=True) if os.path.isfile(f) and os.path.getsize(f) > 0)
-        if not hop:
-            thieu.append(mau)
-        for f in hop:
-            vt[os.path.relpath(f, P)] = van_tay_file(f)
-    return vt, thieu
+    fingerprints, missing = {}, []
+    for pattern in step.get('evidence', []):
+        matches = sorted(file_path for file_path in glob.glob(str(project / substitute(pattern, project, leaf)), recursive=True) if os.path.isfile(file_path) and os.path.getsize(file_path) > 0)
+        if not matches:
+            missing.append(pattern)
+        for file_path in matches:
+            fingerprints[os.path.relpath(file_path, project)] = file_fingerprint(file_path)
+    return fingerprints, missing
 
 
-def chay_kiem(b, P, la, ghi=''):
+def run_checks(step, project, leaf, note=''):
     """Chạy lệnh kiểm của bước; trả danh sách lỗi (rỗng là đạt)."""
-    loi = []
-    for lenh in b.get('kiem', []):
-        c = thay(lenh, P, la, ghi)
-        r = subprocess.run(c, shell=True, cwd=str(P), capture_output=True, text=True,
+    errors = []
+    for command in step.get('checks', []):
+        command_text = substitute(command, project, leaf, note)
+        result = subprocess.run(command_text, shell=True, cwd=str(project), capture_output=True, text=True,
                            env={**os.environ, 'PATH': '/opt/homebrew/bin:' + os.environ.get('PATH', '')})
-        if r.returncode != 0:
-            duoi = (r.stdout + r.stderr).strip().splitlines()[-12:]
-            loi.append(f'lệnh kiểm chưa đạt (mã {r.returncode}): {c}\n      ' + '\n      '.join(duoi))
-    return loi
+        if result.returncode != 0:
+            tail = (result.stdout + result.stderr).strip().splitlines()[-12:]
+            errors.append(f'lệnh kiểm chưa đạt (mã {result.returncode}): {command_text}\n      ' + '\n      '.join(tail))
+    return errors
 
 
-def phu_thuoc(la):
+def dependencies(leaf):
     """Mã bước → danh sách bước nó dựa vào (mặc định: bước liền trước)."""
-    ids, out = [b['id'] for b in la['buoc']], {}
-    for i, b in enumerate(la['buoc']):
-        out[b['id']] = b.get('can', [ids[i - 1]] if i else [])
+    ids, out = [step['id'] for step in leaf['steps']], {}
+    for i, step in enumerate(leaf['steps']):
+        out[step['id']] = step.get('depends_on', [ids[i - 1]] if i else [])
     return out
 
 
-def dat_lan_dau(P, ph):
+def first_pass_time(project, ticket):
     """Mốc phiếu đạt lần đầu trong đúng lần mở phiếu hiện tại; None nếu lần mở này chưa đạt."""
-    qua = P / 'checks/ticket-passed.json'
-    if not qua.exists():
+    passed_file = project / 'checks/ticket-passed.json'
+    if not passed_file.exists():
         return None
     try:
-        d = json.loads(qua.read_text(encoding='utf-8'))
+        data = json.loads(passed_file.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return None
-    if 'mo_luc' in d:
-        return d.get('dat_lan_dau', d.get('luc')) if d['mo_luc'] == ph.get('mo_luc') else None
-    luc = d.get('luc', 0)   # dấu đạt cũ chưa ghi lần mở: chỉ nhận khi đạt sau lần mở hiện tại
-    return luc if luc >= ph.get('mo_luc', 0) else None
+    if 'opened_at' in data:
+        return data.get('first_passed_at', data.get('timestamp')) if data['opened_at'] == ticket.get('opened_at') else None
+    timestamp = data.get('timestamp', 0)   # dấu đạt cũ chưa ghi lần mở: chỉ nhận khi đạt sau lần mở hiện tại
+    return timestamp if timestamp >= ticket.get('opened_at', 0) else None
 
 
-def danh_gia(P, ph, la, chay_lenh=False):
-    """Trạng thái từng bước: 'dat' · 'bo' · 'chua' · 'expired: lý do'."""
-    pt, tt = phu_thuoc(la), {}
-    qua_luc = dat_lan_dau(P, ph)
-    for b in la['buoc']:
-        g = ph['buoc'].get(b['id'])
-        if not g and b.get('ap_dung_tu') and qua_luc is not None and qua_luc < b['ap_dung_tu']:
-            tt[b['id']] = 'bo'; continue  # bước thêm sau khi phiếu đã đạt: không đòi phiếu cũ làm lại
-        if not g:
-            tt[b['id']] = 'chua'; continue
-        if g['trang_thai'] == 'bo':
-            tt[b['id']] = 'bo'; continue
-        ly_do = None
-        hien, thieu = bang_chung(b, P, la)
-        if thieu:
-            ly_do = 'mất bằng chứng ' + ', '.join(thieu)
-        elif hien != g.get('van_tay', {}):
-            doi = sorted(set(hien) ^ set(g.get('van_tay', {})) | {k for k in hien if g.get('van_tay', {}).get(k) not in (None, hien[k])})
-            ly_do = 'bằng chứng đã đổi sau khi đánh dấu: ' + ', '.join(doi[:4])
-        if not ly_do:
-            hong = [d for d in pt[b['id']] if tt.get(d, 'chua').startswith('expired') or tt.get(d) == 'chua']
-            if hong:
-                ly_do = 'bước nền hết hiệu lực: ' + ', '.join(hong)
-            elif any(ph['buoc'].get(d, {}).get('luc', 0) > g['luc'] for d in pt[b['id']]):
-                ly_do = 'bước nền được làm lại sau bước này: ' + ', '.join(
-                    d for d in pt[b['id']] if ph['buoc'].get(d, {}).get('luc', 0) > g['luc'])
-        if not ly_do and chay_lenh and b.get('kiem_lai'):
-            loi = chay_kiem(b, P, la, g.get('ghi', ''))
-            if loi:
-                ly_do = loi[0]
-        tt[b['id']] = f'expired: {ly_do}' if ly_do else 'dat'
-    return tt
+def evaluate(project, ticket, leaf, run_commands=False):
+    """Trạng thái từng bước: 'passed' · 'skipped' · 'pending' · 'expired: lý do'."""
+    dependency_map, states = dependencies(leaf), {}
+    passed_at = first_pass_time(project, ticket)
+    for step in leaf['steps']:
+        record = ticket['steps'].get(step['id'])
+        if not record and step.get('applies_from') and passed_at is not None and passed_at < step['applies_from']:
+            states[step['id']] = 'skipped'; continue  # bước thêm sau khi phiếu đã đạt: không đòi phiếu cũ làm lại
+        if not record:
+            states[step['id']] = 'pending'; continue
+        if record['status'] == 'skipped':
+            states[step['id']] = 'skipped'; continue
+        reason = None
+        current, missing = collect_evidence(step, project, leaf)
+        if missing:
+            reason = 'mất bằng chứng ' + ', '.join(missing)
+        elif current != record.get('fingerprints', {}):
+            changed = sorted(set(current) ^ set(record.get('fingerprints', {})) | {key for key in current if record.get('fingerprints', {}).get(key) not in (None, current[key])})
+            reason = 'bằng chứng đã đổi sau khi đánh dấu: ' + ', '.join(changed[:4])
+        if not reason:
+            broken = [dependency for dependency in dependency_map[step['id']] if states.get(dependency, 'pending').startswith('expired') or states.get(dependency) == 'pending']
+            if broken:
+                reason = 'bước nền hết hiệu lực: ' + ', '.join(broken)
+            elif any(ticket['steps'].get(dependency, {}).get('timestamp', 0) > record['timestamp'] for dependency in dependency_map[step['id']]):
+                reason = 'bước nền được làm lại sau bước này: ' + ', '.join(
+                    dependency for dependency in dependency_map[step['id']] if ticket['steps'].get(dependency, {}).get('timestamp', 0) > record['timestamp'])
+        if not reason and run_commands and step.get('recheck'):
+            errors = run_checks(step, project, leaf, record.get('note', ''))
+            if errors:
+                reason = errors[0]
+        states[step['id']] = f'expired: {reason}' if reason else 'passed'
+    return states
 
 
-def huong_dan(b, P, la):
-    s = [f"  Bước {b['id']}: {b['ten']}"]
-    if b.get('doc'):
-        s.append('  Đọc trọn trước khi làm: ' + ' · '.join(thay(x, P, la) for x in b['doc']))
-    if b.get('lenh'):
-        s.append('  Lệnh: ' + thay(b['lenh'], P, la))
-    if b.get('bang_chung'):
-        s.append('  Bằng chứng phải có: ' + ', '.join(b['bang_chung']))
-    if b.get('kiem'):
-        s.append('  Lệnh kiểm phải đạt: ' + ' ; '.join(thay(x, P, la) for x in b['kiem']))
-    if b.get('mat'):
-        s.append('  Cần mắt xem: ' + b['mat'] + ' → đánh dấu bằng --seen "đã xem gì, thấy gì"')
-    if b.get('ghi'):
-        s.append('  Cần ghi: ' + b['ghi'] + ' → đánh dấu bằng --note "…"')
-    if b.get('bo_duoc'):
-        s.append('  Được bỏ khi: ' + b['bo_duoc'] + ' → work-ticket.py skip … --reason "…"')
-    s.append(f'  Xong thì: python3 -I {REPO}/automation/work-ticket/work-ticket.py done "{P}" {b["id"]}')
-    return '\n'.join(s)
+def instructions(step, project, leaf):
+    lines = [f"  Bước {step['id']}: {step['name']}"]
+    if step.get('read'):
+        lines.append('  Đọc trọn trước khi làm: ' + ' · '.join(substitute(path, project, leaf) for path in step['read']))
+    if step.get('command'):
+        lines.append('  Lệnh: ' + substitute(step['command'], project, leaf))
+    if step.get('evidence'):
+        lines.append('  Bằng chứng phải có: ' + ', '.join(step['evidence']))
+    if step.get('checks'):
+        lines.append('  Lệnh kiểm phải đạt: ' + ' ; '.join(substitute(check, project, leaf) for check in step['checks']))
+    if step.get('visual_review'):
+        lines.append('  Cần mắt xem: ' + step['visual_review'] + ' → đánh dấu bằng --seen "đã xem gì, thấy gì"')
+    if step.get('note'):
+        lines.append('  Cần ghi: ' + step['note'] + ' → đánh dấu bằng --note "…"')
+    if step.get('skippable_when'):
+        lines.append('  Được bỏ khi: ' + step['skippable_when'] + ' → work-ticket.py skip … --reason "…"')
+    lines.append(f'  Xong thì: python3 -I {REPO}/automation/work-ticket/work-ticket.py done "{project}" {step["id"]}')
+    return '\n'.join(lines)
 
 
-def bang(P, ph, la):
-    tt = danh_gia(P, ph, la)
-    ky = {'dat': '✓', 'bo': '–', 'chua': '·'}
-    dong = [f"# Phiếu việc · quy trình {la['la']} · {la['ten']}", '',
-            f"Quy trình: `{la.get('quy_trinh', '')}` · mở lúc {time.strftime('%d/%m/%Y %H:%M', time.localtime(ph['mo_luc']))}"
-            f" · bộ não {ph.get('commit', '')}", '', '| # | Bước | Trạng thái | Ghi chú |', '|---|---|---|---|']
-    for i, b in enumerate(la['buoc'], 1):
-        t = tt[b['id']]; g = ph['buoc'].get(b['id'], {})
-        note = g.get('ly_do') or g.get('mat') or g.get('ghi') or ''
-        dong.append(f"| {i} | {b['id']} · {b['ten']} | {ky.get(t, '✗')} {t if t.startswith('expired') else ''} | {note[:120]} |")
-    return '\n'.join(dong) + '\n'
+def table(project, ticket, leaf):
+    states = evaluate(project, ticket, leaf)
+    symbols = {'passed': '✓', 'skipped': '–', 'pending': '·'}
+    lines = [f"# Phiếu việc · quy trình {leaf['code']} · {leaf['name']}", '',
+            f"Quy trình: `{leaf.get('process', '')}` · mở lúc {time.strftime('%d/%m/%Y %H:%M', time.localtime(ticket['opened_at']))}"
+            f" · bộ não {ticket.get('commit', '')}", '', '| # | Bước | Trạng thái | Ghi chú |', '|---|---|---|---|']
+    for i, step in enumerate(leaf['steps'], 1):
+        state = states[step['id']]; record = ticket['steps'].get(step['id'], {})
+        note = record.get('reason') or record.get('visual_review') or record.get('note') or ''
+        lines.append(f"| {i} | {step['id']} · {step['name']} | {symbols.get(state, '✗')} {state if state.startswith('expired') else ''} | {note[:120]} |")
+    return '\n'.join(lines) + '\n'
 
 
-def buoc_tiep(tt, la):
-    for b in la['buoc']:
-        if tt[b['id']] not in ('dat', 'bo'):
-            return b
+def next_step(states, leaf):
+    for step in leaf['steps']:
+        if states[step['id']] not in ('passed', 'skipped'):
+            return step
     return None
 
 
-def so_mo():
-    SO.mkdir(parents=True, exist_ok=True)
-    return SO / 'open-list.jsonl'
+def open_list_file():
+    STORE.mkdir(parents=True, exist_ok=True)
+    return STORE / 'open-list.jsonl'
 
 
 # ---------- lệnh ----------
-def lenh_mo(la_ten, P, moi, doi_la=None):
-    la = doc_la(la_ten)
-    P.mkdir(parents=True, exist_ok=True)
-    f = P / TEN_PHIEU
-    cu = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
-    if cu and cu['la'] != la_ten and len((doi_la or '').strip()) < 15:
+def command_open(leaf_name, project, fresh, change_leaf_reason=None):
+    leaf = read_leaf(leaf_name)
+    project.mkdir(parents=True, exist_ok=True)
+    file_path = project / TICKET_FILE
+    previous = json.loads(file_path.read_text(encoding='utf-8')) if file_path.exists() else None
+    if previous and previous['leaf'] != leaf_name and len((change_leaf_reason or '').strip()) < 15:
         # quy trình do lệnh tạo dự án mở là quy trình của việc; đổi sang quy trình khác (thường ít bước hơn) phải có lý do, ghi vào phiếu và báo cáo
-        thoat(f'⛔ {P} đã có phiếu quy trình {cu["la"]} (quy trình của việc). Không đổi sang quy trình {la_ten}; nếu thật sự sai quy trình thì thêm '
+        exit_with(f'⛔ {project} đã có phiếu quy trình {previous["leaf"]} (quy trình của việc). Không đổi sang quy trình {leaf_name}; nếu thật sự sai quy trình thì thêm '
               f'--fresh --change-leaf "lý do cụ thể" (lý do được ghi vào phiếu).')
-    if cu and not moi:
-        ph = cu
-        print(f'Phiếu quy trình {la_ten} đã mở từ trước, tiếp tục.')
+    if previous and not fresh:
+        ticket = previous
+        print(f'Phiếu quy trình {leaf_name} đã mở từ trước, tiếp tục.')
     else:
-        ph = {'la': la_ten, 'mo_luc': time.time(), 'commit': commit(), 'buoc': {},
-              **({'doi_la': {'tu': cu['la'], 'ly_do': doi_la.strip()}} if cu and cu['la'] != la_ten else {})}
-        ghi_phieu(P, ph)
+        ticket = {'leaf': leaf_name, 'opened_at': time.time(), 'commit': commit(), 'steps': {},
+              **({'leaf_change': {'from': previous['leaf'], 'reason': change_leaf_reason.strip()}} if previous and previous['leaf'] != leaf_name else {})}
+        write_ticket(project, ticket)
         try:
-            with open(so_mo(), 'a', encoding='utf-8') as x:
-                x.write(json.dumps({'P': str(P), 'la': la_ten, 'luc': ph['mo_luc']}, ensure_ascii=False) + '\n')
-        except OSError as e:   # sổ máy không ghi được (AI chạy trong hộp cát): phiếu vẫn mở, chỉ mất lời nhắc đầu lượt
-            print(f'⚠ không ghi được sổ phiếu đang mở {SO} ({e}); phiếu vẫn ở {f}')
-        print(f"Đã mở phiếu quy trình {la_ten} ({la['ten']}) · {len(la['buoc'])} bước · {P / TEN_PHIEU}")
-    if la.get('nhac'):
-        print('Luật của quy trình: ' + la['nhac'])
-    lenh_tiep(P)
+            with open(open_list_file(), 'a', encoding='utf-8') as handle:
+                handle.write(json.dumps({'project': str(project), 'leaf': leaf_name, 'timestamp': ticket['opened_at']}, ensure_ascii=False) + '\n')
+        except OSError as error:   # sổ máy không ghi được (AI chạy trong hộp cát): phiếu vẫn mở, chỉ mất lời nhắc đầu lượt
+            print(f'⚠ không ghi được sổ phiếu đang mở {STORE} ({error}); phiếu vẫn ở {file_path}')
+        print(f"Đã mở phiếu quy trình {leaf_name} ({leaf['name']}) · {len(leaf['steps'])} bước · {project / TICKET_FILE}")
+    if leaf.get('reminder'):
+        print('Luật của quy trình: ' + leaf['reminder'])
+    command_next(project)
 
 
-def lenh_tiep(P):
-    ph = doc_phieu(P); la = doc_la(ph['la'])
-    tt = danh_gia(P, ph, la)
-    b = buoc_tiep(tt, la)
-    if not b:
-        print('Mọi bước đã xong. Chạy: work-ticket.py check "%s"' % P); return
-    i = [x['id'] for x in la['buoc']].index(b['id']) + 1
-    print(f'Bước kế tiếp {i}/{len(la["buoc"])}' + (f' (làm lại: {tt[b["id"]].split(': ', 1)[-1]})' if tt[b['id']].startswith('expired') else ''))
-    print(huong_dan(b, P, la))
+def command_next(project):
+    ticket = read_ticket(project); leaf = read_leaf(ticket['leaf'])
+    states = evaluate(project, ticket, leaf)
+    step = next_step(states, leaf)
+    if not step:
+        print('Mọi bước đã xong. Chạy: work-ticket.py check "%s"' % project); return
+    i = [candidate['id'] for candidate in leaf['steps']].index(step['id']) + 1
+    print(f'Bước kế tiếp {i}/{len(leaf["steps"])}' + (f' (làm lại: {states[step["id"]].split(': ', 1)[-1]})' if states[step['id']].startswith('expired') else ''))
+    print(instructions(step, project, leaf))
 
 
-def lenh_xong(P, bid, mat, ghi):
-    ph = doc_phieu(P); la = doc_la(ph['la'])
-    b = next((x for x in la['buoc'] if x['id'] == bid), None) or thoat(
-        f'⛔ quy trình {ph["la"]} không có bước "{bid}". Các bước: ' + ', '.join(x['id'] for x in la['buoc']), 2)
-    tt = danh_gia(P, ph, la)
-    if bid not in ph['buoc']:
-        for x in la['buoc'][:[y['id'] for y in la['buoc']].index(bid)]:
-            if x.get('chan_buoc_moi') and tt[x['id']] not in ('dat', 'bo'):
-                thoat(f'⛔ chưa làm được "{bid}": phải xong bước "{x["id"]}" trước khi làm bước mới phía sau. Làm theo:\n' + huong_dan(x, P, la))
-    for d in phu_thuoc(la)[bid]:
-        if tt[d] not in ('dat', 'bo'):
-            thoat(f'⛔ chưa làm được "{bid}": bước nền "{d}" {tt[d]}. Làm theo thứ tự:\n' +
-                  huong_dan(next(x for x in la['buoc'] if x['id'] == d), P, la))
-    loi = []
-    if b.get('mat') and len((mat or '').strip()) < 20:
-        loi.append(f'bước cần mắt xem ({b["mat"]}): ghi --seen "đã xem gì, ở mốc nào, thấy gì" (ít nhất 20 ký tự)')
-    if b.get('ghi') and len((ghi or '').strip()) < b.get('ghi_min', 10):
-        loi.append(f'bước cần ghi ({b["ghi"]}): thêm --note "…"')
-    if b.get('sau_dat') and not (P / 'checks/ticket-passed.json').exists():
-        loi.append(f'bước "{bid}" chỉ làm sau khi phiếu đạt: chạy work-ticket.py check "{P}" trước')
-    if not loi:
-        loi += chay_kiem(b, P, la, ghi)          # lệnh kiểm chạy trước: có lệnh kiểm tự ghi bằng chứng (check-source.py)
-    vt, thieu = bang_chung(b, P, la)
-    if thieu:
-        loi.append('thiếu bằng chứng: ' + ', '.join(thieu))
-    if loi:
-        thoat(f'⛔ bước "{bid}" chưa đạt:\n  - ' + '\n  - '.join(loi) + '\n' + huong_dan(b, P, la))
-    ph['buoc'][bid] = {'trang_thai': 'dat', 'luc': time.time(), 'van_tay': vt,
-                       **({'mat': mat.strip()} if mat else {}), **({'ghi': ghi.strip()} if ghi else {})}
-    # bước sau bước này đã đánh dấu trước đó: tự hết hiệu lực qua so mốc thời gian (danh_gia)
-    ghi_phieu(P, ph)
-    print(f'✓ {bid} · {b["ten"]}')
-    lenh_tiep(P)
+def command_done(project, step_id, seen, note):
+    ticket = read_ticket(project); leaf = read_leaf(ticket['leaf'])
+    step = next((candidate for candidate in leaf['steps'] if candidate['id'] == step_id), None) or exit_with(
+        f'⛔ quy trình {ticket["leaf"]} không có bước "{step_id}". Các bước: ' + ', '.join(candidate['id'] for candidate in leaf['steps']), 2)
+    states = evaluate(project, ticket, leaf)
+    if step_id not in ticket['steps']:
+        for candidate in leaf['steps'][:[item['id'] for item in leaf['steps']].index(step_id)]:
+            if candidate.get('blocks_new_steps') and states[candidate['id']] not in ('passed', 'skipped'):
+                exit_with(f'⛔ chưa làm được "{step_id}": phải xong bước "{candidate["id"]}" trước khi làm bước mới phía sau. Làm theo:\n' + instructions(candidate, project, leaf))
+    for dependency in dependencies(leaf)[step_id]:
+        if states[dependency] not in ('passed', 'skipped'):
+            exit_with(f'⛔ chưa làm được "{step_id}": bước nền "{dependency}" {states[dependency]}. Làm theo thứ tự:\n' +
+                  instructions(next(candidate for candidate in leaf['steps'] if candidate['id'] == dependency), project, leaf))
+    errors = []
+    if step.get('visual_review') and len((seen or '').strip()) < 20:
+        errors.append(f'bước cần mắt xem ({step["visual_review"]}): ghi --seen "đã xem gì, ở mốc nào, thấy gì" (ít nhất 20 ký tự)')
+    if step.get('note') and len((note or '').strip()) < step.get('note_minimum_length', 10):
+        errors.append(f'bước cần ghi ({step["note"]}): thêm --note "…"')
+    if step.get('after_pass') and not (project / 'checks/ticket-passed.json').exists():
+        errors.append(f'bước "{step_id}" chỉ làm sau khi phiếu đạt: chạy work-ticket.py check "{project}" trước')
+    if not errors:
+        errors += run_checks(step, project, leaf, note)          # lệnh kiểm chạy trước: có lệnh kiểm tự ghi bằng chứng (check-source.py)
+    fingerprints, missing = collect_evidence(step, project, leaf)
+    if missing:
+        errors.append('thiếu bằng chứng: ' + ', '.join(missing))
+    if errors:
+        exit_with(f'⛔ bước "{step_id}" chưa đạt:\n  - ' + '\n  - '.join(errors) + '\n' + instructions(step, project, leaf))
+    ticket['steps'][step_id] = {'status': 'passed', 'timestamp': time.time(), 'fingerprints': fingerprints,
+                       **({'visual_review': seen.strip()} if seen else {}), **({'note': note.strip()} if note else {})}
+    # bước sau bước này đã đánh dấu trước đó: tự hết hiệu lực qua so mốc thời gian (evaluate)
+    write_ticket(project, ticket)
+    print(f'✓ {step_id} · {step["name"]}')
+    command_next(project)
 
 
-def lenh_bo(P, bid, ly_do):
-    ph = doc_phieu(P); la = doc_la(ph['la'])
-    b = next((x for x in la['buoc'] if x['id'] == bid), None) or thoat(f'⛔ không có bước "{bid}"', 2)
-    if not b.get('bo_duoc'):
-        thoat(f'⛔ bước "{bid}" là bắt buộc, không được bỏ. Làm theo:\n' + huong_dan(b, P, la))
-    if len((ly_do or '').strip()) < 15:
-        thoat(f'⛔ bỏ bước "{bid}" phải có --reason cụ thể (được bỏ khi: {b["bo_duoc"]})')
-    ph['buoc'][bid] = {'trang_thai': 'bo', 'luc': time.time(), 'ly_do': ly_do.strip()}
-    ghi_phieu(P, ph)
-    print(f'– đã bỏ {bid}: {ly_do.strip()}')
-    lenh_tiep(P)
+def command_skip(project, step_id, reason):
+    ticket = read_ticket(project); leaf = read_leaf(ticket['leaf'])
+    step = next((candidate for candidate in leaf['steps'] if candidate['id'] == step_id), None) or exit_with(f'⛔ không có bước "{step_id}"', 2)
+    if not step.get('skippable_when'):
+        exit_with(f'⛔ bước "{step_id}" là bắt buộc, không được bỏ. Làm theo:\n' + instructions(step, project, leaf))
+    if len((reason or '').strip()) < 15:
+        exit_with(f'⛔ bỏ bước "{step_id}" phải có --reason cụ thể (được bỏ khi: {step["skippable_when"]})')
+    ticket['steps'][step_id] = {'status': 'skipped', 'timestamp': time.time(), 'reason': reason.strip()}
+    write_ticket(project, ticket)
+    print(f'– đã bỏ {step_id}: {reason.strip()}')
+    command_next(project)
 
 
-def lenh_kiem(P):
-    ph = doc_phieu(P); la = doc_la(ph['la'])
-    tt = danh_gia(P, ph, la, chay_lenh=True)
-    hong = [(b, tt[b['id']]) for b in la['buoc'] if tt[b['id']] not in ('dat', 'bo') and not b.get('sau_dat')]
-    con = [b for b in la['buoc'] if b.get('sau_dat') and tt[b['id']] not in ('dat', 'bo')]
-    (P / 'checks/work-ticket.md').write_text(bang(P, ph, la), encoding='utf-8')
-    if hong:
-        print(f'⛔ Phiếu quy trình {la["la"]} CHƯA ĐẠT: {len(hong)}/{len(la["buoc"])} bước chưa xong hoặc hết hiệu lực')
-        for b, t in hong:
-            print(f'  ✗ {b["id"]} · {b["ten"]} · {t}')
+def command_check(project):
+    ticket = read_ticket(project); leaf = read_leaf(ticket['leaf'])
+    states = evaluate(project, ticket, leaf, run_commands=True)
+    broken = [(step, states[step['id']]) for step in leaf['steps'] if states[step['id']] not in ('passed', 'skipped') and not step.get('after_pass')]
+    remaining = [step for step in leaf['steps'] if step.get('after_pass') and states[step['id']] not in ('passed', 'skipped')]
+    (project / 'checks/work-ticket.md').write_text(table(project, ticket, leaf), encoding='utf-8')
+    if broken:
+        print(f'⛔ Phiếu quy trình {leaf["code"]} CHƯA ĐẠT: {len(broken)}/{len(leaf["steps"])} bước chưa xong hoặc hết hiệu lực')
+        for step, state in broken:
+            print(f'  ✗ {step["id"]} · {step["name"]} · {state}')
         print('Không được giao, không được báo xong. Làm tiếp:')
-        print(huong_dan(hong[0][0], P, la))
+        print(instructions(broken[0][0], project, leaf))
         sys.exit(1)
-    dau_ra = {}
-    for mau in la.get('dau_ra', []):
-        hop = sorted(f for f in glob.glob(str(P / thay(mau, P, la)), recursive=True) if os.path.isfile(f))
-        if not hop:
-            thoat(f'⛔ phiếu đủ bước nhưng không thấy đầu ra "{mau}"')
-        for f in hop:
-            dau_ra[os.path.relpath(f, P)] = sha_day_du(f)
-    bay_gio = time.time(); truoc = dat_lan_dau(P, ph)
-    ban = {'la': la['la'], 'P': str(P), 'luc': bay_gio, 'mo_luc': ph.get('mo_luc'), 'dat_lan_dau': truoc if truoc is not None else bay_gio,
-           'commit': commit(), 'dau_ra': dau_ra}
-    (P / 'checks/ticket-passed.json').write_text(json.dumps(ban, ensure_ascii=False, indent=1), encoding='utf-8')
+    outputs = {}
+    for pattern in leaf.get('outputs', []):
+        matches = sorted(file_path for file_path in glob.glob(str(project / substitute(pattern, project, leaf)), recursive=True) if os.path.isfile(file_path))
+        if not matches:
+            exit_with(f'⛔ phiếu đủ bước nhưng không thấy đầu ra "{pattern}"')
+        for file_path in matches:
+            outputs[os.path.relpath(file_path, project)] = full_sha256(file_path)
+    now = time.time(); earlier = first_pass_time(project, ticket)
+    passed_record = {'leaf': leaf['code'], 'project': str(project), 'timestamp': now, 'opened_at': ticket.get('opened_at'), 'first_passed_at': earlier if earlier is not None else now,
+           'commit': commit(), 'outputs': outputs}
+    (project / 'checks/ticket-passed.json').write_text(json.dumps(passed_record, ensure_ascii=False, indent=1), encoding='utf-8')
     try:
-        SO.mkdir(parents=True, exist_ok=True)
-        with open(SO / 'passed.jsonl', 'a', encoding='utf-8') as x:
-            for ten, h in dau_ra.items():
-                x.write(json.dumps({'sha256': h, 'file': ten, 'P': str(P), 'la': la['la'], 'luc': ban['luc'],
-                                    'la_thu': LA_DIR != LA_GOC}, ensure_ascii=False) + '\n')
-    except OSError as e:
-        thoat(f'⛔ không ghi được sổ đạt {SO} ({e}): chạy lại work-ticket.py check ngoài hộp cát (quyền ghi thư mục nhà)')
-    print(f'✓ Phiếu quy trình {la["la"]} ĐẠT: {len(la["buoc"])} bước đủ bằng chứng · {len(dau_ra)} đầu ra đã ghi vào sổ đạt')
-    if con:
-        print('  Còn bước sau khi đạt (chưa được báo hoàn thành khi chưa làm): ' + ', '.join(b['id'] for b in con))
-        print(huong_dan(con[0], P, la))
-    if any(b.get('mat') for b in la['buoc']):
-        print('  Phần đẹp, đúng ý: đã có ghi chú mắt xem ở các bước "mat"; báo cáo giao nêu lại các mốc đã xem.')
+        STORE.mkdir(parents=True, exist_ok=True)
+        with open(STORE / 'passed.jsonl', 'a', encoding='utf-8') as handle:
+            for name, digest in outputs.items():
+                handle.write(json.dumps({'sha256': digest, 'file': name, 'project': str(project), 'leaf': leaf['code'], 'timestamp': passed_record['timestamp'],
+                                    'test_leaf': LEAVES_DIRECTORY != DEFAULT_LEAVES_DIRECTORY}, ensure_ascii=False) + '\n')
+    except OSError as error:
+        exit_with(f'⛔ không ghi được sổ đạt {STORE} ({error}): chạy lại work-ticket.py check ngoài hộp cát (quyền ghi thư mục nhà)')
+    print(f'✓ Phiếu quy trình {leaf["code"]} ĐẠT: {len(leaf["steps"])} bước đủ bằng chứng · {len(outputs)} đầu ra đã ghi vào sổ đạt')
+    if remaining:
+        print('  Còn bước sau khi đạt (chưa được báo hoàn thành khi chưa làm): ' + ', '.join(step['id'] for step in remaining))
+        print(instructions(remaining[0], project, leaf))
+    if any(step.get('visual_review') for step in leaf['steps']):
+        print('  Phần đẹp, đúng ý: đã có ghi chú mắt xem ở các bước "visual_review"; báo cáo giao nêu lại các mốc đã xem.')
 
 
-VIDEO = ('.mp4', '.mov', '.m4v', '.mkv', '.webm', '.avi')
+VIDEO_EXTENSIONS = ('.mp4', '.mov', '.m4v', '.mkv', '.webm', '.avi')
 
 
-def lenh_giao_kiem(D):
+def command_delivery_check(delivery_directory):
     """Mỗi video trong nơi giao phải (1) có vân tay trong sổ đạt, kiểm bằng quy trình thật, và (2) phiếu của dự án làm ra nó VẪN đạt
     lúc giao (sửa scenes.js, phụ đề sau khi đạt mà không làm lại thì chặn). Bản xem nhẹ preview-X chỉ được khi bản dài X qua cổng."""
-    if not D.is_dir():
-        thoat(f'⛔ không có thư mục giao {D}')
-    so, ghi_so = SO / 'passed.jsonl', {}
-    if so.exists():
-        for l in so.read_text(encoding='utf-8').splitlines():
+    if not delivery_directory.is_dir():
+        exit_with(f'⛔ không có thư mục giao {delivery_directory}')
+    passed_log, passed_records = STORE / 'passed.jsonl', {}
+    if passed_log.exists():
+        for line in passed_log.read_text(encoding='utf-8').splitlines():
             try:
-                d = json.loads(l)
+                data = json.loads(line)
             except Exception:
                 continue
-            if not d.get('la_thu') or LA_DIR != LA_GOC:   # bài kiểm: sổ riêng, nhận bản ghi quy trình thử
-                ghi_so[d['sha256']] = d   # bản ghi mới nhất của vân tay đó
-    video = [f for f in sorted(D.rglob('*')) if f.suffix.lower() in VIDEO and f.is_file() and f.name != '.DS_Store']
-    if not video:
-        print(f'(không có video trong {D}; cổng giao chỉ kiểm video)'); return
-    lot, dat_ten, phieu_cache = [], set(), {}
-    for f in video:
-        if f.name.startswith('preview-'):
+            if 'sha256' not in data or 'project' not in data:   # bản ghi tên khoá cũ: cần chạy automation/rename/migrate-tickets.py
+                continue
+            if not data.get('test_leaf') or LEAVES_DIRECTORY != DEFAULT_LEAVES_DIRECTORY:   # bài kiểm: sổ riêng, nhận bản ghi quy trình thử
+                passed_records[data['sha256']] = data   # bản ghi mới nhất của vân tay đó
+    videos = [file_path for file_path in sorted(delivery_directory.rglob('*')) if file_path.suffix.lower() in VIDEO_EXTENSIONS and file_path.is_file() and file_path.name != '.DS_Store']
+    if not videos:
+        print(f'(không có video trong {delivery_directory}; cổng giao chỉ kiểm video)'); return
+    rejected, passed_stems, ticket_cache = [], set(), {}
+    for file_path in videos:
+        if file_path.name.startswith('preview-'):
             continue
-        d = ghi_so.get(sha_day_du(f))
-        if not d:
-            lot.append((f, 'chưa qua phiếu đạt, hoặc file đã đổi sau khi kiểm')); continue
-        P = Path(d['P'])
-        if P not in phieu_cache:
+        data = passed_records.get(full_sha256(file_path))
+        if not data:
+            rejected.append((file_path, 'chưa qua phiếu đạt, hoặc file đã đổi sau khi kiểm')); continue
+        project = Path(data['project'])
+        if project not in ticket_cache:
             try:
-                ph = json.loads((P / TEN_PHIEU).read_text(encoding='utf-8')); la = doc_la(ph['la'])
-                tt = danh_gia(P, ph, la)
-                phieu_cache[P] = [b['id'] for b in la['buoc'] if not b.get('sau_dat') and tt[b['id']] not in ('dat', 'bo')]
-            except (OSError, ValueError, SystemExit):
-                phieu_cache[P] = None
-        hong = phieu_cache[P]
-        if hong is None:
-            lot.append((f, f'không đọc được phiếu của dự án {P}'))
-        elif hong:
-            lot.append((f, f'phiếu của {P} đã có bước hết hiệu lực sau khi đạt: {", ".join(hong[:4])} (làm lại rồi xuất lại)'))
+                ticket = json.loads((project / TICKET_FILE).read_text(encoding='utf-8')); leaf = read_leaf(ticket['leaf'])
+                states = evaluate(project, ticket, leaf)
+                ticket_cache[project] = [step['id'] for step in leaf['steps'] if not step.get('after_pass') and states[step['id']] not in ('passed', 'skipped')]
+            except (OSError, ValueError, KeyError, SystemExit):
+                ticket_cache[project] = None
+        broken = ticket_cache[project]
+        if broken is None:
+            rejected.append((file_path, f'không đọc được phiếu của dự án {project}'))
+        elif broken:
+            rejected.append((file_path, f'phiếu của {project} đã có bước hết hiệu lực sau khi đạt: {", ".join(broken[:4])} (làm lại rồi xuất lại)'))
         else:
-            dat_ten.add(f.stem)
-    for f in video:   # bản xem nhẹ: cho qua khi bản dài cùng tên đã qua cổng
-        if f.name.startswith('preview-') and f.stem[len('preview-'):] not in dat_ten:
-            lot.append((f, 'bản xem nhẹ mà bản dài cùng tên chưa qua cổng'))
-    if lot:
+            passed_stems.add(file_path.stem)
+    for file_path in videos:   # bản xem nhẹ: cho qua khi bản dài cùng tên đã qua cổng
+        if file_path.name.startswith('preview-') and file_path.stem[len('preview-'):] not in passed_stems:
+            rejected.append((file_path, 'bản xem nhẹ mà bản dài cùng tên chưa qua cổng'))
+    if rejected:
         print('⛔ CỔNG GIAO: video chưa được giao:')
-        for f, ly_do in lot:
-            print(f'  ✗ {f.relative_to(D)}: {ly_do}')
+        for file_path, reason in rejected:
+            print(f'  ✗ {file_path.relative_to(delivery_directory)}: {reason}')
         print('Làm đủ phiếu của dự án dựng ra file rồi chạy work-ticket.py check <dự án>; chép đúng file đầu ra đã kiểm vào '
               'thư mục giao (không xuất lại, không sửa sau khi kiểm).')
         sys.exit(1)
-    print(f'✓ Cổng giao: {len(video)} video đều là đầu ra của phiếu đạt')
+    print(f'✓ Cổng giao: {len(videos)} video đều là đầu ra của phiếu đạt')
 
 
-def lenh_dang_mo():
-    f = so_mo()
-    if not f.exists():
+def command_open_list():
+    file_path = open_list_file()
+    if not file_path.exists():
         return
-    thay_ = {}
-    for l in f.read_text(encoding='utf-8').splitlines():
+    latest = {}
+    for line in file_path.read_text(encoding='utf-8').splitlines():
         try:
-            d = json.loads(l)
+            data = json.loads(line)
         except Exception:
             continue
-        if time.time() - d['luc'] < 3 * 86400:
-            thay_[d['P']] = d
-    for P, d in thay_.items():
-        p = Path(P)
-        if not (p / TEN_PHIEU).exists():
+        if 'project' not in data:   # dòng ghi bằng tên khoá cũ trước đợt đổi tên: bỏ qua cho tới khi chạy automation/rename/migrate-tickets.py
+            continue
+        if time.time() - data.get('timestamp', 0) < 3 * 86400:
+            latest[data['project']] = data
+    for project, data in latest.items():
+        project_path = Path(project)
+        if not (project_path / TICKET_FILE).exists():
             continue
         try:
-            ph = json.loads((p / TEN_PHIEU).read_text(encoding='utf-8')); la = doc_la(ph['la'])
-            b = buoc_tiep(danh_gia(p, ph, la), la)
-        except SystemExit:
+            ticket = json.loads((project_path / TICKET_FILE).read_text(encoding='utf-8')); leaf = read_leaf(ticket['leaf'])
+            step = next_step(evaluate(project_path, ticket, leaf), leaf)
+        except (SystemExit, KeyError):   # phiếu còn tên khoá cũ: cần chạy automation/rename/migrate-tickets.py
             continue
-        if b:
-            print(f'- {P} · quy trình {d["la"]} · bước kế tiếp: {b["id"]} ({b["ten"]})')
+        if step:
+            print(f'- {project} · quy trình {data["leaf"]} · bước kế tiếp: {step["id"]} ({step["name"]})')
 
 
-def main(a):
-    if len(a) < 1:
-        thoat(__doc__, 2)
-    lenh = a[0]
-    opt = {}
-    pos = []
+def main(arguments):
+    if len(arguments) < 1:
+        exit_with(__doc__, 2)
+    command = arguments[0]
+    options = {}
+    positional = []
     i = 1
-    while i < len(a):
-        if a[i].startswith('--'):
-            k = a[i][2:]
-            if k == 'fresh':
-                opt[k] = True; i += 1; continue
-            opt[k] = a[i + 1] if i + 1 < len(a) else ''; i += 2
+    while i < len(arguments):
+        if arguments[i].startswith('--'):
+            key = arguments[i][2:]
+            if key == 'fresh':
+                options[key] = True; i += 1; continue
+            options[key] = arguments[i + 1] if i + 1 < len(arguments) else ''; i += 2
         else:
-            pos.append(a[i]); i += 1
-    P = lambda k: Path(os.path.expanduser(pos[k])).resolve()
+            positional.append(arguments[i]); i += 1
+    project_at = lambda index: Path(os.path.expanduser(positional[index])).resolve()
     try:
-        if lenh == 'open' and len(pos) == 2:
-            lenh_mo(pos[0], P(1), opt.get('fresh', False), opt.get('change-leaf'))
-        elif lenh == 'next' and len(pos) == 1:
-            lenh_tiep(P(0))
-        elif lenh == 'done' and len(pos) == 2:
-            lenh_xong(P(0), pos[1], opt.get('seen'), opt.get('note'))
-        elif lenh == 'skip' and len(pos) == 2:
-            lenh_bo(P(0), pos[1], opt.get('reason'))
-        elif lenh == 'check' and len(pos) == 1:
-            lenh_kiem(P(0))
-        elif lenh == 'status' and len(pos) == 1:
-            ph = doc_phieu(P(0)); print(bang(P(0), ph, doc_la(ph['la'])))
-        elif lenh == 'delivery-check' and len(pos) == 1:
-            lenh_giao_kiem(P(0))
-        elif lenh == 'open-list':
-            lenh_dang_mo()
+        if command == 'open' and len(positional) == 2:
+            command_open(positional[0], project_at(1), options.get('fresh', False), options.get('change-leaf'))
+        elif command == 'next' and len(positional) == 1:
+            command_next(project_at(0))
+        elif command == 'done' and len(positional) == 2:
+            command_done(project_at(0), positional[1], options.get('seen'), options.get('note'))
+        elif command == 'skip' and len(positional) == 2:
+            command_skip(project_at(0), positional[1], options.get('reason'))
+        elif command == 'check' and len(positional) == 1:
+            command_check(project_at(0))
+        elif command == 'status' and len(positional) == 1:
+            ticket = read_ticket(project_at(0)); print(table(project_at(0), ticket, read_leaf(ticket['leaf'])))
+        elif command == 'delivery-check' and len(positional) == 1:
+            command_delivery_check(project_at(0))
+        elif command == 'open-list':
+            command_open_list()
         else:
-            thoat(__doc__, 2)
+            exit_with(__doc__, 2)
     except IndexError:
-        thoat(__doc__, 2)
+        exit_with(__doc__, 2)
 
 
 if __name__ == '__main__':

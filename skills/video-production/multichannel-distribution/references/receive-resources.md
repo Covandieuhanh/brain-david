@@ -24,7 +24,7 @@ thư mục `videos/<mã video gốc>/source/` trên Drive. Là bước 0 của `
    - Khi tải lỗi vì quyền (link chưa mở chia sẻ), Claude báo David một dòng: "link chưa mở quyền xem, anh bật 'Bất kỳ ai có đường liên kết'".
 3. **Đọc thông số:** `ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate -of compact "<file>"` —
    độ dài, khung (ngang / dọc), số khung hình, có tiếng không. Khi có nhiều file cùng một buổi, Claude sắp xếp theo giờ quay (`creation_time`) hoặc tên file.
-4. **Xếp vào thư mục video gốc:** mã video gốc lấy bằng `zsh -c 'source <skill dựng>/scripts/storage-location.sh; ma_video_goc "<file>"'` (tên máy quay kèm ngày quay, ví dụ `dji-0056-2511`); chuyển file vào `~/Movies/videos/<mã video gốc>/source/` rồi xoá thư mục tải về. `create-project.sh` cũng tự đặt video gốc vào đúng chỗ này.
+4. **Xếp vào thư mục video gốc:** mã video gốc lấy bằng `zsh -c 'source <skill dựng>/scripts/storage-location.sh; source_video_id "<file>"'` (tên máy quay kèm ngày quay, ví dụ `dji-0056-2511`); chuyển file vào `~/Movies/videos/<mã video gốc>/source/` rồi xoá thư mục tải về. `create-project.sh` cũng tự đặt video gốc vào đúng chỗ này.
 5. **Chuyển sang bước tiếp theo:** chép lời và lọc (`multichannel-distribution` bước 1, khối 00), rồi tạo dự án bằng `create-project.sh` của skill dựng.
 
 ## Điểm duyệt
