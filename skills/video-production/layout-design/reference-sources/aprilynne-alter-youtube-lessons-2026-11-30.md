@@ -21,9 +21,12 @@ description: "Kiến thức YouTube học từ lời giảng của kênh Aprilyn
 | `PIjeg7mAF4g` | cách dựng để giữ chân người xem | khoảng 190 nghìn |
 | `BSx1r5kj_OE` | tìm và lọc ý tưởng video | khoảng 131 nghìn |
 | `n5upxXteYuY` | hệ thống 90 ngày | khoảng 344 nghìn |
+| `5zu8s38ZwtQ` | MrBeast giải bài toán YouTube (phần tiêu đề, thumbnail, mở đầu) | khoảng 634 nghìn |
+| `SXN9SMLWLzw` | khoá học trọn vẹn (phần đóng gói) | khoảng 170 nghìn |
+| `o4yf_v6vBDA` | tâm lý và thần kinh học khi xem YouTube | khoảng 9 nghìn |
 | `oGjHGcmHin4` | phỏng vấn Amjad Hanif (phụ trách sản phẩm cho người sáng tạo của YouTube) về thử nghiệm thumbnail | khoảng 19 nghìn |
 
-Chưa đọc được `6YiBI17oICI` (video "original") vì YouTube giới hạn truy cập. Phần công cụ có tài trợ (One of 10, Gling, Spotter Studio) bỏ qua, không phải kiến thức.
+Chưa đọc được `6YiBI17oICI`, `KE4zqD0ONDI` (thumbnail tốt hơn) và `CUft-1LV34Y` (đứng đầu tìm kiếm) (video "original") vì YouTube giới hạn truy cập. Phần công cụ có tài trợ (One of 10, Gling, Spotter Studio) bỏ qua, không phải kiến thức.
 
 Các con số cô trích từ người khác (Paddy Galloway) ghi rõ ở từng dòng; chưa kiểm chứng nguồn gốc.
 
@@ -112,3 +115,13 @@ Các con số cô trích từ người khác (Paddy Galloway) ghi rõ ở từng
 2. Chỉ thử các phương án khác biệt rõ; đổi màu áo hay sắc độ nhỏ thường không ra kết quả có ý nghĩa.
 3. Kênh nhỏ cần đủ lượng người xem để kết quả đáng tin; phương án thắng tháng đầu có thể không thắng về sau.
 4. Thử nghiệm tiêu đề chưa có tại thời điểm phỏng vấn.
+
+## 12. Đóng gói: phần học thêm (`SXN9SMLWLzw`, `5zu8s38ZwtQ`, `o4yf_v6vBDA`)
+
+1. Làm tiêu đề và thumbnail trước khi làm video, ít nhất có bản phác; tránh đầu tư vào video không đóng gói được.
+2. Tiêu đề theo mục tiêu: lan rộng thì tò mò, nỗi sợ, mong muốn; tìm kiếm thì rõ nghĩa. Khán giả trẻ hợp tiêu đề ngắn.
+3. Mô tả và từ khoá quyết định ít; liên kết tài liệu đặt trong mô tả; chương giúp đọc biểu đồ giữ chân.
+4. Thumbnail: tương phản quan trọng hơn màu bổ trợ; ba bài kiểm: rõ ở cỡ nhỏ nhất, nổi bật khi đứng cạnh thumbnail cùng ngách, hiểu trong hai giây.
+5. Chuyển động (hoạt hình, cắt nhanh) là công cụ giữ chú ý **trong video**; thumbnail dùng tương phản và hình khớp điều người xem đang tìm.
+6. Thử thumbnail ngay sau khi đăng, tiêu đề chờ hai đến ba ngày; video giữ chân tốt mà ít lượt xem thì đóng gói lại (lời khách mời trong `SXN9SMLWLzw`).
+7. Một số liệu khách mời dẫn: độ dài tiêu đề trung bình khoảng 54,5 ký tự (chưa kiểm chứng).
