@@ -25,8 +25,8 @@
   ]
  },
  "thumbnail": {
-  "max_chu": 8,
-  "max_tang": 3
+  "max_chu": 5,
+  "max_tang": 2
  },
  "nhac": {
   "_": "Nhạc nền theo TUYẾN NỘI DUNG (David chốt 2026-11-05) — project.tuyen / plan.json tuyen BẮT BUỘC, không ghi thì export-final.py dừng",

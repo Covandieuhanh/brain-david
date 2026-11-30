@@ -102,7 +102,7 @@ khối 09. Khi sửa nhận diện thì giữ đồng bộ cả 4 loại.
 
 ## 7. Phát hành (bước cuối của MỌI skill — chuẩn MrBeast / Paddy Galloway; cách làm: khối 15)
 Ghi `<dự án>/publishing/publishing.md`:
-- **3 tiêu đề** (tối đa 60 ký tự, một ý, gây tò mò nhưng đúng ý video) xếp theo độ mạnh; tiêu đề và thumbnail **bổ sung** cho nhau, không lặp chữ.
+- **3 tiêu đề** (tối đa 60 ký tự, một ý, gây tò mò nhưng đúng ý video) xếp theo độ mạnh; tiêu đề và thumbnail **bổ sung** cho nhau, không lặp chữ. Cách viết tiêu đề, chữ trên thumbnail, mô tả: `modules/15-publishing/packaging-standard.md`.
 - **Thumbnail** chỉ làm khi video xuất ngang VÀ đăng YouTube; luật và mẫu ở khối 14. **Video dọc**: không ghép bìa trước video (giây đầu
   dành cho câu mở); ghi **mốc khung bìa đề xuất** (giây) để David chọn khi đăng.
 - **Video trên 3 phút đăng YouTube** (với mọi video trên 3 phút, ngang hay dọc, Claude tự quyết theo hướng nội dung và `brand-profiles/channel.json`, ghi trong báo cáo):

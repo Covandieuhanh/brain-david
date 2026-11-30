@@ -16,6 +16,14 @@ description: "Kiến thức YouTube học từ lời giảng của kênh Aprilyn
 | `igk3kvNQRVQ` | vì sao thumbnail trông "lệch" | khoảng 104 nghìn |
 | `cF0wTWOQE1s` | năm lỗi khi đặt tiêu đề | khoảng 422 nghìn |
 | `Izmx3UVjNIc` | vì sao không nên dựa vào video ngắn | — |
+| `TOHQXdCAo5k` | cách làm phần mở đầu | khoảng 1,7 triệu |
+| `eRWyf-oDdCI` | phần mở đầu, bản cập nhật | khoảng 524 nghìn |
+| `PIjeg7mAF4g` | cách dựng để giữ chân người xem | khoảng 190 nghìn |
+| `BSx1r5kj_OE` | tìm và lọc ý tưởng video | khoảng 131 nghìn |
+| `n5upxXteYuY` | hệ thống 90 ngày | khoảng 344 nghìn |
+| `oGjHGcmHin4` | phỏng vấn Amjad Hanif (phụ trách sản phẩm cho người sáng tạo của YouTube) về thử nghiệm thumbnail | khoảng 19 nghìn |
+
+Chưa đọc được `6YiBI17oICI` (video "original") vì YouTube giới hạn truy cập. Phần công cụ có tài trợ (One of 10, Gling, Spotter Studio) bỏ qua, không phải kiến thức.
 
 Các con số cô trích từ người khác (Paddy Galloway) ghi rõ ở từng dòng; chưa kiểm chứng nguồn gốc.
 
@@ -62,3 +70,45 @@ Các con số cô trích từ người khác (Paddy Galloway) ghi rõ ở từng
 - Chữ trên thumbnail của David vẫn là nguyên văn lời David (luật video đúng nguyên văn lời David); chọn nửa câu mở vòng tò mò làm dòng dẫn, cụm then chốt tối đa năm chữ làm dòng chính.
 - Mỗi video ngang làm ít nhất hai phương án khác ý tưởng, không chỉ khác màu, để David chọn hoặc dùng tính năng thử nghiệm thumbnail của YouTube.
 - Thumbnail không lặp tiêu đề: tiêu đề nói chủ đề, thumbnail nói cảm xúc hoặc kết quả.
+
+## 7. Phần mở đầu (`TOHQXdCAo5k`, `eRWyf-oDdCI`)
+
+1. Chốt tiêu đề và thumbnail trước, rồi mới làm phần mở đầu; phần mở đầu chỉ có một việc: giữ đúng lời hứa của tiêu đề và thumbnail.
+2. Năm giây đầu: câu nói đầu khớp tiêu đề, hình đầu khớp thumbnail.
+3. Sau năm giây cần đủ ba thành phần, thứ tự tuỳ ý nhưng phải nhanh: bối cảnh vừa đủ, ít nhất một khoảng cách tò mò, điểm khác biệt của người làm.
+4. Thời gian tới giá trị đầu tiên phải ngắn; lỗi lớn nhất là dồn quá nhiều bối cảnh vào đầu.
+5. Phần mở đầu hiệu quả thường từ 45 giây trở xuống (cô tự nhận định).
+6. Cho người xem thấy công sức bỏ ra ngay từ đầu (thiên kiến công sức, input bias).
+
+## 8. Giữ chân người xem khi dựng (`PIjeg7mAF4g`)
+
+1. Nhịp cắt chọn theo khán giả của mình, không chép nhịp video nổi tiếng.
+2. Câu chuyện ba phần: thiết lập, tiến triển, phần thưởng; viết khung trước khi dựng, bỏ cảnh không phục vụ câu chuyện dù mình thích.
+3. Ba yếu tố hình: nội dung (cảnh người nói và cảnh minh hoạ), rõ ràng (điểm nhìn chính luôn rõ), liên tục (cảnh nối mượt); điểm nhìn giữ ổn định giữa các cảnh.
+4. Cắt bỏ khoảng lặng rất ngắn ở đầu và cuối mỗi đoạn cắt.
+5. Nhịp nhanh và chậm xen kẽ tạo đỉnh và thung lũng cảm xúc.
+6. Ba lượt kiểm trước khi đăng: nghe âm thanh trong môi trường ồn, xem như khán giả để tìm chỗ chán, kiểm phong cách.
+7. YouTube Studio tách biểu đồ giữ chân theo người xem mới và người xem quay lại (lời Amjad Hanif, `oGjHGcmHin4`).
+
+## 9. Tìm và lọc ý tưởng (`BSx1r5kj_OE`)
+
+1. Ý tưởng quyết định phần lớn kết quả, hơn tiêu đề, thumbnail hay chất lượng hình.
+2. Bốn bước: chủ đề, định dạng, góc, tiêu chí lọc. Kiểm chứng chủ đề bằng video vượt xa trung bình kênh, mạnh nhất là từ kênh nhỏ.
+3. Hai cách nổi bật: làm tốt hơn hoặc làm khác đi; có thể ghép hai định dạng.
+4. Các góc: so sánh nhất, đặt cược, toàn diện, quen thuộc, cú xoay, đối chiếu, biến đổi; ghép quá nhiều góc làm loãng.
+5. Sáu tiêu chí loại ý yếu: khả thi, hấp dẫn người xem mới, hấp dẫn ít nhất 80 % người xem cũ, tiềm năng lượt xem, hợp thương hiệu, đóng gói được bằng tiêu đề và thumbnail.
+6. Chấm từng ý 1–10 ở ba mục: hứng thú, công sức, độ tự tin về kết quả. Không chạy theo lượt xem tới mức bỏ sứ mệnh kênh.
+
+## 10. Hệ thống 90 ngày (`n5upxXteYuY`)
+
+- Mười hai tuần: nền tảng (tuần 1–4), chạy nước rút đăng gấp đôi (tuần 5–9), video lớn (tuần 10–11), tổng kết (tuần 12).
+- Công thức video riêng năm thành phần: khán giả, giá trị, định dạng, cảm xúc, điểm khác biệt.
+- Mỗi video một mục tiêu học; dành 20–30 phút sau khi đăng để ghi nhận xét.
+- Số liệu cô trích (42 % khả năng đạt mục tiêu khi viết ra, giáo sư Gail Matthews) và kết quả cá nhân của cô chưa kiểm chứng.
+
+## 11. Thử nghiệm thumbnail trên YouTube (`oGjHGcmHin4`)
+
+1. Thử nghiệm thumbnail chọn phương án thắng theo tỷ lệ thời gian xem, không theo tỷ lệ nhấp, vì nhấp nhiều chưa chắc xem lâu.
+2. Chỉ thử các phương án khác biệt rõ; đổi màu áo hay sắc độ nhỏ thường không ra kết quả có ý nghĩa.
+3. Kênh nhỏ cần đủ lượng người xem để kết quả đáng tin; phương án thắng tháng đầu có thể không thắng về sau.
+4. Thử nghiệm tiêu đề chưa có tại thời điểm phỏng vấn.

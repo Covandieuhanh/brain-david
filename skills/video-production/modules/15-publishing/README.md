@@ -15,6 +15,7 @@ description: "Khối 15 phát hành: 3 tiêu đề, mô tả, khung bìa, chươ
 - `edit-video-by-style/scripts/teaser.py`
 
 Luật phát hành chung (3 tiêu đề, thumbnail, khung bìa, màn kết, chương, teaser): `../../shared-rules.md` mục 7.
+**Tiêu chuẩn đóng gói** (tiêu đề, chữ trên thumbnail, yêu cầu gửi ChatGPT tạo thumbnail, mô tả, bảng kiểm): `packaging-standard.md`; đọc trước khi viết `publishing.md`.
 
 ## Luật kênh David (`brand-profiles/channel.json`, áp cho mọi bài lên kênh thương hiệu)
 - **Lịch:** thứ Ba + thứ Sáu 20:00 giờ Việt Nam (lịch gợi ý; David tự hẹn giờ bằng chức năng có sẵn của nền tảng).
@@ -26,7 +27,7 @@ Luật phát hành chung (3 tiêu đề, thumbnail, khung bìa, màn kết, chư
 
 ## Cách làm — video thường (làm video, podcast, vlog)
 Người dựng ghi `publishing/publishing.md` (3 tiêu đề, mô tả, hashtag) và mốc khung bìa đề xuất · **video xuất ngang VÀ David đăng YouTube** (đã hỏi
-lúc đầu): 2 thumbnail (`zsh $SKILL/scripts/thumbnail.sh "$P" <giây> "<DÒNG 1>" "<DÒNG 2>" 1|2 …`, xem bản @160, khối 14). Video dọc:
+lúc đầu): ít nhất 2 thumbnail khác ý tưởng do ChatGPT tạo từ khung thật (khối 14, `packaging-standard.md` mục 5; dự phòng `thumbnail.sh`), xem bản @160. Video dọc:
 không làm thumbnail. Video dài hơn 3 phút đăng YouTube: `project.ytEnd = 20` trước render (màn kết), `teaser.py` (> 10 phút) rồi `chapters.py`.
 Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md` (điền phần đầu).
 Gửi `final-video.mp4` (kèm thumbnail nếu có) (SendUserFile). Báo cáo ngắn gọn bằng tiếng Việt: danh sách cảnh theo mốc thời gian, nếu có ảnh

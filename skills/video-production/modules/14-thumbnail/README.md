@@ -2,10 +2,10 @@
 description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang, chỉ dùng hình của chính video đó."
 ---
 
-# Khối 14-thumbnail: Thumbnail YouTube 1280×720 (chỉ video ngang đăng YouTube): quay hình = mặt + tối đa 3 tầng chữ; podcast = nền hoạ tiết + hình + tiêu đề
+# Khối 14-thumbnail: Thumbnail YouTube 1280×720 (chỉ video ngang đăng YouTube): quay hình = ChatGPT tạo từ khung thật, hộp chữ kiểu Sang Huỳnh; podcast = nền hoạ tiết + hình + tiêu đề
 
 **Dùng trong:** làm video, ghép vlog, podcast
-**Đầu vào:** quay hình: khung của CHÍNH video này / ảnh David gửi riêng cho video này · podcast không mặt: tiêu đề + tên hình
+**Đầu vào:** quay hình: khung của CHÍNH video này (gửi ChatGPT) / ảnh David gửi riêng cho video này · podcast không mặt: tiêu đề + tên hình
 **Đầu ra:** publishing/thumb-N.jpg (+ @160)
 **Tham số hồ sơ:** chung: thumbnail.*
 **Sửa khối này thì chạy lại:** —
@@ -16,16 +16,16 @@ description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang, chỉ dùng
 
 ## Luật
 - Skill chỉ làm thumbnail khi video xuất **ngang** và đăng YouTube (Claude tự quyết theo hướng nội dung và `channel.json`, ghi báo cáo). Video dọc: chỉ ghi mốc khung bìa đề xuất.
-- Mặt có cảm xúc rõ + 2–3 tầng chữ (tối đa `thumbnail.max_chu`), dòng màu cam là từ khoá to nhất; `THUMB_NUM` số khổng lồ; `THUMB_BADGE` nhãn series/số tập; `THUMB_L3` dòng 3.
-- Chuẩn: một khuôn mặt có cảm xúc rõ (mắt mở, miệng/biểu cảm), chữ gọn (tối đa `thumbnail.max_chu` trong hồ sơ, càng ít càng mạnh), một ý. Chọn khung: xem `frame-sheet.jpg`/`half_XX.jpg`, lấy
-  khoảnh khắc cảm xúc mạnh nhất. Video ngang thì Claude tự quyết theo `channel.json` (trước 26/11 là câu hỏi trong bốn phần: "Video này có đăng YouTube
-  không?"; nếu có thì skill làm 2 thumbnail, nếu không thì bỏ qua.
+- **Thumbnail video ngang do ChatGPT tạo từ khung hình thật của chính video này** (Claude gửi khung hình kèm yêu cầu qua Chrome), theo kiểu ảnh bìa video ngắn Sang Huỳnh: một hộp tối bo góc gồm dòng dẫn nhỏ chữ thường và dòng chính chữ hẹp đậm in hoa màu nhấn, dòng chính tối đa năm chữ, nguyên văn lời David; không viền chữ đen dày, không dấu DAVID, không logo; mỗi video ít nhất hai phương án khác ý tưởng; bản dựng bằng `thumbnail.sh` theo cùng kiểu là dự phòng khi ChatGPT lỗi hoặc vẽ mặt khác đi.
+- Cách viết yêu cầu gửi ChatGPT, cách chọn chữ, chọn khung và cách kiểm ảnh trả về: **tiêu chuẩn đóng gói** ở `../15-publishing/packaging-standard.md` (một nguồn chung cho tiêu đề, mô tả và chữ trên thumbnail).
+- Chọn khung: xem `frame-sheet.jpg`/`half_XX.jpg`, lấy khoảnh khắc cảm xúc mạnh nhất, mặt rõ, mắt mở; video ngang thì Claude tự quyết có làm thumbnail theo `channel.json`.
 - Tiêu đề và thumbnail bổ sung cho nhau, không lặp chữ. Người dựng rà soát bản @160 (cỡ điện thoại); nếu không đọc được chữ thì giảm bớt chữ.
 - **Chỉ hình của chính video đang làm:** thumbnail / ảnh bìa / khung bìa lấy từ khung của chính video này (hoặc ảnh David gửi RIÊNG
   cho video này) — không bao giờ lấy mặt, cảnh, ảnh từ video / dự án khác, kể cả khi "đẹp hơn" hay thuận tiện (trường hợp thumbnail podcast từng
   lấy mặt từ vlog Miếu Bà Cam là sai). AI không hỏi "lấy ảnh từ video cũ" như một lựa chọn. Podcast không mặt: theo mẫu dưới (hình vẽ
   theo nội dung là ngoại lệ duy nhất của luật lấy khung từ video).
-- Lệnh: `zsh edit-video-by-style/scripts/thumbnail.sh "$P" <giây | cN@giây | ảnh> "<DÒNG 1>" "<DÒNG 2>" <số> [left|right] [vị trí] [phóng]`.
+- Lệnh bản dự phòng: `THUMB_TOP=<px> zsh edit-video-by-style/scripts/thumbnail.sh "$P" <giây | cN@giây | ảnh> "<dòng dẫn>" "<DÒNG CHÍNH>" <số> [left|right] [vị trí] [phóng]`.
+- Ảnh ChatGPT lưu bằng ảnh chụp vùng phóng to (không tải tệp khi David chưa cho phép), xuất 1280×720 về `publishing/thumbnail-N.jpg` kèm bản @160.
 
 ## Mẫu ảnh bìa podcast không mặt (mẫu: `standard-samples/thumbnail-podcast/standard.jpg`)
 Video chỉ có tiếng thì bìa **không có mặt người**, kể cả ảnh chụp riêng: bìa phải khớp thứ có trong video. Luật mặt người ở trên chỉ dùng cho video quay hình.

@@ -37,7 +37,8 @@ Quy trình video đã có skill đủ bước, nên Claude tự dựng. Chỉ gi
 |---|---|---|
 | Nghiên cứu video hình mẫu | Gemini (Chrome) | Kho hình mẫu (`knowledge-base/role-models/2-video-content.md`) chưa đủ cho loại video đang làm |
 | Đọc thử tiêu đề, mô tả và kế hoạch cảnh như "người xem lạ" | ChatGPT (Chrome) | Một lượt cho mỗi video trước khi xuất bản cuối: lượt kiểm độc lập cho phạm trù Thị trường |
-| Tạo ảnh minh hoạ hoặc ảnh bìa | ChatGPT hoặc Gemini (Chrome) | Chỉ khi kho ảnh của kênh không có ảnh hợp |
+| Tạo thumbnail video ngang | ChatGPT (Chrome) | Mặc định cho mọi thumbnail video ngang, từ khung hình thật của chính video, theo tiêu chuẩn đóng gói (`skills/video-production/modules/15-publishing/packaging-standard.md`); bản dựng bằng `thumbnail.sh` là dự phòng |
+| Tạo ảnh minh hoạ | ChatGPT hoặc Gemini (Chrome) | Chỉ khi kho ảnh của kênh không có ảnh hợp |
 | Soát mã cảnh | Codex (`codex-review.sh`) | Chỉ khi cảnh đồ hoạ chuyển động phức tạp |
 
 ### Bảng vai trò của từng công cụ

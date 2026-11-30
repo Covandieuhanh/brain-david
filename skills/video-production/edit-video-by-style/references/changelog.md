@@ -438,3 +438,5 @@ Sau bản đánh giá đối chiếu với kênh lớn (thể loại nói trư�
 - 2026-11-30 · Bố cục thu khung toàn cảnh giữ hình rõ ở điểm vào và ra, chữ chỉ hiện khi khung hình đã nhường chỗ. Lý do: dải khung Clip A cho thấy mờ chồng mặt khi chuyển và David thấy mặt bị che.
 
 - 2026-11-30 · Tăng thời gian chờ Chromium tải cảnh lên 60 giây. Lượt dựng Trước khi giúp vượt giới hạn mặc định 28 giây; chụp lại và xuất đúng quy trình đã đạt.
+
+- 2026-11-30 · Thumbnail video ngang: ChatGPT tạo từ khung hình thật của chính video, kiểu ảnh bìa video ngắn Sang Huỳnh (một hộp tối, dòng dẫn nhỏ, dòng chính tối đa năm chữ màu nhấn); bỏ viền chữ đen dày, dấu DAVID, ba tầng chữ, số khổng lồ, nhãn series; `thumbnail.sh` thành bản dự phòng cùng kiểu; thêm tiêu chuẩn đóng gói chung cho tiêu đề, mô tả, chữ trên thumbnail. Lý do: David chê thumbnail cũ "quá xấu", thấy ChatGPT tạo ảnh tốt hơn; David xác nhận hai lần ("Đổi theo hướng mới", "Xác nhận").
