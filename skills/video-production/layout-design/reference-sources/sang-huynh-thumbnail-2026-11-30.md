@@ -5,7 +5,7 @@ description: "Phiếu học ảnh bìa video ngắn và thumbnail video dài c�
 # Phiếu học thumbnail của Sang Huỳnh (30/11/2026)
 
 > Yêu cầu của David 30/11/2026: *"học phong cách thumnail của các video short của sang huỳnh đi nhé, tôi thấy phong cách đó khá đẹp … chứ thumnail cũ tôi thấy quá xấu, nên bỏ đi"*.
-> Trạng thái: **phiếu học, chưa thành quy trình.** Quy trình thumbnail hiện hành vẫn là khối 14 (`../../modules/14-thumbnail/README.md`) cho tới khi David xác nhận hai lần việc đổi quy trình.
+> Trạng thái: **đã thành quy trình** sau khi David xác nhận hai lần (30/11/2026): khối 14 (`../../modules/14-thumbnail/README.md`) và tiêu chuẩn đóng gói (`../../modules/15-publishing/packaging-standard.md`).
 
 ## 1. Nguồn
 

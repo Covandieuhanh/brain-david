@@ -6,7 +6,7 @@ description: "Kiến thức YouTube học từ lời giảng của kênh Aprilyn
 
 > Yêu cầu của David 30/11/2026: *"kênh này tôi yêu cầu bạn học nội dung của họ để lấy kinh nghiệm và kiến thức chứ không học thumnail nhé"*.
 > Vì vậy phiếu này chỉ ghi **kiến thức cô dạy** (đọc từ phụ đề tự động tiếng Anh). Hình thumbnail của kênh không phải nguồn học; phần hình học từ Sang Huỳnh (`sang-huynh-thumbnail-2026-11-30.md`).
-> Trạng thái: phiếu học, chưa thành quy trình. Đổi quy trình thumbnail và phát hành cần David xác nhận hai lần.
+> Trạng thái: phần áp dụng đã vào tiêu chuẩn đóng gói (`../../modules/15-publishing/packaging-standard.md`) sau khi David xác nhận hai lần (30/11/2026); phiếu này giữ nguồn và chi tiết.
 
 ## 1. Nguồn đã đọc trực tiếp
 
