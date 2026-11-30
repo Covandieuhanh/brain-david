@@ -185,10 +185,10 @@ const ONguoi = ({sceneId, start, o, noi_dung, khung, bam, nguoi_duoi = false}) =
   const sc = Math.max(w / ((cr - cl) * W), h / ((cb - ct) * H));
   // vùng nội dung = phía còn lại, chừa dải phụ đề
   // khung ngang: vùng nội dung cùng tâm dọc với ô người, để thẻ và ô người thẳng hàng (David góp ý 01/12/2026: căn giữa thì căn giữa hết)
-  const tamY = b.y + b.h / 2, nuaY = Math.min(tamY - aTop, SAFE.bottom - tamY);
+  const cardVerticalCenter = b.y + b.h / 2, cardHalfHeight = Math.min(cardVerticalCenter - aTop, SAFE.bottom - cardVerticalCenter);
   const area = LAND
-    ? (kc.phia === 'trai' && !o ? {x: b.x + b.w + SAFE.left * 0.8, y: tamY - nuaY, w: W - SAFE.right - (b.x + b.w + SAFE.left * 0.8), h: nuaY * 2}
-      : {x: SAFE.left, y: tamY - nuaY, w: b.x - SAFE.left * 1.8, h: nuaY * 2})
+    ? (kc.phia === 'trai' && !o ? {x: b.x + b.w + SAFE.left * 0.8, y: cardVerticalCenter - cardHalfHeight, w: W - SAFE.right - (b.x + b.w + SAFE.left * 0.8), h: cardHalfHeight * 2}
+      : {x: SAFE.left, y: cardVerticalCenter - cardHalfHeight, w: b.x - SAFE.left * 1.8, h: cardHalfHeight * 2})
     : duoi ? {x: SAFE.left, y: aTop, w: W - SAFE.left - SAFE.right * 0.4, h: b.y - aTop - 40}
       : {x: SAFE.left, y: b.y + b.h + 30, w: W - SAFE.left - SAFE.right * 0.4, h: SAFE.bottom - (b.y + b.h) - 60};
   const keepVideoClear = khung === 'full-view';

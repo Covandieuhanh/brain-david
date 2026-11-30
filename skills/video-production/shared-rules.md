@@ -20,6 +20,7 @@ ghi rõ là ngoại lệ. Thói quen làm việc chung (hỏi, chạy lệnh, cu
 - **Dùng kho hình mẫu linh hoạt.** Học bố cục, chuyển động, điểm nhìn, nhịp và âm thanh. Có thể dựng đồ họa phủ lên hình, bám chủ thể,
   đổi khung, thu phóng hoặc phối nhiều lớp khi chúng làm rõ ý hoặc tăng sức biểu đạt. Tự chuyển thể hoặc viết cảnh mới khi cần. Khi người
   nói đang hiện trong cảnh, giữ rõ mặt người nói qua cả chuyển động và điểm chuyển cảnh. Lời nói và tư liệu gốc là căn cứ về nội dung.
+  Mẫu là điểm tựa, không phải khuôn đo cứng: số đo, vị trí, cỡ chữ của mẫu chỉ là gợi ý. Sau khi phối, người dựng tự nhìn ảnh thử bằng mắt người xem và chỉnh cho cân đối: các khối cùng hàng thì cùng tâm hoặc cùng mép, chữ có thứ bậc rõ (một từ khoá chính, chữ phụ đủ đậm để đọc), khoảng trống hai bên cân nhau, ngắt dòng theo cụm nghĩa (David góp ý 01/12/2026: "thẩm mỹ cho người xem cần cân đối và phù hợp chứ đừng máy móc cố định theo mẫu quá").
 
 ## 1. Nội dung
 - **Không bịa đặt.** Phụ đề, chữ to, thẻ, màn hành động, màn chốt phải là **trích hoặc bỏ bớt lời người nói**, không diễn đạt lại. Tên riêng, con

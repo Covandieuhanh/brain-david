@@ -4,6 +4,11 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 01/12/2026 — Mẫu là điểm tựa, thẩm mỹ chỉnh theo mắt người xem
+- David: "thẩm mỹ cho người xem cần cân đối và phù hợp chứ đừng máy móc cố định theo mẫu quá nhé".
+- Lý do: khung thẻ cạnh người bám đúng công thức vùng của khuôn nên lệch tâm so với ô người, chữ phụ mảnh theo cỡ cố định; cần bước tự nhìn và chỉnh sau khi phối.
+- Câu mới ở `shared-rules.md` mục 0, ý "Dùng kho hình mẫu linh hoạt": số đo của mẫu chỉ là gợi ý; nhìn ảnh thử rồi chỉnh cân đối (cùng tâm hoặc cùng mép, thứ bậc chữ, khoảng trống cân, ngắt dòng theo cụm nghĩa).
+
 ## 01/12/2026 — Ô người thu nhỏ căn giữa khung, dòng chữ thẻ đậm hơn
 - David: "nếu có thu nhỏ màn hình lại thì cũng nên cho cân giữa màn hình, tôi thấy nó hơi thấp … font chữ … phải là in đậm hay gì đó, tự cân đối xem".
 - Lý do: ô người khung ngang được căn giữa vùng từ dưới dấu góc kênh tới mép an toàn dưới, nên tâm ô thấp hơn tâm khung; dòng thường trên thẻ đậm 500, nhỏ 0,62 lần cỡ gốc nên mảnh, lệch với hình mẫu Sang Huỳnh (chữ đậm, một từ khoá chính rất to).
