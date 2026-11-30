@@ -70,3 +70,5 @@ Bài học của lượt này:
 **Việc thử tiếp theo:** vẫn là NotebookLM trên Chrome đối chiếu nguồn ba tầng làm chủ.
 
 **Lượt nối tiếp cùng ngày:** David đưa năm đầu mối khách thật để cân đối. Claude phân tích theo ngành và đối chiếu catalog; Codex soát (44 giây, 35.553 token) chỉ ra phần suy rộng quá năm khách và việc thử còn quá to; Claude kiểm lại catalog thấy Codex đúng cả năm điểm và sửa: đổi nỗi đau thành giả thuyết cần xác nhận, thu mỗi việc thử về một việc một chỉ số.
+
+- 30/11/2026 · Bản đặc tả VELTRIX WORK: Claude sửa, Codex soát chéo 37 lượt tới khi "Đạt". Bài học: chạy lệnh sửa ở tiền cảnh và kiểm bằng grep trước khi chạy Codex; sửa chạy nền cùng Codex từng làm mất một lượt sửa mà không ai thấy.
