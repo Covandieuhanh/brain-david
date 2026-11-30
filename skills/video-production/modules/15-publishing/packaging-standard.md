@@ -22,12 +22,12 @@ description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đ
 
 ## 2. Chữ trên thumbnail
 
-- Hai tầng: **dòng dẫn** (nửa câu chữ thường, mở vòng tò mò) và **dòng chính** (tối đa năm chữ, in hoa, màu nhấn).
-- Cả hai tầng là **nguyên văn lời David** trong video (luật video đúng nguyên văn lời David); không đặt lời vào miệng David.
+- Chữ trên thumbnail là **phần đóng gói**, Claude được viết lại cho gợi câu hỏi hoặc cảm xúc, nhưng **chỉ nói điều có trong video**: không hứa điều video không có, không đặt vào ngoặc kép như lời David một câu David không nói (luật video đúng nguyên văn lời David chỉ áp cho phụ đề và chữ trong video).
+- Dòng chính tối đa năm chữ; có thể thêm một dòng dẫn nhỏ khi cần. Chữ **không gọi tên chủ đề** (đó là việc của tiêu đề) mà nói điều gây tò mò: mâu thuẫn, kết quả bất ngờ, lựa chọn, nỗi lo, con số có trong video. Ví dụ dở: "CÔNG NGHỆ AI" (nhãn chủ đề). Ví dụ tốt hơn: "HỌ ĐÃ CHỌN AI", "MÌNH THÌ SAO?".
 - Chữ nói **cảm xúc hoặc kết quả**; tiêu đề nói **chủ đề**. Hiểu trong hai giây ở cỡ điện thoại (bản @160).
 - **Thumbnail tự gây hứng thú:** giao diện YouTube mới cho thumbnail rất to, tiêu đề nhỏ; người xem lướt thumbnail trước, nên không dựa vào tiêu đề để gây tò mò.
 - **Đặt chữ ở một phần ba phía trên** (bài kiểm năm mươi phần trăm: che nửa dưới vẫn hiểu video nói gì, vì giao diện TV chỉ hiện nửa trên).
-- Mỗi thumbnail nghĩ ít nhất ba phương án chữ (đều là nguyên văn lời David) rồi chọn; phương án còn lại dùng khi thử nghiệm.
+- Mỗi thumbnail nghĩ ít nhất ba phương án chữ rồi chọn; phương án còn lại dùng khi thử nghiệm.
 - Không: chữ lặp tiêu đề, câu dài, con số không có trong lời nói, nhiều hơn một ý.
 
 ## 3. Tiêu đề
@@ -39,7 +39,7 @@ description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đ
 - **Video để được tìm thấy:** gõ chủ đề và dạng câu hỏi "cách…", "vì sao…" vào ô tìm kiếm YouTube ở cửa sổ ẩn danh, ghi các gợi ý tự điền (cụm người xem thật sự gõ); chọn cụm mà kênh nhỏ vẫn đứng trang đầu. Cụm đó nằm ở ba chỗ: tiêu đề, dòng đầu mô tả, và trong lời David nói (chọn cụm David đã nói; không có thì không ép).
 - Không chép nguyên tiêu đề người khác; chỉ mượn cấu trúc, và giữ giọng riêng của David để cả kênh không thành một khuôn.
 - Câu mở đầu video khớp tiêu đề, hình mở đầu khớp thumbnail trong năm giây đầu (khối 06).
-- Tiêu đề viết bằng lời người đăng, được diễn đạt lại, nhưng không thêm ý không có trong video.
+- Tiêu đề là phần đóng gói, viết bằng lời người đăng, được diễn đạt lại cho thu hút, nhưng không thêm ý không có trong video.
 
 ## 4. Mô tả
 
@@ -50,20 +50,21 @@ Mô tả và từ khoá quyết định ít hơn nhiều so với thumbnail, ti�
 
 ## 5. Yêu cầu gửi ChatGPT tạo thumbnail
 
-Claude mở ChatGPT qua Chrome, tải lên **khung hình thật của chính video** (một ảnh mỗi phương án) và gửi yêu cầu theo mẫu sau, điền phần trong ngoặc nhọn:
+Trước khi viết yêu cầu, Claude ghi cho từng phương án bốn dòng: **câu hỏi** người xem sẽ tự hỏi · **cảm xúc** · **nhân vật chính** · **ý tưởng hình** (bố cục, yếu tố thêm nếu cần). Ý tưởng hình chọn tự do theo câu hỏi và cảm xúc, ví dụ: người đứng trước cảnh sự kiện lớn có vòng khoanh hoặc mũi tên chỉ vào; chia đôi khung "họ" và "mình"; mặt phóng to với một câu hỏi lớn; kiểu hộp tối của Sang Huỳnh khi ý tưởng chỉ cần chữ và mặt.
+
+Claude mở ChatGPT qua Chrome, tải lên **khung hình thật của chính video** (có thể thêm khung thứ hai của cùng video làm cảnh nền) và gửi yêu cầu theo khung sau, điền phần trong ngoặc nhọn:
 
 ```text
-Tạo thumbnail YouTube 1280×720 (16:9) từ ảnh tôi gửi. Giữ nguyên khuôn mặt, kính, tóc, râu, trang phục và bối cảnh của người trong ảnh; không vẽ lại khuôn mặt, không làm mịn da, không đổi biểu cảm.
-Bố cục: người ở {bên phải | bên trái}, chừa {nửa trái | nửa phải} cho một hộp chữ màu tối gần đen (#111111, hơi trong), bo góc mềm, viền rất mảnh, đặt trong một phần ba phía trên của ảnh, không đè lên mặt. Bỏ các chi tiết rối ở nền để người là thứ nổi bật nhất.
-Trong hộp, căn giữa, hai dòng chữ tiếng Việt có dấu, viết đúng từng chữ:
-- Dòng nhỏ, chữ thường, màu trắng ngà (#F4F2EE), kiểu chữ không chân: "{dòng dẫn}"
-- Dòng lớn, chữ hẹp đậm in hoa, màu cam đất (#E79377): "{DÒNG CHÍNH}"
-Không viền chữ đen dày, không logo, không mũi tên, không biểu tượng, không thêm chữ nào khác. Ánh sáng tự nhiên, tương phản vừa phải, ảnh sắc nét.
+Tạo thumbnail YouTube 1280×720 (16:9) từ ảnh tôi gửi. Giữ nguyên khuôn mặt, kính, tóc, râu, trang phục của người trong ảnh; không vẽ lại khuôn mặt, không làm mịn da, không đổi biểu cảm.
+Mục tiêu tâm lý: người xem lướt qua sẽ tự hỏi "{câu hỏi}" và cảm thấy {cảm xúc}.
+Ý tưởng hình: {mô tả bố cục, vị trí người, cảnh nền, yếu tố thêm như mũi tên, vòng khoanh, chia khung}.
+Chữ tiếng Việt có dấu, viết đúng từng chữ, đặt trong một phần ba phía trên, không đè mặt: "{DÒNG CHÍNH}" (chữ hẹp đậm in hoa, màu cam đất #E79377 hoặc trắng ngà #F4F2EE trên nền tối) {+ dòng nhỏ "{dòng dẫn}" nếu có}.
+Người là thứ nổi bật nhất, bỏ chi tiết rối ở nền. Không viền chữ đen dày, không logo, không thêm chữ nào khác. Tương phản rõ, ảnh sắc nét.
 ```
 
 - **Mỗi video ít nhất hai phương án khác ý tưởng** (khác khoảng cách tò mò hoặc khác nhân vật chính), không chỉ khác màu.
 - **Hình động trên thumbnail:** thumbnail là ảnh tĩnh, không có hiệu ứng chuyển động; chuyển động thuộc về video (cảnh mở đầu, cắt cảnh). Cảm giác "đang diễn ra" lấy từ khoảnh khắc trong khung hình (đang nói, đang cười, đang làm), không thêm vệt mờ hay tia sáng giả.
-- Yếu tố thêm (mũi tên, vòng khoanh, chia khung trước và sau, làm mờ nền) chỉ dùng khi ý tưởng cần chỉ đúng một điểm mà ảnh chưa tự chỉ được; mặc định không thêm.
+- Yếu tố thêm (mũi tên, vòng khoanh, chia khung, làm mờ nền, cảnh nền là khung khác của cùng video) dùng khi ý tưởng cần; mỗi yếu tố phải phục vụ câu hỏi hoặc cảm xúc, không thêm cho vui.
 - Ảnh trả về: lưu bằng ảnh chụp vùng phóng to (tải tệp cần David cho phép), xuất 1280×720 về `publishing/thumbnail-N.jpg` kèm bản @160.
 
 ## 6. Bảng kiểm trước khi giao
@@ -71,7 +72,7 @@ Không viền chữ đen dày, không logo, không mũi tên, không biểu tư�
 | Kiểm | Đạt khi |
 |---|---|
 | Mặt | giống khung gốc: kính, râu, nếp mặt không bị vẽ lại; lệch rõ thì gửi lại một lần, vẫn lệch thì dùng bản dựng bằng `thumbnail.sh` |
-| Chữ | đúng từng chữ, đúng dấu tiếng Việt, đúng nguyên văn lời David |
+| Chữ | đúng từng chữ, đúng dấu tiếng Việt; chỉ nói điều có trong video; không phải nhãn chủ đề |
 | Hai giây | bản @160 đọc được dòng chính, nhận ra mặt |
 | Nửa trên | che nửa dưới vẫn thấy chữ và hiểu video nói gì |
 | Tự gây hứng thú | bỏ tiêu đề đi, chỉ nhìn thumbnail vẫn gợi một câu hỏi hoặc một cảm xúc |

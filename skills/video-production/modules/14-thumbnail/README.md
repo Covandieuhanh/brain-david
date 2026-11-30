@@ -2,7 +2,7 @@
 description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang, chỉ dùng hình của chính video đó."
 ---
 
-# Khối 14-thumbnail: Thumbnail YouTube 1280×720 (chỉ video ngang đăng YouTube): quay hình = ChatGPT tạo từ khung thật, hộp chữ kiểu Sang Huỳnh; podcast = nền hoạ tiết + hình + tiêu đề
+# Khối 14-thumbnail: Thumbnail YouTube 1280×720 (chỉ video ngang đăng YouTube): quay hình = ChatGPT tạo từ khung thật, bố cục theo ý tưởng; podcast = nền hoạ tiết + hình + tiêu đề
 
 **Dùng trong:** làm video, ghép vlog, podcast
 **Đầu vào:** quay hình: khung của CHÍNH video này (gửi ChatGPT) / ảnh David gửi riêng cho video này · podcast không mặt: tiêu đề + tên hình
@@ -16,7 +16,7 @@ description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang, chỉ dùng
 
 ## Luật
 - Skill chỉ làm thumbnail khi video xuất **ngang** và đăng YouTube (Claude tự quyết theo hướng nội dung và `channel.json`, ghi báo cáo). Video dọc: chỉ ghi mốc khung bìa đề xuất.
-- **Thumbnail video ngang do ChatGPT tạo từ khung hình thật của chính video này** (Claude gửi khung hình kèm yêu cầu qua Chrome), theo kiểu ảnh bìa video ngắn Sang Huỳnh: một hộp tối bo góc gồm dòng dẫn nhỏ chữ thường và dòng chính chữ hẹp đậm in hoa màu nhấn, dòng chính tối đa năm chữ, nguyên văn lời David; không viền chữ đen dày, không dấu DAVID, không logo; mỗi video ít nhất hai phương án khác ý tưởng; bản dựng bằng `thumbnail.sh` theo cùng kiểu là dự phòng khi ChatGPT lỗi hoặc vẽ mặt khác đi.
+- **Thumbnail video ngang do ChatGPT tạo từ khung hình thật của chính video này** (Claude gửi khung hình kèm yêu cầu qua Chrome). Mỗi thumbnail bắt đầu từ một câu hỏi và một cảm xúc người xem sẽ có; chữ trên thumbnail tối đa năm chữ, được viết lại cho gợi tò mò hoặc cảm xúc nhưng chỉ nói điều có trong video; bố cục chọn theo ý tưởng (kiểu hộp tối của Sang Huỳnh là một lựa chọn), được thêm mũi tên, vòng khoanh, cảnh nền hay chia khung khi ý tưởng cần; giữ nguyên mặt David, không logo bên khác; mỗi video ít nhất hai phương án khác ý tưởng. Bản dựng bằng `thumbnail.sh` (kiểu hộp tối) là dự phòng khi ChatGPT lỗi hoặc vẽ mặt khác đi.
 - Cách viết yêu cầu gửi ChatGPT, cách chọn chữ, chọn khung và cách kiểm ảnh trả về: **tiêu chuẩn đóng gói** ở `../15-publishing/packaging-standard.md` (một nguồn chung cho tiêu đề, mô tả và chữ trên thumbnail).
 - Chọn khung: xem `frame-sheet.jpg`/`half_XX.jpg`, lấy khoảnh khắc cảm xúc mạnh nhất, mặt rõ, mắt mở; video ngang thì Claude tự quyết có làm thumbnail theo `channel.json`.
 - Tiêu đề và thumbnail bổ sung cho nhau, không lặp chữ. Người dựng rà soát bản @160 (cỡ điện thoại); nếu không đọc được chữ thì giảm bớt chữ.
