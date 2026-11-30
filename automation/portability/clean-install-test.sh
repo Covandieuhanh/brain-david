@@ -44,7 +44,7 @@ buoc "đồng bộ kéo về (sync.sh --pull) thật sự kéo được" bash -c
 P="$TAM/ticket-test"
 buoc "mở phiếu việc quy trình gốc (mã ROOT)" python3 -I automation/work-ticket/work-ticket.py open ROOT "$P"
 buoc "bước kế tiếp của phiếu" python3 -I automation/work-ticket/work-ticket.py next "$P"
-buoc "đánh dấu bước goals" python3 -I automation/work-ticket/work-ticket.py done "$P" goals --note "Mục tiêu thử máy sạch. Xong khi: mọi bước đạt."
+buoc "đánh dấu bước goals" python3 -I automation/work-ticket/work-ticket.py done "$P" goals --note "Mục tiêu thử máy sạch. Tiêu chí nghiệm thu: mọi bước đạt."
 buoc "phiếu chưa đủ bước thì check báo chưa đạt (mã thoát 1)" bash -c "out=\$(python3 -I automation/work-ticket/work-ticket.py check '$P' 2>&1); rc=\$?; echo \"\$out\"; [ \$rc = 1 ] && echo \"\$out\" | grep -q 'CHƯA ĐẠT'"
 buoc "bài thử của công cụ phiếu việc" python3 -I automation/work-ticket/test_work_ticket.py
 

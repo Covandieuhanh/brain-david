@@ -5,7 +5,7 @@ description: "Tái bản bộ skill video lần 1 (10/11): bảng 164 luật, m�
 # Tái bản bộ video — lần 1 (10/11/2026)
 
 **Mục tiêu:** bộ skill video chỉ còn một bản luật hiện hành: mỗi luật một nguồn duy nhất, không ngày, không "thay luật cũ", không câu tự mâu thuẫn.
-**Xong khi** (skill `restructure`): (1) bảng dưới đủ, mỗi dòng có nguồn trong bản mới · (2) công cụ đo "Chưa cần tái bản", câu trùng 0 ·
+**Tiêu chí nghiệm thu** (skill `restructure`): (1) bảng dưới đủ, mỗi dòng có nguồn trong bản mới · (2) công cụ đo "Chưa cần tái bản", câu trùng 0 ·
 (3) `check-sample.py` giữ nguyên + một việc thật David chấm đạt · (4) tag `tai-ban-video-1`, dòng `history.md`, đã push lên GitHub.
 
 Mốc trước: tag `tai-ban-video-1-truoc` (commit 8fb5b77).
@@ -172,7 +172,7 @@ Phân xử theo `working-standards.md` mục 0: lời David > ngày chốt gần
 |---|---|---|---|---|---|
 | C1 | edit-video-by-style: hỏi một lần đầu gồm "chữ bìa, câu chốt, cảnh chính, khung xuất" | edit-video-by-style | edit-video-by-style, multichannel-distribution cổng 1 | 08/11 | **ngược một phần** với thoi-quen mục 2 "phần cứng không hỏi (màn chốt)" 10/11 → thắng 10/11: không hỏi câu chốt |
 | C2 | edit-video-by-style luật riêng 2–8 (topic tối đa 3 chữ, bố cục, action/cta, làm sạch, face_place, không bản DaVinci, học 20 video: listItem, thẻ tóm tắt, CHAPTERS) | edit-video-by-style | edit-video-by-style | 04–08/11 | sống |
-| C3 | Chọn chế độ, đầu vào, khung xuất, công thức 12 bước, bảng phụ thuộc, tiêu chí đạt, sửa góp ý, cấu trúc, Xong khi | edit-video-by-style | edit-video-by-style | 08/11 | sống |
+| C3 | Chọn chế độ, đầu vào, khung xuất, công thức 12 bước, bảng phụ thuộc, tiêu chí đạt, sửa góp ý, cấu trúc, Tiêu chí nghiệm thu | edit-video-by-style | edit-video-by-style | 08/11 | sống |
 | C4 | podcast: chỉ nội dung gốc, không cắt, cỡ vừa phải, không thẻ tiêu đề/bìa, không số tập, thanh thời gian, màn chốt nguyên văn, học Hieu Nguyen (30 %), học 20 podcast | podcast SKILL | podcast SKILL | 04–10/11 | sống |
 | C5 | podcast: "thumbnail khuôn cố định câu hỏi/câu trích 2–3 tầng" | khối 14 (mẫu không mặt) | podcast SKILL | 04/11 | **cũ** phần chữ (06/11 mẫu không mặt: tiêu đề 2–6 từ) |
 | C6 | podcast: hỏi một lần (chữ thumbnail, TOPICS, nền) + cổng chụp thử | podcast SKILL | podcast SKILL | 06/11 | sống |
@@ -181,9 +181,9 @@ Phân xử theo `working-standards.md` mục 0: lời David > ngày chốt gần
 | C9 | highlight 7A/7B: lệnh, cut-list.js, ENDCARD, tông, nhạc | highlight SKILL | highlight SKILL | 04–10/11 | sống, bỏ phần dựng thẻ cuối (mẫu tự bỏ ở dọc ngắn) |
 | C10 | highlight 7B "hình dày theo lời — mỗi cụm lời một biểu tượng ở đoạn không có cảnh" (học Pháp Hoà) | highlight SKILL | highlight SKILL | 04/11 | **ngược một phần** với A4 (10/11) → câu hỏi 2 |
 | C11 | Mô tả skill + tiêu chí đạt highlight còn ghi "thẻ cuối 'Bản đầy đủ trên kênh …'" | highlight SKILL | highlight SKILL | 08/11 | **cũ** (10/11) |
-| C12 | analyze-reference-video: cửa vào, 3 điều, Xong khi 6 dòng | analyze-reference-video | analyze-reference-video | 08/11 | sống; Xong khi #2 "màu, font, nét vẽ, chuyển động, nhạc không đổi" **ngược** với A2 → câu hỏi 4 |
+| C12 | analyze-reference-video: cửa vào, 3 điều, Tiêu chí nghiệm thu 6 dòng | analyze-reference-video | analyze-reference-video | 08/11 | sống; Tiêu chí nghiệm thu #2 "màu, font, nét vẽ, chuyển động, nhạc không đổi" **ngược** với A2 → câu hỏi 4 |
 | C13 | layout-design §1 "Thẩm mỹ không đổi, không chép màu, font, chuyển động" | layout-design | layout-design §1 | 07/11 | **cũ** (10/11 chỉ giữ chữ ký) |
-| C14 | multichannel-distribution: vai trò, 8 bước 2 cổng, làm song song, luật riêng, Xong khi | multichannel-distribution | multichannel-distribution | 05–10/11 | sống |
+| C14 | multichannel-distribution: vai trò, 8 bước 2 cổng, làm song song, luật riêng, Tiêu chí nghiệm thu | multichannel-distribution | multichannel-distribution | 05–10/11 | sống |
 | C15 | Hồ sơ: đổi số → sửa hồ sơ + nhật ký; hai hình mẫu mâu thuẫn → hình mẫu chính | brand-profiles/README | brand-profiles/README, overview | 04/11 | sống |
 | C16 | brand-profiles/shared.md: khoá đã bỏ (gạch), `nhac.*` mức 30–33 LU | brand-profiles/shared.md | brand-profiles/shared.md | 05–07/11 | **cũ** phần mức nhạc (06/11) và dòng khoá đã bỏ |
 | C17 | Giọng văn David: quan sát, giữ/bỏ, nâng cấp giọng, 8 luật khi viết, ví dụ | brand-profiles/david-brand-voice.md | writing-voice | 05–06/11 | sống (bỏ ngày đọc) |
@@ -211,7 +211,7 @@ A8, A9, A15, A20, A23, A28, A48, A56, A60 (hashtag 2–3), B16, B21, B26, B32, B
    ➡️ Đề xuất: đổi thành *hình theo ý cần hiểu, không lấp từng cụm*; 3 clip Đi trainer vẫn là mẫu về cách dựng (chữ chính, nhạc, màn chốt). · Khác: giữ dày như mẫu.
 3. **Vlog ghép:** mẫu còn thẻ tiêu đề trên đoạn ghép mở đầu, teaser "TẬP NÀY CÓ GÌ?", kết "lời mời theo dõi" — xung đột với "không thẻ tít mặc định, chữ trên video nguyên văn".
    ➡️ Đề xuất: giữ đoạn ghép mở đầu; thẻ tiêu đề chỉ ghi tên chương trình / tên nơi (nhãn cố định) hoặc lời nguyên văn; bỏ "TẬP NÀY CÓ GÌ?" và lời mời tự viết. · Khác: giữ nguyên mẫu vlog như cũ.
-4. **Học video mẫu — "Xong khi" số 2** còn ghi "màu, font, nét vẽ, chuyển động, nhạc kênh không đổi", trái với "thẩm mỹ chỉ giữ chữ ký".
+4. **Học video mẫu — "Tiêu chí nghiệm thu" số 2** còn ghi "màu, font, nét vẽ, chuyển động, nhạc kênh không đổi", trái với "thẩm mỹ chỉ giữ chữ ký".
    ➡️ Đề xuất: sửa thành *"chữ ký nhận diện (cam, hai font, thành phần cố định) không đổi"*. · Khác: giữ nguyên.
 5. **Việc thật để chấm (bước 5):** ➡️ Đề xuất: làm một đoạn khoảng 30–60 s trọn một ý từ `episode-five-money-principles` (video người nói ngang, đã có dự án) theo bản luật mới, chỉ render khi David đồng ý. · Khác: một clip highlight dọc.
 
@@ -246,7 +246,7 @@ Claude thêm "## Tái bản 1" vào đầu 3 nhật ký thay đổi (edit-video-
 ## Bước 6 — Đóng mốc
 Tag `tai-ban-video-1`, dòng trong `skills/restructure/history.md`, push lên GitHub. Ngưỡng `rule-sets.json` giữ nguyên (sau khi sửa công cụ đo mới biết có lệch không).
 
-## Đối chiếu "Xong khi"
+## Đối chiếu "Tiêu chí nghiệm thu"
 1. Bảng đủ, mỗi dòng có nguồn duy nhất — **đạt**.
 2. Công cụ đo "Chưa cần tái bản" — **đạt** sau khi sửa công cụ đo (`\bTHAY\b` chỉ bắt chữ in hoa): dấu ngày 1 · ghi đè 5 (đều là "thay cho" thường) · trùng 0 · dòng 3081.
 3. Mẫu chuẩn giữ nguyên — **đạt**; việc thật — đã gửi, **chờ David chấm**.

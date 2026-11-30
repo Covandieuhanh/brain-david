@@ -126,7 +126,7 @@ Không bỏ luật nào David đã chốt; không thêm luật mới.
 David đã trả lời (14/11, qua phiên điều phối): luật không zoom **chỉ cấm hình quay**; Ken Burns trên ảnh và đẩy khung trong motion graphic vẫn được dùng. Luật đã được viết ở shared-rules mục 2 (nguồn), khối 07 mục 4 và scene-design trỏ về đó, lời David được ghi vào sổ edit-video; dòng cũ trong common-errors đã được xoá.
 
 ## Đã viết lại
-- Đã sửa 29 file bộ video và tạo 3 sổ mới; không đổi code, tên khoá, lệnh; "Xong khi" giữ nguyên ý (chỉ sửa khi câu trong đó mâu thuẫn với luật mới: không có trường hợp nào).
+- Đã sửa 29 file bộ video và tạo 3 sổ mới; không đổi code, tên khoá, lệnh; "Tiêu chí nghiệm thu" giữ nguyên ý (chỉ sửa khi câu trong đó mâu thuẫn với luật mới: không có trường hợp nào).
 - Đã bỏ 11 dấu ngày và lời kể "(David 13/11/2026 …)", gộp 2 câu trùng (tự chọn theo selection-guide.md) về `shared-rules.md` mục 4.
 - Đã viết lại 13 nhóm mâu thuẫn: zoom (4), ảnh thật so với biểu tượng (2), cổng hỏi / chờ David còn sót lại (7).
 - Mục "Nhật ký" ở cuối 5 SKILL.md và 5 hồ sơ `.md` đã chuyển về sổ; sổ mới có khối `description:` và được link từ SKILL.md / README.

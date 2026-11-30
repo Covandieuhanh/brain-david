@@ -13,7 +13,7 @@ Mọi skill tự làm việc theo một bộ thói quen chung: đúng quy trình
 1. Phạm vi: 5 skill video, `requirements-gathering`, các khối dùng chung và `david.md`, `AGENTS.md`, `MEMORY.md`. Bỏ qua `playwright-cli`.
 2. Có một file thói quen chung, mọi skill đọc file này trước; trong skill chỉ thêm "cổng kiểm" ngắn ở bước dễ sai.
 3. Claude rà soát trước (trùng lặp, mâu thuẫn, lỗi thời), David quyết định từng chỗ rồi mới sửa.
-4. Mỗi skill có danh sách "Xong khi" 5–8 dòng do David duyệt; skill chạy một việc thật đạt đủ tiêu chí mà không phải sửa lại.
+4. Mỗi skill có danh sách "Tiêu chí nghiệm thu" 5–8 dòng do David duyệt; skill chạy một việc thật đạt đủ tiêu chí mà không phải sửa lại.
 5. Mỗi bước được làm trong một phiên ngắn và được theo dõi ở file này.
 
 ## Đã chốt (vòng 2, 08/11/2026): nội dung file thói quen chung
@@ -32,13 +32,13 @@ Mọi skill tự làm việc theo một bộ thói quen chung: đúng quy trình
 - [x] Bước 2: viết file thói quen chung rồi David duyệt
   - [x] Bản nháp: `skills/working-standards.md` (08/11)
   - [x] David duyệt 08/11
-- [x] Bước 3: tinh gọn từng skill và viết "Xong khi" (mỗi skill một phiên)
-  - [x] requirements-gathering (08/11: 2–3 gợi ý, bỏ "kinh doanh", một vòng gộp / thiết kế nhiều vòng, "Xong khi" 7 dòng David duyệt)
-  - [x] multichannel-distribution (08/11: đọc trước 2 file, cổng 1 gộp mọi lựa chọn, clip tự chọn theo bốn câu, bước nhẹ 0·7·8, "Xong khi" 7 dòng)
-  - [x] edit-video-by-style (08/11: hỏi một lần đầu, bỏ con số cố định/thẻ tiêu đề/2 trạng thái, màn chốt nguyên văn, bước nhẹ 1·2·5, "Xong khi" 7 dòng; sửa 1 dòng scene-design và multi-clip)
-  - [x] edit-podcast (08/11: hỏi một lần và giữ cổng chụp thử, bỏ thẻ tên tập/số nhịp/2 trạng thái, màn chốt nguyên văn, phụ đề dọc cỡ 58, "Xong khi" 7 dòng)
-  - [x] cut-highlights (08/11: mọi chữ nguyên văn, màn chốt một luật, thẻ cuối không nút phát/không câu Claude viết, bỏ số nhịp, "Xong khi" 7 dòng)
-  - [x] analyze-reference-video (08/11: đọc trước thói quen chung, phiếu học là cổng hỏi duy nhất, tải 720p chỉ để học rồi xoá, bước nhẹ 1–3 ở layout-design, "Xong khi" 6 dòng)
+- [x] Bước 3: tinh gọn từng skill và viết "Tiêu chí nghiệm thu" (mỗi skill một phiên)
+  - [x] requirements-gathering (08/11: 2–3 gợi ý, bỏ "kinh doanh", một vòng gộp / thiết kế nhiều vòng, "Tiêu chí nghiệm thu" 7 dòng David duyệt)
+  - [x] multichannel-distribution (08/11: đọc trước 2 file, cổng 1 gộp mọi lựa chọn, clip tự chọn theo bốn câu, bước nhẹ 0·7·8, "Tiêu chí nghiệm thu" 7 dòng)
+  - [x] edit-video-by-style (08/11: hỏi một lần đầu, bỏ con số cố định/thẻ tiêu đề/2 trạng thái, màn chốt nguyên văn, bước nhẹ 1·2·5, "Tiêu chí nghiệm thu" 7 dòng; sửa 1 dòng scene-design và multi-clip)
+  - [x] edit-podcast (08/11: hỏi một lần và giữ cổng chụp thử, bỏ thẻ tên tập/số nhịp/2 trạng thái, màn chốt nguyên văn, phụ đề dọc cỡ 58, "Tiêu chí nghiệm thu" 7 dòng)
+  - [x] cut-highlights (08/11: mọi chữ nguyên văn, màn chốt một luật, thẻ cuối không nút phát/không câu Claude viết, bỏ số nhịp, "Tiêu chí nghiệm thu" 7 dòng)
+  - [x] analyze-reference-video (08/11: đọc trước thói quen chung, phiếu học là cổng hỏi duy nhất, tải 720p chỉ để học rồi xoá, bước nhẹ 1–3 ở layout-design, "Tiêu chí nghiệm thu" 6 dòng)
   - [x] 3 file bộ não (08/11: david.md 3.1/3.8/5 trỏ nguồn chính; AGENTS thêm thoi-quen vào bảng đọc, rút gọn mục giữ bộ não; global-instructions trỏ thoi-quen; 2 ghi nhớ chuyển vào archive, 3 ghi nhớ được rút ngắn, 9 ghi nhớ được sửa theo N8/N9/C2/C4/C7/T3/T8; MEMORY khớp 33 file)
 - [x] Phiên A (08/11): tinh gọn khối 05, 06, 07, 08, 13, 15, 17, 19, `modules/README`, `shared-rules` mục 0 (N9); bỏ chữ "2 trạng thái là mặc định" ở scene-design, asset-library, Illus, vlog_edl, highlights.md; mã nguồn: thẻ cuối luôn là "Bản đầy đủ trên kênh …" (bỏ "XEM BẢN ĐẦY ĐỦ" và `tease`), phụ đề podcast dọc là cụm 5–8 chữ ở mọi độ dài
   - [x] David đồng ý 08/11: câu mời bình luận / câu hỏi tự xét / "gỡ" theo luật kênh nằm ở mô tả và bình luận ghim, không đưa lên video (khối 08, shared-rules)
@@ -49,7 +49,7 @@ Mọi skill tự làm việc theo một bộ thói quen chung: đúng quy trình
 ## Code còn lệch với skill
 Đã sửa ở phiên A (08/11).
 
-## Xong khi (mục não, David duyệt 08/11)
+## Tiêu chí nghiệm thu (mục não, David duyệt 08/11)
 1. Mỗi luật chỉ có một nguồn duy nhất; chỗ khác chỉ có một dòng trỏ về nguồn đó.
 2. Không có ghi nhớ nào mâu thuẫn với luật đã chốt hoặc trỏ tới đường dẫn không tồn tại.
 3. `MEMORY.md` khớp từng file (33/33, đã kiểm 08/11).

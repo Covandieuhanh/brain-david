@@ -42,7 +42,7 @@ Chỉ ghi đã kiểm chứng sau khi xem cả khung xuất lẫn đoạn phát 
 - `../layout-design/reference-sources/`: các nguồn đã học, mỗi nguồn một file.
 - [references/changelog.md](references/changelog.md): sổ quyết định theo ngày kèm lý do (không đọc lúc làm việc).
 
-## Xong khi
+## Tiêu chí nghiệm thu
 1. Phiếu học nằm trong `reference-sources/` và đã báo David.
 2. Kho có thêm cách kể (bố cục, chuyển động, nhịp) viết lại theo bộ nhận diện chung, với tình huống áp dụng, ảnh thử khung dọc và ngang trên tư liệu thật, và David đã duyệt trước khi dùng.
 3. `layout.md` / `audio.md` có dòng mới, ghi rõ "đã có code" hay "chưa có code".

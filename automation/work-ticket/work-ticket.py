@@ -345,7 +345,7 @@ def lenh_kiem(P):
         thoat(f'⛔ không ghi được sổ đạt {SO} ({e}): chạy lại work-ticket.py check ngoài hộp cát (quyền ghi thư mục nhà)')
     print(f'✓ Phiếu quy trình {la["la"]} ĐẠT: {len(la["buoc"])} bước đủ bằng chứng · {len(dau_ra)} đầu ra đã ghi vào sổ đạt')
     if con:
-        print('  Còn bước sau khi đạt (chưa được báo xong khi chưa làm): ' + ', '.join(b['id'] for b in con))
+        print('  Còn bước sau khi đạt (chưa được báo hoàn thành khi chưa làm): ' + ', '.join(b['id'] for b in con))
         print(huong_dan(con[0], P, la))
     if any(b.get('mat') for b in la['buoc']):
         print('  Phần đẹp, đúng ý: đã có ghi chú mắt xem ở các bước "mat"; báo cáo giao nêu lại các mốc đã xem.')

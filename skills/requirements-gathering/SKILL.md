@@ -35,7 +35,7 @@ Claude tự xếp loại việc, David không cần nói "grill me":
 | **Thiết kế lớn** (kế hoạch, chiến lược, skill hoặc quy trình mới) | **Nhiều vòng** tới khi hết điểm chưa rõ |
 | David nói **"grill me" / "hỏi kỹ"** | Nhiều vòng, kể cả việc nhỏ |
 
-Mỗi vòng **tối đa 5 câu**. **Cây quyết định:** mỗi vòng Claude chỉ hỏi câu đã đủ điều kiện (không phụ thuộc câu còn bỏ ngỏ); câu phụ thuộc thì để vòng sau. Xong khi mọi nhánh đã được đi qua.
+Mỗi vòng **tối đa 5 câu**. **Cây quyết định:** mỗi vòng Claude chỉ hỏi câu đã đủ điều kiện (không phụ thuộc câu còn bỏ ngỏ); câu phụ thuộc thì để vòng sau. Vòng hỏi hoàn thành khi mọi nhánh đã được đi qua.
 
 **Sự thật thì Claude tự tra** (file, bộ nhớ, skill, web, công cụ), chạy song song; **quyết định thì hỏi David**. Claude không hỏi điều đã có hoặc tra được.
 
@@ -47,7 +47,7 @@ Mỗi vòng **tối đa 5 câu**. **Cây quyết định:** mỗi vòng Claude c
 4. David trả lời (thường bằng giọng nói): Claude hiểu theo ý, chấp nhận chữ bị lệch; chỉ hỏi lại khi hiểu được nhiều cách (tín hiệu 1). Thiết kế lớn thì mở vòng tiếp theo.
 4b. **Thiết kế lớn (nhiều vòng): Claude ghi ngay vào file** `projects/interviews/<ngày>-<chủ-đề>.md` sau mỗi câu trả lời: câu hỏi · đề xuất · **đã chốt**.
    Phiên dài hay phiên bị ngắt vẫn không mất gì; cuối buổi Claude thêm phần tóm tắt các quyết định và việc còn bỏ ngỏ.
-5. **Trình bốn phần** khi hết điểm chưa rõ: Mục tiêu (một dòng kèm 2–4 dòng **Xong khi**, `working-standards.md` mục 5) · Kế hoạch (diễn giải 3–6 dòng: làm gì, cho ai, ra gì, ở đâu, theo luật nào, cái gì **không** làm; "chọn X vì Y") · Quy trình · Thực thi.
+5. **Trình bốn phần** khi hết điểm chưa rõ: Mục tiêu (một dòng kèm 2–4 dòng **Tiêu chí nghiệm thu**, `working-standards.md` mục 5) · Kế hoạch (diễn giải 3–6 dòng: làm gì, cho ai, ra gì, ở đâu, theo luật nào, cái gì **không** làm; "chọn X vì Y") · Quy trình · Thực thi.
 6. **Chờ "duyệt"** ("duyệt", "ok", "đồng ý", "đúng", "làm đi" đều tính). Chưa có lời duyệt thì Claude không tạo, không sửa file nào. David sửa phần nào thì Claude trình lại phần đó và chờ lần nữa.
 7. Làm xong: Claude báo cáo theo `working-standards.md` mục 4.
 
@@ -70,12 +70,12 @@ bốn phần: Mục tiêu · Kế hoạch · Quy trình · Thực thi   ← khi 
 Bạn trả lời "đồng ý" / "duyệt" hoặc sửa câu nào nhé.
 ```
 
-## Xong khi
+## Tiêu chí nghiệm thu
 
 1. Vòng 1 mở bằng một dòng tên chuyên gia có thật; vòng sau không lặp lại dòng này.
 2. Mỗi vòng tối đa 5 câu, câu nào cũng có 2–3 gợi ý, đề xuất đứng đầu.
 3. Không câu nào hỏi điều đã có trong file, bộ nhớ, đã được skill định, hoặc tra được.
-4. bốn phần có diễn giải 3–6 dòng, nói rõ cả điều **không** làm, kèm Mục tiêu và Xong khi.
+4. bốn phần có diễn giải 3–6 dòng, nói rõ cả điều **không** làm, kèm Mục tiêu và Tiêu chí nghiệm thu.
 5. Không file nào bị tạo hay sửa trước khi David "duyệt" bốn phần. Sau duyệt: Claude không hỏi gì ngoài tín hiệu nặng, báo cáo cuối có đủ "đã chọn X vì Y".
 6. Giữa chừng gặp tín hiệu thì Claude dừng đúng bước, không tự đoán.
 7. Sau "duyệt" Claude làm liên tục không ngắt quãng, không phải làm lại vì hiểu sai.
@@ -83,9 +83,9 @@ Bạn trả lời "đồng ý" / "duyệt" hoặc sửa câu nào nhé.
 
 ## Nhật ký
 ## Tái bản 3 — 14/11/2026: bản luật viết lại từ bảng `projects/upgrades/republish-3-questions.md` (24 dòng; không bỏ luật nào). Luật "trình bốn phần trước mọi việc, chờ duyệt" (việc #22) cùng phần miễn, cách chọn từng điểm, "làm đi" nghĩa là theo mặc định, continuous-learning: nguồn duy nhất là `working-standards.md` mục 2, skill chỉ còn một dòng trỏ về. Bỏ hàng trùng "sản phẩm từ tài nguyên" (đã có ở bảng Độ sâu). Diễn giải 3–6 dòng ghép vào bước trình bốn phần; "chờ ok" thành "chờ duyệt". Sửa tên cũ "thoi-quen" thành `working-standards.md`. "Nội dung của David" trỏ về chuẩn mực làm việc mục 0 và ghi nhớ (AGENTS, luật không tự động vào mạng xã hội và quyền riêng tư nay là luật về mạng xã hội).
-- 2026-11-14 · Claude học từ bài "16 bài học sau 1000 giờ dùng Claude" (Nhật Anh AI, mẹo 5): skill grill-me bản tiếng Việt ghi từng câu trả lời vào file ngay, nên thêm bước 4b và Xong khi 8.
+- 2026-11-14 · Claude học từ bài "16 bài học sau 1000 giờ dùng Claude" (Nhật Anh AI, mẹo 5): skill grill-me bản tiếng Việt ghi từng câu trả lời vào file ngay, nên thêm bước 4b và Tiêu chí nghiệm thu 8.
 - 2026-11-11 · David: "Hạn chế hỏi những thứ theo tiêu chí nhất có thể… mục tiêu cuối cùng của tôi luôn là đưa tài nguyên vào và chờ kết quả là xong." Nguyên nhân: ở video cuộc gọi hợp tác, Claude đưa khung hình vào câu hỏi dù skill đã định khung theo gốc, đề xuất đứng đầu (dọc) trái với mặc định, David không trả lời câu đó thì Claude lấy đề xuất của mình và làm sai. Sửa: sản phẩm từ tài nguyên thì không hỏi; đề xuất đứng đầu là mặc định của skill; câu không được trả lời hoặc David nói "làm đi" thì theo mặc định; chỉ tín hiệu nặng mới dừng. Thay luật cũ "làm đi ≠ chốt lựa chọn".
 ## Tái bản 2 — 10/11/2026: bản luật viết lại từ bảng `projects/upgrades/restructure-2-questions.md` (24 dòng; không bỏ luật nào). Bỏ dấu "(chốt 05/11/2026)" và ví dụ có ngày ở tín hiệu 1 (sự việc ngày 05/11: Claude tự đoán câu "không biết thông tin nào khi mà đăng lên" rồi render là sai; giữ ở ghi nhớ `rule-ask-yourself-when-unclear`). Gộp hai câu "tự tra / không hỏi điều tra được" làm một; "tối đa 5 câu" chỉ nói một lần; thêm lại "Claude tự xếp loại việc" (luật của bản đầu bị mất ở lần chuẩn hoá); ghi rõ chữ lệch chỉ hỏi lại khi hiểu được nhiều cách; ngoại lệ tự chọn và phần cố định không hỏi trỏ về thoi-quen mục 2; "nội dung của David" trỏ AGENTS, luật không tự động vào mạng xã hội và quyền riêng tư.
 - 2026-11-05 · Claude học grill-me / grilling (mattpocock/skills): hỏi theo vòng theo cây quyết định, đề xuất có thể "đồng ý" được, sự thật thì tự tra, nhiều vòng cho việc lớn.
 - 2026-11-05 · Claude tự nhận diện lúc cần hỏi (6 tín hiệu), hỏi cả giữa chừng — David: "tự nhận diện vấn đề để tự hỏi lại tôi chứ không cần tôi yêu cầu".
-- 2026-11-08 · chuẩn hoá (`projects/standardize-skills.md` bước 3): mỗi câu 2–3 gợi ý với đề xuất đứng đầu; khách gồm hai nhóm: người lần đầu dẫn người, và người xem; bỏ "kinh doanh"; sản phẩm thì một vòng gộp, thiết kế lớn thì nhiều vòng; "làm đi" không phải là chốt lựa chọn; trỏ `working-standards.md`; rút gọn mô tả, bỏ mục lặp; thêm "Xong khi".
+- 2026-11-08 · chuẩn hoá (`projects/standardize-skills.md` bước 3): mỗi câu 2–3 gợi ý với đề xuất đứng đầu; khách gồm hai nhóm: người lần đầu dẫn người, và người xem; bỏ "kinh doanh"; sản phẩm thì một vòng gộp, thiết kế lớn thì nhiều vòng; "làm đi" không phải là chốt lựa chọn; trỏ `working-standards.md`; rút gọn mô tả, bỏ mục lặp; thêm "Tiêu chí nghiệm thu".

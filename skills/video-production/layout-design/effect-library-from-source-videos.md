@@ -51,7 +51,7 @@ David được phép dùng (trên máy và Drive `videos/<mã video gốc>/sourc
 ## Điểm duyệt
 Không có điểm duyệt kế hoạch bốn phần (đã có quy trình). Hiệu ứng mới viết lại trong kho cần David duyệt ảnh thử khung dọc và khung ngang rồi mới dùng. Đổi bộ nhận diện chung (màu chủ đạo, font) thì hỏi David trước (điểm duyệt thông tin về David).
 
-## Xong khi
+## Tiêu chí nghiệm thu
 - Mọi kiểu có mẫu trong kho có một cảnh trong bản xem, hoặc có dòng "chưa có cảnh đủ điều kiện" / "chưa viết lại theo bộ nhận diện chung" kèm lý do; không cảnh nào dùng hiệu ứng lưu trữ.
 - Mỗi cảnh có dòng cái khó → nguyên lý → hiệu ứng; đọc lại thấy hiệu ứng sinh ra từ ý, không phải ngược lại. Đoạn dùng lại có lý do hợp riêng cho từng hiệu ứng.
 - `timestamp-table.md` ghi đủ mốc, đã xem đủ đầu / giữa / cuối từng cảnh mới ở kích thước phát hành, không che mặt, chữ đúng nguyên văn.

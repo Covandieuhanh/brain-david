@@ -50,7 +50,7 @@ Mỗi lần đẩy GitHub: `check-ai-independence.py` và bài thử máy sạch
 
 Không có điểm duyệt kế hoạch bốn phần. Cài AI mới cần đăng nhập tài khoản thì David tự đăng nhập (luật không tự động vào mạng xã hội và quyền riêng tư).
 
-## Xong khi
+## Tiêu chí nghiệm thu
 
 - `check-ai-independence.py` đạt.
 - Lượt chạy `portability` mới nhất trên GitHub đạt cả Ubuntu và macOS.

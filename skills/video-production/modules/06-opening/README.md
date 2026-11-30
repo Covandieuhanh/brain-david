@@ -22,7 +22,9 @@ description: "Khối 06 phần mở đầu: khung ba đoạn cho mọi video (m�
 Mọi video theo khung ba đoạn:
 
 1. **Mở đầu đại diện:** khoảnh khắc đắt giá và ấn tượng nhất của chính video, cùng tông với cả video (video vui thì mở đầu vui hơn, video sâu lắng thì mở đầu sâu lắng hơn), lời nguyên văn, chiếu trước rồi vẫn giữ ở đúng chỗ trong video.
-   - Độ dài: 2–4 giây với video dưới 1 phút; 5–10 giây với video 1–3 phút; 15–30 giây với video trên 3 phút.
+   - **Mở đầu đại diện luôn là một ý trọn**, nguyên văn, có cả vế bối cảnh và vế kết luận; không cắt đôi câu để vừa số giây (David xác nhận hai lần 01/12/2026).
+   - Độ dài tham khảo: dưới 5 giây với video dưới 1 phút; tối đa khoảng 15 giây với video 1–3 phút; tối đa khoảng 30 giây với video trên 3 phút. Ý trọn dài hơn mức tham khảo thì chọn ý trọn khác ngắn hơn.
+   - Câu đắt vốn nằm ở đầu video gốc thì dùng làm mở đầu đại diện luôn, không lặp lại ngay sau intro.
    - Chọn khoảnh khắc theo bốn câu: câu nói hay hình nào đại diện nhất cho lời hứa của tiêu đề và thumbnail; cùng tông cả video chưa; trọn câu chưa (không cắt giữa câu); người xem chưa xem phần còn lại vẫn hiểu không.
    - Năm giây đầu khớp tiêu đề và thumbnail (hình mẫu Aprilynne Alter, `../../layout-design/reference-sources/aprilynne-alter-youtube-lessons-2026-11-30.md` mục 7).
    - Mở đầu đại diện là **đoạn chiếu lặp**, không phải đoạn cắt: video dài vẫn giữ trọn, không bỏ câu nào.
@@ -47,7 +49,7 @@ Mọi video theo khung ba đoạn:
   source.mp4	0	93
   ```
   Rồi đặt cảnh `IntroTieuDe` trong `scenes.js` phủ đúng cửa sổ intro và ghi `intro: {a, b}` trong `projects.js`.
-- **Video dài trên 3 phút và podcast:** mở đầu đại diện 15–30 giây làm sau khi render bằng `teaser.py` (câu then chốt nguyên văn, trọn câu); intro riêng đặt ngay sau teaser theo cùng cách.
+- **Video dài trên 3 phút và podcast:** mở đầu đại diện là một ý trọn, tối đa khoảng 30 giây, làm sau khi render bằng `teaser.py` (câu then chốt nguyên văn, trọn câu); intro riêng đặt ngay sau teaser theo cùng cách.
 - **Vlog:** đoạn ghép mở vlog (multi-segment-video 2d) chính là intro riêng; câu then chốt giữ tiếng đứng trước làm mở đầu đại diện.
 - **Highlight:** thẻ câu đắt nguyên văn 0–2,5 giây trên khoảnh khắc mở đầu (`cut-highlights` luật 7), không intro.
 - Thẻ chữ mở đầu được phép đè lên người trong 0–2,5 giây (khối 05 vẫn chuyển sang toàn màn hình nếu thẻ che mặt hoặc thân trên). `hook` hai dòng ở khung ngang đang bị cắt mất dòng hai: khung ngang dùng `IntroTieuDe`.

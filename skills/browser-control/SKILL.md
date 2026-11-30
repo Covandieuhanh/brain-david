@@ -492,7 +492,7 @@ See [references/attach-to-pull-request.md](references/attach-to-pull-request.md)
 * **Attaching screenshots and videos to pull requests** [references/attach-to-pull-request.md](references/attach-to-pull-request.md)
 * **Inspecting element attributes** [references/element-attributes.md](references/element-attributes.md)
 
-## Xong khi
+## Tiêu chí nghiệm thu
 - Thao tác trên trang đã hoàn thành và có dẫn chứng: ảnh chụp màn hình hoặc bản chụp cấu trúc trang (`snapshot`) sau thao tác cuối.
 - Trình duyệt đã đóng (`playwright-cli close`), không còn phiên trình duyệt chạy treo.
 - Claude không nhập mật khẩu, mã OTP, thông tin thanh toán; Claude không đăng bài; không gửi / xoá khi David chưa yêu cầu (`AGENTS.md` luật không tự động vào mạng xã hội và quyền riêng tư).

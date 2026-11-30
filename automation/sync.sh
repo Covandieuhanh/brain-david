@@ -88,7 +88,7 @@ case "$CHE_DO" in
     kiem_loi_tat
     python3 -I "$REPO/automation/scan-secrets.py" "$REPO" || { echo "⛔ Quét thấy bí mật, không đẩy."; exit 1; }
     python3 -I "$REPO/automation/links/check-links.py" || { echo "⛔ Có link gãy (knowledge-base/link-conventions.md), sửa rồi đẩy lại."; exit 1; }
-    python3 -I "$REPO/automation/check-process-tree.py" || { echo "⛔ Cây quy trình chưa đạt (process-tree.md mục 2): việc gì cũng phải có quy trình, điểm duyệt, Xong khi, sửa rồi đẩy lại."; exit 1; }
+    python3 -I "$REPO/automation/check-process-tree.py" || { echo "⛔ Cây quy trình chưa đạt (process-tree.md mục 2): việc gì cũng phải có quy trình, điểm duyệt, Tiêu chí nghiệm thu, sửa rồi đẩy lại."; exit 1; }
     python3 -I "$REPO/automation/check-ai-independence.py" || { echo "⛔ Độc lập AI: phần dùng chung phải chạy được trên mọi AI, mọi máy (AGENTS.md, mục "Nếu bạn không phải Claude Code"), sửa rồi đẩy lại."; exit 1; }
     python3 -I "$REPO/automation/root-control-gate.py" || { echo "⛔ Cổng kiểm soát gốc (knowledge-axis.md, mục 7 "Đổi trục"): tệp ở tầng trục của bộ não đổi thì phải có dòng trong sổ bằng chứng root-evidence-log.md."; exit 1; }
     python3 -I "$REPO/automation/check-two-layer-language.py" || { echo "⛔ Hai lớp ngôn ngữ (quy trình đặt tên và đổi tên, mã A11): tên máy đọc tiếng Anh đủ chữ, văn bản tiếng Việt có dấu, không viết tắt; sửa rồi đẩy lại."; exit 1; }

@@ -6,7 +6,7 @@ description: "Nhật ký thay đổi skill analyze-reference-video: quyết đ�
 
 ## Tái bản 3 — 14/11/2026: bản luật viết lại từ bảng projects/upgrades/republish-3-video.md
 - Mục "Nhật ký" ở cuối SKILL.md chuyển về đây:
-- 2026-11-08 · chuẩn hoá (`projects/standardize-skills.md` bước 3): skill đọc trước `working-standards.md`; phiếu học là cổng hỏi duy nhất, gộp mọi điểm cần chọn; skill được tải bản 720p chỉ để học, học xong thì xoá; "Xong khi" có 6 dòng.
+- 2026-11-08 · chuẩn hoá (`projects/standardize-skills.md` bước 3): skill đọc trước `working-standards.md`; phiếu học là cổng hỏi duy nhất, gộp mọi điểm cần chọn; skill được tải bản 720p chỉ để học, học xong thì xoá; "Tiêu chí nghiệm thu" có 6 dòng.
 
 - **20/11/2026** — Học kênh Cường Mê AI. David: "học để tự động áp dụng chứ không phải áp dụng máy móc y chang… cải tiến trên chính những gì
   mình đang có… tinh gọn, đơn giản". Đổi bước 4 quy trình học thành "nguyên lý trước, món sau"; phiếu thêm mục 2a; luật áp dụng ghi ở `selection-guide.md` bước 4a.

@@ -69,7 +69,7 @@ trùng và thư mục `thu-…`; tập đã có mục trong nhật ký nội dun
 6. Báo bot (≤ 8 dòng): `bash automation/notebook-bot/report.sh "📦 Đóng gói tuần: … · Bài phễu: N nháp ở data-store/funnel-post · Chờ anh: …"`.
 7. Cuối việc theo `working-standards.md` mục 4 (đẩy GitHub phiếu tuần và phần sửa gói: `bash automation/sync.sh --push`).
 
-## Xong khi
+## Tiêu chí nghiệm thu
 
 - Việc 1 (phân loại mỗi đêm): `KG/raw-materials.md` và `KG/pain-points.md` có dòng của đêm đó (hoặc `collect.py` in "Không có gì mới"); không chép chuyện riêng của David và gia đình.
 - Việc 2 (đóng gói sáng thứ 6): có phiếu tuần `projects/packaged/<ngày>.md` đủ sáu mục, phần bổ sung nằm trong đúng file của gói, tin báo đã gửi bot, đã đẩy GitHub.

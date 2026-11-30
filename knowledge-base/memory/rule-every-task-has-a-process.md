@@ -6,7 +6,7 @@ metadata:
 ---
 
 Mọi việc đều đi theo **cây quy trình** `process-tree.md`: quy trình gốc 7 bước cho mọi việc, rồi nhánh, rồi quy trình cụ thể (câu David thường nói, file quy
-trình, xong khi). Việc chưa có quy trình thì Claude làm theo quy trình gốc, lần đầu ghi nháp cách làm vào sổ việc phát sinh, lần thứ hai cùng loại mà phiếu chấm đạt thì tự viết thành quy trình và báo David. Mọi luật, cách làm, script vừa dùng để tạo ra kết quả
+trình, tiêu chí nghiệm thu). Việc chưa có quy trình thì Claude làm theo quy trình gốc, lần đầu ghi nháp cách làm vào sổ việc phát sinh, lần thứ hai cùng loại mà phiếu chấm đạt thì tự viết thành quy trình và báo David. Mọi luật, cách làm, script vừa dùng để tạo ra kết quả
 phải nằm trong GitHub (không chỉ ở thư mục tạm, bộ nhớ riêng của AI, lịch sử chat); script không ghi cố định công cụ mà chỉ một thiết bị có.
 
 **Why:** 22/11/2026 — David: *"luôn luôn ở các phiên mới hoặc ai mới hay thiết bị mới hoàn toàn khi đọc được github là có thể làm ra ngay
@@ -21,7 +21,7 @@ bốn điểm duyệt: điểm duyệt kế hoạch bốn phần · điểm duy�
 David nói rõ; mỗi quy trình ghi điểm duyệt (`process-tree.md` mục 1, 3). Từ 26/11/2026: việc đã có quy trình thì tự chạy là mặc định, không có điểm duyệt kế hoạch bốn phần; Claude không đăng bài (điểm duyệt gửi tin, tài khoản và xoá còn gửi tin, tài khoản); cần đổi thì sửa quy trình ([[rule-four-part-plan-approval]]).
 
 **How to apply:** khi bắt đầu việc, Claude tra `process-tree.md`; khi kết thúc việc, Claude tự rà soát bằng câu "một phiên mới chỉ đọc GitHub có làm ra đúng kết quả này không?"
-(`working-standards.md` mục 4). Công cụ kiểm tra `automation/check-process-tree.py` chặn việc đẩy lên GitHub khi quy trình thiếu file / "Xong khi" hoặc skill
+(`working-standards.md` mục 4). Công cụ kiểm tra `automation/check-process-tree.py` chặn việc đẩy lên GitHub khi quy trình thiếu file / "Tiêu chí nghiệm thu" hoặc skill
 không có quy trình. Nguồn của luật: `process-tree.md`, `AGENTS.md` luật một GitHub công khai giữ toàn bộ bộ não, `working-standards.md` mục 1 và 4. Liên quan
 [[rule-four-part-plan-approval]], [[knowledge-base-github-source-of-truth]].
 

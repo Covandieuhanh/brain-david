@@ -4,7 +4,7 @@ description: Dựng video tự quay thành bản đăng được ngay (Reels/Tik
 ---
 # Dựng video theo phong cách mẫu
 
-> **Thẻ bước (bắt buộc với mọi AI, quy trình phiếu việc (mã A10)):** dự án tạo bằng `create-video.sh` (lệnh tạo dự án chung cho mọi loại video, gọi `create-project.sh`) thì phiếu việc quy trình **quy trình dựng video tự quay (mã B6)** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B6.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
+> **Thẻ bước (bắt buộc với mọi AI, quy trình phiếu việc (mã A10)):** dự án tạo bằng `create-video.sh` (lệnh tạo dự án chung cho mọi loại video, gọi `create-project.sh`) thì phiếu việc quy trình **quy trình dựng video tự quay (mã B6)** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B6.json`. Không báo hoàn thành khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
 
 **Chọn hiệu ứng trước khi viết cảnh** (thẩm mỹ theo bộ nhận diện chung). Áp dụng [hướng dẫn dùng chung](../layout-design/selection-guide.md) bước 2b (biến thể của bộ nhận diện) và 4d cho đầu vào này. Chọn bố cục, hiệu ứng và nhịp theo ý và hình mẫu. Xem thử để kiểm tra mặt người nói ở các điểm chuyển. Nếu mẫu thiếu công cụ, chuyển thể hoặc ghi lý do chọn ứng viên khác. Xem các cảnh liên tiếp trên video thử để xác nhận bố cục, nhịp và vùng an toàn.
 
@@ -39,7 +39,7 @@ bộ nhận diện, phát hành. Dưới đây chỉ là luật RIÊNG của ski
 
 1. **Motion graphic kể chuyện, tự do sáng tạo** (khối 07 mục 1): chỉ giữ chữ ký nhận diện; phần còn lại AI sáng tạo theo video — một hình có
    thể diễn tả 1–2 ý hoặc cả video; khi ý quay lại thì vẽ tiếp lên hình đã có (mạch hình, cảnh tự vẽ `ve`). Không có con số cố định.
-2. **Khung ba đoạn** (khối 06): mở đầu đại diện (khoảnh khắc đắt giá nhất, cùng tông, nguyên văn, chiếu lặp) → intro riêng 3–6 giây (ba đến năm cảnh câm đẹp nhất, `IntroTieuDe` chỉ có chữ "TRAINER DAVID CƯỜNG", `intro: {a, b}` trong `projects.js`) → nội dung chính; video dưới 1 phút chỉ có mở đầu đại diện. `projects.js` ghi
+2. **Khung ba đoạn** (khối 06): mở đầu đại diện (khoảnh khắc đắt giá nhất, một ý trọn có cả bối cảnh và kết luận, cùng tông, nguyên văn, chiếu lặp) → intro riêng 3–6 giây (ba đến năm cảnh câm đẹp nhất, `IntroTieuDe` chỉ có chữ "TRAINER DAVID CƯỜNG", `intro: {a, b}` trong `projects.js`) → nội dung chính; video dưới 1 phút chỉ có mở đầu đại diện. `projects.js` ghi
    `topic: '<CHỦ ĐỀ>'` (tối đa 3 chữ, trích từ lời nói) cho dấu góc + thẻ cuối.
 3. **Bố cục tự chọn theo nội dung** (`../layout-design/selection-guide.md`, rồi khối 07 + `../layout-design/layout.md`): danh mục có sẵn (dùng khi phù hợp, không bắt buộc — khi cần hình riêng thì viết cảnh tự vẽ `ve`) — người + phụ đề, `nhan`,
    `bocuc` (`side-card` thẻ cạnh mặt · `person-box` người vào ô bo góc + nội dung · `chuong` màn chương), `illus` / `diagram` toàn màn hình.
@@ -129,7 +129,7 @@ Script tạo `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version/` 
 | hồ sơ talking-video | chạy lại khối dùng khoá đó (bảng khoá trong brand-profiles/talking-video.md) |
 
 ## Tiêu chí đạt (rà soát trước khi bàn giao)
-- Khung ba đoạn đúng khối 06 (mở đầu đại diện đúng độ dài, intro riêng 3–6 giây khi video từ 1 phút, không còn intro thương hiệu chung) · có điểm nhấn, vài kiểu phù hợp nội dung, video không rối · không che mặt, không có chữ lớn tự do đè lên người
+- Khung ba đoạn đúng khối 06 (mở đầu đại diện là một ý trọn trong mức độ dài tham khảo, intro riêng 3–6 giây khi video từ 1 phút, không còn intro thương hiệu chung) · có điểm nhấn, vài kiểu phù hợp nội dung, video không rối · không che mặt, không có chữ lớn tự do đè lên người
 - Bố cục phù hợp nội dung (xem ảnh tĩnh: người / ý có rõ không) · phụ đề đúng chữ, không bị đè · tiếng Việt đủ dấu · không có gì tràn vùng đỏ
 - Màn chốt nguyên văn + thẻ cuối (video dọc ngắn: màn chốt trên hình, không thẻ cuối, không thanh thời gian — `../asset-library/shared-identity.md` mục 1) · (YouTube video dài) màn kết, chương, teaser · thumbnail nếu xuất ngang · publishing.md + metrics.md
 - Âm lượng theo chuẩn chung, tiếng rè không tăng so với nguồn; thời lượng đúng
@@ -163,7 +163,7 @@ cảnh đó, rồi chạy `export-final.py`.
 └── final-video.mp4          # BẢN CUỐI
 ```
 
-## Xong khi
+## Tiêu chí nghiệm thu
 
 **Chuẩn bắt buộc** gồm các mục dưới đây. Với bản cuối, đối chiếu đoạn cắt với âm thanh gốc tại chỗ nối và các câu có điều kiện, phủ định hoặc số liệu. Xem lại các mốc đồ họa xuất hiện để xác nhận nhân vật, vật thể hoặc chữ đang mang thông tin vẫn nhìn rõ. Ghi mốc đã kiểm trong bàn giao.
 

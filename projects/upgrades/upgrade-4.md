@@ -53,9 +53,9 @@ Ngày trong bản luật (9 vị trí: `shared-rules.md` mục 0, `edit-video` b
 được chuyển về sổ `edit-video-by-style/references/changelog.md` và `multichannel-distribution/references/changelog.md`.
 
 **Không đổi:** tầng tư duy 20/11 (nội dung `viewer-needs.md`, `principles.json`, `selection-guide.md`, `solved-cases.md`, `quiz/`, `review-scenes.mjs`);
-mọi code; mục "Xong khi" của các skill; kho (`layout.md`, `audio.md`, `reference-sources/`).
+mọi code; mục "Tiêu chí nghiệm thu" của các skill; kho (`layout.md`, `audio.md`, `reference-sources/`).
 
-**16 cặp gần trùng còn lại (đúng thiết kế):** dòng "Đọc trước" và dòng trỏ tới sổ của từng skill · "Xong khi" của mỗi skill đứng độc lập · bảng công thức
+**16 cặp gần trùng còn lại (đúng thiết kế):** dòng "Đọc trước" và dòng trỏ tới sổ của từng skill · "Tiêu chí nghiệm thu" của mỗi skill đứng độc lập · bảng công thức
 và chuỗi "sửa thì chạy lại" của từng công thức · giải thích tham số ở hồ sơ · Đầu ra khối 01 = Đầu vào khối 03.
 
 ## 4. Ghi nhớ

@@ -44,13 +44,13 @@ Lớp máy đọc áp dụng **mọi nơi làm việc** (David 29/11/2026: "ph�
 5. Tìm phần công cụ không tự làm: tên một từ ghép bằng mã (`os.path.join(TT, "duyet")`, `Path(...) / 'la'`), tên ghép với biến (`"khung-0$i.jpg"`, `f"mau-{ten}"`), cờ argparse (giữ thuộc tính cũ bằng `dest=`), chuỗi so khớp (`startswith('het')`), mã bước và mã quy trình một từ, nhãn `com.david.*`, tên phiên `screen`.
 6. Cài lại: `install-brain.sh` (hook, lối tắt skill, bộ nhớ), `codex/install-codex.py`, bot (`notebook-bot/install.sh`, `install-viewer-page.sh`, plist bot Điều hành). Bộ cài tự bỏ hook trỏ vào tệp không còn trong repo (`automation/stale_hooks.py`) và gộp lệnh trùng.
 7. Không để lại lối tắt, bí danh lệnh cũ hay bản sao: dữ liệu cũ thì chuyển hẳn sang tên mới; tệp thừa chuyển vào Thùng rác.
-8. Kiểm theo mục "Xong khi", rồi `bash automation/sync.sh --push`. Máy khác chạy một lần `bash automation/rename/migrate-device.sh` (xem [setup-guide.md](../../setup-guide.md)).
+8. Kiểm theo mục "Tiêu chí nghiệm thu", rồi `bash automation/sync.sh --push`. Máy khác chạy một lần `bash automation/rename/migrate-device.sh` (xem [setup-guide.md](../../setup-guide.md)).
 
 ## 4. Giữ chuẩn tự động mỗi ngày
 
 Lịch `daily-standards-check` (07:20, `automation/schedule/run-schedule-table.md`) chạy `zsh automation/standards-check.sh`: quét tên tiếng Việt còn sót ở repo, `~/Movies`, `~/Documents`, Drive đang dùng, cùng mọi bộ kiểm của bộ não. Đạt thì im lặng; lệch thì phiên lịch tự sửa theo quy trình này (bảng riêng, sửa script từ gốc, tên riêng vào `~/.local/share/rename-personal/allowed-names.txt`) rồi báo David một tin. Giao lên Drive cũng tự chặn tên tiếng Việt (`ready-to-post.sh send`).
 
-## 5. Xong khi
+## 5. Tiêu chí nghiệm thu
 
 - `rename.py` chạy lại trên repo và `~/Movies` báo 0 tệp đổi tên, 0 tệp đổi nội dung.
 - `check-two-layer-language.py --all`, kiểm liên kết (0 gãy, cả sổ nhớ), độc lập AI, bài kiểm phiếu việc đều đạt; cú pháp mọi script đạt.

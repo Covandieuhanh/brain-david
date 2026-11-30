@@ -33,7 +33,7 @@ gói, chương trình, trang). Học một video cụ thể David gửi thì dù
 ## Điểm duyệt
 Không có cho phần nghiên cứu và ghi bản đồ (phần chuẩn bị của việc chính). Đưa kết luận vào skill, luật: tự sửa, báo sau; đụng thông tin về David: điểm duyệt thông tin về David.
 
-## Xong khi
+## Tiêu chí nghiệm thu
 - Mục nhỏ có ít nhất 5 hình mẫu (việc lớn 10), mỗi dòng đủ bốn cột, có ngày đo; trạng thái mục nhỏ trong README đã cập nhật.
 - Nhật ký có mục mới; file tải về đã xoá.
 - Kết luận đã vào kế hoạch hoặc vào kết quả; tin bàn giao có 2–3 dòng đối chiếu.

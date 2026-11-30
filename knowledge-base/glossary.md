@@ -198,6 +198,7 @@ báo từ cũ còn sót ở tầng 0–2 (cảnh báo, không chặn); mỗi l�
 | Blocker | trở ngại cần xử lý để tiếp tục | chỗ kẹt, kẹt |
 | Known issue | lỗi đã gặp | chỗ vấp |
 | Unfinished | làm chưa xong | làm dở |
+| Acceptance criteria (tên mục trong quy trình) / Done when (trong câu) | tiêu chí nghiệm thu / hoàn thành khi | xong khi |
 | Free up storage | giải phóng dung lượng | nhẹ máy, nhẹ bộ nhớ |
 | Fabricate | bịa đặt | bịa |
 | Unverified source | không rõ nguồn gốc | trôi nổi |
@@ -236,7 +237,7 @@ video, clip, render, script, skill, hook, repo, commit, push, pull, token, podca
 | Quản trị | Standard operating procedure | quy trình vận hành chuẩn |
 | Quản trị | Step / Milestone / Deadline | bước / mốc / hạn |
 | Quản trị | Checklist | danh sách kiểm |
-| Quản trị | Acceptance criteria | tiêu chí nghiệm thu (ở mục “Xong khi” trong quy trình) |
+| Quản trị | Acceptance criteria | tiêu chí nghiệm thu (tên mục trong mọi quy trình) |
 | Quản trị | Approval / Sign-off | duyệt / chốt (lời David) |
 | Quản trị | Approval gate / Checkpoint | điểm duyệt / điểm kiểm |
 | Quản trị | Quality gate | cổng kiểm soát |
@@ -385,7 +386,7 @@ Nguồn áp dụng: [Chuẩn mực làm việc](../skills/working-standards.md),
 | Chuẩn mực | Norm | Cách ứng xử hoặc thói quen làm việc được mong đợi, như trao đổi rõ ràng. |
 | Tiêu chuẩn | Standard | Tập yêu cầu chung áp dụng lặp lại cho cách làm hoặc đầu ra, có căn cứ kiểm tra. |
 | Yêu cầu | Requirement | Điều kiện, chức năng hoặc kết quả mà công việc cụ thể cần đáp ứng. |
-| Tiêu chí nghiệm thu | Acceptance criterion | Điều kiện có thể xác nhận bằng bằng chứng để chấp nhận đầu ra. Trong mẫu quy trình, tra tại “Xong khi” hoặc “tiêu chí hoàn thành”. |
+| Tiêu chí nghiệm thu | Acceptance criterion | Điều kiện có thể xác nhận bằng bằng chứng để chấp nhận đầu ra. Trong mẫu quy trình, mục này mang đúng tên “Tiêu chí nghiệm thu”. |
 | Tiêu chuẩn chất lượng | Quality standard | Tập yêu cầu chất lượng áp dụng ổn định. Một đầu ra đạt chuẩn khi từng tiêu chí bắt buộc đã được xác nhận. |
 | Phạm vi sáng tạo | Creative discretion | Những quyết định về cách thể hiện hoặc triển khai mà AI được tự chọn trong yêu cầu đã chốt. |
 | Mục tiêu | Objective | Trạng thái hoặc kết quả cần đạt. |

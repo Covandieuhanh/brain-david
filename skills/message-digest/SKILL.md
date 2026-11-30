@@ -60,9 +60,11 @@ Kết quả bị cắt thì in theo từng đoạn (`.slice(20)`…). `navigate`
    Không bao giờ đánh dấu `[-]` (bỏ) thay David, không xoá dòng. Việc ngoài tin nhắn (thói quen, mua đồ, quay video) không dò.
    **Lịch hẹn** (`~/Documents/2-personal/notebook-bot/appointments.md`, gọi tắt `LH`): chỉ ghi hẹn **David đã nhận lời trong tin** (David trả lời đồng ý, hai bên chốt ngày; giờ chưa chốt thì ghi "(chưa chốt giờ)"). Dòng `- YYYY-MM-DD HH:MM · việc · với ai / ở đâu · (từ tin <nền tảng>, máy ghi <ngày>)`, nối bằng `bash automation/notebook-bot/add-row.sh appointments.md "<dòng>"`. Grep `LH` theo ngày và tên người trước: đã có thì không ghi lại. Hẹn đã có mà tin cho thấy dời hay huỷ → sửa đúng dòng đó: thêm "(đã dời sang …)" hoặc "(đã huỷ)" ngay sau "· ", rồi ghi dòng mới nếu dời. **Lời mời David chưa trả lời** thì không ghi lịch, chỉ đưa vào "Việc David cần làm" (trả lời lời mời). Hẹn ghi mới / dời / huỷ đưa vào mục "📅 Lịch hẹn" của bản đủ và tin bot.
 5. **Phân việc và tự xử lý:**
-   - Việc cần làm là một vấn đề cần có kết quả xác nhận được; mỗi việc ghi kèm "xong khi: <kết quả>" (ví dụ: đóng hụi, xong khi người nhận xác nhận đã nhận tiền). Tin không có kết quả để xác nhận (lời dặn, lời hỏi thăm, tin báo, câu hỏi xã giao) thì xếp vào mục "Cập nhật trao đổi", không tính là việc.
+   - Việc cần làm là một vấn đề cần có kết quả xác nhận được; mỗi việc ghi kèm "Kết quả xác nhận việc đã hoàn thành: <kết quả>" (ví dụ: việc đóng hụi có kết quả xác nhận là người nhận báo đã nhận tiền). Tin không có kết quả để xác nhận (lời dặn, lời hỏi thăm, tin báo, câu hỏi xã giao) thì xếp vào mục "Cập nhật trao đổi", không tính là việc.
    - Mỗi việc cần làm ghi thêm một dòng: "Thư ký đã làm: <việc>" (đã ghi lịch, đã bỏ lời mời quá ngày, đã chuẩn bị tài liệu ở `TN/prepared/`) hoặc "Thư ký làm được nếu anh đồng ý: <việc>" kèm câu trả lời soạn sẵn, ngắn, theo giọng David (David trả lời "duyệt <số>" thì thư ký gửi đúng câu đó ở lượt đọc tin kế tiếp). Việc chỉ David làm được (trả tiền, quyết định, gặp) thì không ghi dòng này.
    - Lời mời đã qua ngày, David chưa trả lời: tự bỏ, chỉ nêu trong "Cập nhật trao đổi".
+   - Báo lại các bên (hình mẫu Văn phòng Thư ký Nhà Trắng: quyết xong thì báo lại mọi bên): đọc `TN/notes.md` mục "Việc đã xử lý" và quyết định David ghi qua bot từ lần tổng hợp trước; quyết định nào có người đang chờ câu trả lời mà David chưa nhắn lại người đó (tin bước 3 không thấy) thì thêm một việc "Báo lại <người> về <quyết định>" kèm dòng "Thư ký làm được nếu anh đồng ý:" và câu báo lại soạn sẵn.
+   - Quyền tự làm và quyền phải chờ duyệt theo bảng giao quyền `automation/notebook-bot/bot-rules/delegated-authority.md` (hình mẫu Tim Ferriss).
    Viết `TN/digest-YYYY-MM-DD.md` theo mẫu dưới. Việc tồn hôm trước chưa xong (không rõ xong ở bước 4 và không có trong `notes.md`) thì chép sang, ghi "(từ dd/mm)". Hai tên giống nhau rõ ràng mà chưa gộp (Hùng (2)54 / Hùng (2)) thì gộp và thêm dòng "❓ Gộp: … — sai thì nhắn bot" cuối tin.
 6. **Ghi danh bạ** (`DB`) — mỗi người / đối tác có điều mới đáng nhớ (việc, hẹn, thoả thuận, con số đã chốt, hoàn cảnh, mong muốn, thay đổi công việc):
    - Ghi dưới `## <tên trong sổ>` (đã gộp ở bước 1), cuối mục, dạng `- YYYY-MM-DD · điều cần nhớ · (từ tin Zalo/Messenger/Telegram)`; ngày là ngày của tin. Một điều một dòng, ≤ 1 câu, nói rõ ai làm gì.
@@ -73,11 +75,11 @@ Kết quả bị cắt thì in theo từng đoạn (`.slice(20)`…). `navigate`
 7. Gửi bản gọn về bot Sổ nhớ (David trả lời "1 xong", gộp người… ở đó): `bash automation/notebook-bot/report.sh --send-only --notebook "<tin>"` (chạy ở thư mục bộ não). Tin ≤ 3.500 ký tự, chữ thường không markdown.
 8. Báo cuối phiên một dòng: số cuộc đã đọc, số việc, số việc máy tự đánh dấu xong / số việc hỏi, số dòng ghi danh bạ / số trùng, gửi bot được hay lỗi.
 
-## Xong khi
+## Tiêu chí nghiệm thu
 
 - Có `TN/digest-YYYY-MM-DD.md` của hôm nay theo đúng mẫu dưới, không còn dòng `UNREADABLE` (máy canh bot kiểm 90 phút sau khi mở phiên).
 - Việc rõ đã xong được đánh dấu ở `task-list.md` và `notes.md` kèm bằng chứng; hẹn đã nhận lời có trong `appointments.md`; danh bạ chỉ thêm dòng mới, không trùng.
-- Mỗi việc cần làm có "xong khi"; tin không có kết quả xác nhận nằm ở "Cập nhật trao đổi"; việc im lặng quá 3 ngày (trừ tiền, nợ, hạn chót) nằm ở "Có lẽ đã xong"; câu đã duyệt trong `approved-replies.md` đã gửi hoặc có lý do `[?]`.
+- Mỗi việc cần làm có dòng "Kết quả xác nhận việc đã hoàn thành"; tin không có kết quả xác nhận nằm ở "Cập nhật trao đổi"; việc im lặng quá 3 ngày (trừ tiền, nợ, hạn chót) nằm ở "Có lẽ đã xong"; câu đã duyệt trong `approved-replies.md` đã gửi hoặc có lý do `[?]`.
 - Bản gọn đã gửi về bot Sổ nhớ, dòng báo cuối phiên ghi đủ số liệu ở bước 8.
 
 ## Mẫu file
@@ -87,7 +89,7 @@ Kết quả bị cắt thì in theo từng đoạn (`.slice(20)`…). `navigate`
 Nguồn · mốc từ … tới … · chỉ đọc.
 
 ## 1. Việc David cần làm
-| # | Người | Nền tảng | Việc | Xong khi | Gấp (Cao/Vừa/Thấp/Chờ) | Thư ký |
+| # | Người | Nền tảng | Việc | Kết quả xác nhận việc đã hoàn thành | Gấp (Cao/Vừa/Thấp/Chờ) | Thư ký |
 (cột Thư ký: "đã làm: …" hoặc "làm được nếu anh đồng ý: …" kèm câu soạn sẵn; trống khi chỉ David làm được)
 
 ## 1b. Công ty → ghi ở `brain-veltrix/executive-management/work-log/YYYY-MM-DD.md`, ở đây chỉ một dòng trỏ
@@ -123,7 +125,7 @@ Xếp "Gấp": có hạn chót gần hoặc người nhắn lại nhiều lần 
 📬 Tin nhắn dd/mm (Zalo · Messenger · Telegram)
 
 🔴 Cần làm
-1. <Người> (<nền tảng>): <việc, ≤1 dòng> · xong khi <kết quả>
+1. <Người> (<nền tảng>): <việc, ≤1 dòng> · kết quả xác nhận việc đã hoàn thành: <kết quả>
    Thư ký đã làm: <việc> · hoặc · Thư ký làm được nếu anh đồng ý: <việc> — nháp: "<câu trả lời>" (trả lời "duyệt 1")
 …
 ⏳ Đang chờ người khác: <Người>: <việc>; …

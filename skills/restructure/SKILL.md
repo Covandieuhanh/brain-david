@@ -45,12 +45,12 @@ python3 -I skills/restructure/measure-overlap.py [--details]
    - Không ngày, không "(David chốt …)", không "thay luật cũ", không "chuyển nguyên văn từ SKILL.md cũ". Lý do một luật tồn tại
      viết ngắn **trong luật** nếu giúp AI làm đúng ("vì người xem không đọc hai chỗ cùng lúc"); lịch sử thì chuyển vào sổ.
    - Giữ đúng nghĩa từng luật trong bảng; viết gọn hơn, không thêm luật mới. Nguồn duy nhất mới thiếu chi tiết mà nơi cũ có thì chuyển chi tiết đó
-     vào nguồn duy nhất mới. Code đi kèm (tên khoá, lệnh) giữ khớp. Bảng "Xong khi" của mỗi skill giữ nguyên ý.
+     vào nguồn duy nhất mới. Code đi kèm (tên khoá, lệnh) giữ khớp. Bảng "Tiêu chí nghiệm thu" của mỗi skill giữ nguyên ý.
    - Ghi nhớ: gộp bản trùng, bỏ ghi nhớ đã lỗi thời, cập nhật `MEMORY.md`; ghi nhớ không chứa luật mà bản luật không có.
 4. **Đóng sổ:** mỗi sổ quyết định có sửa trong đợt thêm một mục đầu `## Nâng cấp <n> — <ngày>: …` (ngày và lời David vừa gỡ khỏi bản luật).
    Sổ quá dài (> 400 dòng) thì chuyển phần cũ vào `archive/` cạnh sổ.
 5. **Kiểm dọn:** đủ luật (đi từng dòng bảng, luật "sống" nào cũng có nguồn duy nhất); công cụ đo mọi bộ báo "Chưa cần", dấu ngày và câu ghi đè gần 0,
-   câu trùng 0, dòng gần trùng còn lại chỉ là loại đúng thiết kế (dòng trỏ, "Xong khi" từng skill, bảng công thức, giải thích tham số
+   câu trùng 0, dòng gần trùng còn lại chỉ là loại đúng thiết kế (dòng trỏ, "Tiêu chí nghiệm thu" từng skill, bảng công thức, giải thích tham số
    hồ sơ); `check-links.py` báo không có liên kết gãy. Dọn chỉ viết lại chữ, không đổi code dựng: hình khác ở `check-sample.py` nghĩa là có chỗ sai.
    Thước đo trước / sau còn lại và ra bản: continuous-learning Việc 4 (nâng cấp bộ não) bước 5.
 
@@ -59,7 +59,7 @@ python3 -I skills/restructure/measure-overlap.py [--details]
 - Không sửa kho (bố cục, nguồn học) ngoài việc sửa đường trỏ.
 - Không dọn lẻ một bộ.
 
-## Xong khi
+## Tiêu chí nghiệm thu
 1. Bảng luật hiện hành của mọi bộ có đủ, mỗi dòng có nguồn trong bản mới; ghi nhớ đã dọn.
 2. Công cụ đo mọi bộ: "Chưa cần"; dấu ngày, câu ghi đè gần 0; câu trùng 0; dòng gần trùng chỉ còn loại đúng thiết kế.
 3. Không có liên kết gãy; code dựng không đổi.

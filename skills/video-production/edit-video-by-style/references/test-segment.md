@@ -26,7 +26,7 @@ Trong các lệnh dưới: `SKILL=<repo bộ não>/skills/video-production/edit-
 - Không có Đ1: Claude tự chọn đoạn thử thấy rõ thay đổi nhất, ghi đoạn nào và cách trình bày trong tin giao.
 - **Dừng sau bước 6**, chờ David xem đoạn thử (David yêu cầu xem trước nên đây là chỗ dừng của lá); chưa duyệt thì không dựng cả video. Lời David nói rõ "làm luôn cả video" thì không dừng ở đây.
 
-## Xong khi
+## Tiêu chí nghiệm thu
 - David nhận đoạn thử (bản dung lượng nhỏ dưới 30 MB) kèm bảng cảnh, và đã nói duyệt hay sửa.
 - Cả video chưa bị render lại khi David chưa duyệt đoạn thử.
 

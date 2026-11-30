@@ -31,14 +31,14 @@ Cột: luật · nguồn nên ở · nguồn hiện tại · ngày chốt gần 
 | 14 | Vòng 1 mở bằng một dòng `Góc nhìn tổng hợp từ:`: chuyên gia có thật, có kinh nghiệm thực tế đúng lĩnh vực, tối đa 10 tên, không chắc chắn thì ít hơn, không bịa đặt; vòng sau không lặp | hoi | hoi:48 · global-instructions:4 | 05/11 | sống |
 | 15 | Mỗi câu: đánh số, tiêu đề ngắn, một ý; 2–3 gợi ý, đề xuất đứng đầu; "đồng ý" nghĩa là nhận đề xuất; ưu tiên điều làm thay đổi kết quả; câu nhiều phương án có thể dùng AskUserQuestion | hoi | hoi:49 · thoi-quen:27 · ghi nhớ luat-goi-y | 08/11 | trùng → Chéo bộ 1 |
 | 16 | David trả lời bằng giọng nói: hiểu theo ý, chấp nhận chữ lệch (chỉ hỏi lại khi có thể hiểu theo nhiều cách, tức tín hiệu 1) | hoi | hoi:50 | 05/11 | sống; viết rõ quan hệ với tín hiệu 1 (không thêm luật) |
-| 17 | Diễn giải lại trong 3–6 dòng: làm gì, cho ai, ra gì, ở đâu, theo luật nào, gì **không** làm; kèm Mục tiêu và 2–4 dòng Xong khi | hoi (Mục tiêu/Xong khi: thoi-quen mục 5) | hoi:51 | 08/11 | sống |
+| 17 | Diễn giải lại trong 3–6 dòng: làm gì, cho ai, ra gì, ở đâu, theo luật nào, gì **không** làm; kèm Mục tiêu và 2–4 dòng Tiêu chí nghiệm thu | hoi (Mục tiêu/Tiêu chí nghiệm thu: thoi-quen mục 5) | hoi:51 | 08/11 | sống |
 | 18 | Chờ "ok" ("ok", "đồng ý", "đúng", "làm đi"); chưa có thì không tạo/sửa file; David sửa ý thì diễn giải lại phần đổi, chờ thêm lần nữa | hoi | hoi:52 · AGENTS:22 · david.md:31 · global-instructions:4 | 08/11 | sống (nơi khác trỏ) |
 | 19 | Làm xong thì báo cáo theo thoi-quen mục 4 | thoi-quen mục 4 | hoi:53 (trỏ) | 08/11 | sống, trỏ |
 | 20 | Nội dung là của David: không đề xuất mẫu lời cho David nói | AGENTS luật 4 | hoi:55 · AGENTS:24 · ghi nhớ rule-davids-content | 05/11 | trùng → hoi giữ một dòng trỏ |
 | 21 | Mục tiêu skill: ra đúng ý ngay lần đầu cho người lần đầu dẫn người (khách của David) và người xem video | hoi | hoi:10 | 08/11 | sống (thay "khách thuê làm nội dung" bản 7abb767) |
 | 22 | Mẫu một vòng (mẫu trình bày câu hỏi) | hoi | hoi:57–70 | 08/11 | sống |
 | 23 | Tiếng Việt, ngắn gọn; không hỏi lại điều đã biết | AGENTS luật 1 · david.md 3.7 | bản 7abb767 "Luật đã chốt" | 05/11 | đã có nguồn duy nhất ở nao; hoi không sao chép |
-| 24 | Xong khi gồm 7 dòng | hoi | hoi:72–80 | 08/11 | giữ nguyên ý |
+| 24 | Tiêu chí nghiệm thu gồm 7 dòng | hoi | hoi:72–80 | 08/11 | giữ nguyên ý |
 
 Tổng: 24 dòng thành 19 luật có nguồn trong hoi, 5 luật chỉ trỏ (4, 9, 19, 20, 23). Gộp: 10 (gộp 2 luật cũ), 13 (hai câu trong hoi). Bỏ: không bỏ luật nào; chỉ bỏ dấu ngày "(chốt 05/11/2026)" và ví dụ có ngày ở tín hiệu 1 (đã có ở Nhật ký và ghi nhớ).
 

@@ -94,7 +94,7 @@ sau vài video: ra bản khi thước đo 2–5 đạt, ghi giả thuyết cho t
 - Một lượt nhìn lại mỗi tuần; Việc 2 (học từ hình mẫu) chỉ chạy khi có số liệu mới (ít nhất 3 video từ lần học trước) hoặc khi David yêu cầu.
 - Việc tốn nhiều tài nguyên chạy trong phiên Claude Code riêng (bot giao qua `assign-task.sh`), không chạy trong bot Telegram.
 
-## Xong khi
+## Tiêu chí nghiệm thu
 - **Việc 1 (nhìn lại tuần):** đã sửa xong mọi điều lặp (hoặc báo "tuần này không có gì cần sửa" kèm số tín hiệu đã đọc); phần sửa nằm ở
   đúng một nguồn duy nhất, có dòng nhật ký thay đổi, đã push lên GitHub, đã báo David một dòng cho mỗi thay đổi.
 - **Việc 2 (học hình mẫu):** phiếu học có số liệu đo kèm ngày đo, mỗi cách học có dấu hiệu nhận biết và nguồn; phần đưa vào skill có code hoặc luật thật, đã báo David.

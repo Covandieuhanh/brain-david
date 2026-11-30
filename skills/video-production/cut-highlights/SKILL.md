@@ -4,7 +4,7 @@ description: Cắt một video dài (bản YouTube 5–60 phút) thành các cli
 ---
 # Cắt đoạn nổi bật cho mọi mục video ngắn
 
-> **Thẻ bước (bắt buộc với mọi AI, quy trình phiếu việc (mã A10)):** dự án tạo bằng `create-highlights.sh` (mỗi clip: `create-video.sh`, khuôn dựng duy nhất, phiếu quy trình dựng video tự quay (mã B6); nguồn podcast: quy trình dựng podcast thành video đồ hoạ (mã B7)) thì phiếu việc quy trình **quy trình cắt đoạn nổi bật (mã B8)** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B8.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`) hay lệnh chuẩn âm.
+> **Thẻ bước (bắt buộc với mọi AI, quy trình phiếu việc (mã A10)):** dự án tạo bằng `create-highlights.sh` (mỗi clip: `create-video.sh`, khuôn dựng duy nhất, phiếu quy trình dựng video tự quay (mã B6); nguồn podcast: quy trình dựng podcast thành video đồ hoạ (mã B7)) thì phiếu việc quy trình **quy trình cắt đoạn nổi bật (mã B8)** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B8.json`. Không báo hoàn thành khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`) hay lệnh chuẩn âm.
 
 **Chọn hiệu ứng trước khi viết cảnh** (thẩm mỹ theo bộ nhận diện chung). Áp dụng [hướng dẫn dùng chung](../layout-design/selection-guide.md) bước 2b (biến thể của bộ nhận diện) và 4d cho đầu vào này. Chọn bố cục, hiệu ứng và nhịp theo ý và hình mẫu. Xem thử để kiểm tra mặt người nói ở các điểm chuyển. Nếu mẫu thiếu công cụ, chuyển thể hoặc ghi lý do chọn ứng viên khác. Xem các cảnh liên tiếp trên video thử để xác nhận bố cục, nhịp và vùng an toàn.
 
@@ -46,7 +46,7 @@ thời gian, không có thẻ cuối, màn chốt trên hình, kết ở chữ c
    câu kêu gọi hành động từ chỗ khác; clip vẫn phải đạt `mang_ve`. "Vấn đề / Kết quả" để ở mô tả và bình luận ghim.
 5. **Ý của cả video**: luôn làm bước 2 (bản đồ cả video) trước khi chọn. Mỗi clip phục vụ lời hứa cốt lõi hoặc một ý lớn của video. **Người xem clip là người xem độc lập**: mỗi clip phải qua đủ bốn câu chọn ý và tự đạt câu hỏi gốc của bộ lọc (làm chủ bản thân hoặc công việc); chỉ nói cảm xúc hoặc chỉ kể chuyện thì không đạt.
 6. **Không thứ tự cố định**: vị trí lời kêu gọi hành động do Claude tự bố trí theo mạch (khối 13, bước 4); đổi thứ tự không được làm sai nghĩa. Độ dài theo ý.
-7. **Mở đầu đại diện** (khối 06): clip mở bằng khoảnh khắc đắt giá nhất của chính clip, cùng tông (2–4 giây với clip dưới 1 phút); clip dưới 1 phút không có intro, clip từ 1 phút có intro riêng 3–6 giây như khối 06. **Thẻ tiêu đề mở đầu** (chuẩn DOAC/Mel Robbins): **cụm nguyên văn then chốt nhất của clip**, Claude tự chọn, ngắn, 2 dòng, nửa trên khung; nêu
+7. **Mở đầu đại diện** (khối 06): clip mở bằng khoảnh khắc đắt giá nhất của chính clip, cùng tông, là một ý trọn nguyên văn (dưới 5 giây với clip dưới 1 phút, không cắt đôi câu); clip dưới 1 phút không có intro, clip từ 1 phút có intro riêng 3–6 giây như khối 06. **Thẻ tiêu đề mở đầu** (chuẩn DOAC/Mel Robbins): **cụm nguyên văn then chốt nhất của clip**, Claude tự chọn, ngắn, 2 dòng, nửa trên khung; nêu
    điều được mất, kết quả hoặc mâu thuẫn của clip nếu lời nói có. Câu hook (câu chạm) vẫn là lời thật ngay giây 0. Ghi tiêu đề và mốc câu gốc vào cut-plan.md.
 8. **Nhịp kênh lớn**: **cắt cứng** giữa các câu, không phóng to xen kẽ ở điểm cắt (shared-rules mục 2); khoảng lặng ít nhất 0,45 s **trong** câu và
    > 0,6 s **giữa** câu rút còn khoảng 0,24 s; phụ đề **cụm trọn ý 5–8 chữ, cỡ bằng chữ thẻ, ẩn khi lớp chữ motion graphic hiện** (shared-rules mục 3). Giữ 1 s lặng sau câu hỏi kêu gọi. Kiểu cũ có chip tua chỉ khi David yêu cầu: `--jump-style` cho `cut-highlights.py`, rồi `apply-highlights.py` ghi các chip vào `highlights.js`.
@@ -190,7 +190,7 @@ Mẫu: `videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-{A,B,
 $SKILL/assets/music/               # soi-*.mp3 · lang-*.mp3 — kho nhạc kênh
 ```
 
-## Xong khi
+## Tiêu chí nghiệm thu
 1. Mỗi clip đạt đủ bốn câu chọn ý; báo cáo ghi 4 câu và lời đọc nối.
 2. Clip cùng loại và **cùng khung** video gốc (khác khung chỉ khi David yêu cầu).
 3. Mọi chữ trên clip nguyên văn (cả tiêu đề, màn chốt).

@@ -30,7 +30,7 @@ thư mục `videos/<mã video gốc>/source/` trên Drive. Là bước 0 của `
 ## Điểm duyệt
 Không có: đây là phần chuẩn bị của việc chính (`process-tree.md` mục 1). Claude không tải gì ngoài link David gửi.
 
-## Xong khi
+## Tiêu chí nghiệm thu
 - File gốc nằm ở `~/Movies/videos/<mã video gốc>/source/`, mở được, đã ghi độ dài, khung, có tiếng.
 - Không link riêng tư nào bị ghi vào repo công khai.
 

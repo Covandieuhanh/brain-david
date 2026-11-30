@@ -46,7 +46,7 @@ Công cụ đo sau khi viết lại: `dau_ngay 3/15 · ghi_de 0/6 · trung 0/4 �
 | 30 | Đo chồng chéo sau mỗi lần sửa bản luật | T mục 4 | T:77–78, T bảng mục 5 | 10/11 | sống |
 | 31 | Giữ mạng lưới liên kết; kiến thức đáng giữ đưa vào `knowledge/` | T mục 4 | T:80–83 | 14/11 | sống, giữ nguyên |
 | 32 | Giữ dung lượng Mac thấp (dùng Drive) | T mục 4 | T:84–85 | 11/11 | sống |
-| 33 | Mục tiêu và Xong khi; nhắc một dòng; bảng "Khi → Claude làm" (có đóng phiên khi xong) | T mục 5 | T:88–109 | 14/11 | sống |
+| 33 | Mục tiêu và Tiêu chí nghiệm thu; nhắc một dòng; bảng "Khi → Claude làm" (có đóng phiên khi xong) | T mục 5 | T:88–109 | 14/11 | sống |
 | 34 | Thói quen của David để nhắc | T mục 5 | T:111–113 | 08/11 | sống |
 | 35 | Hồ sơ, luật cá nhân, mục 3.2–3.5, bảng mục 4–9 | D | D:1–56 | 14/11 | sống, không sửa |
 

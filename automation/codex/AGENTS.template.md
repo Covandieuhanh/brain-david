@@ -14,7 +14,7 @@ Việc cần đầu ra (dựng video, viết tài liệu, sửa bộ não, bất
 2. **Mỗi bước:** chạy `work-ticket.py next <thư mục>`, **đọc trọn** từng file bước đó chỉ (không đọc từng đoạn bằng `sed -n` hay `rg`), chạy đúng lệnh của repo, rồi `work-ticket.py done <thư mục> <bước>`. Bước cần mắt xem thì mở ảnh, ghi điều đã thấy bằng `--seen`.
 3. **Chỉ dùng script của repo.** Không viết script thay lệnh xuất, lệnh chuẩn âm, lệnh ghép. Script của repo lỗi thì sửa chính script trong repo (đó là sửa quy trình), rồi chạy lại.
 4. **Làm từ gốc.** "Làm video này" là làm lại từ video gốc trong dự án mới. Chỉ sửa trên bản dựng cũ khi David nói rõ "sửa"; khi đó phiếu của dự án cũ tự đánh dấu bước bị ảnh hưởng là hết hiệu lực và phải làm lại.
-5. **Không báo xong khi `work-ticket.py check <thư mục>` chưa đạt.** Giao video chỉ qua `ready-to-post.sh send <tập>`; không tải video lên Drive bằng kết nối Drive của ứng dụng (cách đó bỏ qua cổng giao).
+5. **Không báo hoàn thành khi `work-ticket.py check <thư mục>` chưa đạt.** Giao video chỉ qua `ready-to-post.sh send <tập>`; không tải video lên Drive bằng kết nối Drive của ứng dụng (cách đó bỏ qua cổng giao).
 
 ## Đọc bộ não
 

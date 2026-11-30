@@ -65,7 +65,7 @@ Mỗi video ra một tập mới cùng thư mục video gốc với tập phân 
 - Tự chạy là mặc định: lằn ranh theo mặc định giữ lời, ghi lại trong báo cáo; người khác
   xuất hiện (cả khách Veltrix) thì vẫn dựng, ghi vào "Ghi chú đăng", không hỏi.
 
-## Xong khi
+## Tiêu chí nghiệm thu
 - Có `direction-split.md` của tập và mục nhật ký nội dung từng hướng có ý; Drive `videos/<mã video gốc>/<ngày>-<tập phân hướng>/ready-to-post/` có `read-first.md`, phân hướng,
   bản chép lời cả buổi, nhật ký ba hướng (và lỗi kỹ năng nếu có), so khớp từng tệp.
 - Mỗi video theo hướng là một dự án dựng xong: soát cảnh đạt, lưới ảnh kiểm không che ai, âm lượng −14 LUFS, có clip ngắn (hoặc ghi lý

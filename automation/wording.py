@@ -33,6 +33,7 @@ THAY = [
  ('lọt từ câu bên cạnh', 'tràn từ câu bên cạnh'), ('lọt chữ', 'tràn chữ'), ('lọt vùng đỏ', 'tràn vào vùng đỏ'),
  ('ca thật', 'trường hợp thực tế'), ('Ca thật', 'Trường hợp thực tế'), ('ca mẫu', 'trường hợp mẫu'), ('Ca mẫu', 'Trường hợp mẫu'), ('ca khách', 'trường hợp khách'), ('Ca khách', 'Trường hợp khách'), ('ca cùng gốc', 'trường hợp cùng gốc'),
  ('số cứng', 'số cố định'), ('Số cứng', 'Số cố định'), ('lịch cứng', 'lịch cố định'), ('Lịch cứng', 'Lịch cố định'), ('Kẹt ', 'Vướng '), ('mốc cứng', 'mốc cố định'), ('giới hạn cứng', 'giới hạn cố định'),
+ ('báo xong khi', 'báo hoàn thành khi'), ('Báo xong khi', 'Báo hoàn thành khi'), ('## Xong khi', '## Tiêu chí nghiệm thu'), ('**Xong khi', '**Tiêu chí nghiệm thu'), ('| Xong khi |', '| Tiêu chí nghiệm thu |'), ('Xong khi:', 'Tiêu chí nghiệm thu:'), ('Xong khi', 'Hoàn thành khi'), ('xong khi', 'hoàn thành khi'),
  ('bắt chước', 'học theo'), ('Bắt chước', 'Học theo'), ('mối nối', 'điểm nối'), ('Mối nối', 'Điểm nối'), ('Nhà luật', 'Nguồn luật'), ('Câu then chốt nhất', 'Câu then chốt'), ('câu then chốt nhất', 'câu then chốt'),
 ]
 REGEX = [
@@ -47,7 +48,7 @@ GIU = ['bịa đặt', 'nhà ở xã hội', 'nhà sử học', 'nhà đào tạ
 # từ cũ để quét (chỉ báo, không thay): cụm còn sót sau khi thay
 TU_CU = ['móc vào', 'nhà duy nhất', 'một nhà', 'nhà của', 'luật đi lên', 'gác cổng', 'người đọc lạnh', 'đến tận nơi xem', 'sửa tay', 'ép tay', 'bằng tay',
          'máy kiểm', 'máy đo', 'máy chấm', 'luật đang sống', 'câu đắt', 'chỗ vấp', 'chỗ kẹt', 'làm dở', 'nhẹ máy', 'giữ mac nhẹ', 'trôi nổi', 'file nặng', 'đụng tới',
-         'dính tới', 'soi bằng', 'ca thật', 'ca mẫu', 'số cứng', 'lịch cứng', 'bắt chước', 'mối nối', 'chỗ kẹt', 'nhà nên ở', 'đề xuất nhà', 'nhà luật']
+         'dính tới', 'soi bằng', 'ca thật', 'ca mẫu', 'số cứng', 'lịch cứng', 'bắt chước', 'mối nối', 'chỗ kẹt', 'nhà nên ở', 'đề xuất nhà', 'nhà luật', 'xong khi']
 
 _Q = re.compile(r'("[^"]*"|“[^”]*”|`[^`]*`)')   # lời trích và mã inline: giữ nguyên
 _QJ = re.compile(r'(\\"[^"]*?\\")')   # trong JSON: lời trích nằm giữa hai \" (đã thoát)

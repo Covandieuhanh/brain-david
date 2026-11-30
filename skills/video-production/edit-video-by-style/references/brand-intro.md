@@ -80,7 +80,7 @@ Hình mẫu đã học và nhật ký: `knowledge-base/role-models/1-personal-im
 ## Điểm duyệt
 Không có Đ1: chữ, độ dài, khung, logo, nguồn nhạc theo mặc định ở trên, ghi trong tin giao. Góp ý của David sau khi giao là lời duyệt cho chính thay đổi đó (lá B13), trừ góp ý đổi màu chủ đạo hay chữ ký nhận diện (Đ3) và góp ý làm khác quy trình (Đ4).
 
-## Xong khi
+## Tiêu chí nghiệm thu
 - Bản cuối 1920×1080, 10–13 giây kể cả đuôi nhạc, khoảng −14 LUFS, nằm ở `<tập>/ready-to-post/` và trên Drive cùng đường dẫn, đã đồng bộ lên đám mây, kèm `music-credits.txt`.
 - Nhạc là một câu trọn vẹn, đuôi nhỏ dần khoảng 2 giây; tên hiện đúng chữ then chốt của lời bài hát.
 - Đã soát ảnh chụp giữa mọi lần chuyển và 16 khung rải đều: David là trung tâm, không lộ logo của tổ chức khác, không có mảng đen hay khung trống lúc chuyển.

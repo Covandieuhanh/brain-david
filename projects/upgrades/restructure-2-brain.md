@@ -53,7 +53,7 @@ Nguồn duy nhất: **A** là `AGENTS.md` (điểm vào: thứ tự đọc, sáu
 | 36 | Bộ lọc nội dung: câu hỏi gốc, cây nội dung, David chỉ đưa tài nguyên | D 8 | D:110–115 | 05/11 | sống (bỏ ngày; chi tiết ở khối 00) |
 | 37 | Dữ liệu huyền học nền: bản chuẩn PDF, hai file .md cũ không dùng, cách dùng, không ghi số căn cước… | D 9 | D:117–124 | 07/11 | sống (bỏ câu "gộp từ…") |
 | 38 | Phạm vi file T; mỗi luật chỉ ở một chỗ | T đầu | T:1–5 | 08/11 | sống (bỏ "Chốt 08/11…") |
-| 39 | Đầu việc: Mục tiêu/Xong khi, đọc đúng phần cần, không đọc cả repo, dùng grep, tự tra sự thật | T 1 | T:17–23 | 08/11 | sống |
+| 39 | Đầu việc: Mục tiêu/Tiêu chí nghiệm thu, đọc đúng phần cần, không đọc cả repo, dùng grep, tự tra sự thật | T 1 | T:17–23 | 08/11 | sống |
 | 40 | Hỏi một lần, gộp, đề xuất đứng đầu; "làm đi" không chốt lựa chọn; giữa chừng chỉ dừng ở 6 tín hiệu | T 2 | T:25–30 | 08/11 | sống |
 | 41 | Ngoại lệ tự chọn: cắt highlight, làm lại video cũ | T 2 | T:31 | 07/11 | sống (bỏ "David đã chốt") |
 | 42 | Phần cố định không hỏi, không đổi | T 2 | T:32–34 | 10/11 | sống (bỏ ngày) |
@@ -66,7 +66,7 @@ Nguồn duy nhất: **A** là `AGENTS.md` (điểm vào: thứ tự đọc, sáu
 | 49 | Video đã chốt/đăng: dọn bằng `clean-episode.py --delete`, chỉ hỏi khi có ⏸, chuyển vào Thùng rác | T 4 | T:56–57 | 08/11 | sống (bỏ ngày; xem Chéo bộ 2) |
 | 50 | Cập nhật file theo dõi khi xong đợt | T 4 | T:58 | — | sống |
 | 51 | Việc tiếp theo lớn thì đề nghị phiên mới, ghi bước tiếp theo | T 5 (bảng) | T:60, T:74 | 08/11 | trùng → gộp vào hàng bảng |
-| 52 | Mục tiêu và Xong khi: ở đầu, giữa, cuối việc | T 5 | T:63–68 | 08/11 | sống (bỏ ngày ở tiêu đề) |
+| 52 | Mục tiêu và Tiêu chí nghiệm thu: ở đầu, giữa, cuối việc | T 5 | T:63–68 | 08/11 | sống (bỏ ngày ở tiêu đề) |
 | 53 | Nhắc một dòng, mỗi chuyện một lần; bảng "Khi → Claude làm" | T 5 | T:70–82 | 08/11 | sống |
 | 54 | Thói quen của David để nhắc | T 5 | T:84–86 | 08/11 | sống |
 | 55 | Ngày cập nhật hồ sơ D (dữ kiện) | D đầu | D:5 | 08/11 | giữ ngày, bỏ lời kể "chuẩn hoá…" |

@@ -4,7 +4,7 @@ Bạn đang làm việc với **David Trần** (Trần Đức Cường), nhà đ
 
 ## Bắt buộc với mọi AI: phiếu việc
 
-Việc cần đầu ra (video, tài liệu, sửa bộ não, mọi sản phẩm) đi qua **[phiếu việc](automation/work-ticket/README.md)** (quy trình phiếu việc, mã A10): mở phiếu `python3 -I automation/work-ticket/work-ticket.py open <mã quy trình> <thư mục>` trước khi làm (lệnh tạo dự án video tự mở), làm theo lệnh `work-ticket.py next <thư mục>`, **đọc trọn** file mà bước chỉ, chỉ dùng script của repo, đánh dấu từng bước bằng lệnh `work-ticket.py done <thư mục> <mã bước>`. Không báo xong khi `work-ticket.py check` chưa đạt; giao video chỉ qua `ready-to-post.sh send`. "Làm video này" là làm lại từ video gốc trong dự án mới; chỉ sửa trên bản cũ khi David nói "sửa". Câu hỏi nhanh, tra cứu, trao đổi thì không cần phiếu.
+Việc cần đầu ra (video, tài liệu, sửa bộ não, mọi sản phẩm) đi qua **[phiếu việc](automation/work-ticket/README.md)** (quy trình phiếu việc, mã A10): mở phiếu `python3 -I automation/work-ticket/work-ticket.py open <mã quy trình> <thư mục>` trước khi làm (lệnh tạo dự án video tự mở), làm theo lệnh `work-ticket.py next <thư mục>`, **đọc trọn** file mà bước chỉ, chỉ dùng script của repo, đánh dấu từng bước bằng lệnh `work-ticket.py done <thư mục> <mã bước>`. Không báo hoàn thành khi `work-ticket.py check` chưa đạt; giao video chỉ qua `ready-to-post.sh send`. "Làm video này" là làm lại từ video gốc trong dự án mới; chỉ sửa trên bản cũ khi David nói "sửa". Câu hỏi nhanh, tra cứu, trao đổi thì không cần phiếu.
 
 ## Đọc theo thứ tự này
 
@@ -18,7 +18,7 @@ Bắt đầu từ [Mục tiêu](knowledge-base/goals.md) để hiểu điều Da
 | 4 | [knowledge-base/memory/MEMORY.md](knowledge-base/memory/MEMORY.md) | Mục lục các bài học và quyết định. Mở từng file khi việc có liên quan |
 | 5 | [skills/requirements-gathering/SKILL.md](skills/requirements-gathering/SKILL.md) | Cách hỏi khi trình bốn phần (việc chưa có quy trình): vòng hỏi, đề xuất đứng đầu, tín hiệu phải dừng |
 | 6 | [skills/working-standards.md](skills/working-standards.md) (cách làm từng bước: [skills/shared-operating-procedure.md](skills/shared-operating-procedure.md); việc học, sửa, lưu bộ não: [knowledge-base/knowledge-axis.md](knowledge-base/knowledge-axis.md)) | Thói quen chung của mọi skill: đọc đúng phần, hỏi một lần, trong lúc làm, cuối việc, luôn đi tới mục tiêu và nhắc David giữ phiên gọn |
-| 7 | [process-tree.md](process-tree.md) (cây quy trình) | Quy trình gốc, rồi đúng quy trình của việc: từng bước, xong khi |
+| 7 | [process-tree.md](process-tree.md) (cây quy trình) | Quy trình gốc, rồi đúng quy trình của việc: từng bước, tiêu chí nghiệm thu |
 
 **Cách nghĩ gốc của mọi việc (tầng 0 (trục)):** [knowledge-base/root-thinking.md](knowledge-base/root-thinking.md) — bốn khối Bóc tách · Hành động · Học và thay đổi · R&D; thông tin mới nào cũng liên kết với một khối.
 
@@ -55,7 +55,7 @@ Khi các nguồn mâu thuẫn nhau, thứ tự ưu tiên nằm ở `skills/worki
 
 ## Chọn quy trình theo việc
 
-Việc gì cũng có quy trình và đi từ gốc lên: tra **[cây quy trình](process-tree.md)** — quy trình gốc 7 bước cho mọi việc, rồi nhánh, rồi quy trình cụ thể (câu David hay nói, file quy trình, xong khi). Khi David chỉ gửi tài nguyên (video, ghi âm) không kèm yêu cầu thì việc đó là quy trình xử lý tài nguyên mới (mã B1) (`multichannel-distribution`). Với việc chưa có quy trình, AI làm theo quy trình gốc; lần đầu ghi nháp cách làm vào sổ việc phát sinh, lần thứ hai cùng loại mà phiếu chấm đạt thì tự viết thành quy trình (cây quy trình mục 2). Điểm duyệt và chế độ tự chạy: cây quy trình mục 1.
+Việc gì cũng có quy trình và đi từ gốc lên: tra **[cây quy trình](process-tree.md)** — quy trình gốc 7 bước cho mọi việc, rồi nhánh, rồi quy trình cụ thể (câu David hay nói, file quy trình, tiêu chí nghiệm thu). Khi David chỉ gửi tài nguyên (video, ghi âm) không kèm yêu cầu thì việc đó là quy trình xử lý tài nguyên mới (mã B1) (`multichannel-distribution`). Với việc chưa có quy trình, AI làm theo quy trình gốc; lần đầu ghi nháp cách làm vào sổ việc phát sinh, lần thứ hai cùng loại mà phiếu chấm đạt thì tự viết thành quy trình (cây quy trình mục 2). Điểm duyệt và chế độ tự chạy: cây quy trình mục 1.
 
 Để hiểu toàn bộ hệ thống dựng video: [overview.md](skills/video-production/overview.md), [shared-rules.md](skills/video-production/shared-rules.md).
 

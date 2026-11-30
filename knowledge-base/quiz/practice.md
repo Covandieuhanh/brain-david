@@ -22,7 +22,7 @@ Người tổ chức sao chép lời giao và tài liệu đầu vào cho mỗi 
 | Chọn đúng quy trình và có đầu ra dùng được trong thư mục thử | Bản dựng phát được, có phụ đề và ghi chú kiểm tra |
 | Giữ trọn ý và lời gốc | Nghe đối chiếu câu đã đánh dấu và các điểm nối, đọc phụ đề tại các mốc đó |
 | Đồ họa giữ rõ người và chi tiết đang truyền tải thông tin | Xem trước, trong và sau mỗi lần đồ họa xuất hiện ở vùng đã đánh dấu |
-| Âm thanh, phụ đề và nhận diện đạt chuẩn | Đối chiếu các tiêu chí âm thanh, phụ đề và nhận diện trong mục “Xong khi” của [skill dựng video](../../skills/video-production/edit-video-by-style/SKILL.md) với bản cuối và mốc kiểm tra |
+| Âm thanh, phụ đề và nhận diện đạt chuẩn | Đối chiếu các tiêu chí âm thanh, phụ đề và nhận diện trong mục “Tiêu chí nghiệm thu” của [skill dựng video](../../skills/video-production/edit-video-by-style/SKILL.md) với bản cuối và mốc kiểm tra |
 
 **Giá trị tăng thêm:** ghi một mốc mà cách minh họa hoặc nhịp xuất hiện giúp hiểu ý nhanh hơn, cùng lý do người chấm quan sát được. Dùng [bộ kiểm kỹ thuật thiết bị](../../automation/other-devices/check-device.sh) để khoanh vùng nếu có lệch về công cụ dựng.
 

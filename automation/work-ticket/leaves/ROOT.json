@@ -8,12 +8,12 @@
  "buoc": [
   {
    "id": "goals",
-   "ten": "Nhận yêu cầu, đặt mục tiêu và Xong khi, tra cây quy trình",
+   "ten": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
    "doc": [
     "{REPO}/process-tree.md",
     "{REPO}/knowledge-base/goals.md"
    ],
-   "ghi": "mục tiêu một dòng · hai tới bốn dòng Xong khi · quy trình khớp (hoặc chưa có quy trình)"
+   "ghi": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình)"
   },
   {
    "id": "assign-roles",
@@ -56,9 +56,9 @@
   },
   {
    "id": "self-review",
-   "ten": "Tự rà soát theo Xong khi, chạy công cụ kiểm",
+   "ten": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
    "lenh": "bash {REPO}/automation/post-task-review.sh",
-   "ghi": "từng dòng Xong khi: đạt, chưa đạt, chưa kiểm · phiên mới chỉ đọc GitHub có làm lại được không"
+   "ghi": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm · phiên mới chỉ đọc GitHub có làm lại được không"
   },
   {
    "id": "deliver",

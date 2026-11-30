@@ -156,7 +156,7 @@ Kiểu nguồn: **gốc** = lời chính tác giả công bố · **thứ cấp*
   vì kiểm tra chỉ hỏi được hay hỏng, còn nghiên cứu hỏi học được gì.
 - **Nguồn:** [The Deming Institute: PDSA Cycle](https://deming.org/explore/pdsa/) · gốc.
 - **Trùng với khung của David:** vòng kết quả hoặc vấn đề.
-- **Bổ sung được:** đặt **cách đo trước khi thực thi** (mốc "xong khi"); ra vấn đề thì hỏi "học được gì", không chỉ hỏi "hỏng ở đâu".
+- **Bổ sung được:** đặt **cách đo trước khi thực thi** (mốc "tiêu chí nghiệm thu"); ra vấn đề thì hỏi "học được gì", không chỉ hỏi "hỏng ở đâu".
 - **Khối:** 2.
 
 ### 14. John Boyd — vòng Quan sát · Định hướng · Quyết định · Hành động

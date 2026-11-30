@@ -16,7 +16,7 @@ chu = (f'LUẬT PHIẾU VIỆC (bắt buộc với mọi AI dùng bộ não củ
        f'`python3 -I {PV} open <mã quy trình> <thư mục dự án>`. Mã quy trình tra trong cây quy trình `process-tree.md`; '
        f'việc chưa có quy trình riêng thì dùng mã ROOT của quy trình gốc. Lệnh tạo dự án video tự mở phiếu việc. '
        f'AI làm theo lệnh `next`, đọc trọn tệp mà lệnh đó chỉ, đánh dấu từng bước bằng lệnh `done`; '
-       f'AI không báo xong khi lệnh `check` chưa đạt; video chỉ được giao bằng lệnh `ready-to-post.sh send`. '
+       f'AI không báo hoàn thành khi lệnh `check` chưa đạt; video chỉ được giao bằng lệnh `ready-to-post.sh send`. '
        f'Câu hỏi nhanh, tra cứu và trao đổi thì không cần phiếu việc. '
        f'Yêu cầu nào của David khác quy trình hiện hành thì AI hỏi xác nhận hai lần trước khi đổi quy trình.')
 if mo:

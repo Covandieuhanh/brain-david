@@ -12,7 +12,7 @@ Hai dòng sản phẩm: **gói công nghệ cho cá nhân** (gói 1 dựng video
 Mục tiêu là có **khoản thu đầu tiên từ một gói công nghệ**, khách **ra được kết quả của gói**. Gói gồm công cụ (tự động hoá, AI) và đào tạo, trainer hướng dẫn từng bước; khách chưa ra kết quả thì gói chưa xong.
 
 ## Kế hoạch
-| Giai đoạn | Làm gì | Xong khi |
+| Giai đoạn | Làm gì | Tiêu chí nghiệm thu |
 |---|---|---|
 | **1. Phễu** | Đăng nội dung ở trang cá nhân cho thấy công nghệ David đang dùng làm ra kết quả thật; mỗi bài nhắm vào một mục tiêu / nỗi đau, mời người xem nhắn tin | có ít nhất 5 người nhắn hỏi về cùng một nỗi đau |
 | **2. Bán thử** | Đóng gói bản 0 của **một** gói, làm với 1–3 khách (miễn phí hoặc giá thử) đổi lấy lời chứng và số liệu | ít nhất 1 khách ra kết quả của gói, có lời chứng |

@@ -88,7 +88,7 @@ Nguồn duy nhất của các bước: [setup-guide.md](../../setup-guide.md), m
 - Giao Codex quyền ghi tệp (`--sandbox workspace-write`) lần đầu: David duyệt riêng.
 - Không có điểm duyệt kế hoạch bốn phần cho lượt soát chỉ đọc.
 
-## Xong khi
+## Tiêu chí nghiệm thu
 
 - Bước Phân vai của phiếu việc đạt bộ kiểm `check-role-assignment.py`.
 - Script của công cụ đã giao trả trạng thái "đạt" (`codex-answer.md` hoặc `gemini-answer.md`), hoặc lượt trên Chrome có kết quả chép về thư mục phiếu việc.

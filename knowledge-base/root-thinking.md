@@ -78,7 +78,7 @@ thi lại. Người làm không hạ mục tiêu để coi như đạt. Nguồn 
 **Nguyên lý (bổ sung từ thế giới):**
 - **Hiểu đúng bài toán trước khi lập kế hoạch** (Pólya): điều chưa biết là gì, đang có gì, điều kiện là gì. Mục tiêu viết sao cho người đọc mới
   hiểu đúng một nghĩa.
-- **Đặt cách đo trước khi thực thi** (Deming, Popper): ghi "xong khi" và "thấy gì thì coi là kế hoạch sai". Không có mốc đo thì không phân
+- **Đặt cách đo trước khi thực thi** (Deming, Popper): ghi "tiêu chí nghiệm thu" và "thấy gì thì coi là kế hoạch sai". Không có mốc đo thì không phân
   biệt được kết quả với vấn đề.
 - **Phép thử phân biệt hai loại vấn đề** (Argyris: học một vòng, học hai vòng) — đây là câu trả lời cho "xử lý được ngay hay không":
 

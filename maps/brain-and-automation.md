@@ -23,7 +23,7 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 ## Luật và cách làm việc
 - [AGENTS](../AGENTS.md) — Cửa vào cho mọi AI: thứ tự đọc, sáu luật, trỏ tới cây quy trình.
 - [work-ticket](../automation/work-ticket/README.md) — **Phiếu việc (quy trình phiếu việc, mã A10)**: buộc mọi AI (Claude, Codex) đi đủ từng bước của quy trình theo thứ tự, có bằng chứng; cổng giao chặn video chưa qua phiếu; cài cho Codex bằng `install-brain.sh --codex`.
-- [process-tree](../process-tree.md) — **Cây quy trình**: quy trình gốc 7 bước cho mọi việc, rồi nhánh, rồi quy trình cụ thể (câu David hay nói, file quy trình, xong khi); công cụ kiểm tra `automation/check-process-tree.py`.
+- [process-tree](../process-tree.md) — **Cây quy trình**: quy trình gốc 7 bước cho mọi việc, rồi nhánh, rồi quy trình cụ thể (câu David hay nói, file quy trình, tiêu chí nghiệm thu); công cụ kiểm tra `automation/check-process-tree.py`.
 - [CLAUDE](../CLAUDE.md) — Cấu hình Claude Code của repo, nạp AGENTS.md.
 - [global-instructions](../knowledge-base/global-instructions.md) — Luật chung mọi phiên (bản gốc ~/.claude/CLAUDE.md).
 - [root-thinking](../knowledge-base/root-thinking.md) — **Tư duy gốc (tầng 0 (trục))**: cách nghĩ khi làm mọi việc, bốn khối Bóc tách · Hành động (vòng kết quả hoặc vấn đề) · Học và thay đổi · R&D (Nghiên cứu và phát triển); nguồn: [17 phiếu học](../references/root-thinking/README.md).

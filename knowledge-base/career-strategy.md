@@ -44,8 +44,8 @@ Quy trình bán gói công nghệ (phễu → bán thử → bán thật): `proj
 
 Người học muốn lên tầng sau phải hoàn thành tầng trước. Khung của **CCL (Center for Creative Leadership)** được dùng làm gốc để nghiên cứu, rồi cải tiến thành phương pháp riêng; chưa cần đúng ngay vì chưa có kết quả thực tế (xem mục 6).
 
-### 4.3. Các giai đoạn nghề (chuyển giai đoạn khi đạt "Xong khi")
-| Giai đoạn | Nội dung | Xong khi |
+### 4.3. Các giai đoạn nghề (chuyển giai đoạn khi đạt "Tiêu chí nghiệm thu")
+| Giai đoạn | Nội dung | Tiêu chí nghiệm thu |
 | --- | --- | --- |
 | 0 | Chốt nền | 1 người trong nhóm khách hàng mục tiêu nhận lời |
 | 1 | Trường hợp đầu tiên | 1–3 trường hợp thực tế online, miễn phí để đổi lấy lời chứng thực ẩn danh, ít nhất 1 người được đồng hành tự chủ |

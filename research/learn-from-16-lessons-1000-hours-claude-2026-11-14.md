@@ -21,7 +21,7 @@ Nguồn: https://nhatanh.ai/1000-gio/ (bài viết đi kèm video YouTube của 
 | 10 | Bàn giao trước khi mở phiên mới | Đã có file theo dõi | **Đã thêm** dòng "viết lời bàn giao" (chuẩn mực làm việc, mục 5) |
 | 11 | Lên kế hoạch bằng mô hình lớn, thực hiện bằng mô hình nhỏ | Đã có nhắc đổi mô hình ở bước nhẹ | — |
 | 12 | Tác tử con (sub-agent) dùng Haiku để đọc, tìm, tóm tắt | Chưa có | **Đã tạo** tác tử `research` (Haiku) và thư mục `agents/` |
-| 13 | `/goal` để làm tới khi đạt điều kiện | "Xong khi" có trong mọi skill | Dùng `/goal` cho việc dài nhiều lượt khi cần |
+| 13 | `/goal` để làm tới khi đạt điều kiện | "Tiêu chí nghiệm thu" có trong mọi skill | Dùng `/goal` cho việc dài nhiều lượt khi cần |
 | 14 | Đánh giá (eval): luôn kiểm tra kết quả, 4 nấc | Báo cáo "đã kiểm / chưa kiểm" | **Đã thêm** "tự soát trước khi báo xong" 4 nấc (chuẩn mực làm việc, mục 4); bài học 14/11: dựng thử đã phát hiện 5 lỗi đổi tên |
 | 15 | Chạy Claude Code 24/7 trên VPS | Bot chạy trên Mac (gập máy thì dừng) | **Chưa cần** (David 14/11: để trên máy này, chưa lên VPS) |
 | 16 | Bộ não trên GitHub, AGENTS.md cho mọi AI | Đã có (`brain-david`) | — |

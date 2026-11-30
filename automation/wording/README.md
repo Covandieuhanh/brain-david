@@ -50,7 +50,7 @@ Thêm quy trình mới vào cây quy trình thì thêm tên đầy đủ của n
 
 Không có điểm duyệt kế hoạch bốn phần (đã có quy trình). Câu về thông tin của David, màu chủ đạo, chữ ký nhận diện thì qua điểm duyệt thông tin về David.
 
-## Xong khi
+## Tiêu chí nghiệm thu
 
 - `python3 -I automation/wording/standalone-wording.py --all` báo không còn chỗ cần sửa.
 - Lấy ngẫu nhiên 20 câu ở các tệp luật, đứng riêng vẫn hiểu đúng (một AI chưa tham gia việc chấm).
