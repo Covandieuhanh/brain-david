@@ -140,7 +140,8 @@ class PhieuViec(unittest.TestCase):
         self.assertEqual(noi_dung('Tài chính: Không có – Kết quả – đoạn về giao dịch · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 1)  # hai phán định
         self.assertEqual(noi_dung('Tài chính: Không có – video chỉ nói về thị trường: cách chăm khách · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 0)  # tên hướng trong lý do không phải nhãn
         self.assertEqual(noi_dung('Tài chính: Không có – … … … · Thị trường: Kết quả – đoạn về tự động hoá · Con người: Kết quả – màn chốt'), 1)  # lý do rỗng
-        self.assertEqual(chay('Nội dung: ' + mau), 0)                                               # bài đăng lẻ qua quy trình gốc
+        self.assertEqual(chay('Nội dung: ' + mau), 0)
+        self.assertEqual(chay('Đã kiểm: kiểm thử đạt. Tài chính: Kết quả – không chi tiền · Thị trường: Vấn đề – chưa giao thật · Con người: Kết quả – dùng ngay được'), 0)  # nhãn sau dấu chấm hết câu                                               # bài đăng lẻ qua quy trình gốc
         self.assertEqual(chay('**Tài chính**: Kết quả – tốn 20 phút · **Thị trường**: Vấn đề – chưa có lời khách · **Con người**: Kết quả – dùng ngay'), 0)
         for ten, bid in [('ROOT', 'deliver'), ('B1', 'write-back'), ('B6', 'write-back'), ('B7', 'write-back'), ('B8', 'write-back')]:
             d = json.loads((HERE / 'leaves' / f'{ten}.json').read_text(encoding='utf-8'))

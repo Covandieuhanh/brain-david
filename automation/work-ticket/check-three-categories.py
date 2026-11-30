@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """KIỂM PHIẾU CHẤM BA PHẠM TRÙ (knowledge-base/business-model.md mục 5b): check-three-categories.py [--content] "<ghi chú của bước giao>"
 Dùng trong bước giao của quy trình gốc (mã ROOT) và bước báo cáo giao của các quy trình video (mã B1, B6, B7, B8).
-Ghi chú đạt khi có đủ ba nhãn Tài chính, Thị trường, Con người, mỗi nhãn đúng một lần, đứng đầu ghi chú hoặc sau dấu ngăn "·", "|", ";"
+Ghi chú đạt khi có đủ ba nhãn Tài chính, Thị trường, Con người, mỗi nhãn đúng một lần, đứng đầu ghi chú hoặc sau dấu ngăn ".", "·", "|", ";"
 hay xuống dòng; sau nhãn là đúng một phán định, rồi dấu ngăn (gạch, hai chấm) và bằng chứng có ít nhất 6 chữ cái.
 Mẫu: "Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …" (nhãn **Tài chính** kiểu Markdown cũng được).
 Cách chấm thứ nhất (xử lý vấn đề): phán định là "Kết quả" hoặc "Vấn đề".
@@ -18,7 +18,7 @@ PD = ['kết quả', 'vấn đề'] + (['không có'] if noi_dung else [])
 PHAN_DINH = '(' + '|'.join(PD) + ')'
 MOI_PD = r'(kết quả|vấn đề|không có)'
 PHAM_TRU = ('Tài chính', 'Thị trường', 'Con người')
-NHAN = re.compile(r'(?:^|[·|;\n])\s*(?:nội dung\s*:\s*)?\**\s*(' + '|'.join(map(re.escape, PHAM_TRU)) + r')\s*\**\s*[:：\-–—]', re.IGNORECASE)
+NHAN = re.compile(r'(?:^|[·|;.\n])\s*(?:nội dung\s*:\s*)?\**\s*(' + '|'.join(map(re.escape, PHAM_TRU)) + r')\s*\**\s*[:：\-–—]', re.IGNORECASE)
 vi_tri = [(m.group(1).lower(), m.end(), m.start()) for m in NHAN.finditer(ghi)]
 loi = []
 for pt in PHAM_TRU:
