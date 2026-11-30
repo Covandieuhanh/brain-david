@@ -44,11 +44,11 @@ Bộ nhận diện chung ở `../../asset-library/shared-identity.md` mục 0 (m
 | Hình | khung của chính video, mặt có cảm xúc; phóng khoảng 1,2 lần lấy gốc ở mép trái để mặt dồn sang phải, chừa nửa trái cho hộp |
 | Lớp tối | dải tối nhẹ từ mép có chữ (độ đậm khoảng 0,55 ở mép, hết ở khoảng 60 % bề ngang) |
 | Hộp | nền `C.bg` #111111 độ đục 0,86, viền 2 px `C.line`, bo góc 22 px, bóng mềm, cách mép 40 px, nằm trong một phần ba phía trên (bài kiểm năm mươi phần trăm, học từ Aprilynne Alter) |
-| Dòng dẫn | Be Vietnam Pro 600, khoảng 38 px, màu chữ chính, chữ thường, nguyên văn nửa câu của David |
-| Dòng chính | Barlow Condensed 800, khoảng 116 px, in hoa, màu nhấn `C.accent`, một dòng, tối đa năm chữ, nguyên văn lời David |
+| Dòng dẫn | Be Vietnam Pro 600, khoảng 38 px, màu chữ chính, chữ thường, nửa câu mở vòng tò mò (phần đóng gói, chỉ nói điều có trong video) |
+| Dòng chính | Barlow Condensed 800, khoảng 116 px, in hoa, màu nhấn `C.accent`, một dòng, tối đa năm chữ, phần đóng gói chỉ nói điều có trong video |
 | Không có | viền chữ đen, dấu "DAVID" góc trên, gạch cam, logo |
 
-Mẫu thử đầu tiên: video HDBank "Tập đoàn lớn tập trung vào AI" (30/11/2026), ba phương án khác ý tưởng ("tập trung rất mạnh vào / CÔNG NGHỆ AI", "vừa đam mê mà lại / VỪA ĐANG LÀM", "ngay cả những cái / TẬP ĐOÀN LỚN"); ảnh so sánh nằm trong thư mục kiểm của dự án đó, không lên repo.
+Mẫu thử đầu tiên: video HDBank "Tập đoàn lớn tập trung vào AI" (30/11/2026), ba phương án khác ý tưởng ("tập trung rất mạnh vào / CÔNG NGHỆ AI", "vừa đam mê mà lại / VỪA ĐANG LÀM", "ngay cả những cái / TẬP ĐOÀN LỚN"); ảnh so sánh nằm trong thư mục kiểm của dự án đó, không lên repo. Sau luật thumbnail sáng tạo (David xác nhận hai lần 30/11/2026), kiểu hộp tối chỉ là một lựa chọn bố cục; video HDBank được làm lại thành "HỌ ĐÃ CHỌN AI" và "CÒN MÌNH THÌ SAO?" (khối 14).
 
 ## 5. Nguyên tắc đi kèm
 

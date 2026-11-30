@@ -1,6 +1,6 @@
 // ẢNH THUMBNAIL YOUTUBE 1280×720 — BẢN DỰNG BẰNG MÃ, DỰ PHÒNG khi ChatGPT lỗi hoặc vẽ mặt khác đi (khối 14).
 // Kiểu ảnh bìa video ngắn Sang Huỳnh: hình thật sạch, một hộp tối bo góc gồm dòng dẫn nhỏ chữ thường (l1) và dòng chính chữ hẹp đậm
-// in hoa màu nhấn (l2, tối đa năm chữ, nguyên văn lời David); không viền chữ đen dày, không dấu DAVID, không logo.
+// in hoa màu nhấn (l2, tối đa năm chữ, phần đóng gói chỉ nói điều có trong video); không viền chữ đen dày, không dấu DAVID, không logo.
 // props: {bg, pos: object-position (gốc phóng), zoom: 1.0–1.4, side: 'left'|'right' (phía đặt hộp, mặt ở phía còn lại),
 //         top: px từ mép trên tới hộp (trong một phần ba phía trên, không đè mặt), l1, l2, size: cỡ dòng chính (0 = tự tính), panel: nguồn quay dọc}
 // Ảnh bìa podcast không mặt (hinh, tag) giữ mẫu riêng: PodcastThumb bên dưới.
