@@ -22,7 +22,7 @@ description: Chỉ mục tự sinh của bộ não — mỗi file .md một dòn
 
 ## automation
 
-- [automation/ai-team/README.md](../automation/ai-team/README.md) — tầng 2 (quy trình) · Quy trình đội AI (mã A14): dùng ba gói Claude Max, ChatGPT Plus có Codex, Google AI Plus có Gemini và NotebookLM như một đội; Claude Code là đầu mối giao việc, kiểm và tổng hợp; giao Codex soát chỉ đọc qua codex-review.sh; bàn giao khi đổi tài khoản Claude. · ←3
+- [automation/ai-team/README.md](../automation/ai-team/README.md) — tầng 2 (quy trình) · Quy trình đội AI (mã A14): dùng ba gói Claude Max, ChatGPT Plus có Codex, Google AI Plus có Gemini và NotebookLM như một đội; Claude Code là đầu mối giao việc, kiểm và tổng hợp; giao Codex soát chỉ đọc qua codex-review.sh, giao Gemini CLI nghiên cứu chỉ đọc qua gemini-research.sh, ChatGPT, Gemini, NotebookLM trên web qua Claude in Chrome; bàn giao khi đổi tài khoản Claude. · ←3
 - [automation/ai-team/review-request-template.md](../automation/ai-team/review-request-template.md) — tầng 2 (quy trình) · Mẫu yêu cầu soát chỉ đọc giao cho Codex (quy trình đội AI, mã A14): mục tiêu, phạm vi được đọc, tiêu chí đạt, đầu ra có tệp:dòng và tình huống lỗi. · ←1
 - [automation/archive/operations-bot/README.md](../automation/archive/operations-bot/README.md) — tầng 3 (dữ liệu) · Bot Điều hành trên Telegram: trạm điều khiển các phiên Claude trên Mac (giao việc, nhắn tiếp #N, đóng phiên, duyệt 🔐 ❓ bằng nút bấm, báo cáo, cảnh báo máy); chạy bằng script, không tốn token; cài đặt, cách dùng. · ←2
 - [automation/codex/AGENTS.template.md](../automation/codex/AGENTS.template.md) — tầng 2 (quy trình) · Mẫu chỉ dẫn toàn cục cho Codex (luật phiếu việc, cách đọc bộ não); install-codex.py bỏ phần đầu này, thay {REPO} rồi ghi vào ~/.codex/AGENTS.md. · ←1

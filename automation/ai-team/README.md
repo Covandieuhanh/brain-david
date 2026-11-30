@@ -1,5 +1,5 @@
 ---
-description: "Quy trình đội AI (mã A14): dùng ba gói Claude Max, ChatGPT Plus có Codex, Google AI Plus có Gemini và NotebookLM như một đội; Claude Code là đầu mối giao việc, kiểm và tổng hợp; giao Codex soát chỉ đọc qua codex-review.sh; bàn giao khi đổi tài khoản Claude."
+description: "Quy trình đội AI (mã A14): dùng ba gói Claude Max, ChatGPT Plus có Codex, Google AI Plus có Gemini và NotebookLM như một đội; Claude Code là đầu mối giao việc, kiểm và tổng hợp; giao Codex soát chỉ đọc qua codex-review.sh, giao Gemini CLI nghiên cứu chỉ đọc qua gemini-research.sh, ChatGPT, Gemini, NotebookLM trên web qua Claude in Chrome; bàn giao khi đổi tài khoản Claude."
 ---
 
 # Đội AI: một đầu mối, nhiều gói (quy trình đội AI, mã A14)
@@ -15,7 +15,8 @@ David duyệt ngày 29/11/2026 ("Duyệt" cho kế hoạch dùng ba gói AI như
 ## Đầu vào
 
 - Việc đã có mục tiêu và tiêu chí đạt (phiếu việc đã mở theo quy trình phiếu việc, mã A10).
-- Gói đang có: Claude Max (Claude Code, app Claude), ChatGPT Plus (app ChatGPT có Codex, ChatGPT trên Chrome), Google AI Plus (Gemini và NotebookLM trên Chrome).
+- Gói đang có: Claude Max (Claude Code, app Claude), ChatGPT Plus (app ChatGPT có Codex, ChatGPT trên Chrome), Google AI Plus (Gemini CLI trong Terminal; Gemini, NotebookLM và Drive trên Chrome).
+- Cài trên Mac chính: Codex đi kèm app ChatGPT; Gemini CLI cài bằng `npm install -g @google/gemini-cli` (gói chính chủ Google); tiện ích Claude in Chrome nối với Chrome đã đăng nhập ChatGPT, Gemini, NotebookLM.
 
 ## Phân vai
 
@@ -23,9 +24,11 @@ David duyệt ngày 29/11/2026 ("Duyệt" cho kế hoạch dùng ba gói AI như
 |---|---|---|
 | Claude Code | Việc nhiều bước, cần đọc bộ não, phối hợp đầu ra, nghiệm thu | Đầu mối mặc định: nhận việc, giao phần cần hỗ trợ, kiểm, tổng hợp |
 | Codex | Soát kỹ thuật độc lập; sau này sửa mã, chạy kiểm thử | `bash automation/ai-team/codex-review.sh` (chỉ đọc). Giao quyền ghi chỉ khi David duyệt riêng |
-| ChatGPT (Chrome) | Tạo ảnh, thử phương án trình bày, đọc thử như người dùng | Claude viết yêu cầu đủ ngữ cảnh và nêu đầu ra cần lấy về; David dán, hoặc Claude in Chrome làm khi David bật |
-| Gemini (Chrome) | Nghiên cứu bên ngoài, tìm nguồn mới, khảo sát phương án | Như trên; kết quả về thì Claude kiểm nguồn trước khi dùng |
-| NotebookLM (Chrome) | Đối chiếu sách, tài liệu, biên bản, truy lại đoạn gốc | Mở đúng bộ nguồn của việc; yêu cầu trả nhận định kèm đoạn dẫn và vị trí |
+| Gemini CLI (Terminal) | Nghiên cứu bên ngoài có tìm Google, khảo sát phương án, đọc tệp dài trong một thư mục | `bash automation/ai-team/gemini-research.sh` (chỉ đọc, `--approval-mode plan`); kết quả về thì Claude kiểm nguồn trước khi dùng |
+| ChatGPT (Chrome) | Tạo ảnh, thử phương án trình bày, đọc thử như người dùng | Claude in Chrome mở chatgpt.com trong một thẻ riêng, dán yêu cầu đủ ngữ cảnh, đọc kết quả về; tiện ích chưa nối thì David dán |
+| Gemini (Chrome) | Việc cần giao diện web: Deep Research, tạo ảnh, Gem đã lưu | Như ChatGPT, ở gemini.google.com |
+| NotebookLM (Chrome) | Đối chiếu sách, tài liệu, biên bản, truy lại đoạn gốc | Claude in Chrome mở notebooklm.google.com (chuyển sang notebook.google.com), mở đúng sổ nguồn của việc; yêu cầu trả nhận định kèm đoạn dẫn và vị trí. Không có dòng lệnh chính chủ nên không dùng công cụ ngoài để gọi |
+| Drive, Google Docs | Lấy và lưu tệp của việc | Kết nối Drive sẵn có của Claude; không có thì Chrome |
 
 Việc đơn giản chỉ cần một công cụ: Claude tự làm, không giao cho có.
 
@@ -36,7 +39,11 @@ Việc đơn giản chỉ cần một công cụ: Claude tự làm, không giao 
    `bash automation/ai-team/codex-review.sh <thư mục cần soát> <tệp yêu cầu> <thư mục kết quả>`
    Script tự tìm Codex (đường dẫn lệnh, hoặc đi kèm app ChatGPT trên macOS), dùng phiên đăng nhập sẵn có, chạy `codex exec --sandbox read-only`, ghi thời gian, token và trạng thái vào `codex-runs.tsv`.
 3. **Kiểm lại trước khi báo David:** Claude mở đúng `tệp:dòng` của từng phát hiện, giữ phát hiện có bằng chứng, bỏ phát hiện sai và ghi lý do. Kết quả là bằng chứng cho bước liên quan trên phiếu việc.
-4. **Trạng thái gián đoạn** (mã thoát của script): không tìm thấy Codex (3) · chưa đăng nhập (4, David tự đăng nhập) · hết hạn mức (5, Claude tự làm tiếp) · quá giờ (6, chia nhỏ yêu cầu) · lỗi khác (7, đọc `codex-log.txt`). Phần đã làm giữ nguyên.
+   Với Gemini CLI: chép cùng mẫu, đổi phần đầu ra thành nhận định kèm đường dẫn nguồn, rồi chạy:
+   `bash automation/ai-team/gemini-research.sh <thư mục làm việc> <tệp yêu cầu> <thư mục kết quả>`
+   Script dùng phiên đăng nhập Google đã lưu, chạy `gemini --approval-mode plan -o json`, ghi `gemini-answer.md` và dòng vào `gemini-runs.tsv`.
+   Với ChatGPT, Gemini, NotebookLM trên web: mỗi lượt một thẻ Chrome riêng, chỉ gõ yêu cầu và đọc kết quả; với Gemini bật "Cuộc trò chuyện tạm thời" để lượt thử không vào lịch sử; không đổi cài đặt tài khoản, không xoá cuộc trò chuyện hay sổ nguồn có sẵn, đóng thẻ khi xong.
+4. **Trạng thái gián đoạn** (mã thoát của hai script): không tìm thấy công cụ (3) · chưa đăng nhập (4, David tự đăng nhập) · hết hạn mức (5, Claude tự làm tiếp) · quá giờ (6, chia nhỏ yêu cầu) · lỗi khác (7, đọc `codex-log.txt`). Phần đã làm giữ nguyên.
 5. **Ghi số đo** vào [nhật ký thử đội AI](../../projects/ai-team/trial-log.md) khi thử cách vận hành mới: phát hiện có bằng chứng, thời gian, số lần David can thiệp, token hoặc hạn mức hiển thị.
 
 ## Đổi tài khoản Claude
@@ -51,16 +58,17 @@ Nguồn duy nhất của các bước: [setup-guide.md](../../setup-guide.md), m
 
 ## Xong khi
 
-- `codex-review.sh` trả trạng thái "đạt" và có `codex-answer.md`.
+- Script của công cụ đã giao trả trạng thái "đạt" (`codex-answer.md` hoặc `gemini-answer.md`), hoặc lượt trên Chrome có kết quả chép về thư mục phiếu việc.
 - Claude đã kiểm từng phát hiện và ghi giữ hay bỏ kèm lý do.
 - Lượt thử cách vận hành mới có một dòng trong `projects/ai-team/trial-log.md`.
 
 ## Kiểm gì
 
-- `bash -n automation/ai-team/codex-review.sh` đạt; `check-ai-independence.py` đạt.
+- `bash -n` đạt với `codex-review.sh` và `gemini-research.sh`; `check-ai-independence.py` đạt.
 - Không phát hiện nào được báo David khi Claude chưa mở đúng vị trí để xác nhận.
 
 ## Lỗi hay gặp
 
 - Lệnh `codex` không có trong đường dẫn lệnh khi Codex chỉ cài qua app ChatGPT: script tự tìm trong app; muốn chỉ định thì đặt biến `CODEX_BIN`.
+- Gemini CLI chưa chọn cách đăng nhập thì báo "Please set an Auth method"; tệp `~/.gemini/settings.json` đặt `security.auth.selectedType` là `oauth-personal`, rồi David chạy `gemini` một lần để đăng nhập Google. Lệnh `gemini` nằm trong thư mục Node của nvm nên phiên lịch tự chạy cần đặt `GEMINI_BIN`.
 - Nhật ký Codex chứa nội dung tệp đã đọc, nên chữ "rate limit" trong tệp không được coi là hết hạn mức khi lượt chạy đã đạt.

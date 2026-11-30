@@ -19,3 +19,19 @@ Quy trình: [automation/ai-team/README.md](../../automation/ai-team/README.md).
 **Kết luận:** giữ Codex để kiểm độc lập. Codex tìm nhiều lỗi thật hơn Claude tự soát (7 so với 3), nhanh, không tốn hạn mức Claude, và David không phải can thiệp. Hai bên vẫn bổ sung cho nhau: lỗi đăng nhập chỉ Claude thấy.
 
 **Việc thử tiếp theo (một việc lặp lại trên web):** NotebookLM đối chiếu nguồn cho nội dung về ba tầng làm chủ (tài liệu CCL trong `references/ccl/`), vì việc này lặp lại ở mọi video hướng trainer và cần truy lại đoạn gốc.
+
+## Lượt thử 2 — 30/11/2026: cài đủ đường gọi cho cả đội
+
+David giao "chủ động cài đầy đủ hết". Đã cài Gemini CLI 0.71.1 (gói npm chính chủ `@google/gemini-cli`), viết `automation/ai-team/gemini-research.sh`, thêm dòng kiểm Gemini vào `check-accounts.sh`.
+
+| Đường gọi | Kết quả thử | Còn thiếu |
+|---|---|---|
+| Codex (app ChatGPT) | đã đăng nhập, phiên bản 0.171 | không |
+| Gemini CLI | script trả đúng mã 4 "chưa đăng nhập" | David chạy `gemini` một lần, chọn Sign in with Google |
+| Gemini trên Chrome qua Claude in Chrome | cuộc trò chuyện tạm thời, gửi câu thử, đọc về "OK" | không |
+| ChatGPT, NotebookLM trên Chrome | trang mở được, đã đăng nhập sẵn | chưa thử giao việc thật |
+
+Codex soát chỉ đọc `gemini-research.sh`: 7 phát hiện, 56 giây, 53.085 token, David không can thiệp. Claude kiểm từng phát hiện: sửa 5 (kiểm lỗi ghi câu trả lời, tách JSON khi thiếu số liệu, phát hiện tệp bị sửa khi chế độ chỉ đọc bị hạ, nhật ký riêng mỗi lượt, kiểm tài khoản cùng tiêu chí với script), bỏ 2 (ống có tên ở chỗ nhật ký quá hiếm; truyền nhầm tệp khoá là lỗi người gọi).
+
+**Việc thử tiếp theo:** sau khi David đăng nhập Gemini CLI, chạy `gemini-research.sh` một lượt thật; NotebookLM đối chiếu nguồn ba tầng làm chủ.
+
