@@ -78,80 +78,27 @@ mức dày hình, nhịp, nhạc cho bước 2b–4. Người dựng ghi `Loại
 
 **Không dùng "cắt khung 16:9 rồi phóng" để bỏ chi tiết thừa**: chi tiết thừa vẫn còn quanh chủ thể (khối 04). Cắt rồi phóng chỉ để chỉnh mép khung.
 
-## Bước 2b — Chọn thẩm mỹ (nền, kiểu hình, chuyển cảnh, nhạc)
+## Bước 2b — Biến thể của bộ nhận diện
 
-Màu, font, nét, bo góc, bóng của mọi cảnh theo bộ nhận diện chung (`../asset-library/shared-identity.md` mục 0); bước này chọn biến thể nền (tối `kenh` hay sáng kem `sang-huynh-sang`) theo bảng `MAU_CUA`, kiểu hình, chuyển cảnh và nhạc phù hợp với ngữ cảnh. Tham khảo loại nội dung (bước 1b) và số đo ở
-`diagnosis.md` mục "Tín hiệu thẩm mỹ".
+Màu, font, nét, bo góc, bóng, nền của mọi cảnh theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`../asset-library/shared-identity.md` mục 0).
+Biến thể sáng hay tối do bảng `MAU_CUA` trong `asset-library/design-tokens.js` cố định theo loại cảnh; loại không có trong bảng dùng bộ tối `kenh`.
+AI không đổi biến thể, không đặt `giao_dien` riêng cho từng cảnh. `phong: 'hat'` là nền giấy sáng có hạt của Sang Huỳnh (biến thể `sang-huynh-sang`).
 
-| Dấu hiệu | Nền cảnh toàn màn hình | Kiểu hình | Chuyển cảnh | Nhạc (khối 09) |
-|---|---|---|---|---|
-| Kiến thức, giải thích, dày thông tin | tối mặc định (mặc định kênh) | sơ đồ, biểu tượng nét, bảng ghi chú | đổi trên cùng nền, vật lớn dần thành cảnh sau | `kien_thuc` |
-| Hướng 3 công nghệ, quy trình, hệ thống | người còn trên hình: vẽ ở chỗ trống thật (`ve`), không nền mờ; tối chỉ khi không có người trên hình | `diagram` handoff / from-to, `illus flow`, mạch vẽ tiếp (`visual-thread.js`) | màu tràn nền ở đổi phần | `kien_thuc` |
-| Kể chuyện đời, cảm xúc, tâm sự (nhiều câu cảm xúc, nhịp chậm) | `phong: 'hat'` (giấy ảnh) hoặc người mờ | ít hình, chữ nhấn cạnh mặt, cảnh tự vẽ `ve` mềm | tối dần, không chớp trắng (`TONE 'lang'`) | `tam_su` / `y_nghia` |
-| Trò chuyện 1:1, hội thoại | giữ người là chính, nền tối khi cần thấy ý | `side-card` cạnh người, `illus vs` khi hai góc nhìn | cắt cứng giấu điểm nối, thêm tối nhẹ | theo cảm xúc chủ đạo |
-| Vui, năng lượng, mẹo nhanh | tối và điểm sáng màu nhấn | `illus single/list`, `chips`, `pow` | chớp, đẩy nhanh (`TONE 'soi'`) | `vui` |
-| Video dọc ngắn | như dòng nội dung, thêm mỗi lúc một điểm nhìn | hình to, ít chữ | ngắn, ít kiểu | như dòng nội dung |
+Phần AI chọn theo nội dung ở bước này chỉ là chuyển cảnh và nhạc (tham khảo loại nội dung ở bước 1b và `diagnosis.md` mục "Tín hiệu thẩm mỹ"):
+- Kiến thức, giải thích, công nghệ, quy trình: đổi trên cùng nền, vật lớn dần thành cảnh sau; nhạc `kien_thuc`.
+- Kể chuyện đời, cảm xúc, tâm sự: tối dần, không chớp trắng (`TONE 'lang'`); nhạc `tam_su` hoặc `y_nghia`.
+- Trò chuyện 1:1, hội thoại: cắt cứng giấu điểm nối; nhạc theo cảm xúc chủ đạo.
+- Vui, năng lượng, mẹo nhanh: chớp, đẩy nhanh (`TONE 'soi'`); nhạc `vui`.
 
-Người dựng có thể đối chiếu nhiều hướng khi điều đó giúp tìm cách kể phù hợp. So nền, ngôn ngữ hình, nhịp/chuyển cảnh và âm thanh (kể cả giữ tiếng gốc nếu phù hợp). Chọn theo dấu hiệu nhìn hoặc nghe được trong nguồn, và ghi lựa chọn vào mục Chẩn đoán. Dòng đối chiếu dùng khi cần:
-
-- `Thẩm mỹ: nền … · kiểu hình … · chuyển cảnh … · nhạc … vì …`
-- `Đối chiếu thẩm mỹ: <hướng còn lại> · Chọn: <hướng thực hiện> · Vì: <dấu hiệu trong nguồn và tác dụng>`
-
-## Bước 3 — Chọn lớp thông tin (người xem theo dõi cả video bằng gì)
-
-| Dấu hiệu nội dung (diagnosis.md) | Lớp thông tin | Code |
-|---|---|---|
-| **Dày thông tin**: ít nhất 3 phút và (mật độ ít nhất 140 chữ/phút **hoặc** ít nhất 6 chỗ liệt kê / bước / con số), hoặc người nói chính không nhìn camera (cuộc gọi, quay màn hình, bài giảng), hoặc video chia sẻ kiến thức đã chọn khung chủ thể quanh người. Công cụ đo báo DÀY THÔNG TIN thì dùng bảng, không tự bỏ vì "nghe như kể chuyện" | **Bảng ghi chú chạy**: tên phần và ý chính nguyên văn cộng dồn, luôn hiện ở phần khung trống | `GHI_CHU` trong scenes.js (captions.jsx) |
-| Video dài > 6 phút, có các phần rõ | Chương: `CHAPTERS` và màn chương (`bocuc chuong`) hoặc thanh tiến trình ý (`bocuc progress`) khi video theo danh sách | có |
-| Mở đầu nói "trong video này…" / nhắc lại các ý đã qua | mục lục tích luỹ (`bocuc contents`) | có |
-| Kể chuyện, cảm xúc, ít ý | không thêm lớp: chỉ người nói, phụ đề và điểm nhấn | có |
-
-Bảng ghi chú: mỗi phần là một mục `CHAPTERS` (tên phần nguyên văn); ý là cụm **nguyên văn** 3–10 chữ của câu chốt / câu liệt kê /
-con số, `at` là lúc nói. Mỗi phút khoảng 2–4 ý. **Lằn ranh** (số tiền, chuyện người khác, pháp lý…) không đưa vào bảng.
-
-## Bước 4 — Từng đoạn: cái khó → nguyên lý → cách thể hiện
-
-**4a. Đoạn nào cần hình:** đọc cả mạch và xác định hiệu ứng có thể giúp người xem hiểu, cảm nhận hoặc nhớ gì. Chọn mật độ và thời lượng
-  theo lời, hình gốc và nhịp. Video có thể giữ một ngôn ngữ hình xuyên suốt hoặc đổi bố cục theo các điểm chuyển ý.
-  Số liệu, hình ảnh, minh chứng hay motion đều chỉ là một lựa chọn để người xem dễ hiểu ý đang nói (David 30/11/2026: *"mục tiêu của tôi luôn là làm sao để người xem dễ hiểu ý nhất"*).
-  12 kênh dọc giải thích thành công đều theo cách này: hình chỉ hiện khi câu mang con số, so sánh, bước, bằng chứng hoặc độ lớn; câu không có các ý đó thì giữ người nói và phụ đề (`reference-sources/vertical-models-2026-11-30.md`).
-
-**4b. Mỗi hình phải đạt:** Đúng lúc (`at` là lúc nói, không hiện hết một lúc) · Chia đoạn (ý nối nhau thì giữ một hình lớn dần: `chuoi`,
-`build-layers`, `contents`, `visual-thread.js` `tu_buoc`) · Báo hiệu (một chỗ sáng màu nhấn, phần đã qua mờ; `tang`, `cot` bật `mot_diem: true`) · Lời kèm hình
-(hình đúng cấu trúc câu, bảng dưới) · Tinh gọn (mỗi nút 1–3 chữ nguyên văn, công cụ kiểm báo khi > 4; nền yên).
-
-**4c. Kho cách thể hiện, xếp theo nguyên lý.** Người dựng gọi tên cái khó, tìm nguyên lý, rồi đi hết các dòng của nguyên lý đó, không dừng ở 3–4 kiểu quen thuộc.
-Người dựng ghi mỗi cảnh một dòng `- <id> · Cần: <nguyên lý> · Vì: <cái khó> · Làm: <cách>` (`viewer-needs.md` mục 4).
-Cột "Nơi" gợi ý vị trí, có thể chuyển thể theo hình gốc. Nếu giữ hình người đang nói, kiểm tra rõ mặt trong cả cảnh.
-
-**4d. Kho hình mẫu là danh mục lựa chọn, mở ra mỗi lần chọn hình** (22/11/2026 — David: *"tận dụng được tối đa toàn bộ các thẩm mỹ ở trong kho học,
-nhưng phải đưa vào cho phù hợp với nội dung, chứ không phải nhét thật nhiều … đơn giản và tinh gọn … gây ấn tượng cho người xem một cách
-nhẹ nhàng"*). Với mỗi ý đã qua 4a (cần hình), người dựng đọc lại các cách đã học và chọn cách **hợp với ý đó nhất**:
-Kho hình mẫu là nguồn bố cục, thứ tự hiện, chuyển động và nhịp; số đo màu và font trong đó chỉ là tư liệu. Khi dựng chỉ chọn hiệu ứng đã viết lại trong kho và đã được David duyệt.
-- `solved-cases.md` — 19 trường hợp của 8 kênh hình mẫu (mở đầu, chia đoạn, báo hiệu, lời kèm hình, tin, khi nào không dựng gì).
-- `reference-sources/` — Ali Abdaal và Joseph (14 cách), MagentX (A–G, có dấu hiệu nhận ra), Sang Huỳnh (8 bố cục, nhịp, âm thanh),
-  Cường Mê AI (6 nguyên lý), 12 kênh video dọc giải thích (16 cách A–P, có dấu hiệu nhận ra; số đo giao diện chỉ là tư liệu);
-  `edit-podcast/references/learn-from-hieu-nguyen-50.md` cho podcast.
-- Mẫu khung nhiều người, chỗ trống thật (`custom/stitch-line.jsx`): chỉ còn câu then chốt và thẻ tên và vai trò.
-
-**Chọn hình mẫu cùng khung xuất.** Dùng nguồn đã đo ở khung ngang cho video ngang và nguồn đã đo ở khung dọc cho video dọc. Lấy khung của chính video đã học, kể cả khi cùng kênh có cả bản ngang và bản dọc. Cách khai bằng chứng ở [duyệt chuyển động](../modules/17-quality-control/README.md#bằng-chứng-duyệt-chuyển-động-theo-từng-ý).
-
-**Hiệu ứng sinh ra từ ý, thước đo là độ hợp.** Nhận diện nội dung trước rồi mới chọn hiệu ứng hợp nhất; không chọn hiệu ứng trước rồi đi tìm câu
-cho nó. Ý khớp gượng (phải đổi lời, chế chữ, "gần giống" dấu hiệu) thì chọn cách khác hoặc để người và phụ đề (David 28/11/2026).
-
-**Yêu cầu bám đúng mẫu hoặc dựng đủ kho hiệu ứng:** dùng [quy trình tái dựng theo đúng video mẫu](README.md#4a-tái-dựng-theo-đúng-video-mẫu) để chọn cảnh, dựng và kiểm đủ. Điều kiện áp dụng dựa trên lời và hình bằng chứng tại mốc của nguồn, cùng vai trò của hiệu ứng trong mẫu.
-
-**So cách tổ chức cả khung hình, rồi chọn hiệu ứng.** Rút từ hình mẫu điều làm cảnh dễ hiểu: mắt nhìn vào đâu trước, quan hệ giữa hình và vật thật, cách điểm nhìn đổi theo lời và lúc nào bố cục chuyển. Các ứng viên có thể là hình gốc với dấu chỉ bám vật, sơ đồ nét vẽ trực tiếp, người và tư liệu được bố trí lại, hoặc cắt sang hình thật phục vụ lời dẫn. Thử cách trình bày khác khi nó có thể làm ý rõ hoặc ấn tượng hơn. Chọn thẻ có nền khi văn bản cần tương phản hoặc các mục cần được phân nhóm. Nếu cỡ chữ chỉ đọc được khi phóng ảnh, đổi bố cục hoặc rút nội dung hình.
-
-Trong bản thử, xem đầu, giữa và cuối từng cảnh ở kích thước phát hành. Đặt các cảnh gần nhau để phát hiện tình trạng đổi biểu tượng hoặc hoạt ảnh trong cùng một ô. Nếu những ý khác nhau vẫn có cùng điểm nhìn, kích thước và cách tổ chức hình, quay lại hình mẫu và dựng lại các cảnh đại diện. Một nhóm ý giống nhau có thể dùng một bố cục xuyên suốt khi bố cục đó giúp người xem theo dõi. Đối chiếu cấu trúc của ý, nhịp nói, vùng trống, khả năng đọc và công cụ của mẫu hiện tại. Có thể giữ hình gốc và phụ đề khi đồ họa không đóng góp gì. Nếu mẫu thiếu cách phù hợp nhất, chuyển cách thể hiện sang công cụ sẵn có hoặc triển khai cảnh tự vẽ theo giao diện của mẫu. Khi chưa thể thực hiện an toàn, ghi giới hạn và chọn ứng viên kế tiếp.
+Ghi vào mục Chẩn đoán (công cụ kiểm tìm nhãn "Thẩm mỹ:"): `Thẩm mỹ: biến thể theo MAU_CUA · chuyển cảnh … · nhạc … vì …`.
 
 Mỗi cảnh nội dung đã chọn cần một dòng trong mục Chẩn đoán:
 
 ```text
-- kenh-lien-he · Lựa chọn: DuongMay:the · Ứng viên khác: hai nút nối · Vì sao chọn: hai kênh độc lập, mỗi kênh xuất hiện đúng khi được nhắc
+- quy-trinh-ba-buoc · Lựa chọn: diagram:chuoi · Ứng viên khác: bocuc:progress · Vì sao chọn: ba bước nối nhau, mỗi bước hiện đúng khi được nhắc
 ```
 
-`Lựa chọn` là mã thực tế trong phần **Cách thể hiện trong mã** của `checks/scene-review.md` (ví dụ `nhan:text`, `bocuc:side-card`, `DuongMay:the`). Khi đổi cảnh phải cập nhật lý do và nguồn. Bộ soát đối chiếu mã khi kế hoạch đã ghi lựa chọn cụ thể. Xem bản thử ở tỷ lệ phát hành để xác nhận các lựa chọn có thật trên hình, đúng lời, có một điểm nhìn và không che chủ thể. Chỉ đánh giá lịch sử các tập trước khi người dùng yêu cầu đối chiếu.
+`Lựa chọn` là mã thực tế trong phần **Cách thể hiện trong mã** của `checks/scene-review.md` (ví dụ `DuongMay:ten_the`, `bocuc:side-card`, `diagram:chuoi`). Khi đổi cảnh phải cập nhật lý do và nguồn. Bộ soát đối chiếu mã khi kế hoạch đã ghi lựa chọn cụ thể. Xem bản thử ở tỷ lệ phát hành để xác nhận các lựa chọn có thật trên hình, đúng lời, có một điểm nhìn và không che chủ thể. Chỉ đánh giá lịch sử các tập trước khi người dùng yêu cầu đối chiếu.
 
 Tiếng nhẹ (`props.tieng`: `ting` lúc thẻ / chữ lớn hiện, `tua` lúc nối cảnh) chỉ ở
 chỗ hình thật sự đổi. Người dựng ghi ở Chẩn đoán dòng `Nguồn kho: <cảnh> ← <nguồn, mã ca>; …` và thêm nguồn vào chú thích từng cảnh trong `scenes.js`.
@@ -176,8 +123,8 @@ Trước khi xuất, xem liên tiếp các đoạn nhấn ở kích thước ph�
 | Báo hiệu | lời đếm "thứ nhất / yếu tố 1…" ít nhất 3 mục, mỗi mục ít nhất khoảng 5 s | `side-card` + `so` (hoặc `progress`) | cạnh người |
 | Báo hiệu | cụm phụ đề có con số / một chữ quyết định nghĩa (video dọc ngắn) | `hl: ['^từ']` — tối đa một chỗ mỗi dòng | phụ đề |
 | Báo hiệu | đổi ý ("không phải A, mà là B") | `side-card` có gạch chữ | cạnh chủ thể |
-| Báo hiệu | phỏng vấn / lời chứng, có người hỏi | `bocuc question` + `lower` tên · vai trò | dưới mặt |
-| Báo hiệu · Cảm xúc | câu then chốt, điểm chốt cảm xúc, đỉnh cảm xúc | `nhan` làm tối / chữ cạnh mặt · `side-card` chữ to | trên người / cạnh |
+| Báo hiệu | phỏng vấn / lời chứng, có người hỏi | `DuongMay` `ten_the` (thẻ tên · vai trò) | dưới mặt |
+| Báo hiệu · Cảm xúc | câu then chốt, điểm chốt cảm xúc, đỉnh cảm xúc | `DuongMay` `cau` (câu then chốt) · `side-card` chữ to | trên người / cạnh |
 | Gần chỗ | so sánh nên / không nên, trước / sau | `illus vs` · trước/sau | cạnh hình gốc hoặc chia khung |
 | Gần chỗ | có hai nguồn hình cùng lúc (ảnh trước và video sau, bản gốc và kết quả) | `bocuc top-bottom` (`giuPhuDe: true`) | toàn màn hình |
 | Mặt người nói | giải thích dài vẫn cần thấy người | `person-box` (người vào ô); khung dọc: `nguoi_duoi: true` (hình nửa trên, người nửa dưới) | — |
@@ -232,9 +179,9 @@ Khuôn: <1 video / ghép / podcast> vì <Y>
 Loại: <tên> vì <dấu hiệu> · cần chính: <hiểu / nhớ / tin / cảm>
 Hình: <4 câu trả lời> → bố cục nền: <X> vì <Y>
 Nội dung: <số đo> → lớp thông tin: <X> vì <Y>
-Thẩm mỹ: nền … · kiểu hình … · chuyển cảnh … · nhạc … vì …
+Thẩm mỹ: biến thể theo MAU_CUA · chuyển cảnh … · nhạc … vì …
 Tiết chế: <số> ý cần hình / <tổng ý> · bỏ hình ở … vì dễ hiểu khi nghe
-<kiểu học mới>: <dấu hiệu>      (right-or-wrong / top-bottom / circle-box / question / so — khi dùng)
+<kiểu học mới>: <dấu hiệu>      (right-or-wrong / top-bottom / circle-box / so — khi dùng)
 
 - <id cảnh> · Cần: <nguyên lý> · Vì: <cái khó của người xem> · Làm: <cách thể hiện>
 ```

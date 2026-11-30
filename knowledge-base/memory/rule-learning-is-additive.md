@@ -9,7 +9,7 @@ metadata:
 
 **Why:** 08/11/2026 David xem 4 video cũ được làm lại, thấy dấu góc đè hình, điểm nhấn chồng lên dấu góc, thiếu thanh thời gian, dấu góc thấp. David nói "học là bổ sung chứ không phải thay thế đi các thứ trong skill đã xây dựng". Khi tra lại, nguyên nhân gốc của lỗi là mẫu viết cho khung dọc được áp sang khung ngang có người nói lần đầu (chi tiết ở `skills/video-production/edit-video-by-style/references/common-errors.md`).
 
-"Bổ sung" gồm cả thẩm mỹ (nền, kết cấu, kiểu hình, chữ nhấn); chỉ giữ chữ ký nhận diện: [[video-aesthetics-keep-identity-only]] (10/11/2026).
+"Bổ sung" là thêm bố cục, thứ tự hiện, chuyển động và nhịp học từ mẫu; thẩm mỹ (màu, font, nét, bo góc, bóng, nền) luôn theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh, hiệu ứng mới viết lại trong kho và chờ David duyệt: [[video-aesthetics-keep-identity-only]].
 
 **Học nguyên lý, không sao chép từng hiệu ứng rời (20/11/2026).** David: *"học để tự động áp dụng chứ không phải hoàn toàn là áp dụng một cách máy móc y
 chang… học để cải tiến trên chính những gì mình đang có… trong 1 video cũng không cần quá nhiều motion graphics… ngày càng thể hiện được

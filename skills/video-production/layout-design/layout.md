@@ -44,7 +44,7 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 | **Thanh tiến trình ý** (`bocuc` · `progress`): đường nối nút 1…n, chạy tới ý hiện tại, tên ý dưới nút | video theo danh sách (ý 1, 2, 3…), thay màn chương | cả hai | có |
 | **Mạch hình cạnh người** (`bocuc` · `beside-person`): người giữ khung, hình vẽ thẳng vào khoảng trống sát người, không thẻ nền (như bảng phấn) | giải thích dài mà vẫn muốn thấy người; nhiều cảnh vẽ tiếp một mạch; **khoảng trống cạnh người vốn đã tối** (nét phấn trắng của mẫu Ali chỉ đọc được trên nền tối; không thêm mảng tối giả, David 28/11/2026) | ngang (cần khoảng trống ít nhất 26 % bề ngang); thiếu chỗ hoặc nền sáng thì dùng `person-box` | có |
 | **Nền người mờ** (`phong: 'nguoi-mo'` ở cảnh toàn màn hình): nền = chính video người nói làm mờ + tối | cảnh toàn màn hình mà không muốn mất liên kết với người nói (giữa câu chuyện) | cả hai | có (FullShell, Illus, Diagram, BoCuc) |
-| **Nền hạt** (`phong: 'hat'`): nền tối + hạt nhiễu như giấy ảnh | cảnh trích câu, lắng | cả hai | có |
+| **Nền hạt** (`phong: 'hat'`): nền giấy sáng có hạt của Sang Huỳnh (biến thể `sang-huynh-sang`) | cảnh trích câu, lắng | cả hai | có |
 | **Một từ nhấn kiểu khác** (`*từ*` trong chữ): chữ `HEAD` đậm 800, màu nhấn, gạch chân màu nhấn | một từ mang nghĩa chính trong cụm; tối đa một chỗ mỗi cụm | cả hai | có (mọi chữ đi qua `ChuHien`) |
 | Hàng nhãn viên thuốc có biểu tượng (Linux · Cameras · Security) bật quanh người | kể tên nhiều thứ ngắn, công cụ, kỹ năng | cả hai | chưa (gần `nhan` icon) |
 | Cảnh đời thường toàn khung + người nói ở ô nhỏ góc, chữ trích dưới trái | có cảnh quay thêm minh hoạ lời kể | ngang | chưa (cần cảnh quay thêm; hợp vlog) |

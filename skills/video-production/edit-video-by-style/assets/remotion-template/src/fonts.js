@@ -1,5 +1,5 @@
-// Font của phong cách hiện tại. Đổi theo style mẫu: cài gói @fontsource/<tên> (bản có subset vietnamese)
-// rồi sửa import + FONT_CHECKS + HEAD/BODY trong theme.js.
+// Hai font cố định của bộ nhận diện chung (asset-library/shared-identity.md mục 0): Barlow Condensed (HEAD) và Be Vietnam Pro (BODY).
+// Không đổi font theo video mẫu, không thêm font thứ ba.
 import '@fontsource/barlow-condensed/vietnamese-700.css';
 import '@fontsource/barlow-condensed/vietnamese-800.css';
 import '@fontsource/barlow-condensed/700.css';

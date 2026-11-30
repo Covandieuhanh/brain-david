@@ -2,10 +2,10 @@ import {Easing, interpolate, spring} from 'remotion';
 import project from './projects.js';
 import {FPS, fr} from './scenes';
 
-// ===== Phong cách — Claude điền từ style.md (phân tích video mẫu) =====
+// ===== Bộ nhận diện chung (asset-library/design-tokens.js); không đổi theo video mẫu =====
 import {C as _C, GIAO_DIEN, MAU_CUA, datChu} from './library/design-tokens';   // màu/font: MỘT NGUỒN thư viện hình (khối 10)
 export const C = _C;   // CÙNG một đối tượng với library/design-tokens.js (diagram, illustration đọc từ đó) để apDungGiaoDien đổi được mọi thành phần
-// Giao diện theo mẫu của từng cảnh (shared-identity.md mục 0 điều 2). `props.giao_dien` ghi đè; không có thì tra MAU_CUA theo loại cảnh.
+// Biến thể sáng hay tối của bộ nhận diện theo loại cảnh (shared-identity.md mục 0). `props.giao_dien` ghi đè; không có thì tra MAU_CUA theo loại cảnh.
 // source.jsx gọi apDungGiaoDien trước khi vẽ mỗi khung, nên mọi thành phần đọc C đều theo đúng giao diện của cảnh đang vẽ (phụ đề, dấu góc: kenh).
 export const giaoDienCua = (type, p = {}) => {
   if (p.giao_dien) return p.giao_dien;

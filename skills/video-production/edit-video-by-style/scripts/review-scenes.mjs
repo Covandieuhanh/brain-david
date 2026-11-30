@@ -153,23 +153,14 @@ const nhomThiGiac = (s) => {
   if (s.type === 'nhan' || s.type === 'pow') return 'nhan-canh-nguoi';
   if (s.type === 'bocuc' && s.kieu === 'side-card' && (s.dong || []).length <= 1) return 'nhan-canh-nguoi';
   if (s.type === 've' && s.ve === 'DuongMay') {
-    const dang = ['the', 'thay', 'buoc', 'ghep', 'khuon', 'nhac', 'cau', 'ten_the'].find((key) => s[key]);
-    return `DuongMay:${dang || (s.nut?.length ? 'nut' : 'chuong')}`;
+    const dang = ['cau', 'ten_the'].find((key) => s[key]);
+    return `DuongMay:${dang || 'khac'}`;
   }
   return kieu(s);
 };
 const cachDung = (s) => s.type === 've' && s.ve === 'DuongMay' ? nhomThiGiac(s) : kieu(s);
 const CO_DINH = new Set(['hud', 'title', 'pinTitle', 'teaserTag', 'cta', 'hook', 'round', 'outro', 'location', 'action']);
 const noiDungThiGiac = list.map(flat).filter((s) => !CO_DINH.has(s.type));
-// Giao diện hộp trắng và thẻ tên được đo từ Short dọc The Diary Of A CEO (i2EyQ1eo6O0).
-for (const scene of list.map(flat)) {
-  if (sampleFrame && sampleFrame !== 'vertical' && scene.type === 've' &&
-      scene.ve === 'DuongMay' && (scene.cau || scene.ten_the) &&
-      (!scene.giao_dien || scene.giao_dien === 'doac')) {
-    bao(CHINH_THUC ? 'P0' : 'P1', scene.start, scene.id, 'giao diện The Diary Of A CEO chỉ có mẫu dọc',
-      'đổi sang cách thể hiện có bằng chứng từ mẫu cùng khung hoặc giữ hình gốc và phụ đề');
-  }
-}
 // Kiểm lựa chọn theo từng ý bằng mã cảnh và mốc kích hoạt thực tế.
 if (process.argv.includes('--motion-plan') || process.argv.includes('--motion-preview')) {
   const preview = process.argv.includes('--motion-preview');
@@ -277,7 +268,7 @@ for (let i = 1; i < chuoi.length; i++) {
   if (!/^##\s*Chẩn đoán/m.test(kh))
     bao('P1', 0, 'scene-plan.md', 'chưa chẩn đoán, chưa tự chọn theo nội dung', 'chạy diagnosis.py rồi ghi mục "## Chẩn đoán" theo layout-design/selection-guide.md');
   else if (!/Thẩm mỹ:/.test(kh))
-    bao('P1', 0, 'scene-plan.md', 'chẩn đoán chưa có dòng "Thẩm mỹ:" (nền, kiểu hình, chuyển cảnh, nhạc)', 'selection-guide.md bước 2b');
+    bao('P1', 0, 'scene-plan.md', 'chẩn đoán chưa có dòng "Thẩm mỹ:" (biến thể theo MAU_CUA, chuyển cảnh, nhạc)', 'selection-guide.md bước 2b');
   // Mục nguồn phải chỉ đúng cảnh, kể cả cảnh chỉ dùng chữ hoặc biểu tượng.
   if (/^##\s*Chẩn đoán/m.test(kh)) {
     const dong = (kh.match(/^\s*Nguồn kho:[ \t]*([^\n]*)/m) || [])[1] || '';

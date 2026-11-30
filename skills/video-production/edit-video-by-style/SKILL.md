@@ -6,7 +6,7 @@ description: Dựng video tự quay thành bản đăng được ngay (Reels/Tik
 
 > **Thẻ bước (bắt buộc với mọi AI, quy trình phiếu việc (mã A10)):** dự án tạo bằng `create-video.sh` (lệnh tạo dự án chung cho mọi loại video, gọi `create-project.sh`) thì phiếu việc quy trình **quy trình dựng video tự quay (mã B6)** tự mở. Mỗi bước: `python3 -I <repo>/automation/work-ticket/work-ticket.py next <dự án>` → đọc trọn file nó chỉ → chạy đúng lệnh của repo → `work-ticket.py done <dự án> <bước>`. Thứ tự bước, bằng chứng và lệnh kiểm: `automation/work-ticket/leaves/B6.json`. Không báo xong khi `work-ticket.py check <dự án>` chưa đạt; giao chỉ qua `ready-to-post.sh send`. Làm từ video gốc trong dự án mới; chỉ sửa bản cũ khi David nói "sửa". Không viết script thay lệnh xuất (`export-final.py`, `export-show.mjs`) hay lệnh chuẩn âm.
 
-**Chọn hiệu ứng và thẩm mỹ trước khi viết cảnh.** Áp dụng [hướng dẫn dùng chung](../layout-design/selection-guide.md) bước 2b và 4d cho đầu vào này. Chọn bố cục, hiệu ứng và nhịp theo ý và hình mẫu. Xem thử để kiểm tra mặt người nói ở các điểm chuyển. Nếu mẫu thiếu công cụ, chuyển thể hoặc ghi lý do chọn ứng viên khác. Xem các cảnh liên tiếp trên video thử để xác nhận bố cục, nhịp và vùng an toàn.
+**Chọn hiệu ứng trước khi viết cảnh** (thẩm mỹ theo bộ nhận diện chung). Áp dụng [hướng dẫn dùng chung](../layout-design/selection-guide.md) bước 2b (biến thể của bộ nhận diện) và 4d cho đầu vào này. Chọn bố cục, hiệu ứng và nhịp theo ý và hình mẫu. Xem thử để kiểm tra mặt người nói ở các điểm chuyển. Nếu mẫu thiếu công cụ, chuyển thể hoặc ghi lý do chọn ứng viên khác. Xem các cảnh liên tiếp trên video thử để xác nhận bố cục, nhịp và vùng an toàn.
 
 **Đọc trước:** `../shared-rules.md` (mục 8) · hồ sơ `../brand-profiles/talking-video.md` (hoặc `vlog-montage.md`).
 
@@ -79,7 +79,7 @@ khi không rõ file nào là mẫu. Với yêu cầu "Giống video trước", C
 
 - **Video gốc**: đường dẫn file (chế độ ghép: nhiều file).
 - **Video mẫu**: file video hoặc bản quay màn hình. Khi chỉ có link YouTube/TikTok thì Claude tải bản 720p **chỉ để học** vào thư mục tạm, học xong
-  thì xoá (`../layout-design/README.md` mục 4); hoặc dùng 4–8 ảnh chụp các cảnh tiêu biểu. Không có mẫu thì dùng phong cách mặc định của template. Học phong cách mẫu không tác động tới chữ ký nhận diện (khối 10).
+  thì xoá (`../layout-design/README.md` mục 4); hoặc dùng 4–8 ảnh chụp các cảnh tiêu biểu. Không có mẫu thì chọn trong kho đã duyệt theo nội dung. Có mẫu thì chỉ học bố cục, thứ tự hiện, chuyển động, nhịp; thẩm mỹ (màu, font, nét, bo góc, bóng, nền) luôn theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`../asset-library/shared-identity.md` mục 0, khối 10).
 - Yêu cầu thêm của David (thông điệp chính, tên, chỗ muốn nhấn) luôn được ưu tiên hơn suy luận.
 - **Khung xuất**: cùng khung với video gốc; chỉ đổi khi David **nói rõ khung** ("làm dọc", "xuất ngang"). Yêu cầu khác làm trong khung gốc — yêu cầu **tập trung vào một vùng / bỏ phần thừa quanh chủ thể** (màn hình điện thoại, laptop, vật) thì dùng **khung chủ thể**
   (khối 04), không cắt và phóng to cả khung:

@@ -15,7 +15,7 @@ Giữ nguyên: lời David, nhạc kênh, chữ ký nhận diện ([[video-aesth
 - 05/11/2026, sau khi phân tích 50 video Hieu Nguyen, David bác bỏ "khuôn thu âm": "cách nói của tôi là tự do và có cảm xúc… bạn nắm vai trò thẩm mỹ, nội dung tôi tự xây dựng".
 - 04/11/2026 David: "các kênh lớn là hình mẫu thành công… thì sao chép luôn". Bản 08/11 bỏ câu "sao chép luôn" (rà soát N9) vì David
   đã chốt thêm: nội dung là của David, bố cục tự cân ([[video-self-balancing-layout]]), học là bổ sung ([[rule-learning-is-additive]]).
-- 10/11/2026: về thẩm mỹ, chỉ giữ chữ ký nhận diện, phần còn lại được học và sáng tạo tự do.
+- Về thẩm mỹ: mọi hiệu ứng theo một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh; từ mẫu khác chỉ học bố cục, thứ tự hiện, chuyển động, nhịp; khi dựng chọn hiệu ứng theo nội dung trong kho đã duyệt ([[video-aesthetics-keep-identity-only]]).
 - Ghi nhớ `video-viewer-centered` được gộp vào đây ở tái bản 2 (10/11/2026).
 
 **How to apply:** chữ trên video là nguyên văn ([[video-verbatim-text]]). Mỗi video có `metrics.md` để kiểm bằng số liệu thật.

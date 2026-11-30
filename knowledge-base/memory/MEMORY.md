@@ -54,7 +54,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 - [Cắt theo câu trọn](video-cut-by-complete-sentence.md) — video ghép lời David và cảnh sự kiện: cắt theo câu trọn, giữ âm thanh gốc sự kiện liền mạch, kiểm âm thanh đúng nguồn (25/11)
 - [Video dài không cắt](video-long-no-cut.md) — để nguyên cả khoảng lặng và tiếng ờ ừm; chỉ cắt khi trích video ngắn (05/11)
 - [Mẫu podcast dọc đồ hoạ](video-vertical-main-text-sample.md) — chữ chính thay phụ đề, không màn hình cuối; 3 clip Đi trainer là mẫu (06/11, sửa 10/11)
-- [Tự chọn theo nội dung](video-self-select-by-content.md) — mọi lựa chọn (mẫu, bố cục, kiểu cảnh, thẩm mỹ, nhạc) tự thiết lập theo nội dung nguồn, không chép tập trước; công cụ chặn render khi chưa chẩn đoán (11/11, 19/11)
+- [Tự chọn theo nội dung](video-self-select-by-content.md) — mọi lựa chọn (mẫu, bố cục, kiểu cảnh trong kho đã duyệt, nhạc) tự thiết lập theo nội dung nguồn, thẩm mỹ theo bộ nhận diện chung, không chép tập trước; công cụ chặn render khi chưa chẩn đoán (11/11, 19/11)
 - [Làm một mạch, góp ý thì render lại](video-feedback-rerender.md) — bỏ cổng 1, cổng 2; góp ý thì sửa và render lại toàn bộ; Claude không đăng, David tự đăng (13/11, sửa 26/11)
 - [Kiến trúc skill video](video-skill-architecture.md) — kiến trúc bộ skill video (hồ sơ tham số, 20 khối, thư viện hình, mẫu chuẩn; sửa đúng một chỗ) và bộ 5 video chuẩn 06/11 (04/11, 06/11; gộp 15/11)
 - [Làm lại video cũ](video-redo-old-videos.md) — bỏ lời chào và giới thiệu kênh cũ, tít cũ, chữ và viền in trong hình; mỗi video một bản riêng (08/11)

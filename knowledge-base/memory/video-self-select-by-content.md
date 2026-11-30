@@ -29,10 +29,10 @@ bước 0 (không sao chép tập trước, bảng mẫu) và bước 2b (thẩm
 
 Gốc: khối 2 (Hành động) của root-thinking.md — mọi lựa chọn dựng phải được chọn tự động cho hợp nội dung của chính tài nguyên nguồn, chẩn đoán trước rồi mới chọn, không chép tập trước.
 
-Ngày 27/11/2026, David yêu cầu tận dụng kho hiệu ứng và thẩm mỹ theo nội dung. Nguyên nhân lặp còn lại là bước chọn chỉ yêu cầu mô tả, thiếu đối chiếu ứng viên và thiếu nối lựa chọn với mã cảnh đã dựng. Bản skill cũ cài riêng cũng có quy tắc mặc định khác repo.
+Ngày 27/11/2026, David yêu cầu tận dụng kho hiệu ứng theo nội dung. Nguyên nhân lặp còn lại là bước chọn chỉ yêu cầu mô tả, thiếu đối chiếu ứng viên và thiếu nối lựa chọn với mã cảnh đã dựng. Bản skill cũ cài riêng cũng có quy tắc mặc định khác repo.
 
 **Cách áp dụng:** dùng skill từ repo; đối chiếu cách thể hiện theo nhu cầu của người xem và điều kiện hình gốc. Ghi lựa chọn, ứng viên còn lại và lý do cho từng cảnh nội dung. So thẩm mỹ ở cấp video. Bộ soát đối chiếu mã cảnh với lựa chọn trước khi xuất. Người dựng xem thử để xác nhận hiệu quả trên hình. Khi học cách mới, ghi tình huống sử dụng, điều kiện khung, cách triển khai và dấu hiệu nhận biết trên hình để dùng lại trong bước chọn.
 
-David làm rõ ngày 27/11/2026: mục tiêu là AI tự học từ kho hình mẫu và linh hoạt đưa cách kể, hiệu ứng và thẩm mỹ vào video theo nội dung.
+David làm rõ ngày 27/11/2026: mục tiêu là AI tự học từ kho hình mẫu và linh hoạt đưa cách kể và hiệu ứng vào video theo nội dung. Từ mẫu chỉ học bố cục, thứ tự hiện, chuyển động, nhịp; thẩm mỹ theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh; khi dựng chỉ chọn trong kho đã duyệt ([[video-aesthetics-keep-identity-only]]).
 Được tác động lên nhân vật và bố cục nếu giúp tăng sức biểu đạt. Khi người nói đang hiện, mặt phải rõ. Số loại hiệu ứng, mật độ, kiểu nền, nhịp
 và cách phối lớp do người dựng tự chọn. Dùng luật chung mục 0 và 4 cùng hướng dẫn chọn bố cục bản hiện hành.

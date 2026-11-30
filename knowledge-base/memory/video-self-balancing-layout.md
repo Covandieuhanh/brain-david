@@ -5,8 +5,8 @@ metadata:
   type: feedback
 ---
 
-1. **Học từ video mẫu:** bố cục, cách sắp xếp và hiển thị, thứ tự hiện, cách nối cảnh, hiệu ứng âm thanh, cả phần thẩm mỹ làm tài nguyên;
-   chỉ giữ cố định chữ ký nhận diện ([[video-aesthetics-keep-identity-only]]).
+1. **Học từ video mẫu:** bố cục, cách sắp xếp và hiển thị, thứ tự hiện, chuyển động, nhịp, cách nối cảnh, hiệu ứng âm thanh;
+   thẩm mỹ (màu, font, nét, bo góc, bóng, nền) luôn theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh ([[video-aesthetics-keep-identity-only]]).
 2. **Không có con số cố định về bố cục** (không còn luật 2 trạng thái, giới hạn giây toàn màn hình, % mặt hiện, độ dài cảnh minh hoạ, số chữ
    nhãn, mật độ cảnh). Thước đo duy nhất: hợp với nội dung của chính video đó và người xem tiếp nhận được.
 3. **Video ngang** có nhiều chỗ, được tự do bố trí. **Video dọc**: người xem dùng điện thoại, nên mỗi lúc không hiện quá nhiều thứ.
