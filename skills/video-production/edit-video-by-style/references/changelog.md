@@ -8,6 +8,7 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 - David (duyệt): "phụ đề không nhận diện thêm được các điểm cần chú ý hay tập trung để thêm các motion nhấn mạnh trong video".
 - Gốc vấn đề: chọn cụm nhấn trước đây là bước tuỳ chọn và không công cụ nào kiểm, nên phụ đề chạy đều, không có điểm để gắn hiệu ứng nhấn.
 - Thay đổi: `modules/03-captions/README.md` ghi chọn cụm nhấn là bước bắt buộc (khoảng 2 đến 4 cụm mỗi phút lời, cụm then chốt gắn với cảnh qua `captionFocus`); `scripts/review-scenes.mjs` báo lỗi chặn ở chế độ chính thức khi phụ đề có ít hơn 2 cụm nhấn mỗi phút lời.
+- Sửa kèm: khuôn `layout.jsx` bố cục ô tròn: cảnh có cờ giữ phụ đề (`giuPhuDe`) ở khung dọc thì ô tròn dời lên trên vùng phụ đề và lệch trái, vì ô tròn đặt cố định ở 72% chiều cao trùng đúng chỗ phụ đề nên phụ đề đè mặt.
 
 ## 30/11/2026 — Hình chèn nằm trong khung bo tròn bốn góc; góp ý của David đứng trên giao diện gốc của hình mẫu
 - David (xác nhận hai lần): "nếu có lấy hình hoặc đoạn video để chèn lên video gốc thì nên cho vào khung có bo 4 góc nhé, tôi thích phong cách mềm mại hơn"; "đổi cho mọi video nhé … yêu cầu của tôi luôn cao hơn quy trình".
