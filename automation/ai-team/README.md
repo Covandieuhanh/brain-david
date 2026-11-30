@@ -70,5 +70,5 @@ Nguồn duy nhất của các bước: [setup-guide.md](../../setup-guide.md), m
 ## Lỗi hay gặp
 
 - Lệnh `codex` không có trong đường dẫn lệnh khi Codex chỉ cài qua app ChatGPT: script tự tìm trong app; muốn chỉ định thì đặt biến `CODEX_BIN`.
-- Gemini CLI chưa chọn cách đăng nhập thì báo "Please set an Auth method"; tệp `~/.gemini/settings.json` đặt `security.auth.selectedType` là `oauth-personal`, rồi David chạy `gemini` một lần để đăng nhập Google. Lệnh `gemini` nằm trong thư mục Node của nvm nên phiên lịch tự chạy cần đặt `GEMINI_BIN`.
+- Gemini CLI chưa chọn cách đăng nhập thì báo "Please set an Auth method"; tệp `~/.gemini/settings.json` đặt `security.auth.selectedType` là `oauth-personal`, rồi David chạy `gemini` một lần để đăng nhập Google. Lệnh `gemini` nằm trong thư mục Node của nvm nên Terminal không nạp nvm báo "command not found": tạo lối tắt `~/.local/bin/gemini` là một tệp bash gọi thẳng `node` và `gemini.js` trong thư mục nvm mới nhất (lối tắt liên kết thường không đủ vì tệp gốc cần `node` trong đường dẫn lệnh).
 - Nhật ký Codex chứa nội dung tệp đã đọc, nên chữ "rate limit" trong tệp không được coi là hết hạn mức khi lượt chạy đã đạt.
