@@ -70,6 +70,11 @@ Khi có mục tiêu: chọn kỹ năng (trong chín) → bóc tách bằng Tài 
 
 Chọn và ghép các phần phù hợp với tình huống. Một tình huống có thể nối nhiều số khi có nhiều chức năng kinh doanh cùng tham gia. Ví dụ, chia sẻ để thống nhất cách chia doanh thu thuộc Đàm phán (số 2). Trong cuộc trao đổi đó, tỷ lệ chia là góc Tài chính, nhóm khách được tính là góc Thị trường, người chịu trách nhiệm đối soát là góc Con người. Có thể dùng bốn bước để tổ chức cuộc đàm phán. Nếu sau khi thống nhất mà việc đối soát liên tục chậm, có thể xét phần việc đó ở Điều hành (số 6), nhánh Quy trình, rồi bóc tách tiếp bằng ba phạm trù.
 
+### Lưu ý khi áp dụng khung
+
+- **Quy tắc đi trước nhân tình, người quen không chen hàng:** khi điều hành, làm việc với đối tác hay phục vụ khách, quy tắc đã thống nhất (quy trình, chính sách, thứ tự, điều kiện) áp dụng như nhau cho mọi người; quan hệ thân quen không được dùng để vượt quy tắc hay chen lên trước người khác. Gốc: Điều hành (số 6, nhánh quy trình và văn hoá) và Kinh doanh (số 8, nhánh chính sách), góc Con người.
+- **Hợp tác xem phương án, vấn đề xem kết quả:** khi bàn hợp tác, đánh giá bên kia bằng phương án cụ thể họ đưa ra (làm gì, ai làm, nguồn lực, lợi ích các bên), không bằng lời hứa hay cảm tình; khi xử lý vấn đề, đánh giá bằng kết quả đạt theo tiêu chí đã đặt, không bằng lời giải thích hay công sức đã bỏ ra. Gốc: Đàm phán (số 2) và nhánh đối tác của Điều hành (số 6) cho vế hợp tác; vòng kết quả hoặc vấn đề ở mục 5 cho vế vấn đề.
+
 ## 5. Hai đánh giá và vòng giải quyết vấn đề
 
 David chốt 23/11/2026 (học từ cố vấn chiến lược): *"sau cái bước thực thi này thì chúng ta sẽ có 2 kết quả xảy ra. Một là được thì nó sẽ ra
