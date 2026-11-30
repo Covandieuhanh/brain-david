@@ -35,5 +35,15 @@ Codex soát chỉ đọc `gemini-research.sh`: 7 phát hiện, 56 giây, 53.085 
 
 Lượt Gemini CLI thật đầu tiên: quá giờ 604 giây vì phiên đăng nhập chưa lưu và Gemini đứng hỏi mở trang đăng nhập. Đã sửa: script dừng sau 2 giây với mã 4; kiểm đăng nhập dựa vào tài khoản ở khoá `active`; đăng nhập lại bằng `NO_BROWSER=true gemini`.
 
-**Việc thử tiếp theo:** sau khi David đăng nhập Gemini CLI, chạy `gemini-research.sh` một lượt thật; NotebookLM đối chiếu nguồn ba tầng làm chủ.
+Lượt Gemini CLI thật thứ hai (sau khi David đăng nhập Google, phiên đã lưu): lỗi sau 4 giây, Google báo ứng dụng này không còn được hỗ trợ cho tài khoản cá nhân và chuyển sang bộ Antigravity. Kết luận: đường Gemini CLI bằng tài khoản Google AI Plus đã đóng; script trả mã 8, README ghi cách đi tiếp.
+
+Cùng câu hỏi giao cho Gemini trên Chrome (cuộc trò chuyện tạm thời): trả lời trong khoảng 30 giây, có nguồn. Claude mở hai trang nguồn chính thức để kiểm:
+- Đúng: Google có Gemini Notebook API (bản xem trước công khai) cho tài khoản Google cá nhân, chưa hỗ trợ tài khoản Workspace (developers.google.com/notebook/docs).
+- Đúng: có máy chủ MCP chính chủ `https://notebook.googleapis.com/mcp`, Claude Code thêm được bằng `claude mcp add`; cần dự án Google Cloud, `gcloud` và mã truy cập hết hạn sau một giờ (developers.google.com/notebook/docs/mcp).
+- Gemini bỏ sót: MCP chỉ có 7 công cụ tạo, xem sổ ghi chú và thêm nguồn; không có công cụ hỏi đáp trên nguồn, nên phần hỏi đáp vẫn làm trên Chrome.
+- Chưa kiểm: chuyện NotebookLM đổi tên thành Gemini Notebook từ tháng 7/2026 (tài liệu chính thức dùng tên Gemini Notebook).
+
+Kết luận lượt thử: nghiên cứu giao Gemini trên Chrome đạt; Gemini CLI không dùng được với tài khoản cá nhân. API và MCP của Gemini Notebook là phương án sau: chỉ đáng dựng khi cần Claude tự đẩy nguồn hàng loạt vào sổ ghi chú, vì David phải tự tạo dự án Google Cloud và tự đăng nhập `gcloud`.
+
+**Việc thử tiếp theo:** NotebookLM (Gemini Notebook) trên Chrome đối chiếu nguồn ba tầng làm chủ.
 

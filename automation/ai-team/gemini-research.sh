@@ -3,7 +3,7 @@
 # Dùng: bash automation/ai-team/gemini-research.sh <thư mục làm việc> <tệp yêu cầu .md> [thư mục kết quả] [số giây tối đa]
 #   - Gemini chạy với --approval-mode plan: đọc tệp và tìm trên web được, không sửa tệp, không chạy lệnh ghi.
 #   - Kết quả: <thư mục kết quả>/gemini-answer.md, gemini-log.txt (nhật ký), dòng mới trong gemini-runs.tsv.
-# Mã thoát: 0 đạt · 2 sai cách gọi · 3 không tìm thấy Gemini CLI · 4 chưa đăng nhập · 5 hết hạn mức · 6 quá giờ · 7 lỗi khác.
+# Mã thoát: 0 đạt · 2 sai cách gọi · 3 không tìm thấy Gemini CLI · 4 chưa đăng nhập · 5 hết hạn mức · 6 quá giờ · 7 lỗi khác · 8 Google không cho tài khoản này dùng Gemini CLI.
 set -u
 DIR="${1:-}"; PROMPT_FILE="${2:-}"; OUT="${3:-$PWD/gemini-research}"; LIMIT="${4:-900}"
 usage() { echo "Dùng: bash gemini-research.sh <thư mục làm việc> <tệp yêu cầu .md> [thư mục kết quả] [số giây tối đa]"; exit 2; }
@@ -72,6 +72,8 @@ elif [ -n "$CHANGED" ]; then STATUS="Gemini đã sửa tệp dù chạy chỉ đ
 elif [ "$CODE" -eq 0 ] && [ -s "$OUT/gemini-answer.$$.md" ]; then
   if [ -d "$OUT/gemini-answer.md" ] || ! mv -f "$OUT/gemini-answer.$$.md" "$OUT/gemini-answer.md"; then STATUS="lỗi ghi câu trả lời"; EXIT=7; HINT="xem $OUT"
   else STATUS="đạt"; EXIT=0; HINT="Claude kiểm nguồn của từng nhận định trong gemini-answer.md trước khi dùng"; fi
+elif grep -qi "no longer supported" "$RUN_LOG"; then
+  STATUS="Google không cho tài khoản cá nhân dùng Gemini CLI"; EXIT=8; HINT="dùng Gemini trên Chrome (README mục 2); hoặc David tự tạo khoá API ở Google AI Studio và đặt biến GEMINI_API_KEY"
 elif grep -qiE "authentication page|sign in|login required|auth method" "$RUN_LOG"; then
   STATUS="chưa đăng nhập"; EXIT=4; HINT="David chạy: gemini, chọn Sign in with Google"
 elif tail -n 30 "$RUN_LOG" | grep -qiE "quota|rate limit|resource_exhausted|status 429|code: 429"; then
