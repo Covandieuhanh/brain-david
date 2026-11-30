@@ -20,6 +20,7 @@ Không ghi dữ liệu khách hàng, số điện thoại hay lời nhắn thô:
 | Loại việc | Lần | Ngày | Phiếu chấm | Nháp cách làm |
 |---|---|---|---|---|
 | Tổng hợp nỗi đau khách hàng từ nhiều nguồn và nhiều AI | 1 | 30/11/2026 | Đạt, phiếu `veltrix-customer-pain-points` | Gemini nghiên cứu số liệu, ChatGPT đóng vai khách hàng, Codex soát bản tổng hợp, Claude tổng hợp và đối chiếu catalog; kết quả ghi ở bộ não Veltrix |
+| Viết bản đặc tả góp ý cho đối tác sửa một ứng dụng theo quy trình bốn bước (đủ chi tiết để AI bên đối tác viết mã nguyên văn) | 1 | 30/11/2026 | Đạt, phiếu `brain-veltrix/projects/work-app-review` | Claude đi hết màn hình bằng trình duyệt đã đăng nhập, chốt quy ước với David, viết đặc tả 14 mục (dữ liệu, trạng thái, quy tắc duyệt có mã giả, hai quy trình theo vai, màn hình, bảng ảnh hưởng, kịch bản kiểm thử), Codex soát chỉ đọc nhiều lượt tới khi hết phát hiện, xuất PDF bằng Chrome chạy ngầm; cách làm chi tiết ở README dự án trong bộ não Veltrix |
 
 ## Đã thành quy trình
 
