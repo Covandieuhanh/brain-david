@@ -4,6 +4,12 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 01/12/2026 — Ô người thu nhỏ căn giữa khung, dòng chữ thẻ đậm hơn
+- David: "nếu có thu nhỏ màn hình lại thì cũng nên cho cân giữa màn hình, tôi thấy nó hơi thấp … font chữ … phải là in đậm hay gì đó, tự cân đối xem".
+- Lý do: ô người khung ngang được căn giữa vùng từ dưới dấu góc kênh tới mép an toàn dưới, nên tâm ô thấp hơn tâm khung; dòng thường trên thẻ đậm 500, nhỏ 0,62 lần cỡ gốc nên mảnh, lệch với hình mẫu Sang Huỳnh (chữ đậm, một từ khoá chính rất to).
+- David góp ý tiếp: "đã căn giữa màn hình thì cùng căn giữa hết chứ, cái khung motion với chữ bị lệch xuống so với khung màn hình thu nhỏ".
+- Sửa ở khuôn `layout.jsx`: ô người khung ngang căn giữa khung theo chiều dọc, kẹp trong vùng an toàn; vùng thẻ chữ cùng tâm dọc với ô người để hai khối thẳng hàng; dòng thường trên thẻ đậm 700, cỡ 0,7; mỗi thẻ nên có một dòng từ khoá chính (`to: true`) để có thứ bậc chữ như mẫu.
+
 ## 01/12/2026 — Mở đầu đại diện luôn là một ý trọn, số giây chỉ là mức tham khảo
 - David (xác nhận hai lần): "ý đắt nhất thì cũng phải trọn vẹn nữa … hay là do quy định video thời lượng ngắn quá nên phần mở đầu cũng bị quy định số giây?"
 - Lý do: luật cũ 5–10 giây cho video 1–3 phút khiến video HDBank chỉ lấy nửa câu "vừa đam mê… vừa đang làm", mất vế "tập đoàn lớn" nên câu mất lý lẽ.

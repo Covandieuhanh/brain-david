@@ -90,7 +90,7 @@ const TheGoc = ({start, tieu_de, dong = [], w, f, fs, kc = 'mo'}) => (
       const a = rel(d.at ?? start, start), p = pop(f, a);
       const g = d.gach != null ? ease(f, rel(d.gach, start), rel(d.gach, start) + 8) : 0;
       // trình bày ý (David góp ý 26/11/2026): gạch đầu dòng, viết hoa chữ đầu, các ý cách nhau rõ
-      const co = d.to ? Math.max(fs * 0.8, Math.min(fs * 1.35, (w - fs * 2.6) / (0.46 * Math.max(4, d.text.length)))) : fs * 0.62;   // chữ to: co cho vừa một dòng, không nhỏ hơn 0,8 — dài quá thì xuống dòng
+      const co = d.to ? Math.max(fs * 0.8, Math.min(fs * 1.35, (w - fs * 2.6) / (0.46 * Math.max(4, d.text.length)))) : fs * 0.7;   // chữ to: co cho vừa một dòng, không nhỏ hơn 0,8 — dài quá thì xuống dòng; dòng thường 0,7 đậm 700 cho rõ (David góp ý 01/12/2026)
       const lh = 1.18, day = Math.max(4, fs * 0.08);
       return (
         <div key={i} style={{alignSelf: 'flex-start', display: 'flex', alignItems: 'flex-start', gap: fs * 0.28,
@@ -98,7 +98,7 @@ const TheGoc = ({start, tieu_de, dong = [], w, f, fs, kc = 'mo'}) => (
           {dong.length > 1 && <div style={{flex: 'none', width: fs * 0.3, height: day, borderRadius: 4, background: C.accent, marginTop: co * lh / 2 - day / 2,
             opacity: Math.min(1, p * 1.4)}} />}
           <div style={{position: 'relative', minWidth: 0}}>
-            <div style={{fontFamily: d.to ? HEAD : BODY, fontWeight: d.to ? 800 : 500, lineHeight: lh, fontSize: co,
+            <div style={{fontFamily: d.to ? HEAD : BODY, fontWeight: d.to ? 800 : 700, lineHeight: lh, fontSize: co,
               color: C.text, textTransform: d.to ? 'uppercase' : 'none',
               textWrap: 'pretty', whiteSpace: 'pre-line', hyphens: 'none'}}>
               <ChuHien text={d.text.replace(/^([^\p{L}\p{N}]*)(\p{L})/u, (_, a, b) => a + b.toLocaleUpperCase('vi'))} a={a} kieu={kc} /></div>
@@ -176,7 +176,7 @@ const ONguoi = ({sceneId, start, o, noi_dung, khung, bam, nguoi_duoi = false}) =
   const bw = Math.min(maxW, maxH * ar), bh = bw / ar;
   const aTop = Math.max(SAFE.top, BRAND_BOT + 40);   // dưới dấu góc kênh (theme.js)
   const b = o ? {x: o.x * W, y: o.y * H, w: o.w * W, h: o.h * H}
-    : LAND ? {x: kc.phia === 'trai' ? SAFE.left : W - SAFE.right - bw, y: aTop + (SAFE.bottom - aTop - bh) / 2, w: bw, h: bh}
+    : LAND ? {x: kc.phia === 'trai' ? SAFE.left : W - SAFE.right - bw, y: Math.min(Math.max((H - bh) / 2, aTop), SAFE.bottom - bh), w: bw, h: bh}   // căn giữa khung theo chiều dọc, kẹp trong vùng an toàn (David góp ý 01/12/2026: thu nhỏ thì cân giữa màn hình)
       : {x: (W - bw) / 2, y: duoi ? SAFE.bottom - bh : H * 0.07, w: bw, h: bh};
   // co vào (14 khung) · nở lại toàn khung ở cuối (10 khung)
   const k = Math.min(ease(f, 0, 14), ease(f, d - 10, d, 1, 0, Easing.inOut(Easing.cubic)));
@@ -184,9 +184,11 @@ const ONguoi = ({sceneId, start, o, noi_dung, khung, bam, nguoi_duoi = false}) =
   const cl = kc.l * k, ct = kc.t * k, cr = 1 + (kc.r - 1) * k, cb = 1 + (kc.b - 1) * k;   // khung cắt từ toàn khung → khung người
   const sc = Math.max(w / ((cr - cl) * W), h / ((cb - ct) * H));
   // vùng nội dung = phía còn lại, chừa dải phụ đề
+  // khung ngang: vùng nội dung cùng tâm dọc với ô người, để thẻ và ô người thẳng hàng (David góp ý 01/12/2026: căn giữa thì căn giữa hết)
+  const tamY = b.y + b.h / 2, nuaY = Math.min(tamY - aTop, SAFE.bottom - tamY);
   const area = LAND
-    ? (kc.phia === 'trai' && !o ? {x: b.x + b.w + SAFE.left * 0.8, y: aTop, w: W - SAFE.right - (b.x + b.w + SAFE.left * 0.8), h: SAFE.bottom - aTop}
-      : {x: SAFE.left, y: aTop, w: b.x - SAFE.left * 1.8, h: SAFE.bottom - aTop})
+    ? (kc.phia === 'trai' && !o ? {x: b.x + b.w + SAFE.left * 0.8, y: tamY - nuaY, w: W - SAFE.right - (b.x + b.w + SAFE.left * 0.8), h: nuaY * 2}
+      : {x: SAFE.left, y: tamY - nuaY, w: b.x - SAFE.left * 1.8, h: nuaY * 2})
     : duoi ? {x: SAFE.left, y: aTop, w: W - SAFE.left - SAFE.right * 0.4, h: b.y - aTop - 40}
       : {x: SAFE.left, y: b.y + b.h + 30, w: W - SAFE.left - SAFE.right * 0.4, h: SAFE.bottom - (b.y + b.h) - 60};
   const keepVideoClear = khung === 'full-view';
