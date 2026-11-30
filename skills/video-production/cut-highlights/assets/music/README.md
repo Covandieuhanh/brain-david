@@ -18,3 +18,26 @@ Khi YouTube Content ID nhận nhầm bản quyền, người làm gửi kháng n
 Mức âm lượng cân chỉnh cho từng bài (về khoảng −15 LUFS): nguồn duy nhất ở `brand-profiles/shared.json`, khoá `nhac.muc`. Bản gốc David tải về: `~/Music/background-music`.
 2 bài intro: David tải về ngày 2026-11-04 (7 bài ứng viên cùng phong cách intro vlog của kênh Jessie Luong); Claude chọn theo độ rõ của nhịp và cường độ phần mở bài.
 Nhịp và pha của bài được đo bằng điểm khởi âm (onset); khi thay bài, người làm đo lại.
+
+## Nhạc Kevin MacLeod (incompetech.com), giấy phép CC BY 4.0 — bắt buộc ghi nguồn
+
+Tải ngày 30/11/2026 theo yêu cầu của David ("tìm thêm nhạc cho phù hợp … trước giờ tôi thấy toàn dùng có mỗi một loại nhạc nền"). Giấy phép Creative Commons Attribution 4.0: dùng thương mại được, **phải ghi nguồn trong mô tả video** đúng dòng ở cột cuối. Kháng nghị Content ID: gửi kèm giấy phép CC BY 4.0 và dòng ghi nguồn.
+
+| File | Bài | Dùng | Dòng ghi nguồn trong mô tả |
+|---|---|---|---|
+| heartfelt-1.mp3 | Inspired | tam_su: piano và dây ấm, truyền cảm hứng | `"Inspired" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| heartfelt-2.mp3 | Heartwarming | tam_su: ấm áp, nhẹ, bài ngắn | `"Heartwarming" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| heartfelt-3.mp3 | Touching Moments Two - Higher | tam_su: xúc động, chậm | `"Touching Moments Two - Higher" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| heartfelt-4.mp3 | Dreamer | tam_su: mơ màng, nói về mục tiêu, tầm nhìn | `"Dreamer" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| focus-1.mp3 | Wallpaper | kien_thuc: nền trung tính, tập trung | `"Wallpaper" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| focus-2.mp3 | Lobby Time | kien_thuc: nhẹ nhàng kiểu jazz sảnh chờ | `"Lobby Time" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| focus-3.mp3 | Thinking Music | kien_thuc: suy nghĩ, phân tích | `"Thinking Music" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| focus-4.mp3 | Airport Lounge | kien_thuc: thư giãn, đều nhịp, bài dài | `"Airport Lounge" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| calm-3.mp3 | Heartbreaking | mat_mat: buồn, piano | `"Heartbreaking" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| calm-4.mp3 | Peaceful Desolation | mat_mat: tĩnh, hoài niệm | `"Peaceful Desolation" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| meditation-1.mp3 | Meditation Impromptu 01 | y_nghia: tĩnh lặng, tâm linh | `"Meditation Impromptu 01" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| lively-3.mp3 | Carefree | vui: vui tươi, nhẹ nhõm | `"Carefree" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| lively-4.mp3 | Life of Riley | vui: sôi nổi, hài hước nhẹ | `"Life of Riley" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+| lively-5.mp3 | Easy Lemon | vui: tươi sáng, nhịp vừa | `"Easy Lemon" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/` |
+
+Video dùng bài trong bảng này thì `publishing.md` (mô tả YouTube và bài trang) có dòng ghi nguồn; `export-final.py` in tên bài đã chọn trong nhật ký xuất.
