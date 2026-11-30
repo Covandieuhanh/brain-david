@@ -119,3 +119,10 @@ Bản theo hướng: clip ngang B khoảng 1,5 phút · Trạng thái: đã dự
 | Gom nỗi đau doanh nghiệp, làm bản demo miễn phí làm marketing | "em sẽ làm không đồng tất cả các bản demo này" | 1170–1230 (19:30) | doanh nghiệp không biết mình cần gì | demo miễn phí | phễu |
 | Công nghệ là công cụ, đừng lấy nó làm định hướng | "phải lấy công nghệ là công cụ thôi" | 1830–1850 (30:30) | chạy theo xu hướng AI | tư vấn | ý cho bản dài |
 | Giải pháp thay đổi theo mô hình kinh doanh, không bán một cái app là xong | "Giải pháp của tôi thay đổi theo bạn luôn" | 2070–2075 (34:30) | mua app rồi bỏ | giải pháp đi cùng | lời hứa dịch vụ |
+
+## 30/11/2026 · hdbank-global-capital-summit-2026/2026-11-30-big-groups-ai · sự kiện HDBank và lễ công bố IPO HD Securities
+Bản theo hướng: bản ngang chung khoảng 1 phút 45 giây · Trạng thái: đang dựng
+| Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
+|---|---|---|---|---|---|
+| Tập đoàn lớn coi AI là trụ cột khiến lợi nhuận đi lên | "AI và công nghệ đối với họ cũng là một trong những trụ cột rất là lớn" | 62.3–72.8 | nghĩ AI là xu hướng nhất thời | giải pháp may đo | bằng chứng xã hội |
+| Tập đoàn dồn sức vào AI thì cá nhân càng phải tập trung | "không có lý gì những cá nhân như mình vừa đam mê mà lại vừa đang làm nữa" | 90.0–103.9 | sợ tụt lại | đào tạo kèm giải pháp | câu chốt, câu mở video |

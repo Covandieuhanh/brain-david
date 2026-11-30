@@ -11,4 +11,6 @@ metadata:
 
 **How to apply:** AI làm và AI soát lặp lượt soát, Claude kiểm từng phát hiện và sửa, tới khi lượt soát mới nhất trên đúng bản sẽ giao trả "Đạt"; rồi mới giao. Báo cáo giao không có mục "chưa soát lại", không hỏi "soát thêm lượt nữa?". Nguồn của luật: `skills/working-standards.md` mục 4 và `automation/ai-team/README.md` mục "Xong khi". Liên quan [[rule-four-part-plan-approval]].
 
+Cùng ngày, David: "tạo file pdf phản hồi chính xác để tôi gửi cho đối tác chứ không phải tôi đọc nhé". Văn bản gửi người khác (đối tác, khách) thì giao luôn bản gửi được: PDF hoàn chỉnh, viết cho người nhận đọc, không chừa chỗ để David điền hay chọn. Điểm nào David chưa quyết thì hỏi trước, rồi mới xuất bản cuối.
+
 Gốc: khối 2 (Hành động) của root-thinking.md — kết quả giao cho David phải là bản dùng được ngay, nên các vòng soát nằm trong đội AI trước khi tới David.

@@ -38,3 +38,9 @@ Bản theo hướng: bản ngang 4:48 `episode-commodities-new-market` · Trạn
 | Thị phần còn nhỏ, "đại dương xanh" so với crypto đã bão hoà | "Sau đó em có thị phần đại dương xanh" | 630–654 (10:30) | thị trường quá đông | — | luận điểm chọn thị trường |
 | Chọn một đơn vị có nền móng vững, công nghệ, vốn mạnh thay vì nhiều đơn vị nhỏ | "Đơn vị nào về công nghệ, về vốn hoá, về giá trị" | 658–670 (10:58) | chọn đơn vị làm việc | hợp tác môi giới | tiêu chí chọn đơn vị |
 | Hàng hóa hợp lý, hợp pháp, thời điểm này "ngon nhất" (lời David) | "trong mảng tài chính thì sản phẩm hàng hóa là sản phẩm rất hợp lý, hợp pháp" | 1815–1831 (30:15) | muốn tìm hiểu thêm | — | câu chốt định vị |
+
+## 30/11/2026 · hdbank-global-capital-summit-2026/2026-11-30-big-groups-ai · sự kiện HDBank và lễ công bố IPO HD Securities
+Bản theo hướng: không ra bản riêng (một câu nhắc trong bản chung của hướng 3) · Trạng thái: đang dựng
+| Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
+|---|---|---|---|---|---|
+| Mảng giao dịch hàng hoá cũng tập trung AI và công nghệ | "kể cả mảng giao dịch hàng hóa này, AI và công nghệ thì cũng được rất là tập trung" | 72.8–83.4 | giao dịch theo cảm tính | chưa bán, chỉ xây hình ảnh | nối hai hướng |
