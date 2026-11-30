@@ -16,7 +16,7 @@ description: "Bản đồ hình mẫu của David: cây mục lớn → mục nh
    hình mẫu, việc lớn ít nhất 10**, càng nhiều càng tốt; ưu tiên mẫu có số liệu thành công kiểm chứng được. Đây là phần chuẩn bị, làm trước
    khi làm; kết luận đưa vào kế hoạch hoặc kết quả.
 3. **Sao chép rồi cải tiến, rồi thành của David:** Claude lấy yếu tố tạo nên thành công (nguyên lý, cấu trúc, nhịp, độ dài, cách trình bày), không
-   sao chép nội dung hay nhận diện của người khác; giữ chữ ký nhận diện và lằn ranh của David. Cách học nguyên lý: ghi nhớ `rule-learning-is-additive`.
+   sao chép nội dung hay nhận diện của người khác; giữ chữ ký nhận diện và lằn ranh của David. Học từ hình mẫu đã thành công, rồi cải tiến theo hướng tinh gọn và rõ ràng của David. Cắt dần phần không tạo ra kết quả, giữ phần đo được là làm kết quả tốt hơn. Cách học nguyên lý: ghi nhớ `rule-learning-is-additive`.
 4. **Ghi lại mỗi lần nghiên cứu:** bảng của mục nhỏ (mỗi hình mẫu một dòng) + một mục trong [work-log.md](work-log.md). Chi tiết dài (phiếu
    học, bảng đo) để ở file nghiên cứu sẵn có của skill, bản đồ chỉ đặt liên kết, không sao chép lại.
 5. **Đối chiếu và góp ý khi giao:** mỗi lần giao kết quả có 2–3 dòng "so với hình mẫu": giống hình mẫu ở đâu, khác ở đâu, nên chỉnh gì.

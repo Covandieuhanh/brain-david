@@ -1,6 +1,6 @@
 ---
 name: message-digest
-description: Tổng hợp tin nhắn hằng ngày của David từ Zalo, Messenger, Telegram — đọc tin, không tự gửi tin; tách việc cần làm (vấn đề có kết quả xác nhận được) khỏi cập nhật trao đổi; việc im lặng quá 3 ngày chuyển sang "Có lẽ đã xong" để nhìn lại tuần hỏi lại; tự xử lý việc trong sổ nhớ, soạn sẵn câu trả lời, chỉ gửi đúng câu David đã duyệt; lưu trong sổ nhớ (~/Documents/2-personal/notebook-bot/messages/, không lên GitHub), tự đánh dấu xong việc cũ khi tin cho thấy rõ đã làm (cả trong task-list.md), tự ghi vào appointments.md hẹn David đã nhận lời trong tin (dời, huỷ cũng tự sửa), tự ghi điều mới của từng người / đối tác vào contacts.md (trùng điều David đã ghi thì chỉ đánh dấu trùng) và gửi bản gọn về bot Telegram Sổ nhớ; David trả lời bot để gộp người, đánh dấu xong, bỏ qua. Dùng khi lịch hằng ngày chạy, khi David nói "tổng hợp tin", "tổng hợp tin nhắn", "hôm nay ai nhắn gì", "/message-digest".
+description: Tổng hợp tin nhắn hằng ngày của David từ Zalo, Messenger, Telegram — đọc tin, không tự gửi tin; tách việc cần làm (vấn đề có kết quả xác nhận được) khỏi cập nhật trao đổi; việc im lặng quá 3 ngày chuyển sang "Có lẽ đã xong" để nhìn lại tuần hỏi lại; tự xử lý việc trong sổ nhớ, soạn sẵn câu trả lời để David tự gửi, không bao giờ gửi tin cho người khác; lưu trong sổ nhớ (~/Documents/2-personal/notebook-bot/messages/, không lên GitHub), tự đánh dấu xong việc cũ khi tin cho thấy rõ đã làm (cả trong task-list.md), tự ghi vào appointments.md hẹn David đã nhận lời trong tin (dời, huỷ cũng tự sửa), tự ghi điều mới của từng người / đối tác vào contacts.md (trùng điều David đã ghi thì chỉ đánh dấu trùng) và gửi bản gọn về bot Telegram Sổ nhớ; David trả lời bot để gộp người, đánh dấu xong, bỏ qua. Dùng khi lịch hằng ngày chạy, khi David nói "tổng hợp tin", "tổng hợp tin nhắn", "hôm nay ai nhắn gì", "/message-digest".
 ---
 
 # Tổng hợp tin nhắn
@@ -9,7 +9,7 @@ description: Tổng hợp tin nhắn hằng ngày của David từ Zalo, Messeng
 
 ## Luật cứng
 
-- **Thư ký đọc tin, không tự gửi tin thay David. Việc gì thư ký tự làm được trong sổ nhớ thì làm luôn (ghi lịch hẹn, bỏ lời mời đã qua ngày, chuẩn bị tài liệu người ta hỏi, soạn sẵn câu trả lời); gửi tin thì chỉ gửi đúng câu David đã duyệt, mỗi tin một lần duyệt.** Câu đã duyệt nằm ở `TN/approved-replies.md` (bot Sổ nhớ ghi khi David trả lời "duyệt <số>"); ngoài các dòng đó thì không gõ vào ô soạn tin, không bấm gửi, không thả cảm xúc, không gọi, không xoá, không rời nhóm.
+- **Thư ký chỉ đọc tin, không bao giờ gửi tin cho người khác. Việc cần trả lời người khác thì thư ký ghi phương án và câu soạn sẵn để David tự gửi.** Việc chỉ liên quan tới David trong sổ nhớ thì thư ký làm luôn (ghi lịch hẹn, bỏ lời mời đã qua ngày, chuẩn bị tài liệu người ta hỏi). Thư ký không gõ vào ô soạn tin, không bấm gửi, không thả cảm xúc, không gọi, không xoá, không rời nhóm.
 - Không đăng nhập thay David. Trang đòi đăng nhập → ghi "⚠️ <nền tảng> cần David đăng nhập lại" vào tin gửi bot rồi làm tiếp nền tảng khác.
 - Không chép số điện thoại, số tài khoản, địa chỉ nhà, mã OTP vào file hay tin Telegram.
 - File chỉ ở `~/Documents/2-personal/notebook-bot/messages/` (gọi tắt `TN/`) và `~/Documents/2-personal/notebook-bot/contacts.md` (gọi tắt `DB`); cả hai là sổ nhớ, không lên GitHub, sao lưu Drive. Không đưa nội dung tin vào bộ não, ghi nhớ hay GitHub.
@@ -49,7 +49,6 @@ Kết quả bị cắt thì in theo từng đoạn (`.slice(20)`…). `navigate`
    - bản tổng hợp gần nhất trong `TN/` → mốc lần trước, việc còn tồn;
    - `TN/notes.md` → việc David đã báo xong/bỏ (không nhắc lại), cuộc bị bỏ qua, người ưu tiên;
    - các dòng `tên trên mạng` trong `~/Documents/2-personal/notebook-bot/contacts.md` → gộp mọi tên trên Zalo/Messenger/Telegram của cùng một người thành **một dòng, ghi tên trong sổ** (ví dụ "Minh Anh (Zalo + Telegram)"). Mục `## <người>` trong `contacts.md` cho thêm bối cảnh để xếp việc đúng; không chép chi tiết riêng tư từ đó vào bản tổng hợp.
-1b. **Gửi câu đã duyệt** — mỗi dòng `- [ ]` trong `TN/approved-replies.md` (dạng `- [ ] <ngày duyệt> · <người> · <nền tảng> · <câu trả lời> · (David duyệt "duyệt <số>" tin #N)`): mở đúng cuộc của người đó, gõ **nguyên văn** câu trả lời, gửi, rồi đổi `[ ]` thành `[x]` kèm `· đã gửi <ngày giờ>`. Không sửa chữ, không gửi người khác, không gộp hai câu. Không tìm ra cuộc hoặc câu thiếu người, nền tảng → không gửi, đổi thành `[?]` kèm lý do và báo trong tin bot. Dòng không có chữ "David duyệt" thì bỏ qua.
 2. Đọc danh sách 3 nền tảng, lọc cuộc có tin mới sau mốc đó (lần đầu: 24 giờ qua).
 3. Mở các cuộc đã lọc, đọc phần mới.
 4. **Dò việc cũ đã xong** — đối chiếu tin mới (bước 3) với hai nguồn việc đang mở: việc tồn của bản tổng hợp gần nhất, và các dòng `- [ ]` trong `~/Documents/2-personal/notebook-bot/task-list.md` (gọi tắt `DSV`) có nhắc người, nhóm hay khoản đang thấy trong tin (không chỉ dòng ghi "tin Zalo/Telegram/Messenger"). Xếp mỗi việc vào một mức:
@@ -61,10 +60,10 @@ Kết quả bị cắt thì in theo từng đoạn (`.slice(20)`…). `navigate`
    **Lịch hẹn** (`~/Documents/2-personal/notebook-bot/appointments.md`, gọi tắt `LH`): chỉ ghi hẹn **David đã nhận lời trong tin** (David trả lời đồng ý, hai bên chốt ngày; giờ chưa chốt thì ghi "(chưa chốt giờ)"). Dòng `- YYYY-MM-DD HH:MM · việc · với ai / ở đâu · (từ tin <nền tảng>, máy ghi <ngày>)`, nối bằng `bash automation/notebook-bot/add-row.sh appointments.md "<dòng>"`. Grep `LH` theo ngày và tên người trước: đã có thì không ghi lại. Hẹn đã có mà tin cho thấy dời hay huỷ → sửa đúng dòng đó: thêm "(đã dời sang …)" hoặc "(đã huỷ)" ngay sau "· ", rồi ghi dòng mới nếu dời. **Lời mời David chưa trả lời** thì không ghi lịch, chỉ đưa vào "Việc David cần làm" (trả lời lời mời). Hẹn ghi mới / dời / huỷ đưa vào mục "📅 Lịch hẹn" của bản đủ và tin bot.
 5. **Phân việc và tự xử lý:**
    - Việc cần làm là một vấn đề cần có kết quả xác nhận được; mỗi việc ghi kèm "Kết quả xác nhận việc đã hoàn thành: <kết quả>" (ví dụ: việc đóng hụi có kết quả xác nhận là người nhận báo đã nhận tiền). Tin không có kết quả để xác nhận (lời dặn, lời hỏi thăm, tin báo, câu hỏi xã giao) thì xếp vào mục "Cập nhật trao đổi", không tính là việc.
-   - Mỗi việc cần làm ghi thêm một dòng: "Thư ký đã làm: <việc>" (đã ghi lịch, đã bỏ lời mời quá ngày, đã chuẩn bị tài liệu ở `TN/prepared/`) hoặc "Thư ký làm được nếu anh đồng ý: <việc>" kèm câu trả lời soạn sẵn, ngắn, theo giọng David (David trả lời "duyệt <số>" thì thư ký gửi đúng câu đó ở lượt đọc tin kế tiếp). Việc chỉ David làm được (trả tiền, quyết định, gặp) thì không ghi dòng này.
+   - Mỗi việc cần làm ghi thêm một dòng: "Thư ký đã làm: <việc>" (đã ghi lịch, đã bỏ lời mời quá ngày, đã chuẩn bị tài liệu ở `TN/prepared/`) hoặc "Phương án cho anh: <việc>" kèm câu trả lời soạn sẵn, ngắn, theo giọng David, để David tự gửi. Việc không cần câu soạn sẵn (trả tiền, gặp) thì không ghi dòng này.
    - Lời mời đã qua ngày, David chưa trả lời: tự bỏ, chỉ nêu trong "Cập nhật trao đổi".
-   - Báo lại các bên (hình mẫu Văn phòng Thư ký Nhà Trắng: quyết xong thì báo lại mọi bên): đọc `TN/notes.md` mục "Việc đã xử lý" và quyết định David ghi qua bot từ lần tổng hợp trước; quyết định nào có người đang chờ câu trả lời mà David chưa nhắn lại người đó (tin bước 3 không thấy) thì thêm một việc "Báo lại <người> về <quyết định>" kèm dòng "Thư ký làm được nếu anh đồng ý:" và câu báo lại soạn sẵn.
-   - Quyền tự làm và quyền phải chờ duyệt theo bảng giao quyền `automation/notebook-bot/bot-rules/delegated-authority.md` (hình mẫu Tim Ferriss).
+   - Báo lại các bên (hình mẫu Văn phòng Thư ký Nhà Trắng: quyết xong thì báo lại mọi bên): đọc `TN/notes.md` mục "Việc đã xử lý" và quyết định David ghi qua bot từ lần tổng hợp trước; quyết định nào có người đang chờ câu trả lời mà David chưa nhắn lại người đó (tin bước 3 không thấy) thì thêm một việc "Báo lại <người> về <quyết định>" kèm dòng "Phương án cho anh:" và câu báo lại soạn sẵn để David tự gửi.
+   - Việc thư ký tự làm và việc David quyết theo bảng giao quyền `automation/notebook-bot/bot-rules/delegated-authority.md` (hình mẫu Tim Ferriss).
    Viết `TN/digest-YYYY-MM-DD.md` theo mẫu dưới. Việc tồn hôm trước chưa xong (không rõ xong ở bước 4 và không có trong `notes.md`) thì chép sang, ghi "(từ dd/mm)". Hai tên giống nhau rõ ràng mà chưa gộp (Hùng (2)54 / Hùng (2)) thì gộp và thêm dòng "❓ Gộp: … — sai thì nhắn bot" cuối tin.
 6. **Ghi danh bạ** (`DB`) — mỗi người / đối tác có điều mới đáng nhớ (việc, hẹn, thoả thuận, con số đã chốt, hoàn cảnh, mong muốn, thay đổi công việc):
    - Ghi dưới `## <tên trong sổ>` (đã gộp ở bước 1), cuối mục, dạng `- YYYY-MM-DD · điều cần nhớ · (từ tin Zalo/Messenger/Telegram)`; ngày là ngày của tin. Một điều một dòng, ≤ 1 câu, nói rõ ai làm gì.
@@ -79,7 +78,7 @@ Kết quả bị cắt thì in theo từng đoạn (`.slice(20)`…). `navigate`
 
 - Có `TN/digest-YYYY-MM-DD.md` của hôm nay theo đúng mẫu dưới, không còn dòng `UNREADABLE` (máy canh bot kiểm 90 phút sau khi mở phiên).
 - Việc rõ đã xong được đánh dấu ở `task-list.md` và `notes.md` kèm bằng chứng; hẹn đã nhận lời có trong `appointments.md`; danh bạ chỉ thêm dòng mới, không trùng.
-- Mỗi việc cần làm có dòng "Kết quả xác nhận việc đã hoàn thành"; tin không có kết quả xác nhận nằm ở "Cập nhật trao đổi"; việc im lặng quá 3 ngày (trừ tiền, nợ, hạn chót) nằm ở "Có lẽ đã xong"; câu đã duyệt trong `approved-replies.md` đã gửi hoặc có lý do `[?]`.
+- Mỗi việc cần làm có dòng "Kết quả xác nhận việc đã hoàn thành"; tin không có kết quả xác nhận nằm ở "Cập nhật trao đổi"; việc im lặng quá 3 ngày (trừ tiền, nợ, hạn chót) nằm ở "Có lẽ đã xong"; việc cần trả lời người khác có câu soạn sẵn để David tự gửi, thư ký không gửi tin nào.
 - Bản gọn đã gửi về bot Sổ nhớ, dòng báo cuối phiên ghi đủ số liệu ở bước 8.
 
 ## Mẫu file
@@ -90,7 +89,7 @@ Nguồn · mốc từ … tới … · chỉ đọc.
 
 ## 1. Việc David cần làm
 | # | Người | Nền tảng | Việc | Kết quả xác nhận việc đã hoàn thành | Gấp (Cao/Vừa/Thấp/Chờ) | Thư ký |
-(cột Thư ký: "đã làm: …" hoặc "làm được nếu anh đồng ý: …" kèm câu soạn sẵn; trống khi chỉ David làm được)
+(cột Thư ký: "đã làm: …" hoặc "phương án cho anh: …" kèm câu soạn sẵn để David tự gửi; trống khi không cần)
 
 ## 1b. Công ty → ghi ở `brain-veltrix/executive-management/work-log/YYYY-MM-DD.md`, ở đây chỉ một dòng trỏ
 
@@ -106,7 +105,6 @@ Nguồn · mốc từ … tới … · chỉ đọc.
 
 ## 2. Quyết định / thoả thuận mới
 ## 2b. Cập nhật trao đổi (biết là đủ, không phải việc)
-## 2c. Câu đã duyệt đã gửi (từ approved-replies.md)
 ## 3. Gia đình, đời thường
 ## 4. Bỏ qua được
 ## 5. Đã ghi danh bạ
@@ -126,7 +124,7 @@ Xếp "Gấp": có hạn chót gần hoặc người nhắn lại nhiều lần 
 
 🔴 Cần làm
 1. <Người> (<nền tảng>): <việc, ≤1 dòng> · kết quả xác nhận việc đã hoàn thành: <kết quả>
-   Thư ký đã làm: <việc> · hoặc · Thư ký làm được nếu anh đồng ý: <việc> — nháp: "<câu trả lời>" (trả lời "duyệt 1")
+   Thư ký đã làm: <việc> · hoặc · Phương án cho anh: <việc> — câu soạn sẵn để anh tự gửi: "<câu trả lời>"
 …
 ⏳ Đang chờ người khác: <Người>: <việc>; …
 ✅ Máy tự đánh dấu xong: <số>. <việc> (<bằng chứng>); … — nhầm thì nhắn "<số> chưa xong"
@@ -136,13 +134,12 @@ Xếp "Gấp": có hạn chót gần hoặc người nhắn lại nhiều lần 
 🤝 Thoả thuận mới: …
 💬 Cập nhật trao đổi: <Người>: <tin, ≤1 dòng>; …
 💤 Có lẽ đã xong: <n> việc im lặng quá 3 ngày, nhìn lại tuần sẽ hỏi anh
-📤 Đã gửi câu anh duyệt: <Người>: <câu>; …
 🏠 Đời thường: …
 📇 Danh bạ: ghi <n> điều cho <Người A>, <Người B>… · trùng điều anh đã ghi: <Người>: <điều> (dd/mm); …
 ⚠️ <cảnh báo nếu có>
 
 Bản đủ: messages/digest-YYYY-MM-DD.md
-Trả lời bot: "duyệt 1" (gửi đúng câu nháp) · "1 xong" · "2, 4, 9 xong" · "3 chưa xong" · "A và B là một người" · "bỏ qua X" · "thêm 2 vào việc cần làm" · "danh bạ A ghi sai: …"
+Trả lời bot: "1 xong" · "2, 4, 9 xong" · "3 chưa xong" · "A và B là một người" · "bỏ qua X" · "thêm 2 vào việc cần làm" · "danh bạ A ghi sai: …"
 ```
 
 Số thứ tự đánh liên tục trong cả tin (Cần làm 1–n, Đang chờ tiếp n+1…, rồi ✅ và ❓) để David trả lời theo số.
