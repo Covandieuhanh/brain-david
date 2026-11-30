@@ -21,6 +21,8 @@ David dùng Từ trường số để định hướng mô hình kinh doanh cá 
 
 Theo cách David diễn giải, **Mệnh là nghiệp**. Mệnh biểu thị bài học người đó vẫn sẽ đi qua để thấu hiểu và buông bỏ. Thời điểm hiểu ra tùy từng người. **Vận là phước**. David xem Vận là hướng phát huy để tạo phước, đạt kết quả tốt nhất và giữ kết quả đến cùng. David gọi việc tiếp tục đi theo Mệnh là “nghiệp chồng nghiệp”.
 
+**Lưu ý về phúc báo và duyên lành (theo cách David diễn giải):** quan hệ tình dục đột ngột với người khác phái sau khi uống rượu, quan hệ tình dục không có tình cảm, và thói quen tình dục riêng tư như thủ dâm cũng có thể ảnh hưởng tới phúc báo và duyên lành của bản thân. Lưu ý này thuộc phần Đạo, gắn với Vận là phước. Khi dùng trong định hướng hay nội dung hướng trainer: nói đây là quan điểm của bộ môn Từ trường số, không phán xét người nghe, không trình bày như chẩn đoán hay lời khuyên sức khoẻ (lằn ranh hướng 2 ở `career-strategy.md` mục 4.7).
+
 ### Trở ngại, Đỉnh thành công và Nhân bản
 
 - **Số Trở ngại** biểu thị điều cần bổ sung để hoàn thiện. Công thức `Trở ngại = |Mệnh - Vận|`. Kết quả bằng 0 khi Mệnh và Vận bằng nhau.
