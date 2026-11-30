@@ -418,17 +418,20 @@ const DungHay = ({sceneId, start, ...p}) => {
 };
 
 // Đối chiếu song song (MagentX reel 272 nghìn lượt, đo 28/11/2026 — layout-design/reference-sources/magentx-2026-11-20.md "Giao diện đo"):
-// dọc: khung trên y 0,226–0,542 và khung dưới y 0,587–0,905, tràn ngang, góc vuông, không viền, không bóng; dải giữa đen #0E0E0E;
+// dọc: khung trên y 0,226–0,542 và khung dưới y 0,587–0,905, mẫu tràn ngang, góc vuông, không viền, không bóng, dải giữa đen #0E0E0E (khuôn này đổi sang khung bo tròn theo góp ý của David);
 // nền ngoài là chính video làm mờ tối. Nhãn viên thuốc góc trên trái mỗi khung: khung đầu nền #17F2BE → #3E6E6A chữ trắng,
 // khung sau nền #FCFCFC → #D1D3D5 chữ #2E4A48; chữ đậm nghiêng in hoa. Hai khung có ngay từ đầu cảnh (mẫu cắt thẳng, không trượt).
 // Ngang: mẫu không có — đặt trái / phải cùng kiểu.
+// Góp ý của David (xác nhận hai lần 30/11/2026, layout.md mục "Khung bo tròn cho hình chèn"): hình chèn nằm trong khung bo tròn bốn góc,
+// cách mép khung hình một khoảng nhỏ; góp ý này đứng trên giao diện góc vuông của mẫu.
+const BIEN = Math.min(W, H) * 0.04, BO = Math.min(W, H) * 0.045;   // khoảng cách tới mép, bán kính bo góc
 const TrenDuoi = ({start, tren = {}, duoi = {}}) => {
-  const o1 = LAND ? {x: 0, y: H * 0.16, w: W * 0.495, h: H * 0.62} : {x: 0, y: H * 0.226, w: W, h: H * 0.316};
-  const o2 = LAND ? {...o1, x: W * 0.505} : {x: 0, y: H * 0.587, w: W, h: H * 0.318};
+  const o1 = LAND ? {x: BIEN, y: H * 0.16, w: W * 0.495 - BIEN * 1.5, h: H * 0.62} : {x: BIEN, y: H * 0.226, w: W - BIEN * 2, h: H * 0.316};
+  const o2 = LAND ? {...o1, x: W * 0.505 + BIEN * 0.5} : {x: BIEN, y: H * 0.587, w: W - BIEN * 2, h: H * 0.318};
   const ph = LAND ? H * 0.045 : H * 0.027;   // cao viên thuốc
   const VIEN = [{nen: 'linear-gradient(90deg, #17F2BE, #3E6E6A)', chu: '#FFFFFF'}, {nen: 'linear-gradient(90deg, #FCFCFC, #D1D3D5)', chu: '#2E4A48'}];
   const O = ({b, nguon, v}) => (
-    <div style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, overflow: 'hidden'}}>
+    <div style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, overflow: 'hidden', borderRadius: BO, boxShadow: '0 18px 50px rgba(0,0,0,0.45)'}}>
       <Hinh nguon={nguon} start={start} fs={ph * 0.9} />
       {nguon.nhan && <div style={{position: 'absolute', left: W * (LAND ? 0.015 : 0.028), top: H * (LAND ? 0.025 : 0.014), height: ph, padding: `0 ${ph * 0.55}px`,
         borderRadius: ph, background: VIEN[v].nen, display: 'flex', alignItems: 'center', fontFamily: BODY, fontWeight: 700, fontStyle: 'italic',
@@ -439,7 +442,6 @@ const TrenDuoi = ({start, tren = {}, duoi = {}}) => {
     <AbsoluteFill style={{background: '#0E0E0E'}}>
       <AbsoluteFill style={{overflow: 'hidden'}}><OffthreadVideo src={staticFile('source.mp4')} trimBefore={fr(start)} muted
         style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(30px) brightness(0.3)', transform: 'scale(1.1)'}} /></AbsoluteFill>
-      {!LAND && <div style={{position: 'absolute', left: 0, top: o1.y + o1.h, width: W, height: o2.y - o1.y - o1.h, background: '#0E0E0E'}} />}
       <O b={o1} nguon={tren} v={0} /><O b={o2} nguon={duoi} v={1} />
     </AbsoluteFill>
   );
@@ -455,7 +457,10 @@ const OTron = ({sceneId, start, hinh, noi_dung}) => {
   const Comp = noi_dung && NOI[noi_dung.type];
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      {hinh ? <Hinh nguon={hinh} start={start} /> : Comp ? <Comp start={start} sceneId={sceneId} nen={false} {...noi_dung.props} /> : null}
+      {hinh && <AbsoluteFill style={{overflow: 'hidden'}}><OffthreadVideo src={staticFile('source.mp4')} trimBefore={fr(start)} muted
+        style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(30px) brightness(0.3)', transform: 'scale(1.1)'}} /></AbsoluteFill>}
+      {hinh ? <div style={{position: 'absolute', left: BIEN, top: BIEN, right: BIEN, bottom: BIEN, borderRadius: BO, overflow: 'hidden', boxShadow: '0 18px 50px rgba(0,0,0,0.45)'}}>
+        <Hinh nguon={hinh} start={start} /></div> : Comp ? <Comp start={start} sceneId={sceneId} nen={false} {...noi_dung.props} /> : null}
       <div style={{position: 'absolute', left: cx - D / 2, top: cy - D / 2, width: D, height: D, borderRadius: '50%', overflow: 'hidden'}}>
         <OffthreadVideo src={staticFile('source.mp4')} trimBefore={fr(start)} muted
           style={{position: 'absolute', left: D / 2 - m.cx * W * sc, top: D / 2 - m.cy * H * sc, width: W * sc, height: H * sc, maxWidth: 'none'}} />

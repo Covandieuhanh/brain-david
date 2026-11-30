@@ -44,6 +44,7 @@ Cách làm:
 1. **Thứ tự ưu tiên:** luật bắt buộc (`viewer-needs.md` mục 0) > yêu cầu người dùng > tự chọn. Yêu cầu trái luật bắt buộc thì người dựng không làm và ghi lý do.
 2. **Ảnh mẫu:** người dựng xem ảnh, gọi tên cái khó mà ảnh đó giải (nguyên lý), rồi chọn cách thể hiện gần nhất trong kho; kho không có thì tự vẽ (`ve`)
    và ghi `can-code.md`. Hiệu ứng học từ ảnh mẫu giữ trọn thẩm mỹ của mẫu (màu, font, tỉ lệ, khoảng trống); phần cố định của kênh giữ nguyên (`asset-library/shared-identity.md` mục 0).
+   Góp ý của David sửa phần đã học từ hình mẫu là bản cải tiến và được ưu tiên hơn giao diện gốc của hình mẫu (`skills/working-standards.md` mục 0, ý 7). Góp ý đang áp dụng: hình ảnh và đoạn video chèn lên video gốc luôn nằm trong khung bo tròn bốn góc, cách mép khung hình một khoảng nhỏ (`layout.md`, mục "Khung bo tròn cho hình chèn").
 3. **Ảnh chèn:** người dựng chép vào `motion/public/images/`, dùng qua `photo: '<tên>'` (`diagram anh`, `right-or-wrong`, `top-bottom`, `circle-box`…) đúng lúc lời nói nhắc tới.
 4. Người dựng ghi vào Chẩn đoán: `Yêu cầu: <tóm tắt> → làm ở <cảnh> · bỏ <…> vì <…>` (yêu cầu trống thì `Yêu cầu: không`).
 

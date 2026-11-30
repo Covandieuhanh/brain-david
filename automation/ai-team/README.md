@@ -92,6 +92,7 @@ Nguồn duy nhất của các bước: [setup-guide.md](../../setup-guide.md), m
 - Bước Phân vai của phiếu việc đạt bộ kiểm `check-role-assignment.py`.
 - Script của công cụ đã giao trả trạng thái "đạt" (`codex-answer.md` hoặc `gemini-answer.md`), hoặc lượt trên Chrome có kết quả chép về thư mục phiếu việc.
 - Claude đã kiểm từng phát hiện và ghi giữ hay bỏ kèm lý do.
+- Lượt soát mới nhất trên bản sẽ giao trả "Đạt" (không còn lỗi nghiêm trọng); còn phát hiện thì Claude sửa rồi giao lượt soát tiếp, không đưa David quyết có soát thêm hay không.
 - Lượt thử cách vận hành mới có một dòng trong `projects/ai-team/trial-log.md`.
 
 ## Kiểm gì

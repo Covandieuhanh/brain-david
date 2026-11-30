@@ -4,6 +4,12 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 30/11/2026 — Hình chèn nằm trong khung bo tròn bốn góc; góp ý của David đứng trên giao diện gốc của hình mẫu
+- David (xác nhận hai lần): "nếu có lấy hình hoặc đoạn video để chèn lên video gốc thì nên cho vào khung có bo 4 góc nhé, tôi thích phong cách mềm mại hơn"; "đổi cho mọi video nhé … yêu cầu của tôi luôn cao hơn quy trình".
+- Lý do: David học từ hình mẫu thành công rồi cải tiến theo góc nhìn và tư duy gốc của David, nên góp ý sau khi học là bản cải tiến của chính phần đã học.
+- Thay đổi: `skills/working-standards.md` mục 0 thêm ý 7 (góp ý của David đứng trên giao diện gốc của hình mẫu); `layout-design/layout.md` thêm mục "Khung bo tròn cho hình chèn"; `selection-guide.md` trỏ tới hai luật này; khuôn `layout.jsx` cho bố cục trên dưới và bố cục ô tròn vẽ hình chèn trong khung bo tròn cách mép, bỏ dải đen giữa hai khung.
+- Sửa kèm: `scripts/lift-frame.py` coi mốc trong tệp ghi đè khung (`framing-override.json`) là điểm đổi cảnh, vì máy quay lia chậm sang màn hình demo không tạo điểm cắt cảnh nên bộ dò bỏ sót.
+
 ## 30/11/2026 — Học 12 kênh video dọc giải thích để chọn hiệu ứng theo nội dung
 - David: "mục tiêu của tôi luôn là làm sao để người xem dễ hiểu ý nhất, số liệu, hình ảnh, minh chứng hay motion đều chỉ là 1 trong số các lựa chọn phù hợp với chính nội dung đang nói đến".
 - Lý do: video dọc lặp một kiểu hiệu ứng vì luật 28/11 lưu trữ hiệu ứng không có hình mẫu thật.

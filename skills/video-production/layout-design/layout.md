@@ -7,6 +7,10 @@ description: "Danh mục bố cục video để chọn (không phải công th�
 Đây là danh mục để chọn, không phải công thức. Người dựng giữ chữ ký nhận diện (`asset-library/shared-identity.md` mục 0). Chỉ chọn kiểu có hình mẫu và dùng đúng như mẫu; các kiểu tự chế (`illus`, `diagram`, `card`, `action`, `nhan`, `kinetic`, `NhanTram`, phần lớn `DuongMay`…) đã chuyển sang lưu trữ ở `archived-effects.json`, không chọn cho video mới (David 28/11/2026). Chữ trong thẻ là nguyên văn lời người nói.
 Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = mới học ý tưởng, cần viết code khi có video cần dùng.
 
+## Khung bo tròn cho hình chèn
+
+**Hình ảnh và đoạn video chèn lên video gốc luôn nằm trong khung bo tròn bốn góc:** khung cách mép khung hình một khoảng nhỏ; luật này áp dụng cho mọi video, kể cả bố cục học từ hình mẫu như bố cục ô tròn và bố cục trên dưới, vì David thích phong cách mềm mại (David xác nhận hai lần ngày 30/11/2026). Khuôn dựng chung `layout.jsx` đã vẽ sẵn khung này cho bố cục trên dưới (`top-bottom`) và bố cục ô tròn (`circle-box`); ô tròn chứa người nói giữ hình tròn.
+
 ## Người là chính
 
 | Kiểu | Hợp khi | Ngang / dọc | Code |
