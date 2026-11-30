@@ -47,3 +47,24 @@ Kết luận lượt thử: nghiên cứu giao Gemini trên Chrome đạt; Gemin
 
 **Việc thử tiếp theo:** NotebookLM (Gemini Notebook) trên Chrome đối chiếu nguồn ba tầng làm chủ.
 
+
+## Lượt thử 3 — 30/11/2026: việc thật đầu tiên của cả đội
+
+David giao: tổng hợp nỗi đau và nhu cầu của chủ doanh nghiệp với công nghệ và AI, từ góc nhìn khách hàng, để bán đúng thứ khách cần (kèm catalog giải pháp 13 trang và sáu vấn đề một chủ doanh nghiệp đã góp ý). Kết quả nằm ở bộ não công ty (`market/customer-pain-points.md`), không chép sang đây.
+
+| Bước | Ai làm | Làm gì | Kết quả |
+|---|---|---|---|
+| 1. Mở phiếu, gom đầu vào | Claude | Mở phiếu việc; đọc catalog bằng PDFKit (máy thiếu công cụ đọc PDF); tìm sáu vấn đề trong bộ não, sổ nhớ, Obsidian | Sáu vấn đề không có trong tệp nào; tìm thấy trong lịch sử ChatGPT của David (cuộc trò chuyện "Thảo luận nỗi đau AI doanh nghiệp") |
+| 2. Nghiên cứu web | Gemini trên Chrome (trò chuyện tạm thời) | 10 nỗi đau bằng lời chủ doanh nghiệp, kèm số liệu và đường dẫn; 5 kết quả muốn mua; 3 sai lầm của bên bán | Có nguồn cho từng dòng; tự ghi chú dòng nào chỉ là định tính |
+| 3. Đóng vai khách hàng | ChatGPT (trò chuyện tạm thời) | Đóng vai chủ spa 15 nhân viên từng mua phần mềm rồi bỏ, phản ứng với catalog | 10 câu hỏi lại, 5 lý do chưa mua, điều kiện gặp lần hai và trả tiền, câu mở lời 30 giây |
+| 4. Kiểm nguồn | Claude | Mở 3 bài báo, đối chiếu 6 con số | Cả 6 số có trong bài; sửa phạm vi 2 số (hai phần ba hộ thiếu kỹ năng là về hoá đơn điện tử, không phải AI nói chung; trang dẫn là của nhà cung cấp hoá đơn) |
+| 5. Tổng hợp | Claude | Gộp sáu vấn đề, sổ nỗi đau, nhật ký công ty, nghiên cứu, vai giả lập; đối chiếu catalog | Bản tổng hợp 10 mục |
+| 6. Soát độc lập | Codex (chỉ đọc, 46 giây, 35.271 token) | Soát góc nhìn khách hàng, căn cứ, đối chiếu catalog | 5 sửa đổi; Claude kiểm từng điểm: nhận phần lớn (gắn nhãn giả thuyết cho phần lấy từ vai giả lập, sửa ghép nhóm catalog, thêm nhánh tài chính, kho, nhân sự, thêm phép đo cho từng gói); bác một điểm (câu 95% dự án "chưa đưa tới người dùng" có trong bài báo Claude đã mở, Codex chỉ thấy bản tóm của Gemini) |
+| 7. Lưu và báo | Claude | Ghi bộ não công ty, nhật ký này, đẩy GitHub hai bộ não | — |
+
+Bài học của lượt này:
+- **Mỗi AI một vai khác nhau thì ra góc nhìn khác nhau:** Gemini mạnh số liệu có nguồn, ChatGPT mạnh giọng khách hàng, Codex bắt được chỗ suy rộng quá căn cứ (lấy lời một vai giả lập làm kết luận cho cả nhóm khách).
+- **Claude kiểm cả người soát:** Codex chỉ thấy tệp được giao nên có thể kết luận sai; phát hiện nào cũng đối chiếu lại nguồn gốc trước khi sửa.
+- **Lịch sử trò chuyện trên web cũng là nguồn:** lời David trao đổi với ChatGPT không tự vào bộ não; đã ghi phần nội dung công ty vào bộ não công ty.
+
+**Việc thử tiếp theo:** vẫn là NotebookLM trên Chrome đối chiếu nguồn ba tầng làm chủ.
