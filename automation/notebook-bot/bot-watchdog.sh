@@ -96,6 +96,10 @@ mo_dang_nhap() { # mất đăng nhập thường: mở Terminal "claude auth log
   [ -f "$TT/login-opened" ] && return
   osascript -e 'tell application "Terminal" to activate' -e 'tell application "Terminal" to do script "claude auth login"' >/dev/null 2>&1
   touch "$TT/login-opened"; ghi "mở Terminal đăng nhập"; }
+het_han_muc() { # $1 tên việc: màn hình phiên lịch đang báo hết hạn mức Claude ("You've hit your ... limit")
+  local s; s=$(screen -ls 2>/dev/null | awk -v t=".schedule-$1" '$1 ~ t"$" {print $1; exit}'); [ -z "$s" ] && return 1
+  rm -f "$TT/limit-screen.txt"; screen -S "$s" -p 0 -X hardcopy "$TT/limit-screen.txt" 2>/dev/null; sleep 1
+  LC_ALL=C tr -d '\000' < "$TT/limit-screen.txt" 2>/dev/null | LC_ALL=C grep -aqE "hit your .*limit"; local r=$?; rm -f "$TT/limit-screen.txt"; return $r; }
 noi_telegram() { lsof -nP -a -p "$1" -iTCP -sTCP:ESTABLISHED 2>/dev/null | grep -q ':443'; }
 
 # Bộ nhận tin mới (28/11/2026, David duyệt): receive-messages.py nhận tin, ghi hộp thư, gọi Claude theo đợt; không còn phiên bot trong screen.
@@ -390,6 +394,12 @@ $(echo "$KQ" | tail -12 | cut -c1-120)"; fi ) &
       elif [ "$(fm "$KLG" chrome)" = "required" ] && ! chrome_noi && [ "$(het_bu "$KID" "$KGOC")" -gt "$BAY" ]; then
         danh_thuc_chrome; echo "$LUC|$KID|$KGOC|$LAN" >> "$TT/check-schedule.tmp"  # chờ Chrome nối rồi mới chạy lại
         canh_bao "chrome-$KID" 21600 "việc lịch $KID chưa đọc được vì Chrome chưa nối. Anh mở Chrome, bấm biểu tượng Claude trên thanh tiện ích là máy tự chạy lại."
+      elif het_han_muc "$KID" && [ "$(het_bu "$KID" "$KGOC")" -gt "$BAY" ]; then
+        # Hết hạn mức Claude (gặp 25–27/11 hết hạn mức tuần, 29/11 hết hạn mức 5 giờ: hai lần chạy đều chết ngay, mất bản tổng hợp):
+        # không tính là một lần chạy hỏng; 60 phút mở lại một phiên mới cho tới khi hạn mức mở lại, trong hạn chạy bù.
+        bash "$GOC/../schedule/run-schedule.sh" "$KID" "$KGOC" >/dev/null 2>>"$LOG" && { ghi "kiểm lịch $KID ($KGOC): hết hạn mức Claude, mở lại sau"; echo "$BAY|$KID|0" >> "$TT/open-schedule"; }
+        echo "$(( BAY - 1800 ))|$KID|$KGOC|$LAN" >> "$TT/check-schedule.tmp"
+        canh_bao "limit-$KID" 21600 "việc lịch $KID chưa chạy được vì tài khoản Claude hết hạn mức. Máy tự mở lại mỗi giờ tới khi hạn mức mở lại (hạn chạy bù tới $(date -r "$(het_bu "$KID" "$KGOC")" '+%H:%M %d/%m')). Anh đổi sang tài khoản Claude khác thì việc chạy được sớm hơn."
       elif [ "$LAN" -lt 2 ] && [ "$(het_bu "$KID" "$KGOC")" -gt "$BAY" ]; then
         bash "$GOC/../schedule/run-schedule.sh" "$KID" "$KGOC" >/dev/null 2>>"$LOG" && { ghi "kiểm lịch $KID ($KGOC): chưa đạt, chạy lại"; echo "$BAY|$KID|0" >> "$TT/open-schedule"; }
         echo "$BAY|$KID|$KGOC|$(( LAN + 1 ))" >> "$TT/check-schedule.tmp"

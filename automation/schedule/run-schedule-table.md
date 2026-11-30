@@ -13,10 +13,11 @@ Phiên lần trước của cùng việc được đóng khi lần mới bắt �
 
 **Khung đầu lời giao** (`assignment-prompts/<tên>.md`, giữa hai dòng `---`) bịt các chỗ hở (17/11):
 - `chrome: required` — chỉ mở phiên khi tiện ích Claude in Chrome đã nối (có tiến trình `chrome-native-host`); chưa nối thì mở ngầm Chrome nếu đang tắt, chờ, 10 phút chưa nối thì nhắn David, còn dưới 15 phút hạn bù thì chạy luôn.
-- `kiem: <file>` (`{ngay}` = ngày của lịch) — 90 phút sau khi mở phiên, file chưa có, chưa mới, hay còn dòng `UNREADABLE` thì tự chạy lại một lần (cần Chrome thì chờ Chrome nối); lần 2 vẫn chưa được thì nhắn David.
+- `kiem: <file>` (`{ngay}` = ngày của lịch) — 90 phút sau khi mở phiên, file chưa có, chưa mới, hay còn dòng `UNREADABLE` thì tự chạy lại một lần (cần Chrome thì chờ Chrome nối); lần 2 vẫn chưa được thì nhắn David. Màn hình phiên báo **hết hạn mức Claude** (`You've hit your ... limit`; gặp 25–27/11 và 29/11, mất bốn bản tổng hợp tin) thì không tính là lần hỏng: mỗi 60 phút mở lại phiên mới tới khi hạn mức mở lại, trong hạn chạy bù, và nhắn David một lần mỗi 6 giờ.
 - `nap-gon: co` — phiên không nạp mục lục bộ nhớ và kết nối claude.ai (Claude Docs), đỡ token; chỉ dùng cho việc không cần luật trong bộ nhớ.
 
 **Không để phiên lịch kẹt** (19/11: từ khi thêm `--add-dir brain-veltrix`, mọi phiên lịch kẹt ở hộp hỏi "tin cậy thư mục", tổng hợp tin 19/11 và gom đêm 18/11 không chạy):
+- **Đổi tên thư mục bộ não thì phải tin cậy lại** (29–30/11: đổi `bo-nao-david` thành `brain-david`, mọi phiên lịch kẹt ở hộp hỏi tin cậy thư mục). David tự mở `claude` trong thư mục mới một lần và chọn "Yes, I trust this folder"; AI không tự sửa cài đặt tin cậy. <!-- keep-old-name -->
 - Thư mục thêm vào phiên lịch phải được đánh dấu tin cậy sẵn (`~/.claude.json` → `projects["<thư mục>"].hasTrustDialogAccepted: true`).
 - **Canh sớm:** 3 phút sau khi mở phiên lịch, máy canh bot chụp màn hình phiên. Gặp hộp hỏi tin cậy thư mục của chính bộ não (`brain-david`, `brain-veltrix`) thì tự chọn "Yes"; hộp lạ thì nhắn David ngay kèm màn hình.
 - **Tự thử khi sửa:** `run-schedule.sh` đổi thì máy canh bot tự chạy `test-open-session.sh` (mở một phiên y hệt với lời giao vô hại `assignment-prompts/test-open-session.md`, chờ trả lời). Hỏng thì nhắn David ngay, không đợi tới giờ lịch. Chạy tay: `bash automation/schedule/test-open-session.sh`.
