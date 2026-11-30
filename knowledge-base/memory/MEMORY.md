@@ -16,7 +16,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 - [Việc gì cũng có quy trình, đi từ gốc lên](rule-every-task-has-a-process.md) — tra cây `process-tree.md`; việc mới ghi nháp vào sổ việc phát sinh, lần thứ hai đạt thì tự thành quy trình; GitHub luôn dựng lại được kết quả mới nhất (22/11)
 - [Có quy trình thì tự động hoàn toàn](rule-four-part-plan-approval.md) — có quy trình thì tự làm trọn, cần đổi thì sửa quy trình, không xin duyệt (26/11); chưa có quy trình thì duyệt bốn phần trước; việc tự chạy hiện thành phiên trong app (14/11)
 - [Đổi quy trình phải xác nhận hai lần](rule-double-confirm-process-change.md) — yêu cầu khác quy trình (thường do thói quen) thì hỏi hai lần rồi mới sửa quy trình (29/11)
-- [Chỉ giao kết quả cuối cùng](rule-deliver-final-result-only.md) — các lượt soát do đội AI tự soát lẫn nhau tới khi hết lỗi nghiêm trọng, không hỏi David có soát thêm không (30/11)
+- [Chỉ giao kết quả cuối cùng](rule-deliver-final-result-only.md) — các lượt soát do đội AI tự soát lẫn nhau tới khi hết lỗi nghiêm trọng, không hỏi David có soát thêm không; chỉ gửi khi lượt soát sau lần sửa cuối trả đúng "Đạt", điểm cần David quyết thì hỏi trước khi giao (30/11)
 - [Giữ đúng phạm vi đã chốt, không tự thêm quy tắc](rule-keep-approved-scope-no-added-rules.md) — cập nhật tài liệu hay quy trình đã chốt thì chỉ làm đúng phần được giao, tinh gọn, câu bản gốc chưa nói thì hỏi David (30/11)
 - [Lời văn tự đủ nghĩa](rule-standalone-wording.md) — từng câu đứng riêng vẫn hiểu; gọi đủ tên thay cho mã, số luật, số tầng (29/11)
 - [Tài nguyên vào, kết quả ra](rule-suggestions-for-david-to-choose.md) — đã có quy trình nên tự làm một mạch theo mặc định của skill, ghi "đã chọn X vì Y" (11/11, sửa 26/11)
