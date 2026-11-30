@@ -63,11 +63,24 @@ tre_nhan() { # $1 "YYYY-MM-DD HH:MM" giờ hẹn: trễ quá 60 phút thì in nh
   local t=$(date -j -f "%Y-%m-%d %H:%M" "$1" +%s 2>/dev/null || echo "$BAY")
   [ $(( BAY - t )) -gt 3600 ] && echo " (trễ, hẹn ${1:11:5} ${1:8:2}/${1:5:2} — Mac ngủ hoặc mất mạng)"; }
 bot_nghi_giay() { local f=$(ls -t "$LS_BOT"/*.jsonl 2>/dev/null | head -1); [ -n "$f" ] && echo $(( $(date +%s) - $(stat -f %m "$f") )) || echo 99999; }
-canh_bao() { # $1 khoá, $2 số giây giữa hai lần báo, $3 nội dung
+# Ba loại tin máy gửi (David duyệt 01/12/2026; hình mẫu Văn phòng Thư ký Nhà Trắng: điều tiết dòng thông tin, đủ và đúng lúc, không để chủ quá tải):
+#   1. việc của thư ký (nhắc giờ, tổng hợp, hẹn): gửi như thường, report.sh gắn số #N;
+#   2. sự cố máy tự xử lý được: không nhắn, ghi .status/machine-notes, tóm tắt sáng thêm một dòng "Máy:";
+#   3. sự cố cần David tự làm: một tin lời thường, dòng đầu "Cần anh làm 1 việc", không dán màn hình kỹ thuật.
+may_ghi() { # loại 2. $1 khoá (mỗi khoá một dòng mỗi ngày), $2 nội dung lời thường
+  grep -q "^$(date +%F) [0-9:]* · $1 · " "$TT/machine-notes" 2>/dev/null && return 0
+  echo "$(date '+%F %H:%M') · $1 · $2" >> "$TT/machine-notes"; ghi "ghi dòng Máy cho tóm tắt sáng: $1"; }
+bao_david() { # loại 3. $1 khoá, $2 số giây giữa hai lần báo, $3 dòng đầu, $4 nội dung (câu 1: chuyện gì, việc thư ký nào bị ảnh hưởng; câu 2: anh cần làm gì)
   local f="$TT/alert-$1"
-  [ $(( $(date +%s) - $(cat "$f" 2>/dev/null || echo 0) )) -lt "$2" ] && return
-  gui_thang "⚠️ Máy Mac: $3" && date +%s > "$f" && ghi "cảnh báo $1"
-}
+  [ $(( $(date +%s) - $(cat "$f" 2>/dev/null || echo 0) )) -lt "$2" ] && return 0
+  gui_thang "$3
+
+$4" && date +%s > "$f" && ghi "báo David: $1"; }
+can_anh() { bao_david "$1" "$2" "Cần anh làm 1 việc" "$3"; }
+ten_viec() { case "$1" in # tên việc tự chạy bằng lời thường cho tin gửi David
+  message-digest) echo "tổng hợp tin nhắn";; nightly-collect-and-classify) echo "gom và phân loại đêm";;
+  daily-standards-check) echo "kiểm chuẩn mực hằng ngày";; weekly-packaging) echo "đóng gói sản phẩm tuần";;
+  weekly-posting-schedule) echo "lịch đăng bài tuần";; weekly-self-learning) echo "tự học tuần";; *) echo "$1";; esac; }
 tat_bot() { # tắt mọi phiên bot (kể cả phiên thừa) và máy chủ Telegram còn sót
   screen -ls 2>/dev/null | awk -v t=".$TEN" '$1 ~ t"$" {print $1}' | while read -r id; do screen -S "$id" -X quit; done
   sleep 3; pkill -f "^claude --channels" 2>/dev/null; sleep 1; }
@@ -78,7 +91,8 @@ mo_bot() { # $1 lý do
   ghi "mở phiên bot ($1)"
   # Mở lại liên tục (>4 lần trong 30 phút) là có lỗi không tự sửa được.
   local gan=$(awk -v t=$(( $(date +%s) - 1800 )) '$1>t' "$TT/open-count" | wc -l | tr -d ' ')
-  [ "$gan" -gt 4 ] && canh_bao reopen 3600 "đã tự mở lại $gan lần trong 30 phút (lý do cuối: $1). Cần xem lại: screen -r notebook-bot, nhật ký $LOG."
+  [ "$gan" -gt 4 ] && can_anh reopen 3600 "Thư ký đang trục trặc: máy phải tự mở lại $gan lần trong 30 phút, tin anh nhắn có thể trả lời chậm.
+Anh nhờ một phiên Claude trên Mac xem giúp."
   sleep 25; [ -z "$(may_chu)" ] && { ghi "mở phiên chưa có máy chủ, nối lại"; noi_lai; sleep 10; }
   # Không gõ [KHOI-DONG]: mỗi lần gõ tốn một lượt nạp ngữ cảnh, luật đã nằm trong CLAUDE.md (22/11/2026).
 }
@@ -145,13 +159,15 @@ while true; do
   TK=$(tai_khoan_bot)
   if [ -z "$TK" ]; then
     ghi "chưa đăng nhập Claude"; dang_chay && tat_bot
-    if [ "$SAN_SANG" = 1 ]; then mo_dang_nhap; canh_bao login 21600 "Claude trong Terminal bị đăng xuất (app Claude không liên quan), bot đang tắt. Em đã mở Terminal đăng nhập: trên trình duyệt anh chọn tài khoản rồi bấm cho phép, bot tự chạy lại sau 1 phút. Muốn hết hẳn lỗi này: tạo mã dài hạn (claude setup-token, xem automation/notebook-bot/README.md)."; fi
+    if [ "$SAN_SANG" = 1 ]; then mo_dang_nhap; can_anh login 21600 "Thư ký đang tắt vì Claude trên Mac bị đăng xuất.
+Em đã mở Terminal: trên trình duyệt anh chọn tài khoản rồi bấm cho phép, thư ký tự chạy lại sau 1 phút."; fi
     sleep 60; continue
   fi
 
   if co_ma && [ "$SAN_SANG" = 1 ]; then
     if [ -z "$(tai_khoan)" ]; then
-      mo_dang_nhap; canh_bao schedule-login 21600 "Claude trong Terminal bị đăng xuất. Bot vẫn chạy (mã dài hạn), nhưng phiên lịch 7:00 và việc giao cần đăng nhập: em đã mở Terminal, anh bấm cho phép trên trình duyệt."
+      mo_dang_nhap; can_anh schedule-login 21600 "Claude trên Mac bị đăng xuất nên việc tự chạy (tổng hợp tin nhắn 7:00, gom đêm) sẽ không chạy.
+Em đã mở Terminal: trên trình duyệt anh bấm cho phép."
     else rm -f "$TT/login-opened"; fi
   fi
   co_ma || rm -f "$TT/login-opened"
@@ -163,7 +179,7 @@ while true; do
     dang_chay && { tat_bot; ghi "chế độ nhận tin mới: tắt phiên bot cũ"; }
     if [ "$SAN_SANG" = 1 ] && [ $(( BAY - $(cat "$TT/notebook-heartbeat" 2>/dev/null || echo 0) )) -gt 300 ]; then
       ghi "bộ nhận tin không có nhịp, khởi động lại"; launchctl kickstart -k "gui/$(id -u)/com.david.notebook-receiver" 2>>"$LOG"
-      canh_bao receive-messages 10800 "bộ nhận tin Sổ nhớ ngừng hơn 5 phút, máy đã khởi động lại. Tin anh nhắn trong lúc đó Telegram vẫn giữ, sẽ nhận lại."
+      may_ghi receive-messages "bộ nhận tin ngừng hơn 5 phút, máy đã tự khởi động lại"
     fi
   elif [ "$SAN_SANG" = 0 ]; then
     :  # Mac chỉ tỉnh chốc lát hoặc chưa có mạng: giữ nguyên phiên bot, chờ thức hẳn
@@ -190,13 +206,14 @@ while true; do
         [ "$MAT" -gt 180 ] && { tat_bot; mo_bot "mat ket noi Telegram ${MAT}s"; }
       else
         ghi "không có mạng ${MAT}s"
-        [ "$MAT" -gt 1800 ] && canh_bao offline 7200 "Mac mất mạng hơn 30 phút. Có mạng lại bot tự nối, tin nhắn trong lúc mất mạng vẫn được nhận sau."
+        [ "$MAT" -gt 1800 ] && may_ghi offline "Mac mất mạng hơn 30 phút, thư ký tự nối lại khi có mạng"
       fi
     else
       rm -f "$TT/offline-since" "$TT/restated"
       # 4. Hết hạn mức gói Claude: báo David một lần mỗi 3 giờ.
       if echo "$MH" | grep -qiE "usage limit|limit reached|hit your limit|reached your|out of (extra )?usage"; then
-        canh_bao usage-limit 10800 "gói Claude đã hết hạn mức, bot tạm không trả lời được. Anh cứ nhắn bình thường: máy giữ lại các tin này và tự đưa lại cho bot xử lý khi có hạn mức (bot gửi tin 📥 báo đã xử lý bù)."
+        bao_david usage-limit 10800 "Thư ký tạm chưa trả lời được" "Gói Claude đã hết hạn mức.
+Anh cứ nhắn bình thường, khi có hạn mức thư ký xử lý bù và báo lại."
       fi
       # 5. Hộp thoại chặn (chọn mục, xác nhận): bấm Esc.
       if echo "$MH" | grep -qE "Enter to (confirm|select)|to navigate"; then
@@ -235,8 +252,10 @@ while true; do
   # Tóm tắt sáng: chỉ đánh dấu đã gửi khi gửi được (bot chưa sẵn sàng thì thử lại phút sau, tới 12h).
   if [ "$GIO" -ge 7 ] && [ "$GIO" -lt 12 ] && [ "$(cat "$TT/summary" 2>/dev/null)" != "$NGAY" ]; then
     HOM_QUA=$(grep -c "^$(date -v-1d +%F).*mở phiên bot" "$LOG")
-    gui "[TOM-TAT-SANG] Gửi David tóm tắt hôm nay $NGAY. Cuối tin thêm một dòng: bot tự mở lại $HOM_QUA lần hôm qua." \
-      && echo "$NGAY" > "$TT/summary" && ghi "gửi tóm tắt"
+    MAY=$(sed -E 's/^[0-9-]+ ([0-9:]+) · [^·]+ · /\1 /' "$TT/machine-notes" 2>/dev/null | paste -sd ';' - | sed 's/;/; /g')
+    [ "$HOM_QUA" -gt 3 ] && MAY="${MAY:+$MAY; }thư ký tự mở lại $HOM_QUA lần hôm qua"
+    gui "[TOM-TAT-SANG] Gửi David tóm tắt hôm nay $NGAY.${MAY:+ Cuối tin thêm một dòng \"Máy: ...\" kể gọn bằng lời thường các sự cố máy đã tự xử lý (không thuật ngữ kỹ thuật): $MAY}" \
+      && { echo "$NGAY" > "$TT/summary"; [ -f "$TT/machine-notes" ] && mv "$TT/machine-notes" "$TT/machine-notes.previous"; ghi "gửi tóm tắt"; }
   fi
 
   # Nhắc đúng giờ: dòng "- YYYY-MM-DD HH:MM · nội dung" trong task-reminder.md. Gửi thẳng qua Telegram nên bot hỏng vẫn nhắc được.
@@ -318,7 +337,8 @@ ${nd//$'\x1f'/$'\n'}" && echo "$khoa" >> "$TT/repeat-reminded" && ghi "nhắc l�
     if [ -s "$TT/app-account" ]; then
       ghi "app đổi tài khoản, mở đăng nhập Terminal"
       osascript -e 'tell application "Terminal" to activate' -e 'tell application "Terminal" to do script "claude auth logout; claude auth login"' >/dev/null 2>&1
-      gui_thang "🔑 Anh vừa đổi tài khoản trên app Claude. Em đã mở Terminal để đăng nhập lại Claude trong Terminal: trên trình duyệt anh chọn đúng tài khoản mới rồi bấm cho phép. Xong bước này phiên việc mới hiện trên app."
+      can_anh app-account 0 "Anh vừa đổi tài khoản trên app Claude, Claude trên Mac cần đăng nhập lại.
+Em đã mở Terminal: trên trình duyệt anh chọn đúng tài khoản mới rồi bấm cho phép."
     fi
     echo "$TKA" > "$TT/app-account"
   fi
@@ -333,7 +353,8 @@ ${nd//$'\x1f'/$'\n'}" && echo "$khoa" >> "$TT/repeat-reminded" && ghi "nhắc l�
     if [ "$(fm "$LG" chrome)" = "required" ] && ! chrome_noi; then
       [ -f "$CHO_F" ] || { echo "$BAY" > "$CHO_F"; ghi "lịch $ID chờ Chrome nối"; }
       danh_thuc_chrome
-      [ $(( BAY - $(cat "$CHO_F") )) -ge 600 ] && canh_bao "chrome-$ID" 21600 "việc lịch $ID đang chờ Chrome: tiện ích Claude in Chrome chưa nối. Anh mở Chrome, bấm biểu tượng Claude trên thanh tiện ích là máy tự chạy tiếp."
+      [ $(( BAY - $(cat "$CHO_F") )) -ge 600 ] && can_anh "chrome-$ID" 21600 "Việc $(ten_viec "$ID") đang chờ Chrome.
+Anh mở Chrome, bấm biểu tượng Claude trên thanh tiện ích là máy tự chạy tiếp."
       [ $(( $(het_bu "$ID" "$GOC_LUC") - BAY )) -gt 900 ] && continue
       ghi "lịch $ID hết chờ Chrome, chạy luôn"
     fi
@@ -363,9 +384,8 @@ ${nd//$'\x1f'/$'\n'}" && echo "$khoa" >> "$TT/repeat-reminded" && ghi "nhắc l�
         screen -S "$MS" -p 0 -X stuff $'\033[B'; sleep 1; screen -S "$MS" -p 0 -X stuff $'\r'
         ghi "canh sớm lịch $MID: hộp hỏi tin cậy thư mục bộ não, tự chọn Yes"; echo "$BAY|$MID|$(( MLAN + 1 ))" >> "$TT/open-schedule.tmp"
       else
-        gui_thang "⚠️ Phiên lịch $MID đang kẹt ở một câu hỏi trên màn hình (máy không tự trả lời được):
-$(echo "$MH" | head -15 | cut -c1-120)
-Anh mở phiên \"Lịch · $MID\" trong app Claude trả lời giúp." && ghi "canh sớm lịch $MID: kẹt hộp hỏi lạ, báo David" || echo "$MLUC|$MID|$MLAN" >> "$TT/open-schedule.tmp"
+        can_anh "stuck-$MID" 21600 "Việc $(ten_viec "$MID") đang dừng ở một câu hỏi trên máy Mac.
+Anh mở app Claude, vào phiên \"Lịch · $MID\" và trả lời giúp." && ghi "canh sớm lịch $MID: kẹt hộp hỏi lạ, báo David" || echo "$MLUC|$MID|$MLAN" >> "$TT/open-schedule.tmp"
       fi
     done < "$TT/open-schedule"
     mv "$TT/open-schedule.tmp" "$TT/open-schedule"
@@ -377,8 +397,7 @@ Anh mở phiên \"Lịch · $MID\" trong app Claude trả lời giúp." && ghi "
   if [ "$SAN_SANG" = 1 ] && [ -n "$CL_SUM" ] && [ "$CL_SUM" != "$(cat "$TT/run-schedule.md5" 2>/dev/null)" ]; then
     echo "$CL_SUM" > "$TT/run-schedule.md5"
     ( if KQ=$(bash "$GOC/../schedule/test-open-session.sh" 2>&1); then ghi "tự thử run-schedule.sh: đạt"
-      else ghi "tu thu run-schedule.sh: hong"; gui_thang "⚠️ Lệnh mở phiên lịch vừa bị sửa và mở thử thì hỏng (lịch sáng mai sẽ kẹt):
-$(echo "$KQ" | tail -12 | cut -c1-120)"; fi ) &
+      else ghi "tu thu run-schedule.sh: hong"; may_ghi run-schedule-test "lệnh mở việc tự chạy vừa bị sửa và mở thử thì hỏng, cần một phiên Claude sửa"; fi ) &
   fi
 
   # Kiểm kết quả lịch ("kiem: <file>", {ngay} = ngày của lịch): 90 phút sau khi mở phiên mà file chưa có / chưa mới / còn dòng UNREADABLE
@@ -393,18 +412,20 @@ $(echo "$KQ" | tail -12 | cut -c1-120)"; fi ) &
         ghi "kiểm lịch $KID ($KGOC): đạt"
       elif [ "$(fm "$KLG" chrome)" = "required" ] && ! chrome_noi && [ "$(het_bu "$KID" "$KGOC")" -gt "$BAY" ]; then
         danh_thuc_chrome; echo "$LUC|$KID|$KGOC|$LAN" >> "$TT/check-schedule.tmp"  # chờ Chrome nối rồi mới chạy lại
-        canh_bao "chrome-$KID" 21600 "việc lịch $KID chưa đọc được vì Chrome chưa nối. Anh mở Chrome, bấm biểu tượng Claude trên thanh tiện ích là máy tự chạy lại."
+        can_anh "chrome-$KID" 21600 "Việc $(ten_viec "$KID") chưa đọc được tin vì Chrome chưa nối.
+Anh mở Chrome, bấm biểu tượng Claude trên thanh tiện ích là máy tự chạy lại."
       elif het_han_muc "$KID" && [ "$(het_bu "$KID" "$KGOC")" -gt "$BAY" ]; then
         # Hết hạn mức Claude (gặp 25–27/11 hết hạn mức tuần, 29/11 hết hạn mức 5 giờ: hai lần chạy đều chết ngay, mất bản tổng hợp):
         # không tính là một lần chạy hỏng; 60 phút mở lại một phiên mới cho tới khi hạn mức mở lại, trong hạn chạy bù.
         bash "$GOC/../schedule/run-schedule.sh" "$KID" "$KGOC" >/dev/null 2>>"$LOG" && { ghi "kiểm lịch $KID ($KGOC): hết hạn mức Claude, mở lại sau"; echo "$BAY|$KID|0" >> "$TT/open-schedule"; }
         echo "$(( BAY - 1800 ))|$KID|$KGOC|$LAN" >> "$TT/check-schedule.tmp"
-        canh_bao "limit-$KID" 21600 "việc lịch $KID chưa chạy được vì tài khoản Claude hết hạn mức. Máy tự mở lại mỗi giờ tới khi hạn mức mở lại (hạn chạy bù tới $(date -r "$(het_bu "$KID" "$KGOC")" '+%H:%M %d/%m')). Anh đổi sang tài khoản Claude khác thì việc chạy được sớm hơn."
+        may_ghi "limit-$KID" "việc $(ten_viec "$KID") chờ hạn mức Claude, máy tự chạy lại mỗi giờ"
       elif [ "$LAN" -lt 2 ] && [ "$(het_bu "$KID" "$KGOC")" -gt "$BAY" ]; then
         bash "$GOC/../schedule/run-schedule.sh" "$KID" "$KGOC" >/dev/null 2>>"$LOG" && { ghi "kiểm lịch $KID ($KGOC): chưa đạt, chạy lại"; echo "$BAY|$KID|0" >> "$TT/open-schedule"; }
         echo "$BAY|$KID|$KGOC|$(( LAN + 1 ))" >> "$TT/check-schedule.tmp"
       else
-        gui_thang "⚠️ Việc lịch $KID (${KGOC:11:5} ${KGOC:8:2}/${KGOC:5:2}) chạy $LAN lần vẫn chưa ra kết quả đủ. Anh mở phiên \"Lịch · $KID\" trong app Claude xem giúp (có thể Chrome chưa nối, trang đòi đăng nhập, hoặc hết hạn mức Claude)." \
+        can_anh "fail-$KID" 0 "Việc $(ten_viec "$KID") lúc ${KGOC:11:5} ${KGOC:8:2}/${KGOC:5:2} chạy $LAN lần vẫn chưa ra kết quả.
+Anh mở app Claude, vào phiên \"Lịch · $KID\" xem giúp (thường do Chrome chưa nối hoặc trang đòi đăng nhập)." \
           && ghi "kiểm lịch $KID ($KGOC): thất bại, báo David" || echo "$LUC|$KID|$KGOC|$LAN" >> "$TT/check-schedule.tmp"
       fi
     done < "$TT/check-schedule"
@@ -434,7 +455,7 @@ $NOI" >/dev/null 2>&1; then
 Chạy bù: ${BU:-không có việc lịch nào lỡ}.
 Gửi lại: ${GL:-0} tin gửi hỏng.
 Anh nhắn gì trong lúc đó mà chưa thấy em trả lời thì nhắn lại giúp em."
-    if gui_thang "$TIN"; then
+    if may_ghi offline-back "Mac có mạng lại sau $GD_CHU; chạy bù: ${BU:-không có}; gửi lại ${GL:-0} tin"; then
       ghi "báo David có mạng lại (bù: ${BU:-0}; gửi lại: ${GL:-0})"; rm -f "$TT/just-restated" "$TT/reconnected-at" "$TT/catch-up-this-run" "$TT/resend-this-run" "$TT/typed-after-offline"
     fi
   fi

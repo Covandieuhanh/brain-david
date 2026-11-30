@@ -6,7 +6,7 @@ description: "Quy trình dựng đoạn mở đầu thương hiệu (mã B14): d
 
 **Khi nào dùng:** David muốn một đoạn intro thương hiệu đứng riêng (giới thiệu kênh, hồ sơ diễn giả, đăng riêng), hoặc David gửi thêm cảnh mới để thay.
 
-**Không còn chèn vào video** (David xác nhận hai lần 30/11/2026): mỗi video dùng intro riêng 3–6 giây làm từ cảnh của chính video, chữ "TRAINER DAVID CƯỜNG" và câu đắt nguyên văn (khối 06, `../../modules/06-opening/README.md`).
+**Không còn chèn vào video** (David xác nhận hai lần 30/11/2026): mỗi video dùng intro riêng 3–6 giây làm từ cảnh của chính video, chỉ có chữ "TRAINER DAVID CƯỜNG" (khối 06, `../../modules/06-opening/README.md`).
 Bản hiện hành được làm ngày 23/11/2026 (việc #41, bản 7, 12,7 giây): `videos/intro-david-tran/2026-11-23-intro-david-tran/ready-to-post/long-version/intro-david-tran.mp4`,
 bản trên Drive cùng đường dẫn. Mẫu code: `assets/intro-template/`.
 

@@ -39,7 +39,7 @@ bộ nhận diện, phát hành. Dưới đây chỉ là luật RIÊNG của ski
 
 1. **Motion graphic kể chuyện, tự do sáng tạo** (khối 07 mục 1): chỉ giữ chữ ký nhận diện; phần còn lại AI sáng tạo theo video — một hình có
    thể diễn tả 1–2 ý hoặc cả video; khi ý quay lại thì vẽ tiếp lên hình đã có (mạch hình, cảnh tự vẽ `ve`). Không có con số cố định.
-2. **Khung ba đoạn** (khối 06): mở đầu đại diện (khoảnh khắc đắt giá nhất, cùng tông, nguyên văn, chiếu lặp) → intro riêng 3–6 giây (ba đến năm cảnh câm đẹp nhất, `IntroTieuDe` với "TRAINER DAVID CƯỜNG" và câu đắt nguyên văn, `intro: {a, b}` trong `projects.js`) → nội dung chính; video dưới 1 phút chỉ có mở đầu đại diện. `projects.js` ghi
+2. **Khung ba đoạn** (khối 06): mở đầu đại diện (khoảnh khắc đắt giá nhất, cùng tông, nguyên văn, chiếu lặp) → intro riêng 3–6 giây (ba đến năm cảnh câm đẹp nhất, `IntroTieuDe` chỉ có chữ "TRAINER DAVID CƯỜNG", `intro: {a, b}` trong `projects.js`) → nội dung chính; video dưới 1 phút chỉ có mở đầu đại diện. `projects.js` ghi
    `topic: '<CHỦ ĐỀ>'` (tối đa 3 chữ, trích từ lời nói) cho dấu góc + thẻ cuối.
 3. **Bố cục tự chọn theo nội dung** (`../layout-design/selection-guide.md`, rồi khối 07 + `../layout-design/layout.md`): danh mục có sẵn (dùng khi phù hợp, không bắt buộc — khi cần hình riêng thì viết cảnh tự vẽ `ve`) — người + phụ đề, `nhan`,
    `bocuc` (`side-card` thẻ cạnh mặt · `person-box` người vào ô bo góc + nội dung · `chuong` màn chương), `illus` / `diagram` toàn màn hình.
@@ -170,7 +170,7 @@ cảnh đó, rồi chạy `export-final.py`.
 **Phạm vi sáng tạo** gồm cách minh họa, bố cục và nhịp xuất hiện đồ họa theo nội dung, trong giới hạn nhận diện và vùng an toàn. Ghi lựa chọn đáng kể cùng lý do giúp người xem, sau khi bản cuối qua chuẩn bắt buộc.
 
 1. Claude không hỏi giữa chừng, trừ khi có tín hiệu nặng; khung xuất đúng khung gốc trừ khi David yêu cầu đổi; báo cáo có "đã chọn X vì Y".
-2. Chữ trên video (kể cả màn chốt) là nguyên văn lời David; chữ intro riêng là câu đắt nguyên văn kèm tên TRAINER DAVID CƯỜNG.
+2. Chữ trên video (kể cả màn chốt) là nguyên văn lời David; chữ intro riêng chỉ có tên TRAINER DAVID CƯỜNG.
 3. Video dài được để nguyên; video ngắn được làm sạch mà không mất ý.
 4. Có motion graphics phù hợp nội dung (vài kiểu, không rối), bố cục tự cân, không che mặt, không có gì tràn vùng đỏ.
 5. Phụ đề đúng chữ, đủ dấu, không bị đè; âm lượng đạt chuẩn chung.

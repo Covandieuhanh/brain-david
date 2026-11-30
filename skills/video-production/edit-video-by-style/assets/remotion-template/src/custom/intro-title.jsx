@@ -1,5 +1,5 @@
 // INTRO RIÊNG CỦA VIDEO (khối 06, khung ba đoạn, David xác nhận hai lần 30/11/2026): mọi video từ 1 phút có intro 3–6 giây phủ trên ba đến năm cảnh câm đẹp nhất.
-// eyebrow = "TRAINER DAVID CƯỜNG"; big = câu đắt nguyên văn ngắn của video (tối đa năm chữ); title = phần dẫn nguyên văn của cùng câu hoặc bỏ trống. Mẫu gốc: việc #39 (22/11).
+// Chữ chỉ có tên "TRAINER DAVID CƯỜNG" (David xác nhận hai lần 01/12/2026), không thêm câu nào khác: title = "TRAINER", big = "DAVID CƯỜNG", eyebrow bỏ trống. Mẫu gốc: việc #39 (22/11).
 // Nhịp: chớp sáng → dòng nhỏ → từng chữ của title rơi vào → chữ big đập to, quét sáng → nhoè ra nhường nội dung chính.
 // Khung ngang: căn giữa; khung dọc: cỡ chữ tự co theo bề rộng.
 import React from 'react';
@@ -10,11 +10,11 @@ import {VN} from '../podcast-frame';
 
 const kep = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
-export const IntroTieuDe = ({eyebrow, eyebrowAt = 0.15, title, titleAt = 0.45, big, bigAt = 1.25}) => {
+export const IntroTieuDe = ({eyebrow = '', eyebrowAt = 0.15, title = 'TRAINER', titleAt = 0.45, big = 'DAVID CƯỜNG', bigAt = 1.25}) => {
   const f = useCurrentFrame(); const {fps, width: W, height: H, durationInFrames: d} = useVideoConfig();
   const g = (s) => k(s, fps);
   const safeW = W * 0.86;
-  const sT = Math.min(124, Math.floor(safeW / (title.length * 0.5)));
+  const sT = Math.min(124, Math.floor(safeW / (Math.max(title.length, 1) * 0.5)));
   const sB = Math.min(250, Math.floor(safeW / (big.length * 0.52)));
   const out = interpolate(f, [d - 10, d], [0, 1], {...kep, easing: EASE.ra});
   const flash = interpolate(f, [0, 6], [0.5, 0], kep) + interpolate(f, [g(bigAt), g(bigAt) + 3, g(bigAt) + 12], [0, 0.45, 0], kep);
@@ -34,10 +34,10 @@ export const IntroTieuDe = ({eyebrow, eyebrowAt = 0.15, title, titleAt = 0.45, b
       <AbsoluteFill style={{background: '#fff', opacity: flash}} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'column'}}>
         {/* dòng nhỏ + hai vạch cam chạy ra hai bên */}
-        <div style={{display: 'flex', alignItems: 'center', gap: 26, opacity: tien(f, g(eyebrowAt), 8)}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: eyebrow ? 26 : 0, opacity: tien(f, g(eyebrowAt), 8)}}>
           <div style={{width: 160 * vach, height: 5, borderRadius: 3, background: C.accent}} />
           <div style={{fontFamily: BODY, fontWeight: 700, fontSize: 36, color: C.accent, textShadow: '0 4px 20px rgba(0,0,0,0.6)',
-            letterSpacing: 4 + 10 * (1 - vach)}}>{eyebrow}</div>
+            letterSpacing: 4 + 10 * (1 - vach)}}>{eyebrow || null}</div>
           <div style={{width: 160 * vach, height: 5, borderRadius: 3, background: C.accent}} />
         </div>
         {/* tên chương trình: từng chữ rơi vào */}

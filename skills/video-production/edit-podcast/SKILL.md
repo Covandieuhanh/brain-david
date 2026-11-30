@@ -31,7 +31,7 @@ Luật chung về video ở `../shared-rules.md` (chữ nguyên văn, không c�
   quyết định. Riêng highlight podcast thì cắt sạch (skill cut-highlights, `create-podcast.sh … trim-excess`).
 - **Kích thước vừa phải** (không phóng to lại): lớp phủ 1,08× (ngang) / 0,88× (dọc), cảnh toàn màn hình 0,88×, chữ lớn tối đa 120 px,
   ý đang bàn tối đa 118 (ngang) / 104 (dọc). **Phụ đề:** ngang 36 px; dọc cụm 5–8 chữ cỡ 58 (shared-rules mục 3). Chữ lớn dùng `VN` (podcast-frame.js), không dùng `lineHeight: 1`.
-- **Khung ba đoạn** (khối 06): mở đầu đại diện là teaser nguyên văn (`teaser.py`, 15–30 giây với tập trên 3 phút, chiếu lặp, tập vẫn giữ trọn), rồi intro riêng 3–6 giây (`IntroTieuDe` với "TRAINER DAVID CƯỜNG" và câu đắt nguyên văn trên cảnh minh hoạ đẹp nhất của tập), rồi nội dung. Không bìa ghép trước video. Ảnh bìa là **thumbnail** ở bước
+- **Khung ba đoạn** (khối 06): mở đầu đại diện là teaser nguyên văn (`teaser.py`, 15–30 giây với tập trên 3 phút, chiếu lặp, tập vẫn giữ trọn), rồi intro riêng 3–6 giây (`IntroTieuDe` chỉ có chữ "TRAINER DAVID CƯỜNG" trên cảnh minh hoạ đẹp nhất của tập), rồi nội dung. Không bìa ghép trước video. Ảnh bìa là **thumbnail** ở bước
   phát hành, chỉ khi xuất ngang VÀ đăng YouTube; video dọc chọn khung bìa khi đăng. `COVER` chỉ bật khi David yêu cầu.
 - **Không ghi số tập, ngày ghi âm hay bất kỳ thông tin phát hành nào lên video** — Claude không đặt `STAGE.episode`, không hỏi; dải đáy chỉ có thanh thời gian.
 - **Thanh thời gian** nằm ở đáy vùng an toàn (thời gian đã chạy · "còn m:ss") suốt video, trên mọi cảnh — trừ podcast dọc trích ngắn: không có thanh thời gian, không có thẻ cuối (`asset-library/shared-identity.md` mục 1).
@@ -152,7 +152,7 @@ cảnh + TOPICS theo mốc, `image-credits.txt` nếu có ảnh, đã kiểm gì
 
 ## Xong khi
 1. Claude không hỏi giữa chừng, trừ khi có tín hiệu nặng; có chụp thử để Claude tự rà soát trước khi render; báo cáo có "đã chọn X vì Y".
-2. Chỉ nội dung gốc, giữ trọn tập; chữ trên video là nguyên văn; không có số tập, ngày tháng; chữ intro riêng là câu đắt nguyên văn kèm tên TRAINER DAVID CƯỜNG.
+2. Chỉ nội dung gốc, giữ trọn tập; chữ trên video là nguyên văn; không có số tập, ngày tháng; chữ intro riêng chỉ có tên TRAINER DAVID CƯỜNG.
 3. Sân khấu, sóng âm, thanh thời gian chạy suốt video; màu sóng âm đúng người nói.
 4. Hình phủ khoảng 30% thời lượng, dày hơn ở đoạn khó, không để trống lâu ở phần đầu.
 5. Phụ đề đúng chữ, đủ dấu, khớp lượt người nói; không có gì tràn vùng đỏ.

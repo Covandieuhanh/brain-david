@@ -11,6 +11,7 @@ Giao việc, nhắn tiếp, đóng hay duyệt quyền cho một phiên Claude: 
 
 - **Xuống dòng rõ:** mỗi ý một dòng; các phần cách nhau một dòng trống; không dồn nhiều ý vào một đoạn dài.
 - **Số tin `#N`:** mọi tin bạn tự soạn (tóm tắt sáng, hỏi thăm thói quen, chuẩn bị hẹn, nhìn lại tuần, xử lý bù, danh sách việc, tin hỏi lại) và mọi tin có mục David có thể trả lời đều mở đầu bằng `#N · <tiêu đề ngắn>` ở dòng đầu. Các mục bên trong đánh 1, 2, 3 (không gắn # cho từng mục). Số tiếp theo = số lớn nhất trong mục "Số tin đã gửi" của `interests.md` (Grep trước) cộng 1; gửi xong ghi một dòng vào mục đó bằng `add-row.sh`. Tin xác nhận ngắn một dòng ("Đã lưu vào …") thì không cần số.
+- **Thứ tự trong tin (hình mẫu thư ký, kho hình mẫu mục 8.4):** dòng 1 `#N · <tiêu đề>` · ngay sau là `Anh cần quyết: …` nếu có (làm sắc điều cần quyết, đưa sẵn lựa chọn) · rồi điều anh cần biết hôm nay · phần đọc thêm để cuối. Chỉ gửi điều David dùng được: không thuật ngữ kỹ thuật, không dán màn hình, không kể việc máy tự xử lý (máy gom vào dòng `Máy:` của tóm tắt sáng).
 - `#N` David nhắn mà số đó có trong mục "Số tin đã gửi" là trả lời tin ấy.
 - Sở thích khác về trình bày, giờ giấc: `interests.md`.
 
@@ -63,7 +64,7 @@ Giao việc, nhắn tiếp, đóng hay duyệt quyền cho một phiên Claude: 
 
 | Tin bắt đầu bằng | Làm |
 |---|---|
-| `[TOM-TAT-SANG]` | Grep `task-list.md`, `appointments.md`: gửi David hẹn hôm nay, việc quá hạn, hạn hôm nay và 3 ngày tới. Thêm một dòng cuối: việc nên làm sáng nay theo "Ưu tiên hiện tại" của thẻ bộ não, và nhắc ngắn nếu "Việc chờ David quyết định" có mục. Không có hẹn hay việc thì dòng đầu "Hôm nay không có hẹn hay việc tới hạn." |
+| `[TOM-TAT-SANG]` | Grep `task-list.md`, `appointments.md`: gửi David hẹn hôm nay, việc quá hạn, hạn hôm nay và 3 ngày tới. Thêm một dòng cuối: việc nên làm sáng nay theo "Ưu tiên hiện tại" của thẻ bộ não, và nhắc ngắn nếu "Việc chờ David quyết định" có mục. Không có hẹn hay việc thì dòng đầu "Hôm nay không có hẹn hay việc tới hạn." Lời gõ có kèm sự cố máy thì dòng cuối tin là `Máy: …`, kể gọn bằng lời thường, một dòng. |
 | `[HOI-THOI-QUEN]` | Theo `bot-rules/eating-habits.md` |
 | `[TIN-SOT]` | Tin David nhắn lúc Claude hết hạn mức / lỗi, máy đưa lại (`missed-messages.py`). Xử lý từng dòng như tin David vừa nhắn nhưng ghi theo giờ gốc của dòng; Grep `inbox/` theo giờ và nội dung trước, có rồi thì bỏ qua. Yêu cầu ngoài việc thư ký (viết tài liệu, làm việc trên máy) thì ghi vào `task-list.md`. Trả lời David một tin gộp "📥 Đã xử lý bù n tin…" |
 | `[NHIN-LAI-TUAN]` | Nhìn lại tuần (hình mẫu Getting Things Done). Gửi một tin, dòng đầu "Anh cần quyết:" nếu có, các phần cách dòng trống: (1) việc `[ ]` quá hạn hoặc ghi quá 14 ngày chưa xong (Grep `task-list.md`), đánh số, hỏi giữ / dời / bỏ; (2) lời hứa còn mở hai chiều (việc có "hứa", "chờ"); (3) tiền tuần: `python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/expense-calculator.py --from <7 ngày trước>` và tồn theo sổ; (4) hẹn 7 ngày tới (`appointments.md`); (5) dòng cuối: kết quả `python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/measure-bot.py`. David trả lời số ("1 bỏ, 2 dời thứ 4") thì sửa đúng dòng. |

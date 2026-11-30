@@ -26,9 +26,9 @@ Mọi video theo khung ba đoạn:
    - Chọn khoảnh khắc theo bốn câu: câu nói hay hình nào đại diện nhất cho lời hứa của tiêu đề và thumbnail; cùng tông cả video chưa; trọn câu chưa (không cắt giữa câu); người xem chưa xem phần còn lại vẫn hiểu không.
    - Năm giây đầu khớp tiêu đề và thumbnail (hình mẫu Aprilynne Alter, `../../layout-design/reference-sources/aprilynne-alter-youtube-lessons-2026-11-30.md` mục 7).
    - Mở đầu đại diện là **đoạn chiếu lặp**, không phải đoạn cắt: video dài vẫn giữ trọn, không bỏ câu nào.
-2. **Intro riêng của video, 3–6 giây:** ba đến năm cảnh đẹp nhất của chính video, nhạc và nhịp theo tông, chữ là câu đắt nguyên văn của video và tên **TRAINER DAVID CƯỜNG**.
+2. **Intro riêng của video, 3–6 giây:** ba đến năm cảnh đẹp nhất của chính video, nhạc và nhịp theo tông, chữ trên intro chỉ có **TRAINER DAVID CƯỜNG**, không thêm câu nào khác (David xác nhận hai lần 01/12/2026).
    - Cảnh intro là cảnh câm (cột `mute` trong danh sách đoạn), mỗi cảnh khoảng một đến một rưỡi giây, khác nhau thật sự (khác nơi, người, hành động).
-   - Chữ: cảnh tự vẽ `IntroTieuDe` (`custom/intro-title.jsx`), dòng chữ nhỏ `eyebrow` là "TRAINER DAVID CƯỜNG", chữ to `big` là câu đắt nguyên văn ngắn (tối đa năm chữ), `title` là phần dẫn nguyên văn của cùng câu hoặc bỏ trống.
+   - Chữ: cảnh tự vẽ `IntroTieuDe` (`custom/intro-title.jsx`), mặc định `title` là "TRAINER" rơi vào, `big` là "DAVID CƯỜNG" đập to, `eyebrow` bỏ trống; không ghi câu đắt hay chữ nào khác vào intro (câu đắt nằm ở đoạn mở đầu đại diện và phụ đề).
    - Nhạc: ghi `intro: {a, b}` (giây bắt đầu, giây kết thúc của intro trong video đã ghép) vào `projects.js`; lệnh xuất tăng nhạc lên khoảng 10 dB trong cửa sổ này, ngoài cửa sổ nhạc trở về mức dưới giọng.
    - Tên TRAINER DAVID CƯỜNG chỉ dùng trong intro; dấu góc và các nơi khác giữ như cũ.
 3. **Nội dung chính.**

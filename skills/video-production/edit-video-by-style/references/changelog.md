@@ -4,9 +4,14 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 01/12/2026 — Chữ trên intro riêng chỉ có tên TRAINER DAVID CƯỜNG
+- David (xác nhận hai lần): "chữ của intro chỉ cần là Trainer David Cường thôi nhé, viết thêm mấy chữ khác như vừa đi làm không thấy hợp lý chút nào trong intro cả".
+- Câu quy trình mới ở khối 06: intro riêng 3–6 giây gồm ba đến năm cảnh đắt nhất của chính video; chữ trên intro chỉ có "TRAINER DAVID CƯỜNG", không thêm câu nào khác. Câu đắt chỉ nằm ở đoạn mở đầu đại diện và phụ đề.
+- Mã: `IntroTieuDe` mặc định `title` "TRAINER" rơi vào, `big` "DAVID CƯỜNG" đập to, `eyebrow` trống.
+
 ## 30/11/2026 — Khung ba đoạn cho mọi video: mở đầu đại diện, intro riêng, nội dung chính; nhạc nền xoay vòng
 - David (xác nhận hai lần): "dù là video nào thì … mở đầu phải là những gì đắt giá và ấn tượng nhất của cả video đó … và tôi cũng muốn các video đều có intro cho chính video đó"; intro "chữ thì có thể hiện thị TRAINER DAVID CƯỜNG"; lần hai "Xác nhận (Recommended)".
-- Câu quy trình mới ở khối 06: mọi video theo khung ba đoạn (mở đầu đại diện cùng tông, nguyên văn, chiếu lặp, 2–4 / 5–10 / 15–30 giây theo độ dài video → intro riêng 3–6 giây từ ba đến năm cảnh đẹp nhất của chính video, chữ câu đắt nguyên văn và TRAINER DAVID CƯỜNG → nội dung chính); clip dưới 1 phút chỉ có mở đầu đại diện; intro thương hiệu chung DAVID TRẦN không còn chèn vào video.
+- Câu quy trình mới ở khối 06: mọi video theo khung ba đoạn (mở đầu đại diện cùng tông, nguyên văn, chiếu lặp, 2–4 / 5–10 / 15–30 giây theo độ dài video → intro riêng 3–6 giây từ ba đến năm cảnh đẹp nhất của chính video, chữ chỉ có TRAINER DAVID CƯỜNG → nội dung chính); clip dưới 1 phút chỉ có mở đầu đại diện; intro thương hiệu chung DAVID TRẦN không còn chèn vào video.
 - Thay luật cũ "không có thẻ tiêu đề mở đầu trừ khi David yêu cầu" ở edit-video-by-style, edit-podcast, cut-highlights; quy trình dựng đoạn mở đầu thương hiệu (mã B14) chỉ còn dùng cho intro đứng riêng.
 - Mã: `export-final.py` đọc `project.intro = {a, b}` và tăng nhạc khoảng 10 dB trong cửa sổ intro; chọn bài theo tuyến bằng xoay vòng cố định theo hai cấp thư mục cuối của dự án thay cho luôn lấy bài đầu (David: "trước giờ tôi thấy toàn dùng có mỗi một loại nhạc nền").
 - Kho nhạc thêm 14 bài Kevin MacLeod (incompetech.com, CC BY 4.0, David cho phép tải 30/11/2026), ghi nguồn bắt buộc trong mô tả video.
