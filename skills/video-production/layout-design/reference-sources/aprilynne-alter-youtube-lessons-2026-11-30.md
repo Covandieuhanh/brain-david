@@ -25,8 +25,11 @@ description: "Kiến thức YouTube học từ lời giảng của kênh Aprilyn
 | `SXN9SMLWLzw` | khoá học trọn vẹn (phần đóng gói) | khoảng 170 nghìn |
 | `o4yf_v6vBDA` | tâm lý và thần kinh học khi xem YouTube | khoảng 9 nghìn |
 | `oGjHGcmHin4` | phỏng vấn Amjad Hanif (phụ trách sản phẩm cho người sáng tạo của YouTube) về thử nghiệm thumbnail | khoảng 19 nghìn |
+| `KE4zqD0ONDI` | những góp ý thumbnail lặp lại nhiều nhất | khoảng 799 nghìn |
+| `CUft-1LV34Y` | nghiên cứu từ khoá để đứng đầu tìm kiếm | khoảng 23 nghìn |
+| `6YiBI17oICI` | vì sao video ngày càng giống nhau (mặt trái của việc chép video nổi trội) | khoảng 529 nghìn |
 
-Chưa đọc được `6YiBI17oICI`, `KE4zqD0ONDI` (thumbnail tốt hơn) và `CUft-1LV34Y` (đứng đầu tìm kiếm) (video "original") vì YouTube giới hạn truy cập. Phần công cụ có tài trợ (One of 10, Gling, Spotter Studio) bỏ qua, không phải kiến thức.
+Ba video `KE4zqD0ONDI`, `CUft-1LV34Y`, `6YiBI17oICI` lúc đầu bị YouTube giới hạn tải tự động; đã đọc bổ sung qua bản chép lời trên trang video (30/11/2026). Phần công cụ có tài trợ (One of 10, Gling, Spotter Studio) bỏ qua, không phải kiến thức.
 
 Các con số cô trích từ người khác (Paddy Galloway) ghi rõ ở từng dòng; chưa kiểm chứng nguồn gốc.
 
@@ -125,3 +128,15 @@ Các con số cô trích từ người khác (Paddy Galloway) ghi rõ ở từng
 5. Chuyển động (hoạt hình, cắt nhanh) là công cụ giữ chú ý **trong video**; thumbnail dùng tương phản và hình khớp điều người xem đang tìm.
 6. Thử thumbnail ngay sau khi đăng, tiêu đề chờ hai đến ba ngày; video giữ chân tốt mà ít lượt xem thì đóng gói lại (lời khách mời trong `SXN9SMLWLzw`).
 7. Một số liệu khách mời dẫn: độ dài tiêu đề trung bình khoảng 54,5 ký tự (chưa kiểm chứng).
+
+## 13. Thumbnail và tiêu đề: phần đọc bổ sung (`KE4zqD0ONDI`, `CUft-1LV34Y`, `6YiBI17oICI`)
+
+1. **Thumbnail phải tự gây hứng thú, không dựa vào tiêu đề:** giao diện YouTube mới phóng to thumbnail và thu nhỏ tiêu đề, mắt người xem mặc định chỉ lướt thumbnail; tiêu đề chỉ được đọc khi người xem đã chú ý (`KE4zqD0ONDI`).
+2. **Bắt đầu từ câu hỏi và cảm xúc, không từ "nên cho thấy gì":** trước khi chọn hình, viết ra người xem sẽ tự hỏi gì và cảm thấy gì; khi cần lượt nhấp, câu hỏi và cảm xúc thắng sự liên quan (`KE4zqD0ONDI`).
+3. **Bài kiểm năm mươi phần trăm (xem trên TV):** che nửa dưới thumbnail, phần còn lại vẫn phải cho biết video nói về gì và đủ gợi tò mò; chữ đặt ở một phần ba phía trên (`KE4zqD0ONDI`).
+4. **Hình tham khảo trước khi làm:** mười đến mười lăm hình từ năm nguồn: video nổi trội của chính kênh, video nổi trội của kênh khác cùng ngách, kênh cùng định dạng khác chủ đề, thumbnail tự lưu khi lướt, nguồn ngoài YouTube (áp phích phim, bìa album, quảng cáo). Với mỗi hình hỏi: gợi câu hỏi gì, cảm xúc gì, và bằng cách nào (`KE4zqD0ONDI`).
+5. **Ba sửa nhanh:** bỏ chi tiết rối (thứ không giúp thì đang cản); làm nhân vật chính nổi bật so với xung quanh; viết thêm vài phương án chữ cho mỗi thumbnail rồi thử nghiệm (`KE4zqD0ONDI`).
+6. **Tiêu đề cho video muốn được tìm thấy:** gõ chủ đề và dạng câu hỏi "cách…" vào ô tìm kiếm ở tab ẩn danh, ghi các gợi ý tự điền (đó là cụm người xem thật sự gõ); chọn cụm có kênh nhỏ vẫn đứng trang đầu; thêm "cho người mới bắt đầu" hoặc năm để dễ nhắm (`CUft-1LV34Y`).
+7. **Cụm từ khoá đặt ở ba chỗ:** tiêu đề, dòng đầu mô tả (YouTube in đậm trong kết quả tìm kiếm), và được nói ra trong video; tên chương cũng là chỗ đặt từ khoá (`CUft-1LV34Y`).
+8. **Không chép nguyên tiêu đề người khác:** chỉ mượn cấu trúc; lấy cảm hứng từ tiêu đề, thumbnail thì không xem nội dung video đó để khỏi chép ý (`CUft-1LV34Y`).
+9. **Cân bằng giữa chép công thức và giọng riêng:** dùng video nổi trội để đóng gói điều mình thật sự muốn nói, không nhồi nội dung vào khuôn của người khác; cả kênh dùng một công thức thì mất nhận diện. Giữ một video thử nghiệm ý riêng cho mỗi năm đến sáu video theo công thức (`6YiBI17oICI`).

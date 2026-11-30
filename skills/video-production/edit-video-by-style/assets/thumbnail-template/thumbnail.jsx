@@ -2,7 +2,7 @@
 // Kiểu ảnh bìa video ngắn Sang Huỳnh: hình thật sạch, một hộp tối bo góc gồm dòng dẫn nhỏ chữ thường (l1) và dòng chính chữ hẹp đậm
 // in hoa màu nhấn (l2, tối đa năm chữ, nguyên văn lời David); không viền chữ đen dày, không dấu DAVID, không logo.
 // props: {bg, pos: object-position (gốc phóng), zoom: 1.0–1.4, side: 'left'|'right' (phía đặt hộp, mặt ở phía còn lại),
-//         top: px từ mép trên tới hộp (đặt ngang tầm mắt, không đè mặt), l1, l2, size: cỡ dòng chính (0 = tự tính), panel: nguồn quay dọc}
+//         top: px từ mép trên tới hộp (trong một phần ba phía trên, không đè mặt), l1, l2, size: cỡ dòng chính (0 = tự tính), panel: nguồn quay dọc}
 // Ảnh bìa podcast không mặt (hinh, tag) giữ mẫu riêng: PodcastThumb bên dưới.
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remotion';
@@ -45,7 +45,7 @@ const PodcastThumb = ({hinh, l1, l2, tag}) => {
   );
 };
 
-export const Thumb = ({bg, pos = '0% 30%', zoom = 1.2, side = 'left', top = 240, l1 = '', l2 = '', size = 0, panel = false, hinh = '', tag = ''}) => {
+export const Thumb = ({bg, pos = '0% 30%', zoom = 1.2, side = 'left', top = 90, l1 = '', l2 = '', size = 0, panel = false, hinh = '', tag = ''}) => {
   useFonts();
   if (hinh) return <PodcastThumb hinh={hinh} l1={l1} l2={l2} tag={tag} />;
   const L = side === 'left';

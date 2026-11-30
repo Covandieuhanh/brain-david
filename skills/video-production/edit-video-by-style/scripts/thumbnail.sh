@@ -6,7 +6,7 @@
 #   CHỈ hình của CHÍNH dự án này (hoặc ảnh David gửi riêng cho video này).
 #   dòng dẫn: nửa câu nguyên văn, chữ thường, màu chữ chính · DÒNG CHÍNH: tối đa năm chữ nguyên văn, in hoa, màu nhấn; không lặp tiêu đề.
 #   left|right: phía đặt hộp (mặt nằm phía còn lại) · vị trí: gốc phóng của ảnh, mặc định "0% 30%" · phóng: mặc định 1.2
-#   THUMB_TOP=<px> đặt hộp ngang tầm mắt, không đè mặt (mặc định 240) · THUMB_SIZE=<px> cỡ dòng chính (mặc định tự tính)
+#   THUMB_TOP=<px> đặt hộp ngang tầm mắt, không đè mặt (mặc định 90, hộp nằm trong một phần ba phía trên) · THUMB_SIZE=<px> cỡ dòng chính (mặc định tự tính)
 #   ẢNH BÌA PODCAST KHÔNG MẶT (mẫu riêng, giữ nguyên): <nguồn> = - · THUMB_HINH=list|<tên trong ICONS> · THUMB_TAG=PODCAST
 #     THUMB_HINH=list THUMB_TAG=PODCAST zsh thumbnail.sh "$P" - "MÌNH GIỎI" "CÁI GÌ?" 1
 # → <dự án>/publishing/thumbnail-<số>.jpg (1280×720, < 2 MB) + thumbnail-<số>@160.jpg (cỡ xem trên điện thoại — soát đọc được không)
@@ -32,7 +32,7 @@ read BW BH <<< $(ffprobe -v error -select_streams v:0 -show_entries stream=width
 fi
 PANEL=$([ "$BH" -gt "$BW" ] && echo 1 || echo 0)   # nguồn dọc → ảnh thành khung một bên
 PROPS=$(python3 -c 'import json,sys; print(json.dumps(dict(bg=sys.argv[1], l1=sys.argv[2], l2=sys.argv[3], side=sys.argv[4], pos=sys.argv[5], zoom=float(sys.argv[6]), panel=sys.argv[7] == "1", top=int(sys.argv[8]), size=int(sys.argv[9]), hinh=sys.argv[10], tag=sys.argv[11]), ensure_ascii=False))' \
-  "background-$N.jpg" "$L1" "$L2" "$SIDE" "$POS" "$Z" "$PANEL" "${THUMB_TOP:-240}" "${THUMB_SIZE:-0}" "${THUMB_HINH:-}" "${THUMB_TAG:-}")
+  "background-$N.jpg" "$L1" "$L2" "$SIDE" "$POS" "$Z" "$PANEL" "${THUMB_TOP:-90}" "${THUMB_SIZE:-0}" "${THUMB_HINH:-}" "${THUMB_TAG:-}")
 cd "$M" && node thumbnail/export-thumbnail.mjs "$PROPS" "$O/thumbnail-$N.png" >/dev/null
 ffmpeg -v error -y -i "$O/thumbnail-$N.png" -q:v 3 "$O/thumbnail-$N.jpg" && rm "$O/thumbnail-$N.png"
 ffmpeg -v error -y -i "$O/thumbnail-$N.jpg" -vf scale=160:-2 "$O/thumbnail-$N@160.jpg"
