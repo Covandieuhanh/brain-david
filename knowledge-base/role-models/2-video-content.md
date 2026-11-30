@@ -59,6 +59,9 @@ Số đo ngày 30/11/2026 bằng yt-dlp: người theo dõi · lượt xem Short
 
 ## 2.7 Thumbnail, tiêu đề ✅
 10/10 video dài Việt đã học: mặt có cảm xúc + tối đa 8 chữ, 3 tầng (`../../skills/video-production/brand-profiles/shared.json` mục `thumbnail`).
+David chê kiểu thumbnail cũ (30/11/2026); đang học lại, chưa thành quy trình:
+- Hình: ảnh bìa video ngắn của Sang Huỳnh, một hộp tối gồm dòng dẫn nhỏ và dòng chính màu nhấn ([phiếu học](../../skills/video-production/layout-design/reference-sources/sang-huynh-thumbnail-2026-11-30.md)).
+- Kiến thức: lời giảng của kênh Aprilynne Alter về tâm lý nhấp, một nhân vật chính, tối đa năm chữ, tiêu đề ([phiếu học](../../skills/video-production/layout-design/reference-sources/aprilynne-alter-youtube-lessons-2026-11-30.md)).
 
 ## 2.8 Nhạc nền 🟡
 Kho nhạc theo tuyến nội dung, học phong cách nhạc intro vlog kênh Jessie Luong (04/11): `../../skills/video-production/cut-highlights/assets/music/README.md`.
