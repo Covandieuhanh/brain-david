@@ -10,6 +10,7 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
   - Mở đầu đại diện là ý đắt giá nhất có cả vế nỗi đau và vế giải pháp, không mặc định là câu đầu video.
   - Intro: chữ TRAINER • DAVID CƯỜNG một dòng, cao khoảng 5,5 % chiều cao khung, tự đặt vào vùng trống lớn nhất quanh mặt; hiệu ứng dải đen điện ảnh, chớp sáng, vệt sáng ấm, chữ giãn rồi khít lại. Kênh Jessie Luong (xem ba video ngày 01/12/2026) không đặt chữ trên intro, nên cỡ chữ theo yêu cầu của David.
   - Thẻ không hiện khung trước nội dung: thẻ vào cùng dòng đầu tiên, dòng chưa nói chưa chiếm chỗ, thẻ lớn dần theo dòng.
+  - Soát bản cuối lượt này tìm thêm hai lỗi và sửa trong mẫu chung: thẻ chào hai tầng (GreetingCard) đặt bên trái bị dấu góc DAVID che dòng "Thứ nhất", nay thẻ trên cùng nằm dưới dấu góc; câu chốt (StitchLine) rớt một chữ "TÔI" xuống dòng riêng, nay chữ tự cân dòng.
   - Ý đổi trạng thái dùng hình từ thành đặt cạnh ô người (`layout person-box` chứa `diagram from-to`) thay cho sơ đồ hội tụ.
   - Một video dùng nhiều kiểu trong kho; kiểu đã dùng ở mở đầu không lặp lại trong nội dung chính khi có kiểu khác hợp ý.
 - Sửa: `custom/intro-title.jsx` (tự đọc `faces.js`, chọn chỗ tránh mặt); `components/layout.jsx` (SideCard và PlainCard không hiện khung trước dòng đầu); `custom/sang-huynh-sample.jsx` (GreetingCard, DarkColumn chỉ hiện phần đã nói, DarkColumn cao vừa nội dung; PersonCards thêm thuộc tính `stepLabel`); khối phần mở đầu (khối 06) dòng chữ intro.
