@@ -61,7 +61,7 @@ Chủ đề ở dấu góc: `project.topic` (1 video), `show.name` (vlog), tên 
 Mẫu tiêu đề theo bộ nhận diện: nhãn nhỏ in hoa màu nhấn → chữ hẹp đậm in hoa màu chữ chính → dòng nhấn màu nhấn.
 
 Luật kèm theo:
-- **Không dùng logo nền tảng, không dùng nút phát đỏ** ở bất kỳ thẻ nào.
+- **Không dùng logo nền tảng, không dùng nút phát đỏ** ở thẻ cuối, dấu góc và lời kêu gọi; logo chỉ xuất hiện theo luật logo khi nhắc tên (`shared-rules.md` mục 4 "Hình").
 - Mọi lớp phủ góc trên nằm **dưới** `brand.bottom` (`BRAND_BOT`); mọi lớp phủ đáy nằm **trên** phụ đề và thanh thời gian. Không dùng số vị trí của khung dọc cho khung ngang.
 - **Video dọc ngắn** (Reels/TikTok/Shorts — dọc tối đa 90 s, mọi highlight khung dọc, podcast dọc trích ngắn): **không có thanh thời gian, không có thẻ cuối**; màn chốt hiện câu nguyên văn ngay trên khung hình (không thu nhỏ video), video kết thúc ở chữ cuối để tự lặp lại. Lý do: nền tảng đã có thanh riêng, "còn 0:20" và màn "hết rồi" khiến người xem lướt đi, thẻ cuối làm ngắt vòng lặp. Phần dẫn về bản đầy đủ / mời bình luận đặt ở caption và bình luận ghim. Công cụ tự nhận biết (`isShortVertical()` trong `brand-identity.js`, `SHORT_VERTICAL` trong `progress-bar.js`).
 - Chỉ định thủ công: thanh thời gian `project.timelineBar` / thẻ cuối `project.endCard` (mẫu 1 video, podcast) · `export const TIMELINE_BAR` / `END_CARD` (cut-list.js mẫu ghép).

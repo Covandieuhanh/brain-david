@@ -4,6 +4,11 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 01/12/2026 — Hiện logo khi người nói nhắc đúng tên tổ chức hay công cụ
+- David: "nói đến hds chả hạn thì có thể đưa logo của hds lên cho khán giả hiểu, nói đến github thì đưa logo github lên"; xác nhận hai lần: "Đổi, có giới hạn", "Xác nhận".
+- Lý do: các kênh hình mẫu hiện logo công cụ đúng lúc nhắc tên, người xem nhận ra ngay mà không cần đọc chữ; giới hạn để tránh hiểu nhầm là có hợp tác hay được bảo trợ.
+- Câu mới: `shared-rules.md` mục 4 ý "Logo khi nhắc tên"; khối 07 bỏ cấm dùng logo khi thiếu ảnh; `asset-library/shared-identity.md` chỉ cấm logo nền tảng ở thẻ cuối, dấu góc và lời kêu gọi.
+
 ## 01/12/2026 — Mẫu là điểm tựa, thẩm mỹ chỉnh theo mắt người xem
 - David: "thẩm mỹ cho người xem cần cân đối và phù hợp chứ đừng máy móc cố định theo mẫu quá nhé".
 - Lý do: khung thẻ cạnh người bám đúng công thức vùng của khuôn nên lệch tâm so với ô người, chữ phụ mảnh theo cỡ cố định; cần bước tự nhìn và chỉnh sau khi phối.
