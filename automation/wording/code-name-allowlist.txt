@@ -30,3 +30,5 @@ wfile yyyy mm loglevel loudnorm nostdin mov onnx yolo arialbd cpp cpu dejavu dlp
 libgbm libgl libglib libnss libpango libxcomposite libxdamage libxfixes libxkbcommon libxrandr covandieuhanh
 # Thêm cho automation: tên sản phẩm LibreOffice (libre), Python (astimezone), cờ grep và tr (qv dc).
 libre astimezone qv dc
+subviews
+superview

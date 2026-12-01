@@ -138,14 +138,14 @@ func removeDefaultTableBorders(_ a: NSAttributedString) {
   }
 }
 
-// Tự phóng vừa bề ngang khung (tối đa 115%), hai bên chừa nền xám để thấy rõ mép trang; bấm phóng tay thì thôi tự phóng.
+// Tự phóng vừa bề ngang khung (tối đa 400%, nên cửa sổ to hay toàn màn hình thì trang to theo), hai bên chừa dải nền xám mỏng để thấy rõ mép trang; bấm phóng tay thì thôi tự phóng.
 final class PageView: PDFView {
   var autoFit = true
   override func layout() {
     super.layout()
     guard autoFit, let p = document?.page(at: 0) else { return }
     let w = p.bounds(for: .mediaBox).width
-    let s = min(1.15, max(0.2, (bounds.width - 80) / w))
+    let s = min(4.0, max(0.2, (bounds.width - 48) / w))
     if abs(scaleFactor - s) > 0.005 { scaleFactor = s }
   }
 }
@@ -404,11 +404,34 @@ final class PageTextView: NSTextView {
   }
 }
 
+// Khung cuộn tự phóng chữ theo bề ngang: cửa sổ to hay toàn màn hình thì trang chữ to theo, không đứng yên một cột hẹp giữa nền trắng.
+// Chụm hai ngón trên bàn di chuột để phóng tay; phóng tay xong thì thôi tự phóng.
+final class FitScrollView: NSScrollView {
+  var pageWidth: CGFloat = 451
+  var autoFit = true
+  override func setFrameSize(_ s: NSSize) {
+    super.setFrameSize(s)
+    guard autoFit else { return }
+    let fitted = min(3.0, max(1.0, (s.width - 48) / (pageWidth + 96)))
+    if abs(magnification - fitted) > 0.01 { magnification = fitted }
+  }
+  override func magnify(with event: NSEvent) { autoFit = false; super.magnify(with: event) }
+  // Khi phóng, bề ngang trang chữ phải bằng bề ngang vùng nhìn thấy (tính theo đơn vị của trang), để cột chữ nằm giữa.
+  override func tile() {
+    super.tile()
+    guard let documentView else { return }
+    let visibleWidth = contentView.bounds.width
+    if abs(documentView.frame.width - visibleWidth) > 0.5 { documentView.setFrameSize(NSSize(width: visibleWidth, height: documentView.frame.height)) }
+  }
+}
+
 struct TextEditorView: NSViewRepresentable {
   let m: EditModel
   func makeNSView(context: Context) -> NSScrollView {
-    let scrollView = NSTextView.scrollableTextView()
-    let old = scrollView.documentView as! NSTextView
+    let scrollView = FitScrollView()
+    scrollView.hasVerticalScroller = true; scrollView.borderType = .noBorder
+    scrollView.allowsMagnification = true; scrollView.minMagnification = 0.5; scrollView.maxMagnification = 4
+    let old = NSTextView(frame: NSRect(x: 0, y: 0, width: 600, height: 400))
     let textView = PageTextView(frame: old.frame)
     textView.minSize = NSSize(width: 0, height: 0)
     textView.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
@@ -439,6 +462,7 @@ struct TextEditorView: NSViewRepresentable {
       textView.string = m.text
     }
     textView.insertionPointColor = .black
+    scrollView.pageWidth = textView.pageWidth
     textView.delegate = m
     scrollView.documentView = textView
     scrollView.backgroundColor = .white

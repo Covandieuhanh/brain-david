@@ -1,6 +1,7 @@
 import SwiftUI
 import AppKit
 import Quartz
+import WebKit
 import UniformTypeIdentifiers
 
 // Nhóm loại tệp: mỗi đuôi thuộc đúng một nhóm. "Tất cả" gồm mọi nhóm trừ "Khác".
@@ -48,14 +49,17 @@ struct FileItem: Identifiable, Hashable {
   }
   func toggleFullScreen() { mainWindow?.toggleFullScreen(nil) }
   func didEnterFullScreen() {
-    sidebarBeforeFullScreen = sidebarVisibility
+    guard !fullScreen else { return }
+    sidebarBeforeFullScreen = sidebarVisibility == .detailOnly ? .all : sidebarVisibility
     sidebarVisibility = .detailOnly
     fullScreen = true; fullScreenHint = true
     DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { self.fullScreenHint = false }
   }
   func didExitFullScreen() {
+    guard fullScreen else { return }
     fullScreen = false; fullScreenHint = false
-    sidebarVisibility = sidebarBeforeFullScreen
+    // Đợi cửa sổ thu về cỡ cũ rồi mới hiện lại danh sách tệp, nếu không SwiftUI bỏ qua lệnh hiện.
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { self.sidebarVisibility = self.sidebarBeforeFullScreen }
   }
 
   private var printModels: [URL: PrintModel] = [:]
@@ -140,14 +144,64 @@ struct FileItem: Identifiable, Hashable {
   }
 }
 
+// Quick Look hiện Word, Excel, Ghi chú bằng một khung web rộng cố định (khoảng 866 điểm) đặt giữa.
+// Khung này phóng khung web phủ kín bề ngang và phóng chữ theo, nên cửa sổ to hay toàn màn hình thì tài liệu to theo.
+final class FitQuickLookView: QLPreviewView {
+  private var originalWidth: [ObjectIdentifier: CGFloat] = [:]
+  private var pollTimer: Timer?
+
+  private func findWebView(_ view: NSView) -> WKWebView? {
+    if let webView = view as? WKWebView { return webView }
+    for child in view.subviews { if let found = findWebView(child) { return found } }
+    return nil
+  }
+
+  func fitWebContent() {
+    guard let webView = findWebView(self), let container = webView.superview, container.bounds.width > 0 else { return }
+    let key = ObjectIdentifier(webView)
+    if originalWidth[key] == nil {
+      guard webView.frame.width > 100 else { return }
+      originalWidth[key] = webView.frame.width
+    }
+    let baseWidth = originalWidth[key]!
+    let zoom = min(4, (container.bounds.width - 40) / baseWidth)
+    if zoom > 1 {
+      if webView.frame != container.bounds { webView.autoresizingMask = [.width, .height]; webView.frame = container.bounds }
+      if abs(webView.pageZoom - zoom) > 0.01 { webView.pageZoom = zoom }
+    } else if webView.pageZoom != 1 || webView.frame.width != baseWidth {
+      // Khung hẹp hơn trang: trả về cỡ gốc, để Quick Look tự dàn như ban đầu.
+      webView.pageZoom = 1
+      webView.autoresizingMask = []
+      webView.frame = NSRect(x: max(0, (container.bounds.width - baseWidth) / 2), y: 0, width: baseWidth, height: container.bounds.height)
+      container.needsLayout = true
+    }
+  }
+
+  // Khung web của Quick Look hiện ra chậm sau khi chọn tệp: dò lại trong sáu giây đầu.
+  func startFitting() {
+    pollTimer?.invalidate()
+    var count = 0
+    pollTimer = Timer.scheduledTimer(withTimeInterval: 0.3, repeats: true) { [weak self] timer in
+      MainActor.assumeIsolated { self?.fitWebContent() }
+      count += 1; if count > 20 { timer.invalidate() }
+    }
+  }
+
+  override func layout() {
+    super.layout()
+    DispatchQueue.main.async { [weak self] in self?.fitWebContent() }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in self?.fitWebContent() }
+  }
+}
+
 struct QuickLookView: NSViewRepresentable {
   let url: URL?
-  func makeNSView(context: Context) -> QLPreviewView {
-    let v = QLPreviewView(frame: .zero, style: .normal)!
+  func makeNSView(context: Context) -> FitQuickLookView {
+    let v = FitQuickLookView(frame: .zero, style: .normal)!
     v.autostarts = true; return v
   }
-  func updateNSView(_ v: QLPreviewView, context: Context) {
-    if (v.previewItem as? URL) != url { v.previewItem = url as NSURL? }
+  func updateNSView(_ v: FitQuickLookView, context: Context) {
+    if (v.previewItem as? URL) != url { v.previewItem = url as NSURL?; v.startFitting() }
   }
 }
 
