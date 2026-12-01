@@ -8,7 +8,7 @@
 //   BigNumber      số lớn có lớp chữ viền lặp + thanh (echo-number; mẫu 00:59)
 //   Spotlight     làm tối màn hình, viền sáng vẽ quanh vùng, nhãn + đường chỉ (spotlight-magnifier)
 //   TypedPrompt      thẻ câu lệnh gõ từng chữ trên màn hình làm tối (mẫu 02:45)
-//   CardRow     hàng thẻ trên nền tối, thẻ đang nói sáng, nhãn "làm từ" dưới thẻ (mẫu 00:10)
+//   CardRow     hàng thẻ trên nền tối, thẻ đang nói sáng, nhãn "làm từ" dưới thẻ (mẫu 00:10); thẻ không có ảnh thì chữ căn giữa ô
 //   TwoCards      hai thẻ trắng cạnh nhau trên nền kem, lần lượt tiết lộ (mẫu 15:50)
 //   GreetingCard     thẻ chào chữ đậm hai tầng cạnh người (mẫu 18:49)
 //   PersonCards chuỗi bước, một thẻ chứa chính video người nói (mẫu bố cục 3)
@@ -296,7 +296,7 @@ export const CardRow = ({start, eyebrow, eyebrowAt, cards = [], headline}) => {
               boxShadow: isLit && litIndex >= 0 ? `0 0 ${unit * 1.6}px rgba(224,102,75,.45)` : '0 14px 36px rgba(0,0,0,.5)',
               opacity: progress * (isLit ? 1 : 0.45), transform: `translateY(${(1 - progress) * 24}px) scale(${0.95 + 0.05 * progress})`}}>
               <Media source={card.image} start={start} />
-              {card.text && <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: unit,
+              {card.text && <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: card.image ? 'flex-end' : 'center', justifyContent: 'center', padding: unit,
                 background: card.image ? 'linear-gradient(rgba(0,0,0,0) 30%, rgba(0,0,0,.78))' : undefined,
                 textAlign: 'center', fontFamily: HEAD, fontWeight: 800, fontSize: unit * 1.6, color: PALETTE.light, textTransform: 'uppercase', lineHeight: 1.05}}>{card.text}</div>}
             </div>
