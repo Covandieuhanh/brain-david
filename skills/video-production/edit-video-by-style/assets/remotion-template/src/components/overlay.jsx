@@ -379,7 +379,7 @@ export const Card = ({start, ...props}) => {
 };
 
 // ---------- NHÃN SỐ DANH SÁCH (David duyệt 2026-11-04, học BS Tùng / Huỳnh Duy Khương: mỗi ý một nhãn đúng lúc nói) ----------
-// {type: 'listItem', start, end, props: {number: 3, of: 10, text: 'Tránh xa thức ăn nhanh'}} — text NGUYÊN VĂN cụm việc (bỏ bớt chữ),
+// {type: 'listItem', start, end, props: {number: 3, of: 10, text: 'Tránh xa thức ăn nhanh'}} — text là cụm việc viết gọn, trọn ý, đúng lời người nói,
 // 2,5–4 s mỗi ý; vẽ trong dải lớp phủ (Place lo vị trí, không che mặt). `of` tuỳ chọn (hiện "3/10" nhỏ để người xem chờ tới cuối).
 export const ListItem = ({number, of, text}) => {
   const frame = useCurrentFrame();

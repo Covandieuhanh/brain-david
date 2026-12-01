@@ -1,6 +1,6 @@
 // BẢNG GHI CHÚ CHẠY (khối 07, David chốt 11/11/2026): video dày thông tin (cuộc gọi, hướng dẫn, giải thích dài) — một bảng luôn hiện
 // ở phần khung trống, như có người ghi chép hộ người xem: tên phần đang nói + các ý chính cộng dồn theo lời (ý mới sáng cam, ý cũ mờ dần,
-// đầy bảng thì ý cũ nhất trôi ra). Chữ là NGUYÊN VĂN cụm lời (shared-rules mục 1). Nằm trong lớp phụ đề (không thêm lớp render).
+// đầy bảng thì ý cũ nhất trôi ra). Chữ viết gọn nhưng trọn ý, chỉ nói điều người nói đã nói (luật video đúng lời David, shared-rules mục 1). Nằm trong lớp phụ đề (không thêm lớp render).
 // Cảnh motion graphic đang hiện → bảng nhường (mỗi lúc một chỗ chữ). Dữ liệu scenes.js:
 //   export const NOTES = [{section: 'Tự ra quyết định', at: 0, points: [{text: 'một tuần đào tạo từ A đến Z', at: 12.4}, …]}, …];
 //   export const NOTES_BOX = {x: .6, y: .11, width: .35, height: .55};   // tuỳ chọn (0–1); có khung chủ thể (frames.js) thì tự đặt cạnh khung

@@ -122,7 +122,7 @@
   },
   {
    "id": "music-style",
-   "name": "Phong cách và tuyến nội dung → nhạc nền (project.tuyen)",
+   "name": "Phong cách và tuyến nội dung → nhạc nền (project.route)",
    "read": [
     "{REPO}/skills/video-production/modules/10-brand-identity/README.md",
     "{REPO}/skills/video-production/modules/09-audio/README.md"
@@ -131,7 +131,7 @@
     "motion/src/projects.js"
    ],
    "checks": [
-    "grep -q 'tuyen' {PROJECT}/motion/src/projects.js"
+    "grep -q 'route' {PROJECT}/motion/src/projects.js"
    ]
   },
   {

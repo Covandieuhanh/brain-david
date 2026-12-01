@@ -39,7 +39,7 @@
 //             đó người xem biết trả lời cho câu gì. Tên + vai trò người trả lời: dùng cảnh 'lower' có sẵn. props: quote, at?, label?
 //  'side-card' thêm props number? — số thứ tự to làm mốc cạnh thẻ ("1 khuôn mặt", "4 đôi mắt"), khi lời đếm ≥ 3 mục.
 //  SOURCE = {photo: 'ten.jpg'} (public/images) · {video: 'original', from?: giây} (video gốc) · {video: 'ten.mp4', from?} (public) · {text: '…'}
-// Chữ trong thẻ / chương là NGUYÊN VĂN lời người nói (luật chữ trên màn hình).
+// Chữ trong thẻ / chương được viết gọn nhưng trọn ý, chỉ nói điều người nói đã nói ở đúng đoạn đó; chữ viết gọn khai câu nguyên văn ở sourceSpeech (luật video đúng lời David).
 import React from 'react';
 import {AbsoluteFill, Easing, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {BODY, COLORS, HEAD, SAFE, BRAND_BOT, ease, popSpring, relativeFrame} from '../theme';
