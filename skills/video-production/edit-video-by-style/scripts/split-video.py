@@ -89,7 +89,7 @@ for name, video in PLAN['videos'].items():
     open(os.path.join(source_dir, 'projects.js'), 'w', encoding='utf-8').write(
         f"// Thông số video gốc (tách từ {SOURCE_PROJECT} — split-video.py); topic/route/youtubeEndSeconds lấy từ checks/split-video.json\n"
         f"export default {{fpsNumerator: 60000, fpsDenominator: 1001, width: 1920, height: 1080, duration: {duration}, source: 'source-video.mp4'{extra}}};\n")
-    # fps/khung lấy đúng từ dự án gốc
+    # fps và kích thước khung hình lấy đúng từ dự án gốc
     source_projects = open(os.path.join(SOURCE_PROJECT, 'motion/src/projects.js'), encoding='utf-8').read()
     for key in ('fpsNumerator', 'fpsDenominator', 'width', 'height'):
         match = re.search(rf'{key}: (\d+)', source_projects)

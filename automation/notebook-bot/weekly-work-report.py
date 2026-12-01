@@ -160,7 +160,7 @@ def main():
     bot, scheduled, short, work = 0, 0, 0, []
     for session in sessions.values():
         prompt = session["prompt"].lstrip()
-        if "notebook-bot" in session["cwd"] or "so-tay" in session["cwd"] or re.match(r"\[[A-Z-]+\]", prompt):
+        if "notebook-bot" in session["cwd"] or "so-tay" in session["cwd"] or re.match(r"\[[A-Z-]+\]", prompt):  # keep-old-name: thư mục khoá bot Sổ nhớ cũ
             bot += 1
         elif prompt.startswith(("(Chạy bù", "This is an automated run", "Làm việc trong thư mục")) or any(session["prompt"].strip().startswith(prefix) for prefix in prefixes):
             scheduled += 1
