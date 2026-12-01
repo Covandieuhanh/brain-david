@@ -28,7 +28,7 @@ const lastOf = (scene) => {
 
 export const holdEnds = (list, limit, sharedProfile) => {
   const illustrationSettings = (sharedProfile && sharedProfile.illustration_scene) || {};
-  const hold = illustrationSettings.hold_after_seconds ?? 1.2, perWord = illustrationSettings.hold_per_word_seconds ?? 0.3, enter = illustrationSettings.enter_seconds ?? 0.5, exit = illustrationSettings.exit_seconds ?? 0.3, maxLength = illustrationSettings.max_length_seconds ?? Infinity;   // không trần cứng (2026-11-07)
+  const hold = illustrationSettings.hold_after_seconds ?? 1.5, perWord = illustrationSettings.hold_per_word_seconds ?? 0.3, enter = illustrationSettings.enter_seconds ?? 0.5, exit = illustrationSettings.exit_seconds ?? 0.3, maxLength = illustrationSettings.max_length_seconds ?? Infinity;   // không trần cứng (2026-11-07)
   const starts = list.filter((scene) => HOLD.has(scene.type)).map((scene) => scene.start).sort((left, right) => left - right);
   return list.map((scene) => {
     if (!HOLD.has(scene.type) || scene.keepEnd) return scene;

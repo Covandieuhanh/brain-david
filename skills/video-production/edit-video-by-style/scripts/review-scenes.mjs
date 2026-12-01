@@ -69,8 +69,9 @@ for (const raw of list) {
       speechWords ??= readWordTimestamps(fs.readFileSync(subtitlePath, 'utf8'));
       const {frame, at} = alignTimestamp(speechWords, timestampRequest, fps);
       const actualValue = timestampRequest.field.split('.').reduce((value, key) => value?.[key], raw);
-      if (!Number.isFinite(actualValue) || Math.round(actualValue * fps) !== frame)
-        throw new Error(`${timestampRequest.field} phải ở khung ${frame} (${at.toFixed(4)} s) theo “${timestampRequest.phrase}”`);
+      // chữ hiện từ 1 giây trước lời tới chậm nhất 0,2 giây sau lời (David xác nhận hai lần 01/12/2026: người xem dễ hiểu là mục tiêu cao nhất)
+      if (!Number.isFinite(actualValue) || actualValue < at - 1.0 - 0.5 / fps || actualValue > at + 0.2 + 0.5 / fps)
+        throw new Error(`${timestampRequest.field} phải trong khoảng ${(at - 1).toFixed(2)}–${(at + 0.2).toFixed(2)} s (1 giây trước tới 0,2 giây sau lời “${timestampRequest.phrase}”, lời ở khung ${frame})`);
       if (at < raw.start || at >= raw.end) throw new Error('Mốc lời nằm ngoài cảnh');
     } catch (error) {
       addFinding('P0', raw.start, raw.id, error.message, 'đối chiếu tiếng của video đã làm sạch và chạy timestamps-from-speech.mjs');

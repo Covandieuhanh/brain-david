@@ -394,7 +394,8 @@ export const PersonCards = ({start, eyebrow, steps = [], stepLabel = 'BƯỚC'})
           <div style={{padding: `${unit * 0.9}px ${unit}px ${unit * 0.5}px`}}>
             <div style={{fontFamily: BODY, fontWeight: 800, fontSize: unit * 0.75, color: PALETTE.accent, letterSpacing: 1.5}}>{stepLabel} {step.number ?? i + 1}</div>
             <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: unit * 1.9, color: PALETTE.text, textTransform: 'uppercase', lineHeight: 1.05}}>{step.name}</div>
-            {step.subtext && <div style={{fontFamily: BODY, fontSize: unit * 0.8, color: PALETTE.muted, marginTop: unit * 0.2}}>{step.subtext}</div>}</div>
+            {/* dòng phụ có mốc riêng subtextAt: hiện đúng lúc người nói tới ý đó, không hiện sớm cùng tên thẻ */}
+            {step.subtext && <div style={{fontFamily: BODY, fontSize: unit * 0.8, color: PALETTE.muted, marginTop: unit * 0.2, opacity: step.subtextAt == null ? 1 : easeRange(framesSince(frame, step.subtextAt, start), 0, 12)}}>{step.subtext}</div>}</div>
           {hasMedia && <div style={{flex: 1, margin: unit * 0.6, marginTop: 0, borderRadius: unit * 0.45, overflow: 'hidden', background: PALETTE.lineLight}}>
             {step.video ? <OriginalVideo start={start} style={{objectPosition: step.position || '50% 50%'}} /> : <Media source={step.image} start={start} />}</div>}
         </div>); })}

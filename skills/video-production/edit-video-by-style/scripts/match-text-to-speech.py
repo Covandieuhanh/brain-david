@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Khớp chữ trên hình với lời nói: mỗi chữ hiện ĐÚNG LÚC người nói nói ra nó (nguyên lý "Đúng lúc", selection-guide.md bước 4b).
+"""Khớp chữ trên hình với lời nói: chữ hiện ngay khi người nói bắt đầu nói ý đó, được sớm hơn lời tới 1 giây, không bao giờ hiện sau khi
+đã nói được một lúc (David xác nhận hai lần 01/12/2026: "motion phải xuất hiện ngay hoặc thậm chí trước khi nói 1 giây để người xem dễ hiểu").
 
   python3 -I match-text-to-speech.py <scenes.js> <word-timestamps.srt> [--fix]
 
 - Đọc SCENES trong scenes.js; mọi mục có chữ (text, label, name, value, headline) kèm `at`, và cặp `<khoá>` + `<khoá>At` (ví dụ label + labelAt).
 - Tìm cụm chữ đầu của mục (tối đa 3 từ, bỏ dấu *) trong bản mốc từng từ quanh cảnh, lấy lần nói gần `at` nhất.
-- In mục lệch (hiện sớm hơn lời quá 0,25 giây hoặc trễ quá 0,6 giây) và mục không tìm thấy trong lời (chữ không nguyên văn theo
+- In mục lệch (hiện sớm hơn lời quá 1 giây hoặc trễ hơn lời quá 0,2 giây) và mục không tìm thấy trong lời (chữ không nguyên văn theo
   luật video đúng lời David: chữ viết gọn phải khai câu nguồn sourceSpeech; hoặc lời chép sai).
-- --fix: dời `at` về lúc nói trừ 0,05 giây (khoá cùng mục trùng giá trị `at` cũ như litFrom dời theo), ghi lại scenes.js. Mục đã khai
+- --fix: dời `at` về trước lúc nói 0,4 giây để chữ hiện xong đúng lúc người xem nghe (khoá cùng mục trùng giá trị `at` cũ như litFrom dời theo), ghi lại scenes.js. Mục đã khai
   `"matchesSpeech": false` thì giữ nguyên (mốc theo cử chỉ hoặc hình, không theo lời).
+  Chữ phụ có mốc riêng (`subtext` với `subtextAt`) khai câu nguồn riêng bằng `subtextSourceSpeech`; mục nhắc lại phần đã nói
+  trước đó làm bối cảnh (không phải lời đang nói) khai `"matchesSpeech": false`.
 Luật video đúng lời David (AGENTS.md, David xác nhận hai lần ngày 01/12/2026): chữ đồ hoạ được viết gọn nhưng phải trọn ý và chỉ nói
 điều David nói ở đúng đoạn đó, không ghép các chữ rời rạc. Vì vậy mỗi mục chữ được kiểm thêm:
 - Mục chữ không khai `sourceSpeech`: cả cụm chữ (không chỉ ba từ đầu) phải là một đoạn liền mạch trong lời nói, khớp ít nhất 80% số từ
@@ -22,7 +25,7 @@ import json, math, re, subprocess, sys, unicodedata
 from difflib import SequenceMatcher
 
 TEXT_KEYS = ('text', 'name', 'headline', 'value', 'label')   # value đứng trước label: mốc thời gian, cột hiện lúc nói con số
-EARLY_LIMIT, LATE_LIMIT, LEAD_TIME = 0.25, 0.6, 0.05
+EARLY_LIMIT, LATE_LIMIT, LEAD_TIME = 1.0, 0.2, 0.4   # sớm tối đa 1 giây, trễ tối đa 0,2 giây, sửa về trước lời 0,4 giây
 
 def normalize(text):
     return re.sub(r'[^\w]', '', unicodedata.normalize('NFC', text.lower()))
@@ -128,7 +131,9 @@ def main():
         items = []
         collect_items(scene.get('props', {}), items)
         for node, text_key, timestamp_key in items:
-            source_speech = node.get('sourceSpeech') if isinstance(node.get('sourceSpeech'), str) else None
+            # chữ phụ có mốc riêng (ví dụ subtext với subtextAt) khai câu nguồn riêng bằng subtextSourceSpeech
+            own_source = node.get(text_key + 'SourceSpeech') if timestamp_key != 'at' else None
+            source_speech = own_source if isinstance(own_source, str) else (node.get('sourceSpeech') if isinstance(node.get('sourceSpeech'), str) else None)
             checked_text = source_speech or node[text_key]
             full_phrase = [normalize(token) for token in checked_text.replace('*', '').split() if normalize(token)]
             phrase = full_phrase[:3]

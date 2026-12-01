@@ -28,7 +28,7 @@ import {DRAWINGS} from './custom/entry';
 import {BackgroundContext} from './library/scene-background';   // cảnh tự vẽ riêng của video (type 'drawing', khối 07 — 2026-11-09)
 import {Diagram} from './library/diagram';   // sơ đồ nói thay lời + ảnh khung bo góc (khối 07, 2026-11-05)   // cảnh minh hoạ toàn màn hình — 2 trạng thái (khối 07)
 import PROFILE from './profile.json';
-import {holdEnds} from './library/hold-scene';   // giữ cảnh ≥ 1,2 s sau chữ cuối (khối 07)
+import {holdEnds} from './library/hold-scene';   // giữ cảnh ít nhất 1,5 s sau chữ cuối (khối 07)
 const callToActionScene = SCENES.find((scene) => scene.type === 'callToAction');
 const HELD = Object.fromEntries(holdEnds(SCENES, callToActionScene ? callToActionScene.start : project.duration, PROFILE).map((scene) => [scene.id, scene]));
 import {TWO, TWO_KEEP} from './layout';
