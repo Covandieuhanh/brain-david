@@ -27,7 +27,7 @@ Mọi tài nguyên đều **phân đủ theo cả ba hướng** (mục 0b "Phân
 
 ## 0b. Phân hướng từng đoạn, ghép bản theo hướng
 1. **Chia đoạn theo ý**: đọc cả bản lời, mỗi đoạn một ý: mốc vào–ra · ý một dòng · hướng (1 / 2 / 3) · hoặc **Bỏ** kèm lý do (không liên quan, chào hỏi, chuyện riêng, lằn ranh mục 3 "Lằn ranh = CẢNH BÁO, David quyết", ý chưa trọn). Một đoạn chạm hai hướng: gán hướng chính, ghi "dùng lại ở hướng X" (ví dụ: phép thử nỗi đau thuộc hướng 2, hướng 3 dùng lại làm câu mở tư vấn).
-2. **Mỗi hướng một bản** khi gom được bối cảnh và ít nhất một ý trọn (chấm 5 tiêu chí theo hướng, mục 2 "Chấm 5 tiêu chí"). Không đủ thì không ép ra bản, chỉ ghi nhật ký. Dạng mặc định, độ dài vẫn theo nội dung:
+2. **Mỗi hướng một bản** khi gom được bối cảnh và ít nhất một ý trọn (chấm 5 tiêu chí theo hướng, mục 2 "Chấm 5 tiêu chí"). Không đủ thì không ép ra bản, chỉ ghi nhật ký. Dạng mặc định, độ dài vẫn theo nội dung; clip ngắn và highlight trong bảng chỉ dựng khi David yêu cầu highlight, "làm video" thì chỉ ra bản dài (David xác nhận hai lần ngày 01/12/2026):
    | Hướng | Bản | Nơi đăng |
    |---|---|---|
    | 1 Tài chính | bản YouTube + clip ngắn | David Trần Official |

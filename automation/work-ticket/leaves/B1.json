@@ -18,7 +18,7 @@
    "evidence": [
     "../source/*"
    ],
-   "note": "nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · mục tiêu"
+   "note": "nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · mục tiêu · sản phẩm David chọn: \"làm video\" là bản dài, \"làm highlight\" là clip ngắn, gửi tài nguyên không kèm yêu cầu thì hỏi David một câu: bản dài, highlight hay cả hai"
   },
   {
    "id": "assign-roles",
@@ -57,7 +57,7 @@
   },
   {
    "id": "clip",
-   "name": "Clip ngắn (quy trình cắt đoạn nổi bật, mã B8), phiếu từng clip đạt, hoặc lý do không có clip",
+   "name": "Clip ngắn chỉ khi David yêu cầu highlight (quy trình cắt đoạn nổi bật, mã B8), phiếu từng clip đạt; David chỉ nói \"làm video\" thì ghi lý do không có clip",
    "note": "đường dẫn thư mục 3-highlights, hoặc \"none: <lý do>\"",
    "checks": [
     "python3 -I {REPO}/automation/work-ticket/check-children.py \"{NOTE}\""
