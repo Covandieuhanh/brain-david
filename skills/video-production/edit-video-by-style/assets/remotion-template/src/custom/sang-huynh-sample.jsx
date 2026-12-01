@@ -356,7 +356,7 @@ export const GreetingCard = ({start, eyebrow, chips = [], top, middle, bottom, o
     padding: unit * 0.9, boxSizing: 'border-box'};
   return (
     <AbsoluteFill style={{opacity: exit}}>
-      {(eyebrow || chips.length > 0) && <div style={{...cardBox, top: 0.07 * frameHeight, opacity: eyebrowProgress, transform: `translateY(${(1 - eyebrowProgress) * 16}px)`}}>
+      {(eyebrow || chips.length > 0) && <div style={{...cardBox, top: topOffset(frameHeight), opacity: eyebrowProgress, transform: `translateY(${(1 - eyebrowProgress) * 16}px)`}}>
         {eyebrow && <div style={{fontFamily: BODY, fontWeight: 800, fontSize: unit * 0.7, color: PALETTE.accent, letterSpacing: 1.5, textTransform: 'uppercase'}}>{eyebrow}</div>}
         {chipRowProgress > 0 && <div style={{display: 'flex', gap: unit * 0.5, marginTop: unit * 0.6 * chipRowProgress, maxHeight: chipRowProgress * unit * 2.2, overflow: chipRowProgress < 1 ? 'hidden' : undefined}}>{chips.map((chip, i) => { const progress = easeRange(framesSince(frame, chip.at, start), 0, 10, EASE_BACK); return (
           <div key={i} style={{background: PALETTE.accent, color: PALETTE.white, fontFamily: BODY, fontWeight: 700, fontSize: unit * 0.85, borderRadius: 99,
