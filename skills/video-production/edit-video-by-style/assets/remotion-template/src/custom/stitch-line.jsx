@@ -55,7 +55,7 @@ export const StitchLine = ({sceneId, start, override = DEFAULT_BOX, quote, nameT
   const padding = height * 0.16, radius = height * 0.14;
 
   // ── thẻ tên + vai trò (tên + vai trò ngay lần đầu người nói tự giới thiệu, ngắn, một lần):
-  //    {nameTag: {label?, name: {text, at}, role: {text, at}}} — chữ nguyên văn lúc người nói tự nói tên / việc đang làm
+  //    {nameTag: {label?, name: {text, at}, role: {text, at}}} — chữ đúng lời lúc người nói tự nói tên / việc đang làm
   if (nameTag) {
     const nameAt = relativeFrame(nameTag.name.at, start), roleAt = nameTag.role ? relativeFrame(nameTag.role.at, start) : Infinity;
     const narrow = width < height * 3.2;                                    // ô hẹp (khung dọc): vai trò xuống dưới tên, không đặt bên phải

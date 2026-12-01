@@ -58,7 +58,7 @@ Từ bản đồ bước 2, liệt kê các **khoảnh khắc ứng viên** (m�
 6. **Câu mở đầu** chấm theo: bất ngờ / kết quả lớn ("họ sống thọ… không bị bệnh tật nhiều") = **tiền cược** (sinh mạng, tiền, "còn 5 phút để sống") = **kết quả trước, quá khứ sau** ("3 năm sau khi bị chê… gọi vốn 5 triệu USD") = **câu đố cho người xem** ("bạn đoán được…?") > câu khiêu khích / con số danh sách ("3 bài học…") > câu hỏi day dứt ("tại sao… không phải thuốc thang") > nỗi đau cụ thể > lời than chung. Câu mở có thể là một vế ngắn 2–4 s đặt trước câu chạm.
 7. **Chừa cho bản đầy đủ** (luật 10): ghi trong cut-plan.md chuyện hoặc ý mở rộng nào được giữ lại cho bản đầy đủ; không chừa phần kết của ý trong clip.
 
-8. **Thẻ tiêu đề mở đầu** (luật 7): chọn **cụm nguyên văn then chốt nhất** của từng clip, ghi kèm mốc câu gốc.
+8. **Thẻ tiêu đề mở đầu** (luật 7): chọn **ý then chốt nhất** của từng clip, viết gọn và trọn ý, chỉ nói điều người nói đã nói trong clip, ghi kèm mốc câu gốc.
 
 Các clip không dùng chung câu chính; một câu kêu gọi mạnh có thể dùng lại ở 2 clip khi mỗi clip có chạm + ý khác nhau.
 Ghi ngắn trong cut-plan.md vì sao chọn các khoảnh khắc này và bỏ các ứng viên khác.

@@ -14,7 +14,7 @@ Khi sửa một cách làm, người sửa chỉ sửa đúng một khối (READ
 | [03-captions](03-captions/README.md) | Phụ đề: dài = hộp tối đầy câu; ngắn = cụm 5–8 chữ cỡ bằng chữ thẻ, mỗi lúc một chỗ chữ | cả 4 |
 | [04-framing](04-framing/README.md) | Khung hình: đổi khung (ngang↔dọc), nâng khung khi người nằm thấp | làm video, ghép vlog, highlight người nói (podcast: khung xuất riêng) |
 | [05-avoid-covering-subject](05-avoid-covering-subject/README.md) | Tránh che người: lớp phủ không chạm mặt + đầu + vai + ngực; không có chỗ → vẽ vào chỗ trống thật (code hiện vẫn tự chuyển toàn màn hình — khối tránh che người (khối 05) mục Luật), dài theo nội dung | làm video, ghép vlog, highlight người nói |
-| [06-opening](06-opening/README.md) | Mở đầu 0–3 s: câu chạm, thẻ tiêu đề nguyên văn (highlight), đoạn ghép mở vlog, teaser podcast dài | cả 4 |
+| [06-opening](06-opening/README.md) | Mở đầu 0–3 s: câu chạm, thẻ tiêu đề gọn, trọn ý, đúng lời (highlight), đoạn ghép mở vlog, teaser podcast dài | cả 4 |
 | [07-illustration-scenes](07-illustration-scenes/README.md) | Bố cục tự cân, motion graphic kể chuyện, điểm nhấn trên người, minh hoạ, sơ đồ, chuyển động; ảnh thật Việt Nam | cả 4 |
 | [08-ending](08-ending/README.md) | Kết: màn chốt (callToAction) · thẻ cuối (nhận diện / dẫn bản đầy đủ) · màn kết YouTube 15–20 s · lịch phát | cả 4 |
 | [09-audio](09-audio/README.md) | Âm thanh: nhạc kênh cố định, tiếng ký hiệu, ting, vút; cân giọng −20 LUFS, bản cuối −14 LUFS | cả 4 |

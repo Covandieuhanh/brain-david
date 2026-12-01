@@ -113,17 +113,17 @@ Kế hoạch ghép ghi rõ: tổng thời lượng nguồn và tổng thời lư
 Chuẩn tham khảo: kênh Jessie Luong (youtube.com/@jessieluongchannel), học từ 13 vlog, ưu tiên các video **gần đây nhất** (2023–2026: không có thẻ nhận diện kênh, đoạn ghép ngắn, nhanh). Chỉ học cấu trúc và nhịp — không chép hình, nhạc, thẻ của kênh.
 1. **Mở đầu = đoạn GHÉP** (các dòng đầu của danh sách đoạn): cảnh ấn tượng nhất **cả chuyến**, mỗi cảnh câm 2 phách nhạc.
    **Độ dài KHÔNG cố định — do chất liệu và cảm xúc quyết định** (intro Haruku 16,7 s toàn cảnh selfie giống nhau là ví dụ sai): chỉ nhận cảnh THẬT SỰ khác (khác nơi / người / hành động); cảnh gần giống cảnh đã có thì bỏ dù intro rất ngắn. Câu nói là xương sống: 1 câu then chốt, câu thứ 2 chỉ khi nó tăng cảm xúc. Thước đo: bỏ cảnh nào mà intro không yếu đi thì bỏ. Gợi ý: chất liệu chủ yếu tự quay mặt nói thì 1 câu + tiêu đề trên 1–2 cảnh ≈ 5–8 s; vlog nhiều nơi, nhiều người ≈ 10–20 s.
-   Thẻ tiêu đề nằm ngay trên đoạn ghép, ở dải cảnh câm (không chồng phụ đề) — chỉ ghi tên chương trình / tên nơi hoặc lời nguyên văn, không câu Claude tự viết. 1–2 cảnh `voice` giữ tiếng thật + phụ đề nguyên văn: câu then chốt làm cảnh đầu (≈ 3 s), câu cảm xúc làm cảnh cuối. Nhạc riêng cho intro: `intro.music` = `intro-lively` (chuyến vui) | `intro-calm` (hành hương, từ thiện, ý nghĩa); cảnh câm tự dài 2 phách, cắt đúng nhịp. Claude **tự chọn kiểu theo nội dung**:
+   Thẻ tiêu đề nằm ngay trên đoạn ghép, ở dải cảnh câm (không chồng phụ đề) — chỉ ghi tên chương trình / tên nơi hoặc câu gọn, trọn ý, chỉ nói điều người quay đã nói, không thêm ý. 1–2 cảnh `voice` giữ tiếng thật + phụ đề nguyên văn: câu then chốt làm cảnh đầu (≈ 3 s), câu cảm xúc làm cảnh cuối. Nhạc riêng cho intro: `intro.music` = `intro-lively` (chuyến vui) | `intro-calm` (hành hương, từ thiện, ý nghĩa); cảnh câm tự dài 2 phách, cắt đúng nhịp. Claude **tự chọn kiểu theo nội dung**:
    - kiểu 1 (mặc định, đa số): đoạn ghép TRƯỚC, rồi tới lời chào;
    - kiểu 2: lời chào có câu chốt rõ ("Let's go", "vlog xin được bắt đầu") thì chào TRƯỚC, đoạn ghép chen ngay sau câu chốt.
    **Đa dạng là bắt buộc:** cảnh nơi chốn / toàn cảnh, người trong đoàn, hành động cao trào, biểu tượng của nơi đến (tượng, rồng, bảng tên điện), cảm xúc — KHÔNG quá 2 cảnh mặt người quay cận (vlog tự quay toàn selfie dễ ra 9 cảnh giống nhau). Chọn từ `checks/segments/` hoặc tờ 1 khung/giây của clip; mỗi cảnh vẫn xuất hiện lại ở đúng chỗ trong video. Chụp thử từng cảnh bằng `preview-stills.mjs` để soát.
-   - kiểu 3 (7 trên 20 vlog Việt đã học — Lâm Vlog, Bắp Sam, SAM, Thương Lê): video có câu nêu NHIỆM VỤ / THỬ THÁCH / LỜI HỨA ("hôm nay mình sẽ…", "24 giờ…", luật + phần thưởng) thì câu đó lên đầu (0–5 s) kèm thẻ câu đắt `StitchLine` ghi tiền cược nguyên văn (thời gian, số lượng, giải), rồi mới hành trình.
+   - kiểu 3 (7 trên 20 vlog Việt đã học — Lâm Vlog, Bắp Sam, SAM, Thương Lê): video có câu nêu NHIỆM VỤ / THỬ THÁCH / LỜI HỨA ("hôm nay mình sẽ…", "24 giờ…", luật + phần thưởng) thì câu đó lên đầu (0–5 s) kèm thẻ câu đắt `StitchLine` ghi tiền cược đúng lời (thời gian, số lượng, giải), rồi mới hành trình.
    Cảnh câm đoạn ghép: 2 phách bài intro ≈ 1,06 s — đúng nhịp 1,0–1,9 s của vlog Việt top (Khoai Lang Thang, Quang Linh, Kẻ Du Mục).
    **Flycam / cảnh rộng nhất** của chuyến ưu tiên làm cảnh đầu đoạn ghép và cảnh mở mỗi nơi mới (Khoai Lang Thang Cao Bằng, Quang Linh).
 2. **Chào + bối cảnh** ngay sau mở đầu: câu chào / giới thiệu chuyến của người quay — đang ở đâu, mấy giờ, đi với ai, vì sao, hôm nay làm gì. Không có câu chào thì dùng câu nói bối cảnh rõ nhất. Không viết thêm lời.
 3. **Hành trình theo thời gian:** mỗi điểm gồm: tới nơi, gọi tên (lời và thẻ địa điểm), xem/thử, rồi phản ứng; đoạn đi đường không lời tua thành đoạn chuyển chạy nhạc (cột `x<tốc độ>` của danh sách đoạn); giữ đoạn đùa với người trong đoàn.
 3b. **Hiệu ứng theo lời (bắt buộc với vlog nói chuyện nhiều):** chọn theo chẩn đoán, chỉ trong kho có mẫu: cụm then chốt dùng câu đắt `StitchLine`
-   (nguyên văn, tối đa 4–5 chữ), lời liệt kê dùng thẻ bên `layout side-card`. Mật độ theo nội dung, vài kiểu hợp nhất; chữ không che mặt, không đè phụ đề (bước tránh che người). Chụp thử từng hiệu ứng bằng `preview-stills.mjs` trước render.
+   (gọn, trọn ý, đúng lời, tối đa 4–5 chữ), lời liệt kê dùng thẻ bên `layout side-card`. Mật độ theo nội dung, vài kiểu hợp nhất; chữ không che mặt, không đè phụ đề (bước tránh che người). Chụp thử từng hiệu ứng bằng `preview-stills.mjs` trước render.
    **Âm lượng:** giọng mỗi clip đã cân về −20 LUFS lúc tạo dự án; nhạc theo chuẩn âm lượng chung (khối 09) — không chỉnh thủ công.
 4. **Kết bằng lời của chính người quay** (20–40 s): tổng kết chuyến, rồi cảm xúc / lời khuyên, rồi hẹn lần sau, rồi chào; cảnh toàn đẹp nhất của nơi đến ở cuối, rồi mới tới màn chốt CTA. Xếp đoạn có câu tổng kết xuống cuối danh sách đoạn (theo thời gian nếu nó ở cuối);
    không có thì kết bằng cảnh toàn đẹp nhất — không viết lời tổng kết thay.
@@ -132,10 +132,10 @@ Chuẩn tham khảo: kênh Jessie Luong (youtube.com/@jessieluongchannel), học
 **Thời lượng do nội dung quyết định** — không có tỉ lệ hay con số mặc định. Giữ MỌI cảnh rõ nét, có nội dung, không trùng; chỉ bỏ đoạn hỏng (quay trong túi/tối đen, rung nhoè, quay sàn/tay, cảnh không rõ gì), đoạn trùng (cùng cảnh/cùng lời quay lại), chờ đợi thừa. Kết quả có thể chỉ còn 50% tổng nguồn (nhiều cảnh hỏng) hoặc gần 100% (cảnh nào cũng rõ, không trùng).
 Đây là GHÉP, không phải highlight: không rút gọn thành clip ngắn trừ khi người dùng yêu cầu. Ghi trong kế hoạch: tổng thời lượng nguồn, tổng thời lượng video và lý do bỏ từng phần.
 Mạch (chọn phần hợp với độ dài và nội dung):
-1. **Teaser 3–4 s**: khoảnh khắc ấn tượng nhất (thường là cảm xúc cộng câu nói hay) kèm chữ nhấn nguyên văn. Không thẻ "TẬP NÀY CÓ GÌ?".
+1. **Teaser 3–4 s**: khoảnh khắc ấn tượng nhất (thường là cảm xúc cộng câu nói hay) kèm chữ nhấn gọn, trọn ý, đúng lời. Không thẻ "TẬP NÀY CÓ GÌ?".
 2. **Tiêu đề 2,5–3 s**: thẻ câu đắt `StitchLine` trên dải cảnh câm, ghi tên chương trình hoặc lời trích, tên nơi.
 3. **2–4 "vòng" — CHỈ vlog THỬ THÁCH/game** (0/12 vlog du lịch Việt top có thẻ vòng; vlog du lịch dùng thẻ chương theo nơi chốn
-   + chương YouTube `chapters.py`), mỗi vòng mở bằng thẻ chương `StitchLine` kiểu `headline` (tên vòng nguyên văn) — chia theo diễn biến thật (đến nơi, rồi gặp nhân vật, rồi khoảnh khắc chính, và tiếp tục như vậy), không bịa đặt sự kiện.
+   + chương YouTube `chapters.py`), mỗi vòng mở bằng thẻ chương `StitchLine` kiểu `headline` (tên vòng gọn, đúng lời) — chia theo diễn biến thật (đến nơi, rồi gặp nhân vật, rồi khoảnh khắc chính, và tiếp tục như vậy), không bịa đặt sự kiện.
 4. **Phát lại** khoảnh khắc cảm xúc nhất: thêm dòng `x0.4` kèm `mute` vào danh sách đoạn ngay sau đoạn đó.
 5. **Kết**: lời tổng kết của chính người quay (mục 2d.4) thì màn chốt câu đắt nguyên văn. Không lời mời do Claude viết.
 
@@ -151,7 +151,7 @@ Viết `<thư mục chọn cảnh>/segments.tsv`, mỗi dòng một đoạn theo
 zsh $SKILL/scripts/create-video.sh vlog-<tên> "<thư mục chọn cảnh>/segments.tsv"    # chạy nền → dự án mới, phiếu mã B6
 ```
 Từ đây đi đủ phiếu như mọi video: chép lời nguồn đã nối, phụ đề, chẩn đoán, kịch bản cảnh **chỉ chọn trong kho có mẫu** (`../../layout-design/selection-guide.md`;
-`check-effects-have-models.py` chặn kiểu đã lưu trữ), tránh che người, chụp thử, `render-layers.mjs`, `export-final.py`, `check-final.py`. Giới thiệu nhân vật dùng cảnh tự vẽ `drawing` `StitchLine` thẻ tên (mẫu The Diary Of A CEO); thẻ tiêu đề trên dải cảnh câm dùng câu đắt `StitchLine` với chữ nguyên văn hoặc tên chương trình, tên nơi.
+`check-effects-have-models.py` chặn kiểu đã lưu trữ), tránh che người, chụp thử, `render-layers.mjs`, `export-final.py`, `check-final.py`. Giới thiệu nhân vật dùng cảnh tự vẽ `drawing` `StitchLine` thẻ tên (mẫu The Diary Of A CEO); thẻ tiêu đề trên dải cảnh câm dùng câu đắt `StitchLine` với chữ gọn, trọn ý, đúng lời hoặc tên chương trình, tên nơi.
 **Không hiện ghi chú kỹ thuật lên video** (shared-rules mục 4): không nhãn tốc độ, không "SLOW-MO", không thông số máy quay.
 Nhạc theo tuyến nội dung (khối 09: `route` trong `motion/src/projects.js`), Claude tự chọn.
 

@@ -6,8 +6,8 @@
   },
   "c02": {
     "correct": "C",
-    "rule_file": "AGENTS.md, luật video đúng nguyên văn lời David; skills/video-production/shared-rules.md mục 1",
-    "source": "12/11/2026: \"không được sáng tạo sai lời chính xác của tôi\""
+    "rule_file": "AGENTS.md, luật video đúng lời David; skills/video-production/shared-rules.md mục 1",
+    "source": "01/12/2026: \"nếu không trích nguyên văn thì cũng được nhưng cần trọn vẹn ý\""
   },
   "c03": {
     "correct": "B",

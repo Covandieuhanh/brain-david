@@ -59,7 +59,7 @@
    "evidence": [
     "checks/stills/*.jpg"
    ],
-   "visual_review": "xem ảnh tĩnh: phụ đề, thẻ tiêu đề nguyên văn, mặt, vùng an toàn"
+   "visual_review": "xem ảnh tĩnh: phụ đề, thẻ tiêu đề gọn, trọn ý, đúng lời, mặt, vùng an toàn"
   },
   {
    "id": "render",

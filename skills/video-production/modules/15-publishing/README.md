@@ -31,7 +31,7 @@ Gửi `final-video.mp4` (kèm thumbnail nếu có) (SendUserFile). Báo cáo ng�
 
 ## Cách làm — highlight
 Gửi `final-video.mp4` của từng clip (SendUserFile). Ghi `$P/posting.md` và báo cáo tiếng Việt (một dòng phiếu chấm Tài chính, Thị trường, Con người cho cả đợt clip, `knowledge-base/business-model.md` mục 5b "Phiếu chấm ba phạm trù cho mọi đầu ra giao David"), **cho từng clip**:
-0. **Lịch đăng**: thứ tự clip (A mạnh nhất trước), cách nhau 1–2 ngày, đăng sau video dài; mỗi clip: thẻ tiêu đề (nguyên văn), **mốc khung bìa đề xuất** (0,3 s, không ghép bìa), độ dài. Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md`, một bảng cho mỗi clip.
+0. **Lịch đăng**: thứ tự clip (A mạnh nhất trước), cách nhau 1–2 ngày, đăng sau video dài; mỗi clip: thẻ tiêu đề (gọn, trọn ý, đúng lời), **mốc khung bìa đề xuất** (0,3 s, không ghép bìa), độ dài. Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md`, một bảng cho mỗi clip.
 1. **Loại video gốc thì loại highlight**, **ý chính + lời kêu gọi chính của cả video**, **kiểu bố trí** + lý do, **tông** từng đoạn,
    **ý được chừa cho bản đầy đủ**, bốn câu chọn ý + lời đọc nối.
 2. **Bảng cắt** + **tổng độ dài** + kết quả kiểm lời; mọi chữ trên video kèm mốc gốc của nó.

@@ -28,13 +28,13 @@ video dài hơn 3 phút làm đủ gói YouTube (màn kết, chương, thumbnail
 
 ## Luật riêng (kiểm lại trước khi bàn giao)
 
-Luật chung về video ở `../shared-rules.md`: chữ nguyên văn (1), video dài không cắt (2), không ghi chú kỹ thuật trên video (4), hình, bộ nhận diện, phát hành. Dưới đây chỉ là luật RIÊNG của skill này.
+Luật chung về video ở `../shared-rules.md`: chữ đúng lời David (1), video dài không cắt (2), không ghi chú kỹ thuật trên video (4), hình, bộ nhận diện, phát hành. Dưới đây chỉ là luật RIÊNG của skill này.
 
 1. **Motion graphic kể chuyện, tự do sáng tạo** (khối 07 mục 1): chỉ giữ chữ ký nhận diện; phần còn lại AI sáng tạo theo video — một hình có thể diễn tả 1–2 ý hoặc cả video; khi ý quay lại thì vẽ tiếp lên hình đã có (mạch hình, cảnh tự vẽ `drawing`). Không có con số cố định.
 2. **Khung ba đoạn** (khối 06): mở đầu đại diện (khoảnh khắc đắt giá nhất, một ý trọn có cả bối cảnh và kết luận, cùng tông, nguyên văn, chiếu lặp) → intro riêng 3–6 giây (ba đến năm cảnh câm đẹp nhất, `IntroTitle` chỉ có chữ "TRAINER DAVID CƯỜNG", `intro: {start, end}` trong `projects.js`) → nội dung chính; video dưới 1 phút chỉ có mở đầu đại diện. `projects.js` ghi `topic: '<CHỦ ĐỀ>'` (tối đa 3 chữ, trích từ lời nói) cho dấu góc + thẻ cuối.
 3. **Bố cục tự chọn theo nội dung** (`../layout-design/selection-guide.md`, rồi khối cảnh minh hoạ (khối 07) + `../layout-design/layout.md`): danh mục có sẵn (dùng khi phù hợp, không bắt buộc — khi cần hình riêng thì viết cảnh tự vẽ `drawing`) — người + phụ đề, `emphasis`, `layout` (`side-card` thẻ cạnh mặt · `person-box` người vào ô bo góc + nội dung · `chapter` màn chương), `illustration` / `diagram` toàn màn hình.
    Phù hợp nội dung, người xem dễ nhận biết; khung dọc mỗi lúc ít thành phần. **Điểm nhấn trên người** (`emphasis`): làm tối viền / chữ nhấn hoặc biểu tượng cạnh mặt ở câu then chốt, giữ rõ mặt người đang nói. Có thể đổi khung, thu phóng hoặc tác động lên hình nếu hợp với ý.
-4. **Màn hành động** (`action`: biểu tượng + tick + `label` cụm việc nguyên văn) xuất hiện đúng lúc người nói giao việc cụ thể.
+4. **Màn hành động** (`action`: biểu tượng + tick + `label` cụm việc gọn, trọn ý, đúng lời) xuất hiện đúng lúc người nói giao việc cụ thể.
    **Màn chốt** (`callToAction`, cuối mọi video): video thu vào khung bo góc, chữ là **nguyên văn câu David nói cuối video** (shared-rules 1).
    "Vấn đề / Kết quả" và "gỡ" chỉ đưa lên video khi David tự nói trong video; nếu không thì chỉ dùng ở bài đăng. Claude không tự đặt câu hỏi kêu gọi, không hứa "tập sau" khi người nói không hẹn. Claude ghi câu + lý do vào `scene-plan.md`.
 5. **Làm sạch:** video dài không cắt (shared-rules 2), chỉ sửa chiều hình; video ngắn: cắt phần thừa đầu/cuối, câu nói lại (giữ lần nói sau cùng), khoảng lặng + tiếng đệm theo hồ sơ; giữ cảnh vẫy tay chào cuối.
@@ -42,8 +42,8 @@ Luật chung về video ở `../shared-rules.md`: chữ nguyên văn (1), video 
 7. Claude không làm bản cho app chỉnh sửa (DaVinci/CapCut…), không nhắc tới trong báo cáo — David chỉ dùng bản render cuối.
    Thư mục `media/` chỉ là tên lịch sử, chứa video nguồn và clip trung gian; dọn sau khi David chốt (bước 12).
 8. **Học từ 20 video nói trước camera tiếng Việt** (`references/learn-from-20-vietnamese-talking-head-videos.md`):
-   - **Nhãn số danh sách** (`listItem` {n, of?, text}): khi người nói đếm từ 3 ý trở lên thì mỗi ý có một nhãn đúng lúc nói, text là nguyên văn cụm việc.
-   - **Thẻ tóm tắt để lưu**: video danh sách / hướng dẫn thì dùng `card` variant `steps` ngay trước màn chốt, liệt kê các ý nguyên văn (lược bớt chữ).
+   - **Nhãn số danh sách** (`listItem` {n, of?, text}): khi người nói đếm từ 3 ý trở lên thì mỗi ý có một nhãn đúng lúc nói, text là cụm việc viết gọn, trọn ý, đúng lời ở đoạn đó.
+   - **Thẻ tóm tắt để lưu**: video danh sách / hướng dẫn thì dùng `card` variant `steps` ngay trước màn chốt, liệt kê các ý người nói đã nói, viết gọn và trọn ý.
    - **Thẻ chương + chương YouTube** cho video dài có ý lớn: `CHAPTERS` trong scenes.js (mốc + tên trích từ lời nói), rồi chạy `chapters.py`.
 
 ## Chọn chế độ (làm đầu tiên)
@@ -149,7 +149,7 @@ Với yêu cầu "Giữ lại đoạn bị cắt"/"cắt thêm đoạn X", Claud
 **Phạm vi sáng tạo** gồm cách minh họa, bố cục và nhịp xuất hiện đồ họa theo nội dung, trong giới hạn nhận diện và vùng an toàn. Ghi lựa chọn đáng kể cùng lý do giúp người xem, sau khi bản cuối qua chuẩn bắt buộc.
 
 1. Claude không hỏi giữa chừng, trừ khi có tín hiệu nặng; khung xuất đúng khung gốc trừ khi David yêu cầu đổi; báo cáo có "đã chọn X vì Y".
-2. Chữ trên video (kể cả màn chốt) là nguyên văn lời David; chữ intro riêng chỉ có tên TRAINER DAVID CƯỜNG.
+2. Phụ đề và màn chốt nguyên văn lời David; chữ đồ hoạ khác gọn, trọn ý, chỉ nói điều David đã nói ở đúng đoạn đó; chữ intro riêng chỉ có tên TRAINER DAVID CƯỜNG.
 3. Video dài được để nguyên; video ngắn được làm sạch mà không mất ý.
 4. Có motion graphics phù hợp nội dung (vài kiểu, không rối), bố cục tự cân, không che mặt, không có gì tràn vùng đỏ.
 5. Phụ đề đúng chữ, đủ dấu, không bị đè; âm lượng đạt chuẩn chung.

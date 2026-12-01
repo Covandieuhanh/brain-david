@@ -4,7 +4,7 @@
 #   thumbnail.sh <dự án> <nguồn> "<dòng dẫn>" "<DÒNG CHÍNH>" [số] [left|right] [vị trí] [mức phóng]
 #   <nguồn>: giây trong media/source-video.mp4 (một video) · cN@giây (dự án ghép: motion/public/video-segments/cN.mp4) · đường dẫn ảnh .jpg/.png
 #   CHỈ hình của CHÍNH dự án này (hoặc ảnh David gửi riêng cho video này).
-#   dòng dẫn: nửa câu nguyên văn, chữ thường, màu chữ chính · DÒNG CHÍNH: tối đa năm chữ nguyên văn, in hoa, màu nhấn; không lặp tiêu đề.
+#   dòng dẫn: nửa câu gợi tò mò, chữ thường, màu chữ chính · DÒNG CHÍNH: tối đa năm chữ, in hoa, màu nhấn; không lặp tiêu đề.
 #   left|right: phía đặt hộp (mặt nằm phía còn lại) · vị trí: gốc phóng của ảnh, mặc định "0% 30%" · mức phóng: mặc định 1.2
 #   THUMBNAIL_TOP=<px> đặt hộp ngang tầm mắt, không đè mặt (mặc định 90, hộp nằm trong một phần ba phía trên) · THUMBNAIL_FONT_SIZE=<px> cỡ dòng chính (mặc định tự tính)
 #   ẢNH BÌA PODCAST KHÔNG MẶT (mẫu riêng, giữ nguyên): <nguồn> = - · THUMBNAIL_ICON=list|<tên trong ICONS> · THUMBNAIL_TAG=PODCAST

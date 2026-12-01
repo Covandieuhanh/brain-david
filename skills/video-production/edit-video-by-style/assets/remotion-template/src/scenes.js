@@ -22,7 +22,7 @@ export const STAGE = null;
 export const TOPICS = [];
 // CHƯƠNG YOUTUBE (David duyệt 2026-11-04): [{at: giây, text: 'Tên chương — trích lời'}] cho video dài; trống → chapters.py lấy TOPICS
 export const CHAPTERS = [];
-// Bảng ghi chú chạy (video dày thông tin — layout-design/selection-guide.md): tên phần + ý chính nguyên văn cộng dồn theo lời
+// Bảng ghi chú chạy (video dày thông tin — layout-design/selection-guide.md): tên phần + ý chính viết gọn, đúng lời, cộng dồn theo lời
 // export const NOTES = [{section: 'Tự ra quyết định', at: 0, points: [{text: 'một tuần đào tạo từ A đến Z', at: 12.4}]}];
 export const NOTES = [];
 export const NOTES_BOX = null;   // {x, y, width, height} 0–1 khi không có khung chủ thể và muốn ép chỗ

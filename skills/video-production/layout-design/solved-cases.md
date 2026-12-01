@@ -5,7 +5,7 @@ description: "Trường hợp đã giải: 19 khoảnh khắc từ 8 hình mẫu
 # Trường hợp đã giải — học cách nghĩ qua trường hợp thực tế của hình mẫu
 
 Đọc file này sau [viewer-needs.md](viewer-needs.md). Mỗi trường hợp là **một khoảnh khắc** trong video của kênh đang làm tốt nhất cùng thể loại với kênh
-David hướng tới. Mỗi trường hợp ghi: lời đang nói (diễn ý, không chép lời) · họ làm gì trên hình · lập luận ngược **Cần · Vì · Làm** · đem về kênh David dùng gì trong kho (chữ trên hình vẫn là nguyên văn lời David, màu và font của kênh). Người học lấy **cách nghĩ**, không chép nội dung, màu, font của họ.
+David hướng tới. Mỗi trường hợp ghi: lời đang nói (diễn ý, không chép lời) · họ làm gì trên hình · lập luận ngược **Cần · Vì · Làm** · đem về kênh David dùng gì trong kho (chữ trên hình vẫn đúng lời David: gọn, trọn ý, không thêm ý, màu và font của kênh). Người học lấy **cách nghĩ**, không chép nội dung, màu, font của họ.
 
 ## Nguồn (đo 20/11/2026: người theo dõi · trung vị lượt xem 10 video dài / 10 video ngắn gần nhất)
 
@@ -30,13 +30,13 @@ Số liệu được kiểm lại bằng `yt-dlp -J --flat-playlist -I 1:10 <kê
 - Lời: những câu đáng sợ hoặc then chốt nhất của khách, lấy từ giữa buổi nói, nối liền nhau.
 - Họ làm: mỗi câu một cụm chữ to chạy theo lời (2–4 chữ, một chữ đổi màu), xen ảnh tư liệu đúng thứ đang nói.
 - **Cần:** Giữ chú ý · **Vì:** buổi nói dài 1,5 giờ, 30 giây đầu phải cho thấy "đáng nghe" · **Làm:** mở bằng 3–5 câu then chốt của chính người nói.
-- Về kênh: màn mở `hook` là câu nguyên văn then chốt nhất, cắt từ giữa video (khối 06); cụm chữ to theo lời, một từ `*nhấn*`. Không tự đặt tiêu đề.
+- Về kênh: màn mở `hook` là ý then chốt nhất viết gọn, trọn ý, chỉ nói điều đã nói, cắt từ giữa video (khối 06); cụm chữ to theo lời, một từ `*nhấn*`. Không thêm ý ngoài lời.
 
 **2 · ALI 0:03–0:10 · `skill-teaching`**
 - Lời: đặt câu hỏi của cả video: AI làm được tới đâu so với người.
 - Họ làm: hình so sánh hai bên "người / AI" với thanh đo khoảng cách, đứng yên đủ lâu để đọc.
 - **Cần:** Biết trước và Giữ chú ý · **Vì:** người xem cần biết video trả lời câu hỏi gì trước khi theo chi tiết · **Làm:** biến câu hỏi thành một hình so sánh.
-- Về kênh: `illustration versus` hoặc `diagram from-to` trong 5 giây đầu, nhãn là chữ nguyên văn của câu hỏi.
+- Về kênh: `illustration versus` hoặc `diagram from-to` trong 5 giây đầu, nhãn là câu hỏi viết gọn, đúng lời.
 
 ### Chia đoạn và cho người xem bản đồ
 

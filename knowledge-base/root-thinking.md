@@ -42,7 +42,7 @@ Trong kinh doanh, có thể bóc tách tiếp theo chín kỹ năng. Cách ba ph
 
 **Nguyên lý (bổ sung từ thế giới):**
 - **Bóc tách không trùng lặp, không bỏ sót** (MECE; Descartes luật không tự động vào mạng xã hội và quyền riêng tư): mỗi phần chỉ thuộc một ô, các ô cộng lại là đủ.
-- **Bóc tách tới phần nhỏ nhất làm được ngay** (Descartes luật bốn bước làm việc), rồi **đi từ phần đơn giản nhất** (luật video đúng nguyên văn lời David).
+- **Bóc tách tới phần nhỏ nhất làm được ngay** (Descartes luật bốn bước làm việc), rồi **đi từ phần đơn giản nhất** (luật video đúng lời David).
 - **Mỗi khái niệm mới phải chỉ ra được khái niệm đó thuộc gốc nào** (Aristotle): gặp khái niệm xã hội mới thì ghi khái niệm đó thuộc phạm trù nào, kỹ năng số mấy.
 - **Lưới mô hình** (Munger): một vấn đề được xem xét qua cả ba phạm trù, không chỉ phạm trù đang hiện rõ.
 

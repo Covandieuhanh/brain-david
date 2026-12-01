@@ -17,7 +17,7 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 | Tư duy | Bóc tách, Hành động, Học và thay đổi, R&D (Nghiên cứu và phát triển). Khối Hành động dùng Mục tiêu → Kế hoạch → Quy trình → Thực thi, rồi xét Kết quả hoặc Vấn đề | [Tư duy gốc](../knowledge-base/root-thinking.md) |
 | Kinh doanh | Tài chính, Thị trường, Con người, ba phần doanh nghiệp, chín kỹ năng và ba bước Đào tạo → Áp dụng → Thay đổi | [Mô hình kinh doanh](../knowledge-base/business-model.md) |
 | Học và cập nhật | Bốn tầng, tiếp nhận thông tin, thăng cấp, vòng học, đánh giá và điều kiện đổi gốc | [Trục tri thức](../knowledge-base/knowledge-axis.md) |
-| Luật vận hành | Ngôn ngữ, khung bốn bước và điểm duyệt, nguyên văn video, quyền riêng tư, ưu tiên lời mới nhất và đồng bộ | [AGENTS](../AGENTS.md) |
+| Luật vận hành | Ngôn ngữ, khung bốn bước và điểm duyệt, chữ video đúng lời David, quyền riêng tư, ưu tiên lời mới nhất và đồng bộ | [AGENTS](../AGENTS.md) |
 | Nạp chỉ dẫn | Điểm vào trong repo và chỉ dẫn toàn cục cho các phiên Claude | [CLAUDE](../CLAUDE.md) · [Chỉ dẫn toàn cục](../knowledge-base/global-instructions.md) |
 
 ## Luật và cách làm việc

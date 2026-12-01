@@ -16,7 +16,7 @@ File này dạy **cách nghĩ**, không phải danh mục có sẵn. Bất kỳ 
    **"phản tác dụng khi"** của nguyên lý để tự kiểm.
 5. **Ghi lại** vào `scene-plan.md` (mục 4). Công cụ kiểm tra (`review-scenes.mjs`) chặn khi thiếu.
 
-Luật bắt buộc vẫn áp dụng cho mọi lựa chọn: chữ trên hình là **nguyên văn lời người nói**; không che mặt; thành phần cố định của kênh (dấu góc, phụ đề, thanh thời gian, màn chốt) không đổi; mọi hiệu ứng vẽ theo một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh, chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh (`asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho").
+Luật bắt buộc vẫn áp dụng cho mọi lựa chọn: phụ đề và màn chốt là **nguyên văn lời người nói**, chữ đồ hoạ khác viết gọn, trọn ý, chỉ nói điều người nói đã nói ở đúng đoạn đó; không che mặt; thành phần cố định của kênh (dấu góc, phụ đề, thanh thời gian, màn chốt) không đổi; mọi hiệu ứng vẽ theo một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh, chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh (`asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho").
 
 ## 1. Loại nội dung cả video
 
@@ -56,7 +56,7 @@ Tên tiếng Anh giữ đúng nguồn, mỗi tên **một** bản dịch (dùng 
 ### Không trùng kênh — Redundancy Principle
 - **Cái khó:** vừa nghe lời vừa phải đọc nguyên câu đó trên hình thì mắt và tai tranh nhau xử lý.
 - **Ở kênh này:** phụ đề luôn chạy vì nhiều người xem không bật tiếng. Vì vậy: khi hình có chữ thì phụ đề nhường (mỗi thời điểm một vị trí chữ);
-  chữ trên hình chỉ là cụm then chốt 1–3 chữ nguyên văn, không chép cả câu.
+  chữ trên hình chỉ là cụm then chốt 1–3 chữ, trọn ý, đúng lời, không chép cả câu.
 - **Phản tác dụng khi:** bỏ phụ đề ở video dọc ngắn.
 
 ### Gần chỗ — Spatial Contiguity Principle
@@ -79,7 +79,7 @@ Tên tiếng Anh giữ đúng nguồn, mỗi tên **một** bản dịch (dùng 
 - **Cái khó:** gặp khái niệm lạ giữa lúc đang theo bước thì người xem vừa phải hiểu từ, vừa phải theo bước.
 - **Làm:** khi người nói báo trước video / tập này nói về gì hoặc gồm những phần nào ("trong video này có 3 điều", "đây là tập cuối của loạt bài Tết, chủ đề là…", "trước hết hiểu X là gì") thì mục lục, màn chương mở đầu, thẻ khái niệm hiện trước phần chi tiết.
 - **Khác Báo hiệu:** Biết trước là cho người xem **bản đồ trước khi vào** (đầu video, đầu phần); Báo hiệu là đánh dấu **chỗ quan trọng hoặc đang ở đâu** khi đã vào giữa nội dung. Cùng một màn chương: đặt ở lời giới thiệu mở tập là Biết trước, đặt ở chỗ đổi phần là Báo hiệu.
-- **Phản tác dụng khi:** tự thêm phần giới thiệu mà người nói không nói (trái luật nguyên văn).
+- **Phản tác dụng khi:** tự thêm phần giới thiệu mà người nói không nói (trái luật video đúng lời David).
 
 ### Nghe thay đọc — Modality Principle
 - **Cái khó:** giải thích bằng chữ in dài trên hình khó tiếp nhận hơn so với nghe giải thích kết hợp nhìn hình.

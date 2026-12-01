@@ -15,7 +15,7 @@ Giữ nguyên: lời David, nhạc kênh, chữ ký nhận diện ([[video-aesth
 - Về thẩm mỹ: mọi hiệu ứng theo một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh; từ mẫu khác chỉ học bố cục, thứ tự hiện, chuyển động, nhịp; khi dựng chọn hiệu ứng theo nội dung trong kho đã duyệt ([[video-aesthetics-keep-identity-only]]).
 - Ghi nhớ `video-viewer-centered` được gộp vào đây ở tái bản 2 (10/11/2026).
 
-**How to apply:** chữ trên video là nguyên văn ([[video-verbatim-text]]). Mỗi video có `metrics.md` để kiểm bằng số liệu thật.
+**How to apply:** chữ trên video đúng lời David: phụ đề và màn chốt nguyên văn, chữ đồ hoạ khác viết gọn, trọn ý, chỉ nói điều David đã nói ở đúng đoạn đó ([[video-verbatim-text]]). Mỗi video có `metrics.md` để kiểm bằng số liệu thật.
 Cách học từ kênh mẫu: [[rule-learning-is-additive]].
 
 Nguồn của luật: `skills/video-production/shared-rules.md` mục 0 (Kim chỉ nam) và mục 1 (Nội dung). Ghi nhớ này giữ ngày, lời David, lý do.

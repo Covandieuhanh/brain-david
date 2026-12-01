@@ -29,7 +29,7 @@ Học càng nhiều thì càng có nhiều tài nguyên để chọn; khi dựng
 ## 3. Luật bắt buộc vẫn giữ (không phải con số)
 
 - Không che mặt người nói. Thu người vào ô bo góc không tính là che.
-- Chữ trên màn hình là **nguyên văn lời David** (`shared-rules.md` mục 1 "Nội dung"): không tự rút tiêu đề, không bỏ chữ làm đổi nghĩa.
+- Chữ trên màn hình **đúng lời David** (`shared-rules.md` mục 1 "Nội dung"): phụ đề và màn chốt nguyên văn; thẻ chữ, điểm nhấn, chữ trong hình động viết gọn, trọn ý, chỉ nói điều David đã nói ở đúng đoạn đó; không thêm ý, không bỏ chữ làm đổi nghĩa, không ghép chữ rời rạc.
 - Phụ đề luôn chạy. Không ghi chú kỹ thuật trên hình.
 - Chuẩn âm lượng chung (khối 09).
 - Với vài video đầu tiên dùng bố cục mới, Claude chụp đủ lớp để tự rà soát kỹ trước khi render (`checks/stills.jpg`).
@@ -50,7 +50,7 @@ Bước nhẹ (1–3): khi tới các bước đó, Claude nhắc một dòng đ
    **Cách ghi kho:** một file `reference-sources/<source-name>-<ngay>.md` kể học gì từ đâu. Mỗi cách mới thêm một dòng ở `layout.md` hoặc `audio.md`, ghi rõ "đã có code" hay "chưa có code", **thêm vào dòng "Đã học" của nguyên lý ở `viewer-needs.md` và một dòng "dạng câu / hình thì cách thể hiện" dưới đúng nguyên lý ở bảng 4c của `selection-guide.md`** (cách nào không có dòng ở đó thì không bao giờ được chọn). Không xoá, không sửa nghĩa dòng cũ.
 7. **Viết code khi cần:** thêm `variant` mới trong `edit-video-by-style/assets/remotion-template/src/components/layout.jsx` (màu nhấn và font lấy từ `COLORS`, `HEAD`, `BODY`; hình động dùng `ease`, `popSpring`, `Illustration`, `Diagram`, `Icon` hoặc `asset-library/motion.js`). Vị trí lấy từ hằng số chung (`SAFE`, `BRAND_TOP`/`BRAND_BOT`, `PODCAST_FRAME`, `CAPTION_HEIGHT`), **không viết số vị trí riêng**.
 8. **Kiểm tra không làm hỏng phần cũ** (bắt buộc trước khi dùng vào video thật):
-   - Thành phần mới phải qua đủ các quy tắc chặn đã có: không che mặt · không đè phụ đề · nằm dưới dấu góc · trên thanh thời gian · trong vùng an toàn · chữ tiếng Việt đủ dấu, không chồng dòng · chữ nguyên văn.
+   - Thành phần mới phải qua đủ các quy tắc chặn đã có: không che mặt · không đè phụ đề · nằm dưới dấu góc · trên thanh thời gian · trong vùng an toàn · chữ tiếng Việt đủ dấu, không chồng dòng · chữ đúng lời David.
    - Chụp thử **đủ lớp** (cảnh + `captions@<giây>` có dấu góc, phụ đề, thanh thời gian) ở **cả khung ngang lẫn dọc**, trên ít nhất một dự án cũ đã duyệt. So với ảnh trước khi thêm: phần cũ phải giữ nguyên.
    - Chạy `review-scenes.mjs` và `python3 -I ../standard-samples/check-sample.py` (mẫu chuẩn); nếu có lệch thì sửa thành phần mới, không sửa phần cũ cho vừa.
 9. **Xoá file mẫu đã tải**, **đẩy lên GitHub** và báo David: thêm gì, đã kiểm gì, chưa kiểm gì.

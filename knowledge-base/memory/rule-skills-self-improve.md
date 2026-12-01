@@ -8,7 +8,7 @@ metadata:
 Sáu luật trong `AGENTS.md` (viết lại 12/11/2026 sau khi so sánh Hermes với Claude Code):
 - Sửa skill theo quy trình tự học thì Claude tự sửa, báo sau ([[rule-four-part-plan-approval]], 26/11/2026); thông tin về David (hồ sơ, màu chủ đạo và chữ ký nhận diện, mạng xã hội) thì vẫn trình chờ "duyệt"; Claude không bao giờ động tới quyền riêng tư (mật khẩu, OTP, token, cookie, giấy tờ).
 - Skill, giọng văn (học cả từ tin David nhắn), luật kênh (`channel.json`): được tự học từ hình mẫu cùng thể loại đang có kết quả tốt nhất, đo bằng số liệu; phần phân tích và phần sửa đều tự chạy trong buổi nhìn lại tuần (26/11/2026). Hiệu ứng, motion graphics được tự do, miễn là hợp nội dung.
-- Nguyên văn lời David chỉ bắt buộc cho video (phụ đề, mô tả, motion graphics).
+- Luật video đúng lời David chỉ áp cho video: phụ đề và màn chốt nguyên văn; chữ đồ hoạ khác viết gọn, trọn ý, chỉ nói điều David đã nói ở đúng đoạn đó.
 - Không còn luật "con người làm trung tâm / không kinh doanh": David làm nhiều kênh đa dạng; lằn ranh cũ trở thành lằn ranh riêng của kênh trainer.
 - Lời mới nhất thắng luật cũ; yêu cầu khác quy trình thì phải qua hai lần xác nhận ([[rule-double-confirm-process-change]]).
 - GitHub là bản sao lưu đầy đủ: thiết bị nào có GitHub cũng làm ra sản phẩm giống 100% (từ 29/11/2026 một repo công khai giữ toàn bộ — [[knowledge-base-multiple-devices]]).

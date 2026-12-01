@@ -114,7 +114,7 @@ David duyệt 30/11/2026 ("ok làm đi"; "duyệt, thông tin đúng đó"): m�
 
 **Cách chấm thứ hai — đầu ra là nội dung** (video, clip, bài đăng). Ba phạm trù chính là ba hướng nghề ở mục 1b "Ba phạm trù chính là ba hướng nghề của David": Tài chính là giao dịch hàng hoá và thông tin tài chính; Thị trường là giải pháp công nghệ và AI, thiết kế ứng dụng web theo yêu cầu; Con người là trainer định hướng mô hình kinh doanh với từ trường số, môi trường là hệ 135.
 - Mỗi hướng ghi một trong ba: **Kết quả** (nội dung phục vụ hướng đó, kèm ý hay đoạn cụ thể), **Vấn đề** (nội dung định phục vụ hướng đó mà chưa đạt), hoặc **Không có** (nội dung không có phần cho hướng đó, kèm lý do ngắn).
-- Nội dung không đủ cho cả ba hướng thì chỉ báo lại là thiếu hướng nào; **Không có** là thông tin báo cáo, không phải lỗi phải sửa, và không được thêm lời vào miệng David để đủ hướng (luật video đúng nguyên văn lời David).
+- Nội dung không đủ cho cả ba hướng thì chỉ báo lại là thiếu hướng nào; **Không có** là thông tin báo cáo, không phải lỗi phải sửa, và không được thêm lời vào miệng David để đủ hướng (luật video đúng lời David).
 - Mẫu: `Tài chính: Không có – video không nói về giao dịch · Thị trường: Kết quả – đoạn 2:10 về tự động hoá chăm khách · Con người: Kết quả – màn chốt về tự chủ`.
 
 **Chung cho cả hai cách chấm:**

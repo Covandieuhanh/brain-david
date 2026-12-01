@@ -2,7 +2,7 @@
 // mà trước đây "chưa có code". Dùng khi tái dựng theo đúng mẫu (layout-design/README.md mục 4a) hoặc khi lời có đúng dấu hiệu ở bảng 4c.
 // Màu, nhịp đo từ video mẫu (bảng khung 0,67 giây) và từ mã gốc của tác giả (aislop.vn/effect-set/<tên>/template.txt, GSAP).
 // Màu, font, nét theo bộ nhận diện chung (design-tokens.js); từ mẫu chỉ lấy bố cục, thứ tự hiện, chuyển động, nhịp.
-// Mọi mốc `at` là GIÂY TUYỆT ĐỐI trong video gốc của dự án (như các cảnh khác); chữ là nguyên văn lời người nói.
+// Mọi mốc `at` là GIÂY TUYỆT ĐỐI trong video gốc của dự án (như các cảnh khác); chữ gọn, trọn ý, chỉ nói điều người nói đã nói ở đúng đoạn đó.
 //   BranchOut    điểm sáng, nhiều đường toả ra, nét đậm cho đường được chọn (mẫu 05:00)
 //   GatherIn       hai đầu vào hội tụ vào công cụ rồi đi xuống đầu ra (mẫu 01:36, flowchart-highlight)
 //   BigNumber      số lớn có lớp chữ viền lặp + thanh (echo-number; mẫu 00:59)

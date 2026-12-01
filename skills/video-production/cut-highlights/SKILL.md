@@ -1,6 +1,6 @@
 ---
 name: cut-highlights
-description: Cắt một video dài (bản YouTube 5–60 phút) thành các clip nổi bật cùng khung với video gốc (gốc ngang ra ngang, gốc dọc ra dọc; chỉ đổi khung khi David yêu cầu) cho Facebook, Reels, TikTok, Shorts. Claude tự chọn ý theo bốn câu (bối cảnh, ý trọn, mang về, chừa lại): mỗi clip một ý trọn, hiểu được khi xem riêng, số clip và độ dài theo ý. Mọi chữ trên clip là nguyên văn lời người nói — kể cả thẻ tiêu đề (cụm then chốt nhất) và màn chốt; phụ đề cụm 5–8 chữ; cắt cứng giấu điểm nối, rút khoảng lặng; hai tông sôi động / lắng với nhạc từ kho kênh; clip dọc không thanh thời gian, mọi clip không thẻ cuối — dẫn về bản đầy đủ ở caption và bình luận ghim. Đoạn nổi bật ra ĐÚNG LOẠI video gốc — nguồn người nói thì dùng khung ghép của edit-video-by-style; nguồn podcast hoặc đồ hoạ thì dựng podcast đồ hoạ cùng khung nguồn (edit-podcast). Kèm lịch đăng, mô tả, bình luận ghim. Dùng khi người dùng nói "cắt highlight", "làm video highlight", "cắt clip ngắn từ video dài", "làm Reels/TikTok/Shorts từ video YouTube/podcast", "cắt đoạn hay", "/cut-highlights", hoặc đưa một video dài (kể cả podcast đã dựng) muốn ra clip ngắn — kể cả khi chỉ gửi file mà không nói rõ.
+description: Cắt một video dài (bản YouTube 5–60 phút) thành các clip nổi bật cùng khung với video gốc (gốc ngang ra ngang, gốc dọc ra dọc; chỉ đổi khung khi David yêu cầu) cho Facebook, Reels, TikTok, Shorts. Claude tự chọn ý theo bốn câu (bối cảnh, ý trọn, mang về, chừa lại): mỗi clip một ý trọn, hiểu được khi xem riêng, số clip và độ dài theo ý. Phụ đề và màn chốt là nguyên văn lời người nói; thẻ tiêu đề và chữ đồ hoạ khác viết gọn, trọn ý, chỉ nói điều người nói đã nói ở đúng đoạn đó; phụ đề cụm 5–8 chữ; cắt cứng giấu điểm nối, rút khoảng lặng; hai tông sôi động / lắng với nhạc từ kho kênh; clip dọc không thanh thời gian, mọi clip không thẻ cuối — dẫn về bản đầy đủ ở caption và bình luận ghim. Đoạn nổi bật ra ĐÚNG LOẠI video gốc — nguồn người nói thì dùng khung ghép của edit-video-by-style; nguồn podcast hoặc đồ hoạ thì dựng podcast đồ hoạ cùng khung nguồn (edit-podcast). Kèm lịch đăng, mô tả, bình luận ghim. Dùng khi người dùng nói "cắt highlight", "làm video highlight", "cắt clip ngắn từ video dài", "làm Reels/TikTok/Shorts từ video YouTube/podcast", "cắt đoạn hay", "/cut-highlights", hoặc đưa một video dài (kể cả podcast đã dựng) muốn ra clip ngắn — kể cả khi chỉ gửi file mà không nói rõ.
 ---
 # Cắt đoạn nổi bật cho mọi mục video ngắn
 
@@ -37,11 +37,11 @@ Vị trí và thành phần cố định theo bộ nhận diện chung `../asset
 1. **Cùng loại với video gốc**: nguồn người nói ra clip người nói, nguồn đồ hoạ ra clip đồ hoạ; giữ phong cách cùng tên tập, tên người nói của bản gốc (khối 13, bước 0).
    **Khung clip bằng khung video gốc** (`../shared-rules.md` mục 4 "Hình"): gốc ngang thì làm theo mục "Highlight ngang" dưới bước 7A; chỉ đổi khung khi David yêu cầu rõ. Khi David yêu cầu đổi sang dọc: không cắt thẳng hình đồ hoạ ngang vào khung dọc mà phải dựng lại.
 2. **Số clip theo số ý đạt 4 câu**: mỗi clip một ý KHÁC NHAU, không trùng câu chính; không thêm clip đệm cho đủ số. David yêu cầu một số clip cụ thể thì chọn các ý mạnh nhất cho đủ số đó. Clip A là ý mạnh nhất (đăng đầu tiên).
-3. **Mọi chữ là nguyên văn** (thẻ tiêu đề, phụ đề, chữ to, màn hành động, ý đang bàn, màn chốt) — shared-rules mục 1 "Nội dung": chỉ chọn câu, bỏ bớt chữ ở đầu/cuối câu, sửa chính tả Whisper. Không có ngoại lệ. Mô tả bài đăng theo giọng David (khối 15).
+3. **Chữ đúng lời người nói** (shared-rules mục 1 "Nội dung"): phụ đề và màn chốt nguyên văn, chỉ chọn câu, bỏ bớt chữ ở đầu/cuối câu, sửa chính tả Whisper. Thẻ tiêu đề, chữ to, màn hành động, ý đang bàn được viết gọn nhưng phải trọn một ý, đọc riêng vẫn hiểu, chỉ nói điều người nói đã nói ở đúng đoạn đó: không thêm ý, không đổi nghĩa, không ghép các chữ rời rạc. Mô tả bài đăng theo giọng David (khối 15).
 4. **Màn chốt — một luật cho cả hai nhánh**: người nói có câu mệnh lệnh/giao việc hay câu mời bình luận nguyên văn ("Hãy chọn…", "thử làm…") thì màn chốt dùng câu đó. Không có thì clip kết ở câu chốt ý; **không dừng lại để báo David**, không ghép câu kêu gọi hành động từ chỗ khác; clip vẫn phải đạt `takeaway`. "Vấn đề / Kết quả" để ở mô tả và bình luận ghim.
 5. **Ý của cả video**: luôn làm bước 2 (bản đồ cả video) trước khi chọn. Mỗi clip phục vụ lời hứa cốt lõi hoặc một ý lớn của video. **Người xem clip là người xem độc lập**: mỗi clip phải qua đủ bốn câu chọn ý và tự đạt câu hỏi gốc của bộ lọc (làm chủ bản thân hoặc công việc); chỉ nói cảm xúc hoặc chỉ kể chuyện thì không đạt.
 6. **Không thứ tự cố định**: vị trí lời kêu gọi hành động do Claude tự bố trí theo mạch (khối 13, bước 4); đổi thứ tự không được làm sai nghĩa. Độ dài theo ý.
-7. **Mở đầu đại diện** (khối 06): clip mở bằng khoảnh khắc đắt giá nhất của chính clip, cùng tông, là một ý trọn nguyên văn (dưới 5 giây với clip dưới 1 phút, không cắt đôi câu); clip dưới 1 phút không có intro, clip từ 1 phút có intro riêng 3–6 giây như khối mở đầu (khối 06). **Thẻ tiêu đề mở đầu** (chuẩn DOAC/Mel Robbins): **cụm nguyên văn then chốt nhất của clip**, Claude tự chọn, ngắn, 2 dòng, nửa trên khung; nêu điều được mất, kết quả hoặc mâu thuẫn của clip nếu lời nói có. Câu hook (câu chạm) vẫn là lời thật ngay giây 0. Ghi tiêu đề và mốc câu gốc vào cut-plan.md.
+7. **Mở đầu đại diện** (khối 06): clip mở bằng khoảnh khắc đắt giá nhất của chính clip, cùng tông, là một ý trọn nguyên văn (dưới 5 giây với clip dưới 1 phút, không cắt đôi câu); clip dưới 1 phút không có intro, clip từ 1 phút có intro riêng 3–6 giây như khối mở đầu (khối 06). **Thẻ tiêu đề mở đầu** (chuẩn DOAC/Mel Robbins): **ý then chốt nhất của clip, viết gọn và trọn ý, chỉ nói điều người nói đã nói trong clip**, Claude tự chọn, ngắn, 2 dòng, nửa trên khung; nêu điều được mất, kết quả hoặc mâu thuẫn của clip nếu lời nói có. Câu hook (câu chạm) vẫn là lời thật ngay giây 0. Ghi tiêu đề và mốc câu gốc vào cut-plan.md.
 8. **Nhịp kênh lớn**: **cắt cứng** giữa các câu, không phóng to xen kẽ ở điểm cắt (shared-rules mục 2 "Nhịp"); khoảng lặng ít nhất 0,45 s **trong** câu và
    > 0,6 s **giữa** câu rút còn khoảng 0,24 s; phụ đề **cụm trọn ý 5–8 chữ, cỡ bằng chữ thẻ, ẩn khi lớp chữ motion graphic hiện** (shared-rules mục 3 "Phụ đề"). Giữ 1 s lặng sau câu hỏi kêu gọi. Kiểu cũ có chip tua chỉ khi David yêu cầu: `--jump-style` cho `cut-highlights.py`, rồi `apply-highlights.py` ghi các chip vào `highlights.js`.
 9. **Hai tông** theo cảm xúc lời nói, được đổi giữa chừng (mỗi lần đổi tông là một điểm nhấn cảm xúc):
@@ -117,11 +117,11 @@ PY=$(zsh $POD/scripts/install-python.sh); $PY $POD/scripts/split-speaker-turns.p
 - **Tông và nhạc**: ghi `tone` cho từng câu như 7A; `apply-highlights.py` chép vào `highlights.js` (`music`), rồi `export-final.py` trộn nhạc kho kênh dưới tiếng nói (khoá `main_speaker_music` trong `brand-profiles/highlights.json`), không có tiếng ký hiệu đầu clip; chuyển cảnh `calm` không có tiếng vút.
 - `stills-podcast.sh` chụp thử (mỗi cảnh lúc đầy nhất và vài mốc `background@`), rồi `node render-layers.mjs`, rồi `podcast-background.py`, rồi `export-final.py`, rồi `check-frames.sh` như bước 7–9 của `$POD/SKILL.md`.
 
-### Kịch bản đoạn nổi bật podcast (7B) — mẫu chuẩn 3 clip "Đi trainer", MỌI chữ nguyên văn lời trong clip
+### Kịch bản đoạn nổi bật podcast (7B) — mẫu chuẩn 3 clip "Đi trainer", phụ đề và màn chốt nguyên văn, chữ đồ hoạ khác gọn, trọn ý, đúng lời trong clip
 Mẫu: `videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-{A,B,C}`, thành phẩm ở Drive `videos/dji-16-0511/2026-11-05-becoming-a-trainer/ready-to-post/highlight/clip-a|b|c.mp4`, lời và kịch bản ở `projects/video-di-trainer/`.
 - **Chữ chính thay phụ đề** (`apply-highlights.py` tự bật `speechAsGraphic`): không có dải phụ đề, không có dòng chủ đề, không `kinetic`; mỗi dòng `captions.js` là một câu trọn ý (tối đa 3 dòng, khoảng 55 ký tự), có từ khoá `highlights`. Cảnh đồ hoạ dùng `illustration` `single` `compact: true`, không `label`, để chỉ có một lớp chữ.
 - **Hoàn cảnh:** thiếu thì đưa câu nguyên văn nêu hoàn cảnh lên đầu clip.
-- `hook` mở đầu: **thẻ tiêu đề** nguyên văn (luật 7), `eyebrow` trích lời hoặc bỏ trống.
+- `hook` mở đầu: **thẻ tiêu đề** gọn, trọn ý, đúng lời (luật 7), `eyebrow` trích lời hoặc bỏ trống.
 - **Hình theo ý cần hiểu**, không lấp từng cụm lời: thêm `montage`/`card` biểu tượng (biểu tượng vẽ kèm nhãn trích lời) chỉ ở đoạn mà hình giúp người xem hiểu nhanh hơn (shared-rules mục 0 "Kim chỉ nam"). 3 clip "Đi trainer" là mẫu về cách dựng (chữ chính, nhạc, màn chốt).
 - `action` đúng lúc câu ACTION (`icon`, thiếu thì vẽ thêm: `write` là viết ra giấy; `quote` nguyên văn, `quoteAt`, `doneAt`).
 - Điểm chốt cảm xúc: cụm ngắn nhất, then chốt nhất, `start` là lúc bắt đầu nói cụm đó (mốc từ `word-timestamps.srt` của `$E`). Nguồn người nói mà `face-position.sh` báo "⚠ vẫn che mặt" thì đổi điểm chốt thành `card` toàn cảnh (ví dụ: `ages` cho con số: số chạy đúng lúc nói kèm `quote` nguyên văn; `ages` cần `pillAt` kể cả khi nhãn tự ẩn, thiếu thì lỗi "Frame NaN"), đặt sau phần dồn khung.
@@ -141,7 +141,7 @@ Mẫu: `videos/dji-16-0511/2026-11-05-becoming-a-trainer/3-highlights/clip-{A,B,
 
 ## Tiêu chí đạt
 - Mỗi clip đạt đủ bốn câu chọn ý (`selection`), báo cáo ghi 4 câu, lời đọc nối và mốc đoạn ghép
-- Thẻ tiêu đề nguyên văn; bố cục tự cân (dọc: mỗi lúc ít thành phần, `../layout-design/`); màn chốt theo luật không tự động vào mạng xã hội và quyền riêng tư; không thẻ cuối, không thanh thời gian; kiểm lời khớp
+- Thẻ tiêu đề gọn, trọn ý, đúng lời; bố cục tự cân (dọc: mỗi lúc ít thành phần, `../layout-design/`); màn chốt theo luật không tự động vào mạng xã hội và quyền riêng tư; không thẻ cuối, không thanh thời gian; kiểm lời khớp
 - posting.md: lịch đăng, mốc bìa 0,3 s, mô tả, bình luận ghim · metrics.md
 
 ## Điều không làm
@@ -166,7 +166,7 @@ $SKILL/assets/music/               # lively-*.mp3 · calm-*.mp3 — kho nhạc k
 ## Tiêu chí nghiệm thu
 1. Mỗi clip đạt đủ bốn câu chọn ý; báo cáo ghi 4 câu và lời đọc nối.
 2. Clip cùng loại và **cùng khung** video gốc (khác khung chỉ khi David yêu cầu).
-3. Mọi chữ trên clip nguyên văn (cả tiêu đề, màn chốt).
+3. Phụ đề và màn chốt nguyên văn; thẻ tiêu đề và chữ đồ hoạ khác gọn, trọn ý, chỉ nói điều người nói đã nói ở đúng đoạn đó.
 4. Không cắt vào giữa ý; lời bản cắt đã chép lại đối chiếu khớp.
 5. Phụ đề cụm khoảng 5–8 chữ (tối đa theo hồ sơ `captions.short_max_words`) không chồng chữ motion graphic; không thẻ cuối; clip dọc không thanh thời gian.
 6. Nhạc từ kho kênh, thấp hơn giọng khoảng 23 dB.

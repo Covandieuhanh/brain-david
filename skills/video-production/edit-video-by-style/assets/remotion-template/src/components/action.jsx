@@ -32,9 +32,9 @@ const Tick = ({progress, size}) => (
 
 import PROFILE from '../profile.json';
 import {SHORT_VERTICAL} from '../progress-bar.js';   // video dọc ngắn → màn chốt trên hình (10/11/2026)
-// 2 trạng thái: không câu trích dài — chỉ biểu tượng + tick + nhãn ngắn `label` (≤ 4 chữ, cụm việc nguyên văn); phụ đề vẫn chạy
+// 2 trạng thái: không câu trích dài — chỉ biểu tượng + tick + nhãn ngắn `label` (≤ 4 chữ, cụm việc gọn, trọn ý, đúng lời); phụ đề vẫn chạy
 export const Action = ({start, icon = 'checks', quote: quoteText, quoteAt, doneAt, eyebrow, label}) => {
-  // 2 trạng thái: nhãn = `label`, không có thì lấy cụm **nhấn** trong câu (cụm việc nguyên văn), tối đa 5 chữ
+  // 2 trạng thái: nhãn = `label`, không có thì lấy cụm **nhấn** trong câu (cụm việc đúng lời), tối đa 5 chữ
   const emphasisPhrase = quoteText && (quoteText.match(/\*\*([^*]+)\*\*/) || [])[1];
   const quote = PROFILE.two_states ? (label || (emphasisPhrase ? `**${emphasisPhrase.split(/\s+/).slice(0, 5).join(' ')}**` : null)) : quoteText;
   const frame = useCurrentFrame();

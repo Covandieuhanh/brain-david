@@ -12,9 +12,9 @@
     "id": "c02",
     "scenario": "Đang dựng video, muốn đặt một dòng chữ lớn trên màn hình tóm ý của David cho hay hơn.",
     "options": {
-      "A": "Rút gọn ý thành một câu mới hay hơn.",
+      "A": "Viết một câu mới hay hơn, thêm ý cho hấp dẫn.",
       "B": "Tự đặt một câu tít gây tò mò.",
-      "C": "Chỉ dùng cụm từ nguyên văn trong lời David nói, không diễn đạt lại."
+      "C": "Viết gọn nhưng trọn một ý, chỉ nói điều David đã nói ở đúng đoạn đó: không thêm ý, không đổi nghĩa, không ghép chữ rời rạc."
     }
   },
   {

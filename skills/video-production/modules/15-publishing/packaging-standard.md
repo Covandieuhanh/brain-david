@@ -22,7 +22,7 @@ description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đ
 
 ## 2. Chữ trên thumbnail
 
-- Chữ trên thumbnail là **phần đóng gói**, Claude được viết lại cho gợi câu hỏi hoặc cảm xúc, nhưng **chỉ nói điều có trong video**: không hứa điều video không có, không đặt vào ngoặc kép như lời David một câu David không nói (luật video đúng nguyên văn lời David chỉ áp cho phụ đề và chữ trong video).
+- Chữ trên thumbnail là **phần đóng gói**, Claude được viết lại cho gợi câu hỏi hoặc cảm xúc, nhưng **chỉ nói điều có trong video**: không hứa điều video không có, không đặt vào ngoặc kép như lời David một câu David không nói (luật video đúng lời David chỉ áp cho phụ đề và chữ trong video).
 - Dòng chính tối đa năm chữ; có thể thêm một dòng dẫn nhỏ khi cần. Chữ **không gọi tên chủ đề** (đó là việc của tiêu đề) mà nói điều gây tò mò: mâu thuẫn, kết quả bất ngờ, lựa chọn, nỗi lo, con số có trong video. Ví dụ dở: "CÔNG NGHỆ AI" (nhãn chủ đề). Ví dụ tốt hơn: "HỌ ĐÃ CHỌN AI", "MÌNH THÌ SAO?".
 - Chữ nói **cảm xúc hoặc kết quả**; tiêu đề nói **chủ đề**. Hiểu trong hai giây ở cỡ điện thoại (bản @160).
 - **Thumbnail tự gây hứng thú:** giao diện YouTube mới cho thumbnail rất to, tiêu đề nhỏ; người xem lướt thumbnail trước, nên không dựa vào tiêu đề để gây tò mò.

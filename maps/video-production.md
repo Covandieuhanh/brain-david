@@ -53,7 +53,7 @@ Gốc: [bản đồ bộ não](README.md). Chiến lược kênh: [content-strat
 - [03-captions](../skills/video-production/modules/03-captions/README.md) — phụ đề: video dài hộp đầy câu, video dọc cụm 5–8 chữ cỡ 58.
 - [04-framing](../skills/video-production/modules/04-framing/README.md) — khung hình: đổi khung ngang ↔ dọc, bám người nói, nâng khung.
 - [05-avoid-covering-subject](../skills/video-production/modules/05-avoid-covering-subject/README.md) — tránh che người: lớp phủ không chạm mặt, vùng an toàn.
-- [06-opening](../skills/video-production/modules/06-opening/README.md) — mở đầu 0–3 giây: câu hook, thẻ tiêu đề nguyên văn.
+- [06-opening](../skills/video-production/modules/06-opening/README.md) — mở đầu 0–3 giây: câu hook, thẻ tiêu đề gọn, trọn ý, đúng lời.
 - [07-illustration-scenes](../skills/video-production/modules/07-illustration-scenes/README.md) — cảnh minh hoạ: bố cục tự cân, motion graphics kể chuyện, ảnh thật Việt Nam.
 - [08-ending](../skills/video-production/modules/08-ending/README.md) — phần kết: màn chốt nguyên văn, thẻ cuối, dẫn bản đầy đủ.
 - [09-audio](../skills/video-production/modules/09-audio/README.md) — âm thanh: nhạc nền theo tuyến, hiệu ứng tiếng, chuẩn hoá độ lớn âm thanh −14 LUFS.
@@ -112,7 +112,7 @@ Gốc: [bản đồ bộ não](README.md). Chiến lược kênh: [content-strat
 - [video-self-balancing-layout](../knowledge-base/memory/video-self-balancing-layout.md) — Bố cục video tự cân theo nội dung, không con số cố định; graphic tránh mọi người, khung cắt bám người đang nói; khung gốc học mọi loại video ở skills/san-xuat-…
 - [video-app-kit](../knowledge-base/memory/video-app-kit.md) — Công cụ dựng: dựng thẳng trong phiên Claude bằng Remotion theo skill; bỏ app localhost:8765 (tốn token), không cài HyperFrames / Motion Studio, chỉ học ý tưởng (06/11, 10/11; gộp 15/11)
 - [video-only-own-footage](../knowledge-base/memory/video-only-own-footage.md) — Ảnh bìa, thumbnail chỉ lấy từ chính video đó; bìa podcast chỉ tiếng thì không mặt người, khớp nội dung (05/11, 06/11; gộp 15/11)
-- [video-verbatim-text](../knowledge-base/memory/video-verbatim-text.md) — Mọi chữ trên video là nguyên văn lời David và chỉ cho nội dung: không thẻ tiêu đề do AI tự rút ý, màn chốt không tự viết, không số chạy, không nhãn kỹ thuật ×1,6 / slow-mo (07/11; gộp 15/11)
+- [video-verbatim-text](../knowledge-base/memory/video-verbatim-text.md) — Phụ đề và màn chốt nguyên văn; thẻ chữ, điểm nhấn, chữ trong hình động viết gọn, trọn ý, chỉ nói điều David đã nói ở đúng đoạn đó; không ghép chữ rời rạc, không số chạy, không nhãn kỹ thuật ×1,6 / slow-mo (07/11; gộp 15/11)
 - [video-transfer-via-drive](../knowledge-base/memory/video-transfer-via-drive.md) — ~/Movies xếp theo tập; Drive covandieuhanh chỉ giữ bộ não, video gốc, thành quả video; Mac chỉ giữ việc đang làm (07/11, 08/11, 11/11; gộp 15/11)
 - [video-short-clip-standalone](../knowledge-base/memory/video-short-clip-standalone.md) — Mỗi clip ngắn cắt từ video dài phải tự có bối cảnh và nội dung riêng cho người xem độc lập, và phải đạt trọng tâm làm chủ bản thân / công việc; không chỉ cảm xúc (2026-11-06)
 - [video-long-no-cut](../knowledge-base/memory/video-long-no-cut.md) — Video dài (podcast, tâm sự, thực tế, vlog) để nguyên không cắt, kể cả khoảng lặng và tiếng ờ ừm; tính năng cắt chỉ dùng khi trích video ngắn từ video dài (David chốt 2026-11-05)

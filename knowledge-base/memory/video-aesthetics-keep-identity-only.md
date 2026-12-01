@@ -15,7 +15,7 @@ David: "Về thẩm mỹ thì tôi chỉ cần duy nhất 1 thứ là người x
 - **Học khác dùng** (David: "tôi bảo học thôi chứ chưa bảo dùng ngay"): học xong chỉ có phiếu, số đo, mã và ảnh thử; không tự đưa vào video, bản xem hay xuất lại cho tới khi David duyệt và bảo dùng.
 - Khi dựng: AI phân tích nội dung rồi chọn trong kho đã duyệt, không đổi màu, font, nền của từng cảnh, không tự chế hiệu ứng mới. Không có hiệu ứng hợp thì giữ người và phụ đề. Ngoại lệ tạm: podcast giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu podcast, nhưng vẫn vẽ theo bộ nhận diện chung.
 - Đổi bộ nhận diện chung là sửa màu chủ đạo và chữ ký nhận diện: hỏi David trước.
-- Vẫn giữ mọi quy tắc chặn cũ ([[rule-learning-is-additive]]) và chữ nguyên văn ([[video-verbatim-text]]). Liên quan [[rule-davids-content]], [[video-self-balancing-layout]], [[video-shared-identity]], [[video-storytelling-graphics]].
+- Vẫn giữ mọi quy tắc chặn cũ ([[rule-learning-is-additive]]) và chữ đúng lời David ([[video-verbatim-text]]). Liên quan [[rule-davids-content]], [[video-self-balancing-layout]], [[video-shared-identity]], [[video-storytelling-graphics]].
 
 ## Hiểu hơn cầu kì
 

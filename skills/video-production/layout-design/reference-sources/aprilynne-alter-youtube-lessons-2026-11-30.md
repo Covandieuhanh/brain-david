@@ -73,7 +73,7 @@ Các con số cô trích từ người khác (Paddy Galloway) ghi rõ ở từng
 
 ## 6. Áp dụng cho David (suy luận của AI, chưa phải quy trình)
 
-- Chữ trên thumbnail của David vẫn là nguyên văn lời David (luật video đúng nguyên văn lời David); chọn nửa câu mở vòng tò mò làm dòng dẫn, cụm then chốt tối đa năm chữ làm dòng chính.
+- Chữ trên thumbnail của David là phần đóng gói, được viết lại nhưng chỉ nói điều có trong video (luật video đúng lời David); chọn nửa câu mở vòng tò mò làm dòng dẫn, cụm then chốt tối đa năm chữ làm dòng chính.
 - Mỗi video ngang làm ít nhất hai phương án khác ý tưởng, không chỉ khác màu, để David chọn hoặc dùng tính năng thử nghiệm thumbnail của YouTube.
 - Thumbnail không lặp tiêu đề: tiêu đề nói chủ đề, thumbnail nói cảm xúc hoặc kết quả.
 

@@ -33,11 +33,11 @@ Không có điểm duyệt kế hoạch bốn phần (đã có quy trình). Hi�
 ## Tiêu chí nghiệm thu
 - Mọi kiểu có mẫu trong kho có một cảnh trong bản xem, hoặc có dòng "chưa có cảnh đủ điều kiện" / "chưa viết lại theo bộ nhận diện chung" kèm lý do; không cảnh nào dùng hiệu ứng lưu trữ.
 - Mỗi cảnh có dòng cái khó → nguyên lý → hiệu ứng; đọc lại thấy hiệu ứng sinh ra từ ý, không phải ngược lại. Đoạn dùng lại có lý do hợp riêng cho từng hiệu ứng.
-- `timestamp-table.md` ghi đủ mốc, đã xem đủ đầu / giữa / cuối từng cảnh mới ở kích thước phát hành, không che mặt, chữ đúng nguyên văn.
+- `timestamp-table.md` ghi đủ mốc, đã xem đủ đầu / giữa / cuối từng cảnh mới ở kích thước phát hành, không che mặt, chữ đúng lời.
 - Code mới, script, quy trình này nằm trong repo và đã đẩy GitHub.
 
 ## Kiểm gì
-- Chữ trên hình là nguyên văn lời người nói (luật video đúng nguyên văn lời David); lời chép sai thì sửa theo tiếng, không đoán.
+- Phụ đề và màn chốt nguyên văn; chữ đồ hoạ khác gọn, trọn ý, chỉ nói điều người nói đã nói ở đúng đoạn đó (luật video đúng lời David); lời chép sai thì sửa theo tiếng, không đoán.
 - Đoạn có người khác hiện hình chỉ dùng nội bộ; không đưa vào bài đăng.
 
 ## Lỗi hay gặp

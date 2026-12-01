@@ -28,7 +28,7 @@ Nguồn duy nhất là phần đầu `automation/wording/standalone-wording.py` 
 |---|---|
 | mã điểm duyệt thứ nhất tới thứ tư | điểm duyệt kế hoạch bốn phần · điểm chặn gửi tin, tài khoản và xoá · điểm duyệt thông tin về David · điểm xác nhận hai lần khi yêu cầu khác quy trình |
 | mã quy trình đứng một mình | tên quy trình, mã trong ngoặc: quy trình phiếu việc (mã A10) |
-| số luật của `AGENTS.md` | luật ngôn ngữ chuẩn · luật bốn bước làm việc · luật video đúng nguyên văn lời David · luật không tự động vào mạng xã hội và quyền riêng tư · luật xác nhận hai lần trước khi đổi quy trình · luật một GitHub công khai giữ toàn bộ bộ não |
+| số luật của `AGENTS.md` | luật ngôn ngữ chuẩn · luật bốn bước làm việc · luật video đúng lời David · luật không tự động vào mạng xã hội và quyền riêng tư · luật xác nhận hai lần trước khi đổi quy trình · luật một GitHub công khai giữ toàn bộ bộ não |
 | số tầng của trục tri thức | tầng 0 (trục) · tầng 1 (nguyên lý) · tầng 2 (quy trình) · tầng 3 (dữ liệu) |
 | số khối của tư duy gốc | khối 1 (Bóc tách) · khối 2 (Hành động) · khối 3 (Học và thay đổi) · khối 4 (Nghiên cứu và phát triển) |
 | số khối dựng video | tên khối, số trong ngoặc: khối làm sạch (khối 02) · khối phụ đề (khối 03) · khối dựng và kiểm tra (khối 17) (bảng đủ ở biến `VIDEO_MODULES`) |
@@ -42,7 +42,7 @@ Thêm quy trình mới vào cây quy trình thì thêm tên đầy đủ của n
 1. Viết theo chuẩn ở trên ngay từ đầu.
 2. Chạy `python3 -I automation/wording/standalone-wording.py` (kiểm tệp mới hoặc vừa sửa). Còn chỗ cần sửa thì chạy `--all --apply`, rồi **đọc lại từng câu vừa thay** như người không có ngữ cảnh, viết lại câu nào còn gượng hay lặp ý.
 3. Câu luật quan trọng (luật gốc, điểm duyệt) thì viết lại thủ công cho tự nhiên, không chỉ dựa vào thay tự động.
-4. Không sửa: lời nói nguyên văn của David trong ngoặc kép, lời trong video (luật video đúng nguyên văn lời David), sổ ghi lịch sử (nhật ký, lưu trữ, tài liệu tham khảo, nghiên cứu). Công cụ tự bỏ qua các vùng này.
+4. Không sửa: lời nói nguyên văn của David trong ngoặc kép, lời trong video (luật video đúng lời David), sổ ghi lịch sử (nhật ký, lưu trữ, tài liệu tham khảo, nghiên cứu). Công cụ tự bỏ qua các vùng này.
 
 5. **Tra soát chéo giữa các AI** (khi sửa nhiều câu luật, hoặc định kỳ): lấy ngẫu nhiên 20 câu ở các tệp luật, giao cho ít nhất một AI khác (Codex qua `automation/ai-team/codex-review.sh`, Gemini trên Chrome khi Gemini dòng lệnh không dùng được) cùng mẫu trả lời: mỗi câu một dòng "Nghĩa: … · Đứng riêng: ĐỦ NGHĨA hoặc THIẾU (thiếu gì)", chấm theo người đọc chuẩn ở mục "Chuẩn lời văn". Claude ghi câu trả lời của mình trước khi đọc câu trả lời của AI khác, rồi so: câu nào hai bên hiểu nghĩa khác nhau, hoặc ít nhất một bên báo thiếu, thì viết lại câu đó. Ghi kết quả vào `projects/ai-team/trial-log.md`.
 

@@ -79,7 +79,7 @@ Số đo màu và font dưới đây chỉ là tư liệu: kho vẽ mọi hiệu
 - Cắt cảnh mỗi 2–3 giây như Mrwhosetheboss, Mark Tilbury, Cleo Abram: họ có nhiều cảnh quay riêng cho từng ý; video người nói một máy của David không có nguồn hình đó, cắt nhanh sẽ giật.
 - Dựng hình 3D (Cleo Abram): tốn công, không có trong kho.
 - Hai người diễn hai vai (Codie Sanchez, Alex Hormozi): phụ thuộc cách quay, không phải hiệu ứng dựng.
-- Tự thêm vật so sánh hoặc lời giải thuật ngữ mà người nói không nói: trái luật video đúng nguyên văn lời David.
+- Tự thêm vật so sánh hoặc lời giải thuật ngữ mà người nói không nói: trái luật video đúng lời David.
 
 ## 4. Thêm vào skill
 

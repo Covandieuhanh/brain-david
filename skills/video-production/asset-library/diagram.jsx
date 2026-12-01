@@ -13,7 +13,7 @@
 //   'handoff' việc đi từ bên này sang bên kia: items[0] = bên giao, items[cuối] = bên nhận {label, icon}; giữa = các việc được chuyển {icon, label, at}
 //   'chain'   CHUỖI BƯỚC (học Cường Mê AI, 20/11/2026): quy trình 3–6 bước kể liền một mạch. Bước hiện đúng lúc nói, dây nối từ bước
 //             trước chạy tới (chấm sáng ở đầu dây chỉ hướng), bước đang nói viền cam, bước đã qua mờ. Dọc: cột trên → dưới · ngang: hàng
-//             trái → phải (lồng trong bố cục thì luôn cột dọc). items: [{at, label (1–3 chữ nguyên văn), icon?}]
+//             trái → phải (lồng trong bố cục thì luôn cột dọc). items: [{at, label (1–3 chữ, gọn, trọn ý, đúng lời), icon?}]
 // singlePoint: true ('layers', 'columns') — chỉ mục đang nói sáng cam, mục khác nhạt (nguyên lý "một chỗ sáng", selection-guide.md bước 4a). Mặc định tắt.
 //   'photo'     ảnh thật trong khung bo góc: {photo: 'x.jpg' (motion/public/images/), label, subtext?, credit: 'Tác giả · CC BY-SA', ratio?: 3/4, position?: '50% 30%'}
 //             — chỉ ảnh giấy phép mở dùng thương mại (Wikimedia/Openverse) hoặc ảnh David gửi; ghi nguồn vào mô tả (image-credits.txt)

@@ -1,6 +1,6 @@
 // CHỮ HIỆN TỪNG TỪ (khối 07 · luật ở motion.js): một dòng chữ hiện theo kiểu 'blur' | 'ink' | 'line', không dịch chỗ — chữ đã vào
 // là đứng yên. Giữ '\n' (xuống dòng theo cụm nghĩa) và khoảng trắng; style của dòng (font, cỡ, màu) do nơi gọi đặt như cũ.
-// TỪ NHẤN theo bộ nhận diện Sang Huỳnh: `*từ*` hoặc `*cụm từ*` → cùng font chữ to (HEAD) đậm, màu nhấn, gạch chân màu nhấn. Mỗi cụm tối đa MỘT chỗ nhấn. Chữ vẫn nguyên văn — dấu * chỉ đánh dấu, không hiện.
+// TỪ NHẤN theo bộ nhận diện Sang Huỳnh: `*từ*` hoặc `*cụm từ*` → cùng font chữ to (HEAD) đậm, màu nhấn, gạch chân màu nhấn. Mỗi cụm tối đa MỘT chỗ nhấn. Chữ không đổi — dấu * chỉ đánh dấu, không hiện.
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {wordStyle} from './motion';

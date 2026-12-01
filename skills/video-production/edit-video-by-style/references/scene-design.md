@@ -12,11 +12,11 @@ description: "Thiết kế kịch bản cảnh motion graphics: chọn bố cụ
 
 | type | Lớp | Dùng cho | props chính |
 |---|---|---|---|
-| `hook` | chữ (V4) | Thẻ tít 0–3 s — chỉ khi David yêu cầu (khối 06), chữ nguyên văn | eyebrow, lines[2], accentLine |
+| `hook` | chữ (V4) | Thẻ tít 0–3 s — chỉ khi David yêu cầu (khối 06), chữ gọn, trọn ý, đúng lời | eyebrow, lines[2], accentLine |
 | `lower` | chữ (V4) | Giới thiệu người nói khi họ tự nói tên | name, role |
 | `illustration` | **toàn màn hình** | Mọi ý cần hình: biểu tượng vẽ động single / flow / versus / count / list + nhãn tối đa 3 chữ; phụ đề vẫn chạy (khối 07) | mode, items[{icon, at, label?, good?}], label, num |
 | `emphasis` | **điểm nhấn trên người** | Câu then chốt / điểm chốt cảm xúc / lúc muốn người xem nhìn vào người nói (không zoom): làm tối viền, chữ nhấn tối đa 4 chữ trích lời hoặc biểu tượng nhỏ bật cạnh mặt (bên phía trống; khung dọc → dưới cằm). 2–5 s. Phụ đề vẫn chạy | text ('DÒNG 1\nDÒNG 2', dòng cuối màu nhấn), icon, at (giây bật), toi (true) |
-| `listItem` | nhãn (V4) | Người nói ĐẾM ý (ít nhất 3): số tròn màu nhấn + cụm việc nguyên văn, 2,5–4 s mỗi ý (học bác sĩ Tùng, HDK) | n, of (tuỳ chọn), text |
+| `listItem` | nhãn (V4) | Người nói ĐẾM ý (ít nhất 3): số tròn màu nhấn + cụm việc gọn, trọn ý, đúng lời, 2,5–4 s mỗi ý (học bác sĩ Tùng, HDK) | n, of (tuỳ chọn), text |
 | `kinetic` | chữ (V4) | Một câu khẳng định then chốt, tối đa 5 từ/dòng, 2 dòng | lines[] (in hoa, có dấu chấm cuối tạo cảm giác chốt) |
 | `action` | màn hành động (toàn cảnh) | Người nói nêu việc người xem làm được → biểu tượng vẽ dần trong vòng + ô tick bật lúc `doneAt` + NGUYÊN VĂN câu (`**cụm**` nhấn); phụ đề tạm ẩn. 1–2 / video, 3–5 s | icon, quote, quoteAt, doneAt, eyebrow (chỉ khi trích được) |
 | `callToAction` | màn chốt (toàn cảnh, khoảng 4 s cuối MỌI video) | Video lùi vào khung bo góc phía trên + biểu tượng theo kiểu (tick nhỏ + tiếng ting sau 1,6 s) + câu chốt NGUYÊN VĂN câu David nói cuối video (khối 08); phụ đề nhường. Podcast: chỉ ô câu chốt giữa sân khấu | text, kind (comment · save · follow · share) |
@@ -32,7 +32,7 @@ Các variant/loại cảnh này sinh ra từ nội dung một video cụ thể. 
 Đổi tên prop cho hợp nội dung — `jobs` chỉ là tên lịch sử, nghĩa là "các mục".
 
 ## Mở đầu 3 giây
-Mở đầu: `../../shared-rules.md` mục 2 và khối 06. Khi David yêu cầu thẻ tiêu đề `hook`: `start: 0`, `end` ≈ 3 s (kết thúc ở chỗ ngắt câu gần nhất); `lines` = cụm nguyên văn then chốt nhất (2 dòng in hoa, tối đa 4 từ/dòng, dòng nhấn là ý "đắt" nhất), `eyebrow` trích lời hoặc bỏ trống; không câu kéo ("SỐC", "bí mật…"). Cảnh khác bắt đầu sau `end` của hook. Chế độ ghép nhiều clip: đoạn ghép mở đầu đóng vai trò này (mục 2d của chế độ ghép nhiều clip).
+Mở đầu: `../../shared-rules.md` mục 2 và khối 06. Khi David yêu cầu thẻ tiêu đề `hook`: `start: 0`, `end` ≈ 3 s (kết thúc ở chỗ ngắt câu gần nhất); `lines` = ý then chốt nhất viết gọn, trọn ý, chỉ nói điều người nói đã nói (đọc riêng vẫn hiểu, không ghép chữ rời rạc; 2 dòng in hoa, tối đa 4 từ/dòng, dòng nhấn là ý "đắt" nhất), `eyebrow` trích lời hoặc bỏ trống; không câu kéo ("SỐC", "bí mật…"). Cảnh khác bắt đầu sau `end` của hook. Chế độ ghép nhiều clip: đoạn ghép mở đầu đóng vai trò này (mục 2d của chế độ ghép nhiều clip).
 
 ## Chọn loại cảnh từ lời nói
 
@@ -49,11 +49,11 @@ Dùng `lower` nếu người nói giới thiệu tên.
 - **Không chồng 2 lớp phủ cùng lúc** (thẻ + chữ to). Cảnh toàn màn hình che hết nên không cần lớp khác. Không hai cảnh cùng kiểu liền nhau (khối 07 mục 3).
 - Thẻ toàn cảnh: cửa sổ cảnh khớp đúng câu được trích (`start` ≈ `quoteAt`, `end` ≈ hết câu) vì phụ đề nhường trong cảnh — không để cảnh kéo sang câu khác. Không để cảnh tồn tại khi người nói đã sang ý khác.
 - `start` của cảnh = lúc bắt đầu câu liên quan (lấy từ srt), lệch sớm 0,1–0,3 s cũng được; các phần tử bên trong hiện đúng lúc từ khoá được nói (`at`, `footerAt`... theo giây tuyệt đối).
-- **Chữ hiệu ứng = trích, không diễn đạt lại.** Được BỎ BỚT chữ cho ngắn (tối đa 4–5 từ/dòng), KHÔNG được đổi chữ của người nói bằng chữ của mình. Mọi từ trên màn hình phải có trong câu nói cùng mốc (sửa chính tả lỗi Whisper thì được).
+- **Chữ hiệu ứng = gọn, trọn ý, đúng lời ở đoạn đó** (luật video đúng lời David). Được viết gọn như các kênh YouTube hình mẫu (tối đa 4–5 từ/dòng), nhưng phải trọn một ý, đọc riêng vẫn hiểu, và chỉ nói điều người nói đã nói ở cùng mốc: không thêm ý, không đổi nghĩa, không ghép các chữ rời rạc. Ví dụ ghép sai: câu "tập đoàn lớn và công ty lớn cũng tập trung rất mạnh vào công nghệ và AI" thành hai mảnh "tập đoàn lớn / công nghệ và AI"; viết gọn đúng là "Tập đoàn lớn và công ty lớn cũng tập trung mạnh vào công nghệ và AI" (bỏ "những", "họ", "rất", không thêm chữ nào David không nói).
   Giữ nguyên: tên riêng, con số/mốc giờ, vế đối lập ("nhiều… nhưng…"), từ phủ định, từ chỉ mức độ ("một trong rất nhiều").
   Ví dụ David đã chỉ ra: nói "có thể dùng AI để tìm được hết" thành "DÙNG AI / TÌM ĐƯỢC HẾT", không phải "HỎI AI LÀ RA";
   nói "dương khí nhiều nhưng rất dễ nhiễm lạnh" thì giữ cả hai vế, không cắt còn "Rất dễ nhiễm lạnh".
-  Toàn bộ lời nói đã có ở phụ đề — chữ hiệu ứng chỉ nhấn ý, nên càng phải đúng chữ người nói.
+  Toàn bộ lời nói đã có ở phụ đề — chữ hiệu ứng chỉ nhấn ý, nên càng phải đúng ý người nói.
 - Mỗi chữ/nhãn phải là **điều người nói đang nói ở đúng mốc đó**. Khi họ nêu một tên (phương pháp, sản phẩm, địa danh, người), nhãn lúc đó chính là cái tên — không đổi thành mô tả chung. Đọc lại từng nhãn đối chiếu câu nói cùng mốc trước khi render.
 
 ## Vùng an toàn

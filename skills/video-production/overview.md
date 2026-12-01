@@ -11,7 +11,7 @@ Thư mục này chứa **toàn bộ bộ skill dựng video**: 3 skill, mẫu d�
 | `edit-video-by-style/` — **1 video** | Gửi 1 video nói trước camera, nói "làm video này" | Giữ nguyên hình, phủ hiệu ứng và phụ đề |
 | `edit-video-by-style/` — **ghép nhiều video** | Gửi từ 2 clip trở lên, nói "ghép thành 1 video" | Tự sắp mạch, trích dẫn clip minh hoạ; tự kiểm kế hoạch rồi render |
 | `edit-podcast/` — **podcast** | Gửi file tiếng/video và nói "podcast" | Toàn bộ khung là đồ hoạ chuyển động, thanh thời gian |
-| `cut-highlights/` — **cắt highlight** | Gửi 1 video dài (YouTube, podcast đã dựng, hoặc thư mục dự án của nó), nói "cắt highlight" hoặc `/cut-highlights` | Các clip tự chọn ý, **cùng khung video gốc**, mỗi clip một ý trọn, **cùng loại với video gốc**; thẻ tiêu đề nguyên văn, phụ đề cụm 5–8 chữ, cắt cứng; kèm lịch đăng, mô tả và bình luận ghim |
+| `cut-highlights/` — **cắt highlight** | Gửi 1 video dài (YouTube, podcast đã dựng, hoặc thư mục dự án của nó), nói "cắt highlight" hoặc `/cut-highlights` | Các clip tự chọn ý, **cùng khung video gốc**, mỗi clip một ý trọn, **cùng loại với video gốc**; thẻ tiêu đề gọn, trọn ý, đúng lời, phụ đề cụm 5–8 chữ, cắt cứng; kèm lịch đăng, mô tả và bình luận ghim |
 | `analyze-reference-video/` — **học mẫu** | Gửi video mẫu, nói "học cái này" | Phiếu học để duyệt, rồi thêm vào kho trình bày |
 | `multichannel-distribution/` — **trọn gói** | Gửi tài nguyên mới (thường không kèm yêu cầu) | Lọc → dựng → gói đăng (David tự đăng) → số liệu |
 

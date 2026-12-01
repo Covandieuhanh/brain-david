@@ -19,7 +19,7 @@
 //             props: title? · items: [{text, at}] · (mọi props của 'person-box': anchor, frame…) · surface? (xem FullShell)
 //             Dùng cho "trong video này có 3 điều", nhắc lại các ý đã qua. Cũng đặt được làm content {type: 'contents'} của 'person-box'.
 //  'progress' THANH TIẾN TRÌNH Ý: một đường nối các nút 1…n, nút đang tới sáng lên, thẻ tên ý hiện dưới nút.
-//             props: number (ý thứ mấy) · total · label? ('Ý' / 'Bước'…, nguyên văn) · name (tên ý, nguyên văn). Thay màn chương khi
+//             props: number (ý thứ mấy) · total · label? ('Ý' / 'Bước'…, đúng lời) · name (tên ý, gọn, trọn ý, đúng lời). Thay màn chương khi
 //             video đi theo danh sách (mẹo 1, 2, 3); người xem thấy mình đang ở đâu.
 //  'beside-person' MẠCH HÌNH CẠNH NGƯỜI (kiểu bảng phấn của Ali): người giữ nguyên khung, hình (illus / diagram / cảnh tự vẽ 'drawing')
 //             vẽ thẳng vào khoảng trống sát người, KHÔNG thẻ nền — như vẽ lên tường phía sau. Hợp khung ngang, đoạn giải thích dài
@@ -30,7 +30,7 @@
 //  'right-or-wrong' CẶP ĐỪNG / HÃY LẶP KHUÔN: nhãn mục + hai ô ✗ (sai) / ✓ (đúng), cùng một chỗ cho mọi cặp — người xem học khuôn một
 //             lần, sau chỉ nhìn chỗ đổi. Dọc: ô trên đầu người nếu mặt đủ thấp, không thì người xuống nửa dưới (person-box personAtBottom).
 //             Ngang: vào khoảng trống cạnh người, chật thì person-box. props: pairs: [{label?, at, wrong: SOURCE, right: SOURCE, rightAt?}]
-//             · wrongText? ('ĐỪNG') · rightText? ('HÃY') — chữ nguyên văn lời người nói ("SAI"/"ĐÚNG", "THAY VÌ"/"HÃY"…)
+//             · wrongText? ('ĐỪNG') · rightText? ('HÃY') — chữ đúng lời người nói ("SAI"/"ĐÚNG", "THAY VÌ"/"HÃY"…)
 //  'top-bottom' ĐỐI CHIẾU SONG SONG: hai hình cùng chạy — dọc xếp trên/dưới, ngang trái/phải; nhãn nhỏ ở góc mỗi hình.
 //             props: top: SOURCE & {label?} · bottom: SOURCE & {label?}. Không có chữ lớn → nên để keepCaptions: true.
 //  'circle-box'   HÌNH TOÀN KHUNG + NGƯỜI NÓI Ô TRÒN: lời đang tả chi tiết một thứ cần nhìn kỹ; người thu vào ô tròn (dọc: giữa, trên

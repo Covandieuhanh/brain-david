@@ -12,7 +12,7 @@ metadata:
 4. Motion graphic không có gì cố định: vị trí, cỡ, tỉ lệ ô thu nhỏ (không bắt buộc 16:9), phía đặt thẻ đều được tự bố trí theo video. Khung có nhiều người thì graphic **không được đè hay làm mờ bất kỳ ai**; khung cắt, chuyển cảnh, ô thu nhỏ **bám đúng người đang nói** (không dùng hiệu ứng zoom vào / ra — [[video-storytelling-graphics]]).
 5. Bộ não có **khung gốc để học mọi loại video sau này**, càng học thì càng thêm tài nguyên để tự chọn khi dựng.
 
-Vẫn giữ: chuẩn âm lượng ([[video-music-by-track]]), không che mặt (thu người vào ô thì không tính là che), chữ nguyên văn ([[video-verbatim-text]]), phụ đề luôn chạy. Với vài video đầu tiên dùng bố cục mới, Claude chụp khung cho David duyệt trước khi render.
+Vẫn giữ: chuẩn âm lượng ([[video-music-by-track]]), không che mặt (thu người vào ô thì không tính là che), chữ đúng lời David ([[video-verbatim-text]]), phụ đề luôn chạy. Với vài video đầu tiên dùng bố cục mới, Claude chụp khung cho David duyệt trước khi render.
 
 **Why:** con số cố định buộc mọi video theo cùng một mẫu, không hợp với nội dung.
 

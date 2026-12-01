@@ -29,7 +29,7 @@ David duyệt hướng học: *"học để tự động áp dụng chứ không
 | `review-scenes.mjs` | soát: nhãn > 4 chữ · hình phủ > 45 % thời lượng · thiếu dòng `Tiết chế:` | `scripts/review-scenes.mjs` | có |
 
 ## 4. Không lấy
-Màu, font, kiểu vẽ của nguồn · đồng hồ điểm chạy số (trái luật chữ nguyên văn, không số chạy) · khung điện thoại kêu gọi, nút "Following" giả · đường cong chuyển động, đồng xu 3D, poster chữ lặp tiếng Anh (món trang trí, không giúp hiểu thêm) · ảnh AI người nước ngoài (chỉ ảnh Việt Nam) · nhãn tự đặt kiểu "NGUYÊN LÝ" (chữ phải nguyên văn) · phụ đề chữ nhỏ viết thường (kênh giữ cụm 5–8 chữ, cỡ 58).
+Màu, font, kiểu vẽ của nguồn · đồng hồ điểm chạy số (trái luật video đúng lời David, không số chạy) · khung điện thoại kêu gọi, nút "Following" giả · đường cong chuyển động, đồng xu 3D, poster chữ lặp tiếng Anh (món trang trí, không giúp hiểu thêm) · ảnh AI người nước ngoài (chỉ ảnh Việt Nam) · nhãn tự đặt kiểu "NGUYÊN LÝ" (chữ chỉ nói điều người nói đã nói) · phụ đề chữ nhỏ viết thường (kênh giữ cụm 5–8 chữ, cỡ 58).
 
 ## 5. Ý về quy trình (để đợt riêng)
 Nguồn cho Claude tự xem lại từng khung và chấm điểm, đạt 8/10 mới cho qua. Hệ David đã có `review-scenes.mjs` + xem ảnh tĩnh; chấm điểm theo thang có thể thêm sau nếu David muốn.

@@ -32,7 +32,7 @@ Khi nhận một tài nguyên, Claude làm liên tục tới **kết quả xem �
 Với bước có nhãn *(bước nhẹ)*, Claude nhắc đổi sang mô hình chi phí thấp hơn (`../../working-standards.md` mục 3 "Trong lúc làm").
 
 ## Luật riêng của skill
-- Chung (tiết kiệm, lệnh nền, báo cáo): `working-standards.md`. Video (nhạc, chữ nguyên văn, video dài không cắt, ảnh chỉ Việt Nam): `shared-rules.md`; hình của chính video: khối thumbnail (khối 14).
+- Chung (tiết kiệm, lệnh nền, báo cáo): `working-standards.md`. Video (nhạc, chữ đúng lời David, video dài không cắt, ảnh chỉ Việt Nam): `shared-rules.md`; hình của chính video: khối thumbnail (khối 14).
 - Claude không đăng bài, không can thiệp vào mật khẩu, cài đặt tài khoản mạng xã hội (AGENTS, luật không tự động vào mạng xã hội và quyền riêng tư); khối đăng bài (khối 19) tạm ngưng.
 - **Sổ danh mục là nơi duy nhất ghi trạng thái** (lọc → dựng → xong → đã đăng + link).
 - **Thiết bị chỉ dựng video** (cài bằng `install-brain.sh --video-only`: Windows qua WSL2, Mac khác): bước 0–6 làm giống hệt Mac chính. Bàn giao bằng `ready-to-post.sh send <tên>`; máy Windows này giữ đăng nhập Google Drive nhưng không đồng bộ về máy (`projects/drive-storage.md` mục "Máy Windows": lệnh tự chép từ phía Windows lên `videos/<mã video gốc>/<ngày>-<tên>/ready-to-post/`, dự án bằng `save-to-drive.sh`); không có trang xem kết quả và không có bot Telegram (`report.sh` chỉ chạy trên Mac chính, `automation/mac-only-list.txt`): bỏ bước báo Telegram, báo kết quả ngay trong chat. Bước 7: gói đăng ở `<tập>/ready-to-post/`, David tự đăng. Video gốc tải bằng link David gửi.

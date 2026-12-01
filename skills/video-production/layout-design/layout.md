@@ -4,7 +4,7 @@ description: "Danh mục bố cục video để chọn (không phải công th�
 
 # Danh mục bố cục
 
-Đây là danh mục để chọn, không phải công thức. Mọi kiểu vẽ theo một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho"); người dựng chỉ chọn kiểu trong kho đã duyệt, không đổi thẩm mỹ từng cảnh. `diagram`, `illustration`, `card` và `layout right-or-wrong` dùng được: bố cục có hình mẫu, thẩm mỹ theo bộ chung. Các kiểu tự chế (`action`, `emphasis`, `kinetic`, `hook`, `listItem`…, các kiểu `StitchLine` ngoài thẻ tên và câu then chốt) nằm ở `archived-effects.json`, không chọn cho video mới. Chữ trong thẻ là nguyên văn lời người nói.
+Đây là danh mục để chọn, không phải công thức. Mọi kiểu vẽ theo một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho"); người dựng chỉ chọn kiểu trong kho đã duyệt, không đổi thẩm mỹ từng cảnh. `diagram`, `illustration`, `card` và `layout right-or-wrong` dùng được: bố cục có hình mẫu, thẩm mỹ theo bộ chung. Các kiểu tự chế (`action`, `emphasis`, `kinetic`, `hook`, `listItem`…, các kiểu `StitchLine` ngoài thẻ tên và câu then chốt) nằm ở `archived-effects.json`, không chọn cho video mới. Chữ trong thẻ viết gọn, trọn ý, chỉ nói điều người nói đã nói ở đúng đoạn đó.
 Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = mới học ý tưởng, cần viết code khi có video cần dùng.
 
 ## Khung bo tròn cho hình chèn
@@ -90,7 +90,7 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 | Kiểu | Hợp khi | Ngang / dọc | Code |
 |---|---|---|---|
 | **Khung chủ thể** (`subject-frame.py`): chủ thể tách thành khung bo góc trên nền kênh | quay màn hình điện thoại / laptop, vật, người nhỏ giữa nhiều chi tiết thừa | ngang (dọc: chưa thử) | có |
-| **Bảng ghi chú chạy** (`NOTES` trong scenes.js): tên phần + ý nguyên văn cộng dồn, luôn hiện ở phần khung trống, khi cảnh hiện thì bảng nhường chỗ | video nhiều thông tin, cuộc gọi, bài giảng, người nói không nhìn camera | ngang (dọc: chưa thử) | có |
+| **Bảng ghi chú chạy** (`NOTES` trong scenes.js): tên phần + ý chính viết gọn, đúng lời, cộng dồn, luôn hiện ở phần khung trống, khi cảnh hiện thì bảng nhường chỗ | video nhiều thông tin, cuộc gọi, bài giảng, người nói không nhìn camera | ngang (dọc: chưa thử) | có |
 
 ## Cách nối giữa bố cục
 

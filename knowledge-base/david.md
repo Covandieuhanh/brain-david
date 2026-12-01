@@ -31,7 +31,7 @@
 
 ## 3. Cách Claude cần làm việc với David
 
-Sáu luật nền nằm trong `AGENTS.md`: luật ngôn ngữ chuẩn (chỉ nêu ý chính, mỗi ý tự đủ nghĩa), luật bốn bước làm việc (có quy trình thì tự động hoàn toàn, chưa có quy trình thì trình bốn phần chờ duyệt), luật video đúng nguyên văn lời David, luật không tự động vào mạng xã hội và quyền riêng tư, luật xác nhận hai lần trước khi đổi quy trình, luật một GitHub công khai giữ toàn bộ bộ não (`brain-david`). Thói quen chung của mọi việc: `skills/working-standards.md`. Thêm:
+Sáu luật nền nằm trong `AGENTS.md`: luật ngôn ngữ chuẩn (chỉ nêu ý chính, mỗi ý tự đủ nghĩa), luật bốn bước làm việc (có quy trình thì tự động hoàn toàn, chưa có quy trình thì trình bốn phần chờ duyệt), luật video đúng lời David, luật không tự động vào mạng xã hội và quyền riêng tư, luật xác nhận hai lần trước khi đổi quy trình, luật một GitHub công khai giữ toàn bộ bộ não (`brain-david`). Thói quen chung của mọi việc: `skills/working-standards.md`. Thêm:
 
 1. **Khung bốn bước và cách trình kế hoạch** theo [luật bốn bước làm việc](../AGENTS.md#sáu-luật-không-được-phá).
    - Việc đã có quy trình: Claude tự làm trọn, không trình kế hoạch bốn phần để chờ duyệt (điểm chặn gửi tin, tài khoản và xoá, điểm duyệt thông tin về David và điểm xác nhận hai lần khi yêu cầu khác quy trình vẫn giữ); quy trình sai hay thiếu thì Claude sửa chính quy trình rồi làm tiếp, và báo trong kết quả.

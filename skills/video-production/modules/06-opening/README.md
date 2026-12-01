@@ -51,5 +51,5 @@ Mọi video theo khung ba đoạn:
   Rồi đặt cảnh `IntroTitle` trong `scenes.js` phủ đúng cửa sổ intro và ghi `intro: {start, end}` trong `projects.js`.
 - **Video dài trên 3 phút và podcast:** mở đầu đại diện là một ý trọn, tối đa khoảng 30 giây, làm sau khi render bằng `teaser.py` (câu then chốt nguyên văn, trọn câu); intro riêng đặt ngay sau teaser theo cùng cách.
 - **Vlog:** đoạn ghép mở vlog (multi-segment-video 2d) chính là intro riêng; câu then chốt giữ tiếng đứng trước làm mở đầu đại diện.
-- **Highlight:** thẻ câu then chốt nguyên văn 0–2,5 giây trên khoảnh khắc mở đầu (`cut-highlights` luật 7), không intro.
+- **Highlight:** thẻ câu then chốt gọn, trọn ý, đúng lời 0–2,5 giây trên khoảnh khắc mở đầu (`cut-highlights` luật 7), không intro.
 - Thẻ chữ mở đầu được phép đè lên người trong 0–2,5 giây (khối 05 vẫn chuyển sang toàn màn hình nếu thẻ che mặt hoặc thân trên). `hook` hai dòng ở khung ngang đang bị cắt mất dòng hai: khung ngang dùng `IntroTitle`.

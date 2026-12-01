@@ -20,7 +20,7 @@ Luật nội dung của skill gốc vẫn áp dụng. Lệnh chạy quá 2 phút
 
 ## Luật riêng (kiểm lại trước khi bàn giao)
 
-Luật chung về video ở `../shared-rules.md` (chữ nguyên văn, không cắt video dài, hình, nhận diện, phát hành, số liệu). Luật RIÊNG của podcast:
+Luật chung về video ở `../shared-rules.md` (chữ đúng lời David, không cắt video dài, hình, nhận diện, phát hành, số liệu). Luật RIÊNG của podcast:
 
 - **Chỉ nội dung gốc**: Claude không ghép thêm lời, không dùng giọng đọc máy, không tự đặt nhãn người nói ("Người dẫn", "Khách mời"…). Tên người nói chỉ ghi khi có trong lời nói hoặc do David cung cấp; tên chương trình chỉ ghi khi David cung cấp.
 - **Không cắt gì** (shared-rules mục 2 "Nhịp"): giữ cả khoảng lặng, ngập ngừng, câu nói lại, phần đầu và phần cuối. Nội dung chạm lằn ranh chỉ được cảnh báo ở phiếu lọc, David quyết định. Riêng highlight podcast thì cắt sạch (skill cut-highlights, `create-podcast.sh … trim-excess`).
@@ -134,7 +134,7 @@ Claude gửi `final-video.mp4` (+ thumbnail nếu có) (SendUserFile). Báo cáo
 
 ## Tiêu chí nghiệm thu
 1. Claude không hỏi giữa chừng, trừ khi có tín hiệu nặng; có chụp thử để Claude tự rà soát trước khi render; báo cáo có "đã chọn X vì Y".
-2. Chỉ nội dung gốc, giữ trọn tập; chữ trên video là nguyên văn; không có số tập, ngày tháng; chữ intro riêng chỉ có tên TRAINER DAVID CƯỜNG.
+2. Chỉ nội dung gốc, giữ trọn tập; phụ đề và màn chốt nguyên văn, chữ đồ hoạ khác gọn, trọn ý, đúng lời ở đoạn đó; không có số tập, ngày tháng; chữ intro riêng chỉ có tên TRAINER DAVID CƯỜNG.
 3. Sân khấu, sóng âm, thanh thời gian chạy suốt video; màu sóng âm đúng người nói.
 4. Hình phủ khoảng 30% thời lượng, dày hơn ở đoạn khó, không để trống lâu ở phần đầu.
 5. Phụ đề đúng chữ, đủ dấu, khớp lượt người nói; không có gì tràn vùng đỏ.

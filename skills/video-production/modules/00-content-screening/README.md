@@ -37,7 +37,7 @@ Mọi tài nguyên đều **phân đủ theo cả ba hướng** (mục 0b "Phân
    - **Bối cảnh**: đoạn mở phải đủ để người xem hiểu ai đang nói gì; thiếu thì kéo thêm câu bối cảnh liền trước, không tự viết lời dẫn.
    - **Ý trọn**: vào / ra ở cuối câu, bắt chỗ lặng gần nhất; không cắt giữa lập luận. Trong mỗi đoạn để nguyên (shared-rules mục 2 "Nhịp").
    - **Lời trỏ về trước** ("như em nói lúc nãy", "cái vừa nãy"): kéo theo đoạn được nhắc, hoặc bỏ câu trỏ đó.
-   - **Điểm nối**: giữ thứ tự buổi nói; hai đoạn không nối liền ý thì chèn thẻ chương bằng chữ nguyên văn của David.
+   - **Điểm nối**: giữ thứ tự buổi nói; hai đoạn không nối liền ý thì chèn thẻ chương viết gọn, trọn ý, chỉ nói điều David đã nói.
 4. **Ý dùng cho công việc** (nội bộ, không đăng): mỗi hướng có bản thì rút 2–4 ý: nỗi đau · cách làm / giải pháp · câu dùng khi tư vấn hoặc đứng lớp · mốc. Lấy từ lời trong tập, không bịa đặt.
 5. **Ghi lại** (bắt buộc, kể cả tập ⛔ / 🗂 và hướng không ra bản):
    - `<thư mục tập>/direction-split.md` theo mẫu [direction-split-template.md](direction-split-template.md): bảng đoạn, danh sách đoạn từng bản, điểm nối cần soát, lằn ranh, ý dùng cho công việc. Phiên dựng sau chỉ cần đọc file này và bản lời là cắt được.

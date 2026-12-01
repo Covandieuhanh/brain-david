@@ -3,7 +3,7 @@
  "name": "Cắt đoạn nổi bật thành clip ngắn",
  "process": "skills/video-production/cut-highlights/SKILL.md",
  "skill": "skills/video-production/cut-highlights",
- "reminder": "Clip cùng khung với video gốc; mọi chữ là nguyên văn lời người nói. Mỗi clip dựng trong dự án riêng bằng khuôn dựng duy nhất (create-video.sh, phiếu quy trình dựng video tự quay (mã B6); nguồn podcast thì phiếu quy trình dựng podcast thành video đồ hoạ (mã B7)) và phải đạt trước khi giao.",
+ "reminder": "Clip cùng khung với video gốc; phụ đề và màn chốt nguyên văn lời người nói; thẻ tiêu đề và chữ đồ hoạ khác viết gọn, trọn ý, chỉ nói điều người nói đã nói ở đúng đoạn đó. Mỗi clip dựng trong dự án riêng bằng khuôn dựng duy nhất (create-video.sh, phiếu quy trình dựng video tự quay (mã B6); nguồn podcast thì phiếu quy trình dựng podcast thành video đồ hoạ (mã B7)) và phải đạt trước khi giao.",
  "outputs": [],
  "steps": [
   {
