@@ -93,8 +93,11 @@ const PlainCard = ({start, title, lines = [], width, frame, fontSize, wordStyleV
       const itemSize = line.large ? Math.max(fontSize * 0.8, Math.min(fontSize * 1.35, (width - fontSize * 2.6) / (0.46 * Math.max(4, line.text.length)))) : fontSize * 0.7;   // chữ to: co cho vừa một dòng, không nhỏ hơn 0,8 — dài quá thì xuống dòng; dòng thường 0,7 đậm 700 cho rõ (David góp ý 01/12/2026)
       const lineHeight = 1.18, bulletThickness = Math.max(4, fontSize * 0.08);
       return (
+        // dòng chưa tới lượt nói thì chưa chiếm chỗ: khung lớn dần theo từng dòng, không hiện khung trống trước nội dung (David góp ý 01/12/2026)
+        frame < appearFrame ? null :
         <div key={i} style={{alignSelf: 'flex-start', display: 'flex', alignItems: 'flex-start', gap: fontSize * 0.28,
-          opacity: (1 - 0.45 * strike) * (frame < appearFrame ? 0 : 1)}}>
+          opacity: 1 - 0.45 * strike, overflow: frame < appearFrame + 8 ? 'hidden' : undefined,
+          maxHeight: frame < appearFrame + 8 ? ease(frame, appearFrame, appearFrame + 8) * itemSize * lineHeight * 4 : undefined}}>
           {lines.length > 1 && <div style={{flex: 'none', width: fontSize * 0.3, height: bulletThickness, borderRadius: 4, background: COLORS.accent, marginTop: itemSize * lineHeight / 2 - bulletThickness / 2,
             opacity: Math.min(1, popProgress * 1.4)}} />}
           <div style={{position: 'relative', minWidth: 0}}>
@@ -230,10 +233,12 @@ const SideCard = ({sceneId, start, side, anchor, title, lines, number}) => {
   const frame = useCurrentFrame();
   const {durationInFrames: duration} = useVideoConfig();
   const faceData = FACES[sceneId] || {centerX: 0.5, centerY: 0.42, width: 0.18};
-  const opacity = Math.min(ease(frame, 0, 10), ease(frame, duration - 6, duration, 1, 0, Easing.in(Easing.cubic)));
+  // thẻ vào cùng nội dung đầu tiên (tiêu đề, hoặc dòng đầu khi không có tiêu đề), không hiện khung trống trước (David góp ý 01/12/2026)
+  const firstFrame = title ? 0 : Math.max(0, relativeFrame(lines?.[0]?.at ?? start, start) - 4);
+  const opacity = Math.min(ease(frame, firstFrame, firstFrame + 10), ease(frame, duration - 6, duration, 1, 0, Easing.in(Easing.cubic)));
   const blurFilter = opacity < 1 && frame > duration / 2 ? `blur(${(8 * (1 - opacity)).toFixed(2)}px)` : undefined;   // ra: mờ nhoè + tan (motion.js luật 5)
   if (!IS_LANDSCAPE) {   // dọc: một thẻ hẹp phía dưới mặt, trên dải phụ đề — ít chữ cùng lúc
-    const slide = (1 - ease(frame, 0, 14)) * 60;
+    const slide = (1 - ease(frame, firstFrame, firstFrame + 14)) * 60;
     // thẻ ở chỗ trống cạnh mặt (mẫu Sang Huỳnh): mặc định dưới mặt; mặt thấp tới dải thẻ thì đặt ở khoảng trống giữa dấu góc và đỉnh đầu,
     // chữ thu theo khoảng trống đó (bản xem 28/11/2026: thẻ che cằm)
     const faceHeight = faceData.height || faceData.width * 0.6, placeAbove = (faceData.centerY + faceHeight / 2) * HEIGHT + HEIGHT * 0.03 > SAFE.overlayTop;
@@ -253,7 +258,7 @@ const SideCard = ({sceneId, start, side, anchor, title, lines, number}) => {
   if (space.width < minimumWidth) return <PersonFrame sceneId={sceneId} start={start} anchor={anchor || side} content={{type: 'card', props: {title, lines, number}}} />;
   const cardWidth = Math.min(WIDTH * 0.34, space.width);
   const left = space.oppositeSide === 'left' ? space.x1 - cardWidth : space.x0;     // sát người được bám
-  const slide = (1 - ease(frame, 0, 14)) * 60 * (space.oppositeSide === 'right' ? 1 : -1);
+  const slide = (1 - ease(frame, firstFrame, firstFrame + 14)) * 60 * (space.oppositeSide === 'right' ? 1 : -1);
   const fontSize = Math.min(HEIGHT * 0.055, cardWidth / 9);
   return (
     <AbsoluteFill style={{opacity, filter: blurFilter}}>

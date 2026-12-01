@@ -349,20 +349,22 @@ export const GreetingCard = ({start, eyebrow, chips = [], top, middle, bottom, o
   const frame = useCurrentFrame();
   const {durationInFrames: duration, width: frameWidth, height: frameHeight} = useVideoConfig();
   const unit = frameHeight * 0.022, x = onRight ? 0.66 * frameWidth : 0.04 * frameWidth, boxWidth = 0.3 * frameWidth;
-  const eyebrowProgress = easeRange(frame, 0, 12, EASE_EXPO), topProgress = top ? easeRange(framesSince(frame, top.at, start), -4, 10, EASE_EXPO) : 0, exit = sceneExit(frame, duration);
+  // thẻ nào cũng vào cùng nội dung đầu tiên của nó, phần chưa nói chưa chiếm chỗ (David góp ý 01/12/2026: "nếu chưa cần đến thì đừng hiển thị trước")
+  const firstChipFrame = chips.length ? framesSince(frame, chips[0].at, start) : -1;
+  const eyebrowProgress = eyebrow ? easeRange(frame, 0, 12, EASE_EXPO) : easeRange(firstChipFrame, 0, 12, EASE_EXPO), chipRowProgress = chips.length ? easeRange(firstChipFrame, 0, 10, EASE_EXPO) : 0, topProgress = top ? easeRange(framesSince(frame, top.at, start), -4, 10, EASE_EXPO) : 0, exit = sceneExit(frame, duration);
   const cardBox = {position: 'absolute', left: x, width: boxWidth, background: PALETTE.creamSurface, borderRadius: unit * 0.6, boxShadow: '0 18px 50px rgba(0,0,0,.35)',
     padding: unit * 0.9, boxSizing: 'border-box'};
   return (
     <AbsoluteFill style={{opacity: exit}}>
       {(eyebrow || chips.length > 0) && <div style={{...cardBox, top: 0.07 * frameHeight, opacity: eyebrowProgress, transform: `translateY(${(1 - eyebrowProgress) * 16}px)`}}>
         {eyebrow && <div style={{fontFamily: BODY, fontWeight: 800, fontSize: unit * 0.7, color: PALETTE.accent, letterSpacing: 1.5, textTransform: 'uppercase'}}>{eyebrow}</div>}
-        <div style={{display: 'flex', gap: unit * 0.5, marginTop: unit * 0.6}}>{chips.map((chip, i) => { const progress = easeRange(framesSince(frame, chip.at, start), 0, 10, EASE_BACK); return (
+        {chipRowProgress > 0 && <div style={{display: 'flex', gap: unit * 0.5, marginTop: unit * 0.6 * chipRowProgress, maxHeight: chipRowProgress * unit * 2.2, overflow: chipRowProgress < 1 ? 'hidden' : undefined}}>{chips.map((chip, i) => { const progress = easeRange(framesSince(frame, chip.at, start), 0, 10, EASE_BACK); return (
           <div key={i} style={{background: PALETTE.accent, color: PALETTE.white, fontFamily: BODY, fontWeight: 700, fontSize: unit * 0.85, borderRadius: 99,
-            padding: `${unit * 0.3}px ${unit * 0.8}px`, opacity: progress, transform: `scale(${0.7 + 0.3 * progress})`}}>{chip.text}</div>); })}</div></div>}
-      {top && <div style={{...cardBox, top: 0.27 * frameHeight, minHeight: 0.26 * frameHeight, opacity: topProgress, transform: `translateY(${(1 - topProgress) * 18}px)`}}>
+            padding: `${unit * 0.3}px ${unit * 0.8}px`, opacity: progress, transform: `scale(${0.7 + 0.3 * progress})`}}>{chip.text}</div>); })}</div>}</div>}
+      {top && <div style={{...cardBox, top: 0.27 * frameHeight, opacity: topProgress, transform: `translateY(${(1 - topProgress) * 18}px)`}}>
         <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: unit * 2.4, color: PALETTE.text, textTransform: 'uppercase', lineHeight: 1}}>{top.text}</div>
-        {middle && <div style={{fontFamily: BODY, fontSize: unit * 0.85, color: PALETTE.mutedLight, marginTop: unit * 0.3, opacity: easeRange(framesSince(frame, middle.at, start), 0, 10)}}>{middle.text}</div>}
-        {bottom && <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: unit * 2.4, color: PALETTE.text, textTransform: 'uppercase', lineHeight: 1, marginTop: unit * 0.7}}>
+        {middle && framesSince(frame, middle.at, start) >= 0 && <div style={{fontFamily: BODY, fontSize: unit * 0.85, color: PALETTE.mutedLight, marginTop: unit * 0.3, opacity: easeRange(framesSince(frame, middle.at, start), 0, 10)}}>{middle.text}</div>}
+        {bottom && framesSince(frame, bottom.at, start) >= 0 && <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: unit * 2.4, color: PALETTE.text, textTransform: 'uppercase', lineHeight: 1, marginTop: unit * 0.7}}>
           <WordByWord text={bottom.text} startFrame={framesSince(frame, bottom.at, start)} stepFrames={8} /></div>}
       </div>}
     </AbsoluteFill>
@@ -370,8 +372,8 @@ export const GreetingCard = ({start, eyebrow, chips = [], top, middle, bottom, o
 };
 
 // ───────────────── 9. Người trong thẻ (mẫu bố cục 3: thẻ "Bước 2 · Quay" chứa video quay mặt) ─────────────────
-// {eyebrow, steps:[{number, name, subtext, at, video: true | image}]}
-export const PersonCards = ({start, eyebrow, steps = []}) => {
+// {eyebrow, stepLabel ('BƯỚC' mặc định, 'PHẦN' khi các thẻ là phần của một khung), steps:[{number, name, subtext, at, video: true | image}]}
+export const PersonCards = ({start, eyebrow, steps = [], stepLabel = 'BƯỚC'}) => {
   const frame = useCurrentFrame();
   const {durationInFrames: duration, width: frameWidth, height: frameHeight} = useVideoConfig();
   const count = steps.length, unit = frameHeight * 0.03, gap = 0.035 * frameWidth, boxWidth = Math.min(0.27 * frameWidth, (0.9 * frameWidth - gap * (count - 1)) / count), boxHeight = steps.some((step) => step.video || step.image) ? boxWidth * 1.1 : boxWidth * 0.5;
@@ -390,7 +392,7 @@ export const PersonCards = ({start, eyebrow, steps = []}) => {
           overflow: 'hidden', boxShadow: '0 20px 50px rgba(30,30,40,.18)', justifyContent: hasMedia ? 'flex-start' : 'center', opacity: progress, transform: `translateY(${(1 - progress) * 28}px) scale(${0.95 + 0.05 * progress})`,
           display: 'flex', flexDirection: 'column'}}>
           <div style={{padding: `${unit * 0.9}px ${unit}px ${unit * 0.5}px`}}>
-            <div style={{fontFamily: BODY, fontWeight: 800, fontSize: unit * 0.75, color: PALETTE.accent, letterSpacing: 1.5}}>BƯỚC {step.number ?? i + 1}</div>
+            <div style={{fontFamily: BODY, fontWeight: 800, fontSize: unit * 0.75, color: PALETTE.accent, letterSpacing: 1.5}}>{stepLabel} {step.number ?? i + 1}</div>
             <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: unit * 1.9, color: PALETTE.text, textTransform: 'uppercase', lineHeight: 1.05}}>{step.name}</div>
             {step.subtext && <div style={{fontFamily: BODY, fontSize: unit * 0.8, color: PALETTE.muted, marginTop: unit * 0.2}}>{step.subtext}</div>}</div>
           {hasMedia && <div style={{flex: 1, margin: unit * 0.6, marginTop: 0, borderRadius: unit * 0.45, overflow: 'hidden', background: PALETTE.lineLight}}>
@@ -405,23 +407,25 @@ export const PersonCards = ({start, eyebrow, steps = []}) => {
 export const DarkColumn = ({start, eyebrow, headline, items = [], footer, onRight = true}) => {
   const frame = useCurrentFrame();
   const {durationInFrames: duration, width: frameWidth, height: frameHeight} = useVideoConfig();
-  const unit = frameHeight * 0.02, x = onRight ? 0.655 * frameWidth : 0.035 * frameWidth, boxWidth = 0.31 * frameWidth, y = 0.05 * frameHeight, boxHeight = 0.9 * frameHeight;
-  const openProgress = easeRange(frame, 0, 12, EASE_IN_OUT);
+  const unit = frameHeight * 0.02, x = onRight ? 0.655 * frameWidth : 0.035 * frameWidth, boxWidth = 0.31 * frameWidth, y = (footer ? 0.05 : 0.17) * frameHeight, boxHeight = 0.9 * frameHeight;
+  const firstAt = headline?.at ?? items[0]?.at ?? start;   // thẻ mở cùng nội dung đầu tiên, không mở khung trống trước (David góp ý 01/12/2026)
+  const openProgress = easeRange(framesSince(frame, firstAt, start), -12, 0, EASE_IN_OUT);
   const thumbnailWidth = boxWidth * 0.36, thumbnailHeight = thumbnailWidth * 0.58;
   return (
     <AbsoluteFill style={{opacity: sceneExit(frame, duration)}}>
-      <div style={{position: 'absolute', left: x, top: y, width: boxWidth, height: boxHeight, background: PALETTE.darkSurface, borderRadius: unit * 0.9, boxShadow: '0 24px 60px rgba(0,0,0,.5)',
+      {/* thẻ cao vừa nội dung, không để khoảng tối trống (David góp ý 01/12/2026); có dòng chân thì giữ chiều cao cố định để dòng chân nằm đáy */}
+      <div style={{position: 'absolute', left: x, top: y, width: boxWidth, height: footer ? boxHeight : undefined, paddingBottom: footer ? undefined : unit * 1.4, background: PALETTE.darkSurface, borderRadius: unit * 0.9, boxShadow: '0 24px 60px rgba(0,0,0,.5)',
         clipPath: `inset(0 0 ${(1 - openProgress) * 100}% 0 round ${unit * 0.9}px)`, padding: unit * 1.1, boxSizing: 'border-box'}}>
-        {eyebrow && <div style={{fontFamily: BODY, fontSize: unit * 0.8, color: PALETTE.muted, opacity: easeRange(frame, 8, 16)}}>{eyebrow}</div>}
+        {eyebrow && <div style={{fontFamily: BODY, fontSize: unit * 0.8, color: PALETTE.muted, opacity: openProgress}}>{eyebrow}</div>}
         {headline && <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: unit * 2.6, color: PALETTE.light, textTransform: 'uppercase', lineHeight: 1, marginTop: unit * 0.4}}>
           <WordByWord text={headline.text} startFrame={framesSince(frame, headline.at, start)} stepFrames={6} /></div>}
         <div style={{display: 'flex', flexDirection: 'column', gap: unit * 0.9, marginTop: unit * 1.2}}>
-          {items.map((item, i) => { const progress = easeRange(framesSince(frame, item.at, start), 0, 14, EASE_EXPO), started = framesSince(frame, item.at, start) >= 0; return (
-            <div key={i} style={{display: 'flex', alignItems: 'center', gap: unit * 0.8, opacity: 0.25 + 0.75 * progress}}>
-              <div style={{flex: 'none', width: thumbnailWidth, height: thumbnailHeight, borderRadius: unit * 0.4, overflow: 'hidden', background: PALETTE.card,
-                border: `1.5px solid ${started ? PALETTE.accent : PALETTE.border}`}}>{started && <Media source={item.image} start={start} />}</div>
+          {items.map((item, i) => { const progress = easeRange(framesSince(frame, item.at, start), 0, 14, EASE_EXPO), started = framesSince(frame, item.at, start) >= 0; if (!started) return null; return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: unit * 0.8, opacity: progress, transform: `translateY(${(1 - progress) * 14}px)`}}>
+              {item.image && <div style={{flex: 'none', width: thumbnailWidth, height: thumbnailHeight, borderRadius: unit * 0.4, overflow: 'hidden', background: PALETTE.card,
+                border: `1.5px solid ${PALETTE.accent}`}}><Media source={item.image} start={start} /></div>}
               <div><div style={{fontFamily: BODY, fontWeight: 800, fontSize: unit * 0.75, color: PALETTE.accent}}>{String(item.number ?? i + 1).padStart(2, '0')}</div>
-                <div style={{fontFamily: BODY, fontWeight: 700, fontSize: unit * 1.05, color: PALETTE.light, lineHeight: 1.2}}>{item.text}</div></div></div>); })}
+                <div style={{fontFamily: BODY, fontWeight: 700, fontSize: unit * (item.image ? 1.05 : 1.45), color: PALETTE.light, lineHeight: 1.2}}>{item.text}</div></div></div>); })}
         </div>
         {footer && <div style={{position: 'absolute', left: unit * 1.1, bottom: unit * 1.1, background: PALETTE.card, color: PALETTE.light, fontFamily: BODY, fontWeight: 600,
           fontSize: unit * 0.85, padding: `${unit * 0.35}px ${unit * 0.8}px`, borderRadius: 99, opacity: easeRange(framesSince(frame, footer.at, start), 0, 10)}}>{footer.text}</div>}
