@@ -29,11 +29,11 @@ elif kind == "faces":
     for standard_frame, new_frame in zip(standard_faces, new_faces):
         for standard_face in standard_frame:
             for new_face in new_frame:
-                if abs(standard_face["x"] + standard_face["w"] / 2 - new_face["x"] - new_face["w"] / 2) < standard_face["w"] and abs(standard_face["y"] + standard_face["h"] / 2 - new_face["y"] - new_face["h"] / 2) < standard_face["h"]:
+                if abs(standard_face["x"] + standard_face["width"] / 2 - new_face["x"] - new_face["width"] / 2) < standard_face["width"] and abs(standard_face["y"] + standard_face["height"] / 2 - new_face["y"] - new_face["height"] / 2) < standard_face["height"]:
                     x0, y0 = max(standard_face["x"], new_face["x"]), max(standard_face["y"], new_face["y"])
-                    x1, y1 = min(standard_face["x"] + standard_face["w"], new_face["x"] + new_face["w"]), min(standard_face["y"] + standard_face["h"], new_face["y"] + new_face["h"])
+                    x1, y1 = min(standard_face["x"] + standard_face["width"], new_face["x"] + new_face["width"]), min(standard_face["y"] + standard_face["height"], new_face["y"] + new_face["height"])
                     i = max(0, x1 - x0) * max(0, y1 - y0)
-                    overlaps.append(i / (standard_face["w"] * standard_face["h"] + new_face["w"] * new_face["h"] - i)); matched += 1
+                    overlaps.append(i / (standard_face["width"] * standard_face["height"] + new_face["width"] * new_face["height"] - i)); matched += 1
                     break
     n = sum(map(len, standard_faces))
     match_ratio = matched / n if n else 1.0
