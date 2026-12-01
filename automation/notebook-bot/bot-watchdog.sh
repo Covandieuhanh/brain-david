@@ -42,7 +42,7 @@ telegram_server_pid() { pgrep -fx ".*/bun server\.ts" | head -1; }  # khớp đ�
 has_long_term_token() { [ -s "$LONG_TERM_TOKEN_FILE" ]; }
 bot_account() { has_long_term_token && echo "long-term-token" || terminal_account; } # bot dùng mã dài hạn nếu có, không thì đăng nhập thường
 terminal_account() { env -u CLAUDE_CODE_OAUTH_TOKEN claude auth status 2>/dev/null | python3 -c "import json,sys;status=json.load(sys.stdin);print(status.get('email','') if status.get('loggedIn') else '')" 2>/dev/null; }
-app_account() { # tài khoản app Claude trên Mac đang dùng = thư mục phiên app vừa được ghi gần nhất (chỉ đọc tên thư mục, không đụng mã đăng nhập)
+app_account() { # tài khoản app Claude trên Mac đang dùng = thư mục phiên app vừa được ghi gần nhất (chỉ đọc tên thư mục, không can thiệp vào mã đăng nhập)
   ls -td "$HOME/Library/Application Support/Claude/claude-code-sessions"/*/*/ 2>/dev/null | head -1 | awk -F/ '{print $(NF-2)}'; }
 session_age() { echo $(( $(date +%s) - $(cat "$STATUS_DIRECTORY/opened-at" 2>/dev/null || echo 0) )); }
 type_into_bot() { # gõ một tin vào phiên bot; lỗi nếu bot chưa sẵn sàng

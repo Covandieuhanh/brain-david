@@ -4,7 +4,7 @@
 #   bash automation/rename/migrate-device.sh [--video-only]
 # Việc làm: kéo bản mới; đổi tên thư mục trạng thái và bộ nhớ đệm trên máy; đổi tên dự án trong ~/Movies và kho phiếu việc theo
 # knowledge-base/rename-table.md; đổi tên hai thư mục riêng của David nếu máy có (1-career, 2-personal, sổ nhớ notebook-bot; tên bên
-# trong do bảng riêng trên Mac chính lo); cài lại hook, lối tắt skill, bộ nhớ (install-brain.sh) và Codex nếu có. Không đụng thư mục
+# trong do bảng riêng trên Mac chính lo); cài lại hook, lối tắt skill, bộ nhớ (install-brain.sh) và Codex nếu có. Không can thiệp vào thư mục
 # khoá bot (~/.claude/channels/).
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"

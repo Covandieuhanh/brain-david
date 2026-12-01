@@ -61,7 +61,7 @@ def install(app, config, store=None, only_if_installed=False):
 
 
 def main():
-    if os.environ.get("BRAIN_TEST_SANDBOX") == "1":   # lượt thử AI: không đụng cấu hình máy thật
+    if os.environ.get("BRAIN_TEST_SANDBOX") == "1":   # lượt thử AI: không can thiệp vào cấu hình máy thật
         print("Bỏ qua: đang trong lượt thử AI (BRAIN_TEST_SANDBOX=1)."); return 0
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("application", choices=record.HOOKS)

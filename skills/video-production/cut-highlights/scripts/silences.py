@@ -1,7 +1,7 @@
 # Cắt khoảng lặng BÊN TRONG câu cho video ngắn (David chốt 2026-11-04: "sao chép chuẩn kênh lớn" — DOAC, Hormozi, Jay Shetty
 # cắt sạch khoảng chết, nhịp nói liền). Dùng chung cho cut-highlights.py (bản kiểm lời, nhánh podcast) và highlight-cut-list.py (nhánh người nói).
 # split(project_dir, start, end) → các đoạn giữ [(start1, end1), …] trong [start, end]: mỗi khoảng lặng từ MIN_GAP giây trở lên
-# (theo checks/source/loudness-005s.txt, cùng ngưỡng check-loudness.py) bị rút còn 2 × KEEP giây. Không đụng 0,25 s đầu/cuối câu.
+# (theo checks/source/loudness-005s.txt, cùng ngưỡng check-loudness.py) bị rút còn 2 × KEEP giây. Không can thiệp vào 0,25 s đầu/cuối câu.
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "../../modules")); import brand_profile   # tham số: brand-profiles/highlights
 _HIGHLIGHT_PROFILE = brand_profile.load('highlights')

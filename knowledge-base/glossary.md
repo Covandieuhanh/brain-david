@@ -200,6 +200,7 @@ Mọi từ trong luật, quy trình, hồ sơ đi từ **thuật ngữ kinh doan
 | Unverified source | không rõ nguồn gốc | trôi nổi |
 | Large file | file dung lượng lớn | file nặng |
 | Conflict with / Relate to | xung đột với / liên quan tới | đụng, dính tới |
+| Intervene / Modify (tác động vào hệ thống, tệp, phiên) | can thiệp, can thiệp vào | đụng tới, đụng vào (David chọn "can thiệp" ngày 01/12/2026) |
 | Examine by | xét bằng / kiểm | soi |
 | Bleed (subtitle, frame) | tràn | lọt |
 | Case | trường hợp (trường hợp thực tế, trường hợp mẫu) | ca |
@@ -452,7 +453,7 @@ Nguồn áp dụng: [Trục tri thức](knowledge-axis.md), [quy ước liên k�
 | Thăng cấp | Promotion between tiers | Đưa tri thức lên tầng ổn định hơn khi đáp ứng điều kiện của trục tri thức. |
 | Cắt giảm | Pruning | Rút nội dung ít giá trị ra khỏi tập đang dùng theo quy trình học. |
 | Lưu trữ | Archiving | Giữ nội dung để tra lịch sử sau khi đã rút khỏi phần hiện hành. |
-| Nâng cấp | Upgrade | Cải thiện bộ não có kiểm tra trước và sau; khi đụng tầng 0 (trục), áp dụng nghĩa cụ thể trong trục tri thức. |
+| Nâng cấp | Upgrade | Cải thiện bộ não có kiểm tra trước và sau; khi liên quan tới tầng 0 (trục), áp dụng nghĩa cụ thể trong trục tri thức. |
 | Đổi gốc | Foundational change | Thay nghĩa hoặc logic tầng 0 (trục), áp dụng điều kiện và sổ dẫn chứng của trục tri thức. |
 | Bài kiểm | Evaluation | Tập câu hỏi hoặc trường hợp thực hành để đánh giá theo tiêu chí định trước. |
 | Câu kiểm | Test item | Một tình huống hoặc điều kiện cụ thể trong bài kiểm. |

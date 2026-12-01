@@ -3,7 +3,7 @@
   python3 -I check-sample.py [tên mẫu …] [--approve]
 Với mỗi mẫu trong samples.json: dựng lại dự án mẫu bằng KHUNG DỰNG + THƯ VIỆN + HỒ SƠ hiện tại (chép template mới, giữ dữ liệu cũ của dự
 án: lời, kịch bản, mốc), chụp các khung cố định, ghép tờ `<tên>/new.jpg`, so với `<tên>/standard.jpg` (SSIM dưới 0,97 = có thay đổi hình
-→ mở 2 tờ xem có đúng ý không). `--approve` = nhận bản mới làm chuẩn. Không đụng dự án gốc (làm trong thư mục tạm)."""
+→ mở 2 tờ xem có đúng ý không). `--approve` = nhận bản mới làm chuẩn. Không can thiệp vào dự án gốc (làm trong thư mục tạm)."""
 import json, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.realpath(__file__)); VIDEO_PRODUCTION_DIR = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(VIDEO_PRODUCTION_DIR, "modules")); import brand_profile

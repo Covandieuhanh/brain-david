@@ -41,7 +41,7 @@ if [ -z "$CODEX" ] && [ "$(uname)" = "Darwin" ]; then
 fi
 [ -z "$CODEX" ] && { echo "TRẠNG THÁI: không tìm thấy Codex → cài app ChatGPT có Codex, hoặc: npm install -g @openai/codex"; exit 3; }
 
-# 2. Đăng nhập: dùng phiên đăng nhập sẵn có của Codex, không đụng tệp khoá.
+# 2. Đăng nhập: dùng phiên đăng nhập sẵn có của Codex, không can thiệp vào tệp khoá.
 run_limited sh -c '"$1" login status > "$2/codex-login.txt" 2>&1' sh "$CODEX" "$OUTPUT_DIRECTORY"
 LOGIN_CODE=$CODE
 if [ "$TIMED_OUT" = 1 ]; then echo "TRẠNG THÁI: quá giờ ngay ở bước kiểm đăng nhập"; exit 6; fi

@@ -22,7 +22,7 @@ description: "Quy trình nghiên cứu hình mẫu (mã A8): nghiên cứu hình
 7. **Đối chiếu khi giao:** 2–3 dòng "so với hình mẫu" trong tin báo cáo cuối: giống ở đâu, khác ở đâu, nên chỉnh gì tiếp.
 
 ## Điểm duyệt
-Không có cho phần nghiên cứu và ghi bản đồ (phần chuẩn bị của việc chính). Đưa kết luận vào skill, luật: tự sửa, báo sau; đụng thông tin về David: điểm duyệt thông tin về David.
+Không có cho phần nghiên cứu và ghi bản đồ (phần chuẩn bị của việc chính). Đưa kết luận vào skill, luật: tự sửa, báo sau; liên quan tới thông tin về David: điểm duyệt thông tin về David.
 
 ## Tiêu chí nghiệm thu
 - Mục nhỏ có ít nhất 5 hình mẫu (việc lớn 10), mỗi dòng đủ bốn cột, có ngày đo; trạng thái mục nhỏ trong README đã cập nhật.

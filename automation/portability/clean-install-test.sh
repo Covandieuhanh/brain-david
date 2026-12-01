@@ -3,7 +3,7 @@
 # Dùng: bash automation/portability/clean-install-test.sh [nguồn repo]
 #   nguồn repo: địa chỉ GitHub hoặc thư mục repo trên máy (mặc định: chính repo này, để thử bản chưa đẩy).
 # Chạy trên macOS, Linux, Windows qua WSL2; GitHub tự chạy trên Ubuntu và macOS mỗi lần đẩy (.github/workflows/portability.yml).
-# Không đụng máy thật: thư mục nhà tạm (HOME), bản sao tạm; xong thì xoá thư mục tạm. Mã thoát 1 khi có bước hỏng.
+# Không can thiệp vào máy thật: thư mục nhà tạm (HOME), bản sao tạm; xong thì xoá thư mục tạm. Mã thoát 1 khi có bước hỏng.
 set -uo pipefail
 SOURCE="${1:-$(cd "$(dirname "$0")/../.." && pwd)}"
 TEMPORARY_DIRECTORY="$(mktemp -d)"; trap 'rm -rf "$TEMPORARY_DIRECTORY"' EXIT

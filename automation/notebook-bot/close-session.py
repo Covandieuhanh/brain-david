@@ -5,8 +5,8 @@ Phiên Remote Control biến khỏi app khi tiến trình Claude tắt (thử 28
 Trước đây phiên lịch chỉ bị đóng khi cùng việc chạy lần sau (việc tuần mở cả tuần), quy tắc "phiên việc nghỉ 12 giờ"
 đo bằng giờ sửa file lịch sử nên không bao giờ chạy (Remote Control ghi lại file đó liên tục).
 
-Chỉ đụng hai loại screen do máy mở: `schedule-<việc>` (run-schedule.sh) và `task-<số>` (assign-task.sh).
-Không đụng bot Sổ nhớ, canh bot, phiên David tự mở.
+Chỉ can thiệp vào hai loại screen do máy mở: `schedule-<việc>` (run-schedule.sh) và `task-<số>` (assign-task.sh).
+Không can thiệp vào bot Sổ nhớ, canh bot, phiên David tự mở.
 Đo "rảnh" bằng ~/.claude/sessions/<pid>.json: status = idle và statusUpdatedAt.
 
 Đóng khi:

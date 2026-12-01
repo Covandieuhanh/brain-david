@@ -2,7 +2,7 @@
 """Dọn file tạm của một tập sau khi David chốt bản cuối (chốt là dọn luôn, không hỏi lại), rồi đưa tập lên Drive bằng save-to-drive.sh.
 
   python3 -I clean-episode.py --delete <dự án> [...]    David chốt bản cuối → Claude chạy thẳng, KHÔNG gửi danh sách hỏi duyệt
-  python3 -I clean-episode.py <dự án> [...]          chỉ LIỆT KÊ (xem trước khi cần), không đụng gì
+  python3 -I clean-episode.py <dự án> [...]          chỉ LIỆT KÊ (xem trước khi cần), không thay đổi gì
   <dự án> = thư mục tập ~/Movies/videos/<mã video gốc>/<ngày>-<tên> hoặc ~/Movies/videos/vlog/<tên> (vlog ghép: bản cuối nằm ngay ở gốc thư mục).
 
 VIỆC ĐANG DỞ → tự bỏ qua, báo ⏸ để Claude hỏi David riêng phần đó (chỉ lúc này mới hỏi):
@@ -15,7 +15,7 @@ Giữ:  ready-to-post/ · final-video*.mp4 ở gốc mỗi dự án (2-full-vers
 Bỏ:   node_modules, .remotion, .cache → xoá hẳn (cài lại được).
       Mọi file hình / tiếng / video còn lại (media, motion/public, source-media.mp4, src/, cat/, checks/, bản cũ…)
       → xoá hẳn (file tạm, dựng lại được từ gốc + kịch bản).
-Video gốc nằm ở <mã video gốc>/source/ ngoài thư mục tập: công cụ này không đụng.
+Video gốc nằm ở <mã video gốc>/source/ ngoài thư mục tập: công cụ này không can thiệp vào.
 Xong mà không có phần ⏸ → chạy nền: zsh save-to-drive.sh <dự án> (lên Drive videos/<mã video gốc>/, kiểm khớp, xoá trên Mac).
 """
 import os, shutil, subprocess, sys, time

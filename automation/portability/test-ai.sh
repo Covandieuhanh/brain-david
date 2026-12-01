@@ -7,7 +7,7 @@
 #           chỉ được sửa tệp và chạy python3, git, script của repo trong bản sao tạm.
 #   codex : Codex bỏ cấu hình riêng của máy (--ignore-user-config), tự đọc AGENTS.md của repo.
 #   gemini: Gemini CLI (Antigravity dùng cùng lối vào GEMINI.md), chạy khi máy đã cài và đăng nhập.
-# Không đụng máy thật: bản sao repo tạm, nơi đẩy GitHub giả (kho git trống trên máy), kho phiếu tạm (WORK_TICKET_STORE).
+# Không can thiệp vào máy thật: bản sao repo tạm, nơi đẩy GitHub giả (kho git trống trên máy), kho phiếu tạm (WORK_TICKET_STORE).
 # Kết quả và toàn bộ lời AI: ~/.local/share/ai-test/<ai>-<ngày giờ>/ (ngoài repo). Mã thoát 1 khi chưa đạt.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"

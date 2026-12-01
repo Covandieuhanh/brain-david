@@ -4,7 +4,7 @@ description: "Mẫu phiếu học video mẫu: Claude điền, rồi tự sửa 
 
 # Phiếu học video mẫu — <tên nguồn> (<ngày>)
 
-> Claude điền, rồi tự sửa skill và báo David; đụng màu chủ đạo, chữ ký nhận diện thì chờ "duyệt".
+> Claude điền, rồi tự sửa skill và báo David; liên quan tới màu chủ đạo, chữ ký nhận diện thì chờ "duyệt".
 
 ## 1. Nguồn
 - Video: <tên, kênh, liên kết hoặc file David gửi> · loại: <người nói / podcast / vlog / highlight…> · khung: <ngang / dọc>

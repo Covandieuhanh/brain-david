@@ -7,7 +7,7 @@ số khối dựng video (khối 02 thành "khối làm sạch (khối 02)"), s�
   python3 -I automation/wording/standalone-wording.py --all      kiểm mọi tệp đã lưu
   python3 -I automation/wording/standalone-wording.py --all --apply   thay bằng tên đầy đủ (xem lại bằng git diff)
 Mã máy đọc vẫn giữ, nhưng đứng sau tên đầy đủ trong ngoặc: "quy trình đặt tên và đổi tên (mã A11)".
-Không đụng: sổ ghi lịch sử (nhật ký, lưu trữ, tài liệu tham khảo, nghiên cứu), đường dẫn, giá trị trong ngoặc kép của JSON, cột mã
+Không can thiệp vào: sổ ghi lịch sử (nhật ký, lưu trữ, tài liệu tham khảo, nghiên cứu), đường dẫn, giá trị trong ngoặc kép của JSON, cột mã
 của bảng, dòng có chữ keep-old-name.
 """
 import os, re, subprocess, sys
@@ -130,7 +130,7 @@ def replace_line(text, path):
         return table_match.group(1) + replace_line(table_match.group(2), path)
     if path.endswith('.md'):
         text = name_sections(text, path)
-    if path.endswith(SOURCE_CODE_EXTENSIONS):   # script: chỉ sửa chú thích và chuỗi chữ, không bao giờ đụng lệnh (bài học: "pv_mo B6" bị thay thành tên dài, 29/11/2026)
+    if path.endswith(SOURCE_CODE_EXTENSIONS):   # script: chỉ sửa chú thích và chuỗi chữ, không bao giờ can thiệp vào lệnh (bài học: "pv_mo B6" bị thay thành tên dài, 29/11/2026)
         parts = re.split(r'(#.*$|//.*$|"[^"\n]*"|\'[^\'\n]*\')', text)
         return ''.join(replace_segment(part, path) if part[:1] in '#/"\'' else part for part in parts)
     pattern = r'(`[^`]*`|"[^"]*")' if path.endswith('.json') else r'(`[^`]*`)'   # JSON: giữ giá trị trong ngoặc kép
@@ -139,7 +139,7 @@ def replace_line(text, path):
 
 
 def replace_segment(text, path):
-    for code, name in APPROVAL_POINTS.items():   # "Điểm Đ1" → "Điểm duyệt …", không thành "Điểm điểm duyệt …"; không đụng đích liên kết (…Đ1…)
+    for code, name in APPROVAL_POINTS.items():   # "Điểm Đ1" → "Điểm duyệt …", không thành "Điểm điểm duyệt …"; không can thiệp vào đích liên kết (…Đ1…)
         text = re.sub(r'(?<![\w#/(-])(?:([Đđ])iểm )?' + code + r'(?![\w)-])',
                    lambda match: (name[0].upper() + name[1:]) if match.group(1) == 'Đ' else name, text)
     if True:

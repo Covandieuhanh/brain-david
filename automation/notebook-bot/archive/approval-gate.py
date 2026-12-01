@@ -7,7 +7,7 @@ không trả lời thì chặn, Claude nhận lý do và làm cách khác hoặc
 Hai mức (David chốt 12/11/2026: "đa phần tôi đều đồng ý các đề xuất, không cần hỏi, tôi chỉ quan tâm kết quả"):
 - TỰ CHẠY + GHI SỔ (không hỏi): xoá file, cài hoặc gỡ phần mềm, sửa cấu hình máy hoặc Claude, sudo, thao tác GitHub thường.
   Ghi vào .status/self-approve.log; phiên kể lại trong tin báo cáo cuối việc.
-- VẪN HỎI (chỉ những việc không lấy lại được hoặc đụng luật không tự động vào mạng xã hội và quyền riêng tư AGENTS.md): đăng hoặc gửi ra ngoài (mạng xã hội, tin nhắn,
+- VẪN HỎI (chỉ những việc không lấy lại được hoặc xung đột với luật không tự động vào mạng xã hội và quyền riêng tư AGENTS.md): đăng hoặc gửi ra ngoài (mạng xã hội, tin nhắn,
   bấm hoặc điền trên web) · tốn tiền · đẩy đè GitHub hoặc xoá repo (luật một GitHub công khai giữ toàn bộ bộ não: GitHub là bản sao lưu) · xoá ổ đĩa.
 Thử: echo '<json>' | TELEGRAM_TASK_SESSION=1 APPROVAL_GATE_TEST=1 python3 -I approval-gate.py  (biến APPROVAL_GATE_TEST: chỉ in kết luận, không hỏi)."""
 import importlib.util, json, os, re, sys, time
@@ -28,7 +28,7 @@ RISKY_BASH_PATTERNS = [
     (r"\bclaude\s+plugin\s+(install|uninstall|enable|disable)\b", "cài hoặc tắt plugin Claude"),
     (r"\b(launchctl\s+(bootstrap|bootout|load|unload|enable|disable)|crontab\s|defaults\s+write|pmset\s|systemsetup|networksetup|scutil\s|csrutil|spctl|tccutil|nvram)\b", "sửa cấu hình hệ thống"),
     (r"\bchmod\s+-R|\bchown\s", "đổi quyền file hàng loạt"),
-    (r"\bdiskutil\s+(erase|partition|unmount)", "!đụng tới ổ đĩa"),
+    (r"\bdiskutil\s+(erase|partition|unmount)", "!can thiệp vào ổ đĩa"),
     (r"\bosascript\b.*(System Events|keystroke|delete|empty trash)", "điều khiển app khác trên máy"),
     (r"\bgh\s+repo\s+delete\b", "!xoá repo trên GitHub"),
     (r"\b(gh\s+(release|pr\s+merge)|gh\s+api\s+-X\s*(DELETE|POST|PUT))", "thao tác lên GitHub"),

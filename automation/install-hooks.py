@@ -5,7 +5,7 @@
 - SessionEnd (thứ hai): ghi tín hiệu tự học (automation/continuous-learning/record-signals.py)
 Chạy lại nhiều lần không bị trùng. Dùng: python3 -I automation/install-hooks.py <đường dẫn repo> [--video-only]"""
 import json, os, subprocess, sys
-if os.environ.get('BRAIN_TEST_SANDBOX') == '1':   # lượt thử AI (automation/portability/test-ai.sh): không đụng cấu hình máy thật
+if os.environ.get('BRAIN_TEST_SANDBOX') == '1':   # lượt thử AI (automation/portability/test-ai.sh): không can thiệp vào cấu hình máy thật
     print('Bỏ qua: đang trong lượt thử AI (BRAIN_TEST_SANDBOX=1), không cài vào máy thật.'); sys.exit(0)
 repo = os.path.abspath(sys.argv[1])
 settings_path = os.path.expanduser("~/.claude/settings.json")
