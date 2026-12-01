@@ -2,10 +2,7 @@
 name: video-quy-trinh-style-edit
 description: "Người dùng dựng video talking-head dọc theo phong cách mẫu bằng skill ~/.claude/skills/edit-video-by-style; muốn đưa 2 video là xong, nhận MP4 đăng ngay"
 metadata:
-  node_type: memory
-  type: feedback
-  originSessionId: 34d64c89-1380-4eb1-a174-1c542e5c48fc
-  modified: 2026-11-01T08:45:33.835Z
+  node_type: memory type: feedback originSessionId: 34d64c89-1380-4eb1-a174-1c542e5c48fc modified: 2026-11-01T08:45:33.835Z
 ---
 
 Người dùng quay video dọc nói tiếng Việt, muốn Claude tự dựng theo phong cách một video mẫu (motion graphics, thẻ, chữ to, cảnh toàn màn hình, ảnh Openverse). Quy trình đã đóng gói thành skill `edit-video-by-style` (2026-11-01); hướng dẫn cho người dùng ở `~/Movies/QUY-TRINH-DUNG-VIDEO.md`.

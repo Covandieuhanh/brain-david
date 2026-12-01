@@ -10,13 +10,10 @@ description: Dựng video tự quay thành bản đăng được ngay (Reels/Tik
 
 **Đọc trước:** `../shared-rules.md` (mục 8) · hồ sơ `../brand-profiles/talking-video.md` (hoặc `vlog-montage.md`).
 
-Người dùng đưa **video gốc** (thường là dọc 9:16, tiếng Việt) và có thể kèm **video mẫu**. Mục tiêu: video **đăng được ngay**, khớp từng
-câu nói; David không cần bản cho app chỉnh sửa (CapCut/DaVinci). Cách làm cốt lõi: **viết code hoạt hình** (Remotion/React) theo token phong cách, gắn cảnh vào
-mốc thời gian lời nói từ Whisper, render clip nền trong suốt rồi ghép lên video gốc.
+Người dùng đưa **video gốc** (thường là dọc 9:16, tiếng Việt) và có thể kèm **video mẫu**. Mục tiêu: video **đăng được ngay**, khớp từng câu nói; David không cần bản cho app chỉnh sửa (CapCut/DaVinci). Cách làm cốt lõi: **viết code hoạt hình** (Remotion/React) theo token phong cách, gắn cảnh vào mốc thời gian lời nói từ Whisper, render clip nền trong suốt rồi ghép lên video gốc.
 
-**Đã có quy trình nên tự động hoàn toàn** (`../../working-standards.md` mục 2): Claude không trình bốn phần, không hỏi thêm, chạy liên tục từ video gốc tới bản cuối. Khung xuất bằng khung gốc (bảng "Khung xuất");
-video dài hơn 3 phút làm đủ gói YouTube (màn kết, chương, thumbnail khi ngang; teaser khi video đủ dài, Claude tự quyết định); chữ bìa, cảnh minh hoạ chính, tuyến nhạc do Claude tự chọn
-theo khối. Luật về dừng giữa chừng, về báo cáo "đã chọn X vì Y" và về render lại toàn bộ khi có góp ý: `shared-rules.md` mục 8.
+**Đã có quy trình nên tự động hoàn toàn** (`../../working-standards.md` mục 2 "Có quy trình thì tự động hoàn toàn, chưa có thì duyệt bốn phần"): Claude không trình bốn phần, không hỏi thêm, chạy liên tục từ video gốc tới bản cuối. Khung xuất bằng khung gốc (bảng "Khung xuất");
+video dài hơn 3 phút làm đủ gói YouTube (màn kết, chương, thumbnail khi ngang; teaser khi video đủ dài, Claude tự quyết định); chữ bìa, cảnh minh hoạ chính, tuyến nhạc do Claude tự chọn theo khối. Luật về dừng giữa chừng, về báo cáo "đã chọn X vì Y" và về render lại toàn bộ khi có góp ý: `shared-rules.md` mục 8.
 
 **Khi David yêu cầu bám đúng video mẫu hoặc dựng đủ kho hiệu ứng:** dùng [mục 4a](../layout-design/README.md#4a-tái-dựng-theo-đúng-video-mẫu) để thay bước chọn phong cách và cảnh bằng đối chiếu trực tiếp với từng mẫu. Bản trình diễn là tập hợp các trích đoạn nguồn đã ghép, mỗi chương có bằng chứng phù hợp và mốc kiểm. Bàn giao theo vị trí David yêu cầu.
 
@@ -24,33 +21,23 @@ theo khối. Luật về dừng giữa chừng, về báo cáo "đã chọn X v�
 
 ## Nhịp làm việc (mục tiêu: video 10 phút hoàn thành trong khoảng 1 giờ)
 
-- **Tự chọn trước, không thử bằng render** (`../layout-design/viewer-needs.md` → `../layout-design/selection-guide.md`): đọc `request.md` + `added-images/` → chẩn đoán →
-  loại nội dung → bố cục nền, lớp thông tin → mỗi cảnh lập luận "Cần · Vì · Làm" →
-  `review-scenes.mjs` chặn kiểu lỗi theo khung → chụp thử đủ lớp → render một lần.
+- **Tự chọn trước, không thử bằng render** (`../layout-design/viewer-needs.md` → `../layout-design/selection-guide.md`): đọc `request.md` + `added-images/` → chẩn đoán → loại nội dung → bố cục nền, lớp thông tin → mỗi cảnh lập luận "Cần · Vì · Làm" → `review-scenes.mjs` chặn kiểu lỗi theo khung → chụp thử đủ lớp → render một lần.
 - Render và ghép chạy nền; `export-final.py` tự dừng khi render còn đang chạy hoặc thiếu lớp (không ghép khi thiếu lớp).
-- **Lỗi skill gặp giữa chừng không phân tích sâu tại chỗ**: Claude ghi một dòng vào `checks/skill-errors.md`, làm tiếp bằng cách đơn giản nhất để ra đúng kết
-  quả, cuối việc báo David + đề xuất sửa skill.
+- **Lỗi skill gặp giữa chừng không phân tích sâu tại chỗ**: Claude ghi một dòng vào `checks/skill-errors.md`, làm tiếp bằng cách đơn giản nhất để ra đúng kết quả, cuối việc báo David + đề xuất sửa skill.
 - Claude báo mốc giờ ở mỗi bước dài (render, ghép); khi vượt quá 1,5 lần thời gian dự kiến thì nêu lý do.
 
 ## Luật riêng (kiểm lại trước khi bàn giao)
 
-Luật chung về video ở `../shared-rules.md`: chữ nguyên văn (1), video dài không cắt (2), không ghi chú kỹ thuật trên video (4), hình,
-bộ nhận diện, phát hành. Dưới đây chỉ là luật RIÊNG của skill này.
+Luật chung về video ở `../shared-rules.md`: chữ nguyên văn (1), video dài không cắt (2), không ghi chú kỹ thuật trên video (4), hình, bộ nhận diện, phát hành. Dưới đây chỉ là luật RIÊNG của skill này.
 
-1. **Motion graphic kể chuyện, tự do sáng tạo** (khối 07 mục 1): chỉ giữ chữ ký nhận diện; phần còn lại AI sáng tạo theo video — một hình có
-   thể diễn tả 1–2 ý hoặc cả video; khi ý quay lại thì vẽ tiếp lên hình đã có (mạch hình, cảnh tự vẽ `drawing`). Không có con số cố định.
-2. **Khung ba đoạn** (khối 06): mở đầu đại diện (khoảnh khắc đắt giá nhất, một ý trọn có cả bối cảnh và kết luận, cùng tông, nguyên văn, chiếu lặp) → intro riêng 3–6 giây (ba đến năm cảnh câm đẹp nhất, `IntroTitle` chỉ có chữ "TRAINER DAVID CƯỜNG", `intro: {start, end}` trong `projects.js`) → nội dung chính; video dưới 1 phút chỉ có mở đầu đại diện. `projects.js` ghi
-   `topic: '<CHỦ ĐỀ>'` (tối đa 3 chữ, trích từ lời nói) cho dấu góc + thẻ cuối.
-3. **Bố cục tự chọn theo nội dung** (`../layout-design/selection-guide.md`, rồi khối 07 + `../layout-design/layout.md`): danh mục có sẵn (dùng khi phù hợp, không bắt buộc — khi cần hình riêng thì viết cảnh tự vẽ `drawing`) — người + phụ đề, `emphasis`,
-   `layout` (`side-card` thẻ cạnh mặt · `person-box` người vào ô bo góc + nội dung · `chapter` màn chương), `illustration` / `diagram` toàn màn hình.
-   Phù hợp nội dung, người xem dễ nhận biết; khung dọc mỗi lúc ít thành phần. **Điểm nhấn trên người** (`emphasis`): làm tối viền / chữ nhấn hoặc biểu
-   tượng cạnh mặt ở câu then chốt, giữ rõ mặt người đang nói. Có thể đổi khung, thu phóng hoặc tác động lên hình nếu hợp với ý.
+1. **Motion graphic kể chuyện, tự do sáng tạo** (khối 07 mục 1): chỉ giữ chữ ký nhận diện; phần còn lại AI sáng tạo theo video — một hình có thể diễn tả 1–2 ý hoặc cả video; khi ý quay lại thì vẽ tiếp lên hình đã có (mạch hình, cảnh tự vẽ `drawing`). Không có con số cố định.
+2. **Khung ba đoạn** (khối 06): mở đầu đại diện (khoảnh khắc đắt giá nhất, một ý trọn có cả bối cảnh và kết luận, cùng tông, nguyên văn, chiếu lặp) → intro riêng 3–6 giây (ba đến năm cảnh câm đẹp nhất, `IntroTitle` chỉ có chữ "TRAINER DAVID CƯỜNG", `intro: {start, end}` trong `projects.js`) → nội dung chính; video dưới 1 phút chỉ có mở đầu đại diện. `projects.js` ghi `topic: '<CHỦ ĐỀ>'` (tối đa 3 chữ, trích từ lời nói) cho dấu góc + thẻ cuối.
+3. **Bố cục tự chọn theo nội dung** (`../layout-design/selection-guide.md`, rồi khối cảnh minh hoạ (khối 07) + `../layout-design/layout.md`): danh mục có sẵn (dùng khi phù hợp, không bắt buộc — khi cần hình riêng thì viết cảnh tự vẽ `drawing`) — người + phụ đề, `emphasis`, `layout` (`side-card` thẻ cạnh mặt · `person-box` người vào ô bo góc + nội dung · `chapter` màn chương), `illustration` / `diagram` toàn màn hình.
+   Phù hợp nội dung, người xem dễ nhận biết; khung dọc mỗi lúc ít thành phần. **Điểm nhấn trên người** (`emphasis`): làm tối viền / chữ nhấn hoặc biểu tượng cạnh mặt ở câu then chốt, giữ rõ mặt người đang nói. Có thể đổi khung, thu phóng hoặc tác động lên hình nếu hợp với ý.
 4. **Màn hành động** (`action`: biểu tượng + tick + `label` cụm việc nguyên văn) xuất hiện đúng lúc người nói giao việc cụ thể.
    **Màn chốt** (`callToAction`, cuối mọi video): video thu vào khung bo góc, chữ là **nguyên văn câu David nói cuối video** (shared-rules 1).
-   "Vấn đề / Kết quả" và "gỡ" chỉ đưa lên video khi David tự nói trong video; nếu không thì chỉ dùng ở bài đăng. Claude không tự đặt câu hỏi kêu gọi,
-   không hứa "tập sau" khi người nói không hẹn. Claude ghi câu + lý do vào `scene-plan.md`.
-5. **Làm sạch:** video dài không cắt (shared-rules 2), chỉ sửa chiều hình; video ngắn: cắt phần thừa đầu/cuối, câu nói lại (giữ lần nói sau cùng),
-   khoảng lặng + tiếng đệm theo hồ sơ; giữ cảnh vẫy tay chào cuối.
+   "Vấn đề / Kết quả" và "gỡ" chỉ đưa lên video khi David tự nói trong video; nếu không thì chỉ dùng ở bài đăng. Claude không tự đặt câu hỏi kêu gọi, không hứa "tập sau" khi người nói không hẹn. Claude ghi câu + lý do vào `scene-plan.md`.
+5. **Làm sạch:** video dài không cắt (shared-rules 2), chỉ sửa chiều hình; video ngắn: cắt phần thừa đầu/cuối, câu nói lại (giữ lần nói sau cùng), khoảng lặng + tiếng đệm theo hồ sơ; giữ cảnh vẫy tay chào cuối.
 6. **Lớp phủ không che mặt** (`face-position.sh`, chạy trên khung đã nâng); nhân vật nằm thấp trong khung thì nâng khung (`lift-frame.py`) theo **chủ thể từng cảnh**: đoạn một người chọn mặt người nói, hai người giữ cả hai, đoạn demo giữ trọn màn hình (mặt trên màn hình, người hậu cảnh không tính); đổi mức ngay tại điểm đổi cảnh; mức nâng theo hồ sơ.
 7. Claude không làm bản cho app chỉnh sửa (DaVinci/CapCut…), không nhắc tới trong báo cáo — David chỉ dùng bản render cuối.
    Thư mục `media/` chỉ là tên lịch sử, chứa video nguồn và clip trung gian; dọn sau khi David chốt (bước 12).
@@ -61,7 +48,7 @@ bộ nhận diện, phát hành. Dưới đây chỉ là luật RIÊNG của ski
 
 ## Chọn chế độ (làm đầu tiên)
 
-**Một quy trình, một khuôn dựng** (`../shared-rules.md` mục 8): mọi video (bản dài, clip nổi bật, vlog ghép, podcast) đi qua một quy trình dựng và một khuôn dựng duy nhất (`assets/remotion-template`) có đủ kho hiệu ứng. Các chế độ dưới chỉ khác tham số: khung dọc hay ngang, thời lượng dài hay ngắn, số đoạn ghép nhiều hay ít, nguồn có hình người nói hay chỉ có tiếng. Lệnh tạo dự án: `zsh scripts/create-video.sh <tên ngắn> <tệp video | tệp âm thanh | danh sách đoạn .tsv>`.
+**Một quy trình, một khuôn dựng** (`../shared-rules.md` mục 8 "Quy trình chung"): mọi video (bản dài, clip nổi bật, vlog ghép, podcast) đi qua một quy trình dựng và một khuôn dựng duy nhất (`assets/remotion-template`) có đủ kho hiệu ứng. Các chế độ dưới chỉ khác tham số: khung dọc hay ngang, thời lượng dài hay ngắn, số đoạn ghép nhiều hay ít, nguồn có hình người nói hay chỉ có tiếng. Lệnh tạo dự án: `zsh scripts/create-video.sh <tên ngắn> <tệp video | tệp âm thanh | danh sách đoạn .tsv>`.
 
 | Đầu vào | Chế độ | Làm theo |
 |---|---|---|
@@ -72,23 +59,20 @@ bộ nhận diện, phát hành. Dưới đây chỉ là luật RIÊNG của ski
 
 Mọi chế độ đều qua bước **chẩn đoán → tự chọn** (`../layout-design/selection-guide.md`, bước 0: không chép kịch bản tập trước). Chạy `review-scenes.mjs` và xem bản thử trước khi xuất.
 
-Video mẫu không tính vào số video gốc. Khi người dùng gửi cả thư mục thì mọi video trong đó là video gốc theo thứ tự tên file (chế độ ghép); Claude chỉ hỏi
-khi không rõ file nào là mẫu. Với yêu cầu "Giống video trước", Claude lấy token phong cách từ `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version/motion/src` của dự án đó.
+Video mẫu không tính vào số video gốc. Khi người dùng gửi cả thư mục thì mọi video trong đó là video gốc theo thứ tự tên file (chế độ ghép); Claude chỉ hỏi khi không rõ file nào là mẫu. Với yêu cầu "Giống video trước", Claude lấy token phong cách từ `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version/motion/src` của dự án đó.
 
 ## Đầu vào
 
 - **Video gốc**: đường dẫn file (chế độ ghép: nhiều file).
-- **Video mẫu**: file video hoặc bản quay màn hình. Khi chỉ có link YouTube/TikTok thì Claude tải bản 720p **chỉ để học** vào thư mục tạm, học xong
-  thì xoá (`../layout-design/README.md` mục 4); hoặc dùng 4–8 ảnh chụp các cảnh tiêu biểu. Không có mẫu thì chọn trong kho đã duyệt theo nội dung. Có mẫu thì chỉ học bố cục, thứ tự hiện, chuyển động, nhịp; thẩm mỹ (màu, font, nét, bo góc, bóng, nền) luôn theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`../asset-library/shared-identity.md` mục 0, khối 10).
+- **Video mẫu**: file video hoặc bản quay màn hình. Khi chỉ có link YouTube/TikTok thì Claude tải bản 720p **chỉ để học** vào thư mục tạm, học xong thì xoá (`../layout-design/README.md` mục 4); hoặc dùng 4–8 ảnh chụp các cảnh tiêu biểu. Không có mẫu thì chọn trong kho đã duyệt theo nội dung. Có mẫu thì chỉ học bố cục, thứ tự hiện, chuyển động, nhịp; thẩm mỹ (màu, font, nét, bo góc, bóng, nền) luôn theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`../asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho", khối 10).
 - Yêu cầu thêm của David (thông điệp chính, tên, chỗ muốn nhấn) luôn được ưu tiên hơn suy luận.
-- **Khung xuất**: cùng khung với video gốc; chỉ đổi khi David **nói rõ khung** ("làm dọc", "xuất ngang"). Yêu cầu khác làm trong khung gốc — yêu cầu **tập trung vào một vùng / bỏ phần thừa quanh chủ thể** (màn hình điện thoại, laptop, vật) thì dùng **khung chủ thể**
-  (khối 04), không cắt và phóng to cả khung:
+- **Khung xuất**: cùng khung với video gốc; chỉ đổi khi David **nói rõ khung** ("làm dọc", "xuất ngang"). Yêu cầu khác làm trong khung gốc — yêu cầu **tập trung vào một vùng / bỏ phần thừa quanh chủ thể** (màn hình điện thoại, laptop, vật) thì dùng **khung chủ thể** (khối 04), không cắt và phóng to cả khung:
 
 | Gốc → xuất | Cách làm | Ở đâu |
 |---|---|---|
 | dọc → dọc, ngang → ngang | Bình thường | — |
-| **dọc → ngang** (pillar) | Video dọc giữ nguyên, đặt giữa khung 1920×1080. Hai bên là nền + chữ cùng phong cách: **trái** = chủ đề, người nói, từ khoá của ý đang nói; **phải** = danh sách ý tích luỹ dần theo lời nói. Thẻ/chữ hiện ở ô cột trái (không đè mặt); cảnh toàn màn hình thay video ở cột giữa | Khối 04, 07, 17 |
-| **ngang → dọc** (reframe) | Cắt khung 9:16 bám **người đang nói**, cắt nhảy khi lượt lời chuyển (không chia đôi). **Giữ nguyên thời lượng và mọi lời nói** (vẫn làm sạch ở bước 3). Cảnh không có người / phải thấy cả khung → `wide`: cả khung ngang đặt giữa nền mờ | Khối 04 |
+| **dọc → ngang** (pillar) | Video dọc giữ nguyên, đặt giữa khung 1920×1080. Hai bên là nền + chữ cùng phong cách: **trái** = chủ đề, người nói, từ khoá của ý đang nói; **phải** = danh sách ý tích luỹ dần theo lời nói. Thẻ/chữ hiện ở ô cột trái (không đè mặt); cảnh toàn màn hình thay video ở cột giữa | Khối khung hình (khối 04), khối cảnh minh hoạ (khối 07), khối dựng và kiểm tra (khối 17) |
+| **ngang → dọc** (reframe) | Cắt khung 9:16 bám **người đang nói**, cắt nhảy khi lượt lời chuyển (không chia đôi). **Giữ nguyên thời lượng và mọi lời nói** (vẫn làm sạch ở bước 3). Cảnh không có người / phải thấy cả khung → `wide`: cả khung ngang đặt giữa nền mờ | Khối khung hình (khối 04) |
 
 ## Công thức — Làm video (1 video nói trước camera) · hồ sơ `talking-video`
 | # | Bước | Khối | Lệnh chính |
@@ -105,17 +89,15 @@ khi không rõ file nào là mẫu. Với yêu cầu "Giống video trước", C
 | 9 | Tránh che người | [05](../modules/05-avoid-covering-subject/README.md) | `face-position.sh` |
 | 10 | Chụp thử → render → xuất chính thức (soát cảnh chặn, dấu xuất) → soát trên file MP4 cuối (+ âm thanh) | [17](../modules/17-quality-control/README.md) · [09](../modules/09-audio/README.md) | `preview-stills.mjs` → `render-layers.mjs` → `export-final.py` → `check-final.py` (bảng ảnh `checks/final/contact-sheet.jpg`) |
 | 11 | Phát hành: tiêu đề, khung bìa, màn kết/chương/teaser (YouTube video dài), thumbnail (ngang), số liệu | [15](../modules/15-publishing/README.md) · [08](../modules/08-ending/README.md) · [14](../modules/14-thumbnail/README.md) · [16](../modules/16-metrics-analysis/README.md) | `teaser.py` · `chapters.py` · `thumbnail.sh` |
-| 12 | Bàn giao bản cuối ngay khi hoàn thành, **tải đủ toàn bộ lên Drive** (David 25/11/2026; không chờ duyệt trước khi bàn giao, cây quy trình giao kết quả cho David (mã A6)) → David góp ý (quy trình sửa video theo góp ý, mã B13: sửa, tải bản mới lên, xoá bản cũ) hoặc chốt → David chốt thì tự dọn dẹp, đưa dự án lên Drive, xoá bản gốc theo quy trình (`../shared-rules.md` mục 8) | [17](../modules/17-quality-control/README.md) | `ready-to-post.sh send <tên tập>` → `clean-episode.py --delete <dự án>` → `save-to-drive.sh <dự án>` (nền) |
+| 12 | Bàn giao bản cuối ngay khi hoàn thành, **tải đủ toàn bộ lên Drive** (David 25/11/2026; không chờ duyệt trước khi bàn giao, cây quy trình giao kết quả cho David (mã A6)) → David góp ý (quy trình sửa video theo góp ý, mã B13: sửa, tải bản mới lên, xoá bản cũ) hoặc chốt → David chốt thì tự dọn dẹp, đưa dự án lên Drive, xoá bản gốc theo quy trình (`../shared-rules.md` mục 8 "Quy trình chung") | [17](../modules/17-quality-control/README.md) | `ready-to-post.sh send <tên tập>` → `clean-episode.py --delete <dự án>` → `save-to-drive.sh <dự án>` (nền) |
 
 ### Tạo dự án
-`$SKILL` trong mọi lệnh của skill này: thư mục chứa file này, tức `<repo bộ não>/skills/video-production/edit-video-by-style`
-(đường dẫn tính từ repo, giống nhau với mọi AI và mọi máy; lối tắt của từng AI như `~/.claude/skills/`, `~/.agents/skills/` cũng trỏ về đây). Khi không có video mẫu thì để `""`.
+`$SKILL` trong mọi lệnh của skill này: thư mục chứa file này, tức `<repo bộ não>/skills/video-production/edit-video-by-style` (đường dẫn tính từ repo, giống nhau với mọi AI và mọi máy; lối tắt của từng AI như `~/.claude/skills/`, `~/.agents/skills/` cũng trỏ về đây). Khi không có video mẫu thì để `""`.
 
 ```bash
 zsh $SKILL/scripts/create-project.sh "<video gốc>" "<video mẫu>" <tên-ngắn>
 ```
-Script tạo `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version/` (gốc tự đặt vào `<mã video gốc>/source/`; tên `vlog-…` thì vào `~/Movies/videos/vlog/<tên>/`) với cấu trúc chuẩn
-(cuối file), chép video, chép template Remotion vào `motion/`, điền thông số vào `motion/src/projects.js`, cài gói npm. Dòng cuối là `$P`.
+Script tạo `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version/` (gốc tự đặt vào `<mã video gốc>/source/`; tên `vlog-…` thì vào `~/Movies/videos/vlog/<tên>/`) với cấu trúc chuẩn (cuối file), chép video, chép template Remotion vào `motion/`, điền thông số vào `motion/src/projects.js`, cài gói npm. Dòng cuối là `$P`.
 
 ## Bảng phụ thuộc (sửa X thì chạy lại Y)
 | Sửa | Chạy lại |
@@ -131,23 +113,20 @@ Script tạo `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version/` 
 ## Tiêu chí đạt (rà soát trước khi bàn giao)
 - Khung ba đoạn đúng khối 06 (mở đầu đại diện là một ý trọn trong mức độ dài tham khảo, intro riêng 3–6 giây khi video từ 1 phút, không còn intro thương hiệu chung) · có điểm nhấn, vài kiểu phù hợp nội dung, video không rối · không che mặt, không có chữ lớn tự do đè lên người
 - Bố cục phù hợp nội dung (xem ảnh tĩnh: người / ý có rõ không) · phụ đề đúng chữ, không bị đè · tiếng Việt đủ dấu · không có gì tràn vùng đỏ
-- Màn chốt nguyên văn + thẻ cuối (video dọc ngắn: màn chốt trên hình, không thẻ cuối, không thanh thời gian — `../asset-library/shared-identity.md` mục 1) · (YouTube video dài) màn kết, chương, teaser · thumbnail nếu xuất ngang · publishing.md + metrics.md
+- Màn chốt nguyên văn + thẻ cuối (video dọc ngắn: màn chốt trên hình, không thẻ cuối, không thanh thời gian — `../asset-library/shared-identity.md` mục 1 "Thành phần cố định") · (YouTube video dài) màn kết, chương, teaser · thumbnail nếu xuất ngang · publishing.md + metrics.md
 - Âm lượng theo chuẩn chung, tiếng rè không tăng so với nguồn; thời lượng đúng
 
 ## Điều kiện duyệt chuyển động
 
 Lập bản đồ từ toàn bộ mạch lời trước khi chọn cảnh. Mỗi đoạn ý cần chỉ ra người xem cần hiểu, nhớ hoặc kiểm chứng điều gì, và hình hoặc chuyển động giúp gì ở đúng thời điểm. Có thể giữ người nói và phụ đề khi ánh mắt, cử chỉ hoặc chính câu nói đủ truyền ý. Giải thích lựa chọn đó theo từng đoạn. Mật độ cảnh theo nội dung. Thẻ nhận diện, phụ đề và màn chốt phục vụ vai trò riêng của chúng.
 
-Phiếu quy trình dựng video tự quay (mã B6) yêu cầu bản đồ ý trước khi xuất và biên bản phát liền mạch trên chính MP4 cuối. Dùng định dạng ở [khối 17](../modules/17-quality-control/README.md#kiểm-cảm-nhận).
+Phiếu quy trình dựng video tự quay (mã B6) yêu cầu bản đồ ý trước khi xuất và biên bản phát liền mạch trên chính MP4 cuối. Dùng định dạng ở [khối dựng và kiểm tra (khối 17)](../modules/17-quality-control/README.md#kiểm-cảm-nhận).
 
 ## Sửa theo góp ý
 
 David thường góp ý kiểu "cảnh 2:08 chữ to quá", "đổi hình thợ hồ", "bỏ cảnh AI". Claude sửa đúng chỗ trong `scenes.js`/component/ảnh;
-nếu đổi mốc thì chạy lại `python3 -I $SKILL/scripts/face-position.py "$P"`; sau đó chạy `node render-layers.mjs <id>` (chỉ cảnh đó), rồi `export-final.py`, rồi
-kiểm khung hình quanh mốc đó. Đổi phong cách toàn bộ thì sửa `theme.js`, render lại tất cả.
-Với yêu cầu "Giữ lại đoạn bị cắt"/"cắt thêm đoạn X", Claude đổi mốc bản cuối sang mốc thô bằng `segments.json`, sửa `cut-points.json`, lưu bản `segments.json`
-cũ, chạy `apply-cleanup.py`, dời mốc mọi cảnh (`start`, `end`, `at`…) theo bảng mới. Chỉ render lại cảnh có điểm thay đổi nằm **bên trong**
-cảnh đó, rồi chạy `export-final.py`.
+nếu đổi mốc thì chạy lại `python3 -I $SKILL/scripts/face-position.py "$P"`; sau đó chạy `node render-layers.mjs <id>` (chỉ cảnh đó), rồi `export-final.py`, rồi kiểm khung hình quanh mốc đó. Đổi phong cách toàn bộ thì sửa `theme.js`, render lại tất cả.
+Với yêu cầu "Giữ lại đoạn bị cắt"/"cắt thêm đoạn X", Claude đổi mốc bản cuối sang mốc thô bằng `segments.json`, sửa `cut-points.json`, lưu bản `segments.json` cũ, chạy `apply-cleanup.py`, dời mốc mọi cảnh (`start`, `end`, `at`…) theo bảng mới. Chỉ render lại cảnh có điểm thay đổi nằm **bên trong** cảnh đó, rồi chạy `export-final.py`.
 
 ## Cấu trúc dự án
 
@@ -190,6 +169,5 @@ cảnh đó, rồi chạy `export-final.py`.
 - `references/handover.md` — mẫu báo cáo.
 - `references/multi-segment-video.md` — chọn và sắp cảnh khi ghép nhiều clip (việc dựng đi qua khuôn dựng duy nhất).
 - `../modules/16-metrics-analysis/metrics-form.md` — mẫu số liệu sau khi đăng.
-- Template Remotion dùng chung với **edit-podcast**: `stage.jsx`, composition `background`, `speakers.js`, `audio-envelope.js`, nhánh
-  `project.podcast` trong layout.js — chỉ bật khi `project.podcast`; khi sửa template thì giữ nguyên các phần này.
+- Template Remotion dùng chung với **edit-podcast**: `stage.jsx`, composition `background`, `speakers.js`, `audio-envelope.js`, nhánh `project.podcast` trong layout.js — chỉ bật khi `project.podcast`; khi sửa template thì giữ nguyên các phần này.
 - `scripts/create-video.sh` — lệnh tạo dự án chung (một tệp, danh sách đoạn `.tsv`, hoặc âm thanh) cho khuôn dựng duy nhất `assets/remotion-template`.

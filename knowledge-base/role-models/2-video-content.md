@@ -4,8 +4,7 @@ description: "Hình mẫu mục lớn 2 — nội dung video: mở đầu, video
 
 # 2. Nội dung video
 
-Đây là mục có nhiều hình mẫu nhất: 80 video Việt + kênh quốc tế đã học thành nguyên tắc cốt lõi
-(`../../skills/video-production/guidelines.md`). Bảng dưới là mục lục; chi tiết, số liệu ở file nguồn. Luật bản đồ: [README](README.md).
+Đây là mục có nhiều hình mẫu nhất: 80 video Việt + kênh quốc tế đã học thành nguyên tắc cốt lõi (`../../skills/video-production/guidelines.md`). Bảng dưới là mục lục; chi tiết, số liệu ở file nguồn. Luật bản đồ: [README](README.md).
 
 ## 2.1 Mở đầu 3 giây, chia đoạn, minh hoạ, bằng chứng ✅
 | Hình mẫu | Bằng chứng (đo 20/11/2026) | Học được | Đã dùng |
@@ -21,20 +20,17 @@ description: "Hình mẫu mục lớn 2 — nội dung video: mở đầu, video
 19 trường hợp đã giải chi tiết: `../../skills/video-production/layout-design/solved-cases.md`.
 
 ## 2.2 Video dài nói trước camera ✅
-Dr. Wynn Tran, Nguyễn Hữu Trí (dài); Huỳnh Duy Khương, bác sĩ Tùng (ngắn). Hồ sơ: `../../skills/video-production/brand-profiles/talking-video.md` ·
-báo cáo 20 video: `../../skills/video-production/edit-video-by-style/references/learn-from-20-vietnamese-talking-head-videos.md`.
+Dr. Wynn Tran, Nguyễn Hữu Trí (dài); Huỳnh Duy Khương, bác sĩ Tùng (ngắn). Hồ sơ: `../../skills/video-production/brand-profiles/talking-video.md` · báo cáo 20 video: `../../skills/video-production/edit-video-by-style/references/learn-from-20-vietnamese-talking-head-videos.md`.
 
 ## 2.3 Vlog ✅
 Khoai Lang Thang, Jessie Luong, Lâm Vlog. Hồ sơ: `../../skills/video-production/brand-profiles/vlog-montage.md` · báo cáo:
 `../../skills/video-production/edit-video-by-style/references/learn-from-20-vietnamese-vlogs.md`.
 
 ## 2.4 Podcast, talk show ✅
-Hieu Nguyen / HIEU TV (1,7 triệu), VOV Kể chuyện đêm khuya (4,9 triệu), Have A Sip. Hồ sơ: `../../skills/video-production/brand-profiles/podcast.md` ·
-báo cáo: `../../skills/video-production/edit-podcast/references/learn-from-20-vietnamese-podcasts.md`, `../../skills/video-production/edit-podcast/references/learn-from-hieu-nguyen-50.md`.
+Hieu Nguyen / HIEU TV (1,7 triệu), VOV Kể chuyện đêm khuya (4,9 triệu), Have A Sip. Hồ sơ: `../../skills/video-production/brand-profiles/podcast.md` · báo cáo: `../../skills/video-production/edit-podcast/references/learn-from-20-vietnamese-podcasts.md`, `../../skills/video-production/edit-podcast/references/learn-from-hieu-nguyen-50.md`.
 
 ## 2.5 Clip ngắn, highlight ✅
-Have A Sip, Sao Việt 24H, DOAC, Jay Shetty; 10 Shorts quốc tế lượt xem cao (03/11). Hồ sơ: `../../skills/video-production/brand-profiles/highlights.md` ·
-báo cáo: `../../skills/video-production/cut-highlights/references/learn-from-20-vietnamese-highlights.md`, `../../skills/video-production/cut-highlights/references/learn-from-leading-videos.md`.
+Have A Sip, Sao Việt 24H, DOAC, Jay Shetty; 10 Shorts quốc tế lượt xem cao (03/11). Hồ sơ: `../../skills/video-production/brand-profiles/highlights.md` · báo cáo: `../../skills/video-production/cut-highlights/references/learn-from-20-vietnamese-highlights.md`, `../../skills/video-production/cut-highlights/references/learn-from-leading-videos.md`.
 
 ## 2.6 Minh hoạ, motion graphics ✅
 Cường Mê AI (20/11, nguyên lý dễ hiểu, tinh gọn) và các mẫu ở 2.1. Luật: `../../skills/video-production/layout-design/selection-guide.md` bước 4a.

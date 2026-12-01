@@ -31,6 +31,6 @@ David thấy Telegram phù hợp và có chi phí thấp cho thành viên; khi b
 
 ## Liên quan
 - [telegram-mini-app.md](telegram-mini-app.md) — trang web chạy trong Telegram, bước tiếp theo của bot.
-- [idea-list.md](../../projects/idea-list.md) mục 3 — ý tưởng Telegram cho thành viên và điều kiện bắt đầu.
+- [idea-list.md](../../projects/idea-list.md) mục 3 "Telegram làm nền tảng chính cho thành viên" — ý tưởng Telegram cho thành viên và điều kiện bắt đầu.
 - `automation/notebook-bot/README.md` (chỉ Mac chính) — bot Sổ nhớ đang chạy.
 - skill message-digest (`skills/message-digest/SKILL.md`, chỉ Mac chính) — gửi bản tổng hợp tin nhắn qua bot mỗi sáng.

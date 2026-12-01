@@ -34,7 +34,7 @@ Người xem lướt qua trang hiểu ngay trong 5 giây: **David là trainer, g
 | **4. Kết quả thật** | công nghệ (chính) | trước / sau: hệ tự động của chính David, trường hợp khách ẩn danh, lời chứng | câu hỏi mở mời kể |
 
 - **Tỉ lệ:** chia giữa công nghệ (trụ 1 + 4) và con người (trụ 2) theo nội dung đang có (bỏ phần đời thường từ 25/11/2026). Tỉ lệ tính trên 4 bài viết kèm ảnh mỗi tuần; video không tính vào lịch (mục Video sẵn, `posting-schedule.md`).
-- **Dẫn dắt:** bài viết kèm ảnh luôn kết bằng gợi mở chia sẻ (mục 4), không lời mời từ khoá; bài video theo tỉ lệ Không · Gợi mở · Mời 4 · 4 · 2 (`channel.json`). Bài không nói giá, không hứa kết quả chưa làm ra.
+- **Dẫn dắt:** bài viết kèm ảnh luôn kết bằng gợi mở chia sẻ (mục 4 "Năm kiểu bài nền"), không lời mời từ khoá; bài video theo tỉ lệ Không · Gợi mở · Mời 4 · 4 · 2 (`channel.json`). Bài không nói giá, không hứa kết quả chưa làm ra.
 - **Không đăng ở đây:** tài chính, giao dịch hàng hoá (chỉ YouTube David Trần Official).
 - **Lằn ranh:** trường hợp khách chỉ đăng khi David đưa chi tiết; tên khách ẩn trừ khi khách đồng ý; không nêu tên đơn vị phía sau.
 

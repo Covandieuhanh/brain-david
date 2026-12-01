@@ -4,7 +4,7 @@ description: "Sổ việc phát sinh: mỗi loại việc chưa có quy trình m
 
 # Sổ việc phát sinh
 
-Luật nằm ở [cây quy trình](../process-tree.md) mục 2: việc chưa có quy trình thì lần làm đầu tiên AI ghi nháp cách làm vào sổ này. Cùng loại việc làm tới lần thứ hai mà phiếu chấm đạt (`knowledge-base/business-model.md` mục 5b), AI tự viết cách làm thành quy trình, thêm vào cây quy trình, chuyển dòng xuống mục "Đã thành quy trình" và báo David trong kết quả.
+Luật nằm ở [cây quy trình](../process-tree.md) mục 2: việc chưa có quy trình thì lần làm đầu tiên AI ghi nháp cách làm vào sổ này. Cùng loại việc làm tới lần thứ hai mà phiếu chấm đạt (`knowledge-base/business-model.md` mục 5b "Phiếu chấm ba phạm trù cho mọi đầu ra giao David"), AI tự viết cách làm thành quy trình, thêm vào cây quy trình, chuyển dòng xuống mục "Đã thành quy trình" và báo David trong kết quả.
 
 Cách ghi một dòng:
 - **Loại việc:** tên chung của việc, đủ để nhận ra lần sau là cùng loại (ví dụ "tổng hợp nỗi đau khách hàng từ nhiều nguồn").

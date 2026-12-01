@@ -3,7 +3,7 @@
 # Ra: transcript.srt (lời nói có mốc thời gian), word-timestamps.srt (mốc từng từ), frame-sheet.jpg (24 khung trải đều), frame-0X.jpg (8 khung lớn)
 set -e
 export PATH=/opt/homebrew/bin:$PATH
-VIDEO=${1:?thiếu video}; OUTPUT_DIR=${2:?thiếu thư mục ra}; TRANSCRIPT_LANGUAGE=${3:-vi}
+VIDEO="${1:?Thiếu đường dẫn video.}"; OUTPUT_DIR="${2:?Thiếu thư mục đầu ra.}"; TRANSCRIPT_LANGUAGE=${3:-vi}
 MODEL=~/whisper-models/ggml-large-v3-turbo.bin
 mkdir -p "$OUTPUT_DIR"
 DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VIDEO")

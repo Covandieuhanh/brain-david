@@ -19,7 +19,7 @@ for (const argument of process.argv.slice(2)) {
   const composition = await selectComposition({serveUrl, timeoutInMilliseconds: 60000, id});
   const frame = Math.min(composition.durationInFrames - 1, Math.max(0, secondsToFrames(Number(secondsText)) - secondsToFrames(composition.defaultProps.start)));
   await renderStill({serveUrl, composition, frame, output: path.join(outputDirectory, `${id}@${secondsText}.png`), imageFormat: 'png', timeoutInMilliseconds: 240000});   // màn chốt đọc khung từ video gốc lớn → mặc định 28 s quá hạn (11/11/2026)
-  console.log('ok', id, secondsText, frame);
+  console.log('Đã chụp ảnh thử cảnh', id, 'tại giây', secondsText, 'khung hình', frame);
 }
 
 // Dọn bản bundle tạm (chép cả public/ — không dọn thì đầy ổ, 2026-11-04)

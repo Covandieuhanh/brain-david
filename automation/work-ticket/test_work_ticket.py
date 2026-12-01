@@ -123,7 +123,7 @@ class WorkTicketTest(unittest.TestCase):
         result = subprocess.run([sys.executable, '-I', str(WORK_TICKET_SCRIPT), 'open', 'TEST', self.project], capture_output=True, text=True, env=env)
         self.assertEqual(result.returncode, 2)                                                 # ngoài bài kiểm: không đọc quy trình ở thư mục lạ
 
-    def test_three_category_scorecard(self):
+    def test_three_category_score_card(self):
         checker = HERE / 'check-three-categories.py'
         run_checker = lambda note: subprocess.run([sys.executable, '-I', str(checker), note], capture_output=True, text=True).returncode
         self.assertEqual(run_checker('Tài chính: Kết quả – tốn 20 phút · Thị trường: Vấn đề – chưa có lời khách · Con người: Kết quả – dùng ngay'), 0)

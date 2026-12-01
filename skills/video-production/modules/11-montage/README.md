@@ -1,5 +1,5 @@
 ---
-description: "Khối 11 dựng ghép nhiều clip: hiểu clip, giữ / bỏ, bản đồ cảnh."
+description: "Khối ghép cảnh (khối 11) dựng ghép nhiều clip: hiểu clip, giữ / bỏ, bản đồ cảnh."
 ---
 
 # Khối 11-montage: Ghép cảnh từ nhiều clip: hiểu clip, giữ/bỏ, bản đồ liên kết, khung vlog, danh sách đoạn `.tsv`

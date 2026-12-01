@@ -2,10 +2,7 @@
 name: video-verbatim-text
 description: "Mọi chữ trên video là nguyên văn lời David và chỉ phục vụ nội dung: không dùng thẻ tiêu đề do Claude tự rút ý, màn chốt không do Claude tự viết, không dùng số đếm chạy, không dùng nhãn kỹ thuật ×1,6 / slow-mo (07/11; gộp 15/11)"
 metadata:
-  node_type: memory
-  type: feedback
-  originSessionId: fbdca2f7-d150-4f29-9b51-a450fb69af85
-  modified: 2026-11-07T11:46:51.064Z
+  node_type: memory type: feedback originSessionId: fbdca2f7-d150-4f29-9b51-a450fb69af85 modified: 2026-11-07T11:46:51.064Z
 ---
 
 Claude được dùng mọi loại motion graphics, nhưng **không được sáng tạo sai lời chính xác của David**:

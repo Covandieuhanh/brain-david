@@ -99,7 +99,7 @@ def fetch(project, chosen_file):
         license_label = ("CC0 1.0" if license_label.startswith("CC0")
                          else ("Public Domain" if license_label.startswith("PDM") else "CC " + license_label))
         credits[key] = f"{key}\t\"{item['title']}\" — {item['creator'] or 'không rõ tác giả'} — {license_label} — {item['foreign_landing_url']}"
-        print(key, "ok", license_label)
+        print(key, "đã tải xong, giấy phép:", license_label)
         time.sleep(0.5)
     open(credits_path, "w").write("\n".join(credits[key] for key in sorted(credits)) + "\n")
 

@@ -94,7 +94,7 @@ Sáu hành động này biến câu trả lời ở trên thành việc làm nga
 
 ### Nghề nghiệp
 
-Định hướng nghề hiện hành: [david.md](david.md) mục 1 và [career-strategy.md](career-strategy.md). Bản định hướng nghề cũ của hồ sơ này: [archive/personal-profile-old-career-direction.md](archive/personal-profile-old-career-direction.md).
+Định hướng nghề hiện hành: [david.md](david.md) mục 1 "David là ai" và [career-strategy.md](career-strategy.md). Bản định hướng nghề cũ của hồ sơ này: [archive/personal-profile-old-career-direction.md](archive/personal-profile-old-career-direction.md).
 
 ### Tài chính – cuộc sống
 
@@ -118,10 +118,10 @@ Hồ sơ trả lời rõ nhất câu 4 (danh tính); câu 3 (hành vi hằng ng�
 | Câu hỏi | Hồ sơ đã trả lời | Còn trống | Mức độ |
 | --- | --- | --- | --- |
 | 1. Môi trường và con người | Làm việc trong du lịch, dịch vụ, spa, sức khỏe, làm đẹp; phối hợp với chủ cơ sở, khách hàng, kỹ thuật viên; Rex (định hướng), Elin (quản trị, điều phối); gia đình có vợ và con | Đang sống ở đâu; những người gặp nhiều nhất mỗi tuần là ai, họ thuộc kiểu người nào trong hành động 2 | Một phần |
-| 2. Niềm tin và giá trị | 4 nguyên tắc (mục 06); niềm tin tâm linh, nhân quả, Đạo và Đời âm dương song hành (mục 07); ước mơ "làng không biên giới" trên nền niềm tin – biết ơn – biết đủ | Niềm tin về tiền, về thành công, về chính mình; điều sâu thẳm nhất mong muốn khi không ai nhìn thấy | Một phần |
+| 2. Niềm tin và giá trị | 4 nguyên tắc (mục 06 "Nguyên tắc"); niềm tin tâm linh, nhân quả, Đạo và Đời âm dương song hành (mục 07 "Niềm tin tâm linh"); ước mơ "làng không biên giới" trên nền niềm tin – biết ơn – biết đủ | Niềm tin về tiền, về thành công, về chính mình; điều sâu thẳm nhất mong muốn khi không ai nhìn thấy | Một phần |
 | 3. Hành vi hằng ngày | Chỉ có tín hiệu gián tiếp: ngủ chập chờn, chưa quen lập kế hoạch và ghi chép, chi tiêu thoải mái, vai trò thực thi | Toàn bộ khung giờ một ngày thật: giờ dậy, giờ làm, giờ học, giờ cho gia đình, giờ trên điện thoại, giờ ngủ | Còn trống |
 | 4. Danh tính | Hiện tại: giao tiếp – trình bày – truyền đạt – hướng dẫn theo quy trình – thực thi nhanh. Muốn trở thành: Nhà đào tạo thực hành | Mốc thời gian, và dấu hiệu cụ thể nào cho thấy mình đã "thành" | Đã rõ |
-| 5. Năng lực và tài nguyên | Ưu điểm, thế mạnh, tài nguyên, nền tảng (mục 01–04) và điểm cần cải thiện (mục 05) | Bằng chứng: số liệu mạng lưới, doanh thu, số dự án hay khóa đào tạo thành công, kết quả marketing | Một phần |
+| 5. Năng lực và tài nguyên | Ưu điểm, thế mạnh, tài nguyên, nền tảng (mục 01–04) và điểm cần cải thiện (mục 05 "Điểm cần cải thiện") | Bằng chứng: số liệu mạng lưới, doanh thu, số dự án hay khóa đào tạo thành công, kết quả marketing | Một phần |
 | 6. Động cơ | Nuôi bản thân, vợ và con đến tuổi trưởng thành; trả nợ; mốc 50 tỷ đồng; làng không biên giới cho thế hệ sau | Vì sao chọn nghề đào tạo để đi tới các mục tiêu này; mốc 50 tỷ được tính từ đâu | Một phần |
 
 ## Những điểm cần tự xét kỹ

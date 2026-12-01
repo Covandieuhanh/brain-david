@@ -107,4 +107,4 @@ const highPass = (samples, cutoffFrequency) => { const lowPassed = Float32Array.
   for (let i = 0; i < left.length; i++) { left[i] = Math.tanh(left[i] / maximum * 1.2) * 0.8; right[i] = Math.tanh(right[i] / maximum * 1.2) * 0.8; }
   writeWav('music', left, right); }
 
-console.log('ok', fs.readdirSync(outputDirectory).join(' '));
+console.log('Đã tạo xong các tệp âm thanh:', fs.readdirSync(outputDirectory).join(' '));

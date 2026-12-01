@@ -462,12 +462,12 @@ const Location = ({eyebrow = 'ĐỊA ĐIỂM', place, subtext: subtitle, lengthI
 };
 
 // Chú thích bám theo xe: chấm cam + đường mảnh + thẻ tối
-const Callout = ({text, dx, dy, track, start, lengthInFrames: durationFrames}) => {
+const Callout = ({text, offsetX, offsetY, track, start, lengthInFrames: durationFrames}) => {
   const currentFrame = useCurrentFrame();
   const seconds = start + currentFrame / FPS, trackTimes = track.map((point) => point[0]);
   const x = interpolate(seconds, trackTimes, track.map((point) => point[1]), clamp), y = interpolate(seconds, trackTimes, track.map((point) => point[2]), clamp);
   const reach = ease(currentFrame, 0, 10), progress = popSpring(currentFrame, 6);
-  const labelX = x + dx * reach, labelY = y + dy * reach;
+  const labelX = x + offsetX * reach, labelY = y + offsetY * reach;
   return (
     <AbsoluteFill style={{opacity: ease(currentFrame, durationFrames - 8, durationFrames, 1, 0)}}>
       <svg width={WIDTH} height={HEIGHT} style={{position: 'absolute'}}>
@@ -842,7 +842,7 @@ export const Show = () => {
         let protection = GUARD[String(i)];
         if (!protection && TWO_STATES && !overlay.keep && overlay.type === 'pinTitle') protection = {off: true};
         if (!protection && TWO_STATES && !overlay.keep && CONVERTIBLE_TYPES.has(overlay.type) && !(overlay.type === 'pow' && overlay.start < 0.5))
-          protection = {full: true, end: overlay.held ? overlay.end : Math.min(overlay.end, overlay.start + (PROFILE.full_screen_max_seconds ?? Infinity)), dy: overlay.y != null ? Math.round(HEIGHT * 0.44 - (overlay.y + 120)) : -260};
+          protection = {full: true, end: overlay.held ? overlay.end : Math.min(overlay.end, overlay.start + (PROFILE.full_screen_max_seconds ?? Infinity)), offsetY: overlay.y != null ? Math.round(HEIGHT * 0.44 - (overlay.y + 120)) : -260};
         if (protection?.off) return null;   // tít ghim che đầu người nói / tắt theo 2 trạng thái → ẩn
         // TỰ CHUYỂN TOÀN MÀN HÌNH (David chốt 2026-11-04): lớp này sẽ che mặt / thân trên → nền tối che hình, nội dung dời ra giữa
         // khung + phóng nhẹ, dài tối đa 4 giây (protection.end); phụ đề vẫn chạy

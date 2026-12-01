@@ -13,7 +13,7 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
 export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && nvm use -s "$NODE" >/dev/null 2>&1
 CACHE=~/.cache/edit-video-by-style
 MISMATCH=0
-report_line() { if [ -z "$1" ]; then print -r -- "LỆCH công cụ so sánh không trả kết quả (xem lỗi ở dòng trên)"; MISMATCH=1; return 0; fi; print -r -- "$1"; if [[ $1 == LỆCH* || $1 == THIẾU* ]]; then MISMATCH=1; fi; return 0; }
+report_line() { if [ -z "$1" ]; then print -r -- "LỆCH công cụ so sánh không trả kết quả (xem lỗi ở dòng trên)"; MISMATCH=1; return 0; fi; print -r -- "$1"; if [[ $1 == "LỆCH"* || $1 == "THIẾU"* ]]; then MISMATCH=1; fi; return 0; }
 check_tool() { if [ $2 = 0 ]; then report_line "ĐẠT  $1"; else report_line "THIẾU $1 — chạy lại install-video-tools.sh"; fi; }
 
 # ---------- Bộ thử máy ----------

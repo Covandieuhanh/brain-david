@@ -29,7 +29,7 @@ DISPLAY_NAMES = {  # tên hiển thị gọn
     "coin-cycle": "Vòng đồng xu cổ", "nang-luc": "Năng lực (thumbnail)", "vlog-the-view-vung-tau": "Vlog The View Vũng Tàu",
     "vlog-nhan-xe-vf3": "Vlog nhận xe VF3", "vlog-mieu-ba-cam": "Vlog Miếu Bà Cam",
 }
-SKIPPED_DIRECTORIES = {"ready-to-post", "source", "checks", "motion", "images", "src", "node_modules", "references", "media", "1-source", "9-luu-cu", "contact-sheet", "small-images", "public"}
+SKIPPED_DIRECTORIES = {"ready-to-post", "source", "checks", "motion", "images", "src", "node_modules", "references", "media", "1-source", "contact-sheet", "small-images", "public"}
 
 # ---------- đọc ----------
 def list_visible(path):
@@ -180,12 +180,12 @@ def md(text):
     return "\n".join(out)
 
 def url(root, relative_path): return f"/file/{root}/" + urllib.parse.quote(relative_path)
-def esc(value): return html.escape(str(value))
+def escape_html(value): return html.escape(str(value))
 def display_name(episode): return DISPLAY_NAMES.get(episode.key, episode.key.replace("-", " ").capitalize())
 
 def video_label(name):
     name = name.lower()
-    if "xem" in name or "dien-thoai" in name: return "Bản nhẹ điện thoại"
+    if "phone" in name: return "Bản nhẹ điện thoại"
     if "without-teaser" in name: return "Bản không teaser"
     return "Bản dài"
 
@@ -214,20 +214,20 @@ def finder_path(item): return f"{item[0]}/{quote_path(item[1])}"
 
 def media_video(root, relative_path, label, vertical=False):
     return (f'<figure class="media{" vertical" if vertical else ""}"><video controls playsinline preload=none poster="/poster/{root}/{quote_path(relative_path)}" src="{url(root, relative_path)}"></video>'
-            f'<figcaption>{esc(label)}</figcaption><button class=finder-button onclick="finder(\'{root}/{quote_path(relative_path)}\',event)" title="Mở trong Finder">{FOLDER_ICON}</button></figure>')
+            f'<figcaption>{escape_html(label)}</figcaption><button class=finder-button onclick="finder(\'{root}/{quote_path(relative_path)}\',event)" title="Mở trong Finder">{FOLDER_ICON}</button></figure>')
 
 def media_image(root, relative_path, label):
     return (f'<figure class=media><img loading=lazy src="{url(root, relative_path)}" onclick="viewImage(this.src)" alt="">'
-            f'<figcaption>{esc(label)}</figcaption><button class=finder-button onclick="finder(\'{root}/{quote_path(relative_path)}\',event)" title="Mở trong Finder">{FOLDER_ICON}</button></figure>')
+            f'<figcaption>{escape_html(label)}</figcaption><button class=finder-button onclick="finder(\'{root}/{quote_path(relative_path)}\',event)" title="Mở trong Finder">{FOLDER_ICON}</button></figure>')
 
 def button(label, onclick, disabled=False):
-    return f'<button class=file-button{" disabled" if disabled else ""} onclick="{esc(onclick)}"{" disabled" if disabled else ""}>{esc(label)}</button>'
+    return f'<button class=file-button{" disabled" if disabled else ""} onclick="{escape_html(onclick)}"{" disabled" if disabled else ""}>{escape_html(label)}</button>'
 
 def status_html(episode):
     out = ""
     for row in episode.catalog_rows:
-        cells = "".join(f"<div><span>{esc(key)}</span>{inline(esc(value))}</div>" for key, value in row.items() if value and key != "Tài nguyên")
-        out += f'<div class=resource>{inline(esc(row.get("Tài nguyên", "")))}</div><div class=key-values>{cells}</div>'
+        cells = "".join(f"<div><span>{escape_html(key)}</span>{inline(escape_html(value))}</div>" for key, value in row.items() if value and key != "Tài nguyên")
+        out += f'<div class=resource>{inline(escape_html(row.get("Tài nguyên", "")))}</div><div class=key-values>{cells}</div>'
     return out
 
 def section(episode):
@@ -248,29 +248,29 @@ def section(episode):
         seen.add(file_name)
         label = TEXT_LABELS.get(file_name, file_name)
         if file_name == "metrics.md" and is_empty_metrics(text): files.append(button(f"{label}: chưa có", "", True)); continue
-        files.append(button(label, f"viewDocument('/document/{item[0]}/{quote_path(item[1])}','{esc(display_name(episode))} · {label}','{finder_path(item)}')"))
+        files.append(button(label, f"viewDocument('/document/{item[0]}/{quote_path(item[1])}','{escape_html(display_name(episode))} · {label}','{finder_path(item)}')"))
     for letter in sorted(episode.clips):
-        for item in episode.clips[letter]["texts"]: files.append(button(f"Lời clip {letter}", f"viewDocument('/document/{item[0]}/{quote_path(item[1])}','{esc(display_name(episode))} · Lời clip {letter}','{finder_path(item)}')"))
+        for item in episode.clips[letter]["texts"]: files.append(button(f"Lời clip {letter}", f"viewDocument('/document/{item[0]}/{quote_path(item[1])}','{escape_html(display_name(episode))} · Lời clip {letter}','{finder_path(item)}')"))
     for item in episode.long_videos:
         if item not in main_videos: files.append(button(video_label(item[1]), f"playVideo('{url(*item)}','{finder_path(item)}')"))
     for index, item in enumerate(thumbs):
         if item not in covers: files.append(button(f"Bìa phương án {index}", f"viewImage('{url(*item)}','{finder_path(item)}')"))
-    if episode.catalog_rows: files.insert(0, button("Lọc & trạng thái", f"viewTemplate('status-{key}','{esc(display_name(episode))} · Lọc & trạng thái')"))
+    if episode.catalog_rows: files.insert(0, button("Lọc & trạng thái", f"viewTemplate('status-{key}','{escape_html(display_name(episode))} · Lọc & trạng thái')"))
     status = episode.catalog_rows[-1].get("Trạng thái", "") if episode.catalog_rows else ""
     first_item = (main_videos + [video for clip in episode.clips.values() for video in clip["videos"]] + episode.thumbnails + episode.long_texts + episode.highlight_texts)[:1]
     folder_button = (f'<button class="more folder-button" onclick="finder(\'{first_item[0][0]}/{quote_path(first_item[0][1].split("/")[0])}\',event)" title="Mở thư mục tập trong Finder">{FOLDER_ICON}</button>' if first_item else "")
-    chip = f'<span class=chip title="{esc(re.sub(r"[`*]", "", status))}">{esc(re.sub(r"[`*]", "", status))}</span>' if status else ""
+    chip = f'<span class=chip title="{escape_html(re.sub(r"[`*]", "", status))}">{escape_html(re.sub(r"[`*]", "", status))}</span>' if status else ""
     document_count = len([file_name for file_name in files if "disabled" not in file_name])
-    return (f'<section class=episode id="episode-{esc(key)}" data-test="{1 if group_label(key) else 0}" data-search="{esc((display_name(episode) + " " + key + " " + status).lower())}">'
-            f'<div class=episode-header><h2>{esc(display_name(episode))}</h2>{chip}'
+    return (f'<section class=episode id="episode-{escape_html(key)}" data-test="{1 if group_label(key) else 0}" data-search="{escape_html((display_name(episode) + " " + key + " " + status).lower())}">'
+            f'<div class=episode-header><h2>{escape_html(display_name(episode))}</h2>{chip}'
             f'{f"<button class=more onclick=toggleFiles(this)>Tài liệu · {document_count}</button>" if files else ""}{folder_button}</div>'
             f'<div class=strip>{strip or "<div class=empty>Chưa có video</div>"}</div>'
             f'<div class=files hidden>{"".join(files)}</div>'
-            f'{f"<template id=status-{esc(key)}>{status_html(episode)}</template>" if episode.catalog_rows else ""}</section>')
+            f'{f"<template id=status-{escape_html(key)}>{status_html(episode)}</template>" if episode.catalog_rows else ""}</section>')
 
 def page_home(episodes):
     count = sum(1 for episode in episodes if not group_label(episode.key)); test_count = len(episodes) - count
-    return (f'<header><h1>Kết quả video</h1><a class=nav href=/post>Bài đăng →</a><a class=nav href=/mac>Chờ đăng →</a><span class=counter>{count} video</span>'
+    return (f'<header><h1>Kết quả video</h1><a class=navigation-link href=/post>Bài đăng →</a><a class=navigation-link href=/mac>Chờ đăng →</a><span class=counter>{count} video</span>'
             f'<input id=search type=search placeholder="Tìm…" oninput="filterEpisodes()">'
             f'{f"<label class=test-toggle><input type=checkbox id=show-tests onchange=filterEpisodes()> Bản thử ({test_count})</label>" if test_count else ""}</header>'
             + "".join(section(episode) for episode in episodes)
@@ -281,7 +281,7 @@ CSS = """
 *{box-sizing:border-box} body{margin:0;background:var(--background);color:var(--text);font:15px/1.55 -apple-system,system-ui,sans-serif}
 main{max-width:1400px;margin:0 auto;padding:0 20px 80px}
 header{position:sticky;top:0;z-index:5;background:rgba(18,18,22,.92);backdrop-filter:blur(10px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0;margin-bottom:6px;border-bottom:1px solid var(--border)}
-h1{margin:0;font-size:20px;letter-spacing:.01em} .nav{color:var(--accent);text-decoration:none;font-size:14px;border:1px solid var(--border);border-radius:999px;padding:4px 12px} .nav:hover{border-color:var(--accent)} .counter{color:var(--dim);font-size:13px}
+h1{margin:0;font-size:20px;letter-spacing:.01em} .navigation-link{color:var(--accent);text-decoration:none;font-size:14px;border:1px solid var(--border);border-radius:999px;padding:4px 12px} .navigation-link:hover{border-color:var(--accent)} .counter{color:var(--dim);font-size:13px}
 #search{margin-left:auto;width:220px;padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px}
 .test-toggle{color:var(--dim);font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
 .episode{padding:22px 0 8px;border-bottom:1px solid var(--border)} .episode[hidden]{display:none}
@@ -341,7 +341,7 @@ if(location.hash){const target=document.querySelector(location.hash);target&&tar
 
 def document_html(root, relative_path):
     text = read(root, relative_path)
-    return f"<pre>{esc(text)}</pre>" if relative_path.endswith(".txt") else md(text)
+    return f"<pre>{escape_html(text)}</pre>" if relative_path.endswith(".txt") else md(text)
 
 def page(selected):
     episodes = all_episodes()
@@ -354,7 +354,7 @@ def page_mac():
     spec = importlib.util.spec_from_file_location("check_mac_videos", os.path.join(os.path.dirname(os.path.realpath(__file__)), "check-mac-videos.py"))
     mac_check = importlib.util.module_from_spec(spec); spec.loader.exec_module(mac_check)
     report = mac_check.check()
-    head = ('<header><h1>Chờ đăng</h1><a class=nav href=/>← Kết quả video</a>'
+    head = ('<header><h1>Chờ đăng</h1><a class=navigation-link href=/>← Kết quả video</a>'
             '<span class=counter>bản cuối chưa đăng trên Mac · chỉ đọc</span></header>')
     table_html = lambda columns, rows: ("<div style='overflow-x:auto'><table style='border-collapse:collapse;width:100%'><tr style='text-align:left;color:var(--dim)'>"
                              + "".join(f"<th>{column}</th>" for column in columns) + "</tr>" + rows + "</table></div>")
@@ -366,9 +366,9 @@ def page_mac():
         body += ("<p class=counter>Mở trong Finder: <code>~/Movies/videos/&lt;mã video gốc&gt;/&lt;tập&gt;/ready-to-post/</code> (long-version, highlight, bài đăng). Đăng xong nhắn Claude "
                  "\"đã đăng &lt;tập&gt;\" — kiểm Drive rồi mới xoá bản Mac.</p>")
         body += table_html(["Tập", "Video", "Dung lượng", "Kết luận"], "".join(
-            f"<tr><td>{esc(display_name(type('EpisodeName', (), {'key': row['episode'].removeprefix('episode-')})))}<div class=counter>{esc(row['episode'])}</div></td>"
-            f"<td>{''.join(f'<div>{esc(video)}</div>' for video in row['videos'])}</td><td>{mac_check.human_size(row['size'])}</td><td>{esc(row['conclusion'])}"
-            + "".join(f"<div class=counter>thiếu trên Drive: {esc(item)}</div>" for item in row['missing'][:6]) + "</td></tr>" for row in waiting))
+            f"<tr><td>{escape_html(display_name(type('EpisodeName', (), {'key': row['episode'].removeprefix('episode-')})))}<div class=counter>{escape_html(row['episode'])}</div></td>"
+            f"<td>{''.join(f'<div>{escape_html(video)}</div>' for video in row['videos'])}</td><td>{mac_check.human_size(row['size'])}</td><td>{escape_html(row['conclusion'])}"
+            + "".join(f"<div class=counter>thiếu trên Drive: {escape_html(item)}</div>" for item in row['missing'][:6]) + "</td></tr>" for row in waiting))
     project_rows = report["rows"]
     body += "<h2 style='margin:28px 0 8px'>Dự án dựng còn trên Mac</h2>"
     if not project_rows: body += "<p class=counter>Không còn — Mac chỉ giữ bản cuối.</p>"
@@ -376,8 +376,8 @@ def page_mac():
         body += (f"<p class=counter>Dự án chỉ cần khi đang dựng. Xong thì chuyển lên Drive (save-to-drive.sh). Xoá được ngay: "
                  f"<b>{mac_check.human_size(sum(row['deletable_size'] for row in project_rows))}</b>.</p>")
         body += table_html(["Tập", "Dung lượng", "Render trên Drive", "Gốc trên Drive", "Kết luận"], "".join(
-            f"<tr><td>{esc(row['episode'])}</td><td>{mac_check.human_size(row['size'])}</td><td>{row['safe_renders']}/{row['renders']}</td><td>{row['safe_sources']}/{row['sources']}</td>"
-            f"<td>{esc(row['conclusion'])}" + "".join(f"<div class=counter>thiếu: {esc(item)}</div>" for item in (row['missing_renders'] + row['missing_sources'])[:6]) + "</td></tr>" for row in project_rows))
+            f"<tr><td>{escape_html(row['episode'])}</td><td>{mac_check.human_size(row['size'])}</td><td>{row['safe_renders']}/{row['renders']}</td><td>{row['safe_sources']}/{row['sources']}</td>"
+            f"<td>{escape_html(row['conclusion'])}" + "".join(f"<div class=counter>thiếu: {escape_html(item)}</div>" for item in (row['missing_renders'] + row['missing_sources'])[:6]) + "</td></tr>" for row in project_rows))
     return _mac_html(head + body)
 
 
@@ -406,9 +406,9 @@ def read_post(post_id):
 def post_card(post):
     import datetime
     post_id = post["post_id"]; anchor_id = post_id.replace("/", "-")
-    heading = f'{WEEKDAYS[datetime.date.fromisoformat(post_id).weekday()]} {datetime.date.fromisoformat(post_id):%d/%m}' if post_id[:1].isdigit() else esc(post["title"].split(" · ")[0])
+    heading = f'{WEEKDAYS[datetime.date.fromisoformat(post_id).weekday()]} {datetime.date.fromisoformat(post_id):%d/%m}' if post_id[:1].isdigit() else escape_html(post["title"].split(" · ")[0])
     status = (f'<span class="status-tag posted">{"David tự đăng" if post["self_posted"] else "Đã đăng"}</span>' if post["posted"] else ('<span class=status-tag>Chờ đăng · 20:00</span>' if post_id[:1].isdigit() else '<span class=status-tag>Đăng thêm khi muốn</span>'))
-    status += f'<span class=filter-tag title="{esc(post["duplicate_filter"])}">Lọc: {esc(post["duplicate_filter"][:70])}</span>' if post["duplicate_filter"] else '<span class="filter-tag unfiltered">Chưa lọc trùng</span>'
+    status += f'<span class=filter-tag title="{escape_html(post["duplicate_filter"])}">Lọc: {escape_html(post["duplicate_filter"][:70])}</span>' if post["duplicate_filter"] else '<span class="filter-tag unfiltered">Chưa lọc trùng</span>'
     media = ""
     if post["video"]:
         media = (f'<div class=post-media><video controls preload=metadata playsinline src="/post-video/{post_id}"></video>'
@@ -418,11 +418,11 @@ def post_card(post):
                  f'<a class=file-button href="/file/post/{post_id}/image.png" download="image-{anchor_id}.png">Tải ảnh</a></div>')
     else:
         media = f'<div class="post-media pending"><div>{"Không thấy tệp video" if post["video_missing"] else "Chưa có ảnh"}</div></div>'
-    notes = "".join(f"<div>{esc(note)}</div>" for note in post["notes"])
+    notes = "".join(f"<div>{escape_html(note)}</div>" for note in post["notes"])
     return (f'<section class="post{" posted" if post["posted"] else ""}" id="post-{anchor_id}"><div class=post-header><h2>{heading}</h2>{status}'
             f'<button class=more onclick="togglePosted(\'{post_id}\',this)">{"Bỏ đánh dấu" if post["posted"] else "Đã đăng"}</button></div>'
-            f'<div class=post-title>{esc(post["title"])}</div><div class=post-body>{media}<div class=post-content>'
-            f'<pre class=post-text id="post-text-{anchor_id}">{esc(post["body"])}</pre><button class=copy-post onclick="copyPost(\'{anchor_id}\',this)">Chép bài</button>'
+            f'<div class=post-title>{escape_html(post["title"])}</div><div class=post-body>{media}<div class=post-content>'
+            f'<pre class=post-text id="post-text-{anchor_id}">{escape_html(post["body"])}</pre><button class=copy-post onclick="copyPost(\'{anchor_id}\',this)">Chép bài</button>'
             f'{f"<details><summary>Ghi chú soạn</summary>{notes}</details>" if notes else ""}</div></div></section>')
 
 def page_posts():
@@ -432,7 +432,7 @@ def page_posts():
     ready_videos = [read_post("ready-video/" + day) for day in list_visible(os.path.join(posts_root, "ready-video")) if is_file(os.path.join(posts_root, "ready-video", day, "post.md"))]
     ready_videos = [post for post in ready_videos if not post["posted"]]
     base_posts = [file_name for file_name in list_visible(os.path.join(posts_root, "base-post-bank")) if file_name.endswith(".md")]
-    body = (f'<header><h1>Bài đăng Facebook cá nhân</h1><a class=nav href=/>← Kết quả video</a>'
+    body = (f'<header><h1>Bài đăng Facebook cá nhân</h1><a class=navigation-link href=/>← Kết quả video</a>'
             f'<span class=counter>{len(waiting)} bài chờ đăng · đã đăng {len(posted)} (ẩn) · kho bài nền {len(base_posts)}</span></header>'
             '<p class=guide>Mỗi bài: bấm <b>Chép bài</b> → dán vào Facebook · <b>Tải ảnh</b> (hay video) → đính kèm · đăng xong bấm <b>Đã đăng</b>.</p>'
             + ("".join(post_card(post) for post in waiting) or "<div class=empty>Chưa có bài chờ đăng.</div>")
@@ -484,17 +484,14 @@ class RequestHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *arguments): pass
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path.startswith("/?") or (parsed.path == "/" and "tap=" in parsed.query):   # link cũ ?tap=x → neo #episode-x (keep-old-name: đường dẫn cũ trong tin nhắn đã gửi)
-            episode = urllib.parse.parse_qs(parsed.query).get("tap", [""])[0]   # keep-old-name: khoá tap của đường dẫn cũ
-            self.send_response(302); self.send_header("Location", f"/#episode-{urllib.parse.quote(episode)}"); self.end_headers(); return
         if parsed.path.rstrip("/") == "/mac":
             try: body = page_mac().encode()
-            except Exception as error: body = f"<pre>Lỗi kiểm video trên Mac: {esc(error)}</pre>".encode()
+            except Exception as error: body = f"<pre>Lỗi kiểm video trên Mac: {escape_html(error)}</pre>".encode()
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", len(body)); self.end_headers()
             return self.wfile.write(body)
         if parsed.path.rstrip("/") == "/post":
             try: body = page_posts().encode()
-            except Exception as error: body = f"<pre>Lỗi đọc bài đăng: {esc(error)}</pre>".encode()
+            except Exception as error: body = f"<pre>Lỗi đọc bài đăng: {escape_html(error)}</pre>".encode()
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", len(body)); self.end_headers()
             return self.wfile.write(body)
         if parsed.path.startswith("/post-video/"):   # /post-video/<ngày> hoặc /post-video/ready-video/<tên>   # video của bài: đường dẫn lấy từ dòng "Tệp:" trong post.md, không nhận đường dẫn từ ngoài
@@ -513,7 +510,7 @@ class RequestHandler(http.server.SimpleHTTPRequestHandler):
                 return self.wfile.write(body)
             return self.send_file(poster(path) if kind == "poster" else path)
         try: body = page(urllib.parse.parse_qs(parsed.query).get("episode", [""])[0]).encode()
-        except Exception as error: body = f"<pre>Lỗi đọc kết quả: {esc(error)}</pre>".encode()
+        except Exception as error: body = f"<pre>Lỗi đọc kết quả: {escape_html(error)}</pre>".encode()
         self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", len(body)); self.end_headers()
         self.wfile.write(body)
     def do_POST(self):   # nút "Finder": hiện file trong Finder (máy chủ chỉ nghe 127.0.0.1)

@@ -246,8 +246,8 @@ def single():
         print('không cần nâng: giữ khung (quyết định ghi trong kế hoạch)')
     else:
         temporary_video = video.with_suffix('.temporary.mp4')
-        filter_graph = (f"[0:v]split[a][b];[a]scale={WIDTH}:{HEIGHT},boxblur=30:2,eq=brightness=-0.08[bg];"
-                        f"[bg][b]overlay=x=0:y='-({expression})':eval=frame,format=yuv420p[v]")
+        filter_graph = (f"[0:v]split[background_source][lifted_source];[background_source]scale={WIDTH}:{HEIGHT},boxblur=30:2,eq=brightness=-0.08[background];"
+                        f"[background][lifted_source]overlay=x=0:y='-({expression})':eval=frame,format=yuv420p[v]")
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(before_lift), '-filter_complex', filter_graph, '-map', '[v]', '-map', '0:a?',
                         *h264_encoder_arguments('20M'), '-c:a', 'copy', '-movflags', '+faststart', str(temporary_video)], check=True, env=ENVIRONMENT)
         temporary_video.replace(video)

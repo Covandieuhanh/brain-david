@@ -28,4 +28,4 @@ Gợi ý: đặt lịch buổi 1:1 (trưa giờ Việt Nam, cuối tuần) · ch
 
 ## Liên quan
 - [telegram-bot.md](telegram-bot.md) — nền bot và tính năng Telegram.
-- [idea-list.md](../../projects/idea-list.md) mục 3 — điều kiện bắt đầu.
+- [idea-list.md](../../projects/idea-list.md) mục 3 "Telegram làm nền tảng chính cho thành viên" — điều kiện bắt đầu.

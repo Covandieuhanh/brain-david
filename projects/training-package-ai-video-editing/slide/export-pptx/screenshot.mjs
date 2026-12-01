@@ -7,9 +7,9 @@ const require = [process.cwd() + '/', NPM_GLOBAL_ROOT + '/@playwright/cli/', NPM
   .find(resolver => { try { resolver.resolve('playwright-core'); return true; } catch { return false; } });
 if (!require) { console.error('⛔ chưa có playwright-core: chạy npm install -g @playwright/cli'); process.exit(1); }
 const { chromium } = require('playwright-core');
-import fs from 'fs';
+import fileSystem from 'fs';
 const SOURCE_DIRECTORY = process.argv[2], OUTPUT_DIRECTORY = process.argv[3];
-fs.mkdirSync(OUTPUT_DIRECTORY, { recursive: true });
+fileSystem.mkdirSync(OUTPUT_DIRECTORY, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 const metadata = {};
@@ -34,11 +34,11 @@ for (let lessonNumber = 1; lessonNumber <= 8; lessonNumber++) {
   }));
   const title = await page.title();
   const sections = await page.$$('section');
-  for (let i = 0; i < sections.length; i++) {
-    await sections[i].screenshot({ path: `${OUTPUT_DIRECTORY}/lesson-${lessonNumber}-${String(i + 1).padStart(2, '0')}.png` });
+  for (let index = 0; index < sections.length; index++) {
+    await sections[index].screenshot({ path: `${OUTPUT_DIRECTORY}/lesson-${lessonNumber}-${String(index + 1).padStart(2, '0')}.png` });
   }
   metadata[lessonNumber] = { title, slides: slideInformation };
   console.log(lessonNumber, title, sections.length, 'missing icons:', [...new Set(missingIcons)].join(','));
 }
-fs.writeFileSync(`${OUTPUT_DIRECTORY}/metadata.json`, JSON.stringify(metadata, null, 1));
+fileSystem.writeFileSync(`${OUTPUT_DIRECTORY}/metadata.json`, JSON.stringify(metadata, null, 1));
 await browser.close();

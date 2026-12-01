@@ -1,6 +1,6 @@
 ---
 name: knowledge-base-profile-and-filter
-description: Hồ sơ David ở ~/.claude/david.md (ba hướng nghề, mô hình kinh doanh, hệ 135 và từ trường số thuộc hướng trainer); mọi tài nguyên phải qua bộ lọc khối 00 trước khi dựng; luật kênh ở brand-profiles/channel.json
+description: Hồ sơ David ở ~/.claude/david.md (ba hướng nghề, mô hình kinh doanh, hệ 135 và từ trường số thuộc hướng trainer); mọi tài nguyên phải qua bộ lọc khối lọc nội dung (khối 00) trước khi dựng; luật kênh ở brand-profiles/channel.json
 metadata:
   type: reference
 ---

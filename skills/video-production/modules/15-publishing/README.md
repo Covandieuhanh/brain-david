@@ -19,30 +19,23 @@ Luật phát hành chung (3 tiêu đề, thumbnail, khung bìa, màn kết, chư
 
 ## Luật kênh David (`brand-profiles/channel.json`, áp cho mọi bài lên kênh thương hiệu)
 - **Lịch:** thứ Ba + thứ Sáu 20:00 giờ Việt Nam (lịch gợi ý; David tự hẹn giờ bằng chức năng có sẵn của nền tảng).
-- **Mô tả / caption:** tóm ý theo lời David và câu kết theo kiểu dẫn dắt của bài (khối 08); bài kiểu **Mời** thêm link nhắn tin của trang
-  (`channels.fanpage.message_link`). YouTube thêm chương nếu > 3 phút. Giọng văn + hashtag: `brand-profiles/david-brand-voice.md`.
-- **Bình luận ghim (mọi kênh)** theo kiểu dẫn dắt của bài (khối 08); câu mẫu bài Không: "Bạn đang ở đâu? Bình luận **Vấn đề** (vì sao
-  chưa làm được) hoặc **Kết quả** (làm được thì kết quả là gì)." Clip ngắn thêm cuối: "Bản đầy đủ: [link YouTube]". Mẫu đã duyệt: `../19-posting/posting-plan-template.md`.
+- **Mô tả / caption:** tóm ý theo lời David và câu kết theo kiểu dẫn dắt của bài (khối 08); bài kiểu **Mời** thêm link nhắn tin của trang (`channels.fanpage.message_link`). YouTube thêm chương nếu > 3 phút. Giọng văn + hashtag: `brand-profiles/david-brand-voice.md`.
+- **Bình luận ghim (mọi kênh)** theo kiểu dẫn dắt của bài (khối 08); câu mẫu bài Không: "Bạn đang ở đâu? Bình luận **Vấn đề** (vì sao chưa làm được) hoặc **Kết quả** (làm được thì kết quả là gì)." Clip ngắn thêm cuối: "Bản đầy đủ: [link YouTube]". Mẫu đã duyệt: `../19-posting/posting-plan-template.md`.
 - **Không ghi lên video:** số tập, ngày ghi âm, thông tin phát hành. **Đo:** số người nhắn "gỡ" (khối 16), không lấy lượt xem làm thước đo chính.
 
 ## Cách làm — video thường (làm video, podcast, vlog)
-Người dựng ghi `publishing/publishing.md` (3 tiêu đề, mô tả, hashtag) và mốc khung bìa đề xuất · **video xuất ngang VÀ David đăng YouTube** (đã hỏi
-lúc đầu): ít nhất 2 thumbnail khác ý tưởng do ChatGPT tạo từ khung thật (khối 14, `packaging-standard.md` mục 5; dự phòng `thumbnail.sh`), xem bản @160. Video dọc:
+Người dựng ghi `publishing/publishing.md` (3 tiêu đề, mô tả, hashtag) và mốc khung bìa đề xuất · **video xuất ngang VÀ David đăng YouTube** (đã hỏi lúc đầu): ít nhất 2 thumbnail khác ý tưởng do ChatGPT tạo từ khung thật (khối 14, `packaging-standard.md` mục 5 "Yêu cầu gửi ChatGPT tạo thumbnail"; dự phòng `thumbnail.sh`), xem bản @160. Video dọc:
 không làm thumbnail. Video dài hơn 3 phút đăng YouTube: `project.youtubeEndSeconds = 20` trước render (màn kết), `teaser.py` (> 10 phút) rồi `chapters.py`.
 Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md` (điền phần đầu).
-Gửi `final-video.mp4` (kèm thumbnail nếu có) (SendUserFile). Báo cáo ngắn gọn bằng tiếng Việt: danh sách cảnh theo mốc thời gian, nếu có ảnh
-thì kèm nội dung `image-credits.txt` (dán vào mô tả bài đăng), tên riêng/chữ chưa chắc chính tả, đã kiểm tra gì, chưa kiểm tra gì (ví dụ
-chưa đăng thử thật). Mẫu báo cáo: `edit-video-by-style/references/handover.md`.
+Gửi `final-video.mp4` (kèm thumbnail nếu có) (SendUserFile). Báo cáo ngắn gọn bằng tiếng Việt: danh sách cảnh theo mốc thời gian, nếu có ảnh thì kèm nội dung `image-credits.txt` (dán vào mô tả bài đăng), tên riêng/chữ chưa chắc chính tả, đã kiểm tra gì, chưa kiểm tra gì (ví dụ chưa đăng thử thật). Mẫu báo cáo: `edit-video-by-style/references/handover.md`.
 
 ## Cách làm — highlight
-Gửi `final-video.mp4` của từng clip (SendUserFile). Ghi `$P/posting.md` và báo cáo tiếng Việt (một dòng phiếu chấm Tài chính, Thị trường, Con người cho cả đợt clip, `knowledge-base/business-model.md` mục 5b), **cho từng clip**:
-0. **Lịch đăng**: thứ tự clip (A mạnh nhất trước), cách nhau 1–2 ngày, đăng sau video dài; mỗi clip: thẻ tiêu đề (nguyên văn), **mốc khung
-   bìa đề xuất** (0,3 s, không ghép bìa), độ dài. Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md`, một bảng cho mỗi clip.
+Gửi `final-video.mp4` của từng clip (SendUserFile). Ghi `$P/posting.md` và báo cáo tiếng Việt (một dòng phiếu chấm Tài chính, Thị trường, Con người cho cả đợt clip, `knowledge-base/business-model.md` mục 5b "Phiếu chấm ba phạm trù cho mọi đầu ra giao David"), **cho từng clip**:
+0. **Lịch đăng**: thứ tự clip (A mạnh nhất trước), cách nhau 1–2 ngày, đăng sau video dài; mỗi clip: thẻ tiêu đề (nguyên văn), **mốc khung bìa đề xuất** (0,3 s, không ghép bìa), độ dài. Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md`, một bảng cho mỗi clip.
 1. **Loại video gốc thì loại highlight**, **ý chính + lời kêu gọi chính của cả video**, **kiểu bố trí** + lý do, **tông** từng đoạn,
    **ý được chừa cho bản đầy đủ**, bốn câu chọn ý + lời đọc nối.
 2. **Bảng cắt** + **tổng độ dài** + kết quả kiểm lời; mọi chữ trên video kèm mốc gốc của nó.
-3. **Mô tả bài đăng** tối đa 150 ký tự — ghép từ lời nguyên văn trong clip (không thêm ý), kết bằng lời mời bình luận "Vấn đề" / "Kết quả"
-   theo kiểu dẫn dắt, kèm hashtag (giọng văn David).
+3. **Mô tả bài đăng** tối đa 150 ký tự — ghép từ lời nguyên văn trong clip (không thêm ý), kết bằng lời mời bình luận "Vấn đề" / "Kết quả" theo kiểu dẫn dắt, kèm hashtag (giọng văn David).
 4. **Bình luận ghim** theo luật kênh ở trên, có "Bản đầy đủ: [link YouTube]".
 5. Câu bị loại vì lằn ranh (nếu có), tên riêng chưa chắc chính tả, đã kiểm gì / chưa kiểm gì.
 6. Thẻ tít + màn chốt: chữ nào, căn cứ câu gốc nào (mốc), tên tập gốc.

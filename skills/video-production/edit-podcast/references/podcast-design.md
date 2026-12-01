@@ -22,10 +22,8 @@ Ngang 1920×1080: x 96–1824, y 54–1026 — **thiết kế toàn khung**, kh�
 Phụ đề + thanh thời gian nằm ở lớp trên cùng nên không cảnh nào che được. Nền: tối + quầng sáng màu nhấn di chuyển chậm + lưới di chuyển rất chậm.
 
 ## Lớp phủ trên sân khấu
-- Thẻ, chữ lớn, hook, tên (`card`, `kinetic`, `hook`, `lower`): vẽ trên dải 830×435 như skill gốc; `Place` đặt căn trái vùng an
-  toàn theo `PODCAST_FRAME.ov` — dọc: 0,88× tại y 480; ngang: 1,08× tại y 175 (x 96–992, tránh vòng micro) — số chính xác ở `podcast-frame.js` `PODCAST_FRAME.ov`. Ý đang bàn tự ẩn lúc đó.
-- Toàn màn hình: che sân khấu (trừ phụ đề + thanh thời gian). Dọc: mọi loại. Ngang: `montage`, `gens`, `build` có bản ngang
-  (full-screen-horizontal.jsx); `recap`, `converge`, `master` chưa có — không dùng ở khung ngang (khi cần thì Claude viết bản ngang trước).
+- Thẻ, chữ lớn, hook, tên (`card`, `kinetic`, `hook`, `lower`): vẽ trên dải 830×435 như skill gốc; `Place` đặt căn trái vùng an toàn theo `PODCAST_FRAME.ov` — dọc: 0,88× tại y 480; ngang: 1,08× tại y 175 (x 96–992, tránh vòng micro) — số chính xác ở `podcast-frame.js` `PODCAST_FRAME.ov`. Ý đang bàn tự ẩn lúc đó.
+- Toàn màn hình: che sân khấu (trừ phụ đề + thanh thời gian). Dọc: mọi loại. Ngang: `montage`, `generations`, `build` có bản ngang (full-screen-horizontal.jsx); `recap`, `converge`, `master` chưa có — không dùng ở khung ngang (khi cần thì Claude viết bản ngang trước).
 - Giới hạn đáy của cảnh toàn màn hình: khối 12.
 
 ## Chọn cảnh cho lời nói
@@ -38,7 +36,6 @@ Phụ đề + thanh thời gian nằm ở lớp trên cùng nên không cảnh n
 6. Câu cuối thì dùng màn chốt `callToAction` nguyên văn (khối 08).
 
 ## Nhịp
-- Hình phủ **khoảng 30 % thời lượng**, cân theo nội dung (`visual_coverage_target`, podcast SKILL): một màn một ý, một hình. Sân khấu (ý
-  đang bàn + sóng âm) đã đủ "sống" giữa các cảnh, không cần lấp kín. Thẻ: chữ ngắn, hình là chính.
+- Hình phủ **khoảng 30 % thời lượng**, cân theo nội dung (`visual_coverage_target`, podcast SKILL): một màn một ý, một hình. Sân khấu (ý đang bàn + sóng âm) đã đủ "sống" giữa các cảnh, không cần lấp kín. Thẻ: chữ ngắn, hình là chính.
 - `TOPICS` phủ từ 0 s đến hết, đổi **thưa** theo ý lớn (40–90 s); không lặp nguyên văn chữ của cảnh đang hiện hoặc sắp hiện.
 - Không để hai cảnh cùng kiểu liền nhau (khối 07); không chồng 2 lớp phủ.

@@ -1,8 +1,8 @@
 # Đề xuất điểm cắt cho video gốc: propose-cleanup.py <thư mục dự án> <thời lượng giây> [natural]
 # Đọc checks/cleanup/{word-timestamps.srt, transcript.srt, loudness.txt, threshold.txt, silences.txt, loudness-005s.txt}
 # rồi ghi cut-points.json và cut-points.md.
-#   ok=true : phần thừa đầu và cuối video (cắt chắc chắn).
-#   ok=false: câu có thể là nói lại; Claude đọc word-timestamps.srt rồi xác nhận bằng cách đổi thành true.
+#   apply=true : phần thừa đầu và cuối video (cắt chắc chắn).
+#   apply=false: câu có thể là nói lại; Claude đọc word-timestamps.srt rồi xác nhận bằng cách đổi thành true.
 #   Nhịp cắt (David chốt 04/11/2026): video từ 3 phút trở xuống cắt khoảng lặng từ 0,45 giây, rút còn 0,24 giây,
 #   và cắt tiếng đệm "ờ/ừm/ơ" (cắt nhảy kiểu kênh lớn). Video dài hơn 3 phút chỉ cắt khoảng lặng từ 1,2 giây, rút còn
 #   0,5 giây, giữ tiếng đệm (đề xuất học từ video dài Việt Nam đứng đầu, David duyệt).
@@ -42,8 +42,8 @@ if not words:
     sys.exit("Không thấy lời nói thật — kiểm tra lại video và âm thanh")
 
 cuts = []
-def add(start, end, why, ok, text=""):
-    if end - start >= MINIMUM_CUT: cuts.append(dict(start=round(start, 2), end=round(end, 2), why=why, ok=ok, text=text))
+def add(start, end, why, apply, text=""):
+    if end - start >= MINIMUM_CUT: cuts.append(dict(start=round(start, 2), end=round(end, 2), why=why, apply=apply, text=text))
 
 first, last = words[0]["start"], words[-1]["end"]
 add(0, first - HEAD_PADDING, "thừa đầu", True, "câu đầu: " + (sentences[0]["text"] if sentences else ""))
@@ -75,13 +75,13 @@ else:
             quiet_start = time if quiet_start is None else quiet_start; continue
         if quiet_start is not None and time - quiet_start >= GAP_MINIMUM:
             cuts.append(dict(start=round(quiet_start + GAP_KEEP, 2), end=round(time - GAP_KEEP, 2),
-                             why=f"lặng {time - quiet_start:.1f}s", ok=True, text=""))
+                             why=f"lặng {time - quiet_start:.1f}s", apply=True, text=""))
         quiet_start = None
     # Tiếng đệm đứng riêng mà Whisper chép được: cắt cả từ, chừa 0,05 giây hai bên
     FILLERS = {"ờ", "ơ", "ừm", "ừ m", "ưm", "ầm", "ậm", "hmm", "um", "uh", "ờm"}
     for word in (words if CUT_FILLERS else []):   # hồ sơ: cut_filler_words
         if re.sub(r"[^\w ]", "", word["text"].lower()).strip() in FILLERS and word["end"] - word["start"] >= 0.15:
-            cuts.append(dict(start=round(word["start"] - 0.05, 2), end=round(word["end"] + 0.05, 2), why="tiếng đệm", ok=True, text=word["text"]))
+            cuts.append(dict(start=round(word["start"] - 0.05, 2), end=round(word["end"] + 0.05, 2), why="tiếng đệm", apply=True, text=word["text"]))
 
 # Nói lại: hai câu liền nhau (cách nhau trong 25 giây) giống nhau, hoặc câu ngắn bỏ dở là phần đầu của câu sau
 normalize = lambda text: re.sub(r"[^\w\s]", " ", text.lower()).split()
@@ -99,10 +99,10 @@ for index, previous in enumerate(sentences):
 
 # Video dài không cắt gì (David chốt 05/11/2026, luật chung dựng video mục 2): chỉ liệt kê, mặc định giữ hết
 if DURATION > brand_profile.get(PROFILE, 'silence_cut.long_threshold_seconds', 180):
-    for cut in cuts: cut["ok"] = False
+    for cut in cuts: cut["apply"] = False
 
 cuts.sort(key=lambda cut: cut["start"])
-data = dict(orient=[], zoom="none", cuts=cuts)
+data = dict(orientation=[], zoom="none", cuts=cuts)
 destination = os.path.join(CLEANUP_DIR, "cut-points.json")
 if os.path.exists(destination):   # đã có bản Claude chỉnh tay thì không ghi đè
     destination = os.path.join(CLEANUP_DIR, "cut-points-new.json")
@@ -112,9 +112,9 @@ minutes_seconds = lambda seconds: f"{int(seconds // 60)}:{seconds % 60:04.1f}"
 table = ["| # | Từ | Đến | Dài | Lý do | Áp | Nội dung |", "|---|---|---|---|---|---|---|"]
 for number, cut in enumerate(cuts, 1):
     table.append(f"| {number} | {minutes_seconds(cut['start'])} | {minutes_seconds(cut['end'])} | {cut['end'] - cut['start']:.1f}s | {cut['why']} | "
-                 f"{'✓' if cut['ok'] else '?'} | {cut['text']} |")
-certain = sum(cut["end"] - cut["start"] for cut in cuts if cut["ok"])
-uncertain = sum(cut["end"] - cut["start"] for cut in cuts if not cut["ok"])
+                 f"{'✓' if cut['apply'] else '?'} | {cut['text']} |")
+certain = sum(cut["end"] - cut["start"] for cut in cuts if cut["apply"])
+uncertain = sum(cut["end"] - cut["start"] for cut in cuts if not cut["apply"])
 table.append(f"\nChắc chắn: −{certain:.1f}s · cần xác nhận: −{uncertain:.1f}s · gốc {DURATION:.1f}s")
 open(os.path.join(CLEANUP_DIR, "cut-points.md"), "w", encoding="utf-8").write("\n".join(table) + "\n")
 print("\n".join(table[-1:]), "→", destination)

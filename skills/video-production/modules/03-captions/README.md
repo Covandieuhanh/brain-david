@@ -20,27 +20,20 @@ description: "Khối 03 phụ đề: video dài hộp đầy câu, video dọc c
 **Phụ đề đầy đủ** — luôn có: toàn bộ lời nói, đúng từng chữ, chạy suốt video. Kiểu phụ đề theo loại video: `shared-rules.md` mục 3.
 ```bash
 python3 -I $SKILL/scripts/captions.py "$P"          # checks/source/word-timestamps.srt + transcript.srt → motion/src/captions.js (nháp)
-```
-Đọc lại TỪNG dòng trong `captions.js`, sửa thủ công:
-- **Chính tả** lỗi Whisper (tên riêng, từ nghe nhầm như "tư giãn" thành "thư giãn"). Giữ nguyên lời: không rút gọn, không
-  diễn đạt lại, giữ cả "thì", "là", "cái".
-- **Câu bị mất / câu bịa đặt**: script bỏ câu kiểu "Hãy subscribe cho kênh…"; nếu chỗ đó người nói có nói thật (ví dụ: "Xin chào"
-  cuối video) thì đối chiếu `checks/cleanup/transcript.srt` (lần chạy khác) và `loudness.txt` rồi thêm thủ công.
-- **Khớp tiếng, không chỉ đúng chữ** (phụ đề đúng chữ vẫn có thể lệch hàng chục giây ở chỗ lời người kia chen vào không có phụ đề,
-  và chỉ lộ ra sau render): trước render đầy đủ chạy
-  `python3 -I $SKILL/scripts/check-caption-sync.py <video> <captions.json> [--from --to] [--fix <ra.json>]` (≈ 45 s mỗi phút video, chạy nền).
-  Lệch > 3 s = P0, sửa bằng `--fix` (chỉ thay dòng lệch lớn); lệch 1,5–3 s dồn một chỗ thì nghe lại. Cắt bản theo hướng / clip từ phụ đề
-  bản dài: chép lời lại chính đoạn ghép (không nhạc) rồi canh mốc theo đó.
+``` Đọc lại TỪNG dòng trong `captions.js`, sửa thủ công:
+- **Chính tả** lỗi Whisper (tên riêng, từ nghe nhầm như "tư giãn" thành "thư giãn"). Giữ nguyên lời: không rút gọn, không diễn đạt lại, giữ cả "thì", "là", "cái".
+- **Câu bị mất / câu bịa đặt**: script bỏ câu kiểu "Hãy subscribe cho kênh…"; nếu chỗ đó người nói có nói thật (ví dụ: "Xin chào" cuối video) thì đối chiếu `checks/cleanup/transcript.srt` (lần chạy khác) và `loudness.txt` rồi thêm thủ công.
+- **Khớp tiếng, không chỉ đúng chữ** (phụ đề đúng chữ vẫn có thể lệch hàng chục giây ở chỗ lời người kia chen vào không có phụ đề, và chỉ lộ ra sau render): trước render đầy đủ chạy `python3 -I $SKILL/scripts/check-caption-sync.py <video> <captions.json> [--from --to] [--fix <ra.json>]` (≈ 45 s mỗi phút video, chạy nền).
+  Lệch > 3 s = P0, sửa bằng `--fix` (chỉ thay dòng lệch lớn); lệch 1,5–3 s dồn một chỗ thì nghe lại. Cắt bản theo hướng / clip từ phụ đề bản dài: chép lời lại chính đoạn ghép (không nhạc) rồi canh mốc theo đó.
 - **Chỗ ngắt dòng**: không tách đôi từ ghép ("chia | sẻ", "giải | trình"); ngắt trước từ nối (thì, là, nhưng, mà…).
 Lớp motion graphic có chữ đang hiện thì phụ đề ẩn đúng khoảng đó (captions.jsx `HELD_SCENES`). Highlight: phụ đề chia dòng bằng quy hoạch động — ngắt ở hết câu / dấu phẩy / trước từ nối, không ngắt sau "rất, của, là, những…".
-Phụ đề nằm trong dải 140 px ở **đáy vùng an toàn**; cảnh toàn màn hình chừa trống dải này (vị trí lớp phủ: khối 05). Render tự động
-(`captions` xuất ra `captions.mov`, đè trên cùng ở bản cuối).
+Phụ đề nằm trong dải 140 px ở **đáy vùng an toàn**; cảnh toàn màn hình chừa trống dải này (vị trí lớp phủ: khối 05). Render tự động (`captions` xuất ra `captions.mov`, đè trên cùng ở bản cuối).
 
 ## Từ cụm màu nhấn đến chuyển động (quy trình dựng video tự quay, mã B6)
 
 **Chọn cụm nhấn là bước bắt buộc** (David duyệt 30/11/2026, sau video IMG_3544 không có điểm nhấn nào theo lời): sau khi sửa chính tả phụ đề, người dựng đọc lại cả lời và chọn cụm then chốt mà người xem cần chú ý (con số, so sánh, kết quả, tên giải pháp, câu chốt ý), khoảng 2 đến 4 cụm mỗi phút lời, ghi nguyên văn vào `highlights` của dòng phụ đề. Công cụ kiểm cảnh (`review-scenes.mjs`) chặn video người nói có ít hơn khoảng 2 cụm nhấn mỗi phút.
 
-Các cụm tô màu nhấn trong `highlights` là điểm nội dung cần nhấn bằng hình. Chọn cụm đáng nhớ, rồi dùng mốc lời của từng lần xuất hiện để chọn hiệu ứng hoặc chuyển động giúp người xem nhận ra ý. Ghi cụm nguyên văn trong `props.captionFocus` của cảnh, ví dụ `captionFocus: ['giải quyết nỗi đau']`. Một cảnh có thể dẫn mắt qua nhiều cụm liên quan nếu các nhịp vào bám đúng từng mốc lời. So tác dụng ở mỗi mốc khi phát MP4 cuối theo khối 17.
+Các cụm tô màu nhấn trong `highlights` là điểm nội dung cần nhấn bằng hình. Chọn cụm đáng nhớ, rồi dùng mốc lời của từng lần xuất hiện để chọn hiệu ứng hoặc chuyển động giúp người xem nhận ra ý. Ghi cụm nguyên văn trong `props.captionFocus` của cảnh, ví dụ `captionFocus: ['giải quyết nỗi đau']`. Một cảnh có thể dẫn mắt qua nhiều cụm liên quan nếu các nhịp vào bám đúng từng mốc lời. So tác dụng ở mỗi mốc khi phát MP4 cuối theo khối dựng và kiểm tra (khối 17).
 
 Giữ một điểm đọc. Nếu chuyển động đã mang cụm chữ lên hình, phụ đề nhường theo quy tắc chung. Với chuyển động bằng hình không có chữ, giữ phụ đề tô màu nhấn để hình và lời bổ sung nhau. Chọn kiểu theo ý, hình nguồn và mẫu đã đo.
 

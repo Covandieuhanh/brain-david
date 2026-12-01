@@ -2,10 +2,7 @@
 name: video-luon-co-motion-graphics
 description: "Mọi video phải có motion graphics = điểm nhấn kéo mắt người xem, NHIỀU LOẠI (không chỉ cảnh toàn màn hình): hình vẽ, chữ giải thích, biểu tượng, làm nổi người đang nói (David chốt 2026-11-07)"
 metadata:
-  node_type: memory
-  type: feedback
-  originSessionId: fbdca2f7-d150-4f29-9b51-a450fb69af85
-  modified: 2026-11-07T10:46:03.183Z
+  node_type: memory type: feedback originSessionId: fbdca2f7-d150-4f29-9b51-a450fb69af85 modified: 2026-11-07T10:46:03.183Z
 ---
 
 > Đã gộp vào `video-motion-ke-chuyen` ở tái bản 2 (10/11/2026). Bản dưới là lịch sử.

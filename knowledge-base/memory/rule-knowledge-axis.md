@@ -2,8 +2,7 @@
 name: rule-knowledge-axis
 description: "Bộ não có một trục tri thức cố định (tầng 0 (trục)), được xây dựng theo cách mô hình AI như Claude được tạo ra; mọi việc học, sửa, lưu đều đi qua trục, không đổi cách làm mỗi lần học (2026-11-20)"
 metadata:
-  type: feedback
-  modified: 2026-11-20T23:50:00.000Z
+  type: feedback modified: 2026-11-20T23:50:00.000Z
 ---
 
 Mọi thông tin mới đều đi qua trục `knowledge-base/knowledge-axis.md`: bốn tầng (trục · nguyên lý · quy trình · dữ liệu, tầng càng cao càng ít đổi), sáu câu hỏi cho mọi thông tin mới, luật thăng cấp (thông tin vào tầng dữ liệu trước; lặp lại ít nhất 2 lần thì thăng cấp lên quy trình; có ít nhất 3 trường hợp cùng gốc thì thăng cấp lên nguyên lý; lỗi David sửa thì thành câu kiểm), ba vòng học (mỗi việc · mỗi tuần · Nâng cấp), bốn thước đo (người đọc mới làm đúng · kết quả thật tốt lên · một ý một nguồn duy nhất · bằng chứng thắng).

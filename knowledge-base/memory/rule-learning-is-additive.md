@@ -11,9 +11,7 @@ metadata:
 
 "Bổ sung" là thêm bố cục, thứ tự hiện, chuyển động và nhịp học từ mẫu; thẩm mỹ (màu, font, nét, bo góc, bóng, nền) luôn theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh, hiệu ứng mới viết lại trong kho và chờ David duyệt: [[video-aesthetics-keep-identity-only]].
 
-**Học nguyên lý, không sao chép từng hiệu ứng rời (20/11/2026).** David: *"học để tự động áp dụng chứ không phải hoàn toàn là áp dụng một cách máy móc y
-chang… học để cải tiến trên chính những gì mình đang có… trong 1 video cũng không cần quá nhiều motion graphics… ngày càng thể hiện được
-rõ sự mô tả các nội dung đang được nói đến… nhưng vẫn phải đảm bảo sự tinh gọn và đơn giản chứ không cầu kỳ, loè loẹt gây phân tán sự chú ý"*.
+**Học nguyên lý, không sao chép từng hiệu ứng rời (20/11/2026).** David: *"học để tự động áp dụng chứ không phải hoàn toàn là áp dụng một cách máy móc y chang… học để cải tiến trên chính những gì mình đang có… trong 1 video cũng không cần quá nhiều motion graphics… ngày càng thể hiện được rõ sự mô tả các nội dung đang được nói đến… nhưng vẫn phải đảm bảo sự tinh gọn và đơn giản chứ không cầu kỳ, loè loẹt gây phân tán sự chú ý"*.
 Lý do: phiếu học đầu tiên của video Cường Mê AI liệt kê 9 hiệu ứng mới; David muốn biết vì sao video đó dễ hiểu rồi nâng cấp chính các thành phần đang có.
 Luật hiện hành: `skills/video-production/layout-design/selection-guide.md` bước 4a (ý nào cần hình, năm nguyên lý).
 

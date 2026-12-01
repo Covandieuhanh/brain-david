@@ -55,7 +55,7 @@ type_into_bot() { # gõ một tin vào phiên bot; lỗi nếu bot chưa sẵn s
 BOT_HISTORY_DIRECTORY="$HOME/.claude/projects/$(printf %s "$HOME/Documents/2-personal/notebook-bot" | tr -c 'A-Za-z0-9' -)"   # thư mục phiên Claude của bot
 bot_received() { # $1 nội dung, $2 khoá: tin thẻ máy đã vào lịch sử phiên bot chưa (dòng có đầu tin + giờ khung ở cuối)
   find "$BOT_HISTORY_DIRECTORY" -name '*.jsonl' -mmin -120 -print0 2>/dev/null | xargs -0 grep -hF -- "${1:0:24}" 2>/dev/null | grep -qF -- " ${2:0:16}\""; }
-clear_waiting() { [ -f "$STATUS_DIRECTORY/bot-waiting" ] && { grep -vF -- "$1" "$STATUS_DIRECTORY/bot-waiting" > "$STATUS_DIRECTORY/bot-waiting.tmp"; mv "$STATUS_DIRECTORY/bot-waiting.tmp" "$STATUS_DIRECTORY/bot-waiting"; }; }
+clear_waiting() { [ -f "$STATUS_DIRECTORY/bot-waiting" ] && { grep -vF -- "$1" "$STATUS_DIRECTORY/bot-waiting" > "$STATUS_DIRECTORY/bot-waiting.temporary"; mv "$STATUS_DIRECTORY/bot-waiting.temporary" "$STATUS_DIRECTORY/bot-waiting"; }; }
 screen_text() { rm -f "$STATUS_DIRECTORY/screen.txt"; screen -S "$(bot_session)" -p 0 -X hardcopy "$STATUS_DIRECTORY/screen.txt" 2>/dev/null; sleep 1; LC_ALL=C tr -d '\000' < "$STATUS_DIRECTORY/screen.txt" 2>/dev/null; }
 send_direct() { REPORT_SKIP_QUEUE=1 bash "$SCRIPT_DIRECTORY/report.sh" --send-only "$1" >/dev/null 2>&1; } # gửi David, không qua Claude (lỗi thì vòng sau tự thử lại, không vào hàng chờ)
 send_reminder() { REPORT_SKIP_QUEUE=1 bash "$SCRIPT_DIRECTORY/report.sh" --send-only --notebook "$1" >/dev/null 2>&1; } # nhắc giờ, cảnh báo máy, 📶: đều qua bot Thư ký
@@ -103,8 +103,7 @@ network_available() { curl -s -m 8 -o /dev/null https://api.telegram.org; }
 front_matter() { awk -v key_name="$2" 'NR==1&&/^---$/{inside=1;next} inside&&/^---$/{exit} inside&&index($0,key_name":")==1{sub("^[^:]*:[ ]*","");print;exit}' "$1" 2>/dev/null; } # khung đầu lời giao lịch
 result_file_of() { # $1 lời giao lịch, $2 "YYYY-MM-DD HH:MM" giờ gốc: tệp kết quả cần kiểm, khoá khung đầu "check", chỗ trống {date} là ngày của lịch
   local value; value=$(front_matter "$1" check)
-  [ -z "$value" ] && value=$(front_matter "$1" kiem)  # keep-old-name: khoá cũ còn trong automation/schedule/assignment-prompts
-  value="${value//\{date\}/${2:0:10}}"; value="${value//\{ngay\}/${2:0:10}}"  # keep-old-name: chỗ trống ngày tên cũ
+  value="${value//\{date\}/${2:0:10}}"
   echo "${value/#\~/$HOME}"; }
 chrome_connected() { pgrep -f "chrome-native-host chrome-extension://" >/dev/null; } # tiện ích Claude in Chrome đang nối với máy
 wake_chrome() { pgrep -x "Google Chrome" >/dev/null || open -ga "Google Chrome"; } # Chrome tắt thì mở ngầm; tiện ích tự nối khi Chrome chạy
@@ -133,10 +132,10 @@ fi
 
 # Tự nạp bản mới: bash đọc script một lần lúc mở nên sửa script không có tác dụng tới khi chạy lại
 # (gặp 29–30/11/2026: bản chạy từ 29/11 11:42 vẫn tìm lịch sử phiên ở tên thư mục cũ, mọi nhắc thẻ máy bị coi là bot chưa nhận, gõ ba lần rồi gửi thẳng chữ thô).
-SCRIPT_FILE="$SCRIPT_DIRECTORY/$(basename "$0")"; SCRIPT_MODIFIED_AT=$(stat -f %m "$SCRIPT_FILE" 2>/dev/null)
+SCRIPT_FILE="$SCRIPT_DIRECTORY/$(basename "$0")"; SCRIPT_CHANGE_TIME=$(stat -f %m "$SCRIPT_FILE" 2>/dev/null)
 
 while true; do
-  if [ -n "$SCRIPT_MODIFIED_AT" ] && [ "$(stat -f %m "$SCRIPT_FILE" 2>/dev/null)" != "$SCRIPT_MODIFIED_AT" ] && bash -n "$SCRIPT_FILE" 2>/dev/null; then
+  if [ -n "$SCRIPT_CHANGE_TIME" ] && [ "$(stat -f %m "$SCRIPT_FILE" 2>/dev/null)" != "$SCRIPT_CHANGE_TIME" ] && bash -n "$SCRIPT_FILE" 2>/dev/null; then
     log_line "script canh bot vừa đổi trong bộ não: nạp bản mới"; pkill -f "caffeinate -is -w $$" 2>/dev/null; exec /bin/bash "$SCRIPT_FILE"
   fi
   # Luật bot (CLAUDE.md của thư mục sổ) luôn là bản trong bộ não; bot nạp bản mới ở lần dọn phiên kế tiếp.
@@ -157,8 +156,8 @@ while true; do
   fi
   READY=0; [ "$NETWORK_UP" = 1 ] && [ "$AWAKE_STABLE" = 1 ] && READY=1
   # Giữ nhật ký gọn.
-  [ "$(wc -l < "$LOG" 2>/dev/null || echo 0)" -gt 3000 ] && tail -1500 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
-  [ -f "$STATUS_DIRECTORY/open-count" ] && tail -50 "$STATUS_DIRECTORY/open-count" > "$STATUS_DIRECTORY/open-count.tmp" && mv "$STATUS_DIRECTORY/open-count.tmp" "$STATUS_DIRECTORY/open-count"
+  [ "$(wc -l < "$LOG" 2>/dev/null || echo 0)" -gt 3000 ] && tail -1500 "$LOG" > "$LOG.temporary" && mv "$LOG.temporary" "$LOG"
+  [ -f "$STATUS_DIRECTORY/open-count" ] && tail -50 "$STATUS_DIRECTORY/open-count" > "$STATUS_DIRECTORY/open-count.temporary" && mv "$STATUS_DIRECTORY/open-count.temporary" "$STATUS_DIRECTORY/open-count"
 
   if [ ! -s "$TOKEN_FILE" ]; then log_line "chưa có token"; sleep 300; continue; fi
   ACCOUNT=$(bot_account)
@@ -190,7 +189,7 @@ Em đã mở Terminal: trên trình duyệt anh bấm cho phép."
     :  # Mac chỉ tỉnh chốc lát hoặc chưa có mạng: giữ nguyên phiên bot, chờ thức hẳn
   elif ! bot_running; then
     stop_bot; open_bot "phiên không chạy"
-  elif [ "$ACCOUNT" != "$(sed 's/^ma-dai-han$/long-term-token/' "$STATUS_DIRECTORY/accounts" 2>/dev/null)" ]; then  # keep-old-name: giá trị cũ trong tệp trạng thái, đọc như giá trị mới để không mở lại phiên bot
+  elif [ "$ACCOUNT" != "$(cat "$STATUS_DIRECTORY/accounts" 2>/dev/null)" ]; then
     stop_bot; open_bot "đổi tài khoản"
   elif [ "$HOUR" -ge 4 ] && [ "$(cat "$STATUS_DIRECTORY/opened-date" 2>/dev/null)" != "$TODAY" ] && [ "$(bot_idle_seconds)" -gt 300 ]; then
     # làm mới chỉ khi bot nghỉ ≥ 5 phút: đang xử lý tin (ví dụ tin dồn sau mất mạng) mà tắt thì tin mất
@@ -312,9 +311,9 @@ ${line:21}" && echo "$line" >> "$STATUS_DIRECTORY/reminded" && log_line "nhắc 
     fi
     send_reminder "⏰ Nhắc ${key:11:5}$(late_label "${key:0:16}")
 
-${nd//$'\x1f'/$'\n'}" && echo "$key" >> "$STATUS_DIRECTORY/repeat-reminded" && log_line "nhắc lặp ${key:0:16}"
+${content//$'\x1f'/$'\n'}" && echo "$key" >> "$STATUS_DIRECTORY/repeat-reminded" && log_line "nhắc lặp ${key:0:16}"
   done
-  [ -f "$STATUS_DIRECTORY/repeat-reminded" ] && tail -500 "$STATUS_DIRECTORY/repeat-reminded" > "$STATUS_DIRECTORY/repeat-reminded.tmp" && mv "$STATUS_DIRECTORY/repeat-reminded.tmp" "$STATUS_DIRECTORY/repeat-reminded"
+  [ -f "$STATUS_DIRECTORY/repeat-reminded" ] && tail -500 "$STATUS_DIRECTORY/repeat-reminded" > "$STATUS_DIRECTORY/repeat-reminded.temporary" && mv "$STATUS_DIRECTORY/repeat-reminded.temporary" "$STATUS_DIRECTORY/repeat-reminded"
 
   if [ "$HOUR" -ge 3 ] && [ -d "$(dirname "$DRIVE")" ] && [ "$(cat "$STATUS_DIRECTORY/backup" 2>/dev/null)" != "$TODAY" ]; then
     mkdir -p "$DRIVE" && rsync -a --exclude ".status" --exclude ".claude" "$DATA/" "$DRIVE/" \
@@ -377,23 +376,23 @@ Anh mở Chrome, bấm biểu tượng Claude trên thanh tiện ích là máy t
   # Canh sớm (19/11: phiên lịch kẹt ở hộp hỏi "tin cậy thư mục" suốt 3 tiếng): 3 phút sau khi mở phiên lịch, chụp màn hình.
   # Hộp hỏi tin cậy thư mục của chính bộ não (brain-david, brain-veltrix) thì tự chọn "Yes"; hộp lạ thì nhắn David ngay kèm màn hình.
   if [ -s "$STATUS_DIRECTORY/open-schedule" ]; then
-    : > "$STATUS_DIRECTORY/open-schedule.tmp"
+    : > "$STATUS_DIRECTORY/open-schedule.temporary"
     while IFS='|' read -r SCHEDULE_OPENED_AT SCHEDULE_JOB_ID TRUST_ANSWERS; do
       [ -z "$SCHEDULE_JOB_ID" ] && continue
-      [ $(( NOW_EPOCH - SCHEDULE_OPENED_AT )) -lt 180 ] && { echo "$SCHEDULE_OPENED_AT|$SCHEDULE_JOB_ID|$TRUST_ANSWERS" >> "$STATUS_DIRECTORY/open-schedule.tmp"; continue; }
+      [ $(( NOW_EPOCH - SCHEDULE_OPENED_AT )) -lt 180 ] && { echo "$SCHEDULE_OPENED_AT|$SCHEDULE_JOB_ID|$TRUST_ANSWERS" >> "$STATUS_DIRECTORY/open-schedule.temporary"; continue; }
       SCHEDULE_SCREEN=$(screen -ls 2>/dev/null | awk -v suffix=".schedule-$SCHEDULE_JOB_ID" '$1 ~ suffix"$" {print $1; exit}'); [ -z "$SCHEDULE_SCREEN" ] && continue
       rm -f "$STATUS_DIRECTORY/schedule-screen.txt"; screen -S "$SCHEDULE_SCREEN" -p 0 -X hardcopy "$STATUS_DIRECTORY/schedule-screen.txt" 2>/dev/null; sleep 1
       SCREEN_TEXT=$(LC_ALL=C tr -d '\000' < "$STATUS_DIRECTORY/schedule-screen.txt" 2>/dev/null | LC_ALL=C grep -av '^[[:space:]]*$'); rm -f "$STATUS_DIRECTORY/schedule-screen.txt"
       echo "$SCREEN_TEXT" | LC_ALL=C grep -aqE "Enter to confirm|Esc to cancel|Do you trust|\(y/n\)" || continue   # phiên đang chạy bình thường
       if [ "$TRUST_ANSWERS" -lt 2 ] && echo "$SCREEN_TEXT" | LC_ALL=C grep -aqE "trust" && echo "$SCREEN_TEXT" | LC_ALL=C grep -aqE "Documents/brain-(david|veltrix)"; then
         screen -S "$SCHEDULE_SCREEN" -p 0 -X stuff $'\033[B'; sleep 1; screen -S "$SCHEDULE_SCREEN" -p 0 -X stuff $'\r'
-        log_line "canh sớm lịch $SCHEDULE_JOB_ID: hộp hỏi tin cậy thư mục bộ não, tự chọn Yes"; echo "$NOW_EPOCH|$SCHEDULE_JOB_ID|$(( TRUST_ANSWERS + 1 ))" >> "$STATUS_DIRECTORY/open-schedule.tmp"
+        log_line "canh sớm lịch $SCHEDULE_JOB_ID: hộp hỏi tin cậy thư mục bộ não, tự chọn Yes"; echo "$NOW_EPOCH|$SCHEDULE_JOB_ID|$(( TRUST_ANSWERS + 1 ))" >> "$STATUS_DIRECTORY/open-schedule.temporary"
       else
         need_david "stuck-$SCHEDULE_JOB_ID" 21600 "Việc $(task_name "$SCHEDULE_JOB_ID") đang dừng ở một câu hỏi trên máy Mac.
-Anh mở app Claude, vào phiên \"Lịch · $SCHEDULE_JOB_ID\" và trả lời giúp." && log_line "canh sớm lịch $SCHEDULE_JOB_ID: kẹt hộp hỏi lạ, báo David" || echo "$SCHEDULE_OPENED_AT|$SCHEDULE_JOB_ID|$TRUST_ANSWERS" >> "$STATUS_DIRECTORY/open-schedule.tmp"
+Anh mở app Claude, vào phiên \"Lịch · $SCHEDULE_JOB_ID\" và trả lời giúp." && log_line "canh sớm lịch $SCHEDULE_JOB_ID: kẹt hộp hỏi lạ, báo David" || echo "$SCHEDULE_OPENED_AT|$SCHEDULE_JOB_ID|$TRUST_ANSWERS" >> "$STATUS_DIRECTORY/open-schedule.temporary"
       fi
     done < "$STATUS_DIRECTORY/open-schedule"
-    mv "$STATUS_DIRECTORY/open-schedule.tmp" "$STATUS_DIRECTORY/open-schedule"
+    mv "$STATUS_DIRECTORY/open-schedule.temporary" "$STATUS_DIRECTORY/open-schedule"
   fi
 
   # Tự thử khi lệnh mở phiên lịch bị sửa (luật: thêm việc mới không được làm hỏng việc cũ): run-schedule.sh đổi thì mở thử một phiên y hệt,
@@ -408,33 +407,33 @@ Anh mở app Claude, vào phiên \"Lịch · $SCHEDULE_JOB_ID\" và trả lời 
   # Kiểm kết quả lịch (khoá khung đầu "check: <tệp>", {date} = ngày của lịch): 90 phút sau khi mở phiên mà file chưa có / chưa mới / còn dòng UNREADABLE
   # (Chrome chưa nối, hết hạn mức, phiên treo) thì tự chạy lại một lần; lần 2 vẫn chưa được thì nhắn David.
   if [ "$READY" = 1 ] && [ -s "$STATUS_DIRECTORY/check-schedule" ]; then
-    : > "$STATUS_DIRECTORY/check-schedule.tmp"
+    : > "$STATUS_DIRECTORY/check-schedule.temporary"
     while IFS='|' read -r CHECK_OPENED_AT CHECK_JOB_ID CHECK_ORIGINAL_TIME ATTEMPT; do
       [ -z "$CHECK_JOB_ID" ] && continue
-      if [ $(( NOW_EPOCH - CHECK_OPENED_AT )) -lt 5400 ]; then echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.tmp"; continue; fi
+      if [ $(( NOW_EPOCH - CHECK_OPENED_AT )) -lt 5400 ]; then echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.temporary"; continue; fi
       CHECK_ASSIGNMENT_PROMPT="$SCRIPT_DIRECTORY/../schedule/assignment-prompts/$CHECK_JOB_ID.md"; RESULT_FILE="$(result_file_of "$CHECK_ASSIGNMENT_PROMPT" "$CHECK_ORIGINAL_TIME")"
       if [ -f "$RESULT_FILE" ] && [ "$(stat -f %m "$RESULT_FILE")" -ge "$CHECK_OPENED_AT" ] && ! grep -q "UNREADABLE" "$RESULT_FILE"; then
         log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): đạt"
       elif [ "$(front_matter "$CHECK_ASSIGNMENT_PROMPT" chrome)" = "required" ] && ! chrome_connected && [ "$(catch_up_deadline "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME")" -gt "$NOW_EPOCH" ]; then
-        wake_chrome; echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.tmp"  # chờ Chrome nối rồi mới chạy lại
+        wake_chrome; echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.temporary"  # chờ Chrome nối rồi mới chạy lại
         need_david "chrome-$CHECK_JOB_ID" 21600 "Việc $(task_name "$CHECK_JOB_ID") chưa đọc được tin vì Chrome chưa nối.
 Anh mở Chrome, bấm biểu tượng Claude trên thanh tiện ích là máy tự chạy lại."
       elif usage_limit_hit "$CHECK_JOB_ID" && [ "$(catch_up_deadline "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME")" -gt "$NOW_EPOCH" ]; then
         # Hết hạn mức Claude (gặp 25–27/11 hết hạn mức tuần, 29/11 hết hạn mức 5 giờ: hai lần chạy đều chết ngay, mất bản tổng hợp):
         # không tính là một lần chạy hỏng; 60 phút mở lại một phiên mới cho tới khi hạn mức mở lại, trong hạn chạy bù.
         bash "$SCRIPT_DIRECTORY/../schedule/run-schedule.sh" "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME" >/dev/null 2>>"$LOG" && { log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): hết hạn mức Claude, mở lại sau"; echo "$NOW_EPOCH|$CHECK_JOB_ID|0" >> "$STATUS_DIRECTORY/open-schedule"; }
-        echo "$(( NOW_EPOCH - 1800 ))|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.tmp"
+        echo "$(( NOW_EPOCH - 1800 ))|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.temporary"
         machine_note "limit-$CHECK_JOB_ID" "việc $(task_name "$CHECK_JOB_ID") chờ hạn mức Claude, máy tự chạy lại mỗi giờ"
       elif [ "$ATTEMPT" -lt 2 ] && [ "$(catch_up_deadline "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME")" -gt "$NOW_EPOCH" ]; then
         bash "$SCRIPT_DIRECTORY/../schedule/run-schedule.sh" "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME" >/dev/null 2>>"$LOG" && { log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): chưa đạt, chạy lại"; echo "$NOW_EPOCH|$CHECK_JOB_ID|0" >> "$STATUS_DIRECTORY/open-schedule"; }
-        echo "$NOW_EPOCH|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$(( ATTEMPT + 1 ))" >> "$STATUS_DIRECTORY/check-schedule.tmp"
+        echo "$NOW_EPOCH|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$(( ATTEMPT + 1 ))" >> "$STATUS_DIRECTORY/check-schedule.temporary"
       else
         need_david "fail-$CHECK_JOB_ID" 0 "Việc $(task_name "$CHECK_JOB_ID") lúc ${CHECK_ORIGINAL_TIME:11:5} ${CHECK_ORIGINAL_TIME:8:2}/${CHECK_ORIGINAL_TIME:5:2} chạy $ATTEMPT lần vẫn chưa ra kết quả.
 Anh mở app Claude, vào phiên \"Lịch · $CHECK_JOB_ID\" xem giúp (thường do Chrome chưa nối hoặc trang đòi đăng nhập)." \
-          && log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): thất bại, báo David" || echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.tmp"
+          && log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): thất bại, báo David" || echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.temporary"
       fi
     done < "$STATUS_DIRECTORY/check-schedule"
-    mv "$STATUS_DIRECTORY/check-schedule.tmp" "$STATUS_DIRECTORY/check-schedule"
+    mv "$STATUS_DIRECTORY/check-schedule.temporary" "$STATUS_DIRECTORY/check-schedule"
   fi
 
   # Hàng chờ gửi lại: tin report.sh gửi hỏng (mất mạng) được gửi lại khi có mạng, kèm giờ gốc.

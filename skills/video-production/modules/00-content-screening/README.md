@@ -1,5 +1,5 @@
 ---
-description: "Khối 00 bộ lọc nội dung: lọc tài nguyên theo hồ sơ David, phân hướng nghề, bán được gì, phân phối kênh."
+description: "Khối lọc nội dung (khối 00) bộ lọc nội dung: lọc tài nguyên theo hồ sơ David, phân hướng nghề, bán được gì, phân phối kênh."
 ---
 
 # Khối 00-content-screening: Bộ lọc nội dung và phân phối kênh (làm TRƯỚC mọi việc dựng)
@@ -11,10 +11,8 @@ description: "Khối 00 bộ lọc nội dung: lọc tài nguyên theo hồ sơ 
 **Sửa khối này thì chạy lại:** không có code; đổi luật kênh thì sửa `brand-profiles/channel.json`.
 
 ## Nguyên tắc
-- **David chỉ đưa tài nguyên.** Claude tự phân tích, tự chọn làm gì · làm thế nào · đăng kênh nào · lúc nào (`working-standards.md`
-  mục 2), ghi vào phiếu lọc; phiếu lọc ghi vào báo cáo, dựng luôn một mạch (`multichannel-distribution` bước 0). David nói tự do, bộc phát — không yêu cầu David nói theo mẫu.
-- **Không làm gì không có mục tiêu**: mỗi bài phải kéo tương tác trên đúng nền tảng đó, rồi chuyển hoá, rồi nhắn "gỡ". Nội dung "cho vui"
-  chỉ được làm khi nó xây nhân hiệu trainer.
+- **David chỉ đưa tài nguyên.** Claude tự phân tích, tự chọn làm gì · làm thế nào · đăng kênh nào · lúc nào (`working-standards.md` mục 2 "Có quy trình thì tự động hoàn toàn, chưa có thì duyệt bốn phần"), ghi vào phiếu lọc; phiếu lọc ghi vào báo cáo, dựng luôn một mạch (`multichannel-distribution` bước 0). David nói tự do, bộc phát — không yêu cầu David nói theo mẫu.
+- **Không làm gì không có mục tiêu**: mỗi bài phải kéo tương tác trên đúng nền tảng đó, rồi chuyển hoá, rồi nhắn "gỡ". Nội dung "cho vui" chỉ được làm khi nó xây nhân hiệu trainer.
 - **Không khung thời lượng cố định**: dạng và độ dài theo chính nội dung; có khi giữ nguyên bản gốc.
 - Claude chấm, ghi lý do và tự chốt; David sửa ở bản cuối nếu muốn.
 
@@ -25,16 +23,11 @@ description: "Khối 00 bộ lọc nội dung: lọc tài nguyên theo hồ sơ 
 | **2. Trainer con người (phạm trù Con người)** | **chỉ phát triển con người**: làm chủ bản thân, mối quan hệ, dẫn người; lấy trụ cột chín kỹ năng để định hướng; từ trường số và dẫn chứng (thần số học, thiền, "nghiệp"…), hệ 135 | YouTube trainer + highlight, Facebook cá nhân | gói trainer (hồ sơ 4.4) |
 | **3. Giải pháp công nghệ AI (phạm trù Thị trường)** | marketing, khách hàng, nhu cầu thị trường (kể cả của chính người xem) và công nghệ / AI thực chiến, số hoá cho tổ chức | Facebook cá nhân, fanpage, TikTok | gói công nghệ cá nhân, giải pháp số hoá cho tổ chức + đào tạo tới khi ra kết quả |
 
-Mọi tài nguyên đều **phân đủ theo cả ba hướng** (mục 0b): hướng nào có ý trọn thì ra một bản riêng, phần không thuộc hướng nào thì
-bỏ; chưa xếp được (đời thường, hành trình) thì hỏi David (`business-model.md` mục 1b). Ba hướng chính là ba phạm trù **Tài chính · Thị trường · Con người** (`knowledge-base/business-model.md` mục 1b), tách biệt hoàn toàn; marketing,
-khách hàng, thị trường của chính người xem thuộc **hướng 3** (cũng là dữ liệu tốt để làm giải pháp công nghệ), không thuộc hướng 2.
+Mọi tài nguyên đều **phân đủ theo cả ba hướng** (mục 0b "Phân hướng từng đoạn, ghép bản theo hướng"): hướng nào có ý trọn thì ra một bản riêng, phần không thuộc hướng nào thì bỏ; chưa xếp được (đời thường, hành trình) thì hỏi David (`business-model.md` mục 1b "Ba phạm trù chính là ba hướng nghề của David"). Ba hướng chính là ba phạm trù **Tài chính · Thị trường · Con người** (`knowledge-base/business-model.md` mục 1b "Ba phạm trù chính là ba hướng nghề của David"), tách biệt hoàn toàn; marketing, khách hàng, thị trường của chính người xem thuộc **hướng 3** (cũng là dữ liệu tốt để làm giải pháp công nghệ), không thuộc hướng 2.
 
 ## 0b. Phân hướng từng đoạn, ghép bản theo hướng
-1. **Chia đoạn theo ý**: đọc cả bản lời, mỗi đoạn một ý: mốc vào–ra · ý một dòng · hướng (1 / 2 / 3) · hoặc **Bỏ** kèm lý do (không
-   liên quan, chào hỏi, chuyện riêng, lằn ranh mục 3, ý chưa trọn). Một đoạn chạm hai hướng: gán hướng chính, ghi "dùng lại ở hướng X"
-   (ví dụ: phép thử nỗi đau thuộc hướng 2, hướng 3 dùng lại làm câu mở tư vấn).
-2. **Mỗi hướng một bản** khi gom được bối cảnh và ít nhất một ý trọn (chấm 5 tiêu chí theo hướng, mục 2). Không đủ thì không ép ra bản,
-   chỉ ghi nhật ký. Dạng mặc định, độ dài vẫn theo nội dung:
+1. **Chia đoạn theo ý**: đọc cả bản lời, mỗi đoạn một ý: mốc vào–ra · ý một dòng · hướng (1 / 2 / 3) · hoặc **Bỏ** kèm lý do (không liên quan, chào hỏi, chuyện riêng, lằn ranh mục 3 "Lằn ranh = CẢNH BÁO, David quyết", ý chưa trọn). Một đoạn chạm hai hướng: gán hướng chính, ghi "dùng lại ở hướng X" (ví dụ: phép thử nỗi đau thuộc hướng 2, hướng 3 dùng lại làm câu mở tư vấn).
+2. **Mỗi hướng một bản** khi gom được bối cảnh và ít nhất một ý trọn (chấm 5 tiêu chí theo hướng, mục 2 "Chấm 5 tiêu chí"). Không đủ thì không ép ra bản, chỉ ghi nhật ký. Dạng mặc định, độ dài vẫn theo nội dung:
    | Hướng | Bản | Nơi đăng |
    |---|---|---|
    | 1 Tài chính | bản YouTube + clip ngắn | David Trần Official |
@@ -42,25 +35,20 @@ khách hàng, thị trường của chính người xem thuộc **hướng 3** (
    | 3 Giải pháp công nghệ AI | bản vừa (độ dài Claude tự chọn theo nội dung) + clip ngắn, đều cùng khung video gốc | Facebook cá nhân, fanpage, TikTok |
 3. **Ghép trọn ý** (cùng bốn câu của highlight, khối 13):
    - **Bối cảnh**: đoạn mở phải đủ để người xem hiểu ai đang nói gì; thiếu thì kéo thêm câu bối cảnh liền trước, không tự viết lời dẫn.
-   - **Ý trọn**: vào / ra ở cuối câu, bắt chỗ lặng gần nhất; không cắt giữa lập luận. Trong mỗi đoạn để nguyên (shared-rules mục 2).
+   - **Ý trọn**: vào / ra ở cuối câu, bắt chỗ lặng gần nhất; không cắt giữa lập luận. Trong mỗi đoạn để nguyên (shared-rules mục 2 "Nhịp").
    - **Lời trỏ về trước** ("như em nói lúc nãy", "cái vừa nãy"): kéo theo đoạn được nhắc, hoặc bỏ câu trỏ đó.
    - **Điểm nối**: giữ thứ tự buổi nói; hai đoạn không nối liền ý thì chèn thẻ chương bằng chữ nguyên văn của David.
-4. **Ý dùng cho công việc** (nội bộ, không đăng): mỗi hướng có bản thì rút 2–4 ý: nỗi đau · cách làm / giải pháp · câu dùng khi tư vấn
-   hoặc đứng lớp · mốc. Lấy từ lời trong tập, không bịa đặt.
+4. **Ý dùng cho công việc** (nội bộ, không đăng): mỗi hướng có bản thì rút 2–4 ý: nỗi đau · cách làm / giải pháp · câu dùng khi tư vấn hoặc đứng lớp · mốc. Lấy từ lời trong tập, không bịa đặt.
 5. **Ghi lại** (bắt buộc, kể cả tập ⛔ / 🗂 và hướng không ra bản):
-   - `<thư mục tập>/direction-split.md` theo mẫu [direction-split-template.md](direction-split-template.md): bảng đoạn, danh sách đoạn từng bản, điểm nối cần
-     soát, lằn ranh, ý dùng cho công việc. Phiên dựng sau chỉ cần đọc file này và bản lời là cắt được.
+   - `<thư mục tập>/direction-split.md` theo mẫu [direction-split-template.md](direction-split-template.md): bảng đoạn, danh sách đoạn từng bản, điểm nối cần soát, lằn ranh, ý dùng cho công việc. Phiên dựng sau chỉ cần đọc file này và bản lời là cắt được.
    - Một mục vào **nhật ký nội dung** của từng hướng có ý: `projects/content-log/` (luật ghi ở README thư mục đó).
 
 ## 1. Câu hỏi gốc (theo hướng)
 - **Tài chính:** có giúp người xem hiểu giao dịch hàng hoá hợp pháp thêm một bước, và tin David trong lĩnh vực này không?
-- **Trainer:** có giúp người xem **phát triển chính con người họ** (làm chủ bản thân; lõi là người lần đầu dẫn người; định hướng theo chín kỹ năng,
-  gốc từ trường số) thêm một bước không? Chuyện marketing, khách hàng của họ thì chuyển hướng 3.
+- **Trainer:** có giúp người xem **phát triển chính con người họ** (làm chủ bản thân; lõi là người lần đầu dẫn người; định hướng theo chín kỹ năng, gốc từ trường số) thêm một bước không? Chuyện marketing, khách hàng của họ thì chuyển hướng 3.
 - **Giải pháp công nghệ AI:** có chạm một **mục tiêu / nỗi đau / vấn đề** mà một gói hay giải pháp công nghệ giải được, hoặc cho thấy David làm được thật không?
 
-**Cây nội dung kênh trainer** (hồ sơ David mục 4.2): **Gốc** = làm chủ bản thân · **Nhánh chính** = áp dụng vào công việc của chính
-họ · **Nhánh phụ** = mối quan hệ, chỉ khi bắt nguồn từ bản thân · **Nhân hiệu** = hành trình của David chỉ khi dẫn tới phát triển con người (ví dụ dùng từ trường số để định hướng), chỉ khi giúp người
-xem tin David là trainer.
+**Cây nội dung kênh trainer** (hồ sơ David mục 4.2): **Gốc** = làm chủ bản thân · **Nhánh chính** = áp dụng vào công việc của chính họ · **Nhánh phụ** = mối quan hệ, chỉ khi bắt nguồn từ bản thân · **Nhân hiệu** = hành trình của David chỉ khi dẫn tới phát triển con người (ví dụ dùng từ trường số để định hướng), chỉ khi giúp người xem tin David là trainer.
 
 **Bán được gì (bắt buộc mọi phiếu):** mục tiêu / nỗi đau dẫn tới gói nào, rồi tới bước phễu tiếp theo (`projects/technology-package-sales-funnel.md`).
 
@@ -85,13 +73,9 @@ Kho `projects/content-plan-100-videos.md` là **kế hoạch nội dung** của 
 **Khung 3 phần** Vấn đề · Giải pháp · Thực thi: được **sắp lại thứ tự đoạn** từ nguyên lời David; thiếu hẳn một phần (thường là
 Thực thi) thì không bịa đặt, báo "thiếu phần X" để David quyết nói bổ sung hay cất kho.
 
-**Chấm cả câu chuyện, không chấm từng đoạn để giữ đoạn điểm cao**: 70–80% câu chuyện là dẫn dắt, bối cảnh, tình
-huống để đoạn then chốt có giá trị. Video dài một hướng là bản gốc và để nguyên (shared-rules mục 2); nhiều hướng thì mỗi bản theo hướng
-bỏ trọn đoạn ngoài hướng, trong đoạn vẫn để nguyên (mục 0b); video ngắn chỉ trích từ bản đó. Claude chỉ đọc lời chép, không
-cảm được giọng và sức nặng câu chuyện, nên không quyết đoạn nào "ít giá trị".
+**Chấm cả câu chuyện, không chấm từng đoạn để giữ đoạn điểm cao**: 70–80% câu chuyện là dẫn dắt, bối cảnh, tình huống để đoạn then chốt có giá trị. Video dài một hướng là bản gốc và để nguyên (shared-rules mục 2 "Nhịp"); nhiều hướng thì mỗi bản theo hướng bỏ trọn đoạn ngoài hướng, trong đoạn vẫn để nguyên (mục 0b "Phân hướng từng đoạn, ghép bản theo hướng"); video ngắn chỉ trích từ bản đó. Claude chỉ đọc lời chép, không cảm được giọng và sức nặng câu chuyện, nên không quyết đoạn nào "ít giá trị".
 
-Chấm 5 tiêu chí trên dùng cho hướng trainer. Hướng khác đổi nghĩa tiêu chí 1–2 theo câu hỏi gốc của hướng (mục 1); tiêu chí 5 =
-tin David trong hướng đó.
+Chấm 5 tiêu chí trên dùng cho hướng trainer. Hướng khác đổi nghĩa tiêu chí 1–2 theo câu hỏi gốc của hướng (mục 1 "Câu hỏi gốc"); tiêu chí 5 = tin David trong hướng đó.
 
 ## 3. Lằn ranh = CẢNH BÁO, David quyết (hồ sơ 4.7 và 7, theo từng hướng)
 **Mọi hướng:** phạm pháp hay mập mờ pháp lý (quan trọng nhất) · chữ "chữa lành", công dụng sức khoẻ của sản phẩm · tư vấn thuế, pháp lý · chuyện người khác không ẩn danh (tên thật, nơi làm, chi tiết lộ danh tính khách, học viên, nhân viên) · hứa thu nhập.
@@ -112,10 +96,8 @@ Chạm thì **luôn cảnh báo trong phiếu và báo cáo**: mốc giây, lờ
 | ⛔ **Không làm** | không liên quan, hoặc David chọn không làm sau cảnh báo lằn ranh | không dựng, không tốn thời gian |
 
 ## 5. Phân phối kênh (`brand-profiles/channel.json`)
-Theo hướng (mục 0): **YouTube David Trần Official** = hướng tài chính · **YouTube trainer** = bản gốc hoặc biên tập hướng trainer ·
-**Facebook cá nhân, fanpage, TikTok** = chia sẻ không giới hạn chủ đề, cũng nhận highlight của hai kênh YouTube, nhưng mỗi bài phải
-dẫn về gói (thường là gói công nghệ) theo phễu `projects/technology-package-sales-funnel.md`. Lịch thứ Ba và thứ Sáu 20:00 giờ Việt Nam. Phiếu lọc gán kiểu dẫn dắt
-mỗi bài (**Không · Gợi mở · Mời**, tỉ lệ và cách viết: khối 08).
+Theo hướng (mục 0 "Phân hướng"): **YouTube David Trần Official** = hướng tài chính · **YouTube trainer** = bản gốc hoặc biên tập hướng trainer ·
+**Facebook cá nhân, fanpage, TikTok** = chia sẻ không giới hạn chủ đề, cũng nhận highlight của hai kênh YouTube, nhưng mỗi bài phải dẫn về gói (thường là gói công nghệ) theo phễu `projects/technology-package-sales-funnel.md`. Lịch thứ Ba và thứ Sáu 20:00 giờ Việt Nam. Phiếu lọc gán kiểu dẫn dắt mỗi bài (**Không · Gợi mở · Mời**, tỉ lệ và cách viết: khối 08).
 
 ## 6. Phiếu lọc (gửi David — một màn hình)
 ```
@@ -134,5 +116,4 @@ Câu mở: "<trích lời>" · Bình luận: "Vấn đề" / "Kết quả" · D�
 
 ## 7. Sổ danh mục `~/Movies/_content-catalog/content-catalog.md`
 Một dòng mỗi tài nguyên: ngày · file · nhãn · điểm · nhánh · kênh · dẫn dắt · trạng thái (lọc / dựng / chờ đăng / đã đăng / kho / bỏ).
-Mỗi lần lọc, Claude xem sổ và CẢNH BÁO trong phiếu: nhánh nào đang quá nhiều / thiếu (mục tiêu: gốc và công việc ít nhất 70%), tuần chưa có
-bài Mời, kho quay sẵn < 4 video, lịch thứ Ba / thứ Sáu tới chưa có bài, chủ đề trùng trong 30 ngày.
+Mỗi lần lọc, Claude xem sổ và CẢNH BÁO trong phiếu: nhánh nào đang quá nhiều / thiếu (mục tiêu: gốc và công việc ít nhất 70%), tuần chưa có bài Mời, kho quay sẵn < 4 video, lịch thứ Ba / thứ Sáu tới chưa có bài, chủ đề trùng trong 30 ngày.

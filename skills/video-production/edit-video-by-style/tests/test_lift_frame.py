@@ -12,9 +12,9 @@ spec.loader.exec_module(lift_frame)
 FRAME_HEIGHT = 1920
 
 
-def face_box(center_y_px, width=0.3, height=0.17, x=0.35):
-    """Mặt có tâm ở center_y_px (điểm ảnh trên khung dọc)."""
-    return {'x': x, 'y': center_y_px / FRAME_HEIGHT - height / 2, 'width': width, 'height': height}
+def face_box(center_y_pixels, width=0.3, height=0.17, x=0.35):
+    """Mặt có tâm ở center_y_pixels (điểm ảnh trên khung dọc)."""
+    return {'x': x, 'y': center_y_pixels / FRAME_HEIGHT - height / 2, 'width': width, 'height': height}
 
 
 class LiftFrameTests(unittest.TestCase):

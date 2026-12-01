@@ -12,7 +12,7 @@
 set -e
 export PATH=/opt/homebrew/bin:$PATH
 STYLE_DIR=${0:A:h:h:h}/edit-video-by-style   # cùng bộ video-production
-SOURCE=${1:?thiếu video dài hoặc dự án gốc}; EPISODE_NAME=${2:?thiếu tên ngắn}; SUBTITLE_FILE=${3:-}
+SOURCE="${1:?Thiếu video dài hoặc thư mục dự án gốc.}"; EPISODE_NAME="${2:?Thiếu tên ngắn của dự án.}"; SUBTITLE_FILE=${3:-}
 source "$STYLE_DIR/scripts/storage-location.sh"
 if [ -d "$SOURCE" ] && [[ ${SOURCE:A} == $VIDEOS/*/*/2-full-version ]]; then EPISODE_DIR=${SOURCE:A:h}   # dự án gốc nằm trong một tập: clip vào cùng tập
   PARENT_NAME=${EPISODE_DIR:t}; PARENT_NAME=${PARENT_NAME#<->-<->-<->-}; [ "$PARENT_NAME" = "$EPISODE_NAME" ] || { echo "Tên tập lấy theo dự án gốc: $PARENT_NAME (clip đặt tên highlight-$PARENT_NAME-<id>)"; EPISODE_NAME=$PARENT_NAME; }

@@ -4,7 +4,7 @@ description: "Danh mục bố cục video để chọn (không phải công th�
 
 # Danh mục bố cục
 
-Đây là danh mục để chọn, không phải công thức. Mọi kiểu vẽ theo một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0); người dựng chỉ chọn kiểu trong kho đã duyệt, không đổi thẩm mỹ từng cảnh. `diagram`, `illustration`, `card` và `layout right-or-wrong` dùng được: bố cục có hình mẫu, thẩm mỹ theo bộ chung. Các kiểu tự chế (`action`, `emphasis`, `kinetic`, `hook`, `listItem`…, các kiểu `StitchLine` ngoài thẻ tên và câu then chốt) nằm ở `archived-effects.json`, không chọn cho video mới. Chữ trong thẻ là nguyên văn lời người nói.
+Đây là danh mục để chọn, không phải công thức. Mọi kiểu vẽ theo một bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho"); người dựng chỉ chọn kiểu trong kho đã duyệt, không đổi thẩm mỹ từng cảnh. `diagram`, `illustration`, `card` và `layout right-or-wrong` dùng được: bố cục có hình mẫu, thẩm mỹ theo bộ chung. Các kiểu tự chế (`action`, `emphasis`, `kinetic`, `hook`, `listItem`…, các kiểu `StitchLine` ngoài thẻ tên và câu then chốt) nằm ở `archived-effects.json`, không chọn cho video mới. Chữ trong thẻ là nguyên văn lời người nói.
 Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = mới học ý tưởng, cần viết code khi có video cần dùng.
 
 ## Khung bo tròn cho hình chèn
@@ -61,7 +61,7 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 | **Một chỗ sáng** (`singlePoint: true` cho `layers`, `columns`): chỉ mục đang nói sáng màu nhấn | các mục được nói lần lượt | cả hai | có |
 | **Người nửa dưới, hình nửa trên** (`person-box` · `personAtBottom: true`) | khung dọc, giải thích dài vẫn cần thấy người | dọc | có |
 
-## Đối chiếu, mốc, minh chứng (học theo kênh MagentX — `reference-sources/magentx-2026-11-20.md`; dùng tự do ở mọi video, `shared-rules.md` mục 0)
+## Đối chiếu, mốc, minh chứng (học theo kênh MagentX — `reference-sources/magentx-2026-11-20.md`; dùng tự do ở mọi video, `shared-rules.md` mục 0 "Kim chỉ nam")
 
 | Kiểu | Hợp khi | Ngang / dọc | Code |
 |---|---|---|---|
@@ -102,9 +102,7 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 
 ## Ảnh mẫu từng kiểu (`sample-images/`)
 
-Ảnh được chụp trên mẫu thử với người giả (không mặt thật), cả khung dọc lẫn ngang, để người dựng (AI hay người) xem trước khi chọn. Cột
-"Nguyên lý" là nguyên lý chính mà kiểu đó giải quyết (`viewer-needs.md`). Khi kiểu mới đã có code, người làm thêm một dòng ở
-`sample-images/tools/sample-scenes.mjs`, chạy `zsh sample-images/tools/capture-sample-images.sh <id>` (cần node, ffmpeg, Pillow), rồi thêm một dòng vào bảng.
+Ảnh được chụp trên mẫu thử với người giả (không mặt thật), cả khung dọc lẫn ngang, để người dựng (AI hay người) xem trước khi chọn. Cột "Nguyên lý" là nguyên lý chính mà kiểu đó giải quyết (`viewer-needs.md`). Khi kiểu mới đã có code, người làm thêm một dòng ở `sample-images/tools/sample-scenes.mjs`, chạy `zsh sample-images/tools/capture-sample-images.sh <id>` (cần node, ffmpeg, Pillow), rồi thêm một dòng vào bảng.
 
 | Kiểu | Nguyên lý | Dọc | Ngang |
 |---|---|---|---|
@@ -145,7 +143,7 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 | `drawing · PersonCards` (người trong thẻ) | Chia đoạn | [dọc](sample-images/draw-person-cards-vertical.jpg) | [ngang](sample-images/draw-person-cards-horizontal.jpg) |
 | `drawing · DarkColumn` (thẻ dọc tối) | Chia đoạn | [dọc](sample-images/draw-dark-column-vertical.jpg) — chỉ khung ngang, bị chặn ở video dọc | [ngang](sample-images/draw-dark-column-horizontal.jpg) |
 | `drawing · StitchLine · nameTag` (thẻ tên) | Mặt người nói | [dọc](sample-images/draw-name-card-vertical.jpg) | [ngang](sample-images/draw-name-card-horizontal.jpg) |
-| `drawing · StitchLine · quote` (câu đắt) | Báo hiệu | [dọc](sample-images/draw-quote-vertical.jpg) | [ngang](sample-images/draw-quote-horizontal.jpg) |
+| `drawing · StitchLine · quote` (câu then chốt) | Báo hiệu | [dọc](sample-images/draw-quote-vertical.jpg) | [ngang](sample-images/draw-quote-horizontal.jpg) |
 | `captions-large-keyword` | Báo hiệu | [dọc](sample-images/captions-large-keyword-vertical.jpg) | — |
 
 ## Viết trong `scenes.js` (video 1 người)
@@ -173,11 +171,9 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 ```
 
 - **Không có gì cố định (David chốt 08/11/2026):** vị trí, cỡ, tỉ lệ ô, phía đặt thẻ đều tự tính theo người trong khung và nội dung.
-  `person-box`: tỉ lệ ô tự do theo khung cắt quanh người đang nói, ô nằm đúng phía người đó ngồi, không cắt ngang mặt ai (`frame: 'both'`
-  khi muốn ô chứa mọi người). `side-card`: thẻ vào khoảng trống sát người đang nói, co theo khoảng trống, hết chỗ thì tự chuyển thành `person-box`.
+  `person-box`: tỉ lệ ô tự do theo khung cắt quanh người đang nói, ô nằm đúng phía người đó ngồi, không cắt ngang mặt ai (`frame: 'both'` khi muốn ô chứa mọi người). `side-card`: thẻ vào khoảng trống sát người đang nói, co theo khoảng trống, hết chỗ thì tự chuyển thành `person-box`.
   `anchor: 'left'|'right'` khi graphic nói về một người cụ thể (thẻ tên khách). `override: {x, y, width, height}` chỉ khi thật cần chỉ định thủ công.
-- Vị trí người lấy từ `faces.js`, do `face-position.sh` rồi `emphasis-position.py` tự ghi cho mọi cảnh `emphasis` và `layout`: **mọi người** trong khung
-  (kể cả người quay nghiêng mà máy không thấy rõ mặt) + **người đang nói** (pyannote + cử động miệng). Graphic đặt qua `src/library/person-space.js`:
+- Vị trí người lấy từ `faces.js`, do `face-position.sh` rồi `emphasis-position.py` tự ghi cho mọi cảnh `emphasis` và `layout`: **mọi người** trong khung (kể cả người quay nghiêng mà máy không thấy rõ mặt) + **người đang nói** (pyannote + cử động miệng). Graphic đặt qua `src/library/person-space.js`:
   không đè, không làm mờ bất kỳ ai.
 - Ô người dùng video gốc (`public/source.mp4`, render-layers.mjs tự nối), nên cảnh `person-box` / `chapter` là lớp phủ kín, ghép đè được như cảnh toàn màn hình.
 - Các bố cục này chưa làm cho podcast (không có mặt). Vlog ghép dùng chung khuôn này nên có sẵn mọi bố cục.

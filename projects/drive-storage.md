@@ -11,7 +11,7 @@ Drive `covandieuhanh@gmail.com` › `Drive của tôi`. Mac chỉ lưu dữ li�
 
 | Thư mục | Chứa |
 |---|---|
-| `videos/<mã video gốc>/source/` | Video, ghi âm gốc. Gom theo video gốc (David xác nhận hai lần ngày 29/11/2026): mọi kết quả từ cùng một video gốc nằm chung `videos/<mã video gốc>/`, cùng đường dẫn với `~/Movies/videos/` trên máy. Luật: `skills/video-production/shared-rules.md` mục 8 |
+| `videos/<mã video gốc>/source/` | Video, ghi âm gốc. Gom theo video gốc (David xác nhận hai lần ngày 29/11/2026): mọi kết quả từ cùng một video gốc nằm chung `videos/<mã video gốc>/`, cùng đường dẫn với `~/Movies/videos/` trên máy. Luật: `skills/video-production/shared-rules.md` mục 8 "Quy trình chung" |
 | `videos/<mã video gốc>/<ngày>-<tên>/` | Một lần dựng (tập): dự án dựng (`2-full-version/`, `3-highlights/`, kịch bản, phụ đề, kế hoạch cắt, `publishing/`; file tạm đã bỏ, dựng lại được từ video gốc + kịch bản) |
 | `videos/<mã video gốc>/<ngày>-<tên>/ready-to-post/` | Thành phẩm để David tải về điện thoại và đăng: `long-version/`, `highlight/`, bản xem dung lượng nhỏ, ảnh thu nhỏ, bài đăng, chương, số liệu — mọi sản phẩm làm ra đều được tải lên đầy đủ (25/11/2026). Tập phân hướng của một buổi (`<ngày>-session`) giữ kết quả chung: `read-first.md`, phân hướng, bản chép lời cả buổi, nhật ký ba hướng — nội bộ, không đăng |
 | `videos/<tên sản phẩm>/` | Video ghép từ nhiều video gốc (ví dụ `effect-library/`, `vlog/`), danh sách video gốc ở `sources.md` |

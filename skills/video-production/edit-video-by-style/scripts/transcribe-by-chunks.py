@@ -30,4 +30,4 @@ while chunk_start < duration:
     os.remove(wav_path); chunk_start += chunk_length; i += 1
 with open(f'{output_dir}/merged-transcript.txt', 'w', encoding='utf-8') as file:
     for start, end, text in rows: file.write(f'[{start:8.2f} → {end:8.2f}] {text}\n')
-print('xong', len(rows), 'câu ->', f'{output_dir}/merged-transcript.txt')
+print('Đã chép lời xong', len(rows), 'câu, lưu ở', f'{output_dir}/merged-transcript.txt')

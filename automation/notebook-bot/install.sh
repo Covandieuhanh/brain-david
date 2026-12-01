@@ -37,7 +37,7 @@ python3 - "$DATA" <<'PY'
 import json, sys, os
 path = os.path.expanduser("~/.claude.json"); config = json.load(open(path))
 config.setdefault("projects", {}).setdefault(sys.argv[1], {})["hasTrustDialogAccepted"] = True
-json.dump(config, open(path + ".tmp", "w"), indent=2); os.replace(path + ".tmp", path)
+json.dump(config, open(path + ".temporary", "w"), indent=2); os.replace(path + ".temporary", path)
 PY
 
 chmod +x "$SCRIPT_DIRECTORY/bot-watchdog.sh"
@@ -50,7 +50,7 @@ cat > "$PLIST" <<EOF
   <key>ProcessType</key><string>Interactive</string>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
-  <key>StandardErrorPath</key><string>$DATA/.status/launchd.err</string>
+  <key>StandardErrorPath</key><string>$DATA/.status/launchd-error.log</string>
 </dict></plist>
 EOF
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true

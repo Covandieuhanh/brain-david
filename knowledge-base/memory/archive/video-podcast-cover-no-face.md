@@ -2,10 +2,7 @@
 name: video-podcast-cover-no-face
 description: Ảnh bìa video podcast của David không dùng mặt người vì không có hình trong video; phải khớp nội dung bên trong; tiêu chí mặt người chỉ cho video quay hình (2026-11-06)
 metadata:
-  node_type: memory
-  type: feedback
-  originSessionId: 241f9930-2980-493a-b016-898308dc0f47
-  modified: 2026-11-06T09:54:46.568Z
+  node_type: memory type: feedback originSessionId: 241f9930-2980-493a-b016-898308dc0f47 modified: 2026-11-06T09:54:46.568Z
 ---
 
 > Đã gộp vào `video-only-own-footage` ở tự học tuần 15/11/2026. Bản dưới là lịch sử.

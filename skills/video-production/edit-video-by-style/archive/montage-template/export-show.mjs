@@ -62,6 +62,6 @@ if (FULL_RENDER) {
     skip_scene_review: !!process.env.SKIP_SCENE_REVIEW, exported_seconds: Math.round(Number(spawnSync(ffmpegPath.replace(/ffmpeg$/, 'ffprobe'), ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', outputPath], {encoding: 'utf8'}).stdout.trim()) * 100) / 100,
   }, null, 1));
 }
-console.log('xong', outputPath);
+console.log('Đã xuất xong video:', outputPath);
 // Bản bundle chép CẢ thư mục clip vào thư mục tạm (vlog 48 clip ≈ 4,4 GB/lần) — không dọn thì đầy ổ sau vài chục lần chạy (2026-11-04)
 fs.rmSync(serveUrl, {recursive: true, force: true});

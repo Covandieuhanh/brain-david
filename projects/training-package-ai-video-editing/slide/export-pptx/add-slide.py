@@ -8,36 +8,36 @@ def escape_keep_bold(text):
     # Thoát ký tự HTML nhưng vẫn cho phép thẻ <b>…</b> trong chữ.
     return html.escape(text).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
 
-def icon_html(name, css_class="ico"):
+def icon_html(name, css_class="icon"):
     return f'<div class="{css_class}"><x-icon name="{name}"></x-icon></div>'
 
 def analogy_slide(lesson_number, title, rows, note):
-    cells = ['<p class="hd">Trong đời thường</p><p></p><p class="hd">Khi dựng video bằng AI</p>']
-    for i, (life_icon, life_text, machine_icon, machine_text) in enumerate(rows):
-        cells.append(f'<div class="c" style="--i:{i}">{icon_html(life_icon)}<p>{escape_keep_bold(life_text)}</p></div>'
-                     f'<x-icon name="ArrowRight" class="to"></x-icon>'
-                     f'<div class="c m" style="--i:{i}">{icon_html(machine_icon)}<p>{escape_keep_bold(machine_text)}</p></div>')
+    cells = ['<p class="column-heading">Trong đời thường</p><p></p><p class="column-heading">Khi dựng video bằng AI</p>']
+    for index, (life_icon, life_text, machine_icon, machine_text) in enumerate(rows):
+        cells.append(f'<div class="cell" style="--index:{index}">{icon_html(life_icon)}<p>{escape_keep_bold(life_text)}</p></div>'
+                     f'<x-icon name="ArrowRight" class="arrow"></x-icon>'
+                     f'<div class="cell machine" style="--index:{index}">{icon_html(machine_icon)}<p>{escape_keep_bold(machine_text)}</p></div>')
     return f'''<section id="easy-to-understand">
 <p class="eyebrow">Hiểu bằng chuyện đời thường</p>
 <h2>{escape_keep_bold(title)}</h2>
-<div class="ana">
+<div class="analogy">
 {chr(10).join(cells)}
 </div>
-<p class="foot">{FOOTER_TEXT} · Bài {lesson_number}</p>
+<p class="footer">{FOOTER_TEXT} · Bài {lesson_number}</p>
 <aside>{escape_keep_bold(note)}</aside>
 </section>
 '''
 
 def glossary_slide(lesson_number, items, note):
-    glossary_items = "\n".join(f'<div class="g" style="--i:{i}">{icon_html(icon)}<div><p class="k">{escape_keep_bold(term)}</p><p class="v">{escape_keep_bold(meaning)}</p></div></div>'
-                               for i, (icon, term, meaning) in enumerate(items))
+    glossary_items = "\n".join(f'<div class="entry" style="--index:{index}">{icon_html(icon)}<div><p class="keyword">{escape_keep_bold(term)}</p><p class="value">{escape_keep_bold(meaning)}</p></div></div>'
+                               for index, (icon, term, meaning) in enumerate(items))
     return f'''<section id="new-words">
 <p class="eyebrow">Từ mới của bài {lesson_number}</p>
 <h2>Gặp những từ này, hiểu đơn giản là</h2>
-<div class="gloss">
+<div class="glossary">
 {glossary_items}
 </div>
-<p class="foot">{FOOTER_TEXT} · Bài {lesson_number} · Không cần thuộc, AI lo phần kỹ thuật</p>
+<p class="footer">{FOOTER_TEXT} · Bài {lesson_number} · Không cần thuộc, AI lo phần kỹ thuật</p>
 <aside>{escape_keep_bold(note)}</aside>
 </section>
 '''
@@ -46,27 +46,27 @@ OPEN_COMMAND_WINDOW_SLIDE = f'''<section id="open-command-window">
 <p class="eyebrow">Cài và kiểm tra · bước 0</p>
 <h2>Mở cửa sổ lệnh: nơi trợ lý AI làm việc</h2>
 <div class="howto">
-<div class="os" style="--i:0">
+<div class="operating-system" style="--index:0">
 <h3><x-icon name="Laptop"></x-icon>Máy Mac: mở Terminal</h3>
-<div class="st"><span class="n">1</span>Nhấn <span class="key">⌘</span> + <span class="key">Phím cách</span> cùng lúc</div>
-<div class="st"><span class="n">2</span>Gõ chữ <span class="key">Terminal</span></div>
-<div class="st"><span class="n">3</span>Nhấn <span class="key">Enter ↵</span></div>
+<div class="instruction"><span class="number">1</span>Nhấn <span class="key">⌘</span> + <span class="key">Phím cách</span> cùng lúc</div>
+<div class="instruction"><span class="number">2</span>Gõ chữ <span class="key">Terminal</span></div>
+<div class="instruction"><span class="number">3</span>Nhấn <span class="key">Enter ↵</span></div>
 </div>
-<div class="os" style="--i:1">
+<div class="operating-system" style="--index:1">
 <h3><x-icon name="Monitor"></x-icon>Máy Windows: mở PowerShell</h3>
-<div class="st"><span class="n">1</span>Nhấn phím <span class="key">⊞ Windows</span></div>
-<div class="st"><span class="n">2</span>Gõ chữ <span class="key">PowerShell</span></div>
-<div class="st"><span class="n">3</span>Nhấn <span class="key">Enter ↵</span></div>
+<div class="instruction"><span class="number">1</span>Nhấn phím <span class="key">⊞ Windows</span></div>
+<div class="instruction"><span class="number">2</span>Gõ chữ <span class="key">PowerShell</span></div>
+<div class="instruction"><span class="number">3</span>Nhấn <span class="key">Enter ↵</span></div>
 </div>
 </div>
-<div class="win" style="max-width:1664px">
-<div class="bar"><x-shape kind="ellipse" class="dot" style="background:#E8742A"></x-shape><x-shape kind="ellipse" class="dot" style="background:#F2C14E"></x-shape><x-shape kind="ellipse" class="dot" style="background:#8FD3A6"></x-shape><p class="ttl">Cửa sổ hiện ra trông như thế này</p></div>
-<div class="term">
-<p class="cmd">your-machine ~ % <span style="color:#F7F5F0">▍</span></p>
+<div class="window" style="max-width:1664px">
+<div class="bar"><x-shape kind="ellipse" class="dot" style="background:#E8742A"></x-shape><x-shape kind="ellipse" class="dot" style="background:#F2C14E"></x-shape><x-shape kind="ellipse" class="dot" style="background:#8FD3A6"></x-shape><p class="title">Cửa sổ hiện ra trông như thế này</p></div>
+<div class="terminal">
+<p class="command">your-machine ~ % <span style="color:#F7F5F0">▍</span></p>
 <p class="dim">← con trỏ nhấp nháy: máy đang chờ bạn gõ. Chữ trước dấu % (hay &gt; trên Windows) là tên máy, mỗi máy một khác.</p>
 </div>
 </div>
-<p class="foot">{FOOTER_TEXT} · Bài 1 · Cửa sổ lệnh chỉ là chỗ gõ chữ, gõ sai không hỏng máy</p>
+<p class="footer">{FOOTER_TEXT} · Bài 1 · Cửa sổ lệnh chỉ là chỗ gõ chữ, gõ sai không hỏng máy</p>
 <aside>Cho học viên tự mở ngay trong buổi, trainer nhìn màn hình chung. Người mới thường sợ cửa sổ đen: nói rõ chỉ cần biết mở nó, việc gõ lệnh để trợ lý AI làm.</aside>
 </section>
 '''
@@ -195,7 +195,7 @@ for lesson_number, lesson in LESSONS.items():
         open(os.path.join(pages_directory, page_id + ".html"), "w").write(page_html)
     deck_path = os.path.join(ROOT, f"lesson-{lesson_number}", "slide-deck.json"); deck = json.load(open(deck_path))
     order = deck["order"]
-    for page_id in ("new-words", "easy-to-understand"):  # Chèn theo thứ tự ngược để ra thứ tự: mục tiêu → hiểu dễ → từ mới.
+    for page_id in ("new-words", "easy-to-understand"):  # Chèn theo thứ tự ngược để bài có thứ tự: mục tiêu, hiểu bằng chuyện đời thường, từ mới.
         if page_id not in order: order.insert(order.index(lesson["after"]) + 1, page_id)
     if lesson_number == 1 and "open-command-window" not in order: order.insert(order.index("how-to-install"), "open-command-window")
     json.dump(deck, open(deck_path, "w"), ensure_ascii=False, separators=(",", ":"))

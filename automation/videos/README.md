@@ -4,7 +4,7 @@ description: "Quy trình gom video theo video gốc và dọn máy (mã B16): m�
 
 # Quy trình gom video theo video gốc và dọn máy (mã B16)
 
-David xác nhận hai lần ngày 29/11/2026: "ok làm và sửa quy trình gom video theo gốc nhé". Luật cấu trúc thư mục (nguồn duy nhất): `skills/video-production/shared-rules.md` mục 8, dòng "Mỗi video gốc một thư mục". Đường dẫn trong script lấy từ `skills/video-production/edit-video-by-style/scripts/storage-location.sh`.
+David xác nhận hai lần ngày 29/11/2026: "ok làm và sửa quy trình gom video theo gốc nhé". Luật cấu trúc thư mục (nguồn duy nhất): `skills/video-production/shared-rules.md` mục 8 "Quy trình chung", dòng "Mỗi video gốc một thư mục". Đường dẫn trong script lấy từ `skills/video-production/edit-video-by-style/scripts/storage-location.sh`.
 
 ## Khi nào dùng
 

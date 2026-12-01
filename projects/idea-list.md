@@ -12,8 +12,8 @@ Sổ gốc ghi lời nguyên văn: `~/Documents/2-personal/notebook-bot/ideas.md
 |---|---|---|---|---|
 | 1 | Company OS: tự động hoá cho doanh nghiệp nhỏ, phễu dẫn khách hàng vào gói đào tạo | Anh Phú Ông góp ý | 12/11/2026 | ✅ Gộp vào hướng 3 gói công nghệ (13/11): `technology-package-sales-funnel.md` |
 | 2 | Talkshow/podcast online thứ 5 hằng tuần, hai đầu Việt – Đức | Anh Phú Ông đề nghị | 12/11/2026 | Đang cân nhắc · đề xuất đặt ở David Trần Official |
-| 3 | Telegram làm nền tảng chính cho thành viên, bot đại diện David trong nhóm học | David nói trong phiên Claude | 14/11/2026 | Chỉ là ý tưởng, chưa làm · chờ bot đạt điều kiện ở mục 3 |
-| 4 | Cách dẫn dắt nội dung reel học từ kênh MagentX (mở đầu bằng nỗi đau dạng câu hỏi, mẹo → "chưa đủ" → gói, bình luận theo từ khoá, ẩn dụ, lời chứng thực nêu rõ vai trò) | Claude nghiên cứu kênh MagentX, David duyệt ghi vào đây | 20/11/2026 | Chờ David cân nhắc · mục 4 |
+| 3 | Telegram làm nền tảng chính cho thành viên, bot đại diện David trong nhóm học | David nói trong phiên Claude | 14/11/2026 | Chỉ là ý tưởng, chưa làm · chờ bot đạt điều kiện ở mục 3 "Telegram làm nền tảng chính cho thành viên" |
+| 4 | Cách dẫn dắt nội dung reel học từ kênh MagentX (mở đầu bằng nỗi đau dạng câu hỏi, mẹo → "chưa đủ" → gói, bình luận theo từ khoá, ẩn dụ, lời chứng thực nêu rõ vai trò) | Claude nghiên cứu kênh MagentX, David duyệt ghi vào đây | 20/11/2026 | Chờ David cân nhắc · mục 4 "Cách dẫn dắt nội dung reel" |
 
 ---
 

@@ -5,7 +5,7 @@ set -e
 export PATH=/opt/homebrew/bin:$PATH
 export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 SKILL_DIR=${0:A:h:h:h}/edit-video-by-style   # cùng bộ video-production
-PROJECT_DIR=${1:?thiếu thư mục dự án}; shift
+PROJECT_DIR="${1:?Thiếu thư mục dự án.}"; shift
 MOTION_CHECKS_DIR="$PROJECT_DIR/checks/motion"; SAFE_AREA="$PROJECT_DIR/media/safe-area.png"
 [ -f "$SAFE_AREA" ] || python3 "$SKILL_DIR/scripts/safe-zone.py" "$PROJECT_DIR" >/dev/null
 STILL_ARGUMENTS=()

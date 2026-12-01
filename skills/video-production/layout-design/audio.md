@@ -14,5 +14,4 @@ Mức âm lượng theo chuẩn chung (khối 09). Khi học thêm cách đặt 
 | Nối bố cục (người thu nhỏ vào ô, thẻ bay vào) | tiếng lướt nhẹ, ngắn (kiểu `rewind`), nhỏ hơn tiếng thẻ | Sang Huỳnh 07/11 | chưa (highlight có `rewind`) |
 | Suốt video kiến thức | nhạc nền rất nhỏ, đều, không có nhịp mạnh; lời nói là chính | Sang Huỳnh 07/11 | có (tuyến `knowledge`, khối 09) |
 
-Khi làm code, người làm thêm vào danh sách `sound-effects` trong `edit-video-by-style/scripts/export-final.py` theo `type: 'layout'` (mốc `start` của cảnh, mốc
-`at` của dòng có `large: true`). Tiếng mới thì đặt ở `assets/sound-effects/` và ghi nguồn, giấy phép.
+Khi làm code, người làm thêm vào danh sách `sound-effects` trong `edit-video-by-style/scripts/export-final.py` theo `type: 'layout'` (mốc `start` của cảnh, mốc `at` của dòng có `large: true`). Tiếng mới thì đặt ở `assets/sound-effects/` và ghi nguồn, giấy phép.

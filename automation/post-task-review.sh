@@ -10,6 +10,8 @@ run_check "Cây quy trình" python3 -I automation/check-process-tree.py
 run_check "Độc lập AI (mọi AI, mọi máy)" python3 -I automation/check-ai-independence.py
 run_check "Hai lớp ngôn ngữ (quy trình đặt tên và đổi tên, mã A11)" python3 -I automation/check-two-layer-language.py
 run_check "Lời văn tự đủ nghĩa (luật ngôn ngữ chuẩn)" python3 -I automation/wording/standalone-wording.py
+run_check "Tên trong mã (quy trình đặt tên và đổi tên, mã A11)" python3 -I automation/wording/check-code-names.py
+run_check "Dòng trọn câu (quy trình viết lời văn tự đủ nghĩa, mã A13)" python3 -I automation/wording/join-wrapped-lines.py
 run_check "Phiếu việc (bài kiểm)" python3 -I automation/work-ticket/test_work_ticket.py
 run_check "Nâng khung (bài kiểm)" python3 -I skills/video-production/edit-video-by-style/tests/test_lift_frame.py
 run_check "Cổng kiểm soát gốc" python3 -I automation/root-control-gate.py

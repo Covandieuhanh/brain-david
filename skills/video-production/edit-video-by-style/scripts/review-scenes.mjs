@@ -79,7 +79,7 @@ for (const raw of list) {
   const scene = flat(raw), end = held[scene.id]?.end ?? scene.end, last = end - EXIT_SECONDS;
   if (!(scene.end > scene.start)) { addFinding('P0', scene.start, scene.id, `hết (${scene.end}) không sau đầu (${scene.start})`, 'sửa mốc cảnh'); continue; }
   if (scene.type in MODES && MODES[scene.type].size && !MODES[scene.type].has(scene.mode || (scene.type === 'illustration' ? 'single' : 'layers')))
-    addFinding('P0', scene.start, scene.id, `không có kiểu "${scene.mode}"`, 'dùng kiểu trong khối 07');
+    addFinding('P0', scene.start, scene.id, `không có kiểu "${scene.mode}"`, 'dùng kiểu trong khối cảnh minh hoạ (khối 07)');
   const items = Array.isArray(scene.items) ? scene.items.filter((item) => item && typeof item === 'object' && !Array.isArray(item)) : [];
   for (const item of items) {
     if (item.icon && icons.size && !icons.has(item.icon)) addFinding('P0', item.at ?? scene.start, scene.id, `không có biểu tượng "${item.icon}"`, 'đổi tên hoặc vẽ thêm ở icons.jsx');

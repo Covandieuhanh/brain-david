@@ -20,7 +20,7 @@ FAILED=0
   }
   find_leftover_names() {   # find_leftover_names <thư mục> <--skip …>: tìm tên tiếng Việt còn sót
     [ -d "$1" ] || return 0
-    python3 -I "$REPO/automation/rename/find-old-names.py" "$@" --skip node_modules --skip TV --allow-file "$ALLOWED_NAMES"
+    python3 -I "$REPO/automation/rename/find-old-names.py" "$@" --skip node_modules --skip "TV" --allow-file "$ALLOWED_NAMES"
   }
   rename_tool_is_clean() {   # rename.py còn việc thì lệch
     local directory; for directory in "$REPO" "$HOME/Movies"; do
@@ -44,7 +44,7 @@ PY
   }
   run_check "Tên trong repo" find_leftover_names "$REPO"
   run_check "Tên trong ~/Movies" find_leftover_names "$HOME/Movies"
-  run_check "Tên trong ~/Documents" find_leftover_names "$HOME/Documents" --skip brain-david --skip bo-nao-david --skip ChatGPT --skip Codex --skip Zoom
+  run_check "Tên trong ~/Documents" find_leftover_names "$HOME/Documents" --skip brain-david --skip "bo-nao-david" --skip ChatGPT --skip Codex --skip Zoom
   if source "$REPO/skills/video-production/edit-video-by-style/scripts/drive-shared.sh" 2>/dev/null && find_drive; then
     run_check "Tên trên Drive (videos, tài liệu gốc)" find_leftover_names "$DRIVE_DIR" --skip "Làng Taiga" --skip mac-backup --skip claude-backup-2026-11-07
   else
@@ -54,6 +54,8 @@ PY
   run_check "Hai lớp ngôn ngữ (mọi tệp đã lưu)" python3 -I "$REPO/automation/check-two-layer-language.py" --all
   run_check "Hai lớp ngôn ngữ (tệp mới, chưa lưu)" python3 -I "$REPO/automation/check-two-layer-language.py"
   run_check "Lời văn tự đủ nghĩa (mọi tệp đã lưu)" python3 -I "$REPO/automation/wording/standalone-wording.py" --all
+  run_check "Tên trong mã (mọi tệp mã đã lưu)" python3 -I "$REPO/automation/wording/check-code-names.py" --all
+  run_check "Dòng trọn câu (mọi tệp Markdown)" python3 -I "$REPO/automation/wording/join-wrapped-lines.py"
   run_check "Độc lập máy và AI" python3 -I "$REPO/automation/check-ai-independence.py"
   run_check "Liên kết bộ não" python3 -I "$REPO/automation/links/check-links.py"
   run_check "Cây quy trình" python3 -I "$REPO/automation/check-process-tree.py"

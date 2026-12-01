@@ -25,18 +25,14 @@ description: "Thiết kế kịch bản cảnh motion graphics: chọn bố cụ
 | `recap` | toàn màn hình | Tổng kết một con số lớn + các mục đã kể | jobs[], subtitle, subtitleAt |
 | `converge` | toàn màn hình | Nhiều thứ → một điểm chung → các hệ quả | jobs[], mergeAt, outputs[{label,at}] |
 | `master` | toàn màn hình | So sánh sâu-vs-rộng, một yếu tố đe doạ xuất hiện | masterAt, shallowAt, aiAt, replaceAt |
-| `gens` | toàn màn hình | Các lớp chồng lên nhau (thế hệ, tầng, cấp độ) + chữ lớn cuối | eyebrow, layers[{label,at}], years, yearsAt, unit |
+| `generations` | toàn màn hình | Các lớp chồng lên nhau (thế hệ, tầng, cấp độ) + chữ lớn cuối | eyebrow, layers[{label,at}], years, yearsAt, unit |
 | `build` | toàn màn hình | Lộ trình từng bước dựng như tầng nhà (bước 1 = móng) | eyebrow, steps[{n,label,at}] |
 
-Các variant/loại cảnh này sinh ra từ nội dung một video cụ thể. Video mới có nội dung khác thì tạo variant mới cùng
-ngôn ngữ thiết kế (ví dụ `card` variant `quote`, `stat`, `compare`, `map`; full-screen `timeline`, `checklist`, `versus`).
+Các variant/loại cảnh này sinh ra từ nội dung một video cụ thể. Video mới có nội dung khác thì tạo variant mới cùng ngôn ngữ thiết kế (ví dụ `card` variant `quote`, `stat`, `compare`, `map`; full-screen `timeline`, `checklist`, `versus`).
 Đổi tên prop cho hợp nội dung — `jobs` chỉ là tên lịch sử, nghĩa là "các mục".
 
 ## Mở đầu 3 giây
-Mở đầu: `../../shared-rules.md` mục 2 và khối 06. Khi David yêu cầu thẻ tiêu đề `hook`: `start: 0`, `end` ≈ 3 s (kết thúc ở
-chỗ ngắt câu gần nhất); `lines` = cụm nguyên văn then chốt nhất (2 dòng in hoa, tối đa 4 từ/dòng, dòng nhấn là ý "đắt" nhất), `eyebrow` trích lời
-hoặc bỏ trống; không câu kéo ("SỐC", "bí mật…"). Cảnh khác bắt đầu sau `end` của hook. Chế độ ghép nhiều clip: đoạn ghép mở đầu
-đóng vai trò này (mục 2d của chế độ ghép nhiều clip).
+Mở đầu: `../../shared-rules.md` mục 2 và khối 06. Khi David yêu cầu thẻ tiêu đề `hook`: `start: 0`, `end` ≈ 3 s (kết thúc ở chỗ ngắt câu gần nhất); `lines` = cụm nguyên văn then chốt nhất (2 dòng in hoa, tối đa 4 từ/dòng, dòng nhấn là ý "đắt" nhất), `eyebrow` trích lời hoặc bỏ trống; không câu kéo ("SỐC", "bí mật…"). Cảnh khác bắt đầu sau `end` của hook. Chế độ ghép nhiều clip: đoạn ghép mở đầu đóng vai trò này (mục 2d của chế độ ghép nhiều clip).
 
 ## Chọn loại cảnh từ lời nói
 
@@ -49,23 +45,16 @@ Claude đọc transcript, đánh dấu các "khoảnh khắc" theo thứ tự ư
 Dùng `lower` nếu người nói giới thiệu tên.
 
 ## Quy tắc
-- Không con số bắt buộc về mật độ, độ dài cảnh, tỷ lệ mặt (bố cục tự cân, khối 07). Chỉ giữ khoảnh khắc then chốt (con số, tên riêng, so
-  sánh, danh sách, câu chốt); bỏ cảnh chỉ nhắc lại điều phụ đề đã nói mà không có hình gì thêm.
-- **Không chồng 2 lớp phủ cùng lúc** (thẻ + chữ to). Cảnh toàn màn hình che hết nên không cần lớp khác. Không hai cảnh cùng kiểu liền
-  nhau (khối 07 mục 3).
-- Thẻ toàn cảnh: cửa sổ cảnh khớp đúng câu được trích (`start` ≈ `quoteAt`, `end` ≈ hết câu) vì phụ đề nhường trong cảnh — không
-  để cảnh kéo sang câu khác. Không để cảnh tồn tại khi người nói đã sang ý khác.
-- `start` của cảnh = lúc bắt đầu câu liên quan (lấy từ srt), lệch sớm 0,1–0,3 s cũng được; các phần tử bên trong
-  hiện đúng lúc từ khoá được nói (`at`, `footerAt`... theo giây tuyệt đối).
-- **Chữ hiệu ứng = trích, không diễn đạt lại.** Được BỎ BỚT chữ cho ngắn (tối đa 4–5 từ/dòng), KHÔNG được đổi chữ của người nói bằng chữ
-  của mình. Mọi từ trên màn hình phải có trong câu nói cùng mốc (sửa chính tả lỗi Whisper thì được).
+- Không con số bắt buộc về mật độ, độ dài cảnh, tỷ lệ mặt (bố cục tự cân, khối 07). Chỉ giữ khoảnh khắc then chốt (con số, tên riêng, so sánh, danh sách, câu chốt); bỏ cảnh chỉ nhắc lại điều phụ đề đã nói mà không có hình gì thêm.
+- **Không chồng 2 lớp phủ cùng lúc** (thẻ + chữ to). Cảnh toàn màn hình che hết nên không cần lớp khác. Không hai cảnh cùng kiểu liền nhau (khối 07 mục 3).
+- Thẻ toàn cảnh: cửa sổ cảnh khớp đúng câu được trích (`start` ≈ `quoteAt`, `end` ≈ hết câu) vì phụ đề nhường trong cảnh — không để cảnh kéo sang câu khác. Không để cảnh tồn tại khi người nói đã sang ý khác.
+- `start` của cảnh = lúc bắt đầu câu liên quan (lấy từ srt), lệch sớm 0,1–0,3 s cũng được; các phần tử bên trong hiện đúng lúc từ khoá được nói (`at`, `footerAt`... theo giây tuyệt đối).
+- **Chữ hiệu ứng = trích, không diễn đạt lại.** Được BỎ BỚT chữ cho ngắn (tối đa 4–5 từ/dòng), KHÔNG được đổi chữ của người nói bằng chữ của mình. Mọi từ trên màn hình phải có trong câu nói cùng mốc (sửa chính tả lỗi Whisper thì được).
   Giữ nguyên: tên riêng, con số/mốc giờ, vế đối lập ("nhiều… nhưng…"), từ phủ định, từ chỉ mức độ ("một trong rất nhiều").
   Ví dụ David đã chỉ ra: nói "có thể dùng AI để tìm được hết" thành "DÙNG AI / TÌM ĐƯỢC HẾT", không phải "HỎI AI LÀ RA";
   nói "dương khí nhiều nhưng rất dễ nhiễm lạnh" thì giữ cả hai vế, không cắt còn "Rất dễ nhiễm lạnh".
   Toàn bộ lời nói đã có ở phụ đề — chữ hiệu ứng chỉ nhấn ý, nên càng phải đúng chữ người nói.
-- Mỗi chữ/nhãn phải là **điều người nói đang nói ở đúng mốc đó**. Khi họ nêu một tên (phương pháp, sản phẩm, địa danh,
-  người), nhãn lúc đó chính là cái tên — không đổi thành mô tả chung. Đọc lại từng nhãn đối chiếu câu nói cùng mốc
-  trước khi render.
+- Mỗi chữ/nhãn phải là **điều người nói đang nói ở đúng mốc đó**. Khi họ nêu một tên (phương pháp, sản phẩm, địa danh, người), nhãn lúc đó chính là cái tên — không đổi thành mô tả chung. Đọc lại từng nhãn đối chiếu câu nói cùng mốc trước khi render.
 
 ## Vùng an toàn
 
@@ -83,27 +72,17 @@ Ngang 16:9: lề 5% mỗi bên, chừa 15% dưới cho thanh điều khiển/ph�
 Kiểm tra bằng `safe-zone.py` và `combine-stills.sh` — không tin vào ước lượng bằng mắt.
 
 ## Thẻ = màn hình toàn cảnh
-Mọi `card` (trừ podcast) render bằng `full-screen-card.jsx`: nền toàn cảnh, khung thẻ (hình động của variant: số chạy, danh sách tick, đồng
-hồ, biểu đồ, biểu tượng vẽ…) ở giữa. `quote` (nếu dùng) = **NGUYÊN VĂN câu người nói** ở đoạn đó (lấy từ captions.js, đúng từng chữ —
-chỉ sửa chính tả Whisper; không tóm tắt, không diễn đạt lại); câu trích dài thì khung dựng tự bỏ, chỉ giữ hình + nhãn. `**cụm**` = tô
-màu nhấn (từ khoá, con số). `quoteAt` = mốc bắt đầu câu. Chữ trong khung thẻ (eyebrow/title/footer) giữ ngắn. Độ dài theo ý chính,
-không kéo cả đoạn dài.
-Ví dụ: `{type: 'card', start: 33.1, end: 40.0, props: {variant: 'versus', eyebrow: 'ĐI VÀO BUỔI ĐÊM', rows: [...],
-quote: 'Ngày trước là đi **xe xăng** thì … chuyển sang đi **VF6, VF7** của công ty thì **đỡ hơn rất nhiều**', quoteAt: 33.4}}`
+Mọi `card` (trừ podcast) render bằng `full-screen-card.jsx`: nền toàn cảnh, khung thẻ (hình động của variant: số chạy, danh sách tick, đồng hồ, biểu đồ, biểu tượng vẽ…) ở giữa. `quote` (nếu dùng) = **NGUYÊN VĂN câu người nói** ở đoạn đó (lấy từ captions.js, đúng từng chữ — chỉ sửa chính tả Whisper; không tóm tắt, không diễn đạt lại); câu trích dài thì khung dựng tự bỏ, chỉ giữ hình + nhãn. `**cụm**` = tô màu nhấn (từ khoá, con số). `quoteAt` = mốc bắt đầu câu. Chữ trong khung thẻ (eyebrow/title/footer) giữ ngắn. Độ dài theo ý chính, không kéo cả đoạn dài.
+Ví dụ: `{type: 'card', start: 33.1, end: 40.0, props: {variant: 'versus', eyebrow: 'ĐI VÀO BUỔI ĐÊM', rows: [...], quote: 'Ngày trước là đi **xe xăng** thì … chuyển sang đi **VF6, VF7** của công ty thì **đỡ hơn rất nhiều**', quoteAt: 33.4}}`
 
 ## Ô chữ tóm ý được ưa thích
-Thẻ/chữ to tóm ý chính (trích lời) là kiểu David thích. Claude đã thử bỏ hết chữ, chỉ còn hình động (biểu tượng + mũi tên + ✓/✗) — David
-thấy kém đẹp hơn. Biểu tượng vẽ thay ẢNH bên trong thẻ/montage, không bỏ hết chữ nhấn.
+Thẻ/chữ to tóm ý chính (trích lời) là kiểu David thích. Claude đã thử bỏ hết chữ, chỉ còn hình động (biểu tượng + mũi tên + ✓/✗) — David thấy kém đẹp hơn. Biểu tượng vẽ thay ẢNH bên trong thẻ/montage, không bỏ hết chữ nhấn.
 
 ## Minh hoạ: ảnh thật hoặc biểu tượng vẽ (luật ở `../../shared-rules.md` mục 4)
 
-- **Ý trừu tượng, hoặc không có ảnh Việt Nam hợp giấy phép: biểu tượng nét vẽ dần** (`icons.jsx`, `<Pictogram>`): `montage` items `{icon: 'mic', label, at}`, `card job` `{icon: 'sneaker'}`.
-  Hình có sẵn: sneaker, tray, bricks, welding, hammer, mower, golf, megaphone, guideflag, mic, tv, briefcase, laptop, chart,
-  person, people, meditate, heart, bulb, target, chat, book, write (viết ra giấy), check, star, house, building, clock, calendar, money, coins, phone,
-  car, globe, pin, mountain, road, stairs, chip, gear, leaf, sun, moon. Đặt tên theo VẬT; chọn hình gần nghĩa nhất, thiếu thì
-  vẽ thêm (64×64, 2–5 nét, nét tròn) rồi chụp thử.
-- **Ảnh thật** (ưu tiên) khi lời nhắc một nơi, người, vật, việc cụ thể: địa danh/công trình, nhân vật có thật, sự kiện/tư liệu,
-  minh chứng, sản phẩm — chỉ ảnh chụp tại Việt Nam, có giấy phép (khối 07 mục 6).
+- **Ý trừu tượng, hoặc không có ảnh Việt Nam hợp giấy phép: biểu tượng nét vẽ dần** (`icons.jsx`, `<Pictogram>`): `montage` items `{icon: 'microphone', label, at}`, `card job` `{icon: 'sneaker'}`.
+  Hình có sẵn: sneaker, tray, bricks, welding, hammer, mower, golf, megaphone, guideFlag, microphone, television, briefcase, laptop, chart, person, people, meditate, heart, bulb, target, chat, book, write (viết ra giấy), check, star, house, building, clock, calendar, money, coins, phone, car, globe, pin, mountain, road, stairs, chip, gear, leaf, sun, moon. Đặt tên theo VẬT; chọn hình gần nghĩa nhất, thiếu thì vẽ thêm (64×64, 2–5 nét, nét tròn) rồi chụp thử.
+- **Ảnh thật** (ưu tiên) khi lời nhắc một nơi, người, vật, việc cụ thể: địa danh/công trình, nhân vật có thật, sự kiện/tư liệu, minh chứng, sản phẩm — chỉ ảnh chụp tại Việt Nam, có giấy phép (khối 07 mục 6).
 - Số liệu thì hiệu ứng (số chạy, biểu đồ, tỉ lệ), chỉ con số người nói đưa ra.
   Ảnh đặt trong khung bo góc; luôn có zoom chậm nhẹ (Ken Burns — được, luật không zoom chỉ áp cho hình quay, `../../shared-rules.md` mục 2).
 - Ý trừu tượng thì sơ đồ/chữ, không ảnh stock sáo rỗng.

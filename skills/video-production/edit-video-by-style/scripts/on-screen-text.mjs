@@ -151,7 +151,7 @@ const plan = {sceneEdits: [], captionEdits: []};
 for (const edit of edits) {
   if (edit.region === 'captions') {
     const start = captionsSource.indexOf('export default');
-    const texts = [...captionsSource.slice(start).matchAll(/\btext:\s*('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)/g)];
+    const texts = [...captionsSource.slice(start).matchAll(/\b(?:text):\s*('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|\x60(?:[^\x60\\]|\\.)*\x60)/g)];
     const match = texts[edit.index];
     if (!match || decodeLiteral(match[1]) !== edit.value) { failed.push(edit); continue; }
     plan.captionEdits.push({i: start + match.index + match[0].length - match[1].length, characterCount: match[1].length, text: encodeLiteral(edit.next, match[1][0])});

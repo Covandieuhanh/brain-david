@@ -2,10 +2,7 @@
 name: video-no-hyperframes
 description: "Không cài HyperFrames / Motion Studio, giữ Remotion; chỉ học ý rồi tự viết lại vào bộ skill video (2026-11-06)"
 metadata:
-  node_type: memory
-  type: project
-  originSessionId: 88e1bae0-b4c3-4bf2-a96a-d1b1c18c7a55
-  modified: 2026-11-06T06:23:59.402Z
+  node_type: memory type: project originSessionId: 88e1bae0-b4c3-4bf2-a96a-d1b1c18c7a55 modified: 2026-11-06T06:23:59.402Z
 ---
 
 > Đã gộp vào `video-app-kit` ở tự học tuần 15/11/2026. Bản dưới là lịch sử.

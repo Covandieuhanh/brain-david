@@ -4,13 +4,9 @@ description: "Đọc video mẫu thành token phong cách (ngôn ngữ trình b�
 
 # Đọc video mẫu thành token phong cách
 
-Mục tiêu không phải sao chép từng khung hình của mẫu, mà rút ra **ngôn ngữ bố cục và chuyển động** của nó để áp lên nội dung
-của David. Một người xem hai video phải thấy "cùng một nguồn duy nhất sản xuất", dù nội dung khác hẳn.
+Mục tiêu không phải sao chép từng khung hình của mẫu, mà rút ra **ngôn ngữ bố cục và chuyển động** của nó để áp lên nội dung của David. Một người xem hai video phải thấy "cùng một nguồn duy nhất sản xuất", dù nội dung khác hẳn.
 
-**Bộ nhận diện chung không đổi** (`../../asset-library/shared-identity.md` mục 0): mọi hiệu ứng và thành phần cố định vẽ theo một bộ lấy
-từ hình mẫu Sang Huỳnh (màu, font Barlow Condensed và Be Vietnam Pro, nét, bo góc, bóng, nền). Từ mẫu, Claude chỉ lấy bố cục, vị trí so với
-người, thứ tự hiện, chuyển động, nhịp, loại cảnh, mật độ; màu và font của mẫu ghi làm tư liệu. Hiệu ứng mới viết lại một lần trong kho,
-chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng.
+**Bộ nhận diện chung không đổi** (`../../asset-library/shared-identity.md` mục 0): mọi hiệu ứng và thành phần cố định vẽ theo một bộ lấy từ hình mẫu Sang Huỳnh (màu, font Barlow Condensed và Be Vietnam Pro, nét, bo góc, bóng, nền). Từ mẫu, Claude chỉ lấy bố cục, vị trí so với người, thứ tự hiện, chuyển động, nhịp, loại cảnh, mật độ; màu và font của mẫu ghi làm tư liệu. Hiệu ứng mới viết lại một lần trong kho, chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng.
 
 ## Nhìn gì trong video mẫu
 
@@ -45,13 +41,9 @@ Mật độ: ~1 hiệu ứng / 10–12 s, toàn màn hình ≈ 25% thời lượ
 
 ## Font
 
-Font cố định của mọi hiệu ứng là Barlow Condensed (`HEAD`, chữ to in hoa) và Be Vietnam Pro (`BODY`, chữ thường); không cài font phụ, không
-đổi font theo mẫu. Font của mẫu chỉ ghi vào phiếu học làm tư liệu. Khi chụp kiểm tra, luôn thử chữ có dấu chồng (Ở, Ữ, Ặ, Ễ) và dấu dưới (ạ, ợ, ụ).
+Font cố định của mọi hiệu ứng là Barlow Condensed (`HEAD`, chữ to in hoa) và Be Vietnam Pro (`BODY`, chữ thường); không cài font phụ, không đổi font theo mẫu. Font của mẫu chỉ ghi vào phiếu học làm tư liệu. Khi chụp kiểm tra, luôn thử chữ có dấu chồng (Ở, Ữ, Ặ, Ễ) và dấu dưới (ạ, ợ, ụ).
 
 ## Khi mẫu khác hẳn template
 
-Template chỉ là điểm xuất phát. Nếu mẫu dùng thứ template không có (ví dụ phụ đề chạy theo từng chữ, khung ảnh polaroid,
-nhãn dán emoji, hiệu ứng zoom vào mặt, chia đôi màn hình), Claude viết component mới trong `components/` (hoặc cảnh tự vẽ `drawing`, khối 07) theo bộ nhận diện chung, đăng ký trong
-`source.jsx` (TYPES), chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng.
-Hiệu ứng tác động lên chính video gốc (zoom mặt, cắt nhịp, đổi màu) không làm bằng clip phủ được — làm trong
-`export-final.py` bằng filter ffmpeg (ví dụ `zoompan`/`crop` theo đoạn).
+Template chỉ là điểm xuất phát. Nếu mẫu dùng thứ template không có (ví dụ phụ đề chạy theo từng chữ, khung ảnh polaroid, nhãn dán emoji, hiệu ứng zoom vào mặt, chia đôi màn hình), Claude viết component mới trong `components/` (hoặc cảnh tự vẽ `drawing`, khối 07) theo bộ nhận diện chung, đăng ký trong `source.jsx` (TYPES), chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng.
+Hiệu ứng tác động lên chính video gốc (zoom mặt, cắt nhịp, đổi màu) không làm bằng clip phủ được — làm trong `export-final.py` bằng filter ffmpeg (ví dụ `zoompan`/`crop` theo đoạn).

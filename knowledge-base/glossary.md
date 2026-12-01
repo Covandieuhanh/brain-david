@@ -6,9 +6,7 @@ description: "Nguồn tra thuật ngữ của bộ não: nghĩa và phạm vi ti
 
 Tra [định nghĩa theo khái niệm](#định-nghĩa-theo-khái-niệm) khi trao đổi hoặc phân tích tài liệu. Tra bảng sau khi đặt tên file, thư mục và công cụ.
 
-Nguồn duy nhất của tên dùng trong bộ não, trên máy và Drive (quy ước: ghi nhớ `knowledge-base-naming-convention`). Đặt tên mới: tìm thuật ngữ
-tiếng Anh chuẩn thì dùng đúng cột "Tên dùng"; chưa có thì thêm một dòng trước khi đặt. Mỗi khái niệm có một tên ưu tiên trong phạm vi đã xác định. Thuật ngữ lãnh đạo
-(CCL) dịch theo `references/ccl/` Phần 10.1.
+Nguồn duy nhất của tên dùng trong bộ não, trên máy và Drive (quy ước: ghi nhớ `knowledge-base-naming-convention`). Đặt tên mới: tìm thuật ngữ tiếng Anh chuẩn thì dùng đúng cột "Tên dùng"; chưa có thì thêm một dòng trước khi đặt. Mỗi khái niệm có một tên ưu tiên trong phạm vi đã xác định. Thuật ngữ lãnh đạo (CCL) dịch theo `references/ccl/` Phần 10.1.
 
 | Tiếng Anh | Tiếng Việt | Tên dùng |
 |---|---|---|
@@ -171,9 +169,7 @@ Viết code: tên file ghép từ biến (ví dụ `drive_$t.swift`, `{id}.mov`)
 
 ## Thuật ngữ trong văn bản (David 25/11/2026)
 
-Mọi từ trong luật, quy trình, hồ sơ đi từ **thuật ngữ kinh doanh chuẩn quốc tế** rồi dịch sang tiếng Việt; không dùng từ khẩu ngữ chỉ người Việt
-mới hiểu, vì tiếng Việt đổi nghĩa theo bối cảnh. Gặp thuật ngữ mới: đối chiếu định nghĩa và xử lý theo mục [Áp dụng khi trao đổi và học từ nguồn mới](#áp-dụng-khi-trao-đổi-và-học-từ-nguồn-mới). Máy kiểm `automation/check-wording.py`
-báo từ cũ còn sót ở tầng 0–2 (cảnh báo, không chặn); mỗi lần sửa file thì thay luôn từ cũ trong file đó.
+Mọi từ trong luật, quy trình, hồ sơ đi từ **thuật ngữ kinh doanh chuẩn quốc tế** rồi dịch sang tiếng Việt; không dùng từ khẩu ngữ chỉ người Việt mới hiểu, vì tiếng Việt đổi nghĩa theo bối cảnh. Gặp thuật ngữ mới: đối chiếu định nghĩa và xử lý theo mục [Áp dụng khi trao đổi và học từ nguồn mới](#áp-dụng-khi-trao-đổi-và-học-từ-nguồn-mới). Máy kiểm `automation/check-wording.py` báo từ cũ còn sót ở tầng 0–2 (cảnh báo, không chặn); mỗi lần sửa file thì thay luôn từ cũ trong file đó.
 
 | Tiếng Anh | Tiếng Việt chuẩn (dùng) | Từ cũ không dùng nữa |
 |---|---|---|
@@ -225,8 +221,7 @@ báo từ cũ còn sót ở tầng 0–2 (cảnh báo, không chặn); mỗi l�
 
 ## Từ điển thuật ngữ văn bản (chuẩn kinh doanh, dùng khi viết mọi file)
 
-Luật: mỗi khái niệm một thuật ngữ, lấy từ tiếng Anh chuẩn rồi dịch; câu đủ chủ ngữ, không viết tắt, không ẩn dụ đời thường, không mũi tên
-trong câu văn. Đối chiếu mục định nghĩa khi một từ có nhiều nghĩa. Thuật ngữ kỹ thuật không có tiếng Việt thông dụng giữ nguyên tiếng Anh:
+Luật: mỗi khái niệm một thuật ngữ, lấy từ tiếng Anh chuẩn rồi dịch; câu đủ chủ ngữ, không viết tắt, không ẩn dụ đời thường, không mũi tên trong câu văn. Đối chiếu mục định nghĩa khi một từ có nhiều nghĩa. Thuật ngữ kỹ thuật không có tiếng Việt thông dụng giữ nguyên tiếng Anh:
 video, clip, render, script, skill, hook, repo, commit, push, pull, token, podcast, teaser, hashtag, caption, prompt, AI, GitHub, Drive, WSL.
 
 | Nhóm | Tiếng Anh | Tiếng Việt chuẩn (dùng) |

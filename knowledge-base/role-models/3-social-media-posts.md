@@ -4,8 +4,7 @@ description: "Hình mẫu mục lớn 3 — bài đăng mạng xã hội: bài k
 
 # 3. Bài đăng mạng xã hội
 
-Luật hiện hành của bài đăng: `../../projects/personal-facebook-image.md`, `../../projects/posting-schedule.md`, giọng văn
-`../../skills/video-production/brand-profiles/david-brand-voice.md`. Luật bản đồ: [README](README.md).
+Luật hiện hành của bài đăng: `../../projects/personal-facebook-image.md`, `../../projects/posting-schedule.md`, giọng văn `../../skills/video-production/brand-profiles/david-brand-voice.md`. Luật bản đồ: [README](README.md).
 
 ## 3.1 Bài kể chuyện đồng cảm trên Facebook cá nhân ⬜
 Chưa nghiên cứu. Câu hỏi nghiên cứu khi có việc: trainer, coach Việt Nam nào có bài Facebook cá nhân tương tác cao; mở bài, độ dài, ảnh, lời kêu gọi hành động (CTA) như thế nào.

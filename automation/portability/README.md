@@ -21,7 +21,7 @@ Repo brain-david trên GitHub. Không cần gì khác của Mac chính.
 | Thiết bị hoặc AI | Cách dùng | Ép đi theo phiếu việc | Đã thử |
 |---|---|---|---|
 | Mac | `bash automation/install-brain.sh` | hook của Claude Code | bài thử máy sạch trên macOS: đạt |
-| Windows | chạy trong WSL2 (Ubuntu bên trong Windows), cùng lệnh như Linux; [setup-guide.md](../../setup-guide.md) mục 3 | như Linux | bài thử máy sạch trên Ubuntu: đạt; dựng video thật 20/11/2026: đạt |
+| Windows | chạy trong WSL2 (Ubuntu bên trong Windows), cùng lệnh như Linux; [setup-guide.md](../../setup-guide.md) mục 3 "Máy Windows" | như Linux | bài thử máy sạch trên Ubuntu: đạt; dựng video thật 20/11/2026: đạt |
 | Linux | `bash automation/install-brain.sh` (tự bật chế độ chỉ dựng video) | như Mac | bài thử máy sạch trên Ubuntu: đạt |
 | Claude Code | `install-brain.sh` cài hook, lối tắt skill, bộ nhớ | hook đầu phiên và đầu lượt | `test-ai.sh claude` |
 | Codex | `bash automation/install-brain.sh --codex` | hook của Codex | `test-ai.sh codex` |

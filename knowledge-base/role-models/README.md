@@ -12,20 +12,14 @@ description: "Bản đồ hình mẫu của David: cây mục lớn → mục nh
 
 ## 1. Luật (nguồn duy nhất của luật hình mẫu)
 1. **Tra trước mọi việc** (quy trình gốc bước 2): Claude mở file mục lớn của việc, tìm mục nhỏ. Có đủ hình mẫu thì Claude làm theo cột "điều học được".
-2. **Chưa có hoặc chưa đủ thì nghiên cứu** theo [research-process.md](research-process.md) (cây quy trình nghiên cứu hình mẫu (mã A8)): **ít nhất 5
-   hình mẫu, việc lớn ít nhất 10**, càng nhiều càng tốt; ưu tiên mẫu có số liệu thành công kiểm chứng được. Đây là phần chuẩn bị, làm trước
-   khi làm; kết luận đưa vào kế hoạch hoặc kết quả.
-3. **Sao chép rồi cải tiến, rồi thành của David:** Claude lấy yếu tố tạo nên thành công (nguyên lý, cấu trúc, nhịp, độ dài, cách trình bày), không
-   sao chép nội dung hay nhận diện của người khác; giữ chữ ký nhận diện và lằn ranh của David. Học từ hình mẫu đã thành công, rồi cải tiến theo hướng tinh gọn và rõ ràng của David. Cắt dần phần không tạo ra kết quả, giữ phần đo được là làm kết quả tốt hơn. Cách học nguyên lý: ghi nhớ `rule-learning-is-additive`.
-4. **Ghi lại mỗi lần nghiên cứu:** bảng của mục nhỏ (mỗi hình mẫu một dòng) + một mục trong [work-log.md](work-log.md). Chi tiết dài (phiếu
-   học, bảng đo) để ở file nghiên cứu sẵn có của skill, bản đồ chỉ đặt liên kết, không sao chép lại.
+2. **Chưa có hoặc chưa đủ thì nghiên cứu** theo [research-process.md](research-process.md) (cây quy trình nghiên cứu hình mẫu (mã A8)): **ít nhất 5 hình mẫu, việc lớn ít nhất 10**, càng nhiều càng tốt; ưu tiên mẫu có số liệu thành công kiểm chứng được. Đây là phần chuẩn bị, làm trước khi làm; kết luận đưa vào kế hoạch hoặc kết quả.
+3. **Sao chép rồi cải tiến, rồi thành của David:** Claude lấy yếu tố tạo nên thành công (nguyên lý, cấu trúc, nhịp, độ dài, cách trình bày), không sao chép nội dung hay nhận diện của người khác; giữ chữ ký nhận diện và lằn ranh của David. Học từ hình mẫu đã thành công, rồi cải tiến theo hướng tinh gọn và rõ ràng của David. Cắt dần phần không tạo ra kết quả, giữ phần đo được là làm kết quả tốt hơn. Cách học nguyên lý: ghi nhớ `rule-learning-is-additive`.
+4. **Ghi lại mỗi lần nghiên cứu:** bảng của mục nhỏ (mỗi hình mẫu một dòng) + một mục trong [work-log.md](work-log.md). Chi tiết dài (phiếu học, bảng đo) để ở file nghiên cứu sẵn có của skill, bản đồ chỉ đặt liên kết, không sao chép lại.
 5. **Đối chiếu và góp ý khi giao:** mỗi lần giao kết quả có 2–3 dòng "so với hình mẫu": giống hình mẫu ở đâu, khác ở đâu, nên chỉnh gì.
-6. **Hiểu David sâu dần:** mỗi khi biết thêm một mảng việc, một định hướng, một việc David đang tương tác thì Claude thêm mục nhỏ vào cây ở mục 2
-   (chưa có mẫu thì ghi "chưa nghiên cứu"). Hình mẫu cho công ty Veltrix ghi ở bộ não công ty, không ghi ở đây.
+6. **Hiểu David sâu dần:** mỗi khi biết thêm một mảng việc, một định hướng, một việc David đang tương tác thì Claude thêm mục nhỏ vào cây ở mục 2 "Cây mục lớn → mục nhỏ" (chưa có mẫu thì ghi "chưa nghiên cứu"). Hình mẫu cho công ty Veltrix ghi ở bộ não công ty, không ghi ở đây.
 
 ## 2. Cây mục lớn → mục nhỏ
-Bóc tách từ `knowledge-base/david.md`, `career-strategy.md` (ba hướng nghề, hình ảnh "một trainer, hai lĩnh vực"),
-`content-strategy.md`. Trạng thái: ✅ có hình mẫu đo được · 🟡 có ít mẫu hoặc chưa có số liệu · ⬜ chưa nghiên cứu.
+Bóc tách từ `knowledge-base/david.md`, `career-strategy.md` (ba hướng nghề, hình ảnh "một trainer, hai lĩnh vực"), `content-strategy.md`. Trạng thái: ✅ có hình mẫu đo được · 🟡 có ít mẫu hoặc chưa có số liệu · ⬜ chưa nghiên cứu.
 
 | Mục lớn | Mục nhỏ (trạng thái) | File |
 |---|---|---|
@@ -35,7 +29,7 @@ Bóc tách từ `knowledge-base/david.md`, `career-strategy.md` (ba hướng ngh
 | 4. Trainer con người | khung phương pháp ba tầng làm chủ ✅ · chương trình cho người lần đầu dẫn người 🟡 · quy trình một trường hợp, coach chuẩn ICF ⬜ · bảng giá gói ⬜ · lớp nhóm, đứng lớp, sân khấu ⬜ · lời chứng, trường hợp mẫu ⬜ | [4-people-trainer.md](4-people-trainer.md) |
 | 5. Giải pháp công nghệ AI | nội dung dạy dùng AI ✅ · gói đào tạo kỹ năng AI ⬜ · giải pháp số hoá cho doanh nghiệp nhỏ ⬜ | [5-ai-technology-solutions.md](5-ai-technology-solutions.md) |
 | 6. Tài chính | kênh kiến thức giao dịch hàng hoá 🟡 · hợp tác môi giới hợp pháp ⬜ | [6-finance.md](6-finance.md) |
-| 7. Kinh doanh theo 9 kỹ năng (`business-model.md` mục 3) | kết nối ⬜ · đàm phán ⬜ · marketing (ngôn ngữ, dịch vụ) 🟡 · bán hàng ⬜ · R&D ⬜ · điều hành (quy trình, văn hoá, đối tác) ⬜ · tài chính ⬜ · kinh doanh (hệ thống, chính sách, chiến lược) ⬜ · chăm sóc khách hàng ⬜ | [7-business-9-skills.md](7-business-9-skills.md) |
+| 7. Kinh doanh theo 9 kỹ năng (`business-model.md` mục 3 "Chín kỹ năng và ngành nghề") | kết nối ⬜ · đàm phán ⬜ · marketing (ngôn ngữ, dịch vụ) 🟡 · bán hàng ⬜ · R&D ⬜ · điều hành (quy trình, văn hoá, đối tác) ⬜ · tài chính ⬜ · kinh doanh (hệ thống, chính sách, chiến lược) ⬜ · chăm sóc khách hàng ⬜ | [7-business-9-skills.md](7-business-9-skills.md) |
 | 8. Bộ não và tự động hoá | trợ lý AI tự học 🟡 · tổ chức tri thức cá nhân 🟡 · thư ký, trợ lý điều hành ✅ · tư duy gốc: cách nghĩ, học, giải quyết vấn đề ✅ | [8-brain-and-automation.md](8-brain-and-automation.md) |
 
 ## 3. Một dòng hình mẫu ghi gì
@@ -47,6 +41,5 @@ Bóc tách từ `knowledge-base/david.md`, `career-strategy.md` (ba hướng ngh
 | Đã dùng | file / skill / sản phẩm của David đã áp dụng, để đối chiếu khi đánh giá |
 
 ## 4. Liên kết
-Quy trình nghiên cứu: [research-process.md](research-process.md) · nhật ký: [work-log.md](work-log.md) · học từ hình mẫu có số liệu
-cho skill: `skills/continuous-learning/SKILL.md` Việc 2 · học từ một video mẫu David gửi: skill `analyze-reference-video` · tài liệu chuẩn lâu dài:
+Quy trình nghiên cứu: [research-process.md](research-process.md) · nhật ký: [work-log.md](work-log.md) · học từ hình mẫu có số liệu cho skill: `skills/continuous-learning/SKILL.md` Việc 2 · học từ một video mẫu David gửi: skill `analyze-reference-video` · tài liệu chuẩn lâu dài:
 `references/`.

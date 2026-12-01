@@ -19,19 +19,8 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 HOME = os.path.expanduser("~")
 VIETNAM_TIMEZONE = timezone(timedelta(hours=7))
 AI_NAME = {"claude-code": "Claude", "codex": "Codex"}
-# Khoá dữ liệu đọc từ kho nhật ký (automation/work-log/record.py) và sổ phiếu việc đạt (automation/work-ticket/work-ticket.py).
-# Mỗi khoá có tên tiếng Anh mới và tên cũ: đọc tên mới trước, tên cũ cho bản ghi viết trước khi đổi tên.
-KEY_NAMES = {
-    "session": ("session", "phien"),  # keep-old-name: khoá cũ của bản ghi đã có
-    "recorded_at": ("recorded_at", "luc_ghi"),  # keep-old-name
-    "source": ("source", "nguon"),  # keep-old-name
-    "data": ("data", "du_lieu"),  # keep-old-name
-    "application_event": ("application_event", "su_kien_ung_dung"),  # keep-old-name
-    "timestamp": ("timestamp", "luc"),  # keep-old-name
-    "test_leaf": ("test_leaf", "la_thu"),  # keep-old-name
-    "project": ("project", "P"),  # keep-old-name
-    "leaf": ("leaf", "la"),  # keep-old-name
-}
+# Khoá dữ liệu đọc từ kho nhật ký (automation/work-log/record.py) và sổ phiếu việc đạt (automation/work-ticket/work-ticket.py)
+# đều là khoá tiếng Anh; dữ liệu cũ đã được chuyển bằng các tập lệnh trong automation/rename.
 NOISE = ("<local-command", "<command-", "<system-reminder", "<task-notification", "Caveat:", "[Request interrupted",
          "This session is being continued", "<side-sessions-event", "<ci-monitor-event")
 
@@ -40,14 +29,6 @@ def clean(text, limit):
     text = re.sub(r"<[^>]+>", " ", text or "")
     text = re.sub(r"\s+", " ", text).strip()
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
-
-
-def field(record, name, default=None):
-    """Đọc một khoá theo tên mới, không có thì đọc tên cũ."""
-    for key in KEY_NAMES[name]:
-        if key in record:
-            return record[key]
-    return default
 
 
 def schedule_prefixes():
@@ -70,18 +51,18 @@ def read_sessions(store, since):
                 record = json.loads(line)
             except ValueError:
                 continue
-            session_id = field(record, "session")
+            session_id = record.get("session")
             if not session_id:
                 continue
             try:
-                timestamp = datetime.fromisoformat(field(record, "recorded_at")).timestamp()
+                timestamp = datetime.fromisoformat(record.get("recorded_at")).timestamp()
             except (TypeError, ValueError):
                 continue
-            session = sessions.setdefault(session_id, {"ai": AI_NAME.get(field(record, "source"), field(record, "source") or "?"), "start": timestamp, "end": timestamp,
+            session = sessions.setdefault(session_id, {"ai": AI_NAME.get(record.get("source"), record.get("source") or "?"), "start": timestamp, "end": timestamp,
                                           "cwd": "", "title": "", "prompt": "", "recap": "", "prompts": 0})
             session["start"], session["end"] = min(session["start"], timestamp), max(session["end"], timestamp)
-            data = field(record, "data") or {}
-            event = field(data, "application_event") or {}
+            data = record.get("data") or {}
+            event = data.get("application_event") or {}
             if event.get("cwd") and not session["cwd"]:
                 session["cwd"] = event["cwd"]
             record_type = data.get("type")
@@ -115,8 +96,8 @@ def passed_tickets(since):
                 record = json.loads(line)
             except ValueError:
                 continue
-            if field(record, "timestamp", 0) >= since and not field(record, "test_leaf"):
-                seen[field(record, "project")] = field(record, "leaf")
+            if record.get("timestamp", 0) >= since and not record.get("test_leaf"):
+                seen[record.get("project")] = record.get("leaf")
     return seen
 
 
@@ -186,7 +167,7 @@ def main():
     if not os.path.isdir(options.store):
         lines.append("Chưa có kho nhật ký ở %s (xem automation/work-log/README.md)." % options.store)
     lines.append("Việc làm cùng David: %d (%s); phiên lịch tự chạy: %d; lượt thư ký trả lời: %d phiên; phiên hỏi nhanh: %d."
-                 % (len(work), ", ".join("%s %d" % kv for kv in sorted(by_ai.items())) or "không có", scheduled, bot, short))
+                 % (len(work), ", ".join("%s %d" % name_and_count for name_and_count in sorted(by_ai.items())) or "không có", scheduled, bot, short))
     passed = passed_tickets(since)
     lines.append("Phiếu việc đạt trong tuần: %d · cập nhật bộ não lên GitHub: %d lần." % (len(passed), commit_count(since)))
     lines.append("")

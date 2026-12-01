@@ -23,13 +23,13 @@ eyebrow(slide, "Cả khoá trong một hình"); title(slide, "Bạn đưa video,
 flow = [("Smartphone", "1 · Bạn đưa", "Video quay bằng điện thoại, ghi âm, ảnh. Chưa cần sửa gì."),
         ("Bot", "2 · Trợ lý AI làm", "Đọc sổ tay cách làm (SOP), tự chạy 8 bước ngay trên máy bạn."),
         ("MonitorSmartphone", "3 · Bạn nhận", "Bản ngang cho YouTube, bản dọc cho TikTok, clip ngắn, ảnh bìa.")]
-for i, (icon, heading, description) in enumerate(flow):
-    tile(slide, 0.9 + i * 4.0, 2.2, 3.55, 2.8, icon, heading, description, dark_tile=(i == 1), heading_size=20, description_size=16)
-    if i < 2: icon_picture(slide, "ArrowRight", 4.47 + i * 4.0, 3.3, 0.4, COLORS["orange"])
+for index, (icon, heading, description) in enumerate(flow):
+    tile(slide, 0.9 + index * 4.0, 2.2, 3.55, 2.8, icon, heading, description, dark_tile=(index == 1), heading_size=20, description_size=16)
+    if index < 2: icon_picture(slide, "ArrowRight", 4.47 + index * 4.0, 3.3, 0.4, COLORS["orange"])
 text_box(slide, 0.9, 5.25, 11.5, 0.4, "VIỆC CỦA BẠN CHỈ CÓ BA", 13, COLORS["rust"], True, HEADING_FONT)
-for i, (icon, heading) in enumerate([("MessageCircle", "Nói muốn gì"), ("Eye", "Xem bản AI làm"), ("PencilLine", "Nói chỗ chưa ưng")]):
-    icon_picture(slide, icon, 0.9 + i * 4.0, 5.75, 0.45, COLORS["orange"])
-    text_box(slide, 1.5 + i * 4.0, 5.8, 3.2, 0.5, heading, 19, COLORS["ink"], True, HEADING_FONT)
+for index, (icon, heading) in enumerate([("MessageCircle", "Nói muốn gì"), ("Eye", "Xem bản AI làm"), ("PencilLine", "Nói chỗ chưa ưng")]):
+    icon_picture(slide, icon, 0.9 + index * 4.0, 5.75, 0.45, COLORS["orange"])
+    text_box(slide, 1.5 + index * 4.0, 5.8, 3.2, 0.5, heading, 19, COLORS["ink"], True, HEADING_FONT)
 footer(slide, "Tổng quan · không cần biết lập trình, không cần biết dựng video")
 
 slide = deck.slide()
@@ -40,8 +40,8 @@ analogies = [("House", "Thợ đến tận nhà, tự cầm đồ nghề làm", 
        ("NotebookPen", "Khách chê mặn, đầu bếp sửa luôn công thức", "RefreshCw", "Phản hồi: AI sửa video và sửa một câu SOP")]
 text_box(slide, 0.9, 2.05, 5.4, 0.3, "TRONG ĐỜI THƯỜNG", 12, COLORS["light_grey"], True, HEADING_FONT)
 text_box(slide, 7.0, 2.05, 5.4, 0.3, "KHI DỰNG VIDEO BẰNG AI", 12, COLORS["light_grey"], True, HEADING_FONT)
-for i, (life_icon, life_text, machine_icon, machine_text) in enumerate(analogies):
-    y = 2.45 + i * 1.05
+for index, (life_icon, life_text, machine_icon, machine_text) in enumerate(analogies):
+    y = 2.45 + index * 1.05
     box(slide, 0.9, y, 5.4, 0.88, COLORS["card"], COLORS["line"]); icon_picture(slide, life_icon, 1.1, y + 0.2, 0.48, COLORS["rust"])
     text_box(slide, 1.8, y, 4.35, 0.88, life_text, 16, COLORS["ink"], anchor=MSO_ANCHOR.MIDDLE)
     icon_picture(slide, "ArrowRight", 6.45, y + 0.26, 0.36, COLORS["orange"])
@@ -57,8 +57,8 @@ items = [("Trợ lý AI chạy lệnh", "Đọc SOP, chạy các công cụ dư�
          ("Remotion", "Khi cần đồ hoạ: chữ chuyển động, hình minh hoạ, khung trình bày bằng code."),
          ("SOP", "Quy trình vận hành chuẩn: phong cách, luật, cách làm. AI đọc mỗi lần, sửa dần cho đúng ý.")]
 icons = ["Bot", "Scissors", "Mic", "Shapes", "FileText"]
-for i, (heading, description) in enumerate(items[:3]): card(slide, 0.9 + i * 3.9, 2.25, 3.65, 2.0, heading, description, highlighted=(i == 0), icon=icons[i])
-for i, (heading, description) in enumerate(items[3:]): card(slide, 0.9 + i * 3.9, 4.5, 3.65, 2.0, heading, description, highlighted=(i == 1), icon=icons[3 + i])
+for index, (heading, description) in enumerate(items[:3]): card(slide, 0.9 + index * 3.9, 2.25, 3.65, 2.0, heading, description, highlighted=(index == 0), icon=icons[index])
+for index, (heading, description) in enumerate(items[3:]): card(slide, 0.9 + index * 3.9, 4.5, 3.65, 2.0, heading, description, highlighted=(index == 1), icon=icons[3 + index])
 footer(slide, "Quy trình")
 
 slide = deck.slide()
@@ -67,8 +67,8 @@ eight_steps = [("FolderInput", "1 · Nạp", "Xếp file, đo video"), ("Ear", "
          ("ListOrdered", "3 · Kế hoạch", "Giữ đoạn nào, thứ tự nào"), ("Scissors", "4 · Dựng thô", "Cắt lặng, bỏ câu vấp"),
          ("Sparkles", "5 · Làm sạch", "Đúng chiều, đủ sáng, bớt ồn"), ("Captions", "6 · Chữ, hình", "Phụ đề, chữ nhấn, minh hoạ"),
          ("Music", "7 · Âm thanh", "Nhạc nền, chuẩn độ to"), ("MonitorSmartphone", "8 · Xuất", "Ngang, dọc, clip, ảnh bìa")]
-for i, (icon, heading, description) in enumerate(eight_steps):
-    tile(slide, 0.9 + (i % 4) * 2.92, 2.2 + (i // 4) * 2.25, 2.7, 2.05, icon, heading, description, dark_tile=(i == 7), heading_size=17, description_size=14)
+for index, (icon, heading, description) in enumerate(eight_steps):
+    tile(slide, 0.9 + (index % 4) * 2.92, 2.2 + (index // 4) * 2.25, 2.7, 2.05, icon, heading, description, dark_tile=(index == 7), heading_size=17, description_size=14)
 footer(slide, "Quy trình · chi tiết từng bước ở hai slide sau")
 
 for step_range, rows in [("1–4", [["#", "Bước", "AI làm", "Đạt khi"],
@@ -96,10 +96,10 @@ footer(slide, "Quy trình")
 
 slide = deck.slide()
 eyebrow(slide, "Đòi hỏi máy"); title(slide, "Kiểm máy trước khi nhận học viên")
-for i, (heading, description) in enumerate([("Hệ điều hành", "Mac hoặc Windows"), ("RAM", "≥ 16 GB"), ("Ổ trống", "≥ 50 GB"), ("AI", "Tài khoản có trợ lý chạy lệnh")]):
-    box(slide, 0.9 + i * 2.92, 2.3, 2.7, 2.1, COLORS["card"], COLORS["line"])
-    text_box(slide, 1.1 + i * 2.92, 2.5, 2.3, 0.4, heading.upper(), 13, COLORS["rust"], True, HEADING_FONT)
-    text_box(slide, 1.1 + i * 2.92, 3.0, 2.3, 1.3, description, 26 if len(description) < 12 else 18, COLORS["ink"], True, HEADING_FONT)
+for index, (heading, description) in enumerate([("Hệ điều hành", "Mac hoặc Windows"), ("RAM", "≥ 16 GB"), ("Ổ trống", "≥ 50 GB"), ("AI", "Tài khoản có trợ lý chạy lệnh")]):
+    box(slide, 0.9 + index * 2.92, 2.3, 2.7, 2.1, COLORS["card"], COLORS["line"])
+    text_box(slide, 1.1 + index * 2.92, 2.5, 2.3, 0.4, heading.upper(), 13, COLORS["rust"], True, HEADING_FONT)
+    text_box(slide, 1.1 + index * 2.92, 3.0, 2.3, 1.3, description, 26 if len(description) < 12 else 18, COLORS["ink"], True, HEADING_FONT)
 text_box(slide, 0.9, 4.9, 11.5, 1.2, "Remotion miễn phí cho cá nhân và công ty ≤ 3 người, lớn hơn cần giấy phép (kiểm lại điều khoản lúc dạy). Máy không đủ thì nói thẳng, không nhận.", 17)
 footer(slide, "Quy trình")
 
@@ -128,8 +128,8 @@ eyebrow(slide, "Phiếu · A. Khảo sát đầu vào"); title(slide, "Bốn câ
 survey_questions = [("Máy", "Mac / Windows · RAM · ổ trống"), ("AI", "Đang dùng AI nào, bản trả phí có trợ lý chạy lệnh chưa?"),
       ("Video hay làm", "Nói trước camera · vlog · sản phẩm · sự kiện · quay màn hình · ghi âm · khác"),
       ("Hiện dựng bằng gì", "App nào, mất bao lâu một video?")]
-for i, (heading, description) in enumerate(survey_questions):
-    card(slide, 0.9 + (i % 2) * 5.85, 2.25 + (i // 2) * 2.2, 5.6, 1.95, f"{i + 1} · {heading}", description, description_size=17)
+for index, (heading, description) in enumerate(survey_questions):
+    card(slide, 0.9 + (index % 2) * 5.85, 2.25 + (index // 2) * 2.2, 5.6, 1.95, f"{index + 1} · {heading}", description, description_size=17)
 footer(slide, "Phiếu khảo sát và nghiệm thu")
 
 slide = deck.slide()
@@ -179,9 +179,9 @@ form_rows = [("01 · Hướng dẫn thiết lập hệ thống", "Bài 1", "Cài
         ("02 · Quy trình vận hành chuẩn (SOP)", "Bài 2, 8", "AI dựng trọn 8 bước bằng một câu"),
         ("03 · Hướng dẫn công việc", "Bài 3–7", "Câu giao việc khi làm hoặc sửa từng bước"),
         ("04 · Danh sách kiểm soát chất lượng", "Bài 8", "Kiểm bản AI bàn giao trước khi dùng")]
-for i, (heading, lessons, description) in enumerate(form_rows):
-    card(slide, 0.9 + (i % 2) * 5.85, 2.75 + (i // 2) * 1.95, 5.6, 1.75, f"{heading} · {lessons}", description, description_size=17,
-         icon=["Wrench", "FileText", "MessageSquareText", "ListChecks"][i])
+for index, (heading, lessons, description) in enumerate(form_rows):
+    card(slide, 0.9 + (index % 2) * 5.85, 2.75 + (index // 2) * 1.95, 5.6, 1.75, f"{heading} · {lessons}", description, description_size=17,
+         icon=["Wrench", "FileText", "MessageSquareText", "ListChecks"][index])
 footer(slide, "Bộ biểu mẫu")
 
 slide = deck.slide()
@@ -222,8 +222,8 @@ footer(slide, "Biểu mẫu 01")
 
 slide = deck.slide()
 eyebrow(slide, "Biểu mẫu 02 · Quy trình vận hành chuẩn (SOP)"); title(slide, "Lưu đúng tên để AI tự đọc, rồi điền phong cách")
-for i, (assistant_name, file_name) in enumerate([("Claude Code", "CLAUDE.md"), ("Codex", "AGENTS.md"), ("Gemini CLI", "GEMINI.md")]):
-    card(slide, 0.9, 2.15 + i * 1.15, 3.8, 1.0, assistant_name, file_name, description_size=16)
+for index, (assistant_name, file_name) in enumerate([("Claude Code", "CLAUDE.md"), ("Codex", "AGENTS.md"), ("Gemini CLI", "GEMINI.md")]):
+    card(slide, 0.9, 2.15 + index * 1.15, 3.8, 1.0, assistant_name, file_name, description_size=16)
 text_box(slide, 0.9, 5.7, 3.8, 1.0, "Giao việc chỉ cần nói: “Dựng episode-video-name”.", 15, COLORS["ink"], True)
 box(slide, 5.0, 2.15, 7.4, 4.45, COLORS["card"], COLORS["line"])
 text_box(slide, 5.25, 2.35, 7.0, 0.4, "1. PHONG CÁCH (HỌC VIÊN ĐIỀN, SỬA DẦN)", 13, COLORS["rust"], True, HEADING_FONT)
@@ -258,11 +258,11 @@ footer(slide, "Biểu mẫu 02")
 
 slide = deck.slide("dark")
 eyebrow(slide, "Biểu mẫu 02 · 4. Luật"); title(slide, "Bốn luật AI giữ mỗi lần dựng")
-for i, (heading, description) in enumerate([("Lời thật", "Chữ trên video lấy đúng lời trong video; không bịa lời."),
+for index, (heading, description) in enumerate([("Lời thật", "Chữ trên video lấy đúng lời trong video; không bịa lời."),
         ("Ít kiểu", "Dễ hiểu hơn cầu kì: mỗi video ít kiểu hiệu ứng."),
         ("An toàn", "Không sửa, không xoá 1-source/. Hỏi trước khi xoá file khác hay tốn tiền. Không hỏi, không lưu mật khẩu."),
         ("Tự sửa SOP", "Phản hồi → sửa video, rồi sửa đúng một câu trong SOP, báo câu đã sửa.")]):
-    card(slide, 0.9 + (i % 2) * 5.85, 2.2 + (i // 2) * 2.2, 5.6, 1.95, heading, description, description_size=16)
+    card(slide, 0.9 + (index % 2) * 5.85, 2.2 + (index // 2) * 2.2, 5.6, 1.95, heading, description, description_size=16)
 footer(slide, "Biểu mẫu 02")
 
 blocks = [
@@ -278,9 +278,9 @@ for block_start in range(0, 8, 2):
     slide = deck.slide()
     eyebrow(slide, f"Biểu mẫu 03 · Hướng dẫn công việc ({block_start // 2 + 1}/4)")
     title(slide, "Câu giao việc từng bước: thay phần trong [ ]")
-    for j in range(2):
-        heading, assignment_text = blocks[block_start + j]
-        code_block(slide, 0.9 + j * 5.85, 2.2, 5.6, 3.7, assignment_text.replace("\n", " "), 15, heading.upper())
+    for column_index in range(2):
+        heading, assignment_text = blocks[block_start + column_index]
+        code_block(slide, 0.9 + column_index * 5.85, 2.2, 5.6, 3.7, assignment_text.replace("\n", " "), 15, heading.upper())
     footer(slide, "Biểu mẫu 03")
 
 slide = deck.slide()

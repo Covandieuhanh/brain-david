@@ -36,8 +36,8 @@ ALTERNATIVE = re.compile(r'\.agents/skills|\.codex/skills.*\.claude|\.claude.*\.
 MACHINE_PATH = re.compile(r'/Users/[a-z]+/|~/Documents/brain-david|\$HOME/Documents/brain-david')
 # Luật 4: (mẫu chỉ một hệ điều hành, mẫu đường lùi hợp lệ trên cùng dòng)
 OPERATING_SYSTEM_PATTERNS = [
-    (r"sed -i ?''", None),                                         # chỉ BSD: dùng sed -i.bak (chạy cả hai)
-    (r"sed -i ['\"]", None),                                       # chỉ GNU: dùng sed -i.bak
+    (r"sed -i ?''", None),                                         # chỉ BSD: dùng sed -i.backup (chạy cả hai)
+    (r"sed -i ['\"]", None),                                       # chỉ GNU: dùng sed -i.backup
     (r"\bstat -f ", r"stat -c"), (r"\bstat -c ", r"stat -f"),
     (r"\bdate -[jv]\b|\bdate -v[+-]", r"date -d"), (r"\bdate -d ", r"date -[jv]"),
     (r"\breadlink -f\b", r"realpath|python3"), (r"\bgrep -P\b", None),

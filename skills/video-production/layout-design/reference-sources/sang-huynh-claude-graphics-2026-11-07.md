@@ -20,8 +20,7 @@ Mỗi trang có clip đối chiếu, đặc tả và liên kết mã nguồn. Kh
 ## Bố cục học được
 
 1. **Thẻ cạnh mặt:** người giữ nguyên khung, một thẻ cao bo góc chiếm khoảng một phần ba ở phía nền trống, chữ xây dần theo lời:
-   gạch chữ cũ thì hiện chữ mới ("không cần biết CODE · chẳng cần dựng video · chỉ cần PROMPT"), danh sách hiện từng dòng, lưới
-   ảnh nhỏ hiện dần. Thẻ sáng hoặc tối tuỳ đoạn. → `side-card`.
+   gạch chữ cũ thì hiện chữ mới ("không cần biết CODE · chẳng cần dựng video · chỉ cần PROMPT"), danh sách hiện từng dòng, lưới ảnh nhỏ hiện dần. Thẻ sáng hoặc tối tuỳ đoạn. → `side-card`.
 2. **Người vào ô bo góc:** video quay mặt thu thành ô nhỏ ở góc trên, nền đồ hoạ chiếm phần lớn ("Cách 3 · Video quay mặt"). → `person-box`.
 3. **Người nằm trong thẻ:** thẻ "Bước 2 · Quay" chứa chính video quay mặt, nằm giữa chuỗi 3 bước. → `drawing` · `PersonCards`.
 4. **Màn chương:** số to mờ "03" phía sau, nhãn nhỏ "CÁCH 3", tên phần to, dòng cuối màu nhấn. → `chapter`.

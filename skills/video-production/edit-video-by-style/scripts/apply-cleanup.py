@@ -1,8 +1,8 @@
 # Áp điểm cắt và sửa chiều hình: apply-cleanup.py <thư mục dự án>
-# Đọc checks/cleanup/cut-points.json (chỉ các điểm cắt ok=true) rồi ghi media/source-video.mp4 (bản sạch), giữ bản thô là
+# Đọc checks/cleanup/cut-points.json (chỉ các điểm cắt có apply=true) rồi ghi media/source-video.mp4 (bản sạch), giữ bản thô là
 # source-video-raw.<đuôi tệp>, cập nhật motion/src/projects.js, ghi segments.json (mốc thô ↔ mốc sạch) và bảng vào cut-points.md.
-#   orient: danh sách gồm "180", "cw" (xoay phải 90 độ), "ccw" (xoay trái 90 độ), "mirror" (lật gương)
-#   zoom:   "none" (mặc định) là không phóng; "alt" là đoạn xen kẽ phóng 1,08 lần ở mối cắt (chỉ khi David yêu cầu)
+#   orientation: danh sách gồm "180" (xoay nửa vòng), "clockwise" (xoay phải 90 độ), "counterclockwise" (xoay trái 90 độ), "mirror" (lật gương)
+#   zoom: "none" (mặc định) là không phóng; "alternate" là đoạn xen kẽ phóng 1,08 lần ở mối cắt (chỉ khi David yêu cầu)
 import glob, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _shared import node_env, h264_encoder_arguments
@@ -32,8 +32,8 @@ frame_rate_numerator, frame_rate_denominator = (int(value) for value in FRAME_RA
 frames_per_second = frame_rate_numerator / frame_rate_denominator
 snap_to_frame = lambda time: round(time * frames_per_second) / frames_per_second
 
-# Đoạn giữ là toàn bộ video trừ các điểm cắt ok (gộp chỗ chồng lấn), làm tròn về khung hình
-cuts = sorted((max(0, cut["start"]), min(DURATION, cut["end"])) for cut in config["cuts"] if cut.get("ok"))
+# Đoạn giữ là toàn bộ video trừ các điểm cắt có apply=true (gộp chỗ chồng lấn), làm tròn về khung hình
+cuts = sorted((max(0, cut["start"]), min(DURATION, cut["end"])) for cut in config["cuts"] if cut.get("apply"))
 kept_segments, cursor = [], 0.0
 for start, end in cuts:
     if start > cursor: kept_segments.append([cursor, start])
@@ -41,9 +41,9 @@ for start, end in cuts:
 if cursor < DURATION: kept_segments.append([cursor, DURATION])
 kept_segments = [[snap_to_frame(start), snap_to_frame(end)] for start, end in kept_segments if end - start >= 0.2]
 
-ORIENTATION_FILTERS = {"180": "hflip,vflip", "cw": "transpose=1", "ccw": "transpose=2", "mirror": "hflip"}
-video_filters = [ORIENTATION_FILTERS[orientation] for orientation in config.get("orient", [])]
-if any(orientation in ("cw", "ccw") for orientation in config.get("orient", [])): WIDTH, HEIGHT = HEIGHT, WIDTH
+ORIENTATION_FILTERS = {"180": "hflip,vflip", "clockwise": "transpose=1", "counterclockwise": "transpose=2", "mirror": "hflip"}
+video_filters = [ORIENTATION_FILTERS[orientation] for orientation in config.get("orientation", [])]
+if any(orientation in ("clockwise", "counterclockwise") for orientation in config.get("orientation", [])): WIDTH, HEIGHT = HEIGHT, WIDTH
 # Chuẩn hoá cỡ khung: thành phần giao diện thiết kế trên 1080×1920 (dọc) hoặc 1920×1080 (ngang). Video iPhone đã cắt
 # (ví dụ 770×1368) hay 720p thì phóng về khung chuẩn; tỉ lệ lệch 9:16 quá 2% thì giữ tỉ lệ, cạnh ngắn bằng 1080.
 short_side, long_side = sorted((WIDTH, HEIGHT))
@@ -57,13 +57,13 @@ zoom_filter = f"crop=trunc(iw/{ZOOM_FACTOR}/2)*2:trunc(ih/{ZOOM_FACTOR}/2)*2:(iw
 filter_graph, concat_inputs = [], ""
 for index, (start, end) in enumerate(kept_segments):
     segment_filters = [f"trim=start={start:.4f}:end={end:.4f}", "setpts=PTS-STARTPTS", *video_filters]
-    if config.get("zoom", "none") == "alt" and index % 2: segment_filters.append(zoom_filter)
+    if config.get("zoom", "none") == "alternate" and index % 2: segment_filters.append(zoom_filter)
     segment_filters.append(fit_filter)
     length = end - start
     filter_graph.append(f"[0:v]{','.join(segment_filters)}[v{index}]")
     filter_graph.append(f"[0:a]atrim=start={start:.4f}:end={end:.4f},asetpts=PTS-STARTPTS,aresample=48000,"
                         f"aformat=sample_fmts=fltp:channel_layouts=stereo,"
-                        f"afade=t=in:d=0.015,afade=t=out:st={max(0, length - 0.03):.4f}:d=0.03[a{index}]")   # chống tiếng "tách" ở mối nối
+                        f"afade=t=in:d=0.015,afade=t=out:st={max(0, length - 0.03):.4f}:d=0.03[a{index}]")   # chống tiếng "tách" ở điểm nối
     concat_inputs += f"[v{index}][a{index}]"
 filter_graph.append(f"{concat_inputs}concat=n={len(kept_segments)}:v=1:a=1[v][a]")
 
@@ -93,7 +93,7 @@ for start, end in kept_segments:
 json.dump(segments, open(os.path.join(CLEANUP_DIR, "segments.json"), "w"), indent=1)
 minutes_seconds = lambda seconds: f"{int(seconds // 60)}:{seconds % 60:04.1f}"
 with open(os.path.join(CLEANUP_DIR, "cut-points.md"), "a", encoding="utf-8") as report:
-    report.write(f"\n## Đã áp ({len(cuts)} cắt, xoay/lật: {config.get('orient') or 'không'}, zoom: {config.get('zoom', 'none')})\n"
+    report.write(f"\n## Đã áp ({len(cuts)} cắt, xoay/lật: {config.get('orientation') or 'không'}, zoom: {config.get('zoom', 'none')})\n"
                  f"Thô {DURATION:.1f}s → sạch {new_duration:.1f}s (−{DURATION - new_duration:.1f}s). Mối nối trong bản sạch: "
                  + ", ".join(minutes_seconds(segment["clean_start"]) for segment in segments[1:]) + "\n")
 print(f"{len(kept_segments)} đoạn · {DURATION:.1f}s → {new_duration:.1f}s · {OUTPUT_WIDTH}x{OUTPUT_HEIGHT} → {output_path}")

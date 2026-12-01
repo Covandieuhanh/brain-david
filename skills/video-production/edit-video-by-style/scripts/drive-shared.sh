@@ -49,7 +49,7 @@ _compare_copies() {
   (( exit_code & 2 )) || return 0
   # desktop.ini là tệp ẩn do chính ứng dụng Drive tạo (cờ /XF của robocopy không lọc tệp thừa ở nơi nhận) → tự lọc ở đây
   extra_files=$(robocopy.exe "$1" "$2" /E /FFT /L /NP /NJH /NJS "${@:3}" 2>/dev/null | tr -d '
-' | grep -a '\*EXTRA' | grep -aiv 'desktop\.ini')
+' | grep -a '\*EXTRA' | grep -a -i -v 'desktop\.ini')
   [ -z "$extra_files" ] || { echo "⚠ Nơi nhận còn tệp mà nguồn không có (bản cũ đổi tên?), chưa xoá:"; print -r -- "$extra_files"; }
   return 0
 }

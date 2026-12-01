@@ -2,10 +2,7 @@
 name: rule-installed-tools-into-skills
 description: "Công cụ David đã tải hoặc cài (ví dụ pyannote) là để nâng cao skill; công cụ nào giúp làm việc tốt hơn thì Claude đưa trực tiếp vào skill dựng video, không để không dùng đến (2026-11-07)"
 metadata:
-  node_type: memory
-  type: feedback
-  originSessionId: fbdca2f7-d150-4f29-9b51-a450fb69af85
-  modified: 2026-11-07T09:39:59.119Z
+  node_type: memory type: feedback originSessionId: fbdca2f7-d150-4f29-9b51-a450fb69af85 modified: 2026-11-07T09:39:59.119Z
 ---
 
 David tải ứng dụng, mô hình về thiết bị là để nâng cao skill của mình. Công cụ nào giúp làm việc tốt hơn (nhận diện giọng nói, chép lời…) thì Claude đưa hết vào skill dựng video.

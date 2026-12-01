@@ -2,8 +2,7 @@
 name: rule-write-full-words
 description: "Mọi nội dung trong bộ não và mọi nội dung gửi David phải viết đủ từ, đủ nghĩa, không viết tắt; bất kỳ ai bất ngờ đọc file cũng phải hiểu (2026-11-20)"
 metadata:
-  type: feedback
-  modified: 2026-11-20T23:59:00.000Z
+  type: feedback modified: 2026-11-20T23:59:00.000Z
 ---
 
 Claude viết đủ từ, đủ nghĩa; không viết tắt từ ngữ thông thường; trong câu văn dùng chữ thay cho ký hiệu. Ngắn gọn là bớt ý thừa, không phải bớt chữ.

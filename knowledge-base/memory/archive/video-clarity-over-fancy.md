@@ -2,10 +2,7 @@
 name: video-clarity-over-fancy
 description: "Hiểu hơn cầu kì — kho hiệu ứng học được là để chọn theo từng loại nội dung, không nhét hết vào một video; chữ sau người / bóng người đã bỏ (2026-11-10)"
 metadata:
-  node_type: memory
-  type: feedback
-  originSessionId: 39383a2e-bf70-432e-8fcc-63c950a840d4
-  modified: 2026-11-10T12:02:01.856Z
+  node_type: memory type: feedback originSessionId: 39383a2e-bf70-432e-8fcc-63c950a840d4 modified: 2026-11-10T12:02:01.856Z
 ---
 
 > Đã gộp vào `video-aesthetics-keep-identity-only` ở tự học tuần 15/11/2026. Bản dưới là lịch sử.

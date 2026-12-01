@@ -13,7 +13,7 @@
 set -e
 export PATH=/opt/homebrew/bin:$PATH
 SKILL_DIR=${0:A:h:h}
-PROJECT_DIR=${1:?thiếu dự án}; SOURCE=${2:?thiếu nguồn}; LEAD_LINE=${3:-}; MAIN_LINE=${4:-}; NUMBER=${5:-1}; SIDE=${6:-left}; POSITION=${7:-0% 30%}; ZOOM=${8:-1.2}
+PROJECT_DIR="${1:?Thiếu thư mục dự án.}"; SOURCE="${2:?Thiếu tệp nguồn làm nền.}"; LEAD_LINE=${3:-}; MAIN_LINE=${4:-}; NUMBER=${5:-1}; SIDE=${6:-left}; POSITION=${7:-0% 30%}; ZOOM=${8:-1.2}
 MOTION_DIR="$PROJECT_DIR/motion"; THUMBNAIL_DIR="$MOTION_DIR/thumbnail"; OUTPUT_DIR="$PROJECT_DIR/publishing"
 [ -d "$MOTION_DIR/node_modules" ] || { echo "Không thấy $MOTION_DIR/node_modules — dự án chưa cài gói"; exit 1; }
 mkdir -p "$THUMBNAIL_DIR/public" "$OUTPUT_DIR"

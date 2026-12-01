@@ -2,7 +2,7 @@
 # LỆNH TẠO DỰ ÁN CHUNG cho mọi loại video (khuôn dựng duy nhất, David duyệt 30/11/2026):
 #   create-video.sh <tên ngắn> <nguồn> [audio]
 # Mọi video (bản dài, clip nổi bật, vlog ghép, podcast) đi qua một quy trình dựng và một khuôn dựng duy nhất (assets/remotion-template)
-# có đủ kho hiệu ứng. Các video chỉ khác nhau ở tham số:
+# có đủ kho hiệu ứng. Mọi loại video do bộ não dựng chỉ khác nhau ở tham số:
 #   - nguồn có hình người nói hay chỉ có tiếng: tệp không có hình, hoặc tham số thứ ba là "audio" → sân khấu podcast (create-podcast.sh)
 #   - số đoạn ghép nhiều hay ít: <nguồn> là MỘT tệp video, hoặc tệp danh sách đoạn .tsv (mỗi dòng: <tệp>\t<giây vào>\t<giây ra>[\tmute][\tx<tốc độ>])
 #     → các đoạn được chuẩn về cùng khung, 30 hình/giây, tiếng 48 kHz, mờ tiếng 15/30 ms ở mỗi mối, rồi nối thành media/source-video.mp4
@@ -14,7 +14,7 @@
 set -e
 [ -d /opt/homebrew/bin ] && export PATH=/opt/homebrew/bin:$PATH
 SCRIPT_DIR=${0:A:h}
-NAME=${1:?thiếu tên ngắn}; SOURCE=${2:?thiếu nguồn (tệp video, tệp âm thanh hoặc danh sách đoạn .tsv)}; SOURCE_KIND=${3:-}
+NAME="${1:?Thiếu tên ngắn của dự án.}"; SOURCE="${2:?Thiếu nguồn (tệp video, tệp âm thanh hoặc danh sách đoạn .tsv).}"; SOURCE_KIND=${3:-}
 SOURCE=${SOURCE:A}
 
 if [[ ${SOURCE:e:l} == tsv ]]; then

@@ -30,7 +30,7 @@ cat > "$PLIST" <<EOF
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>ThrottleInterval</key><integer>30</integer>
-  <key>StandardErrorPath</key><string>$STATUS_DIRECTORY/operations-bot.err</string>
+  <key>StandardErrorPath</key><string>$STATUS_DIRECTORY/operations-bot-error.log</string>
 </dict></plist>
 EOF
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true

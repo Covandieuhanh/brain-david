@@ -4,8 +4,7 @@ description: "Nghiên cứu 20 vlog Việt Nam lượt xem cao (04/11) cho chế
 
 # Học từ 20 vlog Việt Nam lượt xem cao — cho `edit-video-by-style` (chế độ ghép nhiều clip)
 
-*Ngày 2026-11-04. Chỉ học kênh Việt Nam. Claude xem trong trình duyệt, không tải video; xem kỹ 30–60 s đầu, ảnh thumbnail và màn kết. Tài liệu này bổ sung cho
-chuẩn Jessie Luong đã chốt (multi-segment-video.md 2d); Jessie Luong có trong bảng (V10).*
+*Ngày 2026-11-04. Chỉ học kênh Việt Nam. Claude xem trong trình duyệt, không tải video; xem kỹ 30–60 s đầu, ảnh thumbnail và màn kết. Tài liệu này bổ sung cho chuẩn Jessie Luong đã chốt (multi-segment-video.md 2d); Jessie Luong có trong bảng (V10).*
 
 ## 1. Bảng 20 vlog
 
@@ -35,20 +34,17 @@ chuẩn Jessie Luong đã chốt (multi-segment-video.md 2d); Jessie Luong có t
 ## 2. Quy tắc rút ra
 
 1. **Hai kiểu mở đầu hiệu quả nhất**:
-   - *Ghép cảnh ấn tượng nhất* 1,0–1,9 s/cảnh (V1, V4, V6, V10, V11, V18, V19 — 7/20): cận món ăn, flycam, khoảnh khắc cảm xúc; kiểu này khớp
-     chuẩn Jessie Luong; nhịp nhanh hơn "2 phách nhạc" khi nhạc chậm.
+   - *Ghép cảnh ấn tượng nhất* 1,0–1,9 s/cảnh (V1, V4, V6, V10, V11, V18, V19 — 7/20): cận món ăn, flycam, khoảnh khắc cảm xúc; kiểu này khớp chuẩn Jessie Luong; nhịp nhanh hơn "2 phách nhạc" khi nhạc chậm.
    - *Nói thẳng nhiệm vụ / luật / lời hứa* vào máy quay (V2, V5, V7, V13, V15, V16, V20 — 7/20): "24H bám theo…", luật và giải thưởng.
 2. **Tiền cược nêu rõ trong 30 s đầu** ở vlog thử thách: tiền thưởng, thời gian (24H, 50H), cấp độ (Cấp 1 vs Cấp 6).
 3. **Flycam / cảnh rộng làm cảnh mở đầu cho địa điểm** (V6, V17): cho thấy quy mô và vẻ đẹp.
 4. **Series nhiều phần**: "#13", "P2", "(p2)", "Tập 7", "#508", "Hết phần 1"; chuyến đi dài được tách thành nhiều tập.
-5. **Thumbnail**: mặt người cùng vật hoặc món ăn chiếm nửa khung, thêm 2–3 chữ kiểu viết tay hoặc màu vàng ("Chợ đêm biên giới", "CAY XÉ LƯỠI", "TẮM BIỂN") **hoặc
-   con số / giá** ("100m", "1,7 TỶ ĐỒNG!!!", "500 bao gạo", "144 năm") hoặc **không chữ** (ảnh nhóm người thật: V4, V10, V19).
+5. **Thumbnail**: mặt người cùng vật hoặc món ăn chiếm nửa khung, thêm 2–3 chữ kiểu viết tay hoặc màu vàng ("Chợ đêm biên giới", "CAY XÉ LƯỠI", "TẮM BIỂN") **hoặc con số / giá** ("100m", "1,7 TỶ ĐỒNG!!!", "500 bao gạo", "144 năm") hoặc **không chữ** (ảnh nhóm người thật: V4, V10, V19).
 6. **Tiêu đề**: emoji cờ, câu hỏi nghịch lý ("sao toàn chủ người Việt?") và tên series; "Lần đầu…"; "Cấp độ 999"; con số tiền.
 7. **Màn kết YouTube 15–20 s** gồm 2 video và mạng xã hội (V1, V6, V7, V15, V16, V19 — 6/20).
 8. **Nhãn trên hình**: nhãn địa điểm, nhãn giá tiền (V18), ô điểm thử thách (V13), linh vật vẽ của chủ kênh (V14).
 9. **Thẻ "vòng" kiểu game show chỉ thấy ở vlog THỬ THÁCH** (V7, V13, V15); vlog du lịch dùng nhãn địa điểm và chương, không dùng thẻ vòng.
-10. **Nhân vật và nhóm** là động lực chính (Bà Tân, Mixi và bạn bè, Tony team, Quang Linh và Team Châu Phi); giữ người khác trong khung đúng
-    như luật 2c đã chốt.
+10. **Nhân vật và nhóm** là động lực chính (Bà Tân, Mixi và bạn bè, Tony team, Quang Linh và Team Châu Phi); giữ người khác trong khung đúng như luật 2c đã chốt.
 
 ## 3. Đề xuất sửa skill (chờ duyệt; số thứ tự khớp bảng tổng đề xuất 04/11, đã áp dụng xong; bản lưu trữ bỏ 29/11/2026, còn trong lịch sử git)
 

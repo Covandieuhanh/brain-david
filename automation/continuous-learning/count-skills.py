@@ -2,7 +2,7 @@
 """Người dọn kho skill (học từ "curator" của Hermes), không gọi AI: đếm skill nào được dùng, skill nào lâu không dùng,
 skill nào bị David sửa nhiều; in bảng ngắn cho skill continuous-learning. Nguồn: ~/.claude/continuous-learning/signals.jsonl + danh sách skill trong repo.
 Dùng: python3 -I count-skills.py [số ngày, mặc định 30]"""
-import datetime as dt, glob, json, os, sys
+import datetime, glob, json, os, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SIGNALS_FILE = os.path.expanduser("~/.claude/continuous-learning/signals.jsonl")
@@ -11,7 +11,7 @@ SIGNALS_FILE = os.path.expanduser("~/.claude/continuous-learning/signals.jsonl")
 
 def main():
     days = int(sys.argv[1]) if len(sys.argv) > 1 else 30
-    since = (dt.datetime.now() - dt.timedelta(days=days)).strftime("%Y-%m-%d")
+    since = (datetime.datetime.now() - datetime.timedelta(days=days)).strftime("%Y-%m-%d")
     skills = sorted({os.path.basename(os.path.dirname(p)) for p in glob.glob(f"{REPO}/skills/**/SKILL.md", recursive=True)})
     used, corrections, outside, errors = {skill: 0 for skill in skills}, {}, {}, {}
     try:

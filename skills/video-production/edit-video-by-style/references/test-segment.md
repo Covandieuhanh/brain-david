@@ -4,17 +4,14 @@ description: "Quy trình dựng đoạn xem trước (mã B5): dựng một đo�
 
 # Đoạn thử trước khi dựng cả video (cây quy trình lá B5)
 
-**Khi nào dùng:** David nói "render một đoạn ngắn cho tôi xem", "đừng render cả video vội"; hoặc khi vừa đổi luật thẩm mỹ, kiểu cảnh lớn mà
-video dài (đủ dài để việc dựng cả bản tốn nhiều công sức, Claude tự cân nhắc) — Claude dựng đoạn thử trước, tự xem và soát, rồi dựng luôn cả video; chỉ dừng chờ khi David yêu cầu xem trước.
+**Khi nào dùng:** David nói "render một đoạn ngắn cho tôi xem", "đừng render cả video vội"; hoặc khi vừa đổi luật thẩm mỹ, kiểu cảnh lớn mà video dài (đủ dài để việc dựng cả bản tốn nhiều công sức, Claude tự cân nhắc) — Claude dựng đoạn thử trước, tự xem và soát, rồi dựng luôn cả video; chỉ dừng chờ khi David yêu cầu xem trước.
 
 **Đầu vào:** dự án gốc đã làm sạch, đã có phụ đề được rà soát chữ (`media/source-video.mp4`, `motion/src/captions.js`).
 Trong các lệnh dưới: `SKILL=<repo bộ não>/skills/video-production/edit-video-by-style` (giống nhau với mọi AI).
 
 ## Các bước
-1. **Chọn đoạn ngắn trọn vẹn ý, thể hiện rõ thay đổi nhất** (không cố định số giây, thường 1–2 phút — `shared-rules.md` mục 8): đoạn có mật độ ý cao, có nhiều ý cần hình liền nhau (để thấy được nhiều cách trình bày và chuyển
-   cảnh khác nhau). Mốc đầu / cuối trùng với đầu / cuối câu trong phụ đề.
-2. **Cắt thành dự án thử:** lập kế hoạch tách một video, tên bắt đầu bằng `thu-`, chạy
-   `python3 -I $SKILL/scripts/split-video.py test-plan.json` (`references/split-by-direction.md` mục 3) — kết quả nằm ở `~/Movies/videos/<mã video gốc>/<ngày>-thu-<tên>/`.
+1. **Chọn đoạn ngắn trọn vẹn ý, thể hiện rõ thay đổi nhất** (không cố định số giây, thường 1–2 phút — `shared-rules.md` mục 8): đoạn có mật độ ý cao, có nhiều ý cần hình liền nhau (để thấy được nhiều cách trình bày và chuyển cảnh khác nhau). Mốc đầu / cuối trùng với đầu / cuối câu trong phụ đề.
+2. **Cắt thành dự án thử:** lập kế hoạch tách một video, tên bắt đầu bằng `thu-`, chạy `python3 -I $SKILL/scripts/split-video.py test-plan.json` (`references/split-by-direction.md` mục 3) — kết quả nằm ở `~/Movies/videos/<mã video gốc>/<ngày>-thu-<tên>/`.
 3. **Dựng như video thật:** chẩn đoán, mở kho hình mẫu để chọn cách trình bày cho từng ý, ghi `Nguồn kho:` (`layout-design/selection-guide.md` bước 4d);
    mỗi cảnh ghi nguồn trong `scenes.js`; thay đổi hiệu ứng vào / ra giữa các cảnh.
 4. **Rà soát:** `review-scenes.mjs` → `scene-check-images.sh` → xem lưới ảnh: không che ai, chữ đọc được; sửa rồi chụp lại.

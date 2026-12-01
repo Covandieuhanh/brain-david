@@ -24,7 +24,7 @@ for index, (segment, midpoint) in enumerate(zip(citations, midpoints)):
                     os.path.join(motion_dir, "public", "video-segments", segment["audio"]["clip"] + ".mp4"), "-frames:v", "1",
                     "-vf", "scale=360:-2", "-update", "1", face_path], check=True, env=NODE_ENVIRONMENT)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", face_path, "-i", os.path.join(project_dir, "checks", "stills", f"{midpoint}.jpg"),
-                    "-filter_complex", "[1:v]scale=360:-2[b];[0:v][b]hstack=2,pad=iw+20:ih+20:10:10:white",
+                    "-filter_complex", "[1:v]scale=360:-2[right_side];[0:v][right_side]hstack=2,pad=iw+20:ih+20:10:10:white",
                     "-update", "1", os.path.join(temporary_dir, f"r{index:02d}.jpg")], check=True, env=NODE_ENVIRONMENT)
 columns = 1 if len(citations) < 3 else 2
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", os.path.join(temporary_dir, "r*.jpg"), "-vf",

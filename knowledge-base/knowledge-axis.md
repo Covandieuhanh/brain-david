@@ -4,17 +4,13 @@ description: "Trục tri thức (tầng 0 (trục)) — cách bộ não David ti
 
 # Trục tri thức — bộ não David như một bộ não Claude thu nhỏ
 
-Bộ não học thêm bao nhiêu thì **nội dung** tăng lên bấy nhiêu; **trục này không đổi**. Mọi cách học, sửa, lưu ở nơi khác (`working-standards.md` mục 4,
-`continuous-learning`, `restructure`, học video mẫu) là cách áp dụng trục này cho một việc, không đặt ra cách riêng. Mục đích, giá trị, lằn ranh
-mà mọi thứ phục vụ: `david.md` mục 1–3 và sáu luật `AGENTS.md`. Cách **nghĩ** khi làm bất kỳ việc gì (bóc tách, vòng kết quả hoặc vấn đề,
-học và thay đổi, kiểm sai) nằm ở [root-thinking.md](root-thinking.md), cùng tầng 0 (trục); trục này là khối 3 (Học và thay đổi) "học và thay đổi" áp dụng vào chính bộ não.
+Bộ não học thêm bao nhiêu thì **nội dung** tăng lên bấy nhiêu; **trục này không đổi**. Mọi cách học, sửa, lưu ở nơi khác (`working-standards.md` mục 4 "Cuối việc", `continuous-learning`, `restructure`, học video mẫu) là cách áp dụng trục này cho một việc, không đặt ra cách riêng. Mục đích, giá trị, lằn ranh mà mọi thứ phục vụ: `david.md` mục 1–3 và sáu luật `AGENTS.md`. Cách **nghĩ** khi làm bất kỳ việc gì (bóc tách, vòng kết quả hoặc vấn đề, học và thay đổi, kiểm sai) nằm ở [root-thinking.md](root-thinking.md), cùng tầng 0 (trục); trục này là khối 3 (Học và thay đổi) "học và thay đổi" áp dụng vào chính bộ não.
 
 ## 0. Gốc: AI dùng bộ não này là ai
 [Mục tiêu](goals.md) xác định điều bộ não phục vụ. Khi David cung cấp thông tin hoặc chỉnh cách hiểu, bộ não là đối tượng được đào tạo. AI (Claude, Codex, Gemini…) mỗi phiên **bắt đầu từ số 0** về David; điều AI biết chỉ là những gì đọc được từ file. Vì vậy:
 > **Thước không bao giờ đổi:** một AI mới tinh, đọc ít nhất, vẫn làm đúng như David muốn — và lần sau đúng hơn lần trước.
 
-Mọi quyết định lưu gì, lưu ở đâu, viết thế nào đều trả lời câu này. "Người đọc mới" là **bất kỳ ai** — trí tuệ nhân tạo khác, học viên,
-người chưa biết gì về công nghệ — nên mọi file viết đủ từ, đủ nghĩa, không viết tắt (`AGENTS.md` luật ngôn ngữ chuẩn).
+Mọi quyết định lưu gì, lưu ở đâu, viết thế nào đều trả lời câu này. "Người đọc mới" là **bất kỳ ai** — trí tuệ nhân tạo khác, học viên, người chưa biết gì về công nghệ — nên mọi file viết đủ từ, đủ nghĩa, không viết tắt (`AGENTS.md` luật ngôn ngữ chuẩn).
 
 ## 1. Mô hình AI được tạo ra thế nào thì bộ não được xây dựng đúng như vậy
 
@@ -44,12 +40,11 @@ Tầng của từng file: bảng [layers.json](layers.json) (mẫu đường d�
 
 ## 3. Quy trình cố định cho mọi thông tin mới (6 câu, lần nào cũng áp dụng)
 1. **Là gì?** dữ kiện · quyết định của David · cách làm · ví dụ / số liệu; câu trả lời quyết định tầng và loại file.
-2. **Phục vụ mục đích nào ở tầng 0 (trục), và có hợp không?** Không gắn được với mục đích nào thì không lưu (hoặc chỉ ghi `projects/idea-list.md`).
+2. **Thông tin mới phục vụ mục đích nào ở tầng 0 (trục), và có hợp không?** Thông tin không gắn được với mục đích nào thì không lưu (hoặc chỉ ghi `projects/idea-list.md`).
    **Sự phù hợp là điều quan trọng nhất** (David 29/11/2026: *"sự phù hợp mới là quan trọng chứ không phải là tôi nói gì bảo gì cũng cứ thế làm.
    khuôn mẫu của bộ não, tư duy của bộ não, mọi nội dung đang có là để làm cơ sở đối chiếu cho sự học và mọi thông tin sau này"*).
    Đối chiếu thông tin mới — kể cả hình mẫu David đưa và việc David giao — với hồ sơ David, ba hướng nghề, tư duy gốc, nội dung đang có:
-   hợp ở đâu, không hợp ở đâu, vì sao. Học thì ghi kèm **điều kiện dùng / không dùng** theo nội dung của David; phần không hợp thì nói rõ
-   và đề xuất, không học hay làm máy móc. David đã cân nhắc và quyết thì làm theo quyết định đó (luật xác nhận hai lần trước khi đổi quy trình).
+   hợp ở đâu, không hợp ở đâu, vì sao. Học thì ghi kèm **điều kiện dùng / không dùng** theo nội dung của David; phần không hợp thì nói rõ và đề xuất, không học hay làm máy móc. David đã cân nhắc và quyết thì làm theo quyết định đó (luật xác nhận hai lần trước khi đổi quy trình).
 3. **Đã có nguồn duy nhất chưa?** Nếu có thì bổ sung hoặc sửa trực tiếp đúng nguồn đó. Nếu chưa thì tạo nguồn mới ở **tầng 3 (dữ liệu) trước**.
 4. **Gốc là gì?** Liên kết với khối nào của [root-thinking.md](root-thinking.md), gốc nào trong khung. Ghi ngắn lý do đúng (lý do giúp AI làm đúng thì viết trong luật; ngày và lời David thì ghi vào sổ).
 5. **Liên kết với đâu?** Liên kết tới nguyên lý / nơi dùng, một dòng ở `maps/` (quy ước: `link-conventions.md`). Thông tin không được liên kết tới thì coi như không tồn tại.
@@ -58,26 +53,23 @@ Tầng của từng file: bảng [layers.json](layers.json) (mẫu đường d�
 Khi nguồn mới có thuật ngữ trùng tên, khác tên hoặc có thể đổi nghĩa hiện hành, đối chiếu [hệ thuật ngữ](glossary.md#áp-dụng-khi-trao-đổi-và-học-từ-nguồn-mới) trước khi xếp tầng.
 
 ## 4. Luật thăng cấp (như não ngủ để củng cố)
-- Thông tin mới **luôn vào tầng 3 (dữ liệu) trước**. Thông tin thăng cấp lên tầng 2 (quy trình) khi **lặp ít nhất 2 lần** hoặc David nói thành cách làm. Thăng cấp lên tầng 1 (nguyên lý) khi có **ít nhất 3 trường hợp cùng
-  gốc** và đã có câu kiểm. Thăng cấp lên tầng 0 (trục) đi dần, như bộ não người hiểu sâu dần qua các trường hợp thực tế: nguyên lý tầng 1 (nguyên lý) được xác nhận qua nhiều trường hợp ở ít nhất 3 ngày khác nhau thì làm rõ hoặc bổ sung vào câu gốc, có dòng sổ dẫn chứng. Luật thăng cấp áp dụng cho điều AI tự rút ra từ các trường hợp; lời David nói thẳng để đổi luật thì áp dụng sau khi David xác nhận đủ hai lần (luật xác nhận hai lần trước khi đổi quy trình, điểm xác nhận hai lần khi yêu cầu khác quy trình), ghi sổ dẫn chứng. Thông tin về David (`david.md`, hồ sơ) thì vẫn chờ David duyệt. Luật 4 (mạng xã hội, mật khẩu, quyền riêng tư) và các điểm duyệt: điểm chặn gửi tin, tài khoản và xoá, điểm duyệt thông tin về David, điểm xác nhận hai lần khi yêu cầu khác quy trình không tự đổi; chỉ đổi khi David nói thẳng.
-- **Lời David mới được xếp vào tầng theo bậc:** ghi sổ (tầng 3 (dữ liệu)) và cách làm (tầng 2 (quy trình)) kèm một câu kiểm ngay trong ngày; thăng cấp lên tầng 1 (nguyên lý) chỉ khi công cụ thăng cấp
-  (`automation/continuous-learning/promotion.py`) báo đủ ba trường hợp cùng gốc và đã có câu kiểm thì vòng tuần tự đưa lên, báo David sau. AI không đưa một lời nói đơn lẻ trực tiếp vào tầng 1 (nguyên lý)
+- Thông tin mới **luôn vào tầng 3 (dữ liệu) trước**. Thông tin thăng cấp lên tầng 2 (quy trình) khi **lặp ít nhất 2 lần** hoặc David nói thành cách làm. Thăng cấp lên tầng 1 (nguyên lý) khi có **ít nhất 3 trường hợp cùng gốc** và đã có câu kiểm. Thăng cấp lên tầng 0 (trục) đi dần, như bộ não người hiểu sâu dần qua các trường hợp thực tế: nguyên lý tầng 1 (nguyên lý) được xác nhận qua nhiều trường hợp ở ít nhất 3 ngày khác nhau thì làm rõ hoặc bổ sung vào câu gốc, có dòng sổ dẫn chứng. Luật thăng cấp áp dụng cho điều AI tự rút ra từ các trường hợp; lời David nói thẳng để đổi luật thì áp dụng sau khi David xác nhận đủ hai lần (luật xác nhận hai lần trước khi đổi quy trình, điểm xác nhận hai lần khi yêu cầu khác quy trình), ghi sổ dẫn chứng. Thông tin về David (`david.md`, hồ sơ) thì vẫn chờ David duyệt. Luật 4 (mạng xã hội, mật khẩu, quyền riêng tư) và các điểm duyệt: điểm chặn gửi tin, tài khoản và xoá, điểm duyệt thông tin về David, điểm xác nhận hai lần khi yêu cầu khác quy trình không tự đổi; chỉ đổi khi David nói thẳng.
+- **Lời David mới được xếp vào tầng theo bậc:** ghi sổ (tầng 3 (dữ liệu)) và cách làm (tầng 2 (quy trình)) kèm một câu kiểm ngay trong ngày; thăng cấp lên tầng 1 (nguyên lý) chỉ khi công cụ thăng cấp (`automation/continuous-learning/promotion.py`) báo đủ ba trường hợp cùng gốc và đã có câu kiểm thì vòng tuần tự đưa lên, báo David sau. AI không đưa một lời nói đơn lẻ trực tiếp vào tầng 1 (nguyên lý)
   (trường hợp 25/11/2026: năm luật được đưa vào tầng 1 (nguyên lý) trong một ngày).
-- **Lỗi nào David phải sửa cũng thành một câu kiểm** của bộ đó (video: `skills/video-production/layout-design/quiz/questions.json`), để
-  bản sau không lặp lại. Bộ kiểm chỉ tăng thêm, không bỏ câu khi chưa có lý do ghi sổ.
+- **Lỗi nào David phải sửa cũng thành một câu kiểm** của bộ đó (video: `skills/video-production/layout-design/quiz/questions.json`), để bản sau không lặp lại. Bộ kiểm chỉ tăng thêm, không bỏ câu khi chưa có lý do ghi sổ.
 - Chiều ngược lại cũng có luật: luật tầng 1 đến tầng 2 (nguyên lý, quy trình) lâu không dùng hoặc số liệu cho thấy không hữu ích thì AI tự cắt giảm: chuyển vào thư mục `archive/` cạnh tệp đó, ví dụ `knowledge-base/memory/archive/` (không xoá), báo David sau.
 
 ## 5. Ba vòng học (cùng một trục, khác nhịp)
 | Vòng | Như AI | Khi | Làm | Ở đâu |
 |---|---|---|---|---|
-| **Mỗi việc** | phản hồi tức thì | khi xong một việc | David sửa gì → sửa trực tiếp đúng nguồn + một dòng sổ; lỗi → câu kiểm | `working-standards.md` mục 4 |
+| **Mỗi việc** | phản hồi tức thì | khi xong một việc | David sửa gì → sửa trực tiếp đúng nguồn + một dòng sổ; lỗi → câu kiểm | `working-standards.md` mục 4 "Cuối việc" |
 | **Mỗi tuần** | tinh chỉnh nhỏ | sáng thứ 6 | gom tín hiệu lặp, học hình mẫu có số liệu, sửa quy trình | `continuous-learning` Việc 1–3 |
 | **Nâng cấp** | một vòng huấn luyện + đánh giá + ra bản | công cụ đo báo trùng / rối, ít nhất 10 video có số liệu mới, hoặc David yêu cầu | đo trước → chưng cất → cắt giảm → dọn dẹp → đo sau → ra bản | `continuous-learning` Việc 4, dọn dẹp: `restructure` |
 
 ## 6. Bốn thước đo không đổi (dùng để chấm mọi bản)
 1. **Người đọc mới làm đúng** — bài kiểm của bộ đạt, không thấp hơn bản trước.
 2. **Kết quả thực tế tốt lên** — người xem (nhắn "gỡ", giữ chân), David phải sửa ít đi.
-3. **Một ý một nguồn duy nhất** — công cụ đo chồng chéo không báo trùng / rối.
+3. **Một ý một nguồn duy nhất** — công cụ đo chồng chéo của bộ não (`skills/restructure/measure-overlap.py`) không báo ý nào bị trùng hay rối.
 4. **Bằng chứng thắng** — lời David mới nhất thắng khi đã qua điểm xác nhận hai lần khi yêu cầu khác quy trình (yêu cầu khác quy trình phải xác nhận hai lần); tầng càng cao càng cần bằng chứng mạnh; không có bằng chứng thì ghi giả thuyết, không đoán.
 
 ## 7. Đổi trục

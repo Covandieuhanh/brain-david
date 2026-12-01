@@ -9,22 +9,14 @@ Mọi loại video (1 video người nói, podcast, ghép vlog, highlight; ngang
 ● DAVID ở góc trên bên trái, thanh thời gian ở đáy, phụ đề nằm trên thanh, màn chốt, thẻ cuối không có nút phát, không có logo nền tảng. Chỉ motion
 graphics được tự do chọn theo loại video và theo từng cảnh.
 
-**Video dọc ngắn** (video dọc tối đa 90 s, mọi highlight, podcast dọc trích ngắn — 10/11/2026): **không thanh thời gian, không thẻ cuối**; màn chốt
-là ô chứa câu nguyên văn nằm trên khung hình (không thu nhỏ video), kết thúc ở chữ cuối để video tự phát lặp lại. Lời dẫn về bản đầy đủ và lời mời bình luận được đặt ở
-caption và bình luận ghim. Video ngang và video dọc dài giữ thanh thời gian, thẻ cuối và màn kết YouTube.
+**Video dọc ngắn** (video dọc tối đa 90 s, mọi highlight, podcast dọc trích ngắn — 10/11/2026): **không thanh thời gian, không thẻ cuối**; màn chốt là ô chứa câu nguyên văn nằm trên khung hình (không thu nhỏ video), kết thúc ở chữ cuối để video tự phát lặp lại. Lời dẫn về bản đầy đủ và lời mời bình luận được đặt ở caption và bình luận ghim. Video ngang và video dọc dài giữ thanh thời gian, thẻ cuối và màn kết YouTube.
 
 **Why:**
-- Ngày 08/11/2026 David thấy video dài thiếu thanh thời gian, dấu góc bị lệch; khi rà soát, Claude thấy mỗi mẫu dựng tự viết nhận diện riêng nên sửa một chỗ
-  thì chỗ khác không đổi theo. David chọn gom về một nguồn duy nhất: "đã nói là cho các loại có những tiêu chuẩn giống nhau mà".
-- Ngày 10/11/2026 David thấy nên bỏ thanh thời gian và thẻ cuối ở video dọc ngắn; Claude phân tích: nền tảng đã có thanh riêng, "còn 0:20" khiến người xem
-  lướt qua, màn "hết rồi" và thẻ cuối làm đứt vòng lặp Shorts/Reels. Kênh chưa có số liệu video ngắn; Claude kiểm tra lại sau 3–4 video (khối 16: tỉ
-  lệ xem hết, giây người xem rời đi).
+- Ngày 08/11/2026 David thấy video dài thiếu thanh thời gian, dấu góc bị lệch; khi rà soát, Claude thấy mỗi mẫu dựng tự viết nhận diện riêng nên sửa một chỗ thì chỗ khác không đổi theo. David chọn gom về một nguồn duy nhất: "đã nói là cho các loại có những tiêu chuẩn giống nhau mà".
+- Ngày 10/11/2026 David thấy nên bỏ thanh thời gian và thẻ cuối ở video dọc ngắn; Claude phân tích: nền tảng đã có thanh riêng, "còn 0:20" khiến người xem lướt qua, màn "hết rồi" và thẻ cuối làm đứt vòng lặp Shorts/Reels. Kênh chưa có số liệu video ngắn; Claude kiểm tra lại sau 3–4 video (khối 16: tỉ lệ xem hết, giây người xem rời đi).
 - Ghi nhớ `video-vertical-short-no-bar` được gộp vào đây ở lần tái bản 2 (10/11/2026).
 
-**How to apply:** vị trí chỉ được lấy từ `skills/video-production/asset-library/brand-identity.js` (`khung(W, H)`), các thành phần `corner-mark.jsx`,
-`timeline-bar.jsx`, `end-screen-body.jsx`; bảng nằm ở `skills/video-production/asset-library/shared-identity.md`; nguồn luật cho video dọc ngắn là `shared-rules.md` mục 5, hệ thống tự nhận diện bằng
-`nganDoc()` / `NGAN_DOC` (`progress-bar.js`). Claude không viết số vị trí riêng trong mẫu dựng. Khi sửa nhận diện, Claude chụp ảnh kiểm tra cả khung ngang lẫn khung dọc trên dự
-án đã duyệt. Liên quan [[rule-learning-is-additive]], [[video-self-balancing-layout]], [[video-vertical-main-text-sample]], [[video-aesthetics-keep-identity-only]].
+**How to apply:** vị trí chỉ được lấy từ `skills/video-production/asset-library/brand-identity.js` (`khung(W, H)`), các thành phần `corner-mark.jsx`, `timeline-bar.jsx`, `end-screen-body.jsx`; bảng nằm ở `skills/video-production/asset-library/shared-identity.md`; nguồn luật cho video dọc ngắn là `shared-rules.md` mục 5 "Bộ nhận diện", hệ thống tự nhận diện bằng `nganDoc()` / `NGAN_DOC` (`progress-bar.js`). Claude không viết số vị trí riêng trong mẫu dựng. Khi sửa nhận diện, Claude chụp ảnh kiểm tra cả khung ngang lẫn khung dọc trên dự án đã duyệt. Liên quan [[rule-learning-is-additive]], [[video-self-balancing-layout]], [[video-vertical-main-text-sample]], [[video-aesthetics-keep-identity-only]].
 
 ## Gộp từ `video-shared-identity` (15/11/2026, vòng tự học hằng tuần: giảm số ghi nhớ xuống 40)
 

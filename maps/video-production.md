@@ -65,7 +65,7 @@ Gốc: [bản đồ bộ não](README.md). Chiến lược kênh: [content-strat
 - [15-publishing](../skills/video-production/modules/15-publishing/README.md) — phát hành: 3 tiêu đề, mô tả, khung bìa, chương, bài đăng.
 - [16-metrics-analysis](../skills/video-production/modules/16-metrics-analysis/README.md) — số liệu sau đăng: đọc số, báo lỗi, không tự quyết định.
 - [17-quality-control](../skills/video-production/modules/17-quality-control/README.md) — dựng và kiểm tra chất lượng: chụp thử từng cảnh, render, rà soát lỗi.
-- [19-posting](../skills/video-production/modules/19-posting/README.md) — Khối 19 (tạm ngưng): Claude không đăng, David tự đăng; gói đăng ở khối 15.
+- [19-posting](../skills/video-production/modules/19-posting/README.md) — Khối 19 (tạm ngưng): Claude không đăng, David tự đăng; gói đăng ở khối phát hành (khối 15).
 - [20-inbox-and-metrics](../skills/video-production/modules/20-inbox-and-metrics/README.md) — hộp thư và số liệu: tổng hợp bình luận, tin nhắn, đọc số liệu 24 giờ sau đăng.
 - [metrics-form](../skills/video-production/modules/16-metrics-analysis/metrics-form.md) — Mẫu file số liệu một video, điền sau 7 ngày đăng.
 - [posting-plan-template](../skills/video-production/modules/19-posting/posting-plan-template.md) — Mẫu kế hoạch đăng video (ví dụ chuỗi Đi trainer, 06/11).

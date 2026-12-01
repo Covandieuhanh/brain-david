@@ -1,6 +1,6 @@
 // Biểu tượng nét có chuyển động — minh hoạ thay ảnh (mặc định: không tải ảnh, xem scene-design.md "Ảnh minh hoạ").
 // Mỗi hình vẽ trên lưới 64×64, nét tròn đầu; xuất hiện bằng cách vẽ dần từng nét (stroke-dashoffset), rồi đứng yên.
-// Dùng: <Pictogram name="mic" size={420} at={0} /> trong montage (item.icon) và card job (icon). Thêm hình: thêm vào ICONS.
+// Dùng: <Pictogram name="microphone" size={420} at={0} /> trong montage (item.icon) và card job (icon). Thêm hình: thêm vào ICONS.
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {COLORS, ease} from './design-tokens';   // thư viện hình dùng chung
@@ -8,7 +8,7 @@ import {COLORS, ease} from './design-tokens';   // thư viện hình dùng chung
 const circlePath = (centerX, centerY, radius) => `M${centerX - radius} ${centerY} a${radius} ${radius} 0 1 0 ${radius * 2} 0 a${radius} ${radius} 0 1 0 ${-radius * 2} 0`;
 const roundedRectanglePath = (x, y, width, height, radius) => `M${x + radius} ${y} H${x + width - radius} Q${x + width} ${y} ${x + width} ${y + radius} V${y + height - radius} Q${x + width} ${y + height} ${x + width - radius} ${y + height} H${x + radius} Q${x} ${y + height} ${x} ${y + height - radius} V${y + radius} Q${x} ${y} ${x + radius} ${y} Z`;
 
-// Mỗi hình = danh sách nét (vẽ lần lượt). Tên tiếng Anh ngắn; đặt tên theo VẬT, không theo nghề, để dùng lại được.
+// Mỗi hình = danh sách nét (vẽ lần lượt). Tên tiếng Anh đầy đủ, không viết tắt; đặt tên theo VẬT, không theo nghề, để dùng lại được.
 export const ICONS = {
   // nghề / công việc
   sneaker: ['M6 46 L9 30 Q13 26 18 30 L25 36 Q31 40 40 40 L52 41 Q58 42 58 47 V50 H6 Z', 'M6 45 H58', 'M16 32 l4 -3 M21 35 l4 -3 M26 38 l3 -3'],
@@ -19,9 +19,9 @@ export const ICONS = {
   mower: ['M12 30 H46 L50 42 H8 Z', circlePath(16, 46, 5), circlePath(42, 46, 5), 'M46 30 L56 10 H60', 'M4 58 l3 -6 l3 6 l3 -6 l3 6 l3 -6 l3 6 l3 -6 l3 6 l3 -6 l3 6 l3 -6 l3 6 l3 -6 l3 6 l3 -6 l3 6 l3 -6 l3 6'],
   golf: ['M24 54 V8', 'M24 8 L48 15 L24 22', 'M12 54 Q24 49 36 54 Q24 59 12 54', circlePath(46, 51, 3)],
   megaphone: ['M10 28 V40 H18 L40 50 V18 L18 28 Z', 'M18 40 L22 52 H28 L25 42', 'M46 26 Q50 34 46 42 M52 21 Q58 34 52 47'],
-  guideflag: ['M16 58 V8', 'M16 10 H46 L40 18 L46 26 H16', circlePath(40, 46, 6), 'M40 52 V58 M34 58 H46'],
-  mic: [roundedRectanglePath(22, 6, 20, 30, 10), 'M14 28 Q14 46 32 46 Q50 46 50 28', 'M32 46 V56 M22 56 H42'],
-  tv: ['M8 16 H56 V46 H8 Z', 'M24 54 H40 M32 46 V54', 'M24 6 L32 14 L40 6', 'M14 24 H34 M14 30 H30 M14 36 H26', 'M40 24 H50 V38 H40 Z'],
+  guideFlag: ['M16 58 V8', 'M16 10 H46 L40 18 L46 26 H16', circlePath(40, 46, 6), 'M40 52 V58 M34 58 H46'],
+  microphone: [roundedRectanglePath(22, 6, 20, 30, 10), 'M14 28 Q14 46 32 46 Q50 46 50 28', 'M32 46 V56 M22 56 H42'],
+  television: ['M8 16 H56 V46 H8 Z', 'M24 54 H40 M32 46 V54', 'M24 6 L32 14 L40 6', 'M14 24 H34 M14 30 H30 M14 36 H26', 'M40 24 H50 V38 H40 Z'],
   briefcase: ['M8 22 H56 V52 H8 Z', 'M24 22 V15 H40 V22', 'M8 34 H56', 'M29 31 H35 V38 H29 Z'],
   laptop: ['M14 14 H50 V40 H14 Z', 'M6 48 H58 L54 40 H10 Z', 'M22 22 H38 M22 28 H32'],
   chart: ['M8 54 H56 M8 54 V10', 'M14 44 L26 32 L36 38 L52 18', 'M44 18 H52 V26'],

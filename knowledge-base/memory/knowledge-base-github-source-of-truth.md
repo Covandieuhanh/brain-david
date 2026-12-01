@@ -2,10 +2,7 @@
 name: knowledge-base-github-source-of-truth
 description: "GitHub brain-david là bản gốc của bộ não — có gì mới cho skill hoặc bộ não thì ĐẨY NGAY (bắt buộc); chỉ giữ mẫu, biểu mẫu, luật, hồ sơ; sản phẩm ở lại máy hoặc tài khoản làm ra nó"
 metadata:
-  node_type: memory
-  type: feedback
-  originSessionId: a3db5b56-cfbd-4990-a23d-3d0562a49e99
-  modified: 2026-11-07T15:40:01.698Z
+  node_type: memory type: feedback originSessionId: a3db5b56-cfbd-4990-a23d-3d0562a49e99 modified: 2026-11-07T15:40:01.698Z
 ---
 
 David chốt 07/11/2026: GitHub là bộ não để dùng với bất kỳ tài khoản Claude hay AI nào, làm ra cùng một chuẩn.

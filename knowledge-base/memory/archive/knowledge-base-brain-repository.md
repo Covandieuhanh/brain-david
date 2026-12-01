@@ -2,10 +2,7 @@
 name: co-so-tri-thuc-repo-david-claude
 description: "Repo riêng tư Covandieuhanh/brain-david là bộ não dùng chung cho mọi AI; bản trên máy ở ~/Documents/brain-david; \"cập nhật não\" = chạy automation/sync.sh --push"
 metadata:
-  node_type: memory
-  type: reference
-  originSessionId: 1714f485-e410-465f-b518-c19193e86187
-  modified: 2026-11-07T00:20:41.155Z
+  node_type: memory type: reference originSessionId: 1714f485-e410-465f-b518-c19193e86187 modified: 2026-11-07T00:20:41.155Z
 ---
 
 Bộ não dùng chung: https://github.com/Covandieuhanh/brain-david (Private), bản trên máy `~/Documents/brain-david`. Lập 05/11/2026.

@@ -61,6 +61,7 @@ Mỗi dòng là một cách phối hợp có phiếu chấm đạt; lần sau g�
 
 | Loại việc | Cách phối hợp | Phiếu việc chứng minh |
 |---|---|---|
+| Soát lời văn tự đủ nghĩa và cách hiểu chung của các AI | Claude chấm trước 20 câu ngẫu nhiên và trả lời câu hỏi khái niệm · Gemini trên Chrome và Codex chấm cùng câu theo người đọc chuẩn, Codex đọc thêm diff tìm chỗ bộ kiểm cho lọt · Claude so từng câu, viết lại mọi câu ít nhất một bên báo thiếu | phiếu `full-wording-standalone-audit` (01/12/2026), sổ `projects/ai-team/trial-log.md` |
 | Tổng hợp nỗi đau khách hàng từ nhiều nguồn | Gemini tìm số liệu thị trường kèm nguồn · ChatGPT đóng vai khách hàng để nói nỗi đau · Claude tổng hợp, đối chiếu tài liệu sản phẩm · Codex soát bản tổng hợp, chỉ ra nhận định thiếu căn cứ | `veltrix-customer-pain-points` (30/11/2026) |
 | Sửa luật và bộ kiểm của bộ não | Claude sửa và viết bài kiểm · Codex soát chỉ đọc, tìm trường hợp bộ kiểm cho lọt | `output-evaluation-three-categories` (30/11/2026) |
 
@@ -107,5 +108,5 @@ Nguồn duy nhất của các bước: [setup-guide.md](../../setup-guide.md), m
 
 - Lệnh `codex` không có trong đường dẫn lệnh khi Codex chỉ cài qua app ChatGPT: script tự tìm trong app; muốn chỉ định thì đặt biến `CODEX_BIN`.
 - Đăng nhập Gemini CLI trong bảng Terminal của app Claude báo "Authentication consent could not be obtained" và phiên không được lưu: chạy `GEMINI_FORCE_FILE_STORAGE=true NO_BROWSER=true gemini` (phiên lưu ở tệp trong `~/.gemini` thay cho Keychain, vì lượt chạy nền không đọc lại được Keychain; lối tắt `~/.local/bin/gemini` và `gemini-research.sh` cùng đặt biến này), David mở đường dẫn Google in ra, cho phép, chép mã về dán vào Terminal. Đăng nhập đã lưu khi `~/.gemini/google_accounts.json` có tài khoản ở khoá `active`; script dừng ngay (mã 4) nếu Gemini còn hỏi mở trang đăng nhập.
-- Gemini CLI chưa chọn cách đăng nhập thì báo "Please set an Auth method"; tệp `~/.gemini/settings.json` đặt `security.auth.selectedType` là `oauth-personal`, rồi David chạy `gemini` một lần để đăng nhập Google. Lệnh `gemini` nằm trong thư mục Node của nvm nên Terminal không nạp nvm báo "command not found": tạo lối tắt `~/.local/bin/gemini` là một tệp bash gọi thẳng `node` và `gemini.js` trong thư mục nvm mới nhất (lối tắt liên kết thường không đủ vì tệp gốc cần `node` trong đường dẫn lệnh).
+- Gemini dòng lệnh (Gemini CLI) chưa chọn cách đăng nhập thì báo "Please set an Auth method"; Claude đặt trong tệp `~/.gemini/settings.json` đặt `security.auth.selectedType` là `oauth-personal`, rồi David chạy `gemini` một lần để đăng nhập Google. Lệnh `gemini` nằm trong thư mục Node của nvm nên Terminal không nạp nvm báo "command not found": tạo lối tắt `~/.local/bin/gemini` là một tệp bash gọi thẳng `node` và `gemini.js` trong thư mục nvm mới nhất (lối tắt liên kết thường không đủ vì tệp gốc cần `node` trong đường dẫn lệnh).
 - Nhật ký Codex chứa nội dung tệp đã đọc, nên chữ "rate limit" trong tệp không được coi là hết hạn mức khi lượt chạy đã đạt.

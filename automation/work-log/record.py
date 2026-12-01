@@ -87,8 +87,7 @@ def locked(path):
 
 
 def store_root():
-    # Máy đã cài móc kèm kho riêng trước đợt đổi tên vẫn truyền tên biến cũ cho tới khi cài lại móc.
-    selected = Path(os.environ.get("WORK_LOG_DIRECTORY") or os.environ.get("DAVID_NHAT_KY_DIR") or str(HOME_STATE / "work-log"))  # keep-old-name
+    selected = Path(os.environ.get("WORK_LOG_DIRECTORY") or str(HOME_STATE / "work-log"))
     root = selected.expanduser().resolve()
     if root == REPO or REPO in root.parents or any((folder / ".git").exists() for folder in (root, *root.parents)):
         raise ValueError("Thư mục nhật ký phải nằm ngoài kho Git.")
@@ -139,10 +138,10 @@ def collect(source, session, hook, transcript=None, text=None, coverage="hook", 
     path = folder / (session_key + ".jsonl")
     with locked(path) as log:
         last = last_event(log)
-        # Tệp nhật ký ghi trước đợt đổi tên khoá vẫn đọc được vị trí cũ, để móc đang chạy không ghi lại cả lịch sử.
-        cursor = last.get("source_position", last.get("vi_tri_nguon", 0))  # keep-old-name
-        generation = last.get("source_generation", last.get("dot_nguon", 0))  # keep-old-name
-        sequence = last.get("sequence", last.get("thu_tu", 0))  # keep-old-name
+        # Tệp nhật ký ghi trước đợt đổi tên khoá được chuyển bằng automation/rename/migrate-work-log.py.
+        cursor = last.get("source_position", 0)
+        generation = last.get("source_generation", 0)
+        sequence = last.get("sequence", 0)
 
         def append(kind, payload):
             nonlocal sequence

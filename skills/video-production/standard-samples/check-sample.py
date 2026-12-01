@@ -52,10 +52,10 @@ for sample in json.load(open(os.path.join(HERE, "samples.json"), encoding="utf-8
             if is_podcast or not os.path.exists(base_video):
                 background_image = os.path.join(work_dir, "checks/motion", f"background@{seconds}.png")
                 if not os.path.exists(background_image): run("node", "preview-stills.mjs", f"background@{seconds}", cwd=motion_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                run("ffmpeg", "-v", "error", "-y", "-i", background_image, "-i", overlay_image, "-i", captions_image, "-filter_complex", "[0][1]overlay[a];[a][2]overlay", "-frames:v", "1", output_image)
+                run("ffmpeg", "-v", "error", "-y", "-i", background_image, "-i", overlay_image, "-i", captions_image, "-filter_complex", "[0][1]overlay[combined];[combined][2]overlay", "-frames:v", "1", output_image)
             else:
                 run("ffmpeg", "-v", "error", "-y", "-ss", str(seconds), "-i", base_video, "-i", overlay_image, "-i", captions_image, "-filter_complex",
-                    "[1]scale=iw:ih[o];[0][o]scale2ref[b][o2];[b][o2]overlay[a];[a][2]overlay", "-frames:v", "1", output_image)
+                    "[1]scale=iw:ih[overlay_scaled];[0][overlay_scaled]scale2ref[base_scaled][overlay_matched];[base_scaled][overlay_matched]overlay[combined];[combined][2]overlay", "-frames:v", "1", output_image)
             images.append(output_image)
     else:
         run("node", "stills.mjs", *map(str, sample["still_seconds"]), cwd=motion_dir, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -64,7 +64,7 @@ for sample in json.load(open(os.path.join(HERE, "samples.json"), encoding="utf-8
     new_sheet, standard_sheet = os.path.join(sample_dir, "new.jpg"), os.path.join(sample_dir, "standard.jpg"); contact_sheet(images, new_sheet)
     if APPROVE or not os.path.exists(standard_sheet):
         shutil.copy2(new_sheet, standard_sheet); results.append(f"{sample['name']}: CHỐT làm chuẩn"); continue
-    ssim_log = subprocess.run(["ffmpeg", "-v", "info", "-i", new_sheet, "-i", standard_sheet, "-lavfi", "[0][1]scale2ref[a][b];[a][b]ssim", "-f", "null", "-"],
+    ssim_log = subprocess.run(["ffmpeg", "-v", "info", "-i", new_sheet, "-i", standard_sheet, "-lavfi", "[0][1]scale2ref[new_scaled][standard_matched];[new_scaled][standard_matched]ssim", "-f", "null", "-"],
                               capture_output=True, text=True, env=NODE_ENVIRONMENT).stderr
     ssim_match = re.search(r"All:([\d.]+)", ssim_log)
     ssim = float(ssim_match.group(1)) if ssim_match else 0

@@ -1,5 +1,5 @@
 ---
-description: "Khối 19 (tạm ngưng): cách đăng, hẹn giờ lên YouTube, trang Facebook, TikTok qua trình duyệt; Claude không đăng, David tự đăng, gói đăng ở khối 15."
+description: "Khối 19 (tạm ngưng): cách đăng, hẹn giờ lên YouTube, trang Facebook, TikTok qua trình duyệt; Claude không đăng, David tự đăng, gói đăng ở khối phát hành (khối 15)."
 ---
 
 # Khối 19-posting: Đăng / hẹn giờ lên YouTube, trang Facebook, TikTok qua trình duyệt
@@ -8,12 +8,11 @@ description: "Khối 19 (tạm ngưng): cách đăng, hẹn giờ lên YouTube, 
 
 **Dùng trong:** skill `multichannel-distribution` bước 7 · **Đầu vào:** bản cuối + bài đăng trên trang xem kết quả, David đã nói "đăng" · `brand-profiles/channel.json` · `brand-profiles/david-brand-voice.md`
 **Đầu ra:** bài đã hẹn giờ (hoặc đăng) + ảnh chụp xác nhận · dòng "chờ đăng / đã đăng" trong sổ danh mục
-**Trạng thái:** các bước dưới lấy từ giao diện thật lúc đọc trang, chưa được kiểm bằng một lần bấm đăng thật. Ở lần đăng thật đầu tiên trên mỗi
-nền tảng, Claude làm chậm, chụp từng bước và sửa README này theo giao diện thật.
+**Trạng thái:** các bước dưới lấy từ giao diện thật lúc đọc trang, chưa được kiểm bằng một lần bấm đăng thật. Ở lần đăng thật đầu tiên trên mỗi nền tảng, Claude làm chậm, chụp từng bước và sửa README này theo giao diện thật.
 
 ## Luật an toàn (không ngoại lệ)
 - **Chỉ đăng khi David nói "đăng"**, đúng bản trên trang xem kết quả (video, chữ, kênh, giờ). Nếu đổi bất cứ điều gì sau khi duyệt thì Claude hỏi lại.
-  Chữ "đăng" nói trước khi có bản cuối (ví dụ "xong thì đăng") chưa được tính: Claude bàn giao bản cuối kèm gói đăng, không hỏi; chờ David nói "đăng" (`process-tree.md` mục 1, điểm chặn gửi tin, tài khoản và xoá).
+  Chữ "đăng" nói trước khi có bản cuối (ví dụ "xong thì đăng") chưa được tính: Claude bàn giao bản cuối kèm gói đăng, không hỏi; chờ David nói "đăng" (`process-tree.md` mục 1 "Điểm duyệt, chế độ tự chạy, không lệch quy trình", điểm chặn gửi tin, tài khoản và xoá).
 - **Không bao giờ nhập mật khẩu**, không đổi cài đặt tài khoản (tên, ảnh, bio, quyền) khi David chưa duyệt riêng việc đó.
 - **Ưu tiên hẹn giờ** (thứ Ba / thứ Sáu 20:00 giờ Việt Nam) bằng chức năng có sẵn của nền tảng để David huỷ được trước giờ bài lên; thiết bị không cần bật lúc bài lên.
 - **Facebook cá nhân:** Claude soạn câu, **David tự bấm chia sẻ** (tự động hoá tài khoản cá nhân dễ bị khoá).
@@ -29,8 +28,7 @@ nền tảng, Claude làm chậm, chụp từng bước và sửa README này th
 
 ## Trình duyệt
 - **Đọc / soạn / kiểm** (không cần tải file): trình duyệt riêng trong app (`mcp__Claude_Browser__*`) — David đã đăng nhập 3 nền tảng.
-- **Tải video lên** cần lệnh chọn file thì **Playwright CLI + Chrome hồ sơ riêng** (trình duyệt trong app không chọn file được; YouTube chặn
-  cách đưa file qua máy chủ cục bộ; Claude in Chrome giới hạn 10 MB/lần):
+- **Tải video lên** cần lệnh chọn file thì **Playwright CLI + Chrome hồ sơ riêng** (trình duyệt trong app không chọn file được; YouTube chặn cách đưa file qua máy chủ cục bộ; Claude in Chrome giới hạn 10 MB/lần):
   ```bash
   playwright-cli -s=mxh open <url> --browser=chrome --headed --persistent --profile="$HOME/.cache/david-mxh-chrome"
   playwright-cli -s=mxh snapshot            # lấy ref của ô chọn file / nút
@@ -49,8 +47,7 @@ nền tảng, Claude làm chậm, chụp từng bước và sửa README này th
 Shorts: video dọc tối đa 3 phút, theo cùng quy trình trên; tiêu đề ngắn + #Shorts không bắt buộc.
 
 ## Trang Facebook (Meta Business Suite) — Reels + bài viết
-- **Reels:** `https://business.facebook.com/latest/reels_composer/?asset_id=<page_id>` → "Thêm video" → `upload` → **Mô tả** (caption
-  theo giọng David + hashtag 2–3) → **Tiếp** (Chỉnh sửa: ảnh bìa = mốc khung bìa đề xuất) → **Tiếp** (Chia sẻ) → "Lên lịch" → ngày giờ → **Lên lịch**.
+- **Reels:** `https://business.facebook.com/latest/reels_composer/?asset_id=<page_id>` → "Thêm video" → `upload` → **Mô tả** (caption theo giọng David + hashtag 2–3) → **Tiếp** (Chỉnh sửa: ảnh bìa = mốc khung bìa đề xuất) → **Tiếp** (Chia sẻ) → "Lên lịch" → ngày giờ → **Lên lịch**.
 - **Bài viết chữ / ảnh:** Business Suite → Nội dung → Tạo bài viết → trang "<tên trang>" → nội dung → "Lên lịch".
 - Bài **Mời**: kiểm tra trang có nút "Gửi tin nhắn" (Messenger) — link `channels.fanpage.message_link`.
 

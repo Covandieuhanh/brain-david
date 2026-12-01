@@ -4,24 +4,18 @@ description: "Bộ nhận diện chung của mọi loại video: vị trí, thà
 
 # Bộ nhận diện chung — mọi loại video
 
-**Mọi loại video có cùng tiêu chuẩn** (vị trí, thành phần cố định, ngôn ngữ thiết kế). Chỉ **cái gì, lúc nào** của motion graphics là được
-chọn theo loại video và theo từng cảnh; thẩm mỹ theo một bộ nhận diện chung (mục 0). Nguồn code duy nhất: `brand-identity.js` (`frame(width, height)`), `corner-mark.jsx`, `timeline-bar.jsx`, `end-screen-body.jsx`,
-`design-tokens.js`, `brand.json`, `caption-styles.js`, `call-to-action.js`, `icons.jsx`. Mẫu 1 video, podcast, ghép vlog, highlight đều đọc ở đây.
+**Mọi loại video có cùng tiêu chuẩn** (vị trí, thành phần cố định, ngôn ngữ thiết kế). Chỉ **cái gì, lúc nào** của motion graphics là được chọn theo loại video và theo từng cảnh; thẩm mỹ theo một bộ nhận diện chung (mục 0 "Một bộ nhận diện cho cả kho"). Nguồn code duy nhất: `brand-identity.js` (`frame(width, height)`), `corner-mark.jsx`, `timeline-bar.jsx`, `end-screen-body.jsx`, `design-tokens.js`, `brand.json`, `caption-styles.js`, `call-to-action.js`, `icons.jsx`. Mẫu 1 video, podcast, ghép vlog, highlight đều đọc ở đây.
 
 ## 0. Một bộ nhận diện cho cả kho — lấy từ hình mẫu Sang Huỳnh
 
 > "Về thẩm mỹ thì tôi chỉ cần duy nhất 1 thứ là người xem có thể nhận diện được dù xem video nào cũng là của cùng 1 người làm." — David
 
 **Luật (nguồn duy nhất, các tệp khác chỉ trỏ về đây):** Mọi hiệu ứng trong kho dùng chung một bộ nhận diện lấy từ hình mẫu Sang Huỳnh:
-màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp, rồi viết lại một lần ở kho
-theo bộ nhận diện này, chụp ảnh thử ở khung dọc và ngang, David duyệt rồi mới dùng. Khi dựng video, AI chỉ chọn trong kho đã duyệt, không
-đổi thẩm mỹ từng cảnh.
+màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp, rồi viết lại một lần ở kho theo bộ nhận diện này, chụp ảnh thử ở khung dọc và ngang, David duyệt rồi mới dùng. Khi dựng video, AI chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh.
 
-**Vì sao:** một bộ nhận diện duy nhất giúp người xem nhận ra video của David ở bất kỳ video nào; Sang Huỳnh là hình mẫu đã được người xem
-thật kiểm qua, còn thẩm mỹ tự dựng hoặc phối nhiều bộ trong một video hay sinh lỗi nhỏ.
+**Vì sao:** một bộ nhận diện duy nhất giúp người xem nhận ra video của David ở bất kỳ video nào; Sang Huỳnh là hình mẫu đã được người xem thật kiểm qua, còn thẩm mỹ tự dựng hoặc phối nhiều bộ trong một video hay sinh lỗi nhỏ.
 
-**Bộ nhận diện** (mã nguồn duy nhất: `design-tokens.js`; số đo gốc: `../layout-design/reference-sources/sang-huynh-claude-graphics-2026-11-07.md`
-mục "Giao diện đo"). Ba biến thể của cùng một bộ, Sang Huỳnh dùng cả ba:
+**Bộ nhận diện** (mã nguồn duy nhất: `design-tokens.js`; số đo gốc: `../layout-design/reference-sources/sang-huynh-claude-graphics-2026-11-07.md` mục "Giao diện đo"). Ba biến thể của cùng một bộ, Sang Huỳnh dùng cả ba:
 
 | Biến thể (`theme`) | Dùng cho | Nền | Thẻ | Chữ | Chữ phụ | Màu nhấn |
 |---|---|---|---|---|---|---|
@@ -36,21 +30,16 @@ mục "Giao diện đo"). Ba biến thể của cùng một bộ, Sang Huỳnh d
 - **Bo góc:** thẻ bo mềm vừa phải, chip và viên thuốc bo tròn; không dùng góc vuông sắc lẫn bo tròn quá mức trong cùng một cảnh.
 - **Bóng:** bóng mềm, không viền cứng; bộ tối bóng đen đậm vừa, hai bộ sáng bóng nâu rất nhẹ (độ đậm ở khoá `shadowOpacity`).
 - **Nghĩa màu:** xanh lục là "nên", đỏ là "tránh", dùng cho dấu tích và dấu gạch; hai màu này nằm ở khoá màu "nên" và khoá màu "tránh" trong `design-tokens.js`.
-- **Màu nhấn khoá cứng:** Sang Huỳnh đổi màu nhấn theo từng video; kho khoá theo hai màu đo được (đất nung trên nền sáng, đỏ cá hồi trên nền tối),
-  không đổi màu nhấn theo video.
+- **Màu nhấn khoá cứng:** Sang Huỳnh đổi màu nhấn theo từng video; kho khoá theo hai màu đo được (đất nung trên nền sáng, đỏ cá hồi trên nền tối), không đổi màu nhấn theo video.
 
 Cách áp dụng:
-1. Mỗi loại cảnh có một biến thể cố định (bảng `THEME_OF` trong `design-tokens.js`; loại không có trong bảng dùng `channel`). `props.theme` chỉ
-   nhận ba tên `channel`, `sang-huynh-light`, `sang-huynh-card`; công cụ `check-effects-have-models.py` chặn tên khác.
-2. Thành phần cố định ở mục 1 (dấu góc, phụ đề, thanh thời gian, màn chốt, thẻ cuối) cũng vẽ theo bộ tối `channel` qua token. Intro và thumbnail
-   có quy trình riêng nên giữ thiết kế đã được David duyệt.
+1. Mỗi loại cảnh có một biến thể cố định (bảng `THEME_OF` trong `design-tokens.js`; loại không có trong bảng dùng `channel`). `props.theme` chỉ nhận ba tên `channel`, `sang-huynh-light`, `sang-huynh-card`; công cụ `check-effects-have-models.py` chặn tên khác.
+2. Thành phần cố định ở mục 1 (dấu góc, phụ đề, thanh thời gian, màn chốt, thẻ cuối) cũng vẽ theo bộ tối `channel` qua token. Intro và thumbnail có quy trình riêng nên giữ thiết kế đã được David duyệt.
 3. **Học từ hình mẫu khác:** lấy bố cục, vị trí so với người, thứ tự hiện, chuyển động, nhịp; số đo màu và font của mẫu đó chỉ là tư liệu.
    Viết lại một lần trong kho theo bộ nhận diện này, chụp ảnh thử khung dọc và khung ngang, David duyệt rồi mới đưa vào danh mục dùng được.
-4. **Giá trị của AI khi dựng là phân tích và chọn:** đọc nội dung đang nói, chọn hiệu ứng đã duyệt hợp với nội dung đó, đặt đúng lúc, đúng chỗ
-   trống. Không đổi màu, font, nền của từng cảnh. Nội dung không có hiệu ứng đã duyệt nào hợp thì giữ người và phụ đề, không tự chế hiệu ứng mới.
+4. **Giá trị của AI khi dựng là phân tích và chọn:** đọc nội dung đang nói, chọn hiệu ứng đã duyệt hợp với nội dung đó, đặt đúng lúc, đúng chỗ trống. Không đổi màu, font, nền của từng cảnh. Nội dung không có hiệu ứng đã duyệt nào hợp thì giữ người và phụ đề, không tự chế hiệu ứng mới.
    Mẫu đòi điều kiện mà cảnh không có thì chọn hiệu ứng khác.
-5. Hiệu ứng tự chế không có hình mẫu nằm trong `../layout-design/archived-effects.json` và bị chặn cho video mới. **Ngoại lệ tạm:** video podcast
-   (`edit-podcast`) giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu podcast, nhưng vẫn vẽ theo bộ nhận diện này.
+5. Hiệu ứng tự chế không có hình mẫu nằm trong `../layout-design/archived-effects.json` và bị chặn cho video mới. **Ngoại lệ tạm:** video podcast (`edit-podcast`) giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu podcast, nhưng vẫn vẽ theo bộ nhận diện này.
 
 Sửa bộ nhận diện (màu, font) là sửa màu chủ đạo và chữ ký nhận diện: hỏi David trước, rồi sửa đúng một chỗ ở `design-tokens.js`.
 
@@ -73,35 +62,24 @@ Mẫu tiêu đề theo bộ nhận diện: nhãn nhỏ in hoa màu nhấn → ch
 
 Luật kèm theo:
 - **Không dùng logo nền tảng, không dùng nút phát đỏ** ở bất kỳ thẻ nào.
-- Mọi lớp phủ góc trên nằm **dưới** `brand.bottom` (`BRAND_BOT`); mọi lớp phủ đáy nằm **trên** phụ đề và thanh thời gian. Không dùng
-  số vị trí của khung dọc cho khung ngang.
-- **Video dọc ngắn** (Reels/TikTok/Shorts — dọc tối đa 90 s, mọi highlight khung dọc, podcast dọc trích ngắn): **không có thanh thời gian, không có thẻ
-  cuối**; màn chốt hiện câu nguyên văn ngay trên khung hình (không thu nhỏ video), video kết thúc ở chữ cuối để tự lặp lại. Lý do: nền tảng đã
-  có thanh riêng, "còn 0:20" và màn "hết rồi" khiến người xem lướt đi, thẻ cuối làm ngắt vòng lặp. Phần dẫn về bản đầy đủ / mời bình luận
-  đặt ở caption và bình luận ghim. Công cụ tự nhận biết (`isShortVertical()` trong `brand-identity.js`, `SHORT_VERTICAL` trong `progress-bar.js`).
-- Chỉ định thủ công: thanh thời gian `project.timelineBar` / thẻ cuối `project.endCard` (mẫu 1 video, podcast) · `export const TIMELINE_BAR` /
-  `END_CARD` (cut-list.js mẫu ghép).
+- Mọi lớp phủ góc trên nằm **dưới** `brand.bottom` (`BRAND_BOT`); mọi lớp phủ đáy nằm **trên** phụ đề và thanh thời gian. Không dùng số vị trí của khung dọc cho khung ngang.
+- **Video dọc ngắn** (Reels/TikTok/Shorts — dọc tối đa 90 s, mọi highlight khung dọc, podcast dọc trích ngắn): **không có thanh thời gian, không có thẻ cuối**; màn chốt hiện câu nguyên văn ngay trên khung hình (không thu nhỏ video), video kết thúc ở chữ cuối để tự lặp lại. Lý do: nền tảng đã có thanh riêng, "còn 0:20" và màn "hết rồi" khiến người xem lướt đi, thẻ cuối làm ngắt vòng lặp. Phần dẫn về bản đầy đủ / mời bình luận đặt ở caption và bình luận ghim. Công cụ tự nhận biết (`isShortVertical()` trong `brand-identity.js`, `SHORT_VERTICAL` trong `progress-bar.js`).
+- Chỉ định thủ công: thanh thời gian `project.timelineBar` / thẻ cuối `project.endCard` (mẫu 1 video, podcast) · `export const TIMELINE_BAR` / `END_CARD` (cut-list.js mẫu ghép).
 - Highlight có thanh của cả tập gốc (`HIGHLIGHTS.bar`) thì thanh đó thay thế thanh thường, cùng vị trí.
 
 ## 2. Phần tự do (motion graphics)
 
-Bố cục và hiệu ứng bên trong video (thẻ, chữ to, minh hoạ, sơ đồ, người vào ô, màn chương, điểm nhấn trên người…) được chọn theo nội dung,
-theo danh mục `../layout-design/layout.md`, chỉ trong kho đã duyệt và theo bộ nhận diện ở mục 0. Tự do về **cái gì, lúc nào**; không tự do về **vị trí các thành phần cố định** ở mục 1.
+Bố cục và hiệu ứng bên trong video (thẻ, chữ to, minh hoạ, sơ đồ, người vào ô, màn chương, điểm nhấn trên người…) được chọn theo nội dung, theo danh mục `../layout-design/layout.md`, chỉ trong kho đã duyệt và theo bộ nhận diện ở mục 0. Tự do về **cái gì, lúc nào**; không tự do về **vị trí các thành phần cố định** ở mục 1.
 
-**Chữ nhấn trên người nói** (`pow`, kể cả thẻ tiêu đề mở đầu): không chạm vào mặt, không dùng nền tối mờ phủ hình, vì chữ chồng lên mặt và nền
-đen mờ làm mất thẩm mỹ. Kiểu chuẩn là **nhãn dán**: mỗi dòng một nhãn đặc màu (dòng trước nền trắng chữ sẫm, dòng cuối nền màu nhấn chữ
-sẫm), căn đáy theo đáy dải phụ đề (lúc này phụ đề nhường), khối chữ nằm ở vùng ngực, bụng, xa cằm. Code: `Pow` trong mẫu ghép `show.jsx`.
+**Chữ nhấn trên người nói** (`pow`, kể cả thẻ tiêu đề mở đầu): không chạm vào mặt, không dùng nền tối mờ phủ hình, vì chữ chồng lên mặt và nền đen mờ làm mất thẩm mỹ. Kiểu chuẩn là **nhãn dán**: mỗi dòng một nhãn đặc màu (dòng trước nền trắng chữ sẫm, dòng cuối nền màu nhấn chữ sẫm), căn đáy theo đáy dải phụ đề (lúc này phụ đề nhường), khối chữ nằm ở vùng ngực, bụng, xa cằm. Code: `Pow` trong mẫu ghép `show.jsx`.
 
 ## 3. Sửa bộ nhận diện
 
 1. Sửa đúng một chỗ trong thư mục này (không viết số vị trí riêng trong mẫu dựng).
-2. Chụp kiểm cả khung ngang lẫn dọc, mỗi loại một dự án đã duyệt: podcast ngang (`episode-becoming-a-trainer/2-full-version`), clip podcast dọc
-   (`episode-becoming-a-trainer/3-highlights/clip-A`), video người nói ngang (`episode-focus/2-full-version`, `episode-daily-walking/2-full-version`),
-   clip người nói dọc (`episode-*/3-highlights/clip-A` của 4 video cũ).
+2. Chụp kiểm cả khung ngang lẫn dọc, mỗi loại một dự án đã duyệt: podcast ngang (`episode-becoming-a-trainer/2-full-version`), clip podcast dọc (`episode-becoming-a-trainer/3-highlights/clip-A`), video người nói ngang (`episode-focus/2-full-version`, `episode-daily-walking/2-full-version`), clip người nói dọc (`episode-*/3-highlights/clip-A` của 4 video cũ).
 3. Push lên GitHub.
 
 ## 4. Còn thiếu (ghi lại để không quên)
 
-- **Mẫu ghép khung ngang:** vùng an toàn, dấu góc, thanh thời gian, phụ đề, màn chốt (ô video 50 % bề ngang), `pow` (`x`) và thẻ `title`
-  `over` đã kiểm ở highlight ngang `episode-marketing-pain-points-and-needs`. Thẻ địa điểm, thẻ tên, thẻ cuối vẫn đặt số theo khung dọc, chưa kiểm;
+- **Mẫu ghép khung ngang:** vùng an toàn, dấu góc, thanh thời gian, phụ đề, màn chốt (ô video 50 % bề ngang), `pow` (`x`) và thẻ `title` `over` đã kiểm ở highlight ngang `episode-marketing-pain-points-and-needs`. Thẻ địa điểm, thẻ tên, thẻ cuối vẫn đặt số theo khung dọc, chưa kiểm;
   khi làm vlog ngang đầu tiên thì chụp kiểm kỹ và sửa các thành phần đó theo `frame()`.

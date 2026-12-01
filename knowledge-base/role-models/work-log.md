@@ -29,14 +29,12 @@ Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số 
 - Câu hỏi: các bộ óc hàng đầu thế giới suy nghĩ, học, giải quyết vấn đề thế nào; khung của cố vấn chiến lược của David đúng tới đâu.
 - Mẫu: 17 (Aristotle, Descartes, Musk, Feynman, Luhmann, Pólya, Toyota, Munger, Dalio, Kahneman, Popper, Meadows, Deming, Boyd, Argyris,
   Kolb, Kirkpatrick); bản gốc miễn phí hợp pháp có cho khoảng một nửa số người, phần còn lại dùng bản tóm tắt được công nhận, sách cần mua ghi ở README tài liệu.
-- Kết luận: khung của cố vấn cùng loại với các vòng tư duy nổi tiếng nhất (Pólya, Deming, Argyris) và gọn hơn; bổ sung phép thử hai loại vấn đề,
-  đo trước khi làm, năm câu kiểm sai, đo học bằng thay đổi.
+- Kết luận: khung của cố vấn cùng loại với các vòng tư duy nổi tiếng nhất (Pólya, Deming, Argyris) và gọn hơn; bổ sung phép thử hai loại vấn đề, đo trước khi làm, năm câu kiểm sai, đo học bằng thay đổi.
 - Áp dụng: `../root-thinking.md` (tầng 0 (trục)), `../business-model.md` mục 5–6.
 
 ## 23/11/2026 — 2.9 độ dài thẻ thương hiệu, intro (việc #41)
 - Câu hỏi: intro thương hiệu của kênh lớn dài bao nhiêu, đặt ở đâu.
-- Mẫu: 4 tập thật (The Diary Of A CEO, Mel Robbins Podcast, Tony Robbins Podcast, Vietcetera "10.000 hours"), xem 100 giây đầu, trích thành lưới mỗi giây
-  một khung hình; thêm bài hướng dẫn (Renderforest, Marmoset: 1–10 giây).
+- Mẫu: 4 tập thật (The Diary Of A CEO, Mel Robbins Podcast, Tony Robbins Podcast, Vietcetera "10.000 hours"), xem 100 giây đầu, trích thành lưới mỗi giây một khung hình; thêm bài hướng dẫn (Renderforest, Marmoset: 1–10 giây).
 - Kết luận: thẻ thương hiệu 4–11 giây, sau đoạn mở đầu thu hút người xem 45–60 giây.
 - Áp dụng: intro bản 7 dài 12,7 giây kể cả 2 giây nhạc nhỏ dần (`brand-intro.md`). Chưa đủ 5 mẫu tập thật: lần sau bổ sung.
 

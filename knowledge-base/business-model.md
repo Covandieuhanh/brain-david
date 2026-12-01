@@ -26,7 +26,7 @@ Ví dụ: vận hành tài chính thế nào · vận hành thị trường th�
 |---|---|---|---|
 | **Tài chính** | **Hướng 1, tài chính**: giao dịch hàng hoá | thị trường giao dịch hàng hoá và mọi thông tin, dữ liệu liên quan đến tài chính | marketing, khách hàng, phát triển bản thân |
 | **Thị trường** | **Hướng 3, giải pháp công nghệ và AI** | marketing, khách hàng, nhu cầu, kênh, **kể cả của chính người xem**; đây cũng là dữ liệu rất tốt để làm giải pháp công nghệ; **thiết kế ứng dụng web theo yêu cầu** (David 30/11/2026) | giao dịch hàng hoá; phát triển con người |
-| **Con người** | **Hướng 2, trainer định hướng** | **chỉ phát triển con người**. David lấy **trụ cột kinh doanh liên quan đến chín kỹ năng** (mục 3) để định hướng và phát triển con người; **gốc của phần này là từ trường số** (`metaphysics-base-data.md` mục 7); môi trường là **hệ 135**, nơi có sinh hoạt chung có phí (David 30/11/2026) | marketing, khách hàng, thị trường (thuộc hướng 3) |
+| **Con người** | **Hướng 2, trainer định hướng** | **chỉ phát triển con người**. David lấy **trụ cột kinh doanh liên quan đến chín kỹ năng** (mục 3) để định hướng và phát triển con người; **gốc của phần này là từ trường số** (`metaphysics-base-data.md` mục 7 "Từ trường số"); môi trường là **hệ 135**, nơi có sinh hoạt chung có phí (David 30/11/2026) | marketing, khách hàng, thị trường (thuộc hướng 3) |
 
 Cách phân loại khi một ý liên quan tới nhiều phạm trù: Claude hỏi "ý này giúp người nghe làm gì?" — hiểu và giao dịch hàng hoá (Tài chính), hiểu khách hàng và thị trường để làm giải pháp (Thị trường), hay phát triển chính con người họ (Con người). Khi ý liên quan tới hai phạm trù, Claude gán phạm trù chính và ghi "dùng lại ở hướng X" (khối 00 mục 0b). **Ngoài ba hướng thì không dùng, không truyền thông** (David 25/11/2026): ba hướng đã xác định, nên nội dung không thuộc hướng nào (đời thường, hành trình không dẫn tới đâu…) không được làm thành bài, video hay kết quả nào. Mọi lời David nói đã nằm trong nhật ký, danh sách ý tưởng và phân loại, nên không mất thông tin. **Với nội dung đời thường, hành trình hay ý Claude chưa phân loại được, Claude hỏi David để sắp xếp** (ở chế độ tự chạy: Claude không dừng toàn bộ việc, gom thành câu hỏi trong báo cáo cuối, phần đó để chưa làm). Claude phân loại theo đích mà ý đó dẫn tới, không theo hình thức bề ngoài: ví dụ David kể hành trình của mình dẫn tới việc dùng từ trường số để định hướng con người thì thuộc **hướng 2**.
 Khớp với các file tư duy: ba phạm trù ở đây cũng là phép bóc tách khối 1 của `root-thinking.md`.
@@ -38,8 +38,7 @@ Khớp với các file tư duy: ba phạm trù ở đây cũng là phép bóc t�
 ## 3. Chín kỹ năng và ngành nghề (khung gốc của mọi việc kinh doanh)
 
 David chốt 23/11/2026: *"trong kinh doanh và trong công việc liên quan thì chúng ta sẽ có 4 bước thành công và 9 kỹ năng ngành nghề."*
-Mọi thứ liên quan đến kinh doanh lấy chín mục này làm gốc. Khi trao đổi, Claude vẫn dùng đánh giá và thuật ngữ thông dụng của xã hội, nhưng dần chuẩn hoá về
-chín mục (gặp một khái niệm xã hội mới thì Claude ghi khái niệm đó thuộc số nào). David sẽ bổ sung dần từng mục; mục nào chưa có nội dung thêm thì để nguyên.
+Mọi thứ liên quan đến kinh doanh lấy chín mục này làm gốc. Khi trao đổi, Claude vẫn dùng đánh giá và thuật ngữ thông dụng của xã hội, nhưng dần chuẩn hoá về chín mục (gặp một khái niệm xã hội mới thì Claude ghi khái niệm đó thuộc số nào). David sẽ bổ sung dần từng mục; mục nào chưa có nội dung thêm thì để nguyên.
 
 Khi phân tích vấn đề kinh doanh, dùng chín kỹ năng và ngành nghề để gọi tên chức năng đang xét rồi bóc tách bằng Tài chính, Thị trường và Con người. Phạm vi định hướng kinh doanh cá nhân và cách luận số nằm trong [dữ liệu gốc Từ trường số](metaphysics-base-data.md#7-từ-trường-số-nội-dung-hướng-trainer-và-công-cụ-số-học).
 
@@ -73,19 +72,17 @@ Chọn và ghép các phần phù hợp với tình huống. Một tình huống
 ### Lưu ý khi áp dụng khung
 
 - **Quy tắc đi trước nhân tình, người quen không chen hàng:** khi điều hành, làm việc với đối tác hay phục vụ khách, quy tắc đã thống nhất (quy trình, chính sách, thứ tự, điều kiện) áp dụng như nhau cho mọi người; quan hệ thân quen không được dùng để vượt quy tắc hay chen lên trước người khác. Gốc: Điều hành (số 6, nhánh quy trình và văn hoá) và Kinh doanh (số 8, nhánh chính sách), góc Con người.
-- **Hợp tác xem phương án, vấn đề xem kết quả:** khi bàn hợp tác, đánh giá bên kia bằng phương án cụ thể họ đưa ra (làm gì, ai làm, nguồn lực, lợi ích các bên), không bằng lời hứa hay cảm tình; khi xử lý vấn đề, đánh giá bằng kết quả đạt theo tiêu chí đã đặt, không bằng lời giải thích hay công sức đã bỏ ra. Gốc: Đàm phán (số 2) và nhánh đối tác của Điều hành (số 6) cho vế hợp tác; vòng kết quả hoặc vấn đề ở mục 5 cho vế vấn đề.
+- **Hợp tác xem phương án, vấn đề xem kết quả:** khi bàn hợp tác, đánh giá bên kia bằng phương án cụ thể họ đưa ra (làm gì, ai làm, nguồn lực, lợi ích các bên), không bằng lời hứa hay cảm tình; khi xử lý vấn đề, đánh giá bằng kết quả đạt theo tiêu chí đã đặt, không bằng lời giải thích hay công sức đã bỏ ra. Gốc: Đàm phán (số 2) và nhánh đối tác của Điều hành (số 6) cho vế hợp tác; vòng kết quả hoặc vấn đề ở mục 5 "Hai đánh giá và vòng giải quyết vấn đề" cho vế vấn đề.
 
 ## 5. Hai đánh giá và vòng giải quyết vấn đề
 
-David chốt 23/11/2026 (học từ cố vấn chiến lược): *"sau cái bước thực thi này thì chúng ta sẽ có 2 kết quả xảy ra. Một là được thì nó sẽ ra
-kết quả. Còn 2 là không được thì nó sẽ ra vấn đề… Giả sử như xử lý được vấn đề này ngay thì sau khi xử lý thì sẽ lại tiếp tục ra kết quả.
+David chốt 23/11/2026 (học từ cố vấn chiến lược): *"sau cái bước thực thi này thì chúng ta sẽ có 2 kết quả xảy ra. Một là được thì nó sẽ ra kết quả. Còn 2 là không được thì nó sẽ ra vấn đề… Giả sử như xử lý được vấn đề này ngay thì sau khi xử lý thì sẽ lại tiếp tục ra kết quả.
 Còn nếu vấn đề này là thứ không thể xử lý thì chúng ta sẽ quay lại bước kế hoạch, tức là thay đổi kế hoạch."*
 
 - **Kết quả phải có tiêu chí đánh giá thì mới gọi là kết quả** (David 30/11/2026: *"kết quả là cần phải có tiêu chí để đánh giá thì mới gọi là kết quả"*). Tiêu chí đặt cùng mục tiêu, trước khi thực thi: tiêu chí chuẩn của mọi đầu ra là ba phạm trù và câu hỏi chấm ở mục 5b. Khi giao, phiếu chấm ghi phán định và bằng chứng theo đúng các tiêu chí đó.
 - Sau bước Thực thi, đối chiếu đầu ra với mục tiêu và tiêu chí để xác định **Kết quả** hoặc **Vấn đề** (điều khiến chưa đạt kết quả). **Giải pháp** là cách xử lý vấn đề.
 - Vấn đề **xử lý được ngay** thì xử lý, rồi ra kết quả.
-- Vấn đề **không xử lý được** thì quay lại **Kế hoạch**: đổi kế hoạch, dẫn tới đổi quy trình và cách thực thi, rồi thực thi lại; sau đó lại ra
-  kết quả hoặc vấn đề.
+- Vấn đề **không xử lý được** thì quay lại **Kế hoạch**: đổi kế hoạch, dẫn tới đổi quy trình và cách thực thi, rồi thực thi lại; sau đó lại ra kết quả hoặc vấn đề.
 - Người làm không hạ mục tiêu để coi như đạt.
 
 ```
@@ -95,12 +92,11 @@ Mục tiêu → Kế hoạch → Quy trình → Thực thi → Kết quả
               └──────────────────────────────── không xử lý được ┘
 ```
 
-Cách phân biệt "xử lý được ngay" với "không xử lý được" (vấn đề ở cách làm hay ở giả định của kế hoạch), cách đo trước khi thực thi, cách
-tìm nguyên nhân gốc: [root-thinking.md](root-thinking.md) khối 2 (Hành động).
+Cách phân biệt "xử lý được ngay" với "không xử lý được" (vấn đề ở cách làm hay ở giả định của kế hoạch), cách đo trước khi thực thi, cách tìm nguyên nhân gốc: [root-thinking.md](root-thinking.md) khối 2 (Hành động).
 
 ### 5b. Phiếu chấm ba phạm trù cho mọi đầu ra giao David
 
-David duyệt 30/11/2026 ("ok làm đi"; "duyệt, thông tin đúng đó"): mọi đầu ra AI giao cho David, ở bất kỳ phiên nào, đều kèm phiếu chấm theo ba phạm trù gốc ở mục 1, để David đánh giá nhanh mà không phải đọc lại toàn bộ. Phiếu chấm là tiêu chí đánh giá theo nguyên lý ở mục 5: có tiêu chí thì mới gọi là kết quả. Đây là nguồn duy nhất của phiếu chấm; báo cáo giao ở nơi khác chỉ trỏ về đây. Có hai cách chấm, theo loại đầu ra.
+David duyệt 30/11/2026 ("ok làm đi"; "duyệt, thông tin đúng đó"): mọi đầu ra AI giao cho David, ở bất kỳ phiên nào, đều kèm phiếu chấm theo ba phạm trù gốc ở mục 1 "Ba phạm trù gốc", để David đánh giá nhanh mà không phải đọc lại toàn bộ. Phiếu chấm là tiêu chí đánh giá theo nguyên lý ở mục 5 "Hai đánh giá và vòng giải quyết vấn đề": có tiêu chí thì mới gọi là kết quả. Đây là nguồn duy nhất của phiếu chấm; báo cáo giao ở nơi khác chỉ trỏ về đây. Có hai cách chấm, theo loại đầu ra.
 
 **Cách chấm thứ nhất — đầu ra xử lý một vấn đề** (tài liệu, công cụ, quy trình, giải pháp, sửa bộ não). Vấn đề nào cũng phân đủ được ba phạm trù, nên chấm đủ cả ba:
 
@@ -113,10 +109,10 @@ David duyệt 30/11/2026 ("ok làm đi"; "duyệt, thông tin đúng đó"): m�
 - Mỗi phạm trù ghi đúng một trong hai: **Kết quả** (đạt mục tiêu ở góc đó, có bằng chứng) hoặc **Vấn đề** (điều khiến chưa đạt).
 - **Người dùng cuối** là người dùng chính đầu ra đó: khách hàng hay người xem với sản phẩm bán ra; David hoặc đội với đầu ra nội bộ (sửa bộ não, công cụ, quy trình). Bằng chứng Thị trường của đầu ra nội bộ là đầu ra đã chạy đúng trên việc thật của người dùng đó.
 - Không chấm cao hơn bằng chứng: chưa có bằng chứng về người dùng cuối thì Thị trường là Vấn đề, không ghi Kết quả.
-- Phạm trù là Vấn đề thì đi theo vòng ở mục 5: vấn đề ở cách làm, xử lý được ngay thì xử lý rồi chấm lại; vấn đề ở giả định của kế hoạch thì quay lại Kế hoạch (việc chưa có quy trình thì trình lại kế hoạch cho David). Vấn đề cần David quyết thì ghi vào phần "cần David xác nhận" của báo cáo giao.
+- Phạm trù là Vấn đề thì đi theo vòng ở mục 5 "Hai đánh giá và vòng giải quyết vấn đề": vấn đề ở cách làm, xử lý được ngay thì xử lý rồi chấm lại; vấn đề ở giả định của kế hoạch thì quay lại Kế hoạch (việc chưa có quy trình thì trình lại kế hoạch cho David). Vấn đề cần David quyết thì ghi vào phần "cần David xác nhận" của báo cáo giao.
 - Mẫu ghi một dòng trong báo cáo giao: `Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …`.
 
-**Cách chấm thứ hai — đầu ra là nội dung** (video, clip, bài đăng). Ba phạm trù chính là ba hướng nghề ở mục 1b: Tài chính là giao dịch hàng hoá và thông tin tài chính; Thị trường là giải pháp công nghệ và AI, thiết kế ứng dụng web theo yêu cầu; Con người là trainer định hướng mô hình kinh doanh với từ trường số, môi trường là hệ 135.
+**Cách chấm thứ hai — đầu ra là nội dung** (video, clip, bài đăng). Ba phạm trù chính là ba hướng nghề ở mục 1b "Ba phạm trù chính là ba hướng nghề của David": Tài chính là giao dịch hàng hoá và thông tin tài chính; Thị trường là giải pháp công nghệ và AI, thiết kế ứng dụng web theo yêu cầu; Con người là trainer định hướng mô hình kinh doanh với từ trường số, môi trường là hệ 135.
 - Mỗi hướng ghi một trong ba: **Kết quả** (nội dung phục vụ hướng đó, kèm ý hay đoạn cụ thể), **Vấn đề** (nội dung định phục vụ hướng đó mà chưa đạt), hoặc **Không có** (nội dung không có phần cho hướng đó, kèm lý do ngắn).
 - Nội dung không đủ cho cả ba hướng thì chỉ báo lại là thiếu hướng nào; **Không có** là thông tin báo cáo, không phải lỗi phải sửa, và không được thêm lời vào miệng David để đủ hướng (luật video đúng nguyên văn lời David).
 - Mẫu: `Tài chính: Không có – video không nói về giao dịch · Thị trường: Kết quả – đoạn 2:10 về tự động hoá chăm khách · Con người: Kết quả – màn chốt về tự chủ`.
@@ -128,8 +124,7 @@ Ví dụ chấm thật theo cách chấm thứ nhất (chính việc thêm phi�
 
 ## 6. Ba bước học và thay đổi: Đào tạo · Áp dụng · Thay đổi
 
-David học từ cố vấn chiến lược (23/11/2026). Chưa có **thay đổi** thì chưa học xong. Khung này dùng cho cả cách bộ não học lẫn cách David dạy học
-viên; thước đo là người học làm khác đi và tự tạo ra kết quả. Cách dùng: [root-thinking.md](root-thinking.md) khối 3 (Học và thay đổi).
+David học từ cố vấn chiến lược (23/11/2026). Chưa có **thay đổi** thì chưa học xong. Khung này dùng cho cả cách bộ não học lẫn cách David dạy học viên; thước đo là người học làm khác đi và tự tạo ra kết quả. Cách dùng: [root-thinking.md](root-thinking.md) khối 3 (Học và thay đổi).
 
 ## 7. Dùng trong nghề của David
 

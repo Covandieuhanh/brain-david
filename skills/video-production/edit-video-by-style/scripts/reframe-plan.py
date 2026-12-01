@@ -209,9 +209,9 @@ def apply():
                       f"crop@reframe=w={cropped_width}:h={height}:x={crop_left(first_center)}:y=0,scale=1080:1920:flags=lanczos,setsar=1")
     if wide_ranges:
         enable_expression = "+".join(f"between(t,{start:.3f},{end:.3f})" for start, end in wide_ranges)
-        filter_graph = (f"[0:v]split=3[a][b][c];[a]{reframe_filter}[reframed];"
-                        f"[b]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=30,eq=brightness=-0.2[background];"
-                        f"[c]scale=1080:-2:flags=lanczos[foreground];[background][foreground]overlay=0:(H-h)/2,setsar=1[wide];"
+        filter_graph = (f"[0:v]split=3[reframe_source][background_source][foreground_source];[reframe_source]{reframe_filter}[reframed];"
+                        f"[background_source]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=30,eq=brightness=-0.2[background];"
+                        f"[foreground_source]scale=1080:-2:flags=lanczos[foreground];[background][foreground]overlay=0:(H-h)/2,setsar=1[wide];"
                         f"[wide][reframed]overlay=0:0:enable='not({enable_expression})'[v]")
     else:
         filter_graph = f"[0:v]{reframe_filter}[v]"

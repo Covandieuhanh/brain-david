@@ -10,7 +10,7 @@ export PATH=/opt/homebrew/bin:$PATH
 export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 SKILL_DIR=${0:A:h:h}
 MODEL=~/whisper-models/ggml-large-v3-turbo.bin
-NAME=${1:?thiếu tên ngắn}; shift
+NAME="${1:?Thiếu tên ngắn của dự án.}"; shift
 CLIPS=(); REFERENCE=""; STYLE_FROM=""
 while (( $# )); do
   case "$1" in

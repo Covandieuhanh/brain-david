@@ -5,13 +5,11 @@ description: "Tài liệu nguồn của bộ tư duy gốc: mục lục 17 phi�
 # Tài liệu nguồn của bộ tư duy gốc
 
 Đây là tầng dữ liệu (tầng 3): ghi lại đã học gì, từ ai, nguồn nào. Bản chưng cất dùng hằng ngày là
-[`knowledge-base/root-thinking.md`](../../knowledge-base/root-thinking.md) (tầng 0). Nghiên cứu theo lá A8
-([research-process.md](../../knowledge-base/role-models/research-process.md)), ngày 23/11/2026, 17 hình mẫu.
+[`knowledge-base/root-thinking.md`](../../knowledge-base/root-thinking.md) (tầng 0). Nghiên cứu theo lá A8 ([research-process.md](../../knowledge-base/role-models/research-process.md)), ngày 23/11/2026, 17 hình mẫu.
 
 - [learning-sheet.md](learning-sheet.md) — 17 phiếu học: mỗi hình mẫu một mục (họ nói gì, nguồn gốc, trùng với khung của David ở đâu, bổ sung được gì, thuộc khối nào).
 
-Xương sống của bộ tư duy gốc là khung David học từ **cố vấn chiến lược của David** (ba phạm trù, bốn bước, chín kỹ năng, vòng kết quả
-hoặc vấn đề, ba bước đào tạo · áp dụng · thay đổi): nhà duy nhất là [`business-model.md`](../../knowledge-base/business-model.md).
+Xương sống của bộ tư duy gốc là khung David học từ **cố vấn chiến lược của David** (ba phạm trù, bốn bước, chín kỹ năng, vòng kết quả hoặc vấn đề, ba bước đào tạo · áp dụng · thay đổi): nhà duy nhất là [`business-model.md`](../../knowledge-base/business-model.md).
 Tên thật của người cố vấn ghi ở [root-thinking-sources.md](../../knowledge-base/root-thinking-sources.md)
 (David chốt 23/11/2026).
 
@@ -45,8 +43,7 @@ Tên thật của người cố vấn ghi ở [root-thinking-sources.md](../../k
 
 ## Sách gốc David tự mua (luật 5 của `david.md` mục 3: không dùng bản trôi nổi)
 
-Phiếu học lần này dựa trên tài liệu chính tác giả công bố miễn phí và hợp pháp (link trong từng phiếu) cùng phần tóm tắt được công nhận
-rộng. Muốn học sâu từng khối thì mua các sách sau, theo thứ tự nên đọc:
+Phiếu học lần này dựa trên tài liệu chính tác giả công bố miễn phí và hợp pháp (link trong từng phiếu) cùng phần tóm tắt được công nhận rộng. Muốn học sâu từng khối thì mua các sách sau, theo thứ tự nên đọc:
 
 | # | Sách | Tác giả | Học cho khối |
 |---|---|---|---|

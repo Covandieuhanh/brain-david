@@ -4,9 +4,7 @@ description: "Nghiên cứu 20 podcast Việt Nam lượt xem cao (04/11) cho sk
 
 # Học từ 20 podcast Việt Nam lượt xem cao — cho `edit-podcast`
 
-*Ngày 2026-11-04. Chỉ kênh Việt. 7 podcast CÓ NGƯỜI QUAY (A) + 13 podcast CHỈ TIẾNG / ĐỒ HOẠ (B — gồm 6 mẫu gặp khi xem nhóm nói
-trước camera và highlight). Claude xem trong trình duyệt, không tải video. Phần áp dụng ngay cho podcast toàn đồ hoạ ở mục 3; phần cho podcast
-quay người sau này ở `podcast-filmed-people.md`.*
+*Ngày 2026-11-04. Chỉ kênh Việt. 7 podcast CÓ NGƯỜI QUAY (A) + 13 podcast CHỈ TIẾNG / ĐỒ HOẠ (B — gồm 6 mẫu gặp khi xem nhóm nói trước camera và highlight). Claude xem trong trình duyệt, không tải video. Phần áp dụng ngay cho podcast toàn đồ hoạ ở mục 3; phần cho podcast quay người sau này ở `podcast-filmed-people.md`.*
 
 ## 1. Bảng 20 podcast
 
@@ -35,31 +33,24 @@ quay người sau này ở `podcast-filmed-people.md`.*
 
 ## 2. Quy tắc rút ra
 
-1. **Podcast chỉ tiếng ở Việt Nam thắng với hình RẤT ÍT thay đổi.** B1, B2, B4, B8 (1,7–4,9 triệu, 27–134 phút) đổi hình vài phút
-   một lần hoặc không đổi. Hình làm 2 việc: **không khí** (tranh ấm, thuỷ mặc, thiên nhiên, màn tối) và **nhận diện** (tên series,
-   tên tập, logo). Thông tin nằm ở giọng.
+1. **Podcast chỉ tiếng ở Việt Nam thắng với hình RẤT ÍT thay đổi.** B1, B2, B4, B8 (1,7–4,9 triệu, 27–134 phút) đổi hình vài phút một lần hoặc không đổi. Hình làm 2 việc: **không khí** (tranh ấm, thuỷ mặc, thiên nhiên, màn tối) và **nhận diện** (tên series, tên tập, logo). Thông tin nằm ở giọng.
 2. **Mỗi đoạn/truyện một "thẻ chương"**: VOV (tên truyện chữ viết tay + tác giả + giọng đọc), Trí Tuệ (chapters YouTube từng truyện),
    Better Version (thẻ tựa ở 15 s sau đoạn dẫn).
-3. **Đồ hoạ minh hoạ khi có**: biểu tượng nét trắng nền đen (B11 — gần như giống hệt phong cách David), nét vẽ tay (B12), bảng trắng (B9),
-   tư liệu thật (B7, A7). Đổi theo ý, không theo giây.
+3. **Đồ hoạ minh hoạ khi có**: biểu tượng nét trắng nền đen (B11 — gần như giống hệt phong cách David), nét vẽ tay (B12), bảng trắng (B9), tư liệu thật (B7, A7). Đổi theo ý, không theo giây.
 4. **Series + số tập là thói quen nghe**: Have A Sip #87/#118, Chú 3 Duy tập 347, Better Version #45, HIEU TV tập 17.
 5. **Thumbnail theo mẫu cố định của series**: Have A Sip (nền màu đậm, tít trắng in hoa + từ khoá neon, ảnh khách, chip tên show)
    · Better Version (bìa sách + tít trắng-cam + #số) · VOV (tranh pastel + chữ viết tay) · Chú 3 Duy (mặt + biểu tượng + serif +
    TẬP n) · Minh Niệm (người nhỏ giữa thiên nhiên + serif trắng-vàng).
-6. **Tiêu đề**: trích câu then chốt của khách (Have A Sip) · lợi ích + lúc nghe ("dễ ngủ nhất", "mỗi tối trước khi ngủ") · số lượng
-   ("50 câu chuyện", "78 câu chuyện") · câu hỏi ("Động lực thực sự đến từ đâu?").
+6. **Tiêu đề**: trích câu then chốt của khách (Have A Sip) · lợi ích + lúc nghe ("dễ ngủ nhất", "mỗi tối trước khi ngủ") · số lượng ("50 câu chuyện", "78 câu chuyện") · câu hỏi ("Động lực thực sự đến từ đâu?").
 7. **Mở tập dài**: teaser 15–30 s ghép câu then chốt (A2, A7) hoặc đoạn đen chữ hé dần + logo (A6) hoặc nhận diện động 4–8 s (A4, B1).
 8. **Kết**: "Nghe bản audio trên Spotify/Apple…", "Đón xem tập tiếp theo vào thứ 6 hàng tuần", 2 thẻ tập khác.
 
 ## 3. Đề xuất sửa skill (chờ duyệt — số khớp bảng tổng đề xuất 04/11 (đã áp xong; bản lưu trữ bỏ 29/11/2026, còn trong lịch sử git))
 
-- **PO-1 Thẻ chương theo TOPICS**: mỗi lần `TOPICS` đổi ý lớn thì hiện thẻ chương 2–3 s (số + tên ý, trích lời) + ghi chương YouTube
-  (mốc + tên) vào `publishing.md` để dán mô tả.
+- **PO-1 Thẻ chương theo TOPICS**: mỗi lần `TOPICS` đổi ý lớn thì hiện thẻ chương 2–3 s (số + tên ý, trích lời) + ghi chương YouTube (mốc + tên) vào `publishing.md` để dán mô tả.
 - **PO-2 Teaser 15–25 s cho tập > 10 phút**: ghép 2–3 câu then chốt (nguyên văn, cắt cứng) trước `hook`/tiêu đề tập.
-- **PO-3 Mẫu thumbnail series podcast**: thêm biến thể "podcast" cho `thumbnail.sh` — nhãn series + "TẬP n", tít câu hỏi/câu
-  trích, ảnh người nói; mẫu giữ nguyên cho mọi tập (chỉ đổi chữ/ảnh).
-- **PO-4 Nền "lắng" cho tập tâm sự/thiền**: tuỳ chọn sân khấu nền là ảnh/tranh tĩnh chuyển động rất chậm (Ken Burns) thay lưới
-  tối, cho tông lắng (B1, B2, B6).
+- **PO-3 Mẫu thumbnail series podcast**: thêm biến thể "podcast" cho `thumbnail.sh` — nhãn series + "TẬP n", tít câu hỏi/câu trích, ảnh người nói; mẫu giữ nguyên cho mọi tập (chỉ đổi chữ/ảnh).
+- **PO-4 Nền "lắng" cho tập tâm sự/thiền**: tuỳ chọn sân khấu nền là ảnh/tranh tĩnh chuyển động rất chậm (Ken Burns) thay lưới tối, cho tông lắng (B1, B2, B6).
 - **PO-5 Không áp đặt mật độ cảnh cho tập dài**: tập > 20 phút cho phép thưa cảnh hơn (khoảng 1 cảnh / 40–60 s) — sân khấu + thẻ chương đủ.
 - **PO-6 Thẻ kết lịch phát**: khi David có lịch cố định thì thẻ kết "Tập mới mỗi <thứ> trên kênh" (chữ do David đưa).
 

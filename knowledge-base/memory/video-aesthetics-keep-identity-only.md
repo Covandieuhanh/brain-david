@@ -2,10 +2,7 @@
 name: video-aesthetics-keep-identity-only
 description: "Về thẩm mỹ: mọi hiệu ứng trong kho dùng chung một bộ nhận diện lấy từ hình mẫu Sang Huỳnh (màu, font, nét, bo góc, bóng, nền); học từ hình mẫu khác chỉ lấy bố cục, thứ tự hiện, chuyển động, nhịp, viết lại một lần trong kho, chụp ảnh thử dọc và ngang, David duyệt rồi mới dùng; khi dựng chỉ chọn trong kho đã duyệt; hiểu hơn cầu kì: mỗi video ít kiểu, bỏ chữ sau người và bóng người"
 metadata:
-  node_type: memory
-  type: feedback
-  originSessionId: 39383a2e-bf70-432e-8fcc-63c950a840d4
-  modified: 2026-11-10T11:34:16.992Z
+  node_type: memory type: feedback originSessionId: 39383a2e-bf70-432e-8fcc-63c950a840d4 modified: 2026-11-10T11:34:16.992Z
 ---
 
 David: "Về thẩm mỹ thì tôi chỉ cần duy nhất 1 thứ là người xem có thể nhận diện được dù xem video nào cũng là của cùng 1 người làm." Câu quy trình David duyệt sau hai lần xác nhận: "Mọi hiệu ứng trong kho dùng chung một bộ nhận diện lấy từ hình mẫu Sang Huỳnh: màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp, rồi viết lại một lần ở kho theo bộ nhận diện này, chụp ảnh thử ở khung dọc và ngang, David duyệt rồi mới dùng. Khi dựng video, AI chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh."
@@ -13,7 +10,7 @@ David: "Về thẩm mỹ thì tôi chỉ cần duy nhất 1 thứ là người x
 **Why:** giữ thẩm mỹ riêng của từng hình mẫu làm mỗi video chỉ dùng được hiệu ứng của một hai kênh (ghép nhiều kênh thì vỡ thẩm mỹ), còn phối lại tuỳ ý từng cảnh thì sinh lỗi nhỏ. Khoá một bộ nhận diện duy nhất, lấy từ hình mẫu đã được người xem thật kiểm qua, giải cả hai: người xem nhận ra cùng một người làm, và mọi hiệu ứng trong kho ghép được với nhau ([[video-effect-library-single-channel]]).
 
 **How to apply:**
-- Luật và số đo nằm ở một nguồn duy nhất: `skills/video-production/asset-library/shared-identity.md` mục 0; mã ở `asset-library/design-tokens.js` (ba biến thể `kenh` tối, `sang-huynh-sang` sáng kem, `sang-huynh-the` thẻ sáng; font Barlow Condensed và Be Vietnam Pro; từ nhấn là chữ to đậm màu nhấn gạch chân).
+- Luật và số đo nằm ở một nguồn duy nhất: `skills/video-production/asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho"; mã ở `asset-library/design-tokens.js` (ba biến thể `kenh` tối, `sang-huynh-sang` sáng kem, `sang-huynh-the` thẻ sáng; font Barlow Condensed và Be Vietnam Pro; từ nhấn là chữ to đậm màu nhấn gạch chân).
 - Học hình mẫu khác: chỉ học mẫu thành công (nhóm dẫn đầu lượt xem); lấy bố cục, thứ tự hiện, chuyển động, nhịp; số đo màu và font chỉ ghi làm tư liệu. Viết lại một lần trong kho, chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng.
 - **Học khác dùng** (David: "tôi bảo học thôi chứ chưa bảo dùng ngay"): học xong chỉ có phiếu, số đo, mã và ảnh thử; không tự đưa vào video, bản xem hay xuất lại cho tới khi David duyệt và bảo dùng.
 - Khi dựng: AI phân tích nội dung rồi chọn trong kho đã duyệt, không đổi màu, font, nền của từng cảnh, không tự chế hiệu ứng mới. Không có hiệu ứng hợp thì giữ người và phụ đề. Ngoại lệ tạm: podcast giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu podcast, nhưng vẫn vẽ theo bộ nhận diện chung.

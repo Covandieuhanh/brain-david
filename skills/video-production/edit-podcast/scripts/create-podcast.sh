@@ -8,7 +8,7 @@ set -e
 export PATH=/opt/homebrew/bin:$PATH
 export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 SKILL_DIR=${0:A:h:h:h}/edit-video-by-style   # cùng bộ video-production
-SOURCE=${1:?thiếu file nguồn}; NAME=${2:-$(date +%Y%m%d-%H%M)}
+SOURCE="${1:?Thiếu tệp nguồn.}"; NAME=${2:-$(date +%Y%m%d-%H%M)}
 source "$SKILL_DIR/scripts/storage-location.sh"; PROJECT_DIR=$(storage_path "$NAME" "$SOURCE") || exit 1   # videos/<mã video gốc>/<ngày>-<tên>/2-full-version · highlight-<tên>-<id> → <tập>/3-highlights/clip-<id>
 source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 project_directory_is_empty "$PROJECT_DIR" || { echo "Đã có $PROJECT_DIR — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }

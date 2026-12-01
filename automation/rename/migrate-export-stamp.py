@@ -8,7 +8,7 @@ Khoá đã là tên mới thì giữ nguyên; tệp đã chuyển rồi chạy l
 """
 import json, sys
 
-KEY_RENAMES = {
+KEY_RENAMES = {  # keep-old-name: cột trái là khoá cũ của dấu xuất đã có
     "luc": "timestamp", "lenh": "command", "rong": "width", "cao": "height", "nen": "base",
     "canh": "scenes", "lop": "layers", "bo_qua_soat": "skip_scene_review",
     "giay_nen": "base_seconds", "giay_xuat": "exported_seconds",

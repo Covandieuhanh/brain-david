@@ -6,7 +6,7 @@
 set -e
 export PATH=/opt/homebrew/bin:$PATH
 SKILL_DIR=${0:A:h:h}
-PROJECT_DIR=${1:?thiếu thư mục dự án}
+PROJECT_DIR="${1:?Thiếu thư mục dự án.}"
 REFRAME_DIR="$PROJECT_DIR/checks/reframe"; rm -rf "${REFRAME_DIR:?}/frames"; mkdir -p "$REFRAME_DIR/frames"
 VIDEO=( "$PROJECT_DIR"/media/source-video-horizontal.*(N) "$PROJECT_DIR"/media/source-video.mp4(N) ); VIDEO=$VIDEO[1]
 # Bộ dò mặt: biên dịch một lần (~2 phút lần đầu), dùng lại cho mọi dự án

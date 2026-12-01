@@ -4,27 +4,20 @@ description: "Tự chọn cách trình bày: đi từ yêu cầu người dùng,
 
 # Tự chọn cách trình bày — lập luận từ nội dung rồi chọn trong kho
 
-**Đọc trước:** [viewer-needs.md](viewer-needs.md) (cách nghĩ: từ loại nội dung tới cái khó rồi tới nguyên lý). File này là các bước làm
-và **kho cách thể hiện** xếp theo nguyên lý. Kho (`layout.md`, khối 07, `asset-library/`) là danh mục lựa chọn; người dựng (AI nào cũng
-được) tự chọn, không hỏi, ghi lý do vào `scene-plan.md` (mục **Chẩn đoán**) để David sửa ở bản cuối.
+**Đọc trước:** [viewer-needs.md](viewer-needs.md) (cách nghĩ: từ loại nội dung tới cái khó rồi tới nguyên lý). File này là các bước làm và **kho cách thể hiện** xếp theo nguyên lý. Kho (`layout.md`, khối cảnh minh hoạ (khối 07), `asset-library/`) là danh mục lựa chọn; người dựng (AI nào cũng được) tự chọn, không hỏi, ghi lý do vào `scene-plan.md` (mục **Chẩn đoán**) để David sửa ở bản cuối.
 
 Hướng dẫn này áp dụng cho mọi skill dựng (`edit-video-by-style`, `edit-podcast`, `cut-highlights`) và **mọi mẫu** (1 video, ghép, podcast). Bước này chạy
 **ngay sau chép lời và làm sạch, trước kế hoạch cảnh**.
 
 ## Bước 0 — Nguyên tắc: mọi lựa chọn tự thiết lập theo nội dung nguồn
 
-- **Không chép kịch bản, kiểu trình bày của tập trước** làm điểm xuất phát. Mỗi tài nguyên được làm lại từ đầu. Người dựng chép được phần kỹ thuật
-  (mẫu, hàm, chữ ký nhận diện), không chép lựa chọn (kiểu cảnh, nền, nhịp, nhạc).
-- **Chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh** (luật bộ nhận diện chung ở `../asset-library/shared-identity.md` mục 0):
-  mọi hiệu ứng trong kho có bố cục và chuyển động học từ hình mẫu, vẽ theo một bộ nhận diện lấy từ hình mẫu Sang Huỳnh (màu, font, nét,
-  bo góc, bóng, nền). Hiệu ứng tự chế nằm ở `archived-effects.json`, không chọn.
-  Giá trị của người dựng là phân tích nội dung rồi chọn hiệu ứng hợp nhất trong kho (lập luận ở `viewer-needs.md`, ghi lý do); nội dung không
-  có hiệu ứng mẫu hợp thì giữ người và phụ đề. Bảng chọn nhanh theo dạng nội dung:
-  danh sách ý → thẻ cạnh mặt hiện từng dòng (đoạn dài: người vào ô + thẻ chữ) · ý cũ đổi thành ý mới → thẻ cạnh mặt gạch chữ ·
-  một con số → số vang · hai vế đối chiếu có hình → hai thẻ lần lượt tiết lộ · liệt kê có đánh số hoặc "trong video này" → mục lục tích luỹ ·
-  các ý theo thứ tự → thanh tiến trình · câu trích đắt → câu then chốt hộp trắng · tự giới thiệu tên → thẻ tên · lời chào cuối → thẻ chào.
+- **Không chép kịch bản, kiểu trình bày của tập trước** làm điểm xuất phát. Mỗi tài nguyên được làm lại từ đầu. Người dựng chép được phần kỹ thuật (mẫu, hàm, chữ ký nhận diện), không chép lựa chọn (kiểu cảnh, nền, nhịp, nhạc).
+- **Chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh** (luật bộ nhận diện chung ở `../asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho"):
+  mọi hiệu ứng trong kho có bố cục và chuyển động học từ hình mẫu, vẽ theo một bộ nhận diện lấy từ hình mẫu Sang Huỳnh (màu, font, nét, bo góc, bóng, nền). Hiệu ứng tự chế nằm ở `archived-effects.json`, không chọn.
+  Giá trị của người dựng là phân tích nội dung rồi chọn hiệu ứng hợp nhất trong kho (lập luận ở `viewer-needs.md`, ghi lý do); nội dung không có hiệu ứng mẫu hợp thì giữ người và phụ đề. Bảng chọn nhanh theo dạng nội dung:
+  danh sách ý → thẻ cạnh mặt hiện từng dòng (đoạn dài: người vào ô + thẻ chữ) · ý cũ đổi thành ý mới → thẻ cạnh mặt gạch chữ · một con số → số vang · hai vế đối chiếu có hình → hai thẻ lần lượt tiết lộ · liệt kê có đánh số hoặc "trong video này" → mục lục tích luỹ · các ý theo thứ tự → thanh tiến trình · câu trích đắt → câu then chốt hộp trắng · tự giới thiệu tên → thẻ tên · lời chào cuối → thẻ chào.
 - **Công cụ chặn trước render** (`review-scenes.mjs`, chạy tự động trong `render-layers.mjs`), chi tiết ở bước 5.
-- **Một khuôn dựng duy nhất** (`remotion-template`, `shared-rules.md` mục 8): mọi video (bản dài, clip nổi bật, vlog ghép, podcast) dùng chung một quy trình dựng và đủ kho hiệu ứng; chỉ khác tham số:
+- **Một khuôn dựng duy nhất** (`remotion-template`, `shared-rules.md` mục 8 "Quy trình chung"): mọi video (bản dài, clip nổi bật, vlog ghép, podcast) dùng chung một quy trình dựng và đủ kho hiệu ứng; chỉ khác tham số:
 
 | Tham số | Đặt ở đâu |
 |---|---|
@@ -42,10 +35,10 @@ Thư mục dự án có sẵn (tạo bởi `create-video.sh`):
 - **`added-images/`** — ảnh người dùng đặt vào: tên bắt đầu `mau-` là **ảnh mẫu** (kiểu muốn học theo); còn lại là **ảnh chèn** vào video.
 
 Cách làm:
-1. **Thứ tự ưu tiên:** luật bắt buộc (`viewer-needs.md` mục 0) > yêu cầu người dùng > tự chọn. Yêu cầu trái luật bắt buộc thì người dựng không làm và ghi lý do.
+1. **Thứ tự ưu tiên:** luật bắt buộc (`viewer-needs.md` mục 0 "Thứ tự suy nghĩ") > yêu cầu người dùng > tự chọn. Yêu cầu trái luật bắt buộc thì người dựng không làm và ghi lý do.
 2. **Ảnh mẫu:** người dựng xem ảnh, gọi tên cái khó mà ảnh đó giải (nguyên lý), rồi chọn cách thể hiện gần nhất trong kho; kho không có thì tự vẽ (`drawing`)
-   và ghi `can-code.md`. Từ ảnh mẫu chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp; màu, font, nét, bo góc, bóng, nền theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0). Hiệu ứng mới phải viết lại một lần trong kho, chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng.
-   Góp ý của David về bố cục, chuyển động, nhịp của phần đã học từ hình mẫu là bản cải tiến và được ưu tiên hơn hình mẫu (`skills/working-standards.md` mục 0, ý 7). Góp ý đang áp dụng: hình ảnh và đoạn video chèn lên video gốc luôn nằm trong khung bo tròn bốn góc, cách mép khung hình một khoảng nhỏ (`layout.md`, mục "Khung bo tròn cho hình chèn").
+   và ghi `can-code.md`. Từ ảnh mẫu chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp; màu, font, nét, bo góc, bóng, nền theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho"). Hiệu ứng mới phải viết lại một lần trong kho, chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng.
+   Góp ý của David về bố cục, chuyển động, nhịp của phần đã học từ hình mẫu là bản cải tiến và được ưu tiên hơn hình mẫu (`skills/working-standards.md` mục 0 "Khi hai điều ngược nhau", ý 7). Góp ý đang áp dụng: hình ảnh và đoạn video chèn lên video gốc luôn nằm trong khung bo tròn bốn góc, cách mép khung hình một khoảng nhỏ (`layout.md`, mục "Khung bo tròn cho hình chèn").
 3. **Ảnh chèn:** người dựng chép vào `motion/public/images/`, dùng qua `photo: '<tên>'` (`diagram photo`, `right-or-wrong`, `top-bottom`, `circle-box`…) đúng lúc lời nói nhắc tới.
 4. Người dựng ghi vào Chẩn đoán: `Yêu cầu: <tóm tắt> → làm ở <cảnh> · bỏ <…> vì <…>` (yêu cầu trống thì `Yêu cầu: không`).
 
@@ -54,15 +47,12 @@ Cách làm:
 ```bash
 python3 -I $SKILL/scripts/diagnosis.py "$P"    # → checks/diagnosis.md (số đo + gợi ý) + checks/diagnosis.jpg (6 khung gốc)
 ```
-Script đo: khung, độ dài, **mật độ lời** (chữ/phút), **số chỗ liệt kê / bước / con số**, số câu hỏi, tỉ lệ lặng. Người dựng **xem
-`diagnosis.jpg`** và trả lời 4 câu: (1) có thấy rõ mặt người nói không, mặt chiếm bao nhiêu khung; (2) chủ thể cần xem là gì (người,
-màn hình điện thoại / laptop, bảng, sản phẩm, cảnh); (3) quanh chủ thể có **chi tiết thừa** không (bàn, tường, đồ vật, mép khung lộn xộn);
+Script đo: khung, độ dài, **mật độ lời** (chữ/phút), **số chỗ liệt kê / bước / con số**, số câu hỏi, tỉ lệ lặng. Người dựng **xem `diagnosis.jpg`** và trả lời 4 câu: (1) có thấy rõ mặt người nói không, mặt chiếm bao nhiêu khung; (2) chủ thể cần xem là gì (người, màn hình điện thoại / laptop, bảng, sản phẩm, cảnh); (3) quanh chủ thể có **chi tiết thừa** không (bàn, tường, đồ vật, mép khung lộn xộn);
 (4) máy quay đứng yên hay di chuyển.
 
 ## Bước 1b — Loại nội dung cả video
 
-Người dựng đọc bản chép lời và số đo rồi chọn loại ở `viewer-needs.md` mục 1 (có thể kết hợp hai loại). Loại quyết định người xem cần gì là chính,
-mức dày hình, nhịp, nhạc cho bước 2b–4. Người dựng ghi `Loại: <tên> vì <dấu hiệu> · cần chính: <…>`.
+Người dựng đọc bản chép lời và số đo rồi chọn loại ở `viewer-needs.md` mục 1 (có thể kết hợp hai loại). Loại quyết định người xem cần gì là chính, mức dày hình, nhịp, nhạc cho bước 2b–4. Người dựng ghi `Loại: <tên> vì <dấu hiệu> · cần chính: <…>`.
 
 ## Bước 2 — Chọn bố cục nền (hình gốc quyết định nền)
 
@@ -72,15 +62,15 @@ mức dày hình, nhịp, nhạc cho bước 2b–4. Người dựng ghi `Loại
 | **Video chia sẻ kiến thức, thông tin** (lời có lý do, liệt kê, khái niệm) mà người **chiếm < khoảng 50 % khung (ngưỡng riêng cho người)** (ngồi xa máy quay, hai bên là tường / phòng trống) | **khung chủ thể quanh người** và phần còn lại cho **bảng thông tin** (`NOTES`) và cảnh, ảnh cạnh người | `subject-frame.py` (vùng là người, gồm cả tay khi người nói cử động tay) |
 | Chủ thể là **màn hình** (điện thoại, laptop, máy tính bảng), **vật**, **bảng** — chiếm < khoảng 60 % khung (ngưỡng riêng cho màn hình, vật, bảng; khác ngưỡng của người ở hàng trên), hoặc quanh có chi tiết thừa | **khung chủ thể**: tách chủ thể thành khung bo góc trên nền kênh; phần còn lại cho bảng ghi chú, phụ đề, cảnh | `subject-frame.py grid` → đọc toạ độ → `checks/frames.json` → `apply` (khối 04) |
 | Người nhỏ trong khung rộng, nền có chi tiết thừa, nhưng cần thấy người | khung chủ thể quanh người (ô dọc hoặc ngang) | như trên, vùng là người |
-| Gốc dọc, xuất ngang | pillar (`set-output.py pillar`) + `SIDES` | khối 04 |
-| Gốc ngang, xuất dọc (chỉ khi David nói rõ) | reframe bám người nói | khối 04 |
+| Gốc dọc, xuất ngang | pillar (`set-output.py pillar`) + `SIDES` | khối khung hình (khối 04) |
+| Gốc ngang, xuất dọc (chỉ khi David nói rõ) | reframe bám người nói | khối khung hình (khối 04) |
 | Chỉ có tiếng | sân khấu podcast | `edit-podcast` |
 
 **Không dùng "cắt khung 16:9 rồi phóng" để bỏ chi tiết thừa**: chi tiết thừa vẫn còn quanh chủ thể (khối 04). Cắt rồi phóng chỉ để chỉnh mép khung.
 
 ## Bước 2b — Biến thể của bộ nhận diện
 
-Màu, font, nét, bo góc, bóng, nền của mọi cảnh theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`../asset-library/shared-identity.md` mục 0).
+Màu, font, nét, bo góc, bóng, nền của mọi cảnh theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`../asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho").
 Biến thể sáng hay tối do bảng `THEME_OF` trong `asset-library/design-tokens.js` cố định theo loại cảnh; loại không có trong bảng dùng bộ tối `channel`.
 AI không đổi biến thể, không đặt `theme` riêng cho từng cảnh. `backgroundStyle: 'grain'` là nền giấy sáng có hạt của Sang Huỳnh (biến thể `sang-huynh-light`).
 
@@ -100,8 +90,7 @@ Mỗi cảnh nội dung đã chọn cần một dòng trong mục Chẩn đoán:
 
 `Lựa chọn` là mã thực tế trong phần **Cách thể hiện trong mã** của `checks/scene-review.md` (ví dụ `StitchLine:nameTag`, `layout:side-card`, `diagram:chain`). Khi đổi cảnh phải cập nhật lý do và nguồn. Bộ soát đối chiếu mã khi kế hoạch đã ghi lựa chọn cụ thể. Xem bản thử ở tỷ lệ phát hành để xác nhận các lựa chọn có thật trên hình, đúng lời, có một điểm nhìn và không che chủ thể. Chỉ đánh giá lịch sử các tập trước khi người dùng yêu cầu đối chiếu.
 
-Tiếng nhẹ (`props.soundEffects`: `ting` lúc thẻ / chữ lớn hiện, `rewind` lúc nối cảnh) chỉ ở
-chỗ hình thật sự đổi. Người dựng ghi ở Chẩn đoán dòng `Nguồn kho: <cảnh> ← <nguồn, mã ca>; …` và thêm nguồn vào chú thích từng cảnh trong `scenes.js`.
+Tiếng nhẹ (`props.soundEffects`: `ting` lúc thẻ / chữ lớn hiện, `rewind` lúc nối cảnh) chỉ ở chỗ hình thật sự đổi. Người dựng ghi ở Chẩn đoán dòng `Nguồn kho: <cảnh> ← <nguồn, mã ca>; …` và thêm nguồn vào chú thích từng cảnh trong `scenes.js`.
 Trước khi xuất, xem liên tiếp các đoạn nhấn ở kích thước phát hành. Nhãn chữ, nhãn biểu tượng và thẻ cạnh người có cùng bố cục phải được xem như cùng một nhóm. Nếu một nhóm chiếm phần lớn cảnh nhấn, tìm một ý có thể kể bằng cách khác trong kho và thử trên đúng khung gốc. Không đổi cảnh chỉ để đủ số. Cách đã học mà kho chưa có code thì người dựng viết thêm vào `custom/` (mẫu dùng lại), không thay bằng kiểu quen thuộc.
 
 | Nguyên lý | Câu nói / hình có dạng | Cách thể hiện có sẵn | Nơi (khi có khung chủ thể / bảng) |
@@ -145,9 +134,7 @@ Trước khi xuất, xem liên tiếp các đoạn nhấn ở kích thước ph�
 | Lời kèm hình | ít nhất 2 con số nối bằng phép tính · so đếm được (12/12) · 2–4 số cùng đơn vị · gom ba thành một · hai chặng · số đổi theo thời gian | đã có mẫu (Humphrey Yang, Jeff Su, Mark Tilbury) nhưng `card`, `diagram` chưa viết lại theo số đo: công cụ kiểm tra chặn; video này dùng `drawing BigNumber` cho một con số, `drawing GatherIn` cho hai đầu vào, hoặc người và phụ đề | — |
 | bất kỳ | ý riêng không kiểu nào khớp | cảnh tự vẽ `drawing` theo đúng nguyên lý (khối 07 mục 1) | tuỳ |
 
-**Có khung chủ thể và bảng ghi chú:** người dựng ưu tiên cảnh **cạnh chủ thể** (thay chỗ bảng trong vài giây) để chủ thể luôn được thấy; toàn màn hình chỉ
-cho đỉnh và ý cần nhìn rõ. **Lời có dạng rõ mà không kiểu nào khớp** thì xem `layout.md` cột "chưa code"; hợp thì ghi vào `can-code.md`
-(hàng đợi làm code), video này dùng `drawing` hoặc kiểu gần nhất. Ảnh từng kiểu: `layout.md` mục "Ảnh mẫu".
+**Có khung chủ thể và bảng ghi chú:** người dựng ưu tiên cảnh **cạnh chủ thể** (thay chỗ bảng trong vài giây) để chủ thể luôn được thấy; toàn màn hình chỉ cho đỉnh và ý cần nhìn rõ. **Lời có dạng rõ mà không kiểu nào khớp** thì xem `layout.md` cột "chưa code"; hợp thì ghi vào `can-code.md` (hàng đợi làm code), video này dùng `drawing` hoặc kiểu gần nhất. Ảnh từng kiểu: `layout.md` mục "Ảnh mẫu".
 
 ### Gắn chuyển động với lời và hình
 
@@ -157,9 +144,7 @@ Khi chọn kiểu trong kho, đọc hàng cấu tạo của phiếu học và th
 
 Với nhịp theo lời, dùng bản SRT từng từ thuộc chính video đã làm sạch. Khi nguồn hình và bản chép lời có thể thuộc hai bản cắt khác nhau, trích tiếng từ chính tệp sẽ ghép, cùng điểm vào và điểm ra, rồi chép lại đoạn đó. So các cụm đầu, giữa và cuối với tiếng sẽ xuất trước khi dùng SRT cũ. Giữ hình gốc toàn khung ở câu giới thiệu toàn cảnh. Khi lời chuyển sang chi tiết mới khoanh hoặc phóng chi tiết. Giữ sơ đồ ở góc nhìn rộng khi cần theo dõi nhiều nhánh cùng lúc. Nghe đối chiếu cụm quan trọng với tiếng gốc. Chạy `node timestamps-from-speech.mjs word-timestamps.srt timestamp-request.json` từ thư mục script. JSON có `fps` và mảng `timestamps`, mỗi mục ghi `phrase`, `fromSeconds`, `toSeconds`, tùy chọn `edge` là `start` hoặc `end`, và `offset` nếu dựng trích đoạn. Dùng `at` từ kết quả trong mã hiệu ứng. Cụm trùng hoặc không thấy phải được phân giải bằng đoạn hẹp hơn hoặc kiểm lại lời.
 
-Trước khi xuất, chạy `python3 -I scripts/match-text-to-speech.py motion/src/scenes.js checks/cleanup/word-timestamps.srt` (thêm `--fix` để dời
-mốc về lúc nói): công cụ dò mọi chữ trên hình có `at`, báo chữ hiện sớm hoặc trễ so với lời và chữ không nguyên văn. Mốc theo cử chỉ hay hình
-thì khai `"matchesSpeech": false` ở mục đó. Cảnh có thể khai báo thêm `speechMarks` ở cấp cảnh với cùng dữ liệu và trường `field` trỏ tới mốc dùng thật, ví dụ `props.items.0.at`. Bộ soát đối chiếu với `checks/cleanup/word-timestamps.srt` và chặn nếu lệch khung. Nhịp theo cử chỉ hoặc hình dùng mốc khung từ video. Sau khi ghép, xem điểm kích hoạt và nghe lại ở tốc độ thường. Độ khớp với tiếng phụ thuộc vào độ đúng của bản mốc từ, nên kiểm cụm quan trọng bằng tai.
+Trước khi xuất, chạy `python3 -I scripts/match-text-to-speech.py motion/src/scenes.js checks/cleanup/word-timestamps.srt` (thêm `--fix` để dời mốc về lúc nói): công cụ dò mọi chữ trên hình có `at`, báo chữ hiện sớm hoặc trễ so với lời và chữ không nguyên văn. Mốc theo cử chỉ hay hình thì khai `"matchesSpeech": false` ở mục đó. Cảnh có thể khai báo thêm `speechMarks` ở cấp cảnh với cùng dữ liệu và trường `field` trỏ tới mốc dùng thật, ví dụ `props.items.0.at`. Bộ soát đối chiếu với `checks/cleanup/word-timestamps.srt` và chặn nếu lệch khung. Nhịp theo cử chỉ hoặc hình dùng mốc khung từ video. Sau khi ghép, xem điểm kích hoạt và nghe lại ở tốc độ thường. Độ khớp với tiếng phụ thuộc vào độ đúng của bản mốc từ, nên kiểm cụm quan trọng bằng tai.
 
 ## Bước 5 — Công cụ kiểm chặn trước render (`review-scenes.mjs`)
 

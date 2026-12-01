@@ -18,7 +18,7 @@ run_git() { git "$@"; }
 
 # Bỏ khối loại trừ phần riêng cũ trong .git/info/exclude (chế độ hai repo trước 29/11/2026)
 EXCLUDE_FILE="$REPO/.git/info/exclude"
-[ -f "$EXCLUDE_FILE" ] && grep -q '# >>> mac-only-list' "$EXCLUDE_FILE" && sed -i.bak '/# >>> mac-only-list/,/# <<< mac-only-list/d' "$EXCLUDE_FILE" && rm -f "$EXCLUDE_FILE.bak"
+[ -f "$EXCLUDE_FILE" ] && grep -q '# >>> mac-only-list' "$EXCLUDE_FILE" && sed -i.backup '/# >>> mac-only-list/,/# <<< mac-only-list/d' "$EXCLUDE_FILE" && rm -f "$EXCLUDE_FILE.backup"
 
 check_shortcuts() {
   local CLAUDE_DIRECTORY="$HOME/.claude" missing=0
@@ -94,6 +94,8 @@ case "$MODE" in
     python3 -I "$REPO/automation/check-two-layer-language.py" || { echo "⛔ Hai lớp ngôn ngữ (quy trình đặt tên và đổi tên, mã A11): tên máy đọc tiếng Anh đủ chữ, văn bản tiếng Việt có dấu, không viết tắt; sửa rồi đẩy lại."; exit 1; }
     python3 -I "$REPO/automation/check-wording.py" || true
     python3 -I "$REPO/automation/wording/standalone-wording.py" || { echo "⛔ Lời văn tự đủ nghĩa (luật ngôn ngữ chuẩn trong AGENTS.md): gọi đủ tên thay cho mã, số luật, số tầng; chạy automation/wording/standalone-wording.py --all --apply rồi đọc lại, sửa rồi đẩy lại."; exit 1; }
+    python3 -I "$REPO/automation/wording/check-code-names.py" || { echo "⛔ Tên trong mã (quy trình đặt tên và đổi tên, mã A11): tên biến, tên hàm, tên khoá, tên lớp giao diện phải là từ tiếng Anh đầy đủ; sửa rồi đẩy lại."; exit 1; }
+    python3 -I "$REPO/automation/wording/join-wrapped-lines.py" || { echo "⛔ Dòng trọn câu (quy trình viết lời văn tự đủ nghĩa, mã A13): câu không được ngắt sang dòng mới giữa chừng; chạy automation/wording/join-wrapped-lines.py --apply rồi đẩy lại."; exit 1; }
     # Vòng tuần (continuous-learning Việc 1 (nhìn lại tuần)) quá 7 ngày thì nhắc, không chặn
     LAST_WEEKLY_REVIEW=$(ls "$REPO/projects/continuous-learning/" 2>/dev/null | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort | tail -1 | cut -c1-10)
     if [ -n "$LAST_WEEKLY_REVIEW" ] && [ $(( ( $(date +%s) - $(date -d "$LAST_WEEKLY_REVIEW" +%s 2>/dev/null || date -j -f %Y-%m-%d "$LAST_WEEKLY_REVIEW" +%s) ) / 86400 )) -gt 7 ]; then echo "⚠ Vòng tuần gần nhất $LAST_WEEKLY_REVIEW, đã quá 7 ngày: chạy bash automation/continuous-learning/weekly-cycle.sh"; fi

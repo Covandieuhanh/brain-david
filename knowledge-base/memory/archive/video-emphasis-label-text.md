@@ -2,10 +2,7 @@
 name: video-emphasis-label-text
 description: "Chữ nhấn trên người nói không chạm mặt, không nền đen mờ — dùng kiểu nhãn dán đặc màu ở ngực (13/11/2026)"
 metadata:
-  node_type: memory
-  type: feedback
-  originSessionId: 08c32f05-8920-49a8-8082-45e35103db88
-  modified: 2026-11-13T04:03:46.885Z
+  node_type: memory type: feedback originSessionId: 08c32f05-8920-49a8-8082-45e35103db88 modified: 2026-11-13T04:03:46.885Z
 ---
 
 > Đã gộp vào `video-shared-identity` ở tự học tuần 15/11/2026. Bản dưới là lịch sử.

@@ -12,7 +12,7 @@ x = round((output["width"] - column_width) / 2)
 FPS = f'{project["fpsNumerator"]}/{project["fpsDenominator"]}'
 out = os.path.join(media_dir, output["base"])
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-stats", "-i", os.path.join(media_dir, "two-sides.mp4"), "-i", os.path.join(media_dir, project["source"]),
-                "-filter_complex", f"[1:v]scale={column_width}:{output['height']}:flags=lanczos,setsar=1[c];[0:v][c]overlay={x}:0:shortest=1[v]",
+                "-filter_complex", f"[1:v]scale={column_width}:{output['height']}:flags=lanczos,setsar=1[column];[0:v][column]overlay={x}:0:shortest=1[v]",
                 "-map", "[v]", "-map", "1:a", "-r", FPS, *h264_encoder_arguments('16M'), "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True, env=node_env())
 print(out)

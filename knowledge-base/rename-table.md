@@ -1117,3 +1117,9 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | khong-teaser | without-teaser | hậu tố bản không có teaser |
 | machine-test-thu-may | machine-test | dự án thử máy |
 | thu-the | test-card | mã cảnh thử máy |
+| MoTaiLieu | DocumentViewer | tên tệp chạy và thư mục đệm của app Mở Tài Liệu |
+| local.david.motailieu | local.david.document-viewer | mã gói của app Mở Tài Liệu |
+| ban-in | print-layout | thư mục đệm bản in của app Mở Tài Liệu |
+| lo-profile | libreoffice-profile | thư mục hồ sơ LibreOffice chạy ngầm của app Mở Tài Liệu |
+| lo-sua | libreoffice-edit | thư mục tạm khi LibreOffice chuyển tệp để sửa trong app Mở Tài Liệu |
+| launchd.err | launchd-error.log | nhật ký lỗi launchd của bot Sổ nhớ |

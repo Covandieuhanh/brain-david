@@ -2,10 +2,7 @@
 name: video-short-clip-standalone
 description: "Mỗi clip ngắn cắt từ video dài phải tự có bối cảnh và nội dung riêng cho người xem độc lập, và phải đạt trọng tâm làm chủ bản thân / làm chủ công việc; không chỉ nói về cảm xúc (2026-11-06)"
 metadata:
-  node_type: memory
-  type: feedback
-  originSessionId: 241f9930-2980-493a-b016-898308dc0f47
-  modified: 2026-11-05T23:57:47.397Z
+  node_type: memory type: feedback originSessionId: 241f9930-2980-493a-b016-898308dc0f47 modified: 2026-11-05T23:57:47.397Z
 ---
 
 Người xem clip ngắn là người xem độc lập, không biết bối cảnh của video dài. Khi xem riêng, mỗi clip vẫn phải hiểu được: clip có bối cảnh và có nội dung riêng. Mỗi clip phải giúp người xem làm chủ bản thân hoặc làm chủ công việc; đoạn chỉ nói về cảm xúc thì không đạt, dù câu nói nghe như câu then chốt.

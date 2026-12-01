@@ -53,7 +53,7 @@ Phần này giúp Claude hiểu đúng ý và trả lời phù hợp giọng; kh
 3. **Mở bằng vướng mắc / khoảnh khắc thật** (Vấn đề) — câu đầu là câu người xem thấy chính mình trong đó.
 4. **Giữ 1–2 cụm đặc trưng** của David mỗi bài ("thật sự là", "cứ vững tin", "đúng không?") — không nhồi nhét.
 5. **Kết theo kiểu dẫn dắt của bài** (Không · Gợi mở · Mời — câu kết và giá: khối 08).
-6. **Lằn ranh** của kênh đang đăng: khối 00 mục 3.
+6. **Lằn ranh** của kênh đang đăng: khối lọc nội dung (khối 00) mục 3.
 7. **Emoji** tối đa 1–2 / bài, chỉ khi David dùng trong lời (ví dụ: 🇻🇳). **Hashtag** 2–3 cụ thể, tiếng Việt không dấu (#lamchubanthan #quanlymoi).
 8. **Facebook cá nhân**: giọng đời thường hơn, có thể chỉ 1–2 câu kèm chia sẻ lại bài của fanpage.
 

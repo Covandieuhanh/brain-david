@@ -30,15 +30,11 @@ Gọi tắt `KG/` = `~/Documents/2-personal/notebook-bot/data-store/`.
 - Không đọc lại cả kho cũ: mỗi đêm chỉ đọc file ngày mới nhất; mỗi tuần đọc `raw-materials.md` (7 ngày) + `pain-points.md`.
 
 ## Nguồn (script `automation/data-collection/collect.py` lo, không tốn token)
-Lời David gõ trong mọi phiên Claude (bỏ phiên bot Sổ nhớ vì bot đã ghi vào sổ, bỏ lời ngắn kiểu "ok") · phần mới của sổ nhớ
-(việc, ý tưởng, kiến thức, lịch hẹn, nhật ký, báo cáo phiên) · tổng hợp tin nhắn mỗi sáng · lời trong video (chép lời bản gốc, bỏ bản
-trùng và thư mục `thu-…`; tập đã có mục trong nhật ký nội dung theo hướng `projects/content-log/` thì lấy ý từ đó, không phân loại lại) · bài đăng, số liệu, danh mục video (chỉ khi đã điền số). Mốc lần trước ở `KG/.moc.json`.
+Lời David gõ trong mọi phiên Claude (bỏ phiên bot Sổ nhớ vì bot đã ghi vào sổ, bỏ lời ngắn kiểu "ok") · phần mới của sổ nhớ (việc, ý tưởng, kiến thức, lịch hẹn, nhật ký, báo cáo phiên) · tổng hợp tin nhắn mỗi sáng · lời trong video (chép lời bản gốc, bỏ bản trùng và thư mục `thu-…`; tập đã có mục trong nhật ký nội dung theo hướng `projects/content-log/` thì lấy ý từ đó, không phân loại lại) · bài đăng, số liệu, danh mục video (chỉ khi đã điền số). Mốc lần trước ở `KG/.moc.json`.
 
 ## Việc 1 — Phân loại mỗi đêm (lịch 23:00)
 1. `python3 -I automation/data-collection/collect.py` (ở thư mục bộ não). In "Không có gì mới" → dừng, không báo.
-2. Đọc file ngày vừa ghi. Tách thành **ý**: một ý = một điều có thể dùng lại (một nỗi đau, một câu chuyện thật, một bài học, một
-   cách làm, một câu hỏi của người khác, một số liệu, một quyết định của David). Bỏ: lệnh kỹ thuật thuần, lời chào, việc vặt; **chuyện riêng của David và gia đình (nợ, đất, pháp lý, sức khoẻ, tâm linh) không chép
-   vào nguyên liệu**, kể cả ở `KG/`.
+2. Đọc file ngày vừa ghi. Tách thành **ý**: một ý = một điều có thể dùng lại (một nỗi đau, một câu chuyện thật, một bài học, một cách làm, một câu hỏi của người khác, một số liệu, một quyết định của David). Bỏ: lệnh kỹ thuật thuần, lời chào, việc vặt; **chuyện riêng của David và gia đình (nợ, đất, pháp lý, sức khoẻ, tâm linh) không chép vào nguyên liệu**, kể cả ở `KG/`.
 3. Mỗi ý một dòng, thêm vào cuối `KG/raw-materials.md` (chưa có thì tạo với dòng tiêu đề):
    `| ngày | nguồn | ý (≤ 1 dòng, lời gốc nếu đắt) | hướng | tầng / phạm trù | nỗi đau hay mục tiêu | bán được gì | dạng |`
    - **hướng:** `1 tài chính` · `2 trainer` · `3 công nghệ` · `nền` (về bộ não, cách làm việc với Claude: chỉ giữ khi là bài học cho gói 3).
@@ -48,24 +44,17 @@ trùng và thư mục `thu-…`; tập đã có mục trong nhật ký nội dun
    - **dạng:** bài phễu · bài học gói · lỗi thường gặp · câu hỏi thường gặp · ý video mới · lời chứng · quà tặng (PDF, checklist).
    - Lời David sửa Claude khi dựng video, làm slide… là **lỗi thường gặp khi dùng AI** → nguyên liệu bài học cho gói 3.
 4. Cộng `KG/pain-points.md`: bảng `| nỗi đau | hướng | số người | ai (ẩn danh) | nguồn gần nhất | gói khớp | trạng thái |`. Cùng nghĩa thì gộp một dòng,
-   **số người** = số người khác nhau gặp nỗi đau đó (một người nói nhiều lần, nhiều ngày vẫn tính một; David tự gặp tính một và ghi
-   "David tự gặp", đó là bằng chứng gói chạy thật trên chính David). Trạng thái: `theo dõi` · `≥5 chờ đề xuất` · `đã đề xuất` · `có gói`.
+   **số người** = số người khác nhau gặp nỗi đau đó (một người nói nhiều lần, nhiều ngày vẫn tính một; David tự gặp tính một và ghi "David tự gặp", đó là bằng chứng gói chạy thật trên chính David). Trạng thái: `theo dõi` · `≥5 chờ đề xuất` · `đã đề xuất` · `có gói`.
 5. Không báo Telegram mỗi đêm. Chỉ báo khi một nỗi đau vừa chạm 5 người: `bash automation/notebook-bot/report.sh --send-only "🔔 Nỗi đau 5 người gặp: … · sẽ đề xuất gói ở phiếu sáng thứ 6"`.
 
 ## Việc 2 — Đóng gói sáng thứ 6 (lịch 06:30, trước tin tổng kết tuần 07:30)
 Đọc `KG/raw-materials.md` 7 ngày qua, `KG/pain-points.md`, `projects/technology-package-sales-funnel.md`, README của gói đang chạy.
-1. **Gói đang chạy** (gói David đã chốt trong `technology-package-sales-funnel.md`, hiện là Gói 1 `training-package-ai-video-editing`): nguyên liệu dạng bài học,
-   lỗi thường gặp, câu hỏi thường gặp → bổ sung thẳng vào đúng file của gói (giáo trình, SOP, danh sách kiểm soát), viết thành bước +
-   chuẩn đạt, sửa thẳng câu cũ nếu trùng (luật xác nhận hai lần trước khi đổi quy trình). Mỗi tuần tối đa 5 bổ sung, chọn cái giúp học viên ra kết quả nhanh nhất.
-2. **Bài phễu nháp:** 2–3 bài từ chuyện thật trong tuần, mỗi bài chạm một nỗi đau đang lặp nhiều nhất, theo giọng
-   `skills/video-production/brand-profiles/david-brand-voice.md`, cuối bài mời nhắn từ khoá của hướng đó. Lưu `KG/funnel-post/`. Bài cho hướng 2 dùng
-   lời David trong video / tin nhắn, không đặt lời vào miệng David.
+1. **Gói đang chạy** (gói David đã chốt trong `technology-package-sales-funnel.md`, hiện là Gói 1 `training-package-ai-video-editing`): nguyên liệu dạng bài học, lỗi thường gặp, câu hỏi thường gặp → bổ sung thẳng vào đúng file của gói (giáo trình, SOP, danh sách kiểm soát), viết thành bước + chuẩn đạt, sửa thẳng câu cũ nếu trùng (luật xác nhận hai lần trước khi đổi quy trình). Mỗi tuần tối đa 5 bổ sung, chọn cái giúp học viên ra kết quả nhanh nhất.
+2. **Bài phễu nháp:** 2–3 bài từ chuyện thật trong tuần, mỗi bài chạm một nỗi đau đang lặp nhiều nhất, theo giọng `skills/video-production/brand-profiles/david-brand-voice.md`, cuối bài mời nhắn từ khoá của hướng đó. Lưu `KG/funnel-post/`. Bài cho hướng 2 dùng lời David trong video / tin nhắn, không đặt lời vào miệng David.
 3. **Đề xuất gói mới:** mỗi nỗi đau `≥5 chờ đề xuất` → một mục trong phiếu tuần theo bốn phần: Mục tiêu (kết quả hứa, đo được) ·
-   Kế hoạch (số buổi, công cụ) · Quy trình (bước dạy) · Thực thi (việc làm ngay để bán thử). Đổi trạng thái `đã đề xuất`. Không tạo
-   thư mục gói khi David chưa chọn.
+   Kế hoạch (số buổi, công cụ) · Quy trình (bước dạy) · Thực thi (việc làm ngay để bán thử). Đổi trạng thái `đã đề xuất`. Không tạo thư mục gói khi David chưa chọn.
 4. **Ý video mới:** ý `ý video mới` theo hướng 1 và 2, đối chiếu `projects/content-plan-100-videos.md` (khớp ý số mấy, hay ý mới).
-5. **Phiếu tuần** `projects/packaged/<ngày>.md` (đã ẩn danh): Top nỗi đau (số người) · Đã bổ sung vào gói nào, ở đâu · Bài phễu nháp
-   (tên, nỗi đau) · Đề xuất gói mới · Ý video mới · Chờ David quyết.
+5. **Phiếu tuần** `projects/packaged/<ngày>.md` (đã ẩn danh): Top nỗi đau (số người) · Đã bổ sung vào gói nào, ở đâu · Bài phễu nháp (tên, nỗi đau) · Đề xuất gói mới · Ý video mới · Chờ David quyết.
 6. Báo bot (≤ 8 dòng): `bash automation/notebook-bot/report.sh "📦 Đóng gói tuần: … · Bài phễu: N nháp ở data-store/funnel-post · Chờ anh: …"`.
 7. Cuối việc theo `working-standards.md` mục 4 (đẩy GitHub phiếu tuần và phần sửa gói: `bash automation/sync.sh --push`).
 

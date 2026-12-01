@@ -12,6 +12,6 @@ const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
 await page.goto('file://' + htmlPath); await page.waitForTimeout(1500);
 const slideElements = await page.$$('.slide');
-for (let i = 0; i < slideElements.length; i++) await slideElements[i].screenshot({ path: `${outputPrefix}-${String(i + 1).padStart(2, '0')}.png` });
+for (let index = 0; index < slideElements.length; index++) await slideElements[index].screenshot({ path: `${outputPrefix}-${String(index + 1).padStart(2, '0')}.png` });
 console.log('pages', slideElements.length);
 await browser.close();

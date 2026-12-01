@@ -1,0 +1,32 @@
+# Tên được giữ trong mã dù không phải từ tiếng Anh đầy đủ: từ khoá của ngôn ngữ lập trình, tên hàm và thư viện ngoài, lệnh hệ thống, đơn vị đo chuẩn.
+# Mỗi dòng một hoặc nhiều tên, ngăn bằng dấu cách. Chỉ thêm tên do bên ngoài quy định, không thêm tên tự đặt.
+aac abspath api argparse args argv astype async auth autocorrelation autojunk autoresizing awk basename bitrate boolean bootout br busiest callout cd 
+chdir checksum chmod cli cmake codec com concat const contextmanager coordinator cp crf cropped crossfade crypto csv cuda cv cwd cx cy darwin 
+dasharray dashoffset datetime def defaultdict descriptors dest devnull diarization dict difflib dirname doctype dotall download dpkg dropped earlier 
+editable elif email encoder encoding endswith enqueue enum eof esac esbuild etree euo eval exe exec expanduser expo fcntl ffmpeg ffprobe fft filename 
+fileno findall finditer fnmatch fps frombuffer fromisoformat fromkeys fromtimestamp fsync fullmatch fullscreen func getmtime getsize ggml gh glob 
+goto gpt greatest grep gt gtimeout hardcopy hashlib heard held hexdigest homebrew howto href http https ignorecase importlib info init inline int 
+isdigit isdir isfile isinstance islink isoformat isupper javascript jsonl keypoints kickstart lang largest launchctl libatk libx linecap linejoin 
+linux listdir ln longest lowercase lowercased lowest lstat lstrip lt lucide lxml makedirs mediapipe meridiem microsoft midpoints mkdir mkdtemp mktemp 
+mmin monospace monospaced mtime multiline mv nanoseconds neighbours newest newline nonisolated normpath np npm nullglob numeric nvm offthread org 
+osascript ostype outro oxml pathlib payload pdftoppm pgrep pid pil pipefail pkill playlists plist png powershell pre printf proc pstdev qlmanage 
+quantile readlink realpath regex relpath remotion resizable returncode rf rfind rgb rgba rm rmdir rms rmtree robocopy rsplit rstrip rsync samefile 
+semibold sep setdefault setopt setsid shlex shortcut shortcuts shutil slideshow socketserver soffice splitlines sqrt srt ssim startswith stat stderr 
+stdin stdio stdout str strftime stringify strptime struct subdirectories subdirectory subfolder subpath subprocess sudo svg swiftc symlink sys 
+taskpolicy tcp tempfile timedelta timeout timeouts toolbar topdown truetype tuple typeof ui uint unicode unicodedata unittest urllib urlopen urlparse 
+urlretrieve usr utf util uuid uv var veltrix vh viewport vw wc webbrowser webkit whisper wiki wikimedia wsl wslpath xargs xml xz yunet yuvp zsh
+# Tên ngoài trong projects/training-package-ai-video-editing: python-pptx và lxml (Pt, MSO_SHAPE, MSO_ANCHOR, PP_ALIGN, pptx.dml, qn, thuộc tính typeface, addnext, add_textbox, _tc, _tbl, tcPr, tblPr), đuôi tệp Quick Look (qlpreview), cờ soffice (--outdir), đuôi sao lưu của sed (bak).
+pt mso pp dml qn typeface addnext textbox tc tbl pr qlpreview outdir bak
+# Tên ngoài trong skills/video-production: cờ và bộ lọc ffmpeg, ffprobe (vn ac af vf nw nk lavfi anullsrc cl ebur nostats movflags faststart maxrate bufsize veryfast ultrafast sseof sidechain pcm sle fmt inf), cờ whisper-cli (osrt ml mc), lệnh và cờ hệ thống (nt rl nd df bc pwd compgen nr xf xd njh njs), Remotion và SVG (img rx num std jpeg), Node (readdir alloc tmpdir copyfile ficlone le unescape gu exp), Python, numpy, OpenCV, PIL, pyannote, mediapipe (splitext chr pathsep islower nargs runtime fetchone sqlite zlib crc popen tobytes writelines nlink copytree opcodes filterwarnings backends itertracks linspace arange hanning lib rfft argmax argmin isnan nanmedian rng cvt bgr imread srgb keypoint bf knn idx ransac textlength pieslice), định dạng và đơn vị đo (tsv vtt ini lufs dbtp), thư mục Google Drive (google).
+vn ac af vf nw nk lavfi anullsrc cl ebur nostats movflags faststart maxrate bufsize veryfast ultrafast sseof sidechain pcm sle fmt inf osrt ml mc
+nt rl nd df bc pwd compgen nr xf xd njh njs img rx num std jpeg readdir alloc tmpdir copyfile ficlone le unescape gu exp
+splitext chr pathsep islower nargs runtime fetchone sqlite zlib crc popen tobytes writelines nlink copytree opcodes filterwarnings backends itertracks
+linspace arange hanning lib rfft argmax argmin isnan nanmedian rng cvt bgr imread srgb keypoint bf knn idx ransac textlength pieslice tsv vtt ini lufs dbtp google
+# Tên ngoài trong automation: cờ lệnh grep, test, cp, set, find, pgrep, paste, tar, curl, screen (eo eq qi qx rn uo av aq fx sd dm jf sf sl qq maxdepth readbuf), lệnh hệ thống (lsof caffeinate cmp seq uname unzip uuidgen launchd codesign usleep mnt nvcc), biến môi trường do công cụ ngoài đặt tên (lc xdg oauth claudeai mcp hf dbuild dcmake libs), API Telegram (callback username), Python (isalpha iterdir localtime lineterm keepends ord rglob contextlib fdopen fstat getattr gethostname rdwr readline subparsers utc nfc), Apple AppKit, Quick Look, WebKit, Core Graphics (appl cf autostarts beep nsurl ql wk cg objc rtf sidebar formatter justified), web (localhost onclick wfile), mẫu ngày (yyyy mm), ffmpeg, Gemini (loglevel loudnorm nostdin mov onnx yolo), gói cài đặt và phông chữ (arialbd cpp cpu dejavu dlp yt gdown pytorch whl ttf pkg libasound libcairo libcups libdbus libgbm libgl libglib libnss libpango libxcomposite libxdamage libxfixes libxkbcommon libxrandr), tên tài khoản GitHub (covandieuhanh).
+eo eq qi qx rn uo av aq fx sd dm jf sf sl qq maxdepth readbuf lsof caffeinate cmp seq uname unzip uuidgen launchd codesign usleep mnt nvcc
+lc xdg oauth claudeai mcp hf dbuild dcmake libs callback username isalpha iterdir localtime lineterm keepends ord rglob contextlib fdopen fstat
+getattr gethostname rdwr readline subparsers utc nfc appl cf autostarts beep nsurl ql wk cg objc rtf sidebar formatter justified localhost onclick
+wfile yyyy mm loglevel loudnorm nostdin mov onnx yolo arialbd cpp cpu dejavu dlp yt gdown pytorch whl ttf pkg libasound libcairo libcups libdbus
+libgbm libgl libglib libnss libpango libxcomposite libxdamage libxfixes libxkbcommon libxrandr covandieuhanh
+# Thêm cho automation: tên sản phẩm LibreOffice (libre), Python (astimezone), cờ grep và tr (qv dc).
+libre astimezone qv dc

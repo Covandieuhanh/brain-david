@@ -4,9 +4,7 @@ description: "Tổng quan bộ skill dựng video của David: 3 skill, mẫu d�
 
 # Bộ skill dựng video của David
 
-Thư mục này chứa **toàn bộ bộ skill dựng video**: 3 skill, mẫu dựng, nhạc nền, hiệu ứng tiếng, script. Muốn sao lưu hoặc chép sang
-thiết bị khác thì chỉ cần chép cả thư mục `video-production/`. Lệnh trong skill luôn dùng đường dẫn tính từ repo; lối tắt của từng AI
-(`~/.claude/skills/<tên>` cho Claude, `~/.agents/skills/<tên>` cho Codex) chỉ để AI đó tự nhận skill, tạo bằng `automation/install-brain.sh` (Codex: `--codex`).
+Thư mục này chứa **toàn bộ bộ skill dựng video**: 3 skill, mẫu dựng, nhạc nền, hiệu ứng tiếng, script. Muốn sao lưu hoặc chép sang thiết bị khác thì chỉ cần chép cả thư mục `video-production/`. Lệnh trong skill luôn dùng đường dẫn tính từ repo; lối tắt của từng AI (`~/.claude/skills/<tên>` cho Claude, `~/.agents/skills/<tên>` cho Codex) chỉ để AI đó tự nhận skill, tạo bằng `automation/install-brain.sh` (Codex: `--codex`).
 
 | Skill | Dùng khi | Kết quả |
 |---|---|---|
@@ -17,15 +15,11 @@ thiết bị khác thì chỉ cần chép cả thư mục `video-production/`. L
 | `analyze-reference-video/` — **học mẫu** | Gửi video mẫu, nói "học cái này" | Phiếu học để duyệt, rồi thêm vào kho trình bày |
 | `multichannel-distribution/` — **trọn gói** | Gửi tài nguyên mới (thường không kèm yêu cầu) | Lọc → dựng → gói đăng (David tự đăng) → số liệu |
 
-Mọi kết quả của cùng một video gốc nằm chung `~/Movies/videos/<mã video gốc>/` (xem `edit-video-by-style/scripts/storage-location.sh`; Drive cùng đường dẫn): gốc ở `source/`, mỗi lần dựng là một tập `<ngày>-<tên>/`, bản cuối để đăng ở `<tập>/ready-to-post/`, bản dài ở
-`2-full-version/final-video.mp4`, highlight: chọn câu ở `3-highlights/`, bản cuối mỗi clip ở `3-highlights/clip-A/`, `clip-B/`…; vlog ở
-`~/Movies/videos/vlog/<tên>/`. Bản dài và highlight của cùng tập phải dùng **cùng một `<tên>`**. Tiêu đề và thumbnail ở `publishing/` của dự
-án. David muốn thêm gì thì nói kèm: "xuất ngang/dọc", "không dùng ảnh", "thêm ảnh", "giữ ngập ngừng". Bộ skill không làm bản cho CapCut/DaVinci. David
-chốt bản cuối thì Claude giao, dọn và lưu Drive theo `shared-rules.md` mục 8 (dòng cuối).
+Mọi kết quả của cùng một video gốc nằm chung `~/Movies/videos/<mã video gốc>/` (xem `edit-video-by-style/scripts/storage-location.sh`; Drive cùng đường dẫn): gốc ở `source/`, mỗi lần dựng là một tập `<ngày>-<tên>/`, bản cuối để đăng ở `<tập>/ready-to-post/`, bản dài ở `2-full-version/final-video.mp4`, highlight: chọn câu ở `3-highlights/`, bản cuối mỗi clip ở `3-highlights/clip-A/`, `clip-B/`…; vlog ở `~/Movies/videos/vlog/<tên>/`. Bản dài và highlight của cùng tập phải dùng **cùng một `<tên>`**. Tiêu đề và thumbnail ở `publishing/` của dự án. David muốn thêm gì thì nói kèm: "xuất ngang/dọc", "không dùng ảnh", "thêm ảnh", "giữ ngập ngừng". Bộ skill không làm bản cho CapCut/DaVinci. David chốt bản cuối thì Claude giao, dọn và lưu Drive theo `shared-rules.md` mục 8 (dòng cuối).
 
 ## Kiến trúc — sửa đúng một chỗ, không viết lại khung
 
-**Một quy trình, một khuôn dựng:** Mọi video (bản dài, clip nổi bật, vlog ghép, podcast) đi qua một quy trình dựng và một khuôn dựng duy nhất có đủ kho hiệu ứng. Các video chỉ khác nhau ở tham số: khung dọc hay ngang, thời lượng dài hay ngắn, số đoạn ghép nhiều hay ít, và nguồn có hình người nói hay chỉ có tiếng. Hiệu ứng mới học được nối vào khuôn duy nhất đó, nên mọi loại video dùng được ngay. Luật nằm ở `shared-rules.md` mục 8.
+**Một quy trình, một khuôn dựng:** Mọi video (bản dài, clip nổi bật, vlog ghép, podcast) đi qua một quy trình dựng và một khuôn dựng duy nhất có đủ kho hiệu ứng. Mọi loại video do bộ não dựng chỉ khác nhau ở tham số: khung dọc hay ngang, thời lượng dài hay ngắn, số đoạn ghép nhiều hay ít, và nguồn có hình người nói hay chỉ có tiếng. Hiệu ứng mới học được nối vào khuôn duy nhất đó, nên mọi loại video dùng được ngay. Luật nằm ở `shared-rules.md` mục 8.
 
 ```
 video-production/
@@ -61,8 +55,7 @@ Luật áp dụng mọi video: **[`shared-rules.md`](shared-rules.md)**. Bộ nh
 - `references/common-errors.md`: các lỗi đã gặp và cách tránh.
 - `references/scene-design.md`, `multi-segment-video.md`, `podcast-design.md`: các loại cảnh, cách ghép, cách thiết kế podcast.
 - `references/learn-from-*`: báo cáo học hình mẫu (kho, không phải luật).
-- Highlight: `cut-highlights/scripts/` (`create-highlights.sh`, `check-loudness.py`, `cut-highlights.py`, `apply-highlights.py`) —
-  chọn, kiểm, cắt câu, ghi tông và nhạc; việc dựng đi qua khuôn dựng duy nhất (`create-video.sh`). `cut-highlights/assets/music/` — kho nhạc kênh (README trong đó).
+- Highlight: `cut-highlights/scripts/` (`create-highlights.sh`, `check-loudness.py`, `cut-highlights.py`, `apply-highlights.py`) — chọn, kiểm, cắt câu, ghi tông và nhạc; việc dựng đi qua khuôn dựng duy nhất (`create-video.sh`). `cut-highlights/assets/music/` — kho nhạc kênh (README trong đó).
 - `scripts/`: công cụ (làm sạch, dò mặt, nâng khung, phụ đề, render, `thumbnail.sh`…).
 - `assets/`: khuôn dựng duy nhất `remotion-template` (bản dài, clip nổi bật, vlog ghép, podcast), kèm tiếng "ting", "vút tua".
 

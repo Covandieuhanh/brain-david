@@ -39,7 +39,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 - [Bộ não công ty riêng](knowledge-base-company-brain.md) — việc của Veltrix làm ở ~/Documents/brain-veltrix (kho riêng tư veltrix), không ghi vào bộ não cá nhân; Văn Phòng Shop đã chuyển vào đó (18/11)
 - [GitHub là bản gốc bộ não](knowledge-base-github-source-of-truth.md) — bắt buộc đẩy ngay; "cập nhật não" nghĩa là chạy sync.sh --push; một repo công khai brain-david giữ toàn bộ, kể cả bot và lịch của Mac chính (07/11, 29/11)
 - [Nhiều máy dựng video](knowledge-base-multiple-devices.md) — Mac và Windows (WSL2) cùng dùng một bộ não, máy nào cũng đẩy được, máy khác chỉ làm video; khoá phiên bản, check-device.sh so với Mac (20/11)
-- [Hồ sơ David và bộ lọc nội dung](knowledge-base-profile-and-filter.md) — ba hướng nghề (13/11), trainer hai lĩnh vực và đội đối tác công nghệ (17/11), hệ 135 và từ trường số thuộc hướng trainer (20/11), mô hình kinh doanh, khối 00 phân hướng và bán được gì, channel.json, sổ danh mục
+- [Hồ sơ David và bộ lọc nội dung](knowledge-base-profile-and-filter.md) — ba hướng nghề (13/11), trainer hai lĩnh vực và đội đối tác công nghệ (17/11), hệ 135 và từ trường số thuộc hướng trainer (20/11), mô hình kinh doanh, khối lọc nội dung (khối 00) phân hướng và bán được gì, channel.json, sổ danh mục
 
 ## Video
 

@@ -2,10 +2,7 @@
 name: video-standard-version-2026-11-06
 description: "Bản chuẩn video David chốt 06/11/2026: 3 clip \"Đi trainer\" + 2 video dài (Mục tiêu sứ mệnh v2, Trainer cho trainer); các dự án cũ đã bỏ vào Thùng rác"
 metadata:
-  node_type: memory
-  type: project
-  originSessionId: 241f9930-2980-493a-b016-898308dc0f47
-  modified: 2026-11-06T07:19:48.311Z
+  node_type: memory type: project originSessionId: 241f9930-2980-493a-b016-898308dc0f47 modified: 2026-11-06T07:19:48.311Z
 ---
 
 > Đã gộp vào `video-skill-architecture` ở tự học tuần 15/11/2026. Bản dưới là lịch sử.

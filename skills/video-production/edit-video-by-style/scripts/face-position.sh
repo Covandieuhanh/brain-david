@@ -6,7 +6,7 @@
 set -e
 export PATH=/opt/homebrew/bin:$PATH
 SKILL_DIR=${0:A:h:h}
-PROJECT_DIR=${1:?thiếu thư mục dự án}
+PROJECT_DIR="${1:?Thiếu thư mục dự án.}"
 FACES_DIR="$PROJECT_DIR/checks/faces"; mkdir -p "$FACES_DIR"
 VIDEO="$PROJECT_DIR/media/source-video.mp4"
 DETECTOR="$SKILL_DIR/scripts/detect-faces.sh"   # Vision trên Mac, YuNet + MediaPipe ở máy khác (cùng định dạng)

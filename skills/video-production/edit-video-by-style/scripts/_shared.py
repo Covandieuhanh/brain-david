@@ -31,10 +31,10 @@ def h264_encoder_arguments(bitrate="20M"):
         return ["-c:v", "libx264", "-preset", "fast", "-crf", "17"]
     return ["-c:v", _H264_ENCODER, "-b:v", bitrate]
 
-def node_eval(project, expr):
+def node_eval(project, expression):
     """Đọc dữ liệu JS của dự án (projects.js / scenes.js) qua node."""
     code = (f"Promise.all([import('./src/projects.js'), import('./src/scenes.js'), import('./src/output.js').catch(() => ({{}}))])"
-            f".then(([projectsModule, scenesModule, outputModule]) => console.log(JSON.stringify({expr})))")
+            f".then(([projectsModule, scenesModule, outputModule]) => console.log(JSON.stringify({expression})))")
     output = subprocess.check_output(["node", "-e", code], cwd=os.path.join(project, "motion"), env=node_env(), stderr=subprocess.DEVNULL)
     return json.loads(output)
 

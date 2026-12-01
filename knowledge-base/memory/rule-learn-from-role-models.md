@@ -5,14 +5,9 @@ metadata:
   type: feedback
 ---
 
-David 23/11/2026: *"không có cái gì ở trên cuộc đời này là chưa có người làm cả. Nên dù là làm bất kỳ cái gì thì cũng cần phải nghiên cứu
-các cái hình mẫu nó đã thành công trong cái lĩnh vực đấy rồi, và nghiên cứu trên số lượng càng nhiều thì càng tốt… mình chỉ việc sao chép
-và cải tiến trên những cái mà họ đã làm thành công thôi. Sau đó thì xây dựng lại thành một cái hình tượng riêng của mình… trong mục lớn có
-từng mục nhỏ… để khi làm là có thứ để đối chiếu và có thứ để đánh giá cũng như là góp ý lại cho tôi luôn."* David duyệt bốn phần: dựng khung
-đầy đủ, tổng hợp mẫu đã có, mục nhỏ chưa có thì nghiên cứu khi có việc; ít nhất 5 mẫu, việc lớn 10 mẫu; mỗi lần bàn giao có 2–3 dòng so sánh với hình mẫu.
+David 23/11/2026: *"không có cái gì ở trên cuộc đời này là chưa có người làm cả. Nên dù là làm bất kỳ cái gì thì cũng cần phải nghiên cứu các cái hình mẫu nó đã thành công trong cái lĩnh vực đấy rồi, và nghiên cứu trên số lượng càng nhiều thì càng tốt… mình chỉ việc sao chép và cải tiến trên những cái mà họ đã làm thành công thôi. Sau đó thì xây dựng lại thành một cái hình tượng riêng của mình… trong mục lớn có từng mục nhỏ… để khi làm là có thứ để đối chiếu và có thứ để đánh giá cũng như là góp ý lại cho tôi luôn."* David duyệt bốn phần: dựng khung đầy đủ, tổng hợp mẫu đã có, mục nhỏ chưa có thì nghiên cứu khi có việc; ít nhất 5 mẫu, việc lớn 10 mẫu; mỗi lần bàn giao có 2–3 dòng so sánh với hình mẫu.
 
-**Why:** việc #41 (intro) phải làm lại nhiều lần; chỉ khi đo hình mẫu thật (độ dài thẻ thương hiệu của kênh lớn) thì kết quả mới đúng ý. Bộ não cần ghi nhớ
-hình mẫu theo từng lĩnh vực để thiết bị nào, phiên nào cũng chọn đúng mẫu ngay từ đầu.
+**Why:** việc #41 (intro) phải làm lại nhiều lần; chỉ khi đo hình mẫu thật (độ dài thẻ thương hiệu của kênh lớn) thì kết quả mới đúng ý. Bộ não cần ghi nhớ hình mẫu theo từng lĩnh vực để thiết bị nào, phiên nào cũng chọn đúng mẫu ngay từ đầu.
 
 **How to apply:** luật và cây ở `knowledge-base/role-models/README.md` (nguồn duy nhất); quy trình nghiên cứu hình mẫu (mã A8) `role-models/research-process.md`;
 quy trình gốc bước 2 (tra) và bước 6 (đối chiếu). Học nguyên lý, không sao chép từng hiệu ứng rời: [[rule-learning-is-additive]]. Học cho skill theo số liệu:

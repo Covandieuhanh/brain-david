@@ -13,4 +13,4 @@ const serveUrl = await bundle({entryPoint: path.join(templateDirectory, 'entry.j
 const composition = await selectComposition({serveUrl, id: 'thumbnail', inputProps});
 await renderStill({serveUrl, composition, frame: 0, output: path.resolve(outputPath), imageFormat: 'png', inputProps});
 fs.rmSync(serveUrl, {recursive: true, force: true});
-console.log('ok', outputPath);
+console.log('Đã xuất xong thumbnail:', outputPath);

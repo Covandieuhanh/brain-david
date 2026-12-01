@@ -2,10 +2,7 @@
 name: video-viewer-centered
 description: "Kim chỉ nam bộ skill video — người xem làm trung tâm; học kênh lớn ở nhịp và cách trình bày, giữ thẩm mỹ của David (04/11, sửa 08/11)"
 metadata:
-  node_type: memory
-  type: feedback
-  originSessionId: d6267332-097f-4c05-989b-af19b70dff05
-  modified: 2026-11-04T08:25:17.029Z
+  node_type: memory type: feedback originSessionId: d6267332-097f-4c05-989b-af19b70dff05 modified: 2026-11-04T08:25:17.029Z
 ---
 
 > Đã gộp vào `rule-davids-content` ở tái bản 2 (10/11/2026). Bản dưới là lịch sử.

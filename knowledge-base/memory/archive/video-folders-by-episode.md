@@ -2,10 +2,7 @@
 name: video-folders-by-episode
 description: "~/Movies của David xếp theo tập (gốc → bản dài → highlight chung một thư mục), skill dựng video đã sửa theo"
 metadata:
-  node_type: memory
-  type: project
-  originSessionId: f5d8cbca-e68e-4851-9ff5-2b8071eab6ce
-  modified: 2026-11-07T03:11:43.928Z
+  node_type: memory type: project originSessionId: f5d8cbca-e68e-4851-9ff5-2b8071eab6ce modified: 2026-11-07T03:11:43.928Z
 ---
 
 > Đã gộp vào `video-transfer-via-drive` ở tự học tuần 15/11/2026. Bản dưới là lịch sử.

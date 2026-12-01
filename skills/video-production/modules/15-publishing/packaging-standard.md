@@ -1,12 +1,12 @@
 ---
-description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đề, chữ trên thumbnail, yêu cầu gửi ChatGPT tạo thumbnail, mô tả và cách kiểm; một nguồn chung cho khối 14 và khối 15."
+description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đề, chữ trên thumbnail, yêu cầu gửi ChatGPT tạo thumbnail, mô tả và cách kiểm; một nguồn chung cho khối thumbnail (khối 14) và khối phát hành (khối 15)."
 ---
 
 # Tiêu chuẩn đóng gói video (tiêu đề · thumbnail · mô tả)
 
 > Đóng gói là thứ người xem thấy trước khi bấm: thumbnail, tiêu đề, dòng đầu mô tả. Ba thứ là **một gói**, làm cùng lúc, mỗi thứ một việc.
 > Nguồn kiến thức: lời giảng kênh Aprilynne Alter (`../../layout-design/reference-sources/aprilynne-alter-youtube-lessons-2026-11-30.md`). Nguồn hình: ảnh bìa video ngắn Sang Huỳnh (`../../layout-design/reference-sources/sang-huynh-thumbnail-2026-11-30.md`).
-> Luật thumbnail: khối 14. Luật kênh (lịch, bình luận ghim, bài Mời): khối 15.
+> Luật thumbnail: khối thumbnail (khối 14). Luật kênh (lịch, bình luận ghim, bài Mời): khối phát hành (khối 15).
 
 ## 1. Thứ tự làm
 
@@ -18,7 +18,7 @@ description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đ
 4. **Hình tham khảo:** xem nhanh năm đến mười thumbnail từ video nổi trội của chính kênh, của kênh cùng ngách, kênh cùng định dạng khác chủ đề và nguồn ngoài YouTube (áp phích phim, bìa sách); với mỗi hình ghi nó gợi câu hỏi gì, cảm xúc gì, bằng cách nào; chỉ mượn cơ chế, không chép.
 5. **Nhân vật chính của ảnh:** thứ đại diện nhất cho lời hứa (thường là mặt David có cảm xúc; có thể là cảnh thật nếu cảnh đó mới là điều video nói). Một nhân vật, mọi thứ khác chỉ hỗ trợ.
 6. **Chữ trên thumbnail**, rồi **tiêu đề**, rồi **mô tả**: ba lớp bổ sung nhau, không lớp nào lặp chữ của lớp khác.
-7. Kiểm bằng bảng ở mục 6 trước khi giao.
+7. Kiểm bằng bảng ở mục 6 "Bảng kiểm trước khi giao" trước khi giao.
 
 ## 2. Chữ trên thumbnail
 

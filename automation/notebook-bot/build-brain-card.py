@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Thẻ bộ não cho bot Thư ký: gom phần ngắn nhất của bộ não để bot hiểu David là ai, đang hướng tới gì, việc nào chờ David quyết.
-Không chép tay: mỗi lần chạy đọc lại đúng nguồn (david.md mục 1–2, goals.md, status-report.md mục "Ưu tiên" và "Chờ David quyết định"),
+Không sao chép thủ công: mỗi lần chạy đọc lại đúng nguồn (david.md mục 1–2, goals.md, status-report.md mục "Ưu tiên" và "Chờ David quyết định"),
 nên bộ não đổi thì thẻ đổi theo; nguồn duy nhất vẫn là bộ não.
 Ghi ra ~/Documents/2-personal/notebook-bot/.status/brain-card.md (CLAUDE.md của bot nhập tệp này). Máy canh bot chạy mỗi giờ.
 Chạy tay: python3 -I automation/notebook-bot/build-brain-card.py   (--print: chỉ in, không ghi)."""
@@ -54,7 +54,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     previous = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
     if previous != card:
-        temporary = OUT + ".tmp"
+        temporary = OUT + ".temporary"
         with open(temporary, "w", encoding="utf-8") as file:
             file.write(card)
         os.replace(temporary, OUT)

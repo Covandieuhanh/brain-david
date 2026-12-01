@@ -4,17 +4,16 @@ description: "Lớp trình bày video: tiêu chí gốc để học mọi loại
 
 # Lớp trình bày — khung gốc để học mọi loại video mới
 
-File này là **tiêu chí gốc**: dù học thêm loại video nào, mọi thứ học được đều đi qua đây, để kiến thức ngày càng phong phú trong khi người xem
-vẫn nhận ra video của David.
+File này là **tiêu chí gốc**: dù học thêm loại video nào, mọi thứ học được đều đi qua đây, để kiến thức ngày càng phong phú trong khi người xem vẫn nhận ra video của David.
 
 ## 1. Tài nguyên nhận diện và tài nguyên sáng tạo
 
 | Lớp | Gồm | Ở đâu | Khi học video mẫu |
 |---|---|---|---|
-| **Bộ nhận diện chung** | một bộ lấy từ hình mẫu Sang Huỳnh cho mọi hiệu ứng và thành phần cố định: màu (ba biến thể tối, sáng kem, thẻ sáng), font Barlow Condensed và Be Vietnam Pro, nét, bo góc, bóng, nền; nhạc kênh | `asset-library/shared-identity.md` mục 0, `design-tokens.js`, `brand.json` | Không đổi theo mẫu; số đo màu và font của mẫu chỉ là tư liệu |
+| **Bộ nhận diện chung** | một bộ lấy từ hình mẫu Sang Huỳnh cho mọi hiệu ứng và thành phần cố định: màu (ba biến thể tối, sáng kem, thẻ sáng), font Barlow Condensed và Be Vietnam Pro, nét, bo góc, bóng, nền; nhạc kênh | `asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho", `design-tokens.js`, `brand.json` | Không đổi theo mẫu; số đo màu và font của mẫu chỉ là tư liệu |
 | **Phần học từ mẫu** | bố cục, vị trí so với người, thứ tự thông tin hiện ra, cách nối cảnh, chuyển động, nhịp, chỗ đặt hiệu ứng âm thanh — đúng như mẫu, không thêm | thư mục này + `layout.jsx`, `asset-library/` | **Chỉ thêm từ mẫu.** Mỗi điều học được viết lại một lần trong kho theo bộ nhận diện chung, chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng; khi dựng Claude chỉ chọn mục đã duyệt hợp nội dung |
 
-Học càng nhiều thì càng có nhiều tài nguyên để chọn; khi dựng, người dựng chọn các cách thể hiện theo nội dung (`shared-rules.md` mục 0, hiểu hơn cầu kì).
+Học càng nhiều thì càng có nhiều tài nguyên để chọn; khi dựng, người dựng chọn các cách thể hiện theo nội dung (`shared-rules.md` mục 0 "Kim chỉ nam", hiểu hơn cầu kì).
 
 ## 2. Thước đo duy nhất: hợp nội dung, người xem dễ nhận
 
@@ -25,52 +24,41 @@ Học càng nhiều thì càng có nhiều tài nguyên để chọn; khi dựng
   4. **Ngay trước và ngay sau** là gì? Tránh lặp một bố cục quá lâu, và nối cảnh cho liền mạch.
 - **Video ngang:** tự do bố trí, nhiều chỗ để người và nội dung cùng hiện.
 - **Video dọc:** người xem dùng điện thoại, nên **mỗi lúc chỉ hiện ít thứ**. Mỗi lúc một điểm nhìn chính và chữ to vừa đọc kịp.
-- Con số còn trong hồ sơ là **thẩm mỹ** (nhịp hiện / ẩn, cỡ phụ đề) và **kỹ thuật** (âm lượng −14 LUFS, nhạc thấp hơn giọng khoảng 23 dB,
-  màn kết YouTube). Đây không phải luật bố cục.
+- Con số còn trong hồ sơ là **thẩm mỹ** (nhịp hiện / ẩn, cỡ phụ đề) và **kỹ thuật** (âm lượng −14 LUFS, nhạc thấp hơn giọng khoảng 23 dB, màn kết YouTube). Đây không phải luật bố cục.
 
 ## 3. Luật bắt buộc vẫn giữ (không phải con số)
 
 - Không che mặt người nói. Thu người vào ô bo góc không tính là che.
-- Chữ trên màn hình là **nguyên văn lời David** (`shared-rules.md` mục 1): không tự rút tiêu đề, không bỏ chữ làm đổi nghĩa.
+- Chữ trên màn hình là **nguyên văn lời David** (`shared-rules.md` mục 1 "Nội dung"): không tự rút tiêu đề, không bỏ chữ làm đổi nghĩa.
 - Phụ đề luôn chạy. Không ghi chú kỹ thuật trên hình.
 - Chuẩn âm lượng chung (khối 09).
 - Với vài video đầu tiên dùng bố cục mới, Claude chụp đủ lớp để tự rà soát kỹ trước khi render (`checks/stills.jpg`).
 
 ## 4. Quy trình học một video mẫu mới
 
-Học là **bổ sung** (`rule-learning-is-additive`; trục `knowledge-base/knowledge-axis.md`: nguồn mới vào kho / tầng 3 (dữ liệu) trước): không xoá, không sửa nghĩa phần đã có. Skill `analyze-reference-video` tự kích hoạt khi David gửi video
-và nói "học cái này"; skill đó chỉ trỏ về đây.
+Học là **bổ sung** (`rule-learning-is-additive`; trục `knowledge-base/knowledge-axis.md`: nguồn mới vào kho / tầng 3 (dữ liệu) trước): không xoá, không sửa nghĩa phần đã có. Skill `analyze-reference-video` tự kích hoạt khi David gửi video và nói "học cái này"; skill đó chỉ trỏ về đây.
 
 Bước nhẹ (1–3): khi tới các bước đó, Claude nhắc một dòng để David tự đổi sang mô hình chi phí thấp hơn; Claude không tự đổi.
 
-1. **Lấy mẫu** *(bước nhẹ)*: khi David gửi file thì dùng file đó. Khi chỉ có link thì tải bản 720p **chỉ để học** vào thư mục tạm (không đưa
-   lên repo, **học xong thì xoá**), đọc mô tả và danh sách chương (`yt-dlp --dump-json`).
+1. **Lấy mẫu** *(bước nhẹ)*: khi David gửi file thì dùng file đó. Khi chỉ có link thì tải bản 720p **chỉ để học** vào thư mục tạm (không đưa lên repo, **học xong thì xoá**), đọc mô tả và danh sách chương (`yt-dlp --dump-json`).
 2. **Cắt khung** *(bước nhẹ)*: bảng khung theo nhịp 1,5–3 s (`ffmpeg … fps=1/2,scale=480:-1,tile=4x4`) ở đoạn mở đầu và đoạn đúng loại cần học.
 3. **Nghe** *(bước nhẹ)*: vẽ phổ âm (`showspectrumpic`) để thấy chỗ có tiếng hiệu ứng, nhạc nền, nốt chuyển chương.
-4. **Rút ra cách kể và thẩm mỹ:** xem hình mẫu tổ chức cả khung, hướng mắt, thay đổi nhịp và tạo cảm xúc như thế nào. Ghi nguồn,
-   điều kiện dùng và một cách chuyển thể sang tư liệu của David. Đưa cả nguyên lý và kỹ thuật có tác dụng thẩm mỹ vào kho.
-5. **Phiếu học** (Claude điền, báo David) (mẫu ở `learning-sheet-template.md`): học được gì, dùng cho loại video nào, thêm thành phần nào, mỗi thành
-   phần đối chiếu với các quy tắc chặn đã có thế nào. Đây là **cổng hỏi duy nhất**: gộp mọi điểm cần chọn, mỗi điểm 2–3 gợi ý.
+4. **Rút ra cách kể và thẩm mỹ:** xem hình mẫu tổ chức cả khung, hướng mắt, thay đổi nhịp và tạo cảm xúc như thế nào. Ghi nguồn, điều kiện dùng và một cách chuyển thể sang tư liệu của David. Đưa cả nguyên lý và kỹ thuật có tác dụng thẩm mỹ vào kho.
+5. **Phiếu học** (Claude điền, báo David) (mẫu ở `learning-sheet-template.md`): học được gì, dùng cho loại video nào, thêm thành phần nào, mỗi thành phần đối chiếu với các quy tắc chặn đã có thế nào. Đây là **cổng hỏi duy nhất**: gộp mọi điểm cần chọn, mỗi điểm 2–3 gợi ý.
    **Claude sửa skill luôn, báo David; đụng màu chủ đạo, chữ ký nhận diện thì chờ "duyệt" (điểm duyệt thông tin về David).**
-6. **Ghi vào kho** (kho là thực đơn, không phải luật). Khi điều học được làm **đổi luật**, Claude sửa trực tiếp câu luật đó, ghi lý do vào sổ (thoi-quen mục 4), không thêm câu chồng lên.
-   **Cách ghi kho:** một file `reference-sources/<source-name>-<ngay>.md` kể học gì từ đâu. Mỗi cách mới thêm một dòng ở `layout.md` hoặc `audio.md`,
-   ghi rõ "đã có code" hay "chưa có code", **thêm vào dòng "Đã học" của nguyên lý ở `viewer-needs.md` và một dòng "dạng câu / hình thì cách thể hiện" dưới đúng nguyên lý
-   ở bảng 4c của `selection-guide.md`** (cách nào không có dòng ở đó thì không bao giờ được chọn). Không xoá, không sửa nghĩa dòng cũ.
-7. **Viết code khi cần:** thêm `variant` mới trong `edit-video-by-style/assets/remotion-template/src/components/layout.jsx` (màu nhấn và
-   font lấy từ `COLORS`, `HEAD`, `BODY`; hình động dùng `ease`, `popSpring`, `Illustration`, `Diagram`, `Icon` hoặc `asset-library/motion.js`). Vị trí lấy từ hằng số chung (`SAFE`, `BRAND_TOP`/`BRAND_BOT`,
-   `PODCAST_FRAME`, `CAPTION_HEIGHT`), **không viết số vị trí riêng**.
+6. **Ghi vào kho** (kho là thực đơn, không phải luật). Khi điều học được làm **đổi luật**, Claude sửa trực tiếp câu luật đó, ghi lý do vào sổ (thoi-quen mục 4 "Quy trình học một video mẫu mới"), không thêm câu chồng lên.
+   **Cách ghi kho:** một file `reference-sources/<source-name>-<ngay>.md` kể học gì từ đâu. Mỗi cách mới thêm một dòng ở `layout.md` hoặc `audio.md`, ghi rõ "đã có code" hay "chưa có code", **thêm vào dòng "Đã học" của nguyên lý ở `viewer-needs.md` và một dòng "dạng câu / hình thì cách thể hiện" dưới đúng nguyên lý ở bảng 4c của `selection-guide.md`** (cách nào không có dòng ở đó thì không bao giờ được chọn). Không xoá, không sửa nghĩa dòng cũ.
+7. **Viết code khi cần:** thêm `variant` mới trong `edit-video-by-style/assets/remotion-template/src/components/layout.jsx` (màu nhấn và font lấy từ `COLORS`, `HEAD`, `BODY`; hình động dùng `ease`, `popSpring`, `Illustration`, `Diagram`, `Icon` hoặc `asset-library/motion.js`). Vị trí lấy từ hằng số chung (`SAFE`, `BRAND_TOP`/`BRAND_BOT`, `PODCAST_FRAME`, `CAPTION_HEIGHT`), **không viết số vị trí riêng**.
 8. **Kiểm tra không làm hỏng phần cũ** (bắt buộc trước khi dùng vào video thật):
-   - Thành phần mới phải qua đủ các quy tắc chặn đã có: không che mặt · không đè phụ đề · nằm dưới dấu góc · trên thanh thời gian · trong vùng an
-     toàn · chữ tiếng Việt đủ dấu, không chồng dòng · chữ nguyên văn.
-   - Chụp thử **đủ lớp** (cảnh + `captions@<giây>` có dấu góc, phụ đề, thanh thời gian) ở **cả khung ngang lẫn dọc**, trên ít nhất
-     một dự án cũ đã duyệt. So với ảnh trước khi thêm: phần cũ phải giữ nguyên.
+   - Thành phần mới phải qua đủ các quy tắc chặn đã có: không che mặt · không đè phụ đề · nằm dưới dấu góc · trên thanh thời gian · trong vùng an toàn · chữ tiếng Việt đủ dấu, không chồng dòng · chữ nguyên văn.
+   - Chụp thử **đủ lớp** (cảnh + `captions@<giây>` có dấu góc, phụ đề, thanh thời gian) ở **cả khung ngang lẫn dọc**, trên ít nhất một dự án cũ đã duyệt. So với ảnh trước khi thêm: phần cũ phải giữ nguyên.
    - Chạy `review-scenes.mjs` và `python3 -I ../standard-samples/check-sample.py` (mẫu chuẩn); nếu có lệch thì sửa thành phần mới, không sửa phần cũ cho vừa.
 9. **Xoá file mẫu đã tải**, **đẩy lên GitHub** và báo David: thêm gì, đã kiểm gì, chưa kiểm gì.
 10. **Không chép công cụ của nguồn** (HyperFrames…): giữ Remotion, chỉ học ý (`video-app-kit`).
 
 ## 4a. Tái dựng theo đúng video mẫu
 
-Dùng chế độ này khi David yêu cầu bản gốc bám sát mẫu hoặc muốn xem đủ những hiệu ứng đã học. Bản thử lấy bố cục, thứ tự hiện, chuyển động và nhịp của từng mẫu làm chuẩn; màu, font, nét, bo góc, bóng, nền vẫn theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`../asset-library/shared-identity.md` mục 0). Góp ý cho các cảnh cụ thể được áp dụng vào lần chỉnh cảnh sau khi có bản đối chiếu.
+Dùng chế độ này khi David yêu cầu bản gốc bám sát mẫu hoặc muốn xem đủ những hiệu ứng đã học. Bản thử lấy bố cục, thứ tự hiện, chuyển động và nhịp của từng mẫu làm chuẩn; màu, font, nét, bo góc, bóng, nền vẫn theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh (`../asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho"). Góp ý cho các cảnh cụ thể được áp dụng vào lần chỉnh cảnh sau khi có bản đối chiếu.
 
 1. **Kiểm kê từ video mẫu.** Mở toàn bộ phạm vi video đã xác định, ghi từng kiểu chuyển động riêng theo liên kết hoặc file, mốc vào, mốc chính và mốc ra. Lần lặp dùng chung mã nếu cấu tạo và cách dùng giống nhau. Khi thay đổi kết cấu, hành vi hoặc tình huống dùng thì ghi biến thể riêng. Ghi rõ phạm vi chưa xem. Các mục chỉ thấy trong phiếu cũ hoặc bộ template cần nối lại đúng mốc trong video mẫu trước khi tính là đã đối chiếu.
 2. **Đo những gì cần dựng.** Đo vị trí theo tỷ lệ khung, điểm neo, tỷ lệ và vùng cắt, thứ tự lớp, độ mờ, quỹ đạo, tốc độ và mốc tiếng. Màu, chữ, bo góc, viền, bóng của mẫu ghi làm tư liệu, không dùng để vẽ. Ghi trạng thái trước, giữa và sau chuyển động. Dùng mã gốc do tác giả cung cấp nếu khớp với đoạn mẫu và chạy được, rồi đổi phần thẩm mỹ sang token của bộ nhận diện chung. Nếu tự dựng, giữ các đặc điểm bố cục và chuyển động quan sát được và khai báo chi tiết nào chưa xác định hoặc thay thế do tiếng Việt, tư liệu và tỷ lệ khung khác.

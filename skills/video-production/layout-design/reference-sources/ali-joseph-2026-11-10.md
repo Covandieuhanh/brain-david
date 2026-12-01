@@ -4,8 +4,7 @@ description: "Nguồn học Ali Abdaal + Joseph Video Editing (10/11): kiểu tr
 
 # Ali Abdaal + Joseph Video Editing (học 10/11/2026)
 
-David duyệt: "ok học đầy đủ đi, càng nhiều tài nguyên để tuỳ ý sáng tạo càng tốt". Từ lần này thẩm mỹ chỉ giữ **chữ ký nhận diện**
-(`asset-library/shared-identity.md` mục 0); học cả nền, kết cấu, kiểu hình, chữ nhấn.
+David duyệt: "ok học đầy đủ đi, càng nhiều tài nguyên để tuỳ ý sáng tạo càng tốt". Từ lần này thẩm mỹ chỉ giữ **chữ ký nhận diện** (`asset-library/shared-identity.md` mục 0); học cả nền, kết cấu, kiểu hình, chữ nhấn.
 
 ## 1. Nguồn (xem bằng bảng khung 3–6 s; phụ đề YouTube bị chặn 429 nên chưa nghe lời giải thích)
 - Ali Abdaal — "Brutally Honest Advice About Productivity in 26 Minutes" (BNRfzI6E1Es), 0:00–4:00 · người nói ngang.
@@ -34,8 +33,7 @@ David duyệt: "ok học đầy đủ đi, càng nhiều tài nguyên để tu�
 | 14 | Ảnh tài liệu, tô màu dòng đang nói · trước / sau hai khung | Ali, Joseph | minh chứng | chưa code |
 
 ## 3. Không lấy
-- **Chữ sau người + bóng người** (đã làm code rồi gỡ cùng ngày): David xem ảnh thử — "không cần, nhiều hiệu ứng quá bị rối, nhìn ảnh toàn lỗi"
-  (người che mất chữ, mép tách người lem). Không thêm lại khi học mẫu sau.
+- **Chữ sau người + bóng người** (đã làm code rồi gỡ cùng ngày): David xem ảnh thử — "không cần, nhiều hiệu ứng quá bị rối, nhìn ảnh toàn lỗi" (người che mất chữ, mép tách người lem). Không thêm lại khi học mẫu sau.
 - Cảnh màn hình ứng dụng gõ chữ giả lập (Ali (2)): chữ trên màn hình phải là lời David, không dựng lời giả.
 - Số liệu lớn tự đặt ("4.5 billion tokens"): chỉ dùng số David nói.
 

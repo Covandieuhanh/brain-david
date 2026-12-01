@@ -10,8 +10,7 @@ Mã nguồn, script `scripts/app-video.sh` và tài liệu thiết kế đã đ�
 
 **Why:** David nhận thấy việc xây dựng và chạy ứng dụng khi làm video tốn nhiều token hơn so với làm trực tiếp trong phiên Claude.
 
-**How to apply:** Claude luôn dựng video trực tiếp trong phiên Claude, theo skill (`multichannel-distribution` rồi chuyển sang skill dựng). Claude không đề xuất dựng lại
-ứng dụng hay công cụ tự động hoá tương tự trừ khi David yêu cầu. Thư mục dữ liệu cũ của ứng dụng `~/Movies/_app/` được giữ nguyên (David tự quyết định).
+**How to apply:** Claude luôn dựng video trực tiếp trong phiên Claude, theo skill (`multichannel-distribution` rồi chuyển sang skill dựng). Claude không đề xuất dựng lại ứng dụng hay công cụ tự động hoá tương tự trừ khi David yêu cầu. Thư mục dữ liệu cũ của ứng dụng `~/Movies/_app/` được giữ nguyên (David tự quyết định).
 Liên quan [[rule-test-with-short-segment]], [[rule-do-not-run-davids-tasks]].
 
 Nguồn của luật: `skills/video-production/shared-rules.md` mục 8 ("Dựng ngay trong phiên Claude"). Ghi nhớ này lưu ngày, lời David và lý do.

@@ -12,7 +12,7 @@ metadata:
 **Đã giải:** David duyệt (xác nhận hai lần): mọi hiệu ứng trong kho dùng chung một bộ nhận diện lấy từ hình mẫu Sang Huỳnh (màu, font, nét, bo góc, bóng, nền); học từ hình mẫu khác chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp, viết lại một lần trong kho, chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng; khi dựng chỉ chọn trong kho đã duyệt. Lời David: "quy chuẩn phối lại hết theo bộ nhận diện của sang huỳnh, rồi xoá những bộ nhận diện, thẩm mỹ, hiệu ứng, motion thừa đi".
 
 **How to apply:**
-- Luật ở `skills/video-production/asset-library/shared-identity.md` mục 0; mã ở `asset-library/design-tokens.js` (chỉ còn ba biến thể `kenh`, `sang-huynh-sang`, `sang-huynh-the`).
+- Luật ở `skills/video-production/asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho"; mã ở `asset-library/design-tokens.js` (chỉ còn ba biến thể `kenh`, `sang-huynh-sang`, `sang-huynh-the`).
 - `check-effects-have-models.py` chỉ chặn hiệu ứng tự chế không có mẫu (`layout-design/archived-effects.json`) và `giao_dien` ngoài ba biến thể; `diagram`, `illus`, `card`, `bocuc right-or-wrong` dùng được vì bố cục có hình mẫu, thẩm mỹ theo bộ chung.
 - Phối nhiều hiệu ứng trong một video giờ là bình thường, miễn hợp nội dung ([[video-self-select-by-content]]). Liên quan [[video-aesthetics-keep-identity-only]], [[rule-double-confirm-process-change]].
 

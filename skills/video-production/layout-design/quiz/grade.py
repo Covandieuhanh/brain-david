@@ -28,14 +28,14 @@ def grade_segment(segment, answer_line):
     principles = [normalize(name) for name in answer_line.get('principle', '').replace('+', ',').replace('/', ',').split(',') if name.strip()]
     unknown_names = [name for name in principles if name not in {normalize(known) for known in PRINCIPLES}]
     if unknown_names: reasons.append(f'tên nguyên lý không có: {", ".join(unknown_names)}')
-    principle_ok = any(name in [normalize(expected) for expected in answer['principles']] for name in principles)
-    if not principle_ok: reasons.append(f'nguyên lý chính phải là một trong: {", ".join(answer["principles"])}')
+    principle_matches = any(name in [normalize(expected) for expected in answer['principles']] for name in principles)
+    if not principle_matches: reasons.append(f'nguyên lý chính phải là một trong: {", ".join(answer["principles"])}')
     approach = normalize(answer_line.get('approach', ''))
-    approach_ok = any(matches(option, approach) for option in answer['accepted_approaches'])
-    if not approach_ok: reasons.append(f'cách làm chưa chạm: {" | ".join(answer["accepted_approaches"])}')
+    approach_matches = any(matches(option, approach) for option in answer['accepted_approaches'])
+    if not approach_matches: reasons.append(f'cách làm chưa chạm: {" | ".join(answer["accepted_approaches"])}')
     violations = [option for option in answer.get('forbidden_approaches', []) if matches(option, approach)]
     if violations: reasons.append(f'làm điều không nên: {", ".join(violations)}')
-    return principle_ok and approach_ok and not violations and not unknown_names, reasons
+    return principle_matches and approach_matches and not violations and not unknown_names, reasons
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == '--answer-key':

@@ -108,7 +108,7 @@ export const Recap = ({start, jobs, subtitle, subtitleAt}) => {
     <FullShell>
       <div style={{position: 'absolute', top: 240, left: SAFE.left, width: SAFE_WIDTH, textAlign: 'center'}}>
         <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 280, lineHeight: 0.9, color: COLORS.text}}>{shownCount}</div>
-        <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 96, letterSpacing: 16, color: COLORS.accent, marginTop: 6}}>NGHỀ</div>
+        <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 96, letterSpacing: 16, color: COLORS.accent, marginTop: 6}}>{'NGHỀ'}</div>
       </div>
       <div style={{position: 'absolute', top: 650, left: SAFE.left, width: SAFE_WIDTH, display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'center'}}>
         {jobs.map((job, i) => {
@@ -137,7 +137,7 @@ export const Converge = ({start, jobs, mergeAt, outputs}) => {
   return (
     <FullShell>
       <div style={{position: 'absolute', top: 240, left: SAFE.left, width: SAFE_WIDTH, textAlign: 'center'}}>
-        <Eyebrow style={{opacity: ease(frame, 2, 12)}}>TẤT CẢ NHỮNG NGHỀ ĐÃ LÀM</Eyebrow>
+        <Eyebrow style={{opacity: ease(frame, 2, 12)}}>{'TẤT CẢ NHỮNG NGHỀ ĐÃ LÀM'}</Eyebrow>
       </div>
       {jobs.map((job, i) => {
         // 2 cột x 6 hàng, so le nhẹ cho tự nhiên
@@ -179,7 +179,7 @@ export const Converge = ({start, jobs, mergeAt, outputs}) => {
   );
 };
 
-// ---------- Siêu cao thủ một nghề vs biết mỗi thứ một chút (thời đại AI) ----------
+// ---------- Siêu cao thủ một nghề so với biết mỗi thứ một chút (thời đại AI) ----------
 export const Master = ({start, masterAt, shallowAt, aiAt, replaceAt}) => {
   const frame = useCurrentFrame();
   const masterFrame = relativeFrame(masterAt, start), shallowFrame = relativeFrame(shallowAt, start), aiFrame = relativeFrame(aiAt, start), replaceFrame = relativeFrame(replaceAt, start);
@@ -194,13 +194,13 @@ export const Master = ({start, masterAt, shallowAt, aiAt, replaceAt}) => {
       <div style={{position: 'absolute', top: 240, left: SAFE.left, width: SAFE_WIDTH}}>
         <Eyebrow style={{opacity: ease(frame, masterFrame, masterFrame + 10)}}>THÀ LÀM</Eyebrow>
         <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 104, lineHeight: 1, color: COLORS.text, marginTop: 10,
-          opacity: ease(frame, masterFrame + 2, masterFrame + 14)}}>MASTER MỘT NGHỀ</div>
+          opacity: ease(frame, masterFrame + 2, masterFrame + 14)}}>{'MASTER MỘT NGHỀ'}</div>
       </div>
       {/* cột cao thủ */}
       <div style={{position: 'absolute', left: 90, bottom: 1920 - base, width: 200, height: 680 * tall, borderRadius: '28px 28px 0 0',
         background: `linear-gradient(${COLORS.accent}, ${COLORS.accentDeep})`, boxShadow: `0 0 ${40 + 30 * strike}px rgba(${COLORS.accentRgb},${0.35 + 0.3 * strike})`}} />
       <div style={{position: 'absolute', left: 90, top: base + 24, width: 260, fontFamily: BODY, fontWeight: 700, fontSize: 36,
-        color: COLORS.text, opacity: tall}}>Siêu cao thủ<br /><span style={{color: COLORS.accent}}>1 nghề</span></div>
+        color: COLORS.text, opacity: tall}}>{'Siêu cao thủ'}<br /><span style={{color: COLORS.accent}}>{'1 nghề'}</span></div>
       {/* nhiều cột thấp */}
       {small.map((barHeight, i) => {
         const popProgress = popSpring(frame, shallowFrame + i * 2);
@@ -209,7 +209,7 @@ export const Master = ({start, masterAt, shallowAt, aiAt, replaceAt}) => {
           opacity: 1 - 0.4 * strike}} />;
       })}
       <div style={{position: 'absolute', left: 380, top: base + 24, width: 480, fontFamily: BODY, fontWeight: 700, fontSize: 36,
-        color: COLORS.muted, opacity: ease(frame, shallowFrame, shallowFrame + 10)}}>Biết mỗi thứ<br />một chút</div>
+        color: COLORS.muted, opacity: ease(frame, shallowFrame, shallowFrame + 10)}}>{'Biết mỗi thứ'}<br />{'một chút'}</div>
       <div style={{position: 'absolute', left: 370, top: base - 180, width: 500, height: 8, background: COLORS.accent, borderRadius: 4,
         transformOrigin: 'left center', transform: `rotate(-14deg) scaleX(${strike})`}} />
       {/* AI */}
@@ -221,7 +221,7 @@ export const Master = ({start, masterAt, shallowAt, aiAt, replaceAt}) => {
       </div>
       <div style={{position: 'absolute', left: SAFE.left, width: SAFE_WIDTH, top: 1316, textAlign: 'center', fontFamily: HEAD, fontWeight: 800,
         fontSize: 84, color: COLORS.accent, opacity: strike, transform: `translateY(${(1 - strike) * 30}px)`}}>
-        DỄ BỊ THAY THẾ
+        {'DỄ BỊ THAY THẾ'}
       </div>
     </FullShell>
   );

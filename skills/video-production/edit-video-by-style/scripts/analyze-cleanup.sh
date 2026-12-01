@@ -6,7 +6,7 @@
 set -e
 export PATH=/opt/homebrew/bin:$PATH
 SKILL_DIR=${0:A:h:h}
-PROJECT_DIR=${1:?thiếu thư mục dự án}
+PROJECT_DIR="${1:?Thiếu thư mục dự án.}"
 OUTPUT_DIR="$PROJECT_DIR/checks/cleanup"; mkdir -p "$OUTPUT_DIR"
 MODEL=~/whisper-models/ggml-large-v3-turbo.bin
 # Luôn phân tích bản thô (lần chạy lại sau khi đã áp cắt vẫn đọc đúng file)

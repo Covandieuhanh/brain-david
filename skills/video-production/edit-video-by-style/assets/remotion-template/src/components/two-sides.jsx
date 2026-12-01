@@ -50,7 +50,7 @@ export const Sides = () => {
       {currentKeyword && (
         <div style={{position: 'absolute', left: SLOT.x, width: SLOT.width, top: SLOT.y, height: SLOT_HEIGHT,
           opacity: keywordOpacity * ease(frame, secondsToFrames(currentKeyword.at), secondsToFrames(currentKeyword.at) + 8), transform: `translateY(${(1 - keywordEnter) * 24}px)`}}>
-          <div style={{fontFamily: BODY, fontWeight: 700, fontSize: 22, letterSpacing: 4, color: COLORS.muted}}>ĐANG NÓI VỀ</div>
+          <div style={{fontFamily: BODY, fontWeight: 700, fontSize: 22, letterSpacing: 4, color: COLORS.muted}}>{'ĐANG NÓI VỀ'}</div>
           <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: currentKeyword.text.length > 18 ? 58 : 76, lineHeight: 1.02,
             color: COLORS.accent, textTransform: 'uppercase', marginTop: 8, paddingBottom: 8}}>{currentKeyword.text}</div>
         </div>

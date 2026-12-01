@@ -17,7 +17,7 @@ def main():
     arguments = sys.argv[1:]
     days = float(arguments[arguments.index("--days") + 1]) if "--days" in arguments else 7
     cutoff = time.time() - days * 86400
-    messages = claude_errors = denied = 0
+    messages = claude_errors = permission_refusals = 0
     delays = []
     for file_path in glob.glob(os.path.join(SESSION_DIRECTORY, "*.jsonl")):
         if os.path.getmtime(file_path) < cutoff:
@@ -39,7 +39,7 @@ def main():
                     if isinstance(item, dict) and item.get("type") == "tool_result" and item.get("is_error"):
                         error_text = json.dumps(item.get("content"), ensure_ascii=False)
                         if "denied" in error_text or "don't ask mode" in error_text:
-                            denied += 1
+                            permission_refusals += 1
             if record.get("type") != "user" or "plugin:telegram:telegram" not in text or "<channel" not in text or "[TIN-SOT]" in text:
                 continue
             messages += text.count("<channel")
@@ -68,7 +68,7 @@ def main():
     except OSError:
         pass
     delay_text = f"trung vị {int(statistics.median(delays))} giây, chậm nhất 90% {int(sorted(delays)[int(len(delays) * .9)])} giây" if delays else "chưa có"
-    print(f"Đo bot {int(days)} ngày: {messages} tin · {claude_errors} tin gặp lỗi Claude, còn sót {missed_count} · {denied} lần ghi bị từ chối quyền · "
+    print(f"Đo bot {int(days)} ngày: {messages} tin · {claude_errors} tin gặp lỗi Claude, còn sót {missed_count} · {permission_refusals} lần ghi bị từ chối quyền · "
           f"trả lời {delay_text} · {len(overdue)} việc quá hạn" + (f" (cũ nhất hạn {min(overdue)})" if overdue else ""))
 
 

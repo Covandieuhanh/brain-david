@@ -34,10 +34,7 @@ playwright-cli video-stop
 
 ## Cursor, Target Highlight and Click Point
 
-Three decorations can be drawn for each action: the mouse **cursor**, a **highlight** box around the
-target element and a **point** marker at the click point. A **title** callout naming the action comes
-with `video-show-actions`. The cursor is the only one `video-start --cursor` turns on; the rest are
-opt-in and styled with plain CSS declarations, so they look exactly the way you want.
+Three decorations can be drawn for each action: the mouse **cursor**, a **highlight** box around the target element and a **point** marker at the click point. A **title** callout naming the action comes with `video-show-actions`. The cursor is the only one `video-start --cursor` turns on; the rest are opt-in and styled with plain CSS declarations, so they look exactly the way you want.
 
 ```bash
 # Cursor only, nothing else on screen
@@ -78,8 +75,7 @@ await page.screencast.showActions({
 
 Notes:
 - All decorations fade out over `duration`. Override `animation` in a style to do something else.
-- The cursor stays on screen at the last action point between actions and across navigations,
-  and travels along a slightly curved path, so it reads as a hand moving a mouse.
+- The cursor stays on screen at the last action point between actions and across navigations, and travels along a slightly curved path, so it reads as a hand moving a mouse.
 - Call `page.screencast.hideActions()` to stop annotating and hide the cursor.
 
 ## Best Practices

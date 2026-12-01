@@ -17,5 +17,5 @@ fi
 EXTRA_DIRECTORY_FLAG=""; [ -d "$HOME/Documents/brain-veltrix" ] && EXTRA_DIRECTORY_FLAG="--add-dir $HOME/Documents/brain-veltrix"
 # Đóng phiên lần trước của cùng việc nếu còn sót (bình thường notebook-bot/close-session.py đã đóng khi xong).
 for session in $(screen -ls 2>/dev/null | awk -v t=".schedule-$ID" '$1 ~ t"$" {print $1}'); do screen -S "$session" -X quit; done
-screen -dmS "schedule-$ID" -h 3000 bash -c "cd '$REPO' && for variable in \$(env | grep -o '^CLAUDE[A-Z_]*'); do unset \$variable; done; unset TELEGRAM_STATE_DIR ENABLE_TOOL_SEARCH ENABLE_CLAUDEAI_MCP_SERVERS CLAUDE_CODE_DISABLE_AUTO_MEMORY TELEGRAM_TASK_SESSION TELEGRAM_VIEC; exec env $COMPACT_ENVIRONMENT claude $EXTRA_DIRECTORY_FLAG --chrome --remote-control=\"\$1\" --permission-mode auto \"\$0\"" "$PROMPT" "$SESSION_TITLE"   # keep-old-name: bỏ cả biến cũ TELEGRAM_VIEC của bot chưa khởi động lại
+screen -dmS "schedule-$ID" -h 3000 bash -c "cd '$REPO' && for variable in \$(env | grep -o '^CLAUDE[A-Z_]*'); do unset \$variable; done; unset TELEGRAM_STATE_DIR ENABLE_TOOL_SEARCH ENABLE_CLAUDEAI_MCP_SERVERS CLAUDE_CODE_DISABLE_AUTO_MEMORY TELEGRAM_TASK_SESSION; exec env $COMPACT_ENVIRONMENT claude $EXTRA_DIRECTORY_FLAG --chrome --remote-control=\"\$1\" --permission-mode auto \"\$0\"" "$PROMPT" "$SESSION_TITLE"
 echo "Đã mở phiên \"$SESSION_TITLE\" (xem trong app Claude)."

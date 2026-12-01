@@ -4,8 +4,7 @@ description: "Nghiên cứu 20 video nói trước camera Việt Nam lượt xem
 
 # Học từ 20 video nói trước camera Việt Nam lượt xem cao — cho `edit-video-by-style` (chế độ 1 video)
 
-*Ngày 2026-11-04. Chỉ kênh Việt: 10 video dài (8–36 phút) + 10 video ngắn. Cách xem như báo cáo highlight (trình duyệt, không tải
-video); với video dài Claude xem kỹ 60 s đầu + ảnh thumbnail. Ngoài 20 video có mặt người, Claude gặp thêm 6 video đầu bảng KHÔNG có mặt (giọng + đồ hoạ)
+*Ngày 2026-11-04. Chỉ kênh Việt: 10 video dài (8–36 phút) + 10 video ngắn. Cách xem như báo cáo highlight (trình duyệt, không tải video); với video dài Claude xem kỹ 60 s đầu + ảnh thumbnail. Ngoài 20 video có mặt người, Claude gặp thêm 6 video đầu bảng KHÔNG có mặt (giọng + đồ hoạ)
 — ghi ở báo cáo podcast vì cùng bài toán.*
 
 ## 1. Bảng 20 video
@@ -35,18 +34,13 @@ video); với video dài Claude xem kỹ 60 s đầu + ảnh thumbnail. Ngoài 2
 
 ## 2. Quy tắc rút ra
 
-1. **Video dài nói trước camera Việt KHÔNG cắt dày.** 7/10 video dài gần như 1 cảnh liền hoặc 2 góc máy đổi khoảng 6 s; không thấy
-   jump cut cắt từng khoảng ngừng. Nhịp đến từ nội dung, uy tín người nói (blouse, phòng khám, kệ sách, hội trường đông), và chèn
-   có chủ đích: B-roll thao tác, meme hài (T17), thẻ chữ toàn màn (T4), khán giả phản ứng (T2).
-2. **Video ngắn: thẻ tiêu đề 0–2 s là chuẩn** (T5, T6, T12, T14, T18 — 5/10): 2 dòng, câu hỏi/lời hứa ("Cách làm giàu duy nhất bạn
-   cần biết", "Ôm nhiều đất gồng đến bao giờ?").
-3. **Danh sách đếm có nhãn số đúng lúc nói** ("3. Tránh xa thức ăn nhanh", "10. Khám sức khoẻ định kỳ") giữ người tới mục cuối — kể
-   cả clip 94–111 s.
+1. **Video dài nói trước camera Việt KHÔNG cắt dày.** 7/10 video dài gần như 1 cảnh liền hoặc 2 góc máy đổi khoảng 6 s; không thấy jump cut cắt từng khoảng ngừng. Nhịp đến từ nội dung, uy tín người nói (blouse, phòng khám, kệ sách, hội trường đông), và chèn có chủ đích: B-roll thao tác, meme hài (T17), thẻ chữ toàn màn (T4), khán giả phản ứng (T2).
+2. **Video ngắn: thẻ tiêu đề 0–2 s là chuẩn** (T5, T6, T12, T14, T18 — 5/10): 2 dòng, câu hỏi/lời hứa ("Cách làm giàu duy nhất bạn cần biết", "Ôm nhiều đất gồng đến bao giờ?").
+3. **Danh sách đếm có nhãn số đúng lúc nói** ("3. Tránh xa thức ăn nhanh", "10. Khám sức khoẻ định kỳ") giữ người tới mục cuối — kể cả clip 94–111 s.
 4. **Chữ to màu theo nghĩa** (T15): xanh = nên làm, đỏ = tránh; các câu thường chữ nhỏ.
 5. **Thẻ tóm tắt để lưu** (T13): ảnh danh sách 5 mục 12 s, tối ưu cho việc lưu/chụp màn hình.
 6. **Thumbnail video dài (10/10 cùng mẫu)**: mặt cận biểu cảm mạnh (cười to, buồn, ngạc nhiên, nhìn điện thoại đúng tình huống) +
-   **3–4 tầng chữ** in hoa viền đen, vàng/trắng/đỏ, từ khoá to nhất, **con số khổng lồ** ("5", "3 BƯỚC"); thường 6–10 chữ (dài hơn
-   chuẩn 4 chữ quốc tế). Có series/số tập (#125, Lesson #9, Workout #78). Sticker meme khi kênh vui (T16).
+   **3–4 tầng chữ** in hoa viền đen, vàng/trắng/đỏ, từ khoá to nhất, **con số khổng lồ** ("5", "3 BƯỚC"); thường 6–10 chữ (dài hơn chuẩn 4 chữ quốc tế). Có series/số tập (#125, Lesson #9, Workout #78). Sticker meme khi kênh vui (T16).
 7. **Tiêu đề**: con số + TỪ KHOÁ IN HOA + lời hứa trong ngoặc "(áp dụng được ngay)" + vòng mở "…mà là vì…" + series/số tập.
 8. **Mở video dài**: teaser ghép 4 s rồi tới thẻ tiêu đề chương trình (T11); thẻ mạng xã hội/đăng ký 2–4 s (T16); thẻ chào kênh 4 s (T1).
 9. **Màn kết YouTube 15–20 s** có 2 video đề xuất + nút đăng ký (T2, T10, T16, T17, T20) — 5/10 video dài.

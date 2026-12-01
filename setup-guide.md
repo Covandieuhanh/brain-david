@@ -190,7 +190,7 @@ Mở Claude Code và nói: "Tôi là ai, và bạn phải làm gì trước khi 
 
 Thiết bị chỉ cần có repo này là đủ để dựng video giống Mac chính. Không cần nhớ gì từ các phiên trước: mọi cách nghĩ đã nằm trong file.
 
-1. **Cài đặt và tự kiểm tra thiết bị** (một lần): [setup-guide.md](setup-guide.md) mục 3, rồi `automation/other-devices/check-device.sh` phải ra "giống Mac chính".
+1. **Cài đặt và tự kiểm tra thiết bị** (một lần): [setup-guide.md](setup-guide.md) mục 3 "Máy Windows", rồi `automation/other-devices/check-device.sh` phải ra "giống Mac chính".
 2. **Đọc theo thứ tự, trước khi viết kịch bản cảnh:**
    [viewer-needs.md](skills/video-production/layout-design/viewer-needs.md) (cách nghĩ: loại nội dung → cái khó của người xem → nguyên lý) →
    [solved-cases.md](skills/video-production/layout-design/solved-cases.md) (19 trường hợp thực tế từ hình mẫu thành công) →
@@ -200,8 +200,7 @@ Thiết bị chỉ cần có repo này là đủ để dựng video giống Mac 
    Cách xử lý: `selection-guide.md` bước 0b.
 4. **Lập luận thành chữ** trong `scene-plan.md`: `Loại:` cho cả video, mỗi cảnh `Cần · Vì · Làm`. `review-scenes.mjs` chặn render khi thiếu;
    người làm không được bỏ qua cổng kiểm soát này, vì đây là cơ chế giữ video đúng nội dung khi không có người kiểm tra.
-5. **Thiết bị mới: làm bài kiểm suy luận** [quiz/](skills/video-production/layout-design/quiz/README.md) (không mở đáp án), chấm bằng
-   `python3 -I grade.py answer-sheet.json`; đạt ít nhất 8/10 mới dựng video thật, chưa đạt thì gửi các đoạn ✗ cho David.
+5. **Thiết bị mới: làm bài kiểm suy luận** [quiz/](skills/video-production/layout-design/quiz/README.md) (không mở đáp án), chấm bằng `python3 -I grade.py answer-sheet.json`; đạt ít nhất 8/10 mới dựng video thật, chưa đạt thì gửi các đoạn ✗ cho David.
 
 ### Cài bộ não cho Codex
 

@@ -8,8 +8,7 @@ Kênh: 844 nghìn đăng ký · 184 video · "Tài chính cá nhân và kinh ngh
 Mục đích: David thấy phong cách kênh hợp mình và tỉ lệ chuyển đổi cao, nên Claude học nhịp điệu và cách làm podcast (luật "sao chép hình mẫu thành công").
 
 ## Cách đo (trên trình duyệt, không tải video)
-Mỗi video: Claude bỏ quảng cáo, đọc mô tả và chương, phát 6× ba đoạn (75 s đầu · 30 s giữa · 45 s cuối) và đo chênh lệch khung hình
-(ngưỡng cắt cảnh), chụp 24 khung trải đều, rồi đọc bản chép lời tự động (lời mở 75 s, lời kết 75 s, tốc độ nói).
+Mỗi video: Claude bỏ quảng cáo, đọc mô tả và chương, phát 6× ba đoạn (75 s đầu · 30 s giữa · 45 s cuối) và đo chênh lệch khung hình (ngưỡng cắt cảnh), chụp 24 khung trải đều, rồi đọc bản chép lời tự động (lời mở 75 s, lời kết 75 s, tốc độ nói).
 
 ## Số đo (50/50 video)
 | Chỉ số | Kết quả |
@@ -28,21 +27,14 @@ Mỗi video: Claude bỏ quảng cáo, đọc mô tả và chương, phát 6× b
 | Chương YouTube trong mô tả | 14/50 |
 
 ## Cách làm (rút ra)
-1. **Một màn hình, đổi rất ít.** Nền cố định suốt tập — 2021: nền xanh đậm vân giấy; 2022–23: bức tường xám + đèn rọi. Giữa
-   màn là tên tập / câu ý chính chữ in hoa đậm, giữ hàng phút. Đổi hình chỉ khi sang **ý lớn** (chương), khoảng 2–4 phút/lần.
-2. **Bản đồ chương tích luỹ.** Mỗi chương thêm MỘT thẻ (biểu tượng + nhãn 2–5 chữ) cạnh các thẻ trước, nên cuối tập màn hình là
-   sơ đồ toàn bài (người xem thấy mình đang ở đâu, muốn chụp lại). Thỉnh thoảng chen biểu đồ / ảnh tư liệu khi nói số liệu, câu chuyện.
+1. **Một màn hình, đổi rất ít.** Nền cố định suốt tập — 2021: nền xanh đậm vân giấy; 2022–23: bức tường xám + đèn rọi. Giữa màn là tên tập / câu ý chính chữ in hoa đậm, giữ hàng phút. Đổi hình chỉ khi sang **ý lớn** (chương), khoảng 2–4 phút/lần.
+2. **Bản đồ chương tích luỹ.** Mỗi chương thêm MỘT thẻ (biểu tượng + nhãn 2–5 chữ) cạnh các thẻ trước, nên cuối tập màn hình là sơ đồ toàn bài (người xem thấy mình đang ở đâu, muốn chụp lại). Thỉnh thoảng chen biểu đồ / ảnh tư liệu khi nói số liệu, câu chuyện.
 3. **Đáy màn hình kiểu "đài phát thanh":** thanh tiến độ mảnh + sóng âm nhỏ + tên tập (trái) · "TẬP 57 • 27 FEB 2022 | HIEU.TV" (phải).
 4. **Không phụ đề in hình, không hiệu ứng chữ, không chuyển cảnh nhanh** — người xem *nghe* là chính, hình để định vị.
 5. **Nhạc chỉ ở intro/outro.** Lời nói hoàn toàn sạch.
-6. **Nghi thức mở (khoảng 30 s, gần như nguyên văn mỗi tập):** chào, rồi "chào mừng đến Podcast Hiếu TV", rồi dành cho người mới: kênh chia
-   sẻ 2 mảng (tài chính cá nhân · kinh nghiệm sống), phát hành tối chủ nhật hàng tuần, rồi tải tài liệu miễn phí ở hieu.tv, rồi "một lần
-   nữa xin chào, bây giờ chúng ta cùng bắt đầu chủ đề hôm nay", rồi vào đề bằng **nối tập trước / kể một câu chuyện / một biểu đồ /
-   một câu hỏi**. Không có "hook" trích câu then chốt.
-7. **Nghi thức kết (gần như nguyên văn):** nếu thấy hữu ích nhờ chia sẻ cho bạn bè và người thân (có khi nói rõ: "đặc biệt các em
-   còn trẻ"), rồi nhờ bấm like vì thuật toán, rồi cảm ơn, rồi chúc buổi tối cuối tuần bình yên bên gia đình. Gần như không xin đăng ký.
-8. **Chuyển đổi đến từ "tài liệu miễn phí":** mỗi tập mời vào website tải slide/biểu đồ/thư viện/tạp chí miễn phí; mô tả có liên
-   kết tập liên quan + tài liệu + khoá học. Đó là phễu: nghe, rồi tải tài liệu, rồi vào hệ sinh thái (khoá học đầu tư).
+6. **Nghi thức mở (khoảng 30 s, gần như nguyên văn mỗi tập):** chào, rồi "chào mừng đến Podcast Hiếu TV", rồi dành cho người mới: kênh chia sẻ 2 mảng (tài chính cá nhân · kinh nghiệm sống), phát hành tối chủ nhật hàng tuần, rồi tải tài liệu miễn phí ở hieu.tv, rồi "một lần nữa xin chào, bây giờ chúng ta cùng bắt đầu chủ đề hôm nay", rồi vào đề bằng **nối tập trước / kể một câu chuyện / một biểu đồ / một câu hỏi**. Không có "hook" trích câu then chốt.
+7. **Nghi thức kết (gần như nguyên văn):** nếu thấy hữu ích nhờ chia sẻ cho bạn bè và người thân (có khi nói rõ: "đặc biệt các em còn trẻ"), rồi nhờ bấm like vì thuật toán, rồi cảm ơn, rồi chúc buổi tối cuối tuần bình yên bên gia đình. Gần như không xin đăng ký.
+8. **Chuyển đổi đến từ "tài liệu miễn phí":** mỗi tập mời vào website tải slide/biểu đồ/thư viện/tạp chí miễn phí; mô tả có liên kết tập liên quan + tài liệu + khoá học. Đó là phễu: nghe, rồi tải tài liệu, rồi vào hệ sinh thái (khoá học đầu tư).
 9. **Series có số:** "Hành trình tự do tài chính – Phần 1…5", "9 sai lầm khi 20–30 / 30–40 tuổi"; mỗi tập có số TẬP n.
 10. **Thumbnail:** ảnh ẩn dụ (không mặt người) + tên tập chữ trắng đậm giữa ảnh + **số tập** góc trái; bản gần đây: ảnh điện ảnh
     + nhãn 2 dòng vàng/đen. Tiêu đề là câu ngắn mang tính triết lý / con số ("9 sai lầm…", "10 nguồn thu nhập…").
@@ -59,16 +51,12 @@ Mỗi video: Claude bỏ quảng cáo, đọc mô tả và chương, phát 6× b
 | Thumbnail | biểu tượng của tập + chữ | ảnh ẩn dụ + tên tập + số tập |
 
 ## Đề xuất cho skill (CHỜ DAVID DUYỆT)
-- **HN-1 · Kiểu "phát thanh" cho podcast dài (> 5 phút, tuyến tâm sự / kiến thức):** sân khấu nền tĩnh + **bản đồ chương tích
-  luỹ** (mỗi TOPICS = 1 thẻ biểu tượng + nhãn trích lời, thêm dần; 5 s cuối hiện cả bản đồ làm tóm tắt). Cảnh minh hoạ toàn màn
-  hình chỉ khi có **con số / so sánh / danh sách** (10.800 · 1 triệu đô · 108…), tối đa khoảng 1 cảnh / 1–2 phút. Podcast ngắn / bản dọc giữ kiểu hiện tại.
-- **HN-2 · Phụ đề podcast ngang YouTube:** không in lên hình; xuất `captions.srt` (đã sửa chính tả) để tải lên YouTube làm CC. Bản
-  dọc / highlight vẫn in phụ đề (người xem lướt không bật tiếng).
+- **HN-1 · Kiểu "phát thanh" cho podcast dài (> 5 phút, tuyến tâm sự / kiến thức):** sân khấu nền tĩnh + **bản đồ chương tích luỹ** (mỗi TOPICS = 1 thẻ biểu tượng + nhãn trích lời, thêm dần; 5 s cuối hiện cả bản đồ làm tóm tắt). Cảnh minh hoạ toàn màn hình chỉ khi có **con số / so sánh / danh sách** (10.800 · 1 triệu đô · 108…), tối đa khoảng 1 cảnh / 1–2 phút. Podcast ngắn / bản dọc giữ kiểu hiện tại.
+- **HN-2 · Phụ đề podcast ngang YouTube:** không in lên hình; xuất `captions.srt` (đã sửa chính tả) để tải lên YouTube làm CC. Bản dọc / highlight vẫn in phụ đề (người xem lướt không bật tiếng).
 - **HN-3 · Nhạc podcast:** chỉ intro (mở 3–5 s) + outro + lướt nhẹ ở chỗ chuyển chương; tắt hẳn dưới lời (hồ sơ `music` thêm mức "tắt khi nói" cho podcast).
 - **HN-4 · Mở đầu:** bỏ hook chữ to; 0–3 s = thẻ tên tập + số tập trên nhạc intro, rồi vào lời David tự nhiên.
 - **HN-5 · Đáy màn hình:** thêm số tập + ngày phát hành vào dải đáy (tên tập · TẬP n · ngày · DAVID) cạnh thanh tiến độ sẵn có.
 - **HN-6 · Màn chốt podcast:** kind `share` mặc định cho tuyến tâm sự ("Nếu thấy hữu ích, gửi cho một người thân nhé") thay vì câu hỏi bình luận.
 - **HN-7 · Thumbnail podcast:** mẫu cố định — nền (khung đồ hoạ của chính tập, hoặc ảnh ẩn dụ David gửi) + tên tập chữ to giữa + số tập góc trái.
 - **HN-8 · Mô tả:** 2–3 đoạn tóm tắt + chương + liên kết tập liên quan + link tài liệu/tài nguyên của David (nếu có).
-- **HN-9 · Mẫu thu âm cho David (không phải việc của skill, chỉ gợi ý):** câu chào + giới thiệu kênh/lịch cố định mỗi tập ·
-  kết bằng nhờ chia sẻ + lời chúc · có "tài liệu miễn phí" để dẫn về (phễu chuyển đổi của Hieu).
+- **HN-9 · Mẫu thu âm cho David (không phải việc của skill, chỉ gợi ý):** câu chào + giới thiệu kênh/lịch cố định mỗi tập · kết bằng nhờ chia sẻ + lời chúc · có "tài liệu miễn phí" để dẫn về (phễu chuyển đổi của Hieu).

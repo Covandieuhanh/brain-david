@@ -5,7 +5,7 @@ set -e
 [ -d /opt/homebrew/bin ] && export PATH=/opt/homebrew/bin:$PATH   # Mac: Homebrew; máy khác bỏ qua
 export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 SKILL_DIR=${0:A:h:h}
-SOURCE=${1:?thiếu video gốc}; REFERENCE=${2:-}; NAME=${3:-$(date +%Y%m%d-%H%M)}
+SOURCE="${1:?Thiếu video gốc.}"; REFERENCE=${2:-}; NAME=${3:-$(date +%Y%m%d-%H%M)}
 source "$SKILL_DIR/scripts/storage-location.sh"; PROJECT_DIR=$(storage_path "$NAME" "$SOURCE") || exit 1   # ~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version (xem storage-location.sh)
 source "${0:A:h}/../../../../automation/work-ticket/shared.sh"   # phiếu việc (quy trình phiếu việc, mã A10)
 project_directory_is_empty "$PROJECT_DIR" || { echo "Đã có $PROJECT_DIR — chọn tên khác (làm lại từ gốc thì dùng tên mới; sửa bản cũ chỉ khi David nói \"sửa\")"; exit 1; }

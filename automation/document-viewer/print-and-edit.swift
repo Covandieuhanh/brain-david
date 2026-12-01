@@ -5,36 +5,36 @@ import CryptoKit
 
 // Hai chế độ thêm cho app Mở Tài Liệu:
 // - Bản in: LibreOffice chạy ngầm dàn tài liệu thành PDF đúng khổ giấy, hiện từng trang tách rời + số trang, bấm In.
-// - Sửa: Word (docx, doc, rtf, odt) và Ghi chú (md, txt) sửa trong khung soạn chữ; csv sửa dạng bảng ô.
+// - Sửa: Word (docx, document, rtfFile, odt) và Ghi chú (md, txt) sửa trong khung soạn chữ; csv sửa dạng bảng ô.
 //   Lần lưu đầu giữ bản gốc cạnh file (<tên>.original-version.<đuôi>). Excel, Slide, PDF, Pages: nút "Sửa bằng LibreOffice".
 
-enum ViewMode: String, CaseIterable { case xem = "Xem nhanh", banIn = "Bản in", sua = "Sửa" }
+enum ViewMode: String, CaseIterable { case quickLook = "Xem nhanh", printLayout = "Bản in", edit = "Sửa" }
 
-let loApp = URL(fileURLWithPath: "/Applications/LibreOffice.app")
-let loBin = "/Applications/LibreOffice.app/Contents/MacOS/soffice"
-var hasLO: Bool { FileManager.default.isExecutableFile(atPath: loBin) }
+let libreOfficeApplication = URL(fileURLWithPath: "/Applications/LibreOffice.app")
+let libreOfficeExecutable = "/Applications/LibreOffice.app/Contents/MacOS/soffice"
+var hasLibreOffice: Bool { FileManager.default.isExecutableFile(atPath: libreOfficeExecutable) }
 
-let richExts: Set<String> = ["docx", "doc", "rtf", "odt"]
-let plainExts: Set<String> = ["md", "txt"]
-let csvExts: Set<String> = ["csv"]
+let richTextExtensions: Set<String> = ["docx", "doc", "rtf", "odt"]
+let plainTextExtensions: Set<String> = ["md", "txt"]
+let csvExtensions: Set<String> = ["csv"]
 
-func cacheDir(_ url: URL, _ sub: String) -> URL {
+func cacheDirectory(_ url: URL, _ sub: String) -> URL {
   let a = try? url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
   let key = "\(url.path)|\(a?.contentModificationDate?.timeIntervalSince1970 ?? 0)|\(a?.fileSize ?? 0)"
   let h = SHA256.hash(data: Data(key.utf8)).map { String(format: "%02x", $0) }.joined().prefix(20)
   return FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-    .appendingPathComponent("MoTaiLieu/\(sub)/\(h)")
+    .appendingPathComponent("DocumentViewer/\(sub)/\(h)")
 }
 
 // Chạy LibreOffice ngầm đổi định dạng; mỗi việc một hồ sơ riêng để hai lệnh chạy cùng lúc không khoá nhau.
-nonisolated func runLO(_ input: URL, to filter: String, outDir: URL, profile: String) -> Bool {
-  let fm = FileManager.default
-  try? fm.createDirectory(at: outDir, withIntermediateDirectories: true)
-  let prof = fm.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("MoTaiLieu/\(profile)")
+nonisolated func runLibreOffice(_ input: URL, to filter: String, outputDirectory: URL, profile: String) -> Bool {
+  let fileManager = FileManager.default
+  try? fileManager.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
+  let profileDirectory = fileManager.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("DocumentViewer/\(profile)")
   let p = Process()
-  p.executableURL = URL(fileURLWithPath: loBin)
-  p.arguments = ["-env:UserInstallation=\(prof.absoluteString)", "--headless", "--norestore",
-                 "--convert-to", filter, "--outdir", outDir.path, input.path]
+  p.executableURL = URL(fileURLWithPath: libreOfficeExecutable)
+  p.arguments = ["-env:UserInstallation=\(profileDirectory.absoluteString)", "--headless", "--norestore",
+                 "--convert-to", filter, "--outdir", outputDirectory.path, input.path]
   p.standardOutput = FileHandle.nullDevice; p.standardError = FileHandle.nullDevice
   guard (try? p.run()) != nil else { return false }
   let deadline = Date().addingTimeInterval(120)
@@ -44,12 +44,12 @@ nonisolated func runLO(_ input: URL, to filter: String, outDir: URL, profile: St
 }
 
 // macOS gán viền xám mặc định cho ô bảng không khai viền (bảng chữ ký vô hình hiện viền): bỏ viền mặc định đó.
-func boVienMacDinh(_ a: NSAttributedString) {
-  let mac = NSColor(calibratedWhite: 0.75, alpha: 1)
+func removeDefaultTableBorders(_ a: NSAttributedString) {
+  let defaultBorderColor = NSColor(calibratedWhite: 0.75, alpha: 1)
   a.enumerateAttribute(.paragraphStyle, in: NSRange(location: 0, length: a.length)) { v, _, _ in
     for b in (v as? NSParagraphStyle)?.textBlocks ?? [] {
       for e in [NSRectEdge.minX, .maxX, .minY, .maxY]
-      where b.width(for: .border, edge: e) == 1 && b.borderColor(for: e) == mac {
+      where b.width(for: .border, edge: e) == 1 && b.borderColor(for: e) == defaultBorderColor {
         b.setWidth(0, type: .absoluteValueType, for: .border, edge: e)
       }
     }
@@ -65,57 +65,57 @@ func boVienMacDinh(_ a: NSAttributedString) {
   @Published var page = 1
   @Published var pages = 0
   @Published var paper = ""
-  var doc: PDFDocument?
+  var document: PDFDocument?
   weak var view: PDFView?
 
   init(url: URL) { self.url = url; build() }
 
   private func use(_ d: PDFDocument) {
-    doc = d; pages = d.pageCount; page = 1
+    document = d; pages = d.pageCount; page = 1
     if let p = d.page(at: 0) {
       let b = p.bounds(for: .mediaBox)
       let w = Int((b.width / 72 * 25.4).rounded()), h = Int((b.height / 72 * 25.4).rounded())
-      let ten = [(210, 297, "A4"), (148, 210, "A5"), (297, 420, "A3"), (216, 279, "Letter")]
+      let paperName = [(210, 297, "A4"), (148, 210, "A5"), (297, 420, "A3"), (216, 279, "Letter")]
         .first { (abs($0.0 - min(w, h)) <= 2 && abs($0.1 - max(w, h)) <= 2) }?.2
-      paper = (ten.map { "\($0) " } ?? "") + (w > h ? "ngang" : "dọc") + " · \(w) × \(h) mm"
+      paper = (paperName.map { "\($0) " } ?? "") + (w > h ? "ngang" : "dọc") + " · \(w) × \(h) mm"
     }
     status = .ready
   }
 
   func build() {
-    let ext = url.pathExtension.lowercased()
-    if ext == "pdf" {
+    let fileExtension = url.pathExtension.lowercased()
+    if fileExtension == "pdf" {
       if let d = PDFDocument(url: url) { use(d) } else { status = .failed("Không đọc được PDF này.") }
       return
     }
-    guard hasLO else {
+    guard hasLibreOffice else {
       status = .failed("Chưa có LibreOffice để dàn trang.\nCài bằng lệnh: brew install --cask libreoffice")
       return
     }
-    let dir = cacheDir(url, "ban-in")
+    let directory = cacheDirectory(url, "print-layout")
     let stem = url.deletingPathExtension().lastPathComponent
-    let out = dir.appendingPathComponent(stem + ".pdf")
+    let out = directory.appendingPathComponent(stem + ".pdf")
     if let d = PDFDocument(url: out) { use(d); return }
-    let src = url
+    let sourceURL = url
     Task.detached {
-      let fm = FileManager.default
-      try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
-      var input = src
-      if ext == "md" {  // LibreOffice đọc Markdown như văn bản thường
-        input = dir.appendingPathComponent(stem + ".txt")
-        try? fm.removeItem(at: input); try? fm.copyItem(at: src, to: input)
+      let fileManager = FileManager.default
+      try? fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+      var input = sourceURL
+      if fileExtension == "md" {  // LibreOffice đọc Markdown như văn bản thường
+        input = directory.appendingPathComponent(stem + ".txt")
+        try? fileManager.removeItem(at: input); try? fileManager.copyItem(at: sourceURL, to: input)
       }
-      let profile = fm.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("MoTaiLieu/lo-profile")
+      let profile = fileManager.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("DocumentViewer/libreoffice-profile")
       let p = Process()
-      p.executableURL = URL(fileURLWithPath: loBin)
+      p.executableURL = URL(fileURLWithPath: libreOfficeExecutable)
       p.arguments = ["-env:UserInstallation=\(profile.absoluteString)", "--headless", "--norestore",
-                     "--convert-to", "pdf", "--outdir", dir.path, input.path]
+                     "--convert-to", "pdf", "--outdir", directory.path, input.path]
       p.standardOutput = FileHandle.nullDevice; p.standardError = FileHandle.nullDevice
       try? p.run()
       let deadline = Date().addingTimeInterval(180)
       while p.isRunning && Date() < deadline { try? await Task.sleep(nanoseconds: 200_000_000) }
       if p.isRunning { p.terminate() }
-      let ok = fm.fileExists(atPath: out.path)
+      let ok = fileManager.fileExists(atPath: out.path)
       await MainActor.run {
         if ok, let d = PDFDocument(url: out) { self.use(d) }
         else { self.status = .failed("LibreOffice không dàn trang được tệp này.") }
@@ -125,8 +125,8 @@ func boVienMacDinh(_ a: NSAttributedString) {
 
   func zoom(_ f: CGFloat) { guard let v = view as? PageView else { return }; v.autoFit = false; v.scaleFactor *= f }
   func fit() { guard let v = view as? PageView else { return }; v.autoFit = true; v.needsLayout = true }
-  func go(_ i: Int) { if let v = view, let d = doc, let p = d.page(at: max(0, min(i - 1, d.pageCount - 1))) { v.go(to: p) } }
-  func printDoc() { view?.print(with: NSPrintInfo.shared, autoRotate: true) }
+  func go(_ i: Int) { if let v = view, let d = document, let p = d.page(at: max(0, min(i - 1, d.pageCount - 1))) { v.go(to: p) } }
+  func printDocument() { view?.print(with: NSPrintInfo.shared, autoRotate: true) }
 }
 
 @MainActor final class PageWatcher: NSObject {
@@ -155,7 +155,7 @@ struct PDFPages: NSViewRepresentable {
   func makeCoordinator() -> PageWatcher { PageWatcher(m) }
   func makeNSView(context: Context) -> PDFView {
     let v = PageView()
-    v.document = m.doc
+    v.document = m.document
     v.displayMode = .singlePageContinuous
     v.displaysPageBreaks = true
     v.pageBreakMargins = NSEdgeInsets(top: 14, left: 14, bottom: 14, right: 14)
@@ -177,10 +177,10 @@ struct PrintViewer: View {
     case .loading:
       VStack(spacing: 12) { ProgressView(); Text("Đang dàn trang như khi in…").foregroundStyle(.secondary) }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-    case .failed(let msg):
+    case .failed(let message):
       VStack(spacing: 12) {
         Image(systemName: "printer.fill").font(.system(size: 44)).foregroundStyle(.secondary)
-        Text(msg).multilineTextAlignment(.center).foregroundStyle(.secondary).textSelection(.enabled)
+        Text(message).multilineTextAlignment(.center).foregroundStyle(.secondary).textSelection(.enabled)
       }.frame(maxWidth: .infinity, maxHeight: .infinity)
     case .ready:
       ZStack(alignment: .bottom) {
@@ -201,7 +201,7 @@ struct PrintViewer: View {
       Button { m.fit() } label: { Image(systemName: "arrow.up.left.and.down.right.magnifyingglass") }.help("Vừa khung")
       Button { m.zoom(1.2) } label: { Image(systemName: "plus.magnifyingglass") }.help("Phóng to")
       Divider().frame(height: 18)
-      Button { m.printDoc() } label: { Label("In…", systemImage: "printer.fill").font(.body.weight(.semibold)) }
+      Button { m.printDocument() } label: { Label("In…", systemImage: "printer.fill").font(.body.weight(.semibold)) }
         .help("In (⌘P)").keyboardShortcut("p")
     }
     .buttonStyle(.borderless)
@@ -221,16 +221,16 @@ struct PrintViewer: View {
   @Published var note = ""
   @Published var rows: [[String]] = []
   @Published var ready = true
-  var attr = NSAttributedString()
-  var docAttrs: [NSAttributedString.DocumentAttributeKey: Any] = [:]
+  var attributedText = NSAttributedString()
+  var documentAttributes: [NSAttributedString.DocumentAttributeKey: Any] = [:]
   var text = ""
-  var sep: Character = ","
+  var separator: Character = ","
   weak var textView: NSTextView?
 
   init?(url: URL) {
     let e = url.pathExtension.lowercased()
-    if richExts.contains(e) { kind = .rich } else if plainExts.contains(e) { kind = .plain }
-    else if csvExts.contains(e) { kind = .csv } else { return nil }
+    if richTextExtensions.contains(e) { kind = .rich } else if plainTextExtensions.contains(e) { kind = .plain }
+    else if csvExtensions.contains(e) { kind = .csv } else { return nil }
     self.url = url
     super.init()
     load()
@@ -248,14 +248,14 @@ struct PrintViewer: View {
   func load() {
     switch kind {
     case .rich:
-      if viaLO {
-        // docx/doc/odt: LibreOffice đổi sang RTF (giữ giãn dòng, lề, bảng) rồi mới đọc; macOS đọc thẳng docx hay mất giãn dòng.
+      if usesLibreOffice {
+        // docx/document/odt: LibreOffice đổi sang RTF (giữ giãn dòng, lề, bảng) rồi mới đọc; macOS đọc thẳng docx hay mất giãn dòng.
         ready = false
-        let src = url, dir = cacheDir(url, "sua")
-        let rtf = dir.appendingPathComponent(url.deletingPathExtension().lastPathComponent + ".rtf")
+        let sourceURL = url, directory = cacheDirectory(url, "edit")
+        let rtfFile = directory.appendingPathComponent(url.deletingPathExtension().lastPathComponent + ".rtf")
         Task.detached {
-          let ok = FileManager.default.fileExists(atPath: rtf.path) || runLO(src, to: "rtf", outDir: dir, profile: "lo-sua")
-          await MainActor.run { self.read(ok ? rtf : src); self.ready = true }
+          let ok = FileManager.default.fileExists(atPath: rtfFile.path) || runLibreOffice(sourceURL, to: "rtf", outputDirectory: directory, profile: "libreoffice-edit")
+          await MainActor.run { self.read(ok ? rtfFile : sourceURL); self.ready = true }
         }
       } else { read(url) }
     case .plain:
@@ -263,27 +263,27 @@ struct PrintViewer: View {
     case .csv:
       let s = Self.readText(url)
       let first = s.prefix { $0 != "\n" && $0 != "\r\n" }
-      sep = first.filter { $0 == ";" }.count > first.filter { $0 == "," }.count ? ";" : ","
-      rows = parseCSV(s, sep)
+      separator = first.filter { $0 == ";" }.count > first.filter { $0 == "," }.count ? ";" : ","
+      rows = parseCSV(s, separator)
       let w = max(1, rows.map(\.count).max() ?? 1)
       if rows.isEmpty { rows = [[""]] }
       rows = rows.map { $0 + Array(repeating: "", count: w - $0.count) }
     }
   }
 
-  var viaLO: Bool { hasLO && ["docx", "doc", "odt"].contains(url.pathExtension.lowercased()) }
+  var usesLibreOffice: Bool { hasLibreOffice && ["docx", "doc", "odt"].contains(url.pathExtension.lowercased()) }
 
   func read(_ u: URL) {
-    var da: NSDictionary?
-    if let a = try? NSAttributedString(url: u, options: [:], documentAttributes: &da) { boVienMacDinh(a); attr = a }
+    var attributeDictionary: NSDictionary?
+    if let a = try? NSAttributedString(url: u, options: [:], documentAttributes: &attributeDictionary) { removeDefaultTableBorders(a); attributedText = a }
     else { note = "Không đọc được tệp để sửa." }
-    docAttrs = (da as? [NSAttributedString.DocumentAttributeKey: Any]) ?? [:]
+    documentAttributes = (attributeDictionary as? [NSAttributedString.DocumentAttributeKey: Any]) ?? [:]
   }
 
   // Khổ giấy để khung soạn chữ ngắt dòng gần giống bản in.
   var textWidth: CGFloat {
-    let paper = (docAttrs[.paperSize] as? NSValue)?.sizeValue ?? NSSize(width: 595, height: 842)
-    let l = (docAttrs[.leftMargin] as? CGFloat) ?? 72, r = (docAttrs[.rightMargin] as? CGFloat) ?? 72
+    let paper = (documentAttributes[.paperSize] as? NSValue)?.sizeValue ?? NSSize(width: 595, height: 842)
+    let l = (documentAttributes[.leftMargin] as? CGFloat) ?? 72, r = (documentAttributes[.rightMargin] as? CGFloat) ?? 72
     return max(300, paper.width - l - r)
   }
 
@@ -291,42 +291,42 @@ struct PrintViewer: View {
   func changed() { if !dirty { dirty = true } }
 
   @discardableResult func save() -> Bool {
-    let fm = FileManager.default
+    let fileManager = FileManager.default
     do {
-      if !fm.fileExists(atPath: backupURL.path) { try fm.copyItem(at: url, to: backupURL) }
+      if !fileManager.fileExists(atPath: backupURL.path) { try fileManager.copyItem(at: url, to: backupURL) }
       switch kind {
       case .rich:
-        guard let ts = textView?.textStorage else { return false }
-        if viaLO {
+        guard let textStorage = textView?.textStorage else { return false }
+        if usesLibreOffice {
           // Ghi RTF rồi để LibreOffice đổi về đúng định dạng gốc, thay tệp gốc một lần.
-          var a = docAttrs; a[.documentType] = NSAttributedString.DocumentType.rtf; a.removeValue(forKey: .readOnly)
-          let tmp = fm.temporaryDirectory.appendingPathComponent("MoTaiLieu-luu-\(UUID().uuidString)")
-          try fm.createDirectory(at: tmp, withIntermediateDirectories: true)
-          defer { try? fm.removeItem(at: tmp) }
-          let stem = url.deletingPathExtension().lastPathComponent, ext = url.pathExtension.lowercased()
-          let rtf = tmp.appendingPathComponent(stem + ".rtf")
-          try ts.data(from: NSRange(location: 0, length: ts.length), documentAttributes: a).write(to: rtf)
-          let filter = ["docx": "docx:MS Word 2007 XML", "doc": "doc:MS Word 97", "odt": "odt"][ext]!
-          let out = tmp.appendingPathComponent(stem + "." + ext)
-          guard runLO(rtf, to: filter, outDir: tmp, profile: "lo-sua"), fm.fileExists(atPath: out.path) else {
-            throw NSError(domain: "MoTaiLieu", code: 1, userInfo: [NSLocalizedDescriptionKey: "LibreOffice không ghi được tệp. Tệp gốc chưa bị đổi."])
+          var a = documentAttributes; a[.documentType] = NSAttributedString.DocumentType.rtf; a.removeValue(forKey: .readOnly)
+          let temporaryFolder = fileManager.temporaryDirectory.appendingPathComponent("DocumentViewer-save-\(UUID().uuidString)")
+          try fileManager.createDirectory(at: temporaryFolder, withIntermediateDirectories: true)
+          defer { try? fileManager.removeItem(at: temporaryFolder) }
+          let stem = url.deletingPathExtension().lastPathComponent, fileExtension = url.pathExtension.lowercased()
+          let rtfFile = temporaryFolder.appendingPathComponent(stem + ".rtf")
+          try textStorage.data(from: NSRange(location: 0, length: textStorage.length), documentAttributes: a).write(to: rtfFile)
+          let filter = ["docx": "docx:MS Word 2007 XML", "doc": "doc:MS Word 97", "odt": "odt"][fileExtension]!
+          let out = temporaryFolder.appendingPathComponent(stem + "." + fileExtension)
+          guard runLibreOffice(rtfFile, to: filter, outputDirectory: temporaryFolder, profile: "libreoffice-edit"), fileManager.fileExists(atPath: out.path) else {
+            throw NSError(domain: "DocumentViewer", code: 1, userInfo: [NSLocalizedDescriptionKey: "LibreOffice không ghi được tệp. Tệp gốc chưa bị đổi."])
           }
-          _ = try fm.replaceItemAt(url, withItemAt: out)
-          let cache = cacheDir(url, "sua"); try? fm.createDirectory(at: cache, withIntermediateDirectories: true)
-          try? fm.copyItem(at: rtf, to: cache.appendingPathComponent(stem + ".rtf"))
+          _ = try fileManager.replaceItemAt(url, withItemAt: out)
+          let cache = cacheDirectory(url, "edit"); try? fileManager.createDirectory(at: cache, withIntermediateDirectories: true)
+          try? fileManager.copyItem(at: rtfFile, to: cache.appendingPathComponent(stem + ".rtf"))
           break
         }
         let types: [String: NSAttributedString.DocumentType] =
           ["docx": .officeOpenXML, "doc": .docFormat, "rtf": .rtf, "odt": .openDocument]
-        var a = docAttrs
+        var a = documentAttributes
         a[.documentType] = types[url.pathExtension.lowercased()] ?? .officeOpenXML
         a.removeValue(forKey: .readOnly)
-        let data = try ts.data(from: NSRange(location: 0, length: ts.length), documentAttributes: a)
+        let data = try textStorage.data(from: NSRange(location: 0, length: textStorage.length), documentAttributes: a)
         try data.write(to: url, options: .atomic)
       case .plain:
         try (textView?.string ?? text).write(to: url, atomically: true, encoding: .utf8)
       case .csv:
-        try serializeCSV(rows, sep).write(to: url, atomically: true, encoding: .utf8)
+        try serializeCSV(rows, separator).write(to: url, atomically: true, encoding: .utf8)
       }
       dirty = false
       let f = DateFormatter(); f.dateFormat = "HH:mm"
@@ -341,25 +341,25 @@ struct PrintViewer: View {
 
   // Định dạng chữ cho phần đang chọn (hoặc chữ sắp gõ khi không chọn gì).
   func apply(_ f: (NSFont) -> NSFont) {
-    guard let tv = textView, let ts = tv.textStorage else { return }
-    let r = tv.selectedRange()
+    guard let textView = textView, let textStorage = textView.textStorage else { return }
+    let r = textView.selectedRange()
     if r.length == 0 {
-      let cur = (tv.typingAttributes[.font] as? NSFont) ?? NSFont.systemFont(ofSize: 12)
-      tv.typingAttributes[.font] = f(cur); return
+      let currentFont = (textView.typingAttributes[.font] as? NSFont) ?? NSFont.systemFont(ofSize: 12)
+      textView.typingAttributes[.font] = f(currentFont); return
     }
-    guard tv.shouldChangeText(in: r, replacementString: nil) else { return }
-    ts.beginEditing()
-    ts.enumerateAttribute(.font, in: r) { v, sub, _ in
-      ts.addAttribute(.font, value: f((v as? NSFont) ?? NSFont.systemFont(ofSize: 12)), range: sub)
+    guard textView.shouldChangeText(in: r, replacementString: nil) else { return }
+    textStorage.beginEditing()
+    textStorage.enumerateAttribute(.font, in: r) { v, sub, _ in
+      textStorage.addAttribute(.font, value: f((v as? NSFont) ?? NSFont.systemFont(ofSize: 12)), range: sub)
     }
-    ts.endEditing(); tv.didChangeText()
+    textStorage.endEditing(); textView.didChangeText()
   }
 
   func toggle(_ t: NSFontTraitMask) {
-    guard let tv = textView else { return }
-    let r = tv.selectedRange()
-    let sample = (r.length > 0 ? tv.textStorage?.attribute(.font, at: r.location, effectiveRange: nil)
-                               : tv.typingAttributes[.font]) as? NSFont
+    guard let textView = textView else { return }
+    let r = textView.selectedRange()
+    let sample = (r.length > 0 ? textView.textStorage?.attribute(.font, at: r.location, effectiveRange: nil)
+                               : textView.typingAttributes[.font]) as? NSFont
     let on = sample.map { NSFontManager.shared.traits(of: $0).contains(t) } ?? false
     apply { on ? NSFontManager.shared.convert($0, toNotHaveTrait: t) : NSFontManager.shared.convert($0, toHaveTrait: t) }
   }
@@ -367,7 +367,7 @@ struct PrintViewer: View {
   func size(_ d: CGFloat) { apply { NSFontManager.shared.convert($0, toSize: max(6, $0.pointSize + d)) } }
 }
 
-func parseCSV(_ s: String, _ sep: Character) -> [[String]] {
+func parseCSV(_ s: String, _ separator: Character) -> [[String]] {
   var rows: [[String]] = [], row: [String] = [], f = "", q = false
   let c = Array(s); var i = 0
   while i < c.count {
@@ -376,7 +376,7 @@ func parseCSV(_ s: String, _ sep: Character) -> [[String]] {
       if ch == "\"" { if i + 1 < c.count && c[i + 1] == "\"" { f.append("\""); i += 1 } else { q = false } }
       else { f.append(ch) }
     } else if ch == "\"" { q = true }
-    else if ch == sep { row.append(f); f = "" }
+    else if ch == separator { row.append(f); f = "" }
     else if ch == "\n" || ch == "\r\n" || ch == "\r" { row.append(f); f = ""; rows.append(row); row = [] }
     else { f.append(ch) }
     i += 1
@@ -385,12 +385,12 @@ func parseCSV(_ s: String, _ sep: Character) -> [[String]] {
   return rows
 }
 
-func serializeCSV(_ rows: [[String]], _ sep: Character) -> String {
+func serializeCSV(_ rows: [[String]], _ separator: Character) -> String {
   rows.map { r in
     r.map { v in
-      v.contains(sep) || v.contains("\"") || v.contains("\n") || v.contains("\r")
+      v.contains(separator) || v.contains("\"") || v.contains("\n") || v.contains("\r")
         ? "\"" + v.replacingOccurrences(of: "\"", with: "\"\"") + "\"" : v
-    }.joined(separator: String(sep))
+    }.joined(separator: String(separator))
   }.joined(separator: "\n") + "\n"
 }
 
@@ -407,44 +407,44 @@ final class PageTextView: NSTextView {
 struct TextEditorView: NSViewRepresentable {
   let m: EditModel
   func makeNSView(context: Context) -> NSScrollView {
-    let sv = NSTextView.scrollableTextView()
-    let old = sv.documentView as! NSTextView
-    let tv = PageTextView(frame: old.frame)
-    tv.minSize = NSSize(width: 0, height: 0)
-    tv.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
-    tv.isVerticallyResizable = true; tv.isHorizontallyResizable = false
-    tv.autoresizingMask = [.width]
-    tv.allowsUndo = true
-    tv.isAutomaticQuoteSubstitutionEnabled = false
-    tv.isAutomaticDashSubstitutionEnabled = false
-    tv.isAutomaticSpellingCorrectionEnabled = false
-    tv.drawsBackground = true; tv.backgroundColor = .white
+    let scrollView = NSTextView.scrollableTextView()
+    let old = scrollView.documentView as! NSTextView
+    let textView = PageTextView(frame: old.frame)
+    textView.minSize = NSSize(width: 0, height: 0)
+    textView.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
+    textView.isVerticallyResizable = true; textView.isHorizontallyResizable = false
+    textView.autoresizingMask = [.width]
+    textView.allowsUndo = true
+    textView.isAutomaticQuoteSubstitutionEnabled = false
+    textView.isAutomaticDashSubstitutionEnabled = false
+    textView.isAutomaticSpellingCorrectionEnabled = false
+    textView.drawsBackground = true; textView.backgroundColor = .white
     if m.kind == .rich {
-      tv.isRichText = true; tv.importsGraphics = true
-      tv.usesFontPanel = true; tv.usesRuler = true
-      tv.pageWidth = m.textWidth
-      tv.textContainer?.widthTracksTextView = false
-      tv.textContainer?.containerSize = NSSize(width: m.textWidth, height: CGFloat.greatestFiniteMagnitude)
-      tv.textStorage?.setAttributedString(m.attr)
-      tv.textColor = nil
-      sv.hasHorizontalRuler = true; sv.rulersVisible = true
-      tv.isRulerVisible = true
+      textView.isRichText = true; textView.importsGraphics = true
+      textView.usesFontPanel = true; textView.usesRuler = true
+      textView.pageWidth = m.textWidth
+      textView.textContainer?.widthTracksTextView = false
+      textView.textContainer?.containerSize = NSSize(width: m.textWidth, height: CGFloat.greatestFiniteMagnitude)
+      textView.textStorage?.setAttributedString(m.attributedText)
+      textView.textColor = nil
+      scrollView.hasHorizontalRuler = true; scrollView.rulersVisible = true
+      textView.isRulerVisible = true
     } else {
-      tv.isRichText = false
-      tv.pageWidth = 760
-      tv.textContainer?.widthTracksTextView = false
-      tv.textContainer?.containerSize = NSSize(width: 760, height: CGFloat.greatestFiniteMagnitude)
-      tv.font = NSFont.systemFont(ofSize: 15)
-      tv.textColor = .black
-      tv.string = m.text
+      textView.isRichText = false
+      textView.pageWidth = 760
+      textView.textContainer?.widthTracksTextView = false
+      textView.textContainer?.containerSize = NSSize(width: 760, height: CGFloat.greatestFiniteMagnitude)
+      textView.font = NSFont.systemFont(ofSize: 15)
+      textView.textColor = .black
+      textView.string = m.text
     }
-    tv.insertionPointColor = .black
-    tv.delegate = m
-    sv.documentView = tv
-    sv.backgroundColor = .white
-    m.textView = tv
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { tv.window?.makeFirstResponder(tv) }
-    return sv
+    textView.insertionPointColor = .black
+    textView.delegate = m
+    scrollView.documentView = textView
+    scrollView.backgroundColor = .white
+    m.textView = textView
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { textView.window?.makeFirstResponder(textView) }
+    return scrollView
   }
   func updateNSView(_ v: NSScrollView, context: Context) {}
 }
@@ -454,7 +454,7 @@ struct TextEditorView: NSViewRepresentable {
   let m: EditModel
   weak var table: NSTableView?
   init(_ m: EditModel) { self.m = m }
-  static func colName(_ i: Int) -> String {
+  static func columnName(_ i: Int) -> String {
     var n = i, s = ""
     repeat { s = String(UnicodeScalar(65 + n % 26)!) + s; n = n / 26 - 1 } while n >= 0
     return s
@@ -465,8 +465,8 @@ struct TextEditorView: NSViewRepresentable {
     while t.tableColumns.count > w + 1 { t.removeTableColumn(t.tableColumns.last!) }
     while t.tableColumns.count < w + 1 {
       let i = t.tableColumns.count
-      let c = NSTableColumn(identifier: .init(i == 0 ? "so" : "\(i - 1)"))
-      c.title = i == 0 ? "" : Self.colName(i - 1)
+      let c = NSTableColumn(identifier: .init(i == 0 ? "row-number" : "\(i - 1)"))
+      c.title = i == 0 ? "" : Self.columnName(i - 1)
       c.width = i == 0 ? 44 : 140
       t.addTableColumn(c)
     }
@@ -477,7 +477,7 @@ struct TextEditorView: NSViewRepresentable {
     guard let id = col?.identifier.rawValue else { return nil }
     let f = NSTextField()
     f.isBordered = false; f.drawsBackground = false; f.lineBreakMode = .byTruncatingTail
-    if id == "so" { f.stringValue = "\(row + 1)"; f.isEditable = false; f.textColor = .secondaryLabelColor; f.alignment = .right; return f }
+    if id == "row-number" { f.stringValue = "\(row + 1)"; f.isEditable = false; f.textColor = .secondaryLabelColor; f.alignment = .right; return f }
     let c = Int(id) ?? 0
     f.stringValue = c < m.rows[row].count ? m.rows[row][c] : ""
     f.isEditable = true; f.tag = c; f.delegate = self
@@ -503,9 +503,9 @@ struct CSVEditorView: NSViewRepresentable {
     t.dataSource = context.coordinator; t.delegate = context.coordinator
     context.coordinator.table = t
     context.coordinator.syncColumns()
-    let sv = NSScrollView(); sv.documentView = t
-    sv.hasVerticalScroller = true; sv.hasHorizontalScroller = true
-    return sv
+    let scrollView = NSScrollView(); scrollView.documentView = t
+    scrollView.hasVerticalScroller = true; scrollView.hasHorizontalScroller = true
+    return scrollView
   }
   func updateNSView(_ v: NSScrollView, context: Context) { context.coordinator.syncColumns() }
 }
@@ -573,9 +573,9 @@ struct ExternalEditPanel: View {
       Image(systemName: "pencil.and.outline").font(.system(size: 48)).foregroundStyle(.secondary)
       Text("Loại tệp này sửa bằng LibreOffice để giữ đúng công thức, bố cục, hình.")
         .foregroundStyle(.secondary).multilineTextAlignment(.center)
-      if hasLO {
+      if hasLibreOffice {
         Button {
-          NSWorkspace.shared.open([url], withApplicationAt: loApp, configuration: NSWorkspace.OpenConfiguration())
+          NSWorkspace.shared.open([url], withApplicationAt: libreOfficeApplication, configuration: NSWorkspace.OpenConfiguration())
         } label: { Label("Sửa bằng LibreOffice", systemImage: "square.and.pencil") }.controlSize(.large)
       } else {
         Text("Chưa có LibreOffice. Cài: brew install --cask libreoffice").font(.caption).textSelection(.enabled)

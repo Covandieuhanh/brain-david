@@ -17,8 +17,8 @@ VIDEOS_DIRECTORY = os.environ.get("CHECK_MOVIES_ROOT") or os.environ.get("VIDEOS
 DRIVE = os.environ.get("DRIVE_ROOT") or os.path.join(HOME_DIRECTORY, "Library/CloudStorage/GoogleDrive-covandieuhanh@gmail.com/Drive của tôi")
 VIDEO_EXTENSIONS = (".mp4", ".mov", ".m4v", ".mkv")
 # thư mục trung gian khi dựng: bản chép nguồn, khung tạm, bản thử — dựng lại được, không tính là "bản render"
-INTERMEDIATE_DIRECTORIES = {"ready-to-post", "motion", "public", "media", "tam", "temporary", "checks", "cat", "cuts", "src", "rekhung", "node_modules", "xem-nhe", "9-luu-cu"}   # keep-old-name: dự án cũ còn tên thư mục trung gian cũ
-SOURCE_COPY_PREFIXES = ("nguon", "source-video", "sources", "raw-render", "raw-export")   # tên file là bản chép nguồn / bản xuất thô
+INTERMEDIATE_DIRECTORIES = {"ready-to-post", "motion", "public", "media", "temporary", "checks", "cuts", "src", "node_modules"}   # thư mục trung gian của dự án video
+SOURCE_COPY_PREFIXES = ("source-video", "sources", "raw-render", "raw-export")   # tên file là bản chép nguồn / bản xuất thô
 
 
 def disk_usage(path):

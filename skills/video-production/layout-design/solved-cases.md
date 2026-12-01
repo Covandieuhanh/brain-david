@@ -5,8 +5,7 @@ description: "Trường hợp đã giải: 19 khoảnh khắc từ 8 hình mẫu
 # Trường hợp đã giải — học cách nghĩ qua trường hợp thực tế của hình mẫu
 
 Đọc file này sau [viewer-needs.md](viewer-needs.md). Mỗi trường hợp là **một khoảnh khắc** trong video của kênh đang làm tốt nhất cùng thể loại với kênh
-David hướng tới. Mỗi trường hợp ghi: lời đang nói (diễn ý, không chép lời) · họ làm gì trên hình · lập luận ngược **Cần · Vì · Làm** · đem về kênh David
-dùng gì trong kho (chữ trên hình vẫn là nguyên văn lời David, màu và font của kênh). Người học lấy **cách nghĩ**, không chép nội dung, màu, font của họ.
+David hướng tới. Mỗi trường hợp ghi: lời đang nói (diễn ý, không chép lời) · họ làm gì trên hình · lập luận ngược **Cần · Vì · Làm** · đem về kênh David dùng gì trong kho (chữ trên hình vẫn là nguyên văn lời David, màu và font của kênh). Người học lấy **cách nghĩ**, không chép nội dung, màu, font của họ.
 
 ## Nguồn (đo 20/11/2026: người theo dõi · trung vị lượt xem 10 video dài / 10 video ngắn gần nhất)
 
@@ -128,10 +127,8 @@ Số liệu được kiểm lại bằng `yt-dlp -J --flat-playlist -I 1:10 <kê
 | `storytelling` | hình đời thật, một tấm tiêu đề, không sơ đồ | rất thưa |
 | `quick-tip` | cảnh thật làm minh chứng, cắt 2–3 giây, chữ ngắn một từ nhấn | mỗi lúc một điểm nhìn |
 
-Ít đồ hoạ không phải là thiếu: cả 8 hình mẫu đều để **phần lớn thời gian là người nói hoặc hình thật**; hình chỉ xuất hiện ở chỗ người xem
-sẽ khó hiểu nếu chỉ nghe (nguyên lý Tinh gọn).
+Ít đồ hoạ không phải là thiếu: cả 8 hình mẫu đều để **phần lớn thời gian là người nói hoặc hình thật**; hình chỉ xuất hiện ở chỗ người xem sẽ khó hiểu nếu chỉ nghe (nguyên lý Tinh gọn).
 
 ## Học thêm hình mẫu
 
-Khi học kênh mới (`continuous-learning` Việc 2 hoặc `analyze-reference-video`), người học thêm trường hợp: ghi số liệu và ngày đo vào bảng nguồn, mỗi trường hợp đủ 4 dòng như trên,
-gắn đúng tên nguyên lý. Bài kiểm suy luận dựng từ các trường hợp này: [quiz/](quiz/README.md).
+Khi học kênh mới (`continuous-learning` Việc 2 hoặc `analyze-reference-video`), người học thêm trường hợp: ghi số liệu và ngày đo vào bảng nguồn, mỗi trường hợp đủ 4 dòng như trên, gắn đúng tên nguyên lý. Bài kiểm suy luận dựng từ các trường hợp này: [quiz/](quiz/README.md).

@@ -4,7 +4,7 @@
 // Thẩm mỹ cố định cho mọi cảnh: bộ nhận diện Sang Huỳnh ở library/design-tokens.js (màu COLORS, chữ HEAD/BODY, từ nhấn emphasisStyle);
 // không gõ mã màu riêng. Chỉ chọn cảnh trong kho đã duyệt (library/shared-identity.md mục 0).
 // Thư mục này là DỮ LIỆU RIÊNG của video: cập nhật khung dựng không ghi đè.
-// Thẻ tên và câu đắt trong chỗ trống thật, không che ai
+// Thẻ tên và câu then chốt trong chỗ trống thật, không che ai
 import {StitchLine} from './stitch-line';
 // Intro tiêu đề trên cảnh không lời (việc #39, 22/11): dòng nhỏ + tên rơi từng chữ + chữ to đập, quét sáng — chỉ khi David yêu cầu intro
 import {IntroTitle} from './intro-title';

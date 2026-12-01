@@ -4,8 +4,7 @@ description: "Nghiên cứu 20 clip highlight Việt Nam lượt xem cao (04/11)
 
 # Học từ 20 clip highlight Việt Nam lượt xem cao — cho `cut-highlights`
 
-*Ngày 2026-11-04. Chỉ kênh Việt. Lượt xem được đọc trên YouTube hôm nay. Claude xem trong trình duyệt (không tải video): đếm cắt cảnh theo độ
-khác khung mỗi 0,25 s, chụp 12 khung trải đều, đọc chữ trên khung. Claude không lấy được lời qua API nên lời được đọc từ phụ đề in sẵn trên hình.*
+*Ngày 2026-11-04. Chỉ kênh Việt. Lượt xem được đọc trên YouTube hôm nay. Claude xem trong trình duyệt (không tải video): đếm cắt cảnh theo độ khác khung mỗi 0,25 s, chụp 12 khung trải đều, đọc chữ trên khung. Claude không lấy được lời qua API nên lời được đọc từ phụ đề in sẵn trên hình.*
 
 ## 1. Bảng 20 clip
 
@@ -37,17 +36,13 @@ Ghi chép đầy đủ từng clip: mục 4.
 ## 2. Quy tắc rút ra (người xem Việt)
 
 1. **Hai trường phái đều thắng.**
-   - *Podcast cao cấp* (Have A Sip, 6/20): cắt qua lại khách–người dẫn 2–3 s, phụ đề ô tối nhỏ giữa-thấp, logo góc, chip
-     "HAVE A SIP" + lịch phát sóng ở 0–3 s, thẻ cuối 5 s "Nghe bản full / audio tại…".
-   - *Clip lan truyền* (Sao Việt 24H, bác sĩ Phúc, Phạm Thành Long, Coinres…): tít to, phụ đề TỪNG 1–3 CHỮ in hoa từ khoá vàng,
-     ảnh tư liệu, cắt 1,2–2,8 s.
+   - *Podcast cao cấp* (Have A Sip, 6/20): cắt qua lại khách–người dẫn 2–3 s, phụ đề ô tối nhỏ giữa-thấp, logo góc, chip "HAVE A SIP" + lịch phát sóng ở 0–3 s, thẻ cuối 5 s "Nghe bản full / audio tại…".
+   - *Clip lan truyền* (Sao Việt 24H, bác sĩ Phúc, Phạm Thành Long, Coinres…): tít to, phụ đề TỪNG 1–3 CHỮ in hoa từ khoá vàng, ảnh tư liệu, cắt 1,2–2,8 s.
 2. **Tít cố định suốt clip** ở dải trên hoặc dưới, 2–3 dòng in hoa: 5/20 (Pháp Hoà, Dat Bike, Vũ Linh, Audio Triết Lý, Shark
    Tank). Người lướt vào giữa clip vẫn biết clip nói gì.
-3. **Tít = tiền cược / nghịch lý / câu hỏi về người nổi tiếng**: "án tử", "mất hết?", "giấu việc làm content", "vợ chồng là khổ
-   đau", "không cho thuốc men", "3 năm sau khi bị chê".
+3. **Tít = tiền cược / nghịch lý / câu hỏi về người nổi tiếng**: "án tử", "mất hết?", "giấu việc làm content", "vợ chồng là khổ đau", "không cho thuốc men", "3 năm sau khi bị chê".
 4. **Khung 0 dựng như ảnh bìa** (H13): chân dung + 3 dòng chữ cực to ở khung đầu thì Shorts lấy làm ảnh bìa, rồi vào ngay lời.
-5. **Cảnh phản ứng**: khán giả cười (Lê Thẩm Dương, Phạm Thành Long, bác sĩ Tùng), người dẫn nghe (Have A Sip), cận mặt phản ứng (Người
-   Ấy Là Ai) — gần như mọi clip có người thứ hai đều cắt sang họ.
+5. **Cảnh phản ứng**: khán giả cười (Lê Thẩm Dương, Phạm Thành Long, bác sĩ Tùng), người dẫn nghe (Have A Sip), cận mặt phản ứng (Người Ấy Là Ai) — gần như mọi clip có người thứ hai đều cắt sang họ.
 6. **Không có người thì tiếng + B-roll minh hoạ đúng lời đổi mỗi 1,2 s** (H4, 1,65 triệu) hoặc audiogram tĩnh tít to (H19).
 7. **Nội dung thắng hình thức**: 4/20 gần như không dựng (hội thảo quay ngang, không phụ đề, 1 cảnh liền) vẫn 0,5–4 triệu.
 8. **Độ dài**: 13/20 ở 40–60 s; 4/20 dài 94–162 s (hội thảo hài, hướng dẫn danh sách, audiogram triết lý) — danh sách/câu chuyện giữ người.
@@ -56,11 +51,9 @@ Ghi chép đầy đủ từng clip: mục 4.
 
 ## 3. Đề xuất sửa skill (chờ David duyệt — số khớp bảng tổng bảng tổng đề xuất 04/11 (đã áp xong; bản lưu trữ bỏ 29/11/2026, còn trong lịch sử git))
 
-- **HL-1 Tít ghim**: thẻ tiêu đề mở đầu (luật 7) không biến mất sau 2,5 s mà thu nhỏ thành dải tít 1–2 dòng ở đỉnh vùng an toàn suốt
-  clip (dải trên, không đè mặt — mặt ở giữa khung). Mẫu: H9, H14, H18, H19.
+- **HL-1 Tít ghim**: thẻ tiêu đề mở đầu (luật 7) không biến mất sau 2,5 s mà thu nhỏ thành dải tít 1–2 dòng ở đỉnh vùng an toàn suốt clip (dải trên, không đè mặt — mặt ở giữa khung). Mẫu: H9, H14, H18, H19.
 - **HL-2 Khung 0 = ảnh bìa**: 0–0,5 s đầu là thẻ tiêu đề to nhất + mặt người nói rõ (kèm lời bắt đầu ngay) — đề xuất mốc bìa = 0,3 s.
-- **HL-3 Cảnh phản ứng trong highlight**: nguồn có khán giả/người dẫn thì chèn 0,8–1,5 s mặt người nghe sau câu then chốt (luật G của vlog
-  áp sang highlight).
+- **HL-3 Cảnh phản ứng trong highlight**: nguồn có khán giả/người dẫn thì chèn 0,8–1,5 s mặt người nghe sau câu then chốt (luật G của vlog áp sang highlight).
 - **HL-4 Highlight podcast đồ hoạ dày hình hơn**: đổi biểu tượng/cảnh minh hoạ theo từng cụm lời khoảng 1,5–2,5 s (H4) thay vì 3–4 cảnh/clip.
 - **HL-5 Thẻ cuối có nhãn ngắn "Xem bản đầy đủ"** cạnh tên tập (Have A Sip, Nguyễn Hữu Trí) — hiện luật cấm chữ tự viết ở thẻ cuối.
 - **HL-6 Cho phép 60–120 s** khi clip là danh sách đếm (ít nhất 5 ý) hoặc hướng dẫn từng bước (H15, bác sĩ Tùng 94–111 s).

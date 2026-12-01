@@ -44,7 +44,7 @@ rename_if_present "$HOME/Documents/1-nghe-nghiep" "$HOME/Documents/1-career"   #
 rename_if_present "$HOME/Documents/2-ca-nhan" "$HOME/Documents/2-personal"   # keep-old-name
 rename_if_present "$HOME/Documents/2-personal/so-tay" "$HOME/Documents/2-personal/notebook-bot"   # keep-old-name
 rename_if_present "$HOME/Documents/bo-nao-veltrix" "$HOME/Documents/brain-veltrix"   # keep-old-name
-[ -f "$HOME/.claude/machine-role" ] && sed -i.bak -e 's/^chi-video$/video-only/' -e 's/^chinh$/main/' "$HOME/.claude/machine-role" && rm -f "$HOME/.claude/machine-role.bak"
+[ -f "$HOME/.claude/machine-role" ] && sed -i.backup -e 's/^chi-video$/video-only/' -e 's/^chinh$/main/' "$HOME/.claude/machine-role" && rm -f "$HOME/.claude/machine-role.backup"
 grep -qx video-only "$HOME/.claude/machine-role" 2>/dev/null && ROLE_FLAG="--video-only"   # máy đã ghi vai chỉ dựng video thì giữ vai đó
 
 echo "Đổi tên dự án và kho phiếu theo bảng:"
@@ -54,6 +54,12 @@ done
 # Đợt đổi tên trong mã ngày 01/12/2026: dấu xuất của dự án video, sổ tín hiệu tự học, mốc máy gom, trạng thái bot sang khoá tiếng Anh
 find "$HOME/Movies/videos" -maxdepth 6 -path "*/checks/export-stamp.json" 2>/dev/null | while read -r stamp; do python3 -I "$REPO/automation/rename/migrate-export-stamp.py" "$stamp" --write >/dev/null; done
 python3 -I "$REPO/automation/rename/migrate-signals.py" 2>/dev/null || true
+# Kho nhật ký phiên: chép dự phòng bằng bản sao nhân bản (không tốn thêm dung lượng trên APFS) rồi đổi khoá tiếng Việt cũ sang khoá tiếng Anh.
+if [ -d "$NEW_STATE/work-log" ] && python3 -I "$REPO/automation/rename/migrate-work-log.py" --dry-run | grep -qv ' 0 tệp'; then
+  BACKUP_DIRECTORY="$HOME/.Trash"; [ -d "$BACKUP_DIRECTORY" ] || BACKUP_DIRECTORY="$NEW_STATE"
+  cp -cR "$NEW_STATE/work-log" "$BACKUP_DIRECTORY/work-log-before-key-rename-$(date +%Y%m%d%H%M%S)" 2>/dev/null || cp -R "$NEW_STATE/work-log" "$BACKUP_DIRECTORY/work-log-before-key-rename-$(date +%Y%m%d%H%M%S)"
+  python3 -I "$REPO/automation/rename/migrate-work-log.py"
+fi
 python3 -I "$REPO/automation/rename/migrate-collection-milestone.py" 2>/dev/null || true
 [ -f "$REPO/automation/notebook-bot/migrate-state.py" ] && python3 -I "$REPO/automation/notebook-bot/migrate-state.py" 2>/dev/null || true
 python3 -I "$REPO/automation/rename/migrate-tickets.py" --refresh-evidence checks/export-stamp.json   # khoá, mã quy trình, mã bước của phiếu cũ và sổ phiếu mở
@@ -63,11 +69,11 @@ old_folders=(); for directory in "$HOME"/Movies/episode-* "$HOME/Movies/ready-to
 if (( ${#old_folders[@]} )); then echo "⚠ Còn thư mục video kiểu cũ (trước khi gom theo video gốc):"; printf '   %s\n' "${old_folders[@]}"; echo "   → làm theo automation/videos/README.md: lập bảng ánh xạ, chạy group-by-source.py, kiểm khớp rồi mới xoá."; fi
 
 # Thư mục repo đổi tên bo-nao-david thành brain-david (David 29/11/2026), địa chỉ GitHub cũng đổi theo  # keep-old-name
-if [ "$(basename "$REPO")" = bo-nao-david ] && [ ! -e "$(dirname "$REPO")/brain-david" ]; then  # keep-old-name
+if [ "$(basename "$REPO")" = "bo-nao-david" ] && [ ! -e "$(dirname "$REPO")/brain-david" ]; then  # keep-old-name
   mv "$REPO" "$(dirname "$REPO")/brain-david" && REPO="$(dirname "$REPO")/brain-david" && cd "$REPO" && echo "  thư mục repo → $REPO"
 fi
 OLD_URL="$(git -C "$REPO" remote get-url origin 2>/dev/null)"; NEW_URL="$(printf '%s' "$OLD_URL" | sed -E 's#([/:]Covandieuhanh/)bo-nao-david(\.git)?$#\1brain-david.git#')"  # keep-old-name
-[ "$NEW_URL" != "$OLD_URL" ] && git ls-remote -q https://github.com/Covandieuhanh/brain-david.git HEAD >/dev/null 2>&1 && git -C "$REPO" remote set-url origin "$NEW_URL" && echo "  địa chỉ GitHub → $NEW_URL"
+[ "$NEW_URL" != "$OLD_URL" ] && git ls-remote -q "https://github.com/Covandieuhanh/brain-david.git" HEAD >/dev/null 2>&1 && git -C "$REPO" remote set-url origin "$NEW_URL" && echo "  địa chỉ GitHub → $NEW_URL"
 
 echo "Cài lại hook, lối tắt skill, bộ nhớ:"
 bash "$REPO/automation/install-brain.sh" "$REPO" $ROLE_FLAG | tail -3

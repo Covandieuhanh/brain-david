@@ -4,22 +4,22 @@ import Quartz
 import UniformTypeIdentifiers
 
 // Nhóm loại tệp: mỗi đuôi thuộc đúng một nhóm. "Tất cả" gồm mọi nhóm trừ "Khác".
-struct FileGroup { let name: String; let exts: Set<String>; let icon: String; let color: Color; let inAll: Bool }
+struct FileGroup { let name: String; let extensions: Set<String>; let icon: String; let color: Color; let inAll: Bool }
 
 let fileGroups: [FileGroup] = [
-  FileGroup(name: "Word", exts: ["doc","docx","pages","rtf","odt"], icon: "doc.text.fill", color: .blue, inAll: true),
-  FileGroup(name: "Excel", exts: ["xls","xlsx","numbers","ods","csv"], icon: "tablecells.fill", color: .green, inAll: true),
-  FileGroup(name: "Slide", exts: ["ppt","pptx","pps","ppsx","key","odp"], icon: "rectangle.on.rectangle.angled.fill", color: .orange, inAll: true),
-  FileGroup(name: "PDF", exts: ["pdf"], icon: "doc.richtext.fill", color: .red, inAll: true),
-  FileGroup(name: "Ghi chú", exts: ["md","txt"], icon: "note.text", color: .purple, inAll: true),
-  FileGroup(name: "Khác", exts: ["html","htm","epub","json","xml"], icon: "chevron.left.forwardslash.chevron.right", color: .gray, inAll: false),
+  FileGroup(name: "Word", extensions: ["doc","docx","pages","rtf","odt"], icon: "doc.text.fill", color: .blue, inAll: true),
+  FileGroup(name: "Excel", extensions: ["xls","xlsx","numbers","ods","csv"], icon: "tablecells.fill", color: .green, inAll: true),
+  FileGroup(name: "Slide", extensions: ["ppt","pptx","pps","ppsx","key","odp"], icon: "rectangle.on.rectangle.angled.fill", color: .orange, inAll: true),
+  FileGroup(name: "PDF", extensions: ["pdf"], icon: "doc.richtext.fill", color: .red, inAll: true),
+  FileGroup(name: "Ghi chú", extensions: ["md","txt"], icon: "note.text", color: .purple, inAll: true),
+  FileGroup(name: "Khác", extensions: ["html","htm","epub","json","xml"], icon: "chevron.left.forwardslash.chevron.right", color: .gray, inAll: false),
 ]
 
-let docExts: Set<String> = fileGroups.reduce(into: Set<String>()) { $0.formUnion($1.exts) }
-let allExts: Set<String> = fileGroups.filter { $0.inAll }.reduce(into: Set<String>()) { $0.formUnion($1.exts) }
+let documentExtensions: Set<String> = fileGroups.reduce(into: Set<String>()) { $0.formUnion($1.extensions) }
+let allGroupExtensions: Set<String> = fileGroups.filter { $0.inAll }.reduce(into: Set<String>()) { $0.formUnion($1.extensions) }
 
-func kind(_ ext: String) -> (String, Color) {
-  if let g = fileGroups.first(where: { $0.exts.contains(ext) }) { return (g.icon, g.color) }
+func kind(_ fileExtension: String) -> (String, Color) {
+  if let group = fileGroups.first(where: { $0.extensions.contains(fileExtension) }) { return (group.icon, group.color) }
   return ("doc.fill", .gray)
 }
 
@@ -34,9 +34,9 @@ struct FileItem: Identifiable, Hashable {
   @Published var selected: URL?
   @Published var loading = false
   @Published var filter = "Tất cả"
-  @Published var q = ""
-  // Mở thẳng vào một chế độ: open -a "Mở Tài Liệu" --args -cheDo "Bản in"
-  @Published var mode: ViewMode = ViewMode(rawValue: UserDefaults.standard.string(forKey: "cheDo") ?? "") ?? .xem
+  @Published var searchText = ""
+  // Mở thẳng vào một chế độ: open -a "Mở Tài Liệu" --args -mode "Bản in"
+  @Published var mode: ViewMode = ViewMode(rawValue: UserDefaults.standard.string(forKey: "mode") ?? "") ?? .quickLook
 
   private var printModels: [URL: PrintModel] = [:]
   func printModel(_ u: URL) -> PrintModel {
@@ -73,12 +73,12 @@ struct FileItem: Identifiable, Hashable {
       var out: [FileItem] = []
       let keys: [URLResourceKey] = [.contentModificationDateKey, .isRegularFileKey]
       for r in roots {
-        guard let en = FileManager.default.enumerator(at: r, includingPropertiesForKeys: keys,
+        guard let enumerator = FileManager.default.enumerator(at: r, includingPropertiesForKeys: keys,
           options: [.skipsHiddenFiles, .skipsPackageDescendants]) else { continue }
-        for case let u as URL in en {
+        for case let u as URL in enumerator {
           let p = u.path
-          if p.contains("/node_modules/") || p.contains("/.git/") || p.contains("/Library/") { en.skipDescendants(); continue }
-          guard docExts.contains(u.pathExtension.lowercased()) else { continue }
+          if p.contains("/node_modules/") || p.contains("/.git/") || p.contains("/Library/") { enumerator.skipDescendants(); continue }
+          guard documentExtensions.contains(u.pathExtension.lowercased()) else { continue }
           let v = try? u.resourceValues(forKeys: Set(keys))
           if v?.isRegularFile == true { out.append(FileItem(url: u, date: v?.contentModificationDate ?? .distantPast)) }
           if out.count > 5000 { break }
@@ -109,7 +109,7 @@ struct FileItem: Identifiable, Hashable {
   }
 
   func startShow(fromStart: Bool) {
-    guard let u = selected, slideExts.contains(u.pathExtension.lowercased()) else { NSSound.beep(); return }
+    guard let u = selected, slideExtensions.contains(u.pathExtension.lowercased()) else { NSSound.beep(); return }
     slideModel(u).startShow(fromStart: fromStart)
   }
 
@@ -120,7 +120,7 @@ struct FileItem: Identifiable, Hashable {
   }
 }
 
-struct QLView: NSViewRepresentable {
+struct QuickLookView: NSViewRepresentable {
   let url: URL?
   func makeNSView(context: Context) -> QLPreviewView {
     let v = QLPreviewView(frame: .zero, style: .normal)!
@@ -134,13 +134,13 @@ struct QLView: NSViewRepresentable {
 struct ContentView: View {
   @ObservedObject var s = Store.shared
 
-  let groups: [(String, Set<String>)] = [("Tất cả", allExts)] + fileGroups.map { ($0.name, $0.exts) }
+  let groups: [(String, Set<String>)] = [("Tất cả", allGroupExtensions)] + fileGroups.map { ($0.name, $0.extensions) }
 
   var shown: [FileItem] {
-    let exts = groups.first { $0.0 == s.filter }?.1 ?? allExts
+    let extensions = groups.first { $0.0 == s.filter }?.1 ?? allGroupExtensions
     return s.files.filter { f in
-      exts.contains(f.url.pathExtension.lowercased()) &&
-      (s.q.isEmpty || f.url.lastPathComponent.localizedCaseInsensitiveContains(s.q))
+      extensions.contains(f.url.pathExtension.lowercased()) &&
+      (s.searchText.isEmpty || f.url.lastPathComponent.localizedCaseInsensitiveContains(s.searchText))
     }
   }
 
@@ -151,9 +151,9 @@ struct ContentView: View {
           ForEach(groups, id: \.0) { Text($0.0).tag($0.0) }
         }.pickerStyle(.segmented).labelsHidden().padding(.horizontal, 8)
         List(shown, selection: Binding(get: { s.selected }, set: { n in if n != s.selected, s.canLeave() { s.selected = n } })) { f in
-          let k = kind(f.url.pathExtension.lowercased())
+          let fileKind = kind(f.url.pathExtension.lowercased())
           HStack {
-            Image(systemName: k.0).foregroundStyle(k.1).frame(width: 20)
+            Image(systemName: fileKind.0).foregroundStyle(fileKind.1).frame(width: 20)
             VStack(alignment: .leading, spacing: 2) {
               Text(f.url.lastPathComponent).lineLimit(1)
               Text(f.url.deletingLastPathComponent().path.replacingOccurrences(of: NSHomeDirectory(), with: "~"))
@@ -163,22 +163,22 @@ struct ContentView: View {
         }
         .overlay { if s.loading { ProgressView("Đang tìm tài liệu…") } }
       }
-      .searchable(text: $s.q, placement: .sidebar, prompt: "Tìm tên file")
+      .searchable(text: $s.searchText, placement: .sidebar, prompt: "Tìm tên file")
       .navigationSplitViewColumnWidth(min: 260, ideal: 320)
     } detail: {
       Group {
         if let u = s.selected {
           switch s.mode {
-          case .xem:
-            if slideExts.contains(u.pathExtension.lowercased()) {
+          case .quickLook:
+            if slideExtensions.contains(u.pathExtension.lowercased()) {
               SlideViewer(m: s.slideModel(u)).id(u)
             } else {
-              QLView(url: u)
+              QuickLookView(url: u)
             }
-          case .banIn:
+          case .printLayout:
             PrintViewer(m: s.printModel(u)).id(u)
-          case .sua:
-            if let em = s.editModel(u) { EditorView(m: em).id(u) } else { ExternalEditPanel(url: u).id(u) }
+          case .edit:
+            if let editModel = s.editModel(u) { EditorView(m: editModel).id(u) } else { ExternalEditPanel(url: u).id(u) }
           }
         } else {
           VStack(spacing: 12) {
@@ -198,7 +198,7 @@ struct ContentView: View {
         ToolbarItemGroup {
           Button { s.pickFile() } label: { Label("Chọn file", systemImage: "folder") }
           Button { s.scan() } label: { Label("Làm mới", systemImage: "arrow.clockwise") }
-          if s.mode == .xem, let u = s.selected, slideExts.contains(u.pathExtension.lowercased()) {
+          if s.mode == .quickLook, let u = s.selected, slideExtensions.contains(u.pathExtension.lowercased()) {
             Button { s.startShow(fromStart: false) } label: { Label("Trình chiếu", systemImage: "play.fill") }
               .help("Trình chiếu toàn màn hình (⌘↩)")
           }
@@ -233,7 +233,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { true }
 }
 
-@main struct MoTaiLieuApp: App {
+@main struct DocumentViewerApp: App {
   @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
   var body: some Scene {
     WindowGroup { ContentView() }
@@ -245,9 +245,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
           Button("Lưu") { Store.shared.saveCurrent() }.keyboardShortcut("s")
         }
         CommandMenu("Chế độ") {
-          Button("Xem nhanh") { if Store.shared.canLeave() { Store.shared.mode = .xem } }.keyboardShortcut("1")
-          Button("Bản in") { if Store.shared.canLeave() { Store.shared.mode = .banIn } }.keyboardShortcut("2")
-          Button("Sửa") { if Store.shared.canLeave() { Store.shared.mode = .sua } }.keyboardShortcut("3")
+          Button("Xem nhanh") { if Store.shared.canLeave() { Store.shared.mode = .quickLook } }.keyboardShortcut("1")
+          Button("Bản in") { if Store.shared.canLeave() { Store.shared.mode = .printLayout } }.keyboardShortcut("2")
+          Button("Sửa") { if Store.shared.canLeave() { Store.shared.mode = .edit } }.keyboardShortcut("3")
         }
         CommandMenu("Trình chiếu") {
           Button("Trình chiếu từ slide đang xem") { Store.shared.startShow(fromStart: false) }

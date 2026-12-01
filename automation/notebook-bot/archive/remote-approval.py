@@ -38,7 +38,7 @@ def idle_seconds():
 def session_title(session_id):
     try:
         # Thư mục do công cụ ngoài repo ghi, giữ đúng tên công cụ đó đặt.
-        return json.load(open(os.path.expanduser(f"~/.claude/task-count/phien/{session_id}.json"))).get("title") or ""  # keep-old-name
+        return json.load(open(os.path.expanduser(f"~/.claude/task-count/session/{session_id}.json"))).get("title") or ""
     except Exception:
         return ""
 

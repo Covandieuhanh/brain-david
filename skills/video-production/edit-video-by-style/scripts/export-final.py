@@ -31,7 +31,7 @@ input_count = lambda: len([argument for argument in arguments if argument == "-i
 # Phụ đề (nếu có) đè trên cùng, chạy từ đầu video
 layers = scenes + ([{"id": "captions", "start": 0}] if os.path.exists(os.path.join(media_dir, "captions.mov")) else [])
 for layer in layers: arguments += ["-i", os.path.join(media_dir, layer["id"] + ".mov")]
-filters, previous_label = ["[0:v:0]setpts=PTS-STARTPTS[b0]"], "b0"
+filters, previous_label = ["[0:v:0]setpts=PTS-STARTPTS[layered0]"], "layered0"
 # KHÔNG ZOOM (13/11/2026 — David: "bỏ hiệu ứng zoom ra zoom vào, không thẩm mỹ"): props.zoom của cảnh 'emphasis' bị bỏ qua, khối dưới không chạy. Trước đây: ZOOM DỒN (David chốt 2026-11-07): phóng video gốc vào mặt người nói (faces.js, emphasis-position.py),
 # vào nhanh 0,22 s, ra 0,18 s. Khung zoom canh giữa mặt, kẹp trong khung hình (cùng công thức với emphasis.jsx `zoomed`). Không áp cho pillar.
 zoom_scenes = []   # không zoom (13/11/2026)
@@ -42,13 +42,13 @@ if zoom_scenes and not output.get("layout"):
     zoom_expression = "1+" + "+".join(f"{float(scene['props']['zoom']) - 1:.3f}*{envelope(scene)}" for scene in zoom_scenes)
     center_x_expression = "0.5+" + "+".join(f"{face_positions.get(scene['id'], {}).get('centerX', 0.5) - 0.5:.4f}*{envelope(scene)}" for scene in zoom_scenes)
     center_y_expression = "0.5+" + "+".join(f"{face_positions.get(scene['id'], {}).get('centerY', 0.42) - 0.5:.4f}*{envelope(scene)}" for scene in zoom_scenes)
-    filters.append(f"[b0]zoompan=z='{zoom_expression}':x='max(0,min(iw-iw/zoom,({center_x_expression})*iw-iw/zoom/2))':y='max(0,min(ih-ih/zoom,({center_y_expression})*ih-ih/zoom/2))'"
-                   f":d=1:s={output['width']}x{output['height']}:fps={FPS}[bz]")
-    previous_label = "bz"
+    filters.append(f"[layered0]zoompan=z='{zoom_expression}':x='max(0,min(iw-iw/zoom,({center_x_expression})*iw-iw/zoom/2))':y='max(0,min(ih-ih/zoom,({center_y_expression})*ih-ih/zoom/2))'"
+                   f":d=1:s={output['width']}x{output['height']}:fps={FPS}[zoomed]")
+    previous_label = "zoomed"
 for i, layer in enumerate(layers):
     layer_start = to_frame(layer["start"]) * project["fpsDenominator"] / project["fpsNumerator"]
-    filters.append(f"[{i + 1}:v]setpts=PTS-STARTPTS+{layer_start:.6f}/TB[m{i}];[{previous_label}][m{i}]overlay=eof_action=pass[b{i + 1}]")
-    previous_label = f"b{i + 1}"
+    filters.append(f"[{i + 1}:v]setpts=PTS-STARTPTS+{layer_start:.6f}/TB[layer{i}];[{previous_label}][layer{i}]overlay=eof_action=pass[layered{i + 1}]")
+    previous_label = f"layered{i + 1}"
 # Màn chốt (callToAction): tiếng "ting" đúng lúc dấu tick nhỏ bật lên (CALL_TO_ACTION_TICK giây sau đầu cảnh — call-to-action.js)
 call_to_action_paths = [os.path.join(project_dir, "motion/src/library/call-to-action.js"), os.path.join(project_dir, "motion/src/call-to-action.js")]
 existing_call_to_action = next((path for path in call_to_action_paths if os.path.exists(path)), None)
@@ -83,7 +83,7 @@ audio_chain = "[0:a]asetpts=PTS-STARTPTS"
 MUSIC_DIR = os.path.join(os.path.dirname(os.path.realpath(__file__)), "../../cut-highlights/assets/music")   # cùng bộ video-production
 music_tracks = [track for track in highlights.get("music", []) if os.path.exists(os.path.join(MUSIC_DIR, track["file"] + ".mp3"))]
 music_volume = None; compressor_threshold = None
-# NHẠC THEO TUYẾN NỘI DUNG (David chốt 2026-11-05 — khối 09, hồ sơ chung `music`): project.route = joyful | heartfelt | loss | meaningful |
+# NHẠC THEO TUYẾN NỘI DUNG (David chốt 2026-11-05 — khối âm thanh (khối 09), hồ sơ chung `music`): project.route = joyful | heartfelt | loss | meaningful |
 # knowledge → bài trong bảng. Không ghi tuyến nội dung (và không ghi project.music) → DỪNG: không còn mặc định "Upbeat Vlog" cho mọi video
 # (podcast tâm sự 2026-11-05 bị gắn nhạc sôi động). project.music = '<bài>' chỉ định thủ công · '' / null = tắt nhạc.
 # Mỗi tuyến có khoá tracks (danh sách bài), when (khi nào dùng) và fallback (bài tạm khi tuyến chưa có bài riêng).
@@ -98,7 +98,7 @@ def pick_music():
     content_line = project.get("route")
     if not content_line:
         sys.exit("⛔ Thiếu project.route (tuyến nội dung → nhạc nền). Ghi vào motion/src/projects.js một trong: "
-                 + ", ".join(f"{key} ({value['when']})" for key, value in MUSIC_PROFILE.get("route", {}).items()) + " — khối 09.")
+                 + ", ".join(f"{key} ({value['when']})" for key, value in MUSIC_PROFILE.get("route", {}).items()) + " — khối âm thanh (khối 09).")
     row = MUSIC_PROFILE["route"].get(content_line) or sys.exit(f"⛔ project.route = '{content_line}' không có trong bảng hồ sơ chung music.route")
     if row["tracks"]:
         # Xoay vòng bài trong tuyến (David 30/11/2026: "trước giờ tôi thấy toàn dùng có mỗi một loại nhạc nền"): mỗi dự án nhận một bài
@@ -171,33 +171,33 @@ if music_tracks:
         track_start = max(0.0, track["start"] - CROSSFADE); track_length = track["end"] + CROSSFADE - track_start; delay_ms = round(track_start * 1000)
         fade_in = f",afade=t=in:d={2 * CROSSFADE if track['start'] > 0 else 0.6}"; fade_out = "" if music_runs_to_end else f",afade=t=out:st={track_length - 2 * CROSSFADE:.3f}:d={2 * CROSSFADE}"
         filters.append(f"[{input_index}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:{track_length:.3f},asetpts=PTS-STARTPTS"
-                       f"{fade_in}{fade_out},volume={(music_volume if music_volume is not None else 0.16) * track.get('gain', 1):.4f},adelay={delay_ms}|{delay_ms}[mu{j}]")
-    music_labels = "".join(f"[mu{j}]" for j in range(len(music_tracks)))
+                       f"{fade_in}{fade_out},volume={(music_volume if music_volume is not None else 0.16) * track.get('gain', 1):.4f},adelay={delay_ms}|{delay_ms}[music{j}]")
+    music_labels = "".join(f"[music{j}]" for j in range(len(music_tracks)))
     sidechain = (f"sidechaincompress=threshold={compressor_threshold:.5f}:ratio={compressor_ratio}:attack=20:release={compressor_release}" if compressor_threshold
                  else "sidechaincompress=threshold=0.03:ratio=6:attack=30:release=450")
-    filters.append(f"{audio_chain},aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asplit=2[sp0][sp1];"
-                   f"{music_labels}amix=inputs={len(music_tracks)}:duration=longest:normalize=0[mub];"
-                   f"[mub][sp1]{sidechain}[mud0];[mud0]{intro_boost()}[mud];"
-                   f"[sp0][mud]amix=inputs=2:duration=first:normalize=0[amu]")
-    audio_chain = "[amu]anull"
+    filters.append(f"{audio_chain},aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asplit=2[speech_main][speech_key];"
+                   f"{music_labels}amix=inputs={len(music_tracks)}:duration=longest:normalize=0[music_mixed];"
+                   f"[music_mixed][speech_key]{sidechain}[music_ducked_raw];[music_ducked_raw]{intro_boost()}[music_ducked];"
+                   f"[speech_main][music_ducked]amix=inputs=2:duration=first:normalize=0[speech_with_music]")
+    audio_chain = "[speech_with_music]anull"
 if sound_effects:
     for j, (effect_time, effect_name, effect_volume) in enumerate(sound_effects):
         input_index = input_count()
         arguments += ["-i", os.path.join(SOUND_EFFECTS_DIR, effect_name)]
         delay_ms = round(effect_time * 1000)
-        filters.append(f"[{input_index}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,adelay={delay_ms}|{delay_ms},volume={effect_volume}[td{j}]")
-    effect_labels = "".join(f"[td{j}]" for j in range(len(sound_effects)))
-    filters.append(f"{audio_chain}[a00];[a00]{effect_labels}amix=inputs={len(sound_effects) + 1}:duration=first:normalize=0[amx]")
-    audio_chain = "[amx]anull"
+        filters.append(f"[{input_index}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,adelay={delay_ms}|{delay_ms},volume={effect_volume}[effect{j}]")
+    effect_labels = "".join(f"[effect{j}]" for j in range(len(sound_effects)))
+    filters.append(f"{audio_chain}[audio_before_effects];[audio_before_effects]{effect_labels}amix=inputs={len(sound_effects) + 1}:duration=first:normalize=0[audio_with_effects]")
+    audio_chain = "[audio_with_effects]anull"
 AUDIO_FORMAT = "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
 if os.path.exists(credits_path):
     credits_index = input_count()   # sau các tiếng hiệu ứng — không cố định n + 1
     arguments += ["-loop", "1", "-framerate", FPS, "-t", "5", "-i", credits_path, "-f", "lavfi", "-t", "5", "-i", "anullsrc=r=48000:cl=stereo"]
-    filters.append(f"[{previous_label}]format=yuv420p,setsar=1[vm];[{credits_index}:v]format=yuv420p,setsar=1,fade=in:st=0:d=0.5[vc]")
+    filters.append(f"[{previous_label}]format=yuv420p,setsar=1[main_video];[{credits_index}:v]format=yuv420p,setsar=1,fade=in:st=0:d=0.5[credits_video]")
     # anullsrc mặc định là u8 (8-bit) → concat hạ CẢ tiếng gốc xuống 8-bit, thêm tiếng rè/xì suốt video. Ép float trước khi nối.
-    filters.append(f"{audio_chain},aresample=48000,{AUDIO_FORMAT}[am];[{credits_index + 1}:a]{AUDIO_FORMAT}[an];[vm][am][vc][an]concat=n=2:v=1:a=1[v][a]")
+    filters.append(f"{audio_chain},aresample=48000,{AUDIO_FORMAT}[main_audio];[{credits_index + 1}:a]{AUDIO_FORMAT}[credits_audio];[main_video][main_audio][credits_video][credits_audio]concat=n=2:v=1:a=1[video][audio]")
 else:
-    filters.append(f"[{previous_label}]format=yuv420p,setsar=1[v];{audio_chain}[a]")
+    filters.append(f"[{previous_label}]format=yuv420p,setsar=1[video];{audio_chain}[audio]")
 # Thẻ cuối highlight podcast (end-card.mp4, khoảng 1,8 s — cut-highlights luật 13) ghép SAU video, tiếng câm float 48 kHz.
 end_card_path = os.path.join(media_dir, "end-card.mp4")
 if os.path.exists(end_card_path):
@@ -214,23 +214,23 @@ if os.path.exists(end_card_path):
     else:
         arguments += ["-i", end_card_path, "-f", "lavfi", "-t", f"{end_card_length:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
         end_audio_filter = ""
-    filters[-1] = filters[-1].replace("[v]", "[vpre]").replace("[a]", "[apre]")
-    filters.append(f"[vpre]format=yuv420p,setsar=1[vp2];[{input_index}:v]format=yuv420p,setsar=1,fps={FPS}[ve];[apre]{AUDIO_FORMAT}[ap2];[{input_index + 1}:a]{AUDIO_FORMAT}{end_audio_filter}[ae];"
-                   f"[vp2][ap2][ve][ae]concat=n=2:v=1:a=1[v][a]")
+    filters[-1] = filters[-1].replace("[video]", "[video_before_end_card]").replace("[audio]", "[audio_before_end_card]")
+    filters.append(f"[video_before_end_card]format=yuv420p,setsar=1[main_part_video];[{input_index}:v]format=yuv420p,setsar=1,fps={FPS}[end_card_video];[audio_before_end_card]{AUDIO_FORMAT}[main_part_audio];[{input_index + 1}:a]{AUDIO_FORMAT}{end_audio_filter}[end_card_audio];"
+                   f"[main_part_video][main_part_audio][end_card_video][end_card_audio]concat=n=2:v=1:a=1[video][audio]")
 # Màn hình bìa (COVER, khoảng 1 s) ghép TRƯỚC video để mạng xã hội lấy làm ảnh bìa: khung đầu = bìa sạch, không phụ đề.
 # Tiếng câm ép float 48 kHz (anullsrc mặc định u8 → cả bài bị hạ 8-bit, xem gotchas).
 cover_path = os.path.join(media_dir, "cover.mp4")
 if os.path.exists(cover_path):
     input_index = input_count()
     arguments += ["-i", cover_path, "-f", "lavfi", "-t", "1", "-i", "anullsrc=r=48000:cl=stereo"]
-    filters[-1] = filters[-1].replace("[v]", "[vmain]").replace("[a]", "[amain]")
-    filters.append(f"[{input_index}:v]format=yuv420p,setsar=1,fps={FPS}[vb];[{input_index + 1}:a]{AUDIO_FORMAT}[ab];[amain]{AUDIO_FORMAT}[am2];"
-                   f"[vb][ab][vmain][am2]concat=n=2:v=1:a=1[v][a]")
+    filters[-1] = filters[-1].replace("[video]", "[video_after_cover]").replace("[audio]", "[audio_after_cover]")
+    filters.append(f"[{input_index}:v]format=yuv420p,setsar=1,fps={FPS}[cover_video];[{input_index + 1}:a]{AUDIO_FORMAT}[cover_audio];[audio_after_cover]{AUDIO_FORMAT}[main_audio_formatted];"
+                   f"[cover_video][cover_audio][video_after_cover][main_audio_formatted]concat=n=2:v=1:a=1[video][audio]")
 final_path = os.path.join(project_dir, "final-video.mp4")
 temporary_path = os.path.join(project_dir, "final-video.temporary.mp4")   # ghi ra tệp tạm; chỉ thay bản cuối sau khi giải mã và đo đạt
 # Độ to đăng mạng xã hội chung cho cả 4 loại: −14 LUFS, đỉnh −1,5 dB (như export-show.mjs của chế độ ghép)
-filters.append("[a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
-arguments += ["-filter_complex", ";".join(filters), "-map", "[v]", "-map", "[aout]", "-r", FPS, "-c:v", "libx264", "-preset", "medium",
+filters.append("[audio]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[audio_output]")
+arguments += ["-filter_complex", ";".join(filters), "-map", "[video]", "-map", "[audio_output]", "-r", FPS, "-c:v", "libx264", "-preset", "medium",
               "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", temporary_path]
 subprocess.run(arguments, check=True, env=node_env())
 # Chuẩn âm lượng chung: lệch mục tiêu thì chỉnh cả bài, giữ tương quan giọng và nhạc (khối 09)

@@ -4,8 +4,7 @@ description: "Lịch việc tự chạy trên Mac: giờ chạy, tên việc, l�
 
 # Lịch việc tự chạy (giờ Mac)
 
-Máy canh bot (`automation/notebook-bot/bot-watchdog.sh`) đọc file này mỗi phút. Tới giờ thì chạy `automation/schedule/run-schedule.sh <tên>`: mở **một phiên Claude Code hiện trong app Claude**
-(Remote Control, tên "Lịch · <tên> · dd/mm", có Claude in Chrome), giao lời ở `assignment-prompts/<tên>.md`. Anh mở app là thấy phiên đang chạy, xem và gõ tiếp được.
+Máy canh bot (`automation/notebook-bot/bot-watchdog.sh`) đọc file này mỗi phút. Tới giờ thì chạy `automation/schedule/run-schedule.sh <tên>`: mở **một phiên Claude Code hiện trong app Claude** (Remote Control, tên "Lịch · <tên> · dd/mm", có Claude in Chrome), giao lời ở `assignment-prompts/<tên>.md`. Anh mở app là thấy phiên đang chạy, xem và gõ tiếp được.
 Tài khoản nào đang đăng nhập Claude cũng chạy (đổi tài khoản thì máy canh bot mở sẵn Terminal để đăng nhập lại). Không dùng lịch trong app (Scheduled tasks): app chỉ đọc lịch lúc khởi động, lại gắn theo tài khoản.
 Phiên lần trước của cùng việc được đóng khi lần mới bắt đầu. Sổ chạy: `~/Documents/2-personal/notebook-bot/.status/bot-watchdog.log` (dòng `chay lich`).
 

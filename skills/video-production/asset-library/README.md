@@ -22,6 +22,4 @@ description: "Thư viện hình dùng chung cho cả 4 loại video: file, việ
 | `word-reveal.jsx` | một dòng chữ hiện từng từ theo kiểu của `motion.js`, không dịch chỗ | 07 |
 | `visual-thread.js` | **mạch hình**: một hình kể chuyện vẽ tiếp qua nhiều cảnh tự vẽ (`step`, `fromStep`, `stepMarks`) và nét vẽ dần `strokeReveal()` | 07 |
 
-Cách nối: `remotion-template/src/library` (khuôn dựng duy nhất) là **lối tắt** trỏ về thư mục này; lúc tạo dự án, `create-project.sh` /
-`create-podcast.sh` chép **bản thật** (`cp -RL`) vào `motion/src/library/` — dự án cũ giữ nguyên bản lúc tạo, dự án mới
-luôn có bản mới nhất. Sửa ở đây thì mọi dự án tạo sau đều đổi. Thành phần mới dùng chung thì đặt ở đây, chỉ import `react`, `remotion`, `./design-tokens`.
+Cách nối: `remotion-template/src/library` (khuôn dựng duy nhất) là **lối tắt** trỏ về thư mục này; lúc tạo dự án, `create-project.sh` / `create-podcast.sh` chép **bản thật** (`cp -RL`) vào `motion/src/library/` — dự án cũ giữ nguyên bản lúc tạo, dự án mới luôn có bản mới nhất. Sửa ở đây thì mọi dự án tạo sau đều đổi. Thành phần mới dùng chung thì đặt ở đây, chỉ import `react`, `remotion`, `./design-tokens`.
