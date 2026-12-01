@@ -96,7 +96,7 @@ export const StitchLine = ({sceneId, start, override = DEFAULT_BOX, quote, nameT
         <div style={box}>
           <Panel width={width} height={height} radius={radius} motionStyle={motionStyle} sweep={sweepStart}>
             <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: `0 ${padding * 1.2}px`,
-              fontFamily: HEAD, fontWeight: 800, fontSize: quoteSize, lineHeight: 1.1, color: COLORS.text, textTransform: 'uppercase', textAlign: 'center', whiteSpace: 'pre-line'}}>
+              fontFamily: HEAD, fontWeight: 800, fontSize: quoteSize, lineHeight: 1.1, color: COLORS.text, textTransform: 'uppercase', textAlign: 'center', whiteSpace: 'pre-line', textWrap: 'balance'}}>   {/* cân dòng: không để một chữ lẻ rớt xuống dòng riêng (lỗi bản 01/12/2026: "TÔI" đứng một mình) */}
               <WordReveal text={quote.text} startFrame={relativeFrame(quote.at, start)} variant={revealVariant} /></div>
           </Panel>
         </div>
