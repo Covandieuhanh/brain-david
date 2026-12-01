@@ -37,6 +37,26 @@ struct FileItem: Identifiable, Hashable {
   @Published var searchText = ""
   // Mở thẳng vào một chế độ: open -a "Mở Tài Liệu" --args -mode "Bản in"
   @Published var mode: ViewMode = ViewMode(rawValue: UserDefaults.standard.string(forKey: "mode") ?? "") ?? .quickLook
+  // Toàn màn hình: tài liệu phủ kín màn hình, ẩn danh sách tệp và thanh công cụ.
+  @Published var fullScreen = false
+  @Published var fullScreenHint = false
+  @Published var sidebarVisibility: NavigationSplitViewVisibility = .all
+  private var sidebarBeforeFullScreen: NavigationSplitViewVisibility = .all
+
+  var mainWindow: NSWindow? {
+    NSApp.windows.first { $0.styleMask.contains(.titled) && $0.isVisible && !($0 is NSPanel) }
+  }
+  func toggleFullScreen() { mainWindow?.toggleFullScreen(nil) }
+  func didEnterFullScreen() {
+    sidebarBeforeFullScreen = sidebarVisibility
+    sidebarVisibility = .detailOnly
+    fullScreen = true; fullScreenHint = true
+    DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { self.fullScreenHint = false }
+  }
+  func didExitFullScreen() {
+    fullScreen = false; fullScreenHint = false
+    sidebarVisibility = sidebarBeforeFullScreen
+  }
 
   private var printModels: [URL: PrintModel] = [:]
   func printModel(_ u: URL) -> PrintModel {
@@ -145,7 +165,7 @@ struct ContentView: View {
   }
 
   var body: some View {
-    NavigationSplitView {
+    NavigationSplitView(columnVisibility: $s.sidebarVisibility) {
       VStack(spacing: 8) {
         Picker("", selection: $s.filter) {
           ForEach(groups, id: \.0) { Text($0.0).tag($0.0) }
@@ -196,6 +216,8 @@ struct ContentView: View {
           .help("Xem nhanh · Bản in (từng trang như khi in) · Sửa trực tiếp")
         }
         ToolbarItemGroup {
+          Button { s.toggleFullScreen() } label: { Label("Toàn màn hình", systemImage: "arrow.up.left.and.arrow.down.right") }
+            .help("Xem toàn màn hình (⌃⌘F) · Esc để thoát")
           Button { s.pickFile() } label: { Label("Chọn file", systemImage: "folder") }
           Button { s.scan() } label: { Label("Làm mới", systemImage: "arrow.clockwise") }
           if s.mode == .quickLook, let u = s.selected, slideExtensions.contains(u.pathExtension.lowercased()) {
@@ -209,6 +231,16 @@ struct ContentView: View {
         }
       }
       .navigationTitle(s.selected?.lastPathComponent ?? "Mở Tài Liệu")
+      .toolbar(s.fullScreen ? .hidden : .visible, for: .windowToolbar)
+      .overlay(alignment: .top) {
+        if s.fullScreenHint {
+          Text("Esc hoặc ⌃⌘F để thoát toàn màn hình")
+            .font(.callout).padding(.horizontal, 14).padding(.vertical, 8)
+            .background(.regularMaterial, in: Capsule()).padding(.top, 16)
+            .transition(.opacity)
+        }
+      }
+      .animation(.easeInOut(duration: 0.3), value: s.fullScreenHint)
     }
     .onDrop(of: [.fileURL], isTargeted: nil) { providers in
       for p in providers {
@@ -219,11 +251,23 @@ struct ContentView: View {
       return true
     }
     .onAppear { if s.files.isEmpty { s.scan() } }
+    .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEnterFullScreenNotification)) { _ in s.didEnterFullScreen() }
+    .onReceive(NotificationCenter.default.publisher(for: NSWindow.didExitFullScreenNotification)) { _ in s.didExitFullScreen() }
     .frame(minWidth: 900, minHeight: 600)
   }
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+  private var escapeMonitor: Any?
+  // Esc thoát toàn màn hình; bỏ qua khi bộ gõ tiếng Việt đang ghép chữ (chữ đang gạch chân).
+  func applicationDidFinishLaunching(_ notification: Notification) {
+    escapeMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+      guard event.keyCode == 53, let window = event.window, window.styleMask.contains(.fullScreen) else { return event }
+      if let textView = window.firstResponder as? NSTextView, textView.hasMarkedText() { return event }
+      window.toggleFullScreen(nil)
+      return nil
+    }
+  }
   func application(_ app: NSApplication, open urls: [URL]) {
     if let u = urls.first { Task { @MainActor in Store.shared.open(u) } }
   }
@@ -248,6 +292,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
           Button("Xem nhanh") { if Store.shared.canLeave() { Store.shared.mode = .quickLook } }.keyboardShortcut("1")
           Button("Bản in") { if Store.shared.canLeave() { Store.shared.mode = .printLayout } }.keyboardShortcut("2")
           Button("Sửa") { if Store.shared.canLeave() { Store.shared.mode = .edit } }.keyboardShortcut("3")
+          Divider()
+          Button("Bật hoặc tắt toàn màn hình (⌃⌘F, Esc để thoát)") { Store.shared.toggleFullScreen() }
         }
         CommandMenu("Trình chiếu") {
           Button("Trình chiếu từ slide đang xem") { Store.shared.startShow(fromStart: false) }
