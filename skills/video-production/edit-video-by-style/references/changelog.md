@@ -4,6 +4,16 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 01/12/2026 — Góp ý video "Bóc tách vấn đề kinh doanh theo ba phần": mở đầu, intro, thẻ hiện đúng lúc, đa dạng kiểu
+- David: "bạn lấy luôn phần bắt đầu video của tôi chứ không phải là ý đắt giá nhất"; "phần intro cần cho toàn bộ chữ nhỏ lại và 1 dòng thôi … cần thêm các hiệu ứng đặc sắc"; "nếu chưa cần đến thì đừng hiển thị trước … khung nền hiển thị trước bị thừa"; "phần motion bằng sơ đồ tôi thấy cũng chưa hợp lý"; "trong kho thẩm mỹ còn rất nhiều kiểu mà sao toàn bộ video tôi thấy chỉ sử dụng 1-2 kiểu thôi". Về vị trí chữ intro: "hiển thị chữ ở chỗ nào cũng được nhưng phải phù hợp để không bị che mặt"; xác nhận hai lần câu quy trình intro.
+- Quyết định:
+  - Mở đầu đại diện là ý đắt giá nhất có cả vế nỗi đau và vế giải pháp, không mặc định là câu đầu video.
+  - Intro: chữ TRAINER • DAVID CƯỜNG một dòng, cao khoảng 5,5 % chiều cao khung, tự đặt vào vùng trống lớn nhất quanh mặt; hiệu ứng dải đen điện ảnh, chớp sáng, vệt sáng ấm, chữ giãn rồi khít lại. Kênh Jessie Luong (xem ba video ngày 01/12/2026) không đặt chữ trên intro, nên cỡ chữ theo yêu cầu của David.
+  - Thẻ không hiện khung trước nội dung: thẻ vào cùng dòng đầu tiên, dòng chưa nói chưa chiếm chỗ, thẻ lớn dần theo dòng.
+  - Ý đổi trạng thái dùng hình từ thành đặt cạnh ô người (`layout person-box` chứa `diagram from-to`) thay cho sơ đồ hội tụ.
+  - Một video dùng nhiều kiểu trong kho; kiểu đã dùng ở mở đầu không lặp lại trong nội dung chính khi có kiểu khác hợp ý.
+- Sửa: `custom/intro-title.jsx` (tự đọc `faces.js`, chọn chỗ tránh mặt); `components/layout.jsx` (SideCard và PlainCard không hiện khung trước dòng đầu); `custom/sang-huynh-sample.jsx` (GreetingCard, DarkColumn chỉ hiện phần đã nói, DarkColumn cao vừa nội dung; PersonCards thêm thuộc tính `stepLabel`); khối phần mở đầu (khối 06) dòng chữ intro.
+
 ## 01/12/2026 — Bỏ mọi thẻ cuối
 - David: "bỏ cái màn hình cuối cùng đi nhé, ghi "bóc tách vấn đề" ý"; xác nhận lần hai: "bỏ hết nhé. các loại video bây giờ đều chung 1 quy trình rồi mà".
 - Quyết định: không video nào có thẻ cuối, gồm thẻ nhận diện (chủ đề kèm DAVID) và thẻ dẫn bản đầy đủ của highlight; video kết ở màn chốt nguyên văn; lời dẫn về bản đầy đủ chỉ ở mô tả và bình luận ghim. Màn kết YouTube 15–20 giây vẫn giữ vì David chưa yêu cầu bỏ.

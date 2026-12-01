@@ -71,6 +71,10 @@ Luật kèm theo:
 
 Bố cục và hiệu ứng bên trong video (thẻ, chữ to, minh hoạ, sơ đồ, người vào ô, màn chương, điểm nhấn trên người…) được chọn theo nội dung, theo danh mục `../layout-design/layout.md`, chỉ trong kho đã duyệt và theo bộ nhận diện ở mục 0. Tự do về **cái gì, lúc nào**; không tự do về **vị trí các thành phần cố định** ở mục 1.
 
+**Thẻ không hiện trước nội dung:** khung nền của thẻ vào cùng nội dung đầu tiên của nó; dòng, nhãn hay mục chưa được nói thì chưa chiếm chỗ, thẻ lớn dần khi dòng mới hiện; thẻ chỉ cao vừa phần đã có, không để khoảng nền trống chờ nội dung (David góp ý 01/12/2026: "nếu chưa cần đến thì đừng hiển thị trước … khung nền hiển thị trước bị thừa"). Code: `SideCard`, `PlainCard` trong `components/layout.jsx`; `GreetingCard`, `DarkColumn` trong `custom/sang-huynh-sample.jsx`.
+
+**Đa dạng kiểu trong một video:** một video dùng nhiều kiểu trong kho đã phối theo bộ nhận diện; kiểu đã dùng ở đoạn mở đầu không lặp lại trong nội dung chính khi có kiểu khác hợp ý (David góp ý 01/12/2026: "trong kho thẩm mỹ còn rất nhiều kiểu mà sao toàn bộ video tôi thấy chỉ sử dụng 1-2 kiểu thôi").
+
 **Chữ nhấn trên người nói** (`pow`, kể cả thẻ tiêu đề mở đầu): không chạm vào mặt, không dùng nền tối mờ phủ hình, vì chữ chồng lên mặt và nền đen mờ làm mất thẩm mỹ. Kiểu chuẩn là **nhãn dán**: mỗi dòng một nhãn đặc màu (dòng trước nền trắng chữ sẫm, dòng cuối nền màu nhấn chữ sẫm), căn đáy theo đáy dải phụ đề (lúc này phụ đề nhường), khối chữ nằm ở vùng ngực, bụng, xa cằm. Code: `Pow` trong mẫu ghép `show.jsx`.
 
 ## 3. Sửa bộ nhận diện
