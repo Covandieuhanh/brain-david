@@ -7,14 +7,14 @@ description: "Thư viện hình dùng chung cho cả 4 loại video: file, việ
 | File | Việc | Khối |
 |---|---|---|
 | `design-tokens.js` | màu, font, hàm ease của kênh | 10 |
-| `brand.json` | tên kênh, tiếng ký hiệu, mức nhạc, độ dài thẻ cuối | 10 · 09 |
+| `brand.json` | tên kênh, tiếng ký hiệu, mức nhạc | 10 · 09 |
 | `caption-styles.js` | phụ đề dài (SUB) và ngắn cụm 5–8 chữ cỡ 58 (ShortLine, chunks), tô màu theo nghĩa | 03 |
 | `call-to-action.js` | câu màn chốt dự phòng, biểu tượng, mốc tick | 08 |
 | `icons.jsx` | biểu tượng nét vẽ dần (Icon, Pictogram) | 07 |
 | `youtube-end-screen.jsx` | màn kết YouTube 15–20 s | 08 |
 | `illustration.jsx` | cảnh minh hoạ toàn màn hình | 07 |
 | `diagram.jsx` | sơ đồ nói thay lời: layers, rings, timeline, columns, grid, from-to, build-layers, state-change, handoff, photo | 07 |
-| `end-screen-body.jsx` | nội dung bên trong thẻ cuối (gạch nhận diện, BẢN ĐẦY ĐỦ TRÊN KÊNH…, tên, người nói, lịch phát; không logo nền tảng) | 08 |
+| `end-screen-body.jsx` | không còn dùng: không video nào có thẻ cuối (David xác nhận hai lần 01/12/2026); giữ để mở lại bản cũ trong lưu trữ | 08 |
 | `brand-identity.js` | **bộ nhận diện chung**: vùng an toàn ngang/dọc, vị trí dấu góc, thanh thời gian, đáy phụ đề (`frame(width, height)`) — xem `shared-identity.md` | 10 |
 | `corner-mark.jsx` | dấu góc ● DAVID │ chủ đề | 10 |
 | `timeline-bar.jsx` | thanh thời gian ở đáy: đã chạy · thanh · còn m:ss | 10 |

@@ -96,7 +96,7 @@ Viết `$P/options.json` — mỗi clip một mục trong `options` (A, B, C…)
     {"start": 379.12, "end": 384.72, "role": "CALL_TO_ACTION", "text": "…", "zoom": true}]},
   {"id": "B", "layout": "Vòng lặp", "pieces": [ … ]}
 ],
- "end_card": {"title": "<tên tập gốc>", "speaker": "<tên người nói>"}}
+ }
 ```
 **Rà soát mốc theo độ lớn tiếng** (mốc từ Whisper thường lệch 0,5–1,6 s ở chỗ ngắt câu: chữ đầu bị kéo sớm vào khoảng lặng — cắt theo đó tràn đuôi chữ câu trước; chữ cuối kéo dài vào câu sau):
 ```bash

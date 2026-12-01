@@ -67,9 +67,9 @@ if (COVER && (!only.size || only.has('cover'))) {
   await renderMedia({serveUrl, composition, codec: 'h264', crf: 14, concurrency: 4, timeoutInMilliseconds: 240000, muted: true, outputLocation: path.join(outputDirectory, 'cover.mp4')});
   console.log(`bia ${composition.durationInFrames} khung`);
 }
-// Highlight podcast: thẻ cuối (highlights.js → endCard), nền đặc → end-card.mp4; export-final.py ghép SAU video
+// Màn kết YouTube (project.youtubeEndSeconds) → end-card.mp4; export-final.py ghép SAU video. Không còn thẻ cuối (David xác nhận hai lần 01/12/2026)
 const highlights = (await import('./src/highlights.js')).default;
-const {END_CARD_ON} = await import('./src/end-screen.js');   // highlight podcast hoặc thẻ cuối nhận diện (mọi video có chủ đề)
+const {END_CARD_ON} = await import('./src/end-screen.js');   // chỉ bật khi video dài có màn kết YouTube
 { const endCardPath = path.join(outputDirectory, 'end-card.mp4'); if (!END_CARD_ON) fs.rmSync(endCardPath, {force: true});
   else if (!only.size || only.has('end-card')) {
     const composition = await selectComposition({serveUrl, timeoutInMilliseconds: 60000, id: 'end-card'});

@@ -55,7 +55,7 @@ Gốc: [bản đồ bộ não](README.md). Chiến lược kênh: [content-strat
 - [05-avoid-covering-subject](../skills/video-production/modules/05-avoid-covering-subject/README.md) — tránh che người: lớp phủ không chạm mặt, vùng an toàn.
 - [06-opening](../skills/video-production/modules/06-opening/README.md) — mở đầu 0–3 giây: câu hook, thẻ tiêu đề gọn, trọn ý, đúng lời.
 - [07-illustration-scenes](../skills/video-production/modules/07-illustration-scenes/README.md) — cảnh minh hoạ: bố cục tự cân, motion graphics kể chuyện, ảnh thật Việt Nam.
-- [08-ending](../skills/video-production/modules/08-ending/README.md) — phần kết: màn chốt nguyên văn, thẻ cuối, dẫn bản đầy đủ.
+- [08-ending](../skills/video-production/modules/08-ending/README.md) — phần kết: màn chốt nguyên văn, không thẻ cuối, màn kết YouTube.
 - [09-audio](../skills/video-production/modules/09-audio/README.md) — âm thanh: nhạc nền theo tuyến, hiệu ứng tiếng, chuẩn hoá độ lớn âm thanh −14 LUFS.
 - [10-brand-identity](../skills/video-production/modules/10-brand-identity/README.md) — bộ nhận diện David trên video: dấu góc, thanh thời gian, màu, font.
 - [11-montage](../skills/video-production/modules/11-montage/README.md) — dựng ghép nhiều clip: hiểu clip, giữ / bỏ, bản đồ cảnh.
@@ -122,7 +122,7 @@ Gốc: [bản đồ bộ não](README.md). Chiến lược kênh: [content-strat
 - [video-skill-architecture](../knowledge-base/memory/video-skill-architecture.md) — Kiến trúc bộ skill video (hồ sơ tham số, 20 khối, thư viện hình, mẫu chuẩn; sửa đúng một chỗ) và bộ 5 video chuẩn 06/11 (04/11, 06/11; gộp 15/11)
 - [video-redo-old-videos](../knowledge-base/memory/video-redo-old-videos.md) — Làm lại video cũ kênh "Cường Kể Chuyện": bỏ lời chào, giới thiệu kênh cũ, chữ và viền in trong hình; mỗi video ra một bản riêng; làm trọn rồi David góp ý sau (2026-11-08)
 - [video-music-by-track](../knowledge-base/memory/video-music-by-track.md) — Claude TỰ chọn nhạc theo tuyến nội dung từ kho nhạc kênh (không hỏi David), chuẩn hoá độ lớn âm thanh từng bài; chuẩn âm lượng chung mọi video — nhạc khoảng 23 dB dưới giọng, cả bài −14 LUFS (2026-11-05, 06/11, 08/11, gộp 10/11)
-- [video-shared-identity](../knowledge-base/memory/video-shared-identity.md) — Mọi loại video cùng một bộ nhận diện; video dọc ngắn bỏ thanh và thẻ cuối; chữ nhấn kiểu nhãn dán đặc màu ở ngực, không chạm mặt, không nền đen mờ (08/11, 10/11, 13/11; gộp 15/11)
+- [video-shared-identity](../knowledge-base/memory/video-shared-identity.md) — Mọi loại video cùng một bộ nhận diện; video dọc ngắn bỏ thanh thời gian; không video nào có thẻ cuối; chữ nhấn kiểu nhãn dán đặc màu ở ngực, không chạm mặt, không nền đen mờ (08/11, 10/11, 13/11; gộp 15/11)
 - [video-captions-one-text-spot](../knowledge-base/memory/video-captions-one-text-spot.md) — Phụ đề clip dọc là cụm 5–8 chữ, cỡ bằng chữ thẻ (58), chữ thường; lớp chữ motion graphic hiện thì phụ đề nhường, mỗi lúc một chỗ chữ (2026-11-08)
 - [video-podcast-visual-coverage-30](../knowledge-base/memory/video-podcast-visual-coverage-30.md) — Podcast chỉ có tiếng: motion graphic phủ khoảng 30% thời lượng, không cố định, đoạn khó hiểu dày hơn; chụp thử mọi cảnh để Claude tự rà soát trước khi render (2026-11-06, sửa 11/11)
 - [video-aesthetics-keep-identity-only](../knowledge-base/memory/video-aesthetics-keep-identity-only.md) — Thẩm mỹ chỉ giữ chữ ký nhận diện, ngoài đó sáng tạo tự do; dễ hiểu quan trọng hơn cầu kỳ: kho hiệu ứng để chọn, mỗi video ít kiểu, bỏ chữ sau người / bóng người (10/11; gộp 15/11)

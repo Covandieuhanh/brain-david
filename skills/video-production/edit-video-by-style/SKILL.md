@@ -106,14 +106,14 @@ Script tạo `~/Movies/videos/<mã video gốc>/<ngày>-<tên>/2-full-version/` 
 | scenes.js (mốc / loại cảnh) | face-position.sh → `node render-layers.mjs <id>` → export-final.py |
 | captions.js | `node render-layers.mjs captions` → export-final.py |
 | theme.js / brand | render lại tất cả |
-| projects.js (topic, youtubeEndSeconds, schedule) — ghi lại SAU apply-cleanup.py (script này ghi đè projects.js) | `node render-layers.mjs end-card` → export-final.py |
+| projects.js (topic, youtubeEndSeconds, schedule) — ghi lại SAU apply-cleanup.py (script này ghi đè projects.js) | `node render-layers.mjs end-card` (màn kết YouTube) → export-final.py |
 | final-video (teaser) | chapters.py |
 | hồ sơ talking-video | chạy lại khối dùng khoá đó (bảng khoá trong brand-profiles/talking-video.md) |
 
 ## Tiêu chí đạt (rà soát trước khi bàn giao)
 - Khung ba đoạn đúng khối 06 (mở đầu đại diện là một ý trọn trong mức độ dài tham khảo, intro riêng 3–6 giây khi video từ 1 phút, không còn intro thương hiệu chung) · có điểm nhấn, vài kiểu phù hợp nội dung, video không rối · không che mặt, không có chữ lớn tự do đè lên người
 - Bố cục phù hợp nội dung (xem ảnh tĩnh: người / ý có rõ không) · phụ đề đúng chữ, không bị đè · tiếng Việt đủ dấu · không có gì tràn vùng đỏ
-- Màn chốt nguyên văn + thẻ cuối (video dọc ngắn: màn chốt trên hình, không thẻ cuối, không thanh thời gian — `../asset-library/shared-identity.md` mục 1 "Thành phần cố định") · (YouTube video dài) màn kết, chương, teaser · thumbnail nếu xuất ngang · publishing.md + metrics.md
+- Màn chốt nguyên văn, không thẻ cuối (video dọc ngắn: màn chốt trên hình, không thanh thời gian — `../asset-library/shared-identity.md` mục 1 "Thành phần cố định") · (YouTube video dài) màn kết, chương, teaser · thumbnail nếu xuất ngang · publishing.md + metrics.md
 - Âm lượng theo chuẩn chung, tiếng rè không tăng so với nguồn; thời lượng đúng
 
 ## Điều kiện duyệt chuyển động

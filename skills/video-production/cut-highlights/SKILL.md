@@ -1,6 +1,6 @@
 ---
 name: cut-highlights
-description: Cắt một video dài (bản YouTube 5–60 phút) thành các clip nổi bật cùng khung với video gốc (gốc ngang ra ngang, gốc dọc ra dọc; chỉ đổi khung khi David yêu cầu) cho Facebook, Reels, TikTok, Shorts. Claude tự chọn ý theo bốn câu (bối cảnh, ý trọn, mang về, chừa lại): mỗi clip một ý trọn, hiểu được khi xem riêng, số clip và độ dài theo ý. Phụ đề và màn chốt là nguyên văn lời người nói; thẻ tiêu đề và chữ đồ hoạ khác viết gọn, trọn ý, chỉ nói điều người nói đã nói ở đúng đoạn đó; phụ đề cụm 5–8 chữ; cắt cứng giấu điểm nối, rút khoảng lặng; hai tông sôi động / lắng với nhạc từ kho kênh; clip dọc không thanh thời gian, mọi clip không thẻ cuối — dẫn về bản đầy đủ ở caption và bình luận ghim. Đoạn nổi bật ra ĐÚNG LOẠI video gốc — nguồn người nói thì dùng khung ghép của edit-video-by-style; nguồn podcast hoặc đồ hoạ thì dựng podcast đồ hoạ cùng khung nguồn (edit-podcast). Kèm lịch đăng, mô tả, bình luận ghim. Dùng khi người dùng nói "cắt highlight", "làm video highlight", "cắt clip ngắn từ video dài", "làm Reels/TikTok/Shorts từ video YouTube/podcast", "cắt đoạn hay", "/cut-highlights", hoặc đưa một video dài (kể cả podcast đã dựng) muốn ra clip ngắn — kể cả khi chỉ gửi file mà không nói rõ.
+description: Cắt một video dài (bản YouTube 5–60 phút) thành các clip nổi bật cùng khung với video gốc (gốc ngang ra ngang, gốc dọc ra dọc; chỉ đổi khung khi David yêu cầu) cho Facebook, Reels, TikTok, Shorts. Claude tự chọn ý theo bốn câu (bối cảnh, ý trọn, mang về, chừa lại): mỗi clip một ý trọn, hiểu được khi xem riêng, số clip và độ dài theo ý. Phụ đề và màn chốt là nguyên văn lời người nói; thẻ tiêu đề và chữ đồ hoạ khác viết gọn, trọn ý, chỉ nói điều người nói đã nói ở đúng đoạn đó; phụ đề cụm 5–8 chữ; cắt cứng giấu điểm nối, rút khoảng lặng; hai tông sôi động / lắng với nhạc từ kho kênh; clip dọc không thanh thời gian, không video nào có thẻ cuối — dẫn về bản đầy đủ ở caption và bình luận ghim. Đoạn nổi bật ra ĐÚNG LOẠI video gốc — nguồn người nói thì dùng khung ghép của edit-video-by-style; nguồn podcast hoặc đồ hoạ thì dựng podcast đồ hoạ cùng khung nguồn (edit-podcast). Kèm lịch đăng, mô tả, bình luận ghim. Dùng khi người dùng nói "cắt highlight", "làm video highlight", "cắt clip ngắn từ video dài", "làm Reels/TikTok/Shorts từ video YouTube/podcast", "cắt đoạn hay", "/cut-highlights", hoặc đưa một video dài (kể cả podcast đã dựng) muốn ra clip ngắn — kể cả khi chỉ gửi file mà không nói rõ.
 ---
 # Cắt đoạn nổi bật cho mọi mục video ngắn
 
@@ -32,7 +32,7 @@ Claude **tự chọn ý, không hỏi David chọn đoạn**. Claude đọc nố
 
 ## Luật riêng của đoạn nổi bật (kiểm lại trước khi giao)
 
-Vị trí và thành phần cố định theo bộ nhận diện chung `../asset-library/shared-identity.md`. Clip nổi bật khung dọc: không có thanh thời gian, không có thẻ cuối, màn chốt trên hình, kết ở chữ cuối để tự lặp (clip khung ngang: mục "Highlight ngang"). Mọi clip: dẫn về bản đầy đủ nằm ở caption và bình luận ghim (khối 15).
+Vị trí và thành phần cố định theo bộ nhận diện chung `../asset-library/shared-identity.md`. Clip nổi bật khung dọc: không có thanh thời gian, màn chốt trên hình, kết ở chữ cuối để tự lặp (clip khung ngang: mục "Highlight ngang"). Không clip nào có thẻ cuối; dẫn về bản đầy đủ nằm ở caption và bình luận ghim (khối 15).
 
 1. **Cùng loại với video gốc**: nguồn người nói ra clip người nói, nguồn đồ hoạ ra clip đồ hoạ; giữ phong cách cùng tên tập, tên người nói của bản gốc (khối 13, bước 0).
    **Khung clip bằng khung video gốc** (`../shared-rules.md` mục 4 "Hình"): gốc ngang thì làm theo mục "Highlight ngang" dưới bước 7A; chỉ đổi khung khi David yêu cầu rõ. Khi David yêu cầu đổi sang dọc: không cắt thẳng hình đồ hoạ ngang vào khung dọc mà phải dựng lại.
@@ -52,7 +52,7 @@ Vị trí và thành phần cố định theo bộ nhận diện chung `../asset
    | Hình | dồn khung | màu dịu |
    Nhạc lấy từ **kho nhạc kênh** (`$SKILL/assets/music/`), Claude tự chọn theo tuyến nội dung (khối 09). Mức nhạc theo chuẩn âm lượng chung (thấp hơn giọng khoảng 23 dB). Không có nhãn kỹ thuật, không có thẻ "TẬP NÀY CÓ GÌ?" hay tên vòng.
 10. **Chừa cho bản đầy đủ đúng chỗ**: chừa một chuyện khác hoặc ý mở rộng; ý trong clip phải đi đến hết. Câu mở đầu ưu tiên điều bất ngờ, kết quả lớn hoặc điều được mất hơn lời than chung chung.
-11. **Không thẻ cuối; clip dọc không thanh thời gian, clip ngang có thanh thời gian** (video dọc ngắn: `shared-identity.md` mục 1 "Thành phần cố định"). `apply-highlights.py` ghi thẻ cuối từ `"end_card"` trong options.json (tên tập gốc, người nói) nhưng khuôn tự bỏ ở video ngắn; ghi đủ để dùng khi David cần bản dài.
+11. **Không thẻ cuối; clip dọc không thanh thời gian, clip ngang có thanh thời gian** (video dọc ngắn: `shared-identity.md` mục 1 "Thành phần cố định"). Không video nào có thẻ cuối (không thẻ nhận diện chủ đề kèm DAVID, không thẻ dẫn bản đầy đủ): video kết ở màn chốt nguyên văn; lời dẫn về bản đầy đủ chỉ nằm ở mô tả và bình luận ghim (David xác nhận hai lần 01/12/2026: "bỏ hết nhé. các loại video bây giờ đều chung 1 quy trình rồi mà").
     Không có tên tập gốc thì tra sổ danh mục nội dung; vẫn không có thì ghi chỗ trống trong báo cáo (`../brand-identity.md`).
 12. **Tự chọn, không hỏi** (`working-standards.md` mục 2 "Có quy trình thì tự động hoàn toàn, chưa có thì duyệt bốn phần"): nhận yêu cầu cắt là Claude tự chọn ý, tiêu đề, câu màn chốt rồi dựng trọn một mạch. Chỉ dừng lại hỏi khi không ý nào đạt 4 câu hoặc câu chủ chốt xung đột với lằn ranh. Luôn ghi rõ đã chọn gì trong báo cáo để David sửa ở bản cuối.
 13. **Học từ 20 đoạn nổi bật Việt** (`references/learn-from-20-vietnamese-highlights.md`):
@@ -108,11 +108,10 @@ python3 -I $BASE/scripts/captions.py "$E"                         # rồi sửa 
 PY=$(zsh $POD/scripts/install-python.sh); $PY $POD/scripts/split-speaker-turns.py "$E"; $PY $POD/scripts/audio-envelope.py "$E"
 ```
 - `create-podcast.sh … trim-excess` còn 0,4 s lặng cuối thì đệm thêm cho đủ 1 s lặng, cập nhật `project.duration`, chạy lại `audio-envelope.py`.
-- **Tông, nhạc, thẻ cuối**: chạy `python3 -I $SKILL/scripts/apply-highlights.py "$P" <id> "$E"` để ghi `motion/src/highlights.js` (cắt cứng: `bar: false`, không có chip tua; tự trừ phần cắt đầu ghi trong `checks/source-trim.txt`).
+- **Tông, nhạc**: chạy `python3 -I $SKILL/scripts/apply-highlights.py "$P" <id> "$E"` để ghi `motion/src/highlights.js` (cắt cứng: `bar: false`, không có chip tua; tự trừ phần cắt đầu ghi trong `checks/source-trim.txt`).
 - Số người nói (1|2) và `STAGE` lấy từ `scenes-source.js`: `title` là tên tập gốc, `speakers` là tên người nói gốc, `show` giữ như gốc.
   `theme.js`/`fonts.js` khác mặc định thì chép sang. Biểu tượng vẽ thêm trong dự án gốc thì chép `icons.jsx` nếu cảnh cần.
 - **Không bìa** (`COVER = null`) trừ khi David muốn — video ngắn vào thẳng câu hook (câu chạm).
-- `"end_card": {}` trong options.json là đủ (để trống thì lấy `STAGE.title` và người nói của `STAGE`); mẫu tự bỏ thẻ cuối ở video dọc ngắn.
 - `TOPICS` 2–3 mục cho cả clip (mốc là lúc bắt đầu ý), chữ trích lời, không lặp chữ của cảnh đang hiện.
 - **Tông và nhạc**: ghi `tone` cho từng câu như 7A; `apply-highlights.py` chép vào `highlights.js` (`music`), rồi `export-final.py` trộn nhạc kho kênh dưới tiếng nói (khoá `main_speaker_music` trong `brand-profiles/highlights.json`), không có tiếng ký hiệu đầu clip; chuyển cảnh `calm` không có tiếng vút.
 - `stills-podcast.sh` chụp thử (mỗi cảnh lúc đầy nhất và vài mốc `background@`), rồi `node render-layers.mjs`, rồi `podcast-background.py`, rồi `export-final.py`, rồi `check-frames.sh` như bước 7–9 của `$POD/SKILL.md`.

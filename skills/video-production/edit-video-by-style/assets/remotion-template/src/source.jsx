@@ -69,9 +69,9 @@ export const Root = () => (
       <Composition id="cover" component={WithFonts} fps={FPS} width={project.width} height={project.height}
         durationInFrames={secondsToFrames(1.0)} defaultProps={{type: 'cover', start: 0}} />
     )}
-    {END_CARD_ON && (   // thẻ cuối (ghép SAU video bởi export-final.py): highlight podcast → dẫn về bản đầy đủ; còn lại → thẻ nhận diện
+    {END_CARD_ON && (   // màn kết YouTube (ghép SAU video bởi export-final.py); không còn thẻ cuối (David xác nhận hai lần 01/12/2026)
       <Composition id="end-card" component={WithFonts} fps={FPS} width={project.width} height={project.height}
-        durationInFrames={secondsToFrames((HIGHLIGHTS && HIGHLIGHTS.endCard && HIGHLIGHTS.endCard.duration) || (!HIGHLIGHTS && project.youtubeEndSeconds > 5 ? BRAND.endCardDuration + project.youtubeEndSeconds : BRAND.endCardDuration))} defaultProps={{type: 'endCard', start: 0}} />
+        durationInFrames={secondsToFrames(project.youtubeEndSeconds)} defaultProps={{type: 'endCard', start: 0}} />
     )}
     {project.podcast && (   // podcast: sân khấu nền luôn vẽ theo khung dọc thiết kế (khung ngang thì ghép kiểu pillar như video dọc)
       <Composition id="background" component={WithFonts} fps={FPS} width={project.width} height={project.height}

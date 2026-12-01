@@ -114,7 +114,7 @@ Bạn đang vướng ở vai trò nào? Bình luận **Vấn đề** để mình
 Vừa làm xong là mình thu âm ngay, dù có lủng củng. Những câu chuyện được phép chia sẻ thật sự là không nhiều.
 
 ### Clip 1 (thứ 6 13/11) — Reels, TikTok
-Thẻ tiêu đề: CHÍNH CÁI NGƯỜI THÂN NÀY / LẠI ĐI CỬA SAU · Thẻ cuối: Bản đầy đủ trên kênh Trainer David Trần
+Thẻ tiêu đề: CHÍNH CÁI NGƯỜI THÂN NÀY / LẠI ĐI CỬA SAU
 
 Làm việc với một người rất là thân quen.
 Nhưng cuối cùng, chính cái người thân này lại đi cửa sau.
@@ -128,7 +128,7 @@ Bạn từng gặp chuyện này chưa? Bình luận **Vấn đề** nhé.
 **Bình luận ghim:** Bạn từng gặp chuyện này chưa? Bình luận "Vấn đề" và kể mình nghe vì sao chưa gỡ được. Bản đầy đủ: [link YouTube]
 
 ### Clip 2 (thứ 3 17/11) — Reels, TikTok
-Thẻ tiêu đề: KHÔNG PHẢI LÀ ANH ẤY SAI / MÀ LÀ CHƯA PHÙ HỢP · Thẻ cuối: Bản đầy đủ trên kênh Trainer David Trần
+Thẻ tiêu đề: KHÔNG PHẢI LÀ ANH ẤY SAI / MÀ LÀ CHƯA PHÙ HỢP
 
 Mỗi người trong chúng ta sẽ là một cái mảnh ghép.
 Không có mảnh ghép nào nó giống mảnh ghép nào cả.
@@ -142,7 +142,7 @@ Bạn có đang tự trách mình không? Bình luận **Vấn đề** nhé.
 **Bình luận ghim:** Bạn có đang tự trách mình không? Bình luận "Vấn đề" và kể mình nghe vì sao chưa gỡ được. Bản đầy đủ: [link YouTube]
 
 ### Clip 3 (thứ 6 20/11) — Reels, TikTok
-Thẻ tiêu đề: NHẬN ĐỊNH ĐƯỢC / CÁI VAI TRÒ CỦA MÌNH · Thẻ cuối: Bản đầy đủ trên kênh Trainer David Trần
+Thẻ tiêu đề: NHẬN ĐỊNH ĐƯỢC / CÁI VAI TRÒ CỦA MÌNH
 
 Nếu như anh có thể nhận định được cái vai trò của mình trong công ty, thì anh sẽ không bị lấn sân sang cái phần khác.
 Cái phần đấy nó có chưa được, thì nó đâu phải là cái kỹ năng, nó đâu phải là cái năng lực của anh.

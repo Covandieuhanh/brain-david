@@ -27,7 +27,7 @@ Luật chung về video ở `../shared-rules.md` (chữ đúng lời David, khô
 - **Kích thước vừa phải** (không phóng to lại): lớp phủ 1,08× (ngang) / 0,88× (dọc), cảnh toàn màn hình 0,88×, chữ lớn tối đa 120 px, ý đang bàn tối đa 118 (ngang) / 104 (dọc). **Phụ đề:** ngang 36 px; dọc cụm 5–8 chữ cỡ 58 (shared-rules mục 3 "Phụ đề"). Chữ lớn dùng `VIETNAMESE_LINE_METRICS` (podcast-frame.js), không dùng `lineHeight: 1`.
 - **Khung ba đoạn** (khối 06): mở đầu đại diện là teaser nguyên văn (`teaser.py`, một ý trọn nguyên văn, tối đa khoảng 30 giây với tập trên 3 phút, chiếu lặp, tập vẫn giữ trọn), rồi intro riêng 3–6 giây (`IntroTitle` chỉ có chữ "TRAINER DAVID CƯỜNG" trên cảnh minh hoạ đẹp nhất của tập), rồi nội dung. Không bìa ghép trước video. Ảnh bìa là **thumbnail** ở bước phát hành, chỉ khi xuất ngang VÀ đăng YouTube; video dọc chọn khung bìa khi đăng. `COVER` chỉ bật khi David yêu cầu.
 - **Không ghi số tập, ngày ghi âm hay bất kỳ thông tin phát hành nào lên video** — Claude không đặt `STAGE.episode`, không hỏi; dải đáy chỉ có thanh thời gian.
-- **Thanh thời gian** nằm ở đáy vùng an toàn (thời gian đã chạy · "còn m:ss") suốt video, trên mọi cảnh — trừ podcast dọc trích ngắn: không có thanh thời gian, không có thẻ cuối (`asset-library/shared-identity.md` mục 1 "Thành phần cố định").
+- **Thanh thời gian** nằm ở đáy vùng an toàn (thời gian đã chạy · "còn m:ss") suốt video, trên mọi cảnh — trừ podcast dọc trích ngắn: không có thanh thời gian (không video nào có thẻ cuối; `asset-library/shared-identity.md` mục 1 "Thành phần cố định").
 - **Màn chốt** `callToAction` cuối video: ô câu chốt giữa sân khấu là **nguyên văn câu David nói cuối tập** (shared-rules 1). "Vấn đề / Kết quả" chỉ dùng ở bài đăng; "gỡ" chỉ đưa lên video khi David nói trong tập.
 - Claude không làm bản cho app chỉnh sửa (CapCut/DaVinci); sau khi David chốt: bản cuối vào `<tập>/ready-to-post/` + `ready-to-post.sh send <tên tập>`, dọn file tạm rồi đưa dự án lên Drive (`clean-episode.py` rồi `save-to-drive.sh`, khối 17).
 - **Học nhịp từ 50 video Hieu Nguyen** (`references/learn-from-hieu-nguyen-50.md` — học nhịp và cách trình bày; lời là của David, không thêm lời, không dùng lời mẫu):
@@ -97,7 +97,7 @@ Podcast 15 phút: sân khấu mất khoảng 25 phút, phụ đề khoảng 10 p
 
 ### 9. Kiểm tra bản cuối
 `zsh $BASE/scripts/check-frames.sh "$P" "$P/final-video.mp4" <mốc giữa & cuối mỗi cảnh, vài mốc chỉ sân khấu>` rồi xem `checks/contact-sheet.jpg`.
-Âm thanh được kiểm như khối 17 (chuẩn khối âm thanh (khối 09); nguồn để so sánh tiếng rè là `audio.wav`), thời lượng bằng `audio.wav` (+ thẻ cuối nếu có).
+Âm thanh được kiểm như khối 17 (chuẩn khối âm thanh (khối 09); nguồn để so sánh tiếng rè là `audio.wav`), thời lượng bằng `audio.wav` (+ màn kết YouTube nếu có).
 
 ### 10. Phát hành + bàn giao
 Phát hành theo `../shared-rules.md` mục 7. Thumbnail podcast (khi có):

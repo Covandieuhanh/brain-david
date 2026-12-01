@@ -34,7 +34,7 @@ màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ
 
 Cách áp dụng:
 1. Mỗi loại cảnh có một biến thể cố định (bảng `THEME_OF` trong `design-tokens.js`; loại không có trong bảng dùng `channel`). `props.theme` chỉ nhận ba tên `channel`, `sang-huynh-light`, `sang-huynh-card`; công cụ `check-effects-have-models.py` chặn tên khác.
-2. Thành phần cố định ở mục 1 (dấu góc, phụ đề, thanh thời gian, màn chốt, thẻ cuối) cũng vẽ theo bộ tối `channel` qua token. Intro và thumbnail có quy trình riêng nên giữ thiết kế đã được David duyệt.
+2. Thành phần cố định ở mục 1 (dấu góc, phụ đề, thanh thời gian, màn chốt) cũng vẽ theo bộ tối `channel` qua token. Intro và thumbnail có quy trình riêng nên giữ thiết kế đã được David duyệt.
 3. **Học từ hình mẫu khác:** lấy bố cục, vị trí so với người, thứ tự hiện, chuyển động, nhịp; số đo màu và font của mẫu đó chỉ là tư liệu.
    Viết lại một lần trong kho theo bộ nhận diện này, chụp ảnh thử khung dọc và khung ngang, David duyệt rồi mới đưa vào danh mục dùng được.
 4. **Giá trị của AI khi dựng là phân tích và chọn:** đọc nội dung đang nói, chọn hiệu ứng đã duyệt hợp với nội dung đó, đặt đúng lúc, đúng chỗ trống. Không đổi màu, font, nền của từng cảnh. Nội dung không có hiệu ứng đã duyệt nào hợp thì giữ người và phụ đề, không tự chế hiệu ứng mới.
@@ -54,17 +54,17 @@ Sửa bộ nhận diện (màu, font) là sửa màu chủ đạo và chữ ký 
 | Thanh thời gian (đã chạy · thanh · còn m:ss) | y 1386, cao 30 — chỉ video dọc dài | y 996, cao 30 (sát đáy, 92–95 % chiều cao) | `timeline-bar.jsx`, `frame().tl` |
 | Phụ đề | luôn chạy, đáy ngay trên thanh thời gian (y 1374) | như dọc (y 982) | `caption-styles.js`, `frame().captionBottom` |
 | Màn chốt (`callToAction`) | câu nguyên văn tối đa 55 ký tự, tick + "ting" | như dọc, ô video 50 % bề ngang, ẩn dấu góc | `call-to-action.js`, `action.jsx` / `show.jsx` |
-| Thẻ cuối | chỉ video dọc dài: nhận diện / dẫn về bản đầy đủ | nhận diện (chủ đề + DAVID) | `end-screen-body.jsx` |
+| Thẻ cuối | không dùng ở video nào (David xác nhận hai lần 01/12/2026) | — | — |
 | Màn kết YouTube (video dài) | — | 15–20 s, khung chừa 2 video + nút đăng ký | `youtube-end-screen.jsx` |
 
 Chủ đề ở dấu góc: `project.topic` (1 video), `show.name` (vlog), tên chương trình (podcast), tên tập gốc (highlight).
 Mẫu tiêu đề theo bộ nhận diện: nhãn nhỏ in hoa màu nhấn → chữ hẹp đậm in hoa màu chữ chính → dòng nhấn màu nhấn.
 
 Luật kèm theo:
-- **Không dùng logo nền tảng, không dùng nút phát đỏ** ở thẻ cuối, dấu góc và lời kêu gọi; logo chỉ xuất hiện theo luật logo khi nhắc tên (`shared-rules.md` mục 4 "Hình").
+- **Không dùng logo nền tảng, không dùng nút phát đỏ** ở dấu góc, màn kết YouTube và lời kêu gọi; logo chỉ xuất hiện theo luật logo khi nhắc tên (`shared-rules.md` mục 4 "Hình").
 - Mọi lớp phủ góc trên nằm **dưới** `brand.bottom` (`BRAND_BOT`); mọi lớp phủ đáy nằm **trên** phụ đề và thanh thời gian. Không dùng số vị trí của khung dọc cho khung ngang.
-- **Video dọc ngắn** (Reels/TikTok/Shorts — dọc tối đa 90 s, mọi highlight khung dọc, podcast dọc trích ngắn): **không có thanh thời gian, không có thẻ cuối**; màn chốt hiện câu nguyên văn ngay trên khung hình (không thu nhỏ video), video kết thúc ở chữ cuối để tự lặp lại. Lý do: nền tảng đã có thanh riêng, "còn 0:20" và màn "hết rồi" khiến người xem lướt đi, thẻ cuối làm ngắt vòng lặp. Phần dẫn về bản đầy đủ / mời bình luận đặt ở caption và bình luận ghim. Công cụ tự nhận biết (`isShortVertical()` trong `brand-identity.js`, `SHORT_VERTICAL` trong `progress-bar.js`).
-- Chỉ định thủ công: thanh thời gian `project.timelineBar` / thẻ cuối `project.endCard` (mẫu 1 video, podcast) · `export const TIMELINE_BAR` / `END_CARD` (cut-list.js mẫu ghép).
+- **Video dọc ngắn** (Reels/TikTok/Shorts — dọc tối đa 90 s, mọi highlight khung dọc, podcast dọc trích ngắn): **không có thanh thời gian**; màn chốt hiện câu nguyên văn ngay trên khung hình (không thu nhỏ video), video kết thúc ở chữ cuối để tự lặp lại. Lý do: nền tảng đã có thanh riêng, "còn 0:20" và màn "hết rồi" khiến người xem lướt đi. Phần dẫn về bản đầy đủ / mời bình luận đặt ở caption và bình luận ghim. Công cụ tự nhận biết (`isShortVertical()` trong `brand-identity.js`, `SHORT_VERTICAL` trong `progress-bar.js`).
+- Chỉ định thủ công: thanh thời gian `project.timelineBar` (mẫu 1 video, podcast). Không video nào có thẻ cuối (không thẻ nhận diện chủ đề kèm DAVID, không thẻ dẫn bản đầy đủ): video kết ở màn chốt nguyên văn; lời dẫn về bản đầy đủ chỉ nằm ở mô tả và bình luận ghim (David xác nhận hai lần 01/12/2026: "bỏ hết nhé. các loại video bây giờ đều chung 1 quy trình rồi mà").
 - Highlight có thanh của cả tập gốc (`HIGHLIGHTS.bar`) thì thanh đó thay thế thanh thường, cùng vị trí.
 
 ## 2. Phần tự do (motion graphics)
@@ -81,5 +81,5 @@ Bố cục và hiệu ứng bên trong video (thẻ, chữ to, minh hoạ, sơ �
 
 ## 4. Còn thiếu (ghi lại để không quên)
 
-- **Mẫu ghép khung ngang:** vùng an toàn, dấu góc, thanh thời gian, phụ đề, màn chốt (ô video 50 % bề ngang), `pow` (`x`) và thẻ `title` `over` đã kiểm ở highlight ngang `episode-marketing-pain-points-and-needs`. Thẻ địa điểm, thẻ tên, thẻ cuối vẫn đặt số theo khung dọc, chưa kiểm;
+- **Mẫu ghép khung ngang:** vùng an toàn, dấu góc, thanh thời gian, phụ đề, màn chốt (ô video 50 % bề ngang), `pow` (`x`) và thẻ `title` `over` đã kiểm ở highlight ngang `episode-marketing-pain-points-and-needs`. Thẻ địa điểm, thẻ tên vẫn đặt số theo khung dọc, chưa kiểm;
   khi làm vlog ngang đầu tiên thì chụp kiểm kỹ và sửa các thành phần đó theo `frame()`.

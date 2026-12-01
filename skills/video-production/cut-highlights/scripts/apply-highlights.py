@@ -7,7 +7,7 @@
 # Chạy lại mỗi khi làm sạch lại. In bảng mốc nhảy để đặt cảnh không đè khoảng chuyển.
 # highlights.js (khuôn dựng đọc): {sourceDuration, segments: [{clipStart, clipEnd, sourceStart, sourceEnd, pad, tone}],
 #   jumps: [{at, duration, sourceFrom, sourceTo, tone}], bar, speechAsGraphic, musicSettings, music: [{file, start, end, gain}],
-#   endCard?: {title?, speaker?, schedule?, duration, channel}}; tone = "lively" | "calm".
+#   }; tone = "lively" | "calm".
 import json, os, re, sys
 
 project_dir, option_id, edit_dir = (os.path.expanduser(argument) for argument in sys.argv[1:4])
@@ -49,11 +49,7 @@ for segment in highlights["segments"]:
 GAIN = json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../brand-profiles/shared.json'), encoding='utf-8'))['music']['level']   # mức cân từng bài: MỘT nguồn ở hồ sơ chung
 highlights["music"] = [dict(file=MUSIC_BY_TONE[music_range["tone"]], start=music_range["start"], end=music_range["end"], gain=GAIN[MUSIC_BY_TONE[music_range["tone"]]])
                        for music_range in music_ranges]
-# Thẻ cuối dẫn về bản đầy đủ (luật 13): options.json "end_card": {"title"?, "speaker"?} — trống thì end-screen.jsx lấy STAGE
-# (tên tập + người nói gốc). Không có khoá "end_card" (ví dụ kiểu vòng lặp) → không thẻ cuối.
-if isinstance(plan.get("end_card"), dict):
-    highlights["endCard"] = dict({key: value for key, value in plan["end_card"].items() if key in ("title", "speaker", "schedule") and value}, duration=1.8)
-    highlights["endCard"]["channel"] = highlight_profile.get("channel_end_screen", "")   # "Bản đầy đủ trên kênh …" (luật 11, 08/11) — đã bỏ câu gợi tò mò `tease`
+# Không clip nào có thẻ cuối: lời dẫn về bản đầy đủ chỉ nằm ở mô tả và bình luận ghim (David xác nhận hai lần 01/12/2026: "bỏ hết nhé").
 output_path = os.path.join(edit_dir, "motion/src/highlights.js")
 head = open(output_path, encoding="utf-8").read().split("export default", 1)[0] if os.path.exists(output_path) else ""
 open(output_path, "w", encoding="utf-8").write(head + "export default " + json.dumps(highlights, ensure_ascii=False) + ";\n")

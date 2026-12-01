@@ -45,7 +45,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 
 - [Bỏ app dựng video](video-app-kit.md) — công cụ dựng: dựng thẳng trong phiên Claude bằng Remotion theo skill; bỏ app localhost:8765 (tốn token), không cài HyperFrames / Motion Studio, chỉ học ý (06/11, 10/11; gộp 15/11)
 - [Bố cục tự cân bằng](video-self-balancing-layout.md) — bỏ con số cố định; đồ hoạ tránh mọi người, bám người đang nói; khung gốc `layout-design/` (07/11, 08/11)
-- [Bộ nhận diện chung](video-shared-identity.md) — mọi loại video cùng một bộ nhận diện; video dọc ngắn bỏ thanh thời gian và thẻ cuối; chữ nhấn kiểu nhãn dán đặc màu ở ngực, không chạm mặt, không nền đen mờ (08/11, 10/11, 13/11; gộp 15/11)
+- [Bộ nhận diện chung](video-shared-identity.md) — mọi loại video cùng một bộ nhận diện; video dọc ngắn bỏ thanh thời gian; không video nào có thẻ cuối (01/12); chữ nhấn kiểu nhãn dán đặc màu ở ngực, không chạm mặt, không nền đen mờ (08/11, 10/11, 13/11; gộp 15/11)
 - [Chỉ hình của chính video](video-only-own-footage.md) — ảnh bìa, thumbnail chỉ lấy từ chính video đó; bìa podcast chỉ có tiếng thì không có mặt người, khớp nội dung (05/11, 06/11; gộp 15/11)
 - [Ảnh minh hoạ chỉ Việt Nam](video-vietnam-images.md) — nhiều ảnh thật hơn, chỉ ảnh chụp tại Việt Nam, về người Việt; không có thì dùng biểu tượng vẽ (13/11)
 - [Chữ trên màn hình đúng lời David](video-verbatim-text.md) — phụ đề và màn chốt nguyên văn; thẻ chữ, điểm nhấn, chữ trong hình động viết gọn, trọn ý, chỉ nói điều David đã nói ở đúng đoạn đó; không ghép chữ rời rạc, không số chạy, không nhãn kỹ thuật ×1,6 / slow-mo (07/11; gộp 15/11)

@@ -4,6 +4,11 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 01/12/2026 — Bỏ mọi thẻ cuối
+- David: "bỏ cái màn hình cuối cùng đi nhé, ghi "bóc tách vấn đề" ý"; xác nhận lần hai: "bỏ hết nhé. các loại video bây giờ đều chung 1 quy trình rồi mà".
+- Quyết định: không video nào có thẻ cuối, gồm thẻ nhận diện (chủ đề kèm DAVID) và thẻ dẫn bản đầy đủ của highlight; video kết ở màn chốt nguyên văn; lời dẫn về bản đầy đủ chỉ ở mô tả và bình luận ghim. Màn kết YouTube 15–20 giây vẫn giữ vì David chưa yêu cầu bỏ.
+- Sửa: `end-screen.js` chỉ bật lớp kết khi có màn kết YouTube; `end-screen.jsx` chỉ còn màn kết YouTube; `apply-highlights.py` thôi ghi thẻ cuối; luật ở khối kết (khối 08), bộ nhận diện chung, `shared-rules.md`, `cut-highlights`, `edit-podcast`, ghi nhớ bộ nhận diện chung.
+
 ## 01/12/2026 — Chữ nằm giữa ô chứa nó
 - David: "cái trong cái ô motion đó, chữ tài chính chưa căn giữa ô đó, chứ không phải căn giữa màn hình".
 - Lý do: hàng thẻ tối (bản vẽ CardRow) đặt chữ sát đáy ô để nhường chỗ cho ảnh; thẻ không có ảnh thì phần trên trống, chữ trông lệch.

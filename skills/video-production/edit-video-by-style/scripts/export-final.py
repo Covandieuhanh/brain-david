@@ -198,7 +198,7 @@ if os.path.exists(credits_path):
     filters.append(f"{audio_chain},aresample=48000,{AUDIO_FORMAT}[main_audio];[{credits_index + 1}:a]{AUDIO_FORMAT}[credits_audio];[main_video][main_audio][credits_video][credits_audio]concat=n=2:v=1:a=1[video][audio]")
 else:
     filters.append(f"[{previous_label}]format=yuv420p,setsar=1[video];{audio_chain}[audio]")
-# Thẻ cuối highlight podcast (end-card.mp4, khoảng 1,8 s — cut-highlights luật 13) ghép SAU video, tiếng câm float 48 kHz.
+# Màn kết YouTube (end-card.mp4, khoảng 15–20 giây, chỉ video dài đăng YouTube) ghép SAU video; không còn thẻ cuối (David xác nhận hai lần 01/12/2026).
 end_card_path = os.path.join(media_dir, "end-card.mp4")
 if os.path.exists(end_card_path):
     input_index = input_count()

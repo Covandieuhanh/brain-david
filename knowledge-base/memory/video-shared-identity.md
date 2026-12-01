@@ -1,15 +1,15 @@
 ---
 name: video-shared-identity
-description: "Mọi loại video dùng chung một bộ nhận diện; video dọc ngắn bỏ thanh thời gian và thẻ cuối; chữ nhấn theo kiểu nhãn dán đặc màu ở vùng ngực, không chạm mặt, không có nền đen mờ (08/11, 10/11, 13/11; gộp 15/11)"
+description: "Mọi loại video dùng chung một bộ nhận diện; video dọc ngắn bỏ thanh thời gian; không video nào có thẻ cuối (01/12/2026); chữ nhấn theo kiểu nhãn dán đặc màu ở vùng ngực, không chạm mặt, không có nền đen mờ (08/11, 10/11, 13/11; gộp 15/11)"
 metadata:
   type: feedback
 ---
 
 Mọi loại video (1 video người nói, podcast, ghép vlog, highlight; ngang hay dọc) dùng chung một bộ nhận diện: vùng an toàn, dấu góc
-● DAVID ở góc trên bên trái, thanh thời gian ở đáy, phụ đề nằm trên thanh, màn chốt, thẻ cuối không có nút phát, không có logo nền tảng. Chỉ motion
+● DAVID ở góc trên bên trái, thanh thời gian ở đáy, phụ đề nằm trên thanh, màn chốt không có nút phát, không có logo nền tảng. Chỉ motion
 graphics được tự do chọn theo loại video và theo từng cảnh.
 
-**Video dọc ngắn** (video dọc tối đa 90 s, mọi highlight, podcast dọc trích ngắn — 10/11/2026): **không thanh thời gian, không thẻ cuối**; màn chốt là ô chứa câu nguyên văn nằm trên khung hình (không thu nhỏ video), kết thúc ở chữ cuối để video tự phát lặp lại. Lời dẫn về bản đầy đủ và lời mời bình luận được đặt ở caption và bình luận ghim. Video ngang và video dọc dài giữ thanh thời gian, thẻ cuối và màn kết YouTube.
+**Video dọc ngắn** (video dọc tối đa 90 s, mọi highlight, podcast dọc trích ngắn — 10/11/2026): **không thanh thời gian**; màn chốt là ô chứa câu nguyên văn nằm trên khung hình (không thu nhỏ video), kết thúc ở chữ cuối để video tự phát lặp lại. Lời dẫn về bản đầy đủ và lời mời bình luận được đặt ở caption và bình luận ghim. Video ngang và video dọc dài giữ thanh thời gian và màn kết YouTube. Không video nào có thẻ cuối (không thẻ nhận diện chủ đề kèm DAVID, không thẻ dẫn bản đầy đủ): video kết ở màn chốt nguyên văn; lời dẫn về bản đầy đủ chỉ nằm ở mô tả và bình luận ghim (David xác nhận hai lần 01/12/2026: "bỏ hết nhé. các loại video bây giờ đều chung 1 quy trình rồi mà").
 
 **Why:**
 - Ngày 08/11/2026 David thấy video dài thiếu thanh thời gian, dấu góc bị lệch; khi rà soát, Claude thấy mỗi mẫu dựng tự viết nhận diện riêng nên sửa một chỗ thì chỗ khác không đổi theo. David chọn gom về một nguồn duy nhất: "đã nói là cho các loại có những tiêu chuẩn giống nhau mà".
