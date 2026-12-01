@@ -4,6 +4,11 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 01/12/2026 — Nhịp hiện chữ và hình theo lời (mọi video)
+- David: "nói một lúc rồi thì motion mới xuất hiện. về logic thì motion phải xuất hiện ngay hoặc thậm chí trước khi nói 1 giây để người xem dễ hiểu, còn sau khi nói xong rồi thì vẫn có thể để lại 1-2 giây … luôn quan trọng nhất mục tiêu là người xem dễ hiểu". Xác nhận hai lần: đổi cho mọi video, và đồng ý câu quy trình.
+- Quyết định: chữ và hình hiện ngay khi người nói bắt đầu câu chứa ý đó, được sớm hơn lời tới 1 giây (mặc định 0,4 giây), không hiện sau khi đã nói được một lúc; nói xong, chữ và hình ở lại thêm 1–2 giây (mặc định 1,5 giây) nếu không đè lên nội dung khác hoặc cảnh kế tiếp.
+- Sửa: `scripts/match-text-to-speech.py` (chặn chữ trễ hơn lời quá 0,2 giây hoặc sớm hơn lời quá 1 giây, `--fix` dời về trước lời 0,4 giây, chữ phụ có câu nguồn riêng `subtextSourceSpeech`); `scripts/review-scenes.mjs` (mốc `speechMarks` nhận khoảng sớm 1 giây, trễ 0,2 giây); `brand-profiles/shared.json` (`hold_after_seconds` 1,5); `custom/sang-huynh-sample.jsx` (PersonCards có mốc riêng `subtextAt` cho dòng phụ); thêm `scripts/captions-to-word-timestamps.py` vì mốc chữ của bản chép lời gốc lệch khoảng 5 giây so với tiếng trong video này, phụ đề đã khớp tiếng mới là nguồn mốc đúng.
+
 ## 01/12/2026 — Góp ý video "Bóc tách vấn đề kinh doanh theo ba phần": mở đầu, intro, thẻ hiện đúng lúc, đa dạng kiểu
 - David: "bạn lấy luôn phần bắt đầu video của tôi chứ không phải là ý đắt giá nhất"; "phần intro cần cho toàn bộ chữ nhỏ lại và 1 dòng thôi … cần thêm các hiệu ứng đặc sắc"; "nếu chưa cần đến thì đừng hiển thị trước … khung nền hiển thị trước bị thừa"; "phần motion bằng sơ đồ tôi thấy cũng chưa hợp lý"; "trong kho thẩm mỹ còn rất nhiều kiểu mà sao toàn bộ video tôi thấy chỉ sử dụng 1-2 kiểu thôi". Về vị trí chữ intro: "hiển thị chữ ở chỗ nào cũng được nhưng phải phù hợp để không bị che mặt"; xác nhận hai lần câu quy trình intro.
 - Quyết định:
