@@ -126,3 +126,15 @@ Bản theo hướng: bản ngang chung khoảng 1 phút 45 giây · Trạng thá
 |---|---|---|---|---|---|
 | Tập đoàn lớn coi AI là trụ cột khiến lợi nhuận đi lên | "AI và công nghệ đối với họ cũng là một trong những trụ cột rất là lớn" | 62.3–72.8 | nghĩ AI là xu hướng nhất thời | giải pháp may đo | bằng chứng xã hội |
 | Tập đoàn dồn sức vào AI thì cá nhân càng phải tập trung | "không có lý gì những cá nhân như mình vừa đam mê mà lại vừa đang làm nữa" | 90.0–103.9 | sợ tụt lại | đào tạo kèm giải pháp | câu chốt, câu mở video |
+
+## 01/12/2026 · dji-0058-0112/2026-12-01-business-three-categories · David nói một mình trước camera ở văn phòng Hà Nội
+Bản theo hướng: bản trọn video ngang, 3 phút 58 giây, kèm clip ngắn · Trạng thái: đang dựng
+| Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
+|---|---|---|---|---|---|
+| Người kinh doanh loay hoay chưa tìm được vấn đề của mình | "loay hoay mãi chưa tìm được cái vấn đề của mình ở đâu" | 0.0–4.5 | không gọi tên được vấn đề | buổi bóc tách vấn đề | câu mở video |
+| Không phải ai cũng học quản trị kinh doanh nên mỗi ngành nói một kiểu, dễ rối | "không phải ai người ta cũng học được cái chuyên ngành quản trị kinh doanh" | 23.9–29.2 | thiếu khung tư duy kinh doanh | đào tạo kèm giải pháp | bối cảnh tư vấn |
+| Không biết dùng AI thì AI cổ vũ cho điều mình nghĩ, đang rối thì rối hơn | "AI nó sẽ làm mình rối hơn" | 60.0–74.4 | dựa vào AI mà không có khung | đào tạo dùng AI | ý cho bài viết |
+| Khách chỉ nói "kinh doanh chưa thuận lợi", hỏi vấn đề là gì thì không gọi tên được | "Thì cũng không gọi tên được" | 88.7–110.0 | không gọi tên được vấn đề | buổi bóc tách vấn đề | câu hỏi tư vấn |
+| Chia kinh doanh thành ba phần: tài chính, thị trường, con người | "Một là tài chính, hai là thị trường và ba là con người" | 120.0–129.4 | không biết bắt đầu từ đâu | khung bóc tách | ý then chốt, clip ngắn |
+| Ví dụ của David: tiền muốn kiếm, sản phẩm là giải pháp công nghệ và AI, con người là trainer | "bản thân mình là một trainer trong lĩnh vực công nghệ và AI" | 129.9–204.6 | cần ví dụ thật | giải pháp công nghệ và AI may đo | nhân hiệu |
+| Bóc tách trước để khi nói chuyện với David hay ai cũng chia sẻ được vấn đề | "Tôi có thể bóc tách vấn đề của tôi" | 214.1–226.7 | buổi tư vấn không hiệu quả | buổi bóc tách vấn đề | lời mời nhắn "gỡ" |
