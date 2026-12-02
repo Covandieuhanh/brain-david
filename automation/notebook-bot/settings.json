@@ -18,7 +18,8 @@
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/measure-bot.py)",
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/weekly-work-report.py)",
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/weekly-work-report.py:*)",
-      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/reply.py:*)"
+      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/reply.py:*)",
+      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/find-large-file.py:*)"
     ],
     "deny": [
       "WebFetch",

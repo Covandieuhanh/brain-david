@@ -149,7 +149,13 @@ def receive(update):
             text = f"[video {download(video['file_id'], 'video.mp4')}]" + (f" {text}" if text else "")
     except Exception as error:
         log(f"tải tệp lỗi {error}")
-        text = text or "[tệp đính kèm chưa tải được]"
+        attachment = message.get("document") or message.get("audio") or message.get("video") or {}
+        if "too big" in str(error).lower() or attachment.get("file_size", 0) > 20 * 1024 * 1024:
+            # Telegram không cho bot tải tệp trên 20 MB: tìm chính tệp đó trên Mac (find-large-file.py).
+            result = run(["python3", "-I", os.path.join(SCRIPT_DIRECTORY, "find-large-file.py"), attachment.get("file_name", "")], 120)
+            text = f"[tệp trên 20 MB: {result}]" + (f" {text}" if text else "")
+        else:
+            text = text or "[tệp đính kèm chưa tải được]"
     if not text:
         text = "[sticker hoặc tin không có chữ]"
     one_line = " / ".join(part.strip() for part in text.splitlines() if part.strip())

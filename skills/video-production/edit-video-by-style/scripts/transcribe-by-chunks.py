@@ -10,7 +10,7 @@ os.makedirs(output_dir, exist_ok=True)
 local_bin = os.path.expanduser('~/.local/bin')
 os.environ['PATH'] = local_bin + os.pathsep + os.environ['PATH']
 duration = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', source_path]).decode().strip())
-MODEL = os.environ.get('WHISPER_MODEL') or next(iter(glob.glob(os.path.expanduser('~/.local/share/whisper/*large-v3-turbo*.bin')) + glob.glob(os.path.expanduser('~/**/ggml-large-v3-turbo*.bin'), recursive=True)), None)
+MODEL = os.environ.get('WHISPER_MODEL') or next(iter(glob.glob(os.path.expanduser('~/.local/share/whisper/*large-v3-turbo*.bin')) + glob.glob(os.path.expanduser('~/whisper-models/*large-v3-turbo*.bin'))), None)
 if not MODEL: sys.exit('Không thấy mô hình whisper; đặt biến WHISPER_MODEL')
 FABRICATED_PHRASES = ('subscribe', 'đăng ký kênh', 'ghiền mì gõ', 'cảm ơn các bạn đã theo dõi')
 chunk_start, i, rows = 0.0, 0, []

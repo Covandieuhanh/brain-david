@@ -30,3 +30,4 @@ Không ghi dữ liệu khách hàng, số điện thoại hay lời nhắn thô:
 
 | Loại việc | Quy trình mới | Ngày |
 |---|---|---|
+| Làm thiệp mời, thư mời sự kiện dạng ảnh dọc từ bản mẫu | 1 | 02/12/2026 | Chờ David chấm, phiếu `brain-veltrix/projects/workshop-2026-12-06` | Claude dựng trang HTML theo bố cục bản mẫu (logo cắt từ ảnh mẫu, nền trong suốt), dữ liệu riêng tư như số điện thoại để trong tệp bị .gitignore chặn và chèn lúc xuất, mã QR tạo bằng thư viện segno, Chrome chạy ngầm xuất PNG tỉ lệ 2 lần và PDF một trang, soát bằng ảnh và giải mã QR; cách làm ở README dự án và `invitation/render.sh` trong bộ não Veltrix |
