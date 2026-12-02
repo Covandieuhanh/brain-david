@@ -34,3 +34,5 @@ subviews
 superview
 # Thêm cho automation/image-tools: cờ của Chrome chạy ẩn (disable-gpu, hide-scrollbars) và lớp Core Image của macOS (CIImage, CIFilter, CIContext).
 gpu scrollbars ci
+# Thêm cho automation/notebook-bot/find-large-file.py: thư viện Python asyncio (chuẩn) và gói cryptg (tăng tốc mã hoá cho Telethon).
+asyncio cryptg

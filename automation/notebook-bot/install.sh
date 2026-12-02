@@ -9,6 +9,9 @@ PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 mkdir -p "$DATA/inbox" "$DATA/work-log" "$DATA/.claude" "$DATA/.status" "$HOME/.claude/channels/so-tay"
 cp "$SCRIPT_DIRECTORY/bot-rules.md" "$DATA/CLAUDE.md"
 cp "$SCRIPT_DIRECTORY/settings.json" "$DATA/.claude/settings.json"
+# Môi trường Python riêng có thư viện Telethon: find-large-file.py tải tệp trên 20 MB qua giao thức gốc Telegram.
+ENVIRONMENT_DIRECTORY="$HOME/.local/share/notebook-bot-environment"
+[ -x "$ENVIRONMENT_DIRECTORY/bin/python" ] || { python3 -m venv "$ENVIRONMENT_DIRECTORY" && "$ENVIRONMENT_DIRECTORY/bin/pip" install -q telethon cryptg; } || echo "Chưa cài được Telethon: tệp trên 20 MB chỉ tìm được trên Mac"
 
 create_file() { [ -e "$DATA/$1" ] || printf '%s\n\n' "$2" > "$DATA/$1"; }
 create_file task-list.md "# Việc cần làm"
