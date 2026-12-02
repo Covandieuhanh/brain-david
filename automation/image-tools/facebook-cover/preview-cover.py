@@ -13,7 +13,7 @@ pixels = cover.load()
 # Tìm mép phải của chữ sáng màu kem trong vùng chữ bên phải.
 text_right_edge = 0
 for x in range(800, 1640):
-    for y in range(150, 460):
+    for y in range(100, 580):
         red, green, blue = pixels[x, y]
         if red > 200 and green > 190 and blue > 180:
             text_right_edge = max(text_right_edge, x)
