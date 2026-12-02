@@ -18,7 +18,7 @@
    "evidence": [
     "../source/*"
    ],
-   "note": "nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · mục tiêu · sản phẩm David chọn: \"làm video\" là bản dài, \"làm highlight\" là clip ngắn, gửi tài nguyên không kèm yêu cầu thì hỏi David một câu: bản dài, highlight hay cả hai"
+   "note": "nguồn (đường dẫn, mã Drive) · sổ danh mục: đã làm chưa · mục tiêu · sản phẩm David chọn: \"làm video\" là bản dài, \"làm highlight\" là clip ngắn, việc giao kèm yêu cầu thì làm đúng yêu cầu; gửi tài nguyên không kèm yêu cầu thì hỏi David một câu: highlight, ba video theo ba hướng nghề (chỉ khi nội dung đủ cả ba hướng), hay bản dài"
   },
   {
    "id": "assign-roles",

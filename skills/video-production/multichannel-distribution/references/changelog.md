@@ -4,6 +4,9 @@ description: "Nhật ký thay đổi skill multichannel-distribution: quyết đ
 
 # Nhật ký thay đổi — multichannel-distribution (quyết định của người dùng và lý do)
 
+## 03/12/2026: câu hỏi đầu việc khi gửi tài nguyên không kèm yêu cầu
+- Câu hỏi đổi từ "bản dài, highlight hay cả hai" thành "highlight, ba video theo ba hướng nghề (khi nội dung đủ), hay bản dài"; yêu cầu David đưa kèm thì làm đúng yêu cầu đó. Lý do: David muốn mọi kết quả có lựa chọn; video tuỳ yêu cầu nên chỉ hỏi khi David không yêu cầu gì (David xác nhận hai lần ngày 03/12/2026).
+
 ## 22/11/2026 (khuya, sau): điểm duyệt Đ1/Đ2 ghi rõ trong skill (phiên thử mới chỉ ra 10 chỗ hai phiên có thể làm khác nhau)
 - Câu "Không cổng duyệt" đổi thành "sau Đ1 không dừng giữa chừng"; dọn và đưa dự án lên Drive chỉ khi David chốt bản cuối (Đ2); chữ "đăng" nói trước khi có bản cuối ("xong thì đăng") chưa được tính; Claude giao bản cuối rồi hỏi "đăng bản này?". Nhật ký nội dung và sổ danh mục được ghi trước Đ1 (phần ghi chép). Góp ý của David là lời duyệt cho chính thay đổi đó. Lý do: David nói ngày 22/11 "không có trường hợp nào mà chạy lệch quy trình"; luật chung ở `process-tree.md` mục 1.
 
