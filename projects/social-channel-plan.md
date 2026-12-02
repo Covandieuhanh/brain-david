@@ -1,5 +1,5 @@
 ---
-description: "Kế hoạch các kênh mạng xã hội theo hình ảnh công khai một hướng công nghệ và AI (03/12/2026): nét riêng, mô hình một buổi quay dùng cho bốn nơi, vai trò TikTok, YouTube, trang Facebook, Facebook cá nhân, kênh 4 phút mỗi ngày, nhịp làm việc, chỉ số 30 ngày; bản chờ David chốt."
+description: "Kế hoạch các kênh mạng xã hội theo hình ảnh công khai một hướng công nghệ và AI (03/12/2026): nét riêng, nguồn nội dung là việc thật đang diễn ra, một lần quay dùng cho bốn nơi, vai trò TikTok, YouTube, trang Facebook, Facebook cá nhân, kênh 4 phút mỗi ngày, nhịp làm việc, chỉ số 30 ngày; bản chờ David chốt."
 ---
 
 # Kế hoạch các kênh mạng xã hội — một hướng công khai là công nghệ và AI
@@ -58,17 +58,36 @@ Giới hạn: số người theo dõi TikTok của các hình mẫu không đọ
 
 **Không làm:** tin công cụ mới, mẹo câu lệnh, so sánh công cụ (số liệu cho thấy nhóm này nhỏ và bão hoà).
 
-## 4. Mô hình "một buổi quay, bốn nơi đăng"
+## 4. Nguồn nội dung: chỉ quay trên việc thật đang diễn ra
 
-Trả lời câu hỏi của David: **không đăng y nguyên một tệp lên ba nền tảng**, nhưng **cũng không làm riêng từng nền tảng từ đầu**. Cách đỡ công nhất mà vẫn tốt nhất là một gốc, nhiều bản:
+**Nguyên lý (David 03/12/2026):** David không ngồi trước máy quay để nói một chủ đề tự nghĩ ra, vì nói không có cơ sở thực tế thì không thật, không đúng phong cách và không truyền đạt được. David quay trên một việc thật đang có (một sản phẩm, một buổi demo, một buổi làm việc với khách, một sự kiện), nói dựa vào việc đó rồi lái về đúng ý mình muốn truyền đạt. Nói trên sự thật thì nói bao lâu cũng được. Vì vậy AI không lên chủ đề nói suông; AI lên **danh sách việc thật nên quay** từ kho dưới đây.
+
+**Kho việc thật đang có (kiểm kê 03/12/2026):**
+
+| Việc thật | Quay gì | Ý lái về | Trụ |
+|---|---|---|---|
+| Hội thảo "Giải pháp công nghệ AI dành cho doanh nghiệp", Chủ nhật 06/12/2026 | phần bóc tách ba phạm trù, demo AI theo ngành, chẩn đoán một kèm một (khách đồng ý mới đưa mặt) | chủ doanh nghiệp mất tiền ở đâu, AI làm phần lặp lại, con người giữ quyết định | Vấn đề và giải pháp |
+| Livestream bằng nhân vật AI cho shop (đã có video demo 30/11/2026) | màn hình nhân vật AI đọc và trả lời bình luận | cửa hàng nhỏ vẫn bán được lúc chủ ngủ | Vấn đề và giải pháp |
+| Ứng dụng web may đo cho doanh nhân (video 27/11/2026) | màn hình ứng dụng, trước và sau | phần mềm theo đúng cách doanh nghiệp làm việc, không bắt doanh nghiệp đổi theo phần mềm | Vấn đề và giải pháp |
+| Mười sáu phần mềm của đội công nghệ (Chat, Booking, CRM, Content, Work, Finance…) | mỗi lần một phần mềm chạy thật trên màn hình, gắn với một nỗi đau trong danh mục | ví dụ: khách nhắn 10 giờ tối không ai trả lời, sáng hôm sau đã mua chỗ khác | Vấn đề và giải pháp |
+| Bộ khung đội AI chat cho người bán hàng online | máy giả lập trả lời khách | giao việc trả lời khách cho AI như giao cho nhân viên | Tư duy giao việc cho AI |
+| Hệ thống tự dựng video của David | David gửi video gốc, AI dựng, ra bản đăng | một người làm được việc của một đội dựng | Hệ thống của chính David |
+| Thư ký tổng hợp tin nhắn mỗi sáng, trợ lý nhắc việc trên Telegram, bộ não dùng chung cho mọi AI | màn hình thật mỗi sáng | viết quy trình trước, AI làm đúng nhờ có quy trình | Hệ thống của chính David |
+| Buổi làm việc với khách, đối tác, sự kiện (ví dụ văn phòng AIA Hưng Yên, hội nghị HDBank) | đoạn trao đổi thật, hậu trường | vấn đề thật của doanh nghiệp, cách David bóc tách | Vấn đề và giải pháp |
+
+**Điều cần David quyết:** tên phần mềm của đội công nghệ có được hiện trên video không. Luật hiện hành là không nêu tên đơn vị phía sau; trong lúc chờ quyết, video gọi là "phần mềm đội mình làm" và che tên trên màn hình.
+
+**Từ một việc thật ra bốn nơi đăng:**
 
 ```text
-Một buổi quay mỗi tuần (60–90 phút, David nói theo một trụ)
-  → 1 video dài ngang 10–20 phút (YouTube, nội dung trụ cột)
-  → 3–5 clip dọc trọn ý (hệ thống cắt clip nổi bật đã có)
+Một việc thật được quay (độ dài theo việc, không đặt trước)
+  → 1 video dài ngang cho YouTube khi việc đủ nội dung (ví dụ hội thảo, demo trọn một phần mềm)
+  → 1–5 clip dọc trọn ý (hệ thống cắt clip nổi bật đã có)
   → mỗi clip xuất bản sạch, không hình mờ, đăng gốc lên TikTok, YouTube Shorts, Reels trang Facebook
   → 1–2 bài viết kèm ảnh từ ý chính (trang Facebook, Facebook cá nhân)
 ```
+
+Trả lời câu hỏi của David: **không đăng y nguyên một tệp lên ba nền tảng**, nhưng **cũng không làm riêng từng nền tảng từ đầu**: một lần quay việc thật, AI làm ra bản riêng cho từng nơi.
 
 **Vì sao không đăng y nguyên:** TikTok không đưa vào dòng đề xuất nội dung "không nguyên bản hoặc tái sử dụng"; Instagram và Facebook giảm khám phá video có hình mờ của nền tảng khác; YouTube không cho kiếm tiền nội dung tái sử dụng không chỉnh sửa đáng kể (nguồn chính thức của TikTok và YouTube, đọc 03/12/2026). Video của chính David xuất sạch thì đăng được ở cả ba nơi.
 
@@ -85,7 +104,7 @@ Một buổi quay mỗi tuần (60–90 phút, David nói theo một trụ)
 
 | Nơi | Vai trò | Nhịp | Việc chuẩn hoá (AI soạn sẵn, David tự đổi) |
 |---|---|---|---|
-| **YouTube "David Trần - Trainer định hướng"** | Nhà chính: video dài trụ cột, nơi khách xem kỹ trước khi nhắn | 1 video dài và 3 Shorts mỗi tuần | Đổi tên kênh theo câu định vị, ảnh bìa, mô tả, đường dẫn |
+| **YouTube "David Trần - Trainer định hướng"** | Nhà chính: video dài trụ cột, nơi khách xem kỹ trước khi nhắn | video dài khi có việc thật đủ nội dung (mục tiêu 2–4 video mỗi tháng) và 3 Shorts mỗi tuần | Đổi tên kênh theo câu định vị, ảnh bìa, mô tả, đường dẫn |
 | **TikTok** | Cửa vào: người lạ gặp David lần đầu | 3–5 clip mỗi tuần | **Đề xuất mở tài khoản mới chỉ làm AI** (lịch sử sạch, nền tảng nhận đúng nhóm khách); @davidsuckhoe ngừng đăng, chuyển video cũ sang riêng tư dần. Phương án thay thế: giữ @davidsuckhoe, đổi tên định danh và ẩn hết video không phải AI |
 | **Trang Facebook** | Nơi bán: Reels, bài viết, nút nhắn tin, sau này chạy quảng cáo | 3 Reels và 2 bài viết mỗi tuần | Đổi tên trang và tên định danh, ảnh bìa, giới thiệu; nút nhắn tin dẫn về từ khoá "số hoá" |
 | **Facebook cá nhân** | **Nơi tạo niềm tin và chốt khách quen:** người thật phía sau thương hiệu. Đăng hậu trường nghề (đứng lớp, gặp khách, sự kiện, đội làm giải pháp, không nêu tên đơn vị phía sau), chia sẻ lại bài trang Facebook kèm một hai câu riêng, trò chuyện trực tiếp với người quen có nhu cầu | 2 bài mỗi tuần và chia sẻ lại khi có bài hay | Ảnh bìa và giới thiệu theo câu định vị mới; liên kết tới trang Facebook và kênh "4 phút mỗi ngày" (mục "con người tôi") |
@@ -95,7 +114,7 @@ Một buổi quay mỗi tuần (60–90 phút, David nói theo một trụ)
 
 | Việc | David | AI |
 |---|---|---|
-| Quay buổi trụ cột | 60–90 phút, một lần mỗi tuần | gợi ý dàn ý theo trụ trước buổi quay |
+| Quay việc thật | bật máy khi đang làm việc thật (demo, gặp khách, sự kiện, màn hình sản phẩm); mục tiêu ít nhất 1–2 việc mỗi tuần | đầu tuần gửi danh sách việc thật nên quay lấy từ kho và lịch làm việc; gợi ý ý lái về cho từng việc |
 | Quay "4 phút mỗi ngày" | khoảng 10 phút mỗi tối | dựng, phụ đề, ảnh bìa |
 | Dựng, cắt clip, viết tiêu đề, mô tả, bài viết | không | làm trọn, giao gói đăng |
 | Bấm đăng | khoảng 15 phút mỗi ngày | xếp lịch, nhắc giờ |
@@ -110,11 +129,11 @@ Một buổi quay mỗi tuần (60–90 phút, David nói theo một trụ)
 ## 8. Lộ trình
 
 1. **Tuần 1 (từ 04/12/2026):** David chốt câu định vị, tên kênh và phương án TikTok; AI soạn bộ hồ sơ cho bốn nơi (tên, giới thiệu, ảnh đại diện, ảnh bìa); David tự đổi.
-2. **Tuần 2–5:** chạy nhịp ở mục "Sức làm việc của David mỗi tuần"; buổi quay đầu tiên theo trụ "Hệ thống của chính David" vì đã có sẵn hệ thống để quay.
+2. **Tuần 2–5:** chạy nhịp ở mục "Sức làm việc của David mỗi tuần"; việc thật đầu tiên nên quay là hội thảo ngày 06/12/2026; trong tuần dùng ngay hai video đã có (livestream nhân vật AI, ứng dụng web may đo).
 3. **Ngày 30:** nhìn lại bằng số liệu ở mục 7.
 
 ## 9. Điều sẽ đổi trong quy trình khi David chốt
 
-- Quy trình xử lý tài nguyên mới (mã B1) đang ghi "clip ngắn chỉ khi David yêu cầu highlight". Mô hình "một buổi quay, bốn nơi đăng" cắt clip cho mọi buổi quay trụ cột, nên cần **luật xác nhận hai lần trước khi đổi quy trình**.
+- Quy trình xử lý tài nguyên mới (mã B1) đang ghi "clip ngắn chỉ khi David yêu cầu highlight". Mô hình "một việc thật, bốn nơi đăng" cắt clip cho mọi việc thật được quay, nên cần **luật xác nhận hai lần trước khi đổi quy trình**.
 - Đoạn "Facebook cá nhân cho đời tư, trang Facebook cho công việc" trong `career-strategy.md` sẽ viết lại theo vai trò Facebook cá nhân ở mục 5.
 - Lịch đăng Facebook cá nhân (`posting-schedule.md`, `channel.json`) giảm từ bốn bài xuống hai bài mỗi tuần.

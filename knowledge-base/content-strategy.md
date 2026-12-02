@@ -8,6 +8,7 @@ description: "Chiến lược nội dung (david.md mục 5, 8): kênh video, b�
 
 ## 5. Kênh video
 
+- **David chỉ nói trên cơ sở thực tế (David 03/12/2026):** David quay trên việc thật đang diễn ra (một sản phẩm có sẵn, buổi demo, buổi làm việc với khách, sự kiện), nói dựa vào việc đó rồi lái về đúng ý mình. David không ngồi trước máy quay nói một chủ đề tự nghĩ ra, vì như vậy không thật, không đúng phong cách và không truyền đạt được. Khi lên kế hoạch nội dung, AI kiểm kê việc thật David đang có rồi mới đề xuất ý; không đề xuất buổi nói suông theo chủ đề. Kho việc thật hiện hành: `projects/social-channel-plan.md` mục "Nguồn nội dung".
 - **Bản gốc 10 phút đăng YouTube**; dùng AI cắt highlight ngắn để đăng Reels/TikTok (skill `cut-highlights`).
 - Mỗi video gồm 3 phần: **Vấn đề · Giải pháp · Thực thi**; luôn kích thích tương tác; David tự kể câu chuyện thật của mình.
 - Trước khi quay, David ghi 3 dòng: khoảnh khắc chạm tới nỗi đau; vướng mắc và cách đã giải quyết; câu hỏi người xem mang về.
