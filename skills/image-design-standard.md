@@ -28,7 +28,7 @@ Thử nheo mắt (làm mờ ảnh): vẫn phải thấy đúng thứ tự điể
 2. **Màu 60-30-10:** khoảng 60% màu nền, khoảng 30% màu phụ (chữ, đường kẻ), khoảng 10% màu nhấn. Với tông đen vàng: vàng chỉ ở tiêu đề chính, một đường kẻ mảnh và vài con số quan trọng; không mạ vàng khung, biểu tượng, mọi đề mục.
 3. **Khoảng trống là một yếu tố thiết kế:** quanh điểm nhấn chính để trống; lề an toàn khoảng 5% mỗi cạnh.
 4. **Một hình chính có chi tiết thật:** ảnh chụp chân thực, nêu ống kính, ánh sáng, chất liệu (vải len của bộ vest, phản chiếu trên kính, hạt sáng của thành phố mờ hậu cảnh). Chi tiết thật nằm ở hình chính, không rải khắp ảnh.
-5. **Tránh hình AI đại trà:** robot, tay robot, bộ não, mạch điện, máy tính có chữ AI phát sáng, khối hình trôi nổi.
+5. **Tránh hình AI đại trà:** robot, tay robot, bộ não, mạch điện, máy tính có chữ AI phát sáng, khối hình lơ lửng.
 6. **Thông tin nhiều thì nén, không nhồi:** giữ nguyên lời của khách hay của David, nhưng chuyển chi tiết sang dạng gọn (một dải mảnh, một cột chữ nhỏ); không thêm biểu tượng cho từng dòng.
 7. **Giữ phong cách sự kiện:** cùng sự kiện thì cùng bảng màu, cùng hình chính với ảnh cũ (bước 1 của quy trình tạo ảnh); chỉ sửa phần phân cấp.
 
