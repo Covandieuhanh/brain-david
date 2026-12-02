@@ -4,7 +4,7 @@ description: "Khối 19 (tạm ngưng): cách đăng, hẹn giờ lên YouTube, 
 
 # Khối 19-posting: Đăng / hẹn giờ lên YouTube, trang Facebook, TikTok qua trình duyệt
 
-> **Tạm ngưng:** Claude không đăng bài (`AGENTS.md` luật không tự động vào mạng xã hội và quyền riêng tư). Claude chỉ chuẩn bị gói đăng (khối 15), David tự đăng. Các bước dưới giữ để tham khảo khi David muốn bật lại.
+> **Tạm ngưng:** Claude không đăng bài (`AGENTS.md` luật không tự động vào mạng xã hội và quyền riêng tư). Claude chỉ chuẩn bị gói đăng (khối 15), David tự đăng. Các bước dưới giữ để tham khảo khi David muốn bật lại. Riêng trang Facebook, việc đăng sẽ đi qua cổng lập trình chính thức của Meta (Graph API), không qua trình duyệt như các bước dưới; quy trình đó chưa dựng.
 
 **Dùng trong:** skill `multichannel-distribution` bước 7 · **Đầu vào:** bản cuối + bài đăng trên trang xem kết quả, David đã nói "đăng" · `brand-profiles/channel.json` · `brand-profiles/david-brand-voice.md`
 **Đầu ra:** bài đã hẹn giờ (hoặc đăng) + ảnh chụp xác nhận · dòng "chờ đăng / đã đăng" trong sổ danh mục
