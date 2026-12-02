@@ -1,5 +1,5 @@
 ---
-description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đề, chữ trên thumbnail, yêu cầu gửi ChatGPT tạo thumbnail, mô tả và cách kiểm; một nguồn chung cho khối thumbnail (khối 14) và khối phát hành (khối 15)."
+description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đề, chữ trên thumbnail, yêu cầu gửi ChatGPT tạo thumbnail ngang và ảnh bìa dọc, mô tả và cách kiểm; một nguồn chung cho khối thumbnail (khối 14) và khối phát hành (khối 15)."
 ---
 
 # Tiêu chuẩn đóng gói video (tiêu đề · thumbnail · mô tả)
@@ -62,10 +62,21 @@ Chữ tiếng Việt có dấu, viết đúng từng chữ, đặt trong một p
 Người là thứ nổi bật nhất, bỏ chi tiết rối ở nền. Không viền chữ đen dày, không logo, không thêm chữ nào khác. Tương phản rõ, ảnh sắc nét.
 ```
 
+**Ảnh bìa dọc 1080×1920** (mọi video xuất dọc): cùng bốn dòng chuẩn bị, gửi yêu cầu theo khung sau:
+
+```text
+Tạo ảnh bìa video dọc 1080×1920 (9:16) cho Facebook Reels từ ảnh tôi gửi. Giữ nguyên khuôn mặt, kính, tóc, râu, trang phục của người trong ảnh; không vẽ lại khuôn mặt, không làm mịn da, không đổi biểu cảm.
+Mục tiêu tâm lý: người xem lướt qua sẽ tự hỏi "{câu hỏi}" và cảm thấy {cảm xúc}.
+Ý tưởng hình: {mô tả bố cục, vị trí người, cảnh nền, yếu tố thêm}.
+Vùng an toàn: không đặt chữ hay khuôn mặt trong 15% phía trên và 25% phía dưới của ảnh (tên trang, chú thích và nút sẽ che). Mặt người nằm ở vùng giữa.
+Chữ tiếng Việt có dấu, viết đúng từng chữ, đặt trong một hộp tối bo góc ngay dưới vùng 15% phía trên, căn giữa, không đè mặt: "{DÒNG CHÍNH}" (chữ hẹp đậm in hoa, màu cam đất #E79377) {+ dòng nhỏ "{dòng dẫn}" chữ thường màu trắng ngà #F4F2EE phía trên}.
+Người là thứ nổi bật nhất, bỏ chi tiết rối ở nền. Không viền chữ đen dày, không logo, không thêm chữ nào khác. Tương phản rõ, ảnh sắc nét.
+```
+
 - **Mỗi video ít nhất hai phương án khác ý tưởng** (khác khoảng cách tò mò hoặc khác nhân vật chính), không chỉ khác màu.
 - **Hình động trên thumbnail:** thumbnail là ảnh tĩnh, không có hiệu ứng chuyển động; chuyển động thuộc về video (cảnh mở đầu, cắt cảnh). Cảm giác "đang diễn ra" lấy từ khoảnh khắc trong khung hình (đang nói, đang cười, đang làm), không thêm vệt mờ hay tia sáng giả.
 - Yếu tố thêm (mũi tên, vòng khoanh, chia khung, làm mờ nền, cảnh nền là khung khác của cùng video) dùng khi ý tưởng cần; mỗi yếu tố phải phục vụ câu hỏi hoặc cảm xúc, không thêm cho vui.
-- Ảnh trả về: lưu bằng ảnh chụp vùng phóng to (tải tệp cần David cho phép), xuất 1280×720 về `publishing/thumbnail-N.jpg` kèm bản @160.
+- Ảnh trả về: lưu bằng ảnh chụp vùng phóng to (tải tệp cần David cho phép), xuất 1280×720 về `publishing/thumbnail-N.jpg` (ảnh bìa dọc: 1080×1920 về `publishing/cover-vertical-N.jpg`) kèm bản @160.
 
 ## 6. Bảng kiểm trước khi giao
 
@@ -74,7 +85,8 @@ Người là thứ nổi bật nhất, bỏ chi tiết rối ở nền. Không v
 | Mặt | giống khung gốc: kính, râu, nếp mặt không bị vẽ lại; lệch rõ thì gửi lại một lần, vẫn lệch thì dùng bản dựng bằng `thumbnail.sh` |
 | Chữ | đúng từng chữ, đúng dấu tiếng Việt; chỉ nói điều có trong video; không phải nhãn chủ đề |
 | Hai giây | bản @160 đọc được dòng chính, nhận ra mặt |
-| Nửa trên | che nửa dưới vẫn thấy chữ và hiểu video nói gì |
+| Nửa trên | che nửa dưới vẫn thấy chữ và hiểu video nói gì (thumbnail ngang) |
+| Vùng an toàn dọc | ảnh bìa dọc: chữ và mặt không lọt vào khoảng 15 phần trăm phía trên và khoảng 25 phần trăm phía dưới |
 | Tự gây hứng thú | bỏ tiêu đề đi, chỉ nhìn thumbnail vẫn gợi một câu hỏi hoặc một cảm xúc |
 | Đứng cạnh ngách | đặt cạnh thumbnail của ba video cùng chủ đề đang đứng đầu tìm kiếm, vẫn nổi bật nhờ tương phản |
 | Một gói | thumbnail, tiêu đề, dòng đầu mô tả không lặp chữ nhau, cùng phục vụ một lời hứa |

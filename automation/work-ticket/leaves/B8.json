@@ -71,21 +71,24 @@
   },
   {
    "id": "publishing",
-   "name": "Phát hành clip: lịch đăng, khung bìa, mô tả, bình luận ghim dẫn về bản đầy đủ",
+   "name": "Phát hành clip: lịch đăng, ảnh bìa dọc, mô tả, bình luận ghim dẫn về bản đầy đủ",
    "read": [
     "{REPO}/skills/video-production/modules/15-publishing/README.md",
-    "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md"
+    "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md",
+    "{REPO}/skills/video-production/modules/14-thumbnail/README.md"
    ],
    "evidence": [
     "publishing/*.md"
    ],
-   "checks": []
+   "checks": [
+    "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-cover-image.py {PROJECT}"
+   ]
   },
   {
    "id": "deliver",
    "name": "Giao: chép đúng file đã kiểm vào nơi giao, cổng giao, Drive đọc lại khớp",
    "after_pass": true,
-   "command": "chép final-video.mp4 của từng clip vào <tập>/ready-to-post/highlight/ với tên clip-<id>.mp4 (mỗi clip một tên, không ghi đè) (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
+   "command": "chép final-video.mp4 của từng clip vào <tập>/ready-to-post/highlight/ với tên clip-<id>.mp4 (mỗi clip một tên, không ghi đè), ảnh bìa dọc của clip dọc với tên clip-<id>-cover-vertical-N.jpg (<tập> = ~/Movies/videos/<mã video gốc>/<ngày>-<tên>) → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
    "note": "đường dẫn đầy đủ của thư mục ready-to-post trong tập (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-<tên>/ready-to-post)",
    "checks": [
     "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"{NOTE}\""

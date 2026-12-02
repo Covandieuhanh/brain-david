@@ -4,6 +4,9 @@ description: "Nhật ký thay đổi skill cắt đoạn nổi bật: quyết đ
 
 # Nhật ký thay đổi — cut-highlights (quyết định của người dùng và lý do)
 
+## 02/12/2026 — Ảnh bìa dọc cho mỗi clip dọc
+- David xác nhận hai lần: mọi video xuất dọc có ít nhất hai ảnh bìa dọc 1080×1920 (chi tiết ở nhật ký thay đổi của edit-video-by-style cùng ngày). Mục 13 "Khung bìa ở 0,3 s" đổi thành "Ảnh bìa dọc": mỗi clip dọc có hai ảnh bìa, giây 0,3 vẫn ghi làm khung dự phòng.
+
 ## 01/12/2026 — Thẻ tiêu đề gọn và trọn ý (luật video đúng lời David)
 - Luật video đúng lời David (đổi tên từ "luật video đúng nguyên văn lời David"): phụ đề và màn chốt lấy nguyên văn từ chính lời David nói; chữ đồ hoạ khác trên video (thẻ chữ, điểm nhấn, chữ trong hình động) được viết gọn như các kênh YouTube hình mẫu, nhưng phải trọn một ý, đọc riêng vẫn hiểu, và chỉ nói điều David đã nói ở đúng đoạn đó: không thêm ý, không đổi nghĩa, không ghép các chữ rời rạc. Đã sửa `AGENTS.md`, `shared-rules.md` mục 1 "Nội dung", ghi nhớ `video-verbatim-text` và mọi skill, khối, chú thích mã chép luật cũ; thẻ tiêu đề clip nổi bật đổi từ "cụm then chốt nhất nguyên văn" sang "ý then chốt nhất viết gọn, trọn ý". Lý do: video sự kiện HDBank có thẻ chữ mở đầu ghép "tập đoàn lớn / công nghệ và AI" từ câu "tập đoàn lớn và công ty lớn cũng tập trung rất mạnh vào công nghệ và AI": vừa thiếu vừa khó hiểu. David: "cứ học từ các youtube về việc hiển thị motion, nếu không trích nguyên văn thì cũng được nhưng cần trọn vẹn ý"; David xác nhận hai lần ngày 01/12/2026.
 

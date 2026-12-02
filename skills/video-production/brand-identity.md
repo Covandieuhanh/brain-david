@@ -14,5 +14,5 @@ Khi kết luận là ⛔ / 👤 / 🗂, Claude không dựng video (để tiết
 | File tiếng, hoặc video podcast David không muốn dùng hình | **Podcast** | `edit-podcast` | `brand-profiles/podcast` |
 | 1 video dài / thư mục dự án cũ + "cắt highlight / clip ngắn / Reels" | **Highlight** | `cut-highlights` | `brand-profiles/highlights` |
 
-Điểm Claude tự chọn theo mặc định, ghi trong báo cáo: video dài hơn 3 phút thì có đăng YouTube hay không (bật màn kết, chương, teaser, thumbnail nếu khung ngang) · podcast thì dùng tên chương trình / ảnh người nói · highlight thì dùng tên tập gốc nếu không có.
+Điểm Claude tự chọn theo mặc định, ghi trong báo cáo: video dài hơn 3 phút thì có đăng YouTube hay không (bật màn kết, chương, teaser, thumbnail nếu khung ngang; video dọc luôn có ảnh bìa dọc) · podcast thì dùng tên chương trình / ảnh người nói · highlight thì dùng tên tập gốc nếu không có.
 Khi không rõ loại (ví dụ: 1 clip vừa nói vừa đi), Claude chọn theo nội dung người xem thấy nhiều nhất: người nói vào camera thì chọn Làm video; cảnh đi lại thì chọn Ghép vlog.

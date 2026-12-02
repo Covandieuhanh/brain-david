@@ -4,6 +4,11 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 02/12/2026 — Ảnh bìa dọc cho mọi video xuất dọc
+- David: "các video bây giờ làm ra để đăng lên facebook reels thì cũng toàn được hiển thị ảnh bìa khung dọc thôi nên cần bổ sung làm ảnh bìa cho các video khung dọc để đăng lên". Xác nhận hai lần: "Đồng ý đổi", "Xác nhận, làm đi".
+- Quyết định: mọi video xuất dọc (bản dài dọc, từng clip highlight dọc, podcast dọc) có ít nhất hai ảnh bìa dọc 1080×1920 khác ý tưởng, là tệp riêng `publishing/cover-vertical-N.jpg` kèm bản @160; không ghép vào đầu video; chữ và mặt nằm trong vùng an toàn của Reels (tránh khoảng 15 phần trăm phía trên và khoảng 25 phần trăm phía dưới); vẫn ghi giây của khung nên chọn làm bìa. Thay luật cũ "video dọc không làm thumbnail, chỉ ghi mốc khung bìa".
+- Sửa: `shared-rules.md` mục 7, khối thumbnail (khối 14), khối phát hành (khối 15), `packaging-standard.md` (khung yêu cầu ChatGPT cho ảnh bìa dọc, dòng kiểm vùng an toàn), khối đăng bài (khối 19), `scripts/thumbnail.sh` (`THUMBNAIL_FRAME=vertical`), `assets/thumbnail-template/` (khung `cover-vertical`, bìa podcast dọc), thêm `scripts/check-cover-image.py` vào bước phát hành của phiếu việc quy trình dựng video (mã B6) và quy trình dựng podcast (mã B7). Làm thử đạt trên video dọc "AI livestream demo".
+
 ## 01/12/2026 — Nhịp hiện chữ và hình theo lời (mọi video)
 - David: "nói một lúc rồi thì motion mới xuất hiện. về logic thì motion phải xuất hiện ngay hoặc thậm chí trước khi nói 1 giây để người xem dễ hiểu, còn sau khi nói xong rồi thì vẫn có thể để lại 1-2 giây … luôn quan trọng nhất mục tiêu là người xem dễ hiểu". Xác nhận hai lần: đổi cho mọi video, và đồng ý câu quy trình.
 - Quyết định: chữ và hình hiện ngay khi người nói bắt đầu câu chứa ý đó, được sớm hơn lời tới 1 giây (mặc định 0,4 giây), không hiện sau khi đã nói được một lúc; nói xong, chữ và hình ở lại thêm 1–2 giây (mặc định 1,5 giây) nếu không đè lên nội dung khác hoặc cảnh kế tiếp.

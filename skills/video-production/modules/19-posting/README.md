@@ -47,13 +47,13 @@ description: "Khối 19 (tạm ngưng): cách đăng, hẹn giờ lên YouTube, 
 Shorts: video dọc tối đa 3 phút, theo cùng quy trình trên; tiêu đề ngắn + #Shorts không bắt buộc.
 
 ## Trang Facebook (Meta Business Suite) — Reels + bài viết
-- **Reels:** `https://business.facebook.com/latest/reels_composer/?asset_id=<page_id>` → "Thêm video" → `upload` → **Mô tả** (caption theo giọng David + hashtag 2–3) → **Tiếp** (Chỉnh sửa: ảnh bìa = mốc khung bìa đề xuất) → **Tiếp** (Chia sẻ) → "Lên lịch" → ngày giờ → **Lên lịch**.
+- **Reels:** `https://business.facebook.com/latest/reels_composer/?asset_id=<page_id>` → "Thêm video" → `upload` → **Mô tả** (caption theo giọng David + hashtag 2–3) → **Tiếp** (Chỉnh sửa: tải ảnh bìa dọc `cover-vertical-1.jpg` lên làm ảnh bìa) → **Tiếp** (Chia sẻ) → "Lên lịch" → ngày giờ → **Lên lịch**.
 - **Bài viết chữ / ảnh:** Business Suite → Nội dung → Tạo bài viết → trang "<tên trang>" → nội dung → "Lên lịch".
 - Bài **Mời**: kiểm tra trang có nút "Gửi tin nhắn" (Messenger) — link `channels.fanpage.message_link`.
 
 ## TikTok (TikTok Studio) — clip ngắn (khung theo video gốc)
 1. `https://www.tiktok.com/tiktokstudio/upload?from=upload` → "Chọn video" → `upload` (tối đa 30 GB / 60 phút).
-2. **Mô tả** (caption + hashtag) · **Ảnh bìa** (chọn khung theo mốc đề xuất) · Ai có thể xem: Mọi người · cho phép bình luận.
+2. **Mô tả** (caption + hashtag) · **Ảnh bìa** (tải ảnh bìa dọc `cover-vertical-1.jpg` lên; ứng dụng không cho tải ảnh thì chọn khung theo giây đề xuất) · Ai có thể xem: Mọi người · cho phép bình luận.
 3. **Thời điểm đăng → Lên lịch** (TikTok cho hẹn ít nhất 15 phút, tối đa 10 ngày) → ngày giờ → **Lên lịch** (cú bấm cuối).
 4. Lưu ý: TikTok chặn tự động hoá khá nghiêm ngặt; nếu hiện kiểm tra bot hoặc hạn chế thì Claude dừng, nhờ David bấm.
 

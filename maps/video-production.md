@@ -62,7 +62,7 @@ Gốc: [bản đồ bộ não](README.md). Chiến lược kênh: [content-strat
 - [12-podcast-stage](../skills/video-production/modules/12-podcast-stage/README.md) — sân khấu podcast: tên tập, ý đang bàn, sóng âm theo người nói.
 - [13-select-highlights](../skills/video-production/modules/13-select-highlights/README.md) — chọn khoảnh khắc highlight: bản đồ cả video, bốn câu chọn ý.
 - [14-thumbnail](../skills/video-production/modules/14-thumbnail/README.md) — thumbnail YouTube 1280×720 cho video ngang, chỉ hình của chính video.
-- [15-publishing](../skills/video-production/modules/15-publishing/README.md) — phát hành: 3 tiêu đề, mô tả, khung bìa, chương, bài đăng.
+- [15-publishing](../skills/video-production/modules/15-publishing/README.md) — phát hành: 3 tiêu đề, mô tả, thumbnail ngang hoặc ảnh bìa dọc, chương, bài đăng.
 - [16-metrics-analysis](../skills/video-production/modules/16-metrics-analysis/README.md) — số liệu sau đăng: đọc số, báo lỗi, không tự quyết định.
 - [17-quality-control](../skills/video-production/modules/17-quality-control/README.md) — dựng và kiểm tra chất lượng: chụp thử từng cảnh, render, rà soát lỗi.
 - [19-posting](../skills/video-production/modules/19-posting/README.md) — Khối 19 (tạm ngưng): Claude không đăng, David tự đăng; gói đăng ở khối phát hành (khối 15).

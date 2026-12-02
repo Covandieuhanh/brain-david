@@ -58,7 +58,7 @@ Vị trí và thành phần cố định theo bộ nhận diện chung `../asset
 13. **Học từ 20 đoạn nổi bật Việt** (`references/learn-from-20-vietnamese-highlights.md`):
     - **Tiêu đề ghim** (mặc định tắt, hồ sơ `pinned_title: false`, vì khung dọc mỗi lúc ít thành phần): ghi `"title"` vào từng option của options.json (thẻ tiêu đề mở đầu là cảnh câu then chốt của mục 7A); `"pin": true` để tiêu đề thu nhỏ thành dải dưới dấu kênh suốt clip tới màn chốt (`pinTitle`).
       Nhánh podcast: `STAGE.title` là tiêu đề.
-    - **Khung bìa ở 0,3 s** (thẻ tiêu đề và mặt người nói rõ) — ghi mốc này vào posting.md.
+    - **Ảnh bìa dọc:** mỗi clip dọc có ít nhất hai ảnh bìa dọc 1080×1920 (khối thumbnail, khối 14); ghi thêm vào posting.md giây của khung nên chọn làm bìa, mặc định 0,3 giây (thẻ tiêu đề và mặt người nói rõ).
     - **Cảnh phản ứng**: nguồn có khán giả hoặc người dẫn thì piece thêm `"reaction": {"at": <giây nguồn ngay sau cụm đắt>, "from": <giây nguồn có mặt người nghe>, "duration": 0.8–1.5}` — hình người nghe, tiếng người nói vẫn chạy.
     - **Danh sách đếm / hướng dẫn từng bước**: giữ đủ các ý trong danh sách để ý được trọn.
 
@@ -78,7 +78,7 @@ Chỉ có phụ đề, không có video thì làm bước 2–5, trả bảng c�
 | 2–6 | Bản đồ cả video · tự chọn ý theo 4 câu · chọn câu · bố trí lời kêu gọi hành động · kiểm hiểu được khi xem riêng + lằn ranh · cắt + kiểm lời | [13](../modules/13-select-highlights/README.md) (chi tiết từng bước) · [02](../modules/02-cleanup/README.md) (silences.py) · [01](../modules/01-transcription/README.md) |
 | 7A | Chẩn đoán → tự chọn ([selection-guide](../layout-design/selection-guide.md)) · dựng nguồn có người nói (mục dưới) | [11](../modules/11-montage/README.md) · [04](../modules/04-framing/README.md) · [05](../modules/05-avoid-covering-subject/README.md) · [06](../modules/06-opening/README.md) · [07](../modules/07-illustration-scenes/README.md) · [08](../modules/08-ending/README.md) · [03](../modules/03-captions/README.md) · [09](../modules/09-audio/README.md) · [17](../modules/17-quality-control/README.md) |
 | 7B | Chẩn đoán → tự chọn · dựng nguồn podcast / đồ hoạ (mục dưới) | [12](../modules/12-podcast-stage/README.md) · [07](../modules/07-illustration-scenes/README.md) · [08](../modules/08-ending/README.md) · [17](../modules/17-quality-control/README.md) |
-| 8 | Phát hành: lịch đăng, khung bìa, mô tả, bình luận ghim, số liệu | [15](../modules/15-publishing/README.md) · [16](../modules/16-metrics-analysis/README.md) |
+| 8 | Phát hành: lịch đăng, ảnh bìa dọc (clip dọc), mô tả, bình luận ghim, số liệu | [15](../modules/15-publishing/README.md) · [14](../modules/14-thumbnail/README.md) · [16](../modules/16-metrics-analysis/README.md) |
 
 ### 7A. Dựng — nguồn có người nói (khuôn dựng duy nhất, phiếu quy trình dựng video tự quay (mã B6))
 Mọi video đi qua một quy trình dựng và một khuôn dựng duy nhất (`../shared-rules.md` mục 8 "Quy trình chung"); clip nổi bật chỉ khác ở tham số (khung theo video gốc, thời lượng ngắn, một hay nhiều đoạn ghép). Làm lần lượt cho từng clip `<id>` (A, B…), mỗi clip một dự án và một phiếu:

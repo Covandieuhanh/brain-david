@@ -45,7 +45,7 @@ David đã chốt 06/11: YouTube chỉ đăng video dài, không đăng Shorts. 
 - [ ] YouTube: hẹn video dài thứ 3 10/11, thumbnail-1, chương, màn kết
 - [ ] Lấy link YouTube, điền vào `[link YouTube]`
 - [ ] Trang Facebook: hẹn bài viết thứ 3 10/11
-- [ ] Trang Facebook: hẹn Reels 13/11, 17/11, 20/11, ảnh bìa giây 0,3
+- [ ] Trang Facebook: hẹn Reels 13/11, 17/11, 20/11, ảnh bìa dọc `cover-vertical-1.jpg`
 - [ ] TikTok: hẹn clip 1 thứ 6 13/11
 - [ ] Đặt các việc tự chạy ở bảng dưới
 - [ ] Ghi sổ danh mục "chờ đăng", gửi bạn ảnh xác nhận

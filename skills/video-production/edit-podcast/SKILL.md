@@ -1,6 +1,6 @@
 ---
 name: edit-podcast
-description: Biến một podcast (file âm thanh mp3/m4a/wav, hoặc video podcast — skill chỉ lấy phần âm thanh, bỏ phần hình) thành video đăng được ngay, trong đó TOÀN BỘ khung hình là motion graphics, cùng phong cách edit-video-by-style. Sân khấu nền chạy suốt video (ý đang bàn, sóng âm đổi màu theo người nói, 1–2 người, thanh thời gian còn lại), phụ đề đầy đủ, cảnh minh hoạ nối tiếp theo lời nói, màn chốt nguyên văn; skill chỉ dùng nội dung gốc, giữ trọn, không cắt. Khung xuất theo nguồn (nguồn ngang thì xuất 16:9; nguồn dọc hoặc chỉ có âm thanh thì xuất dọc) trừ khi người dùng yêu cầu khác; skill kết thúc bằng bước phát hành (tiêu đề, chương, teaser, thumbnail không có khuôn mặt khi xuất ngang). Dùng khi người dùng nói "podcast", "làm video từ file ghi âm", "video toàn animation", "không có hình gốc", "audiogram", "biến bài nói/tập podcast thành video", hoặc đưa file âm thanh (hay video podcast) và muốn có hiệu ứng thay cho hình quay — kể cả khi chỉ gửi file mà không nói rõ.
+description: Biến một podcast (file âm thanh mp3/m4a/wav, hoặc video podcast — skill chỉ lấy phần âm thanh, bỏ phần hình) thành video đăng được ngay, trong đó TOÀN BỘ khung hình là motion graphics, cùng phong cách edit-video-by-style. Sân khấu nền chạy suốt video (ý đang bàn, sóng âm đổi màu theo người nói, 1–2 người, thanh thời gian còn lại), phụ đề đầy đủ, cảnh minh hoạ nối tiếp theo lời nói, màn chốt nguyên văn; skill chỉ dùng nội dung gốc, giữ trọn, không cắt. Khung xuất theo nguồn (nguồn ngang thì xuất 16:9; nguồn dọc hoặc chỉ có âm thanh thì xuất dọc) trừ khi người dùng yêu cầu khác; skill kết thúc bằng bước phát hành (tiêu đề, chương, teaser, thumbnail không có khuôn mặt khi xuất ngang, ảnh bìa dọc không có khuôn mặt khi xuất dọc). Dùng khi người dùng nói "podcast", "làm video từ file ghi âm", "video toàn animation", "không có hình gốc", "audiogram", "biến bài nói/tập podcast thành video", hoặc đưa file âm thanh (hay video podcast) và muốn có hiệu ứng thay cho hình quay — kể cả khi chỉ gửi file mà không nói rõ.
 ---
 # Podcast thành video toàn motion graphics
 
@@ -25,7 +25,7 @@ Luật chung về video ở `../shared-rules.md` (chữ đúng lời David, khô
 - **Chỉ nội dung gốc**: Claude không ghép thêm lời, không dùng giọng đọc máy, không tự đặt nhãn người nói ("Người dẫn", "Khách mời"…). Tên người nói chỉ ghi khi có trong lời nói hoặc do David cung cấp; tên chương trình chỉ ghi khi David cung cấp.
 - **Không cắt gì** (shared-rules mục 2 "Nhịp"): giữ cả khoảng lặng, ngập ngừng, câu nói lại, phần đầu và phần cuối. Nội dung chạm lằn ranh chỉ được cảnh báo ở phiếu lọc, David quyết định. Riêng highlight podcast thì cắt sạch (skill cut-highlights, `create-podcast.sh … trim-excess`).
 - **Kích thước vừa phải** (không phóng to lại): lớp phủ 1,08× (ngang) / 0,88× (dọc), cảnh toàn màn hình 0,88×, chữ lớn tối đa 120 px, ý đang bàn tối đa 118 (ngang) / 104 (dọc). **Phụ đề:** ngang 36 px; dọc cụm 5–8 chữ cỡ 58 (shared-rules mục 3 "Phụ đề"). Chữ lớn dùng `VIETNAMESE_LINE_METRICS` (podcast-frame.js), không dùng `lineHeight: 1`.
-- **Khung ba đoạn** (khối 06): mở đầu đại diện là teaser nguyên văn (`teaser.py`, một ý trọn nguyên văn, tối đa khoảng 30 giây với tập trên 3 phút, chiếu lặp, tập vẫn giữ trọn), rồi intro riêng 3–6 giây (`IntroTitle` chỉ có chữ "TRAINER DAVID CƯỜNG" trên cảnh minh hoạ đẹp nhất của tập), rồi nội dung. Không bìa ghép trước video. Ảnh bìa là **thumbnail** ở bước phát hành, chỉ khi xuất ngang VÀ đăng YouTube; video dọc chọn khung bìa khi đăng. `COVER` chỉ bật khi David yêu cầu.
+- **Khung ba đoạn** (khối 06): mở đầu đại diện là teaser nguyên văn (`teaser.py`, một ý trọn nguyên văn, tối đa khoảng 30 giây với tập trên 3 phút, chiếu lặp, tập vẫn giữ trọn), rồi intro riêng 3–6 giây (`IntroTitle` chỉ có chữ "TRAINER DAVID CƯỜNG" trên cảnh minh hoạ đẹp nhất của tập), rồi nội dung. Không bìa ghép trước video. Ảnh bìa là tệp riêng ở bước phát hành: **thumbnail** ngang khi xuất ngang VÀ đăng YouTube, **ảnh bìa dọc** 1080×1920 khi xuất dọc. `COVER` chỉ bật khi David yêu cầu.
 - **Không ghi số tập, ngày ghi âm hay bất kỳ thông tin phát hành nào lên video** — Claude không đặt `STAGE.episode`, không hỏi; dải đáy chỉ có thanh thời gian.
 - **Thanh thời gian** nằm ở đáy vùng an toàn (thời gian đã chạy · "còn m:ss") suốt video, trên mọi cảnh — trừ podcast dọc trích ngắn: không có thanh thời gian (không video nào có thẻ cuối; `asset-library/shared-identity.md` mục 1 "Thành phần cố định").
 - **Màn chốt** `callToAction` cuối video: ô câu chốt giữa sân khấu là **nguyên văn câu David nói cuối tập** (shared-rules 1). "Vấn đề / Kết quả" chỉ dùng ở bài đăng; "gỡ" chỉ đưa lên video khi David nói trong tập.
@@ -50,7 +50,7 @@ Luật chung về video ở `../shared-rules.md` (chữ đúng lời David, khô
 |---|---|---|
 | 1 | Môi trường + dự án (mục dưới) · khung xuất *(bước nhẹ)* | [01](../modules/01-transcription/README.md) · [04](../modules/04-framing/README.md) |
 | 2 | Chép lời + phụ đề *(chép lời là bước nhẹ)* | [01](../modules/01-transcription/README.md) · [03](../modules/03-captions/README.md) |
-| 2b | Thumbnail (ngang + YouTube): mẫu không có khuôn mặt gồm nền hoạ tiết + một hình theo ý của tập + tiêu đề ngắn + "DAVID · PODCAST", không lộ các bước giải pháp | [14](../modules/14-thumbnail/README.md) |
+| 2b | Thumbnail (ngang + YouTube) hoặc ảnh bìa dọc (xuất dọc): mẫu không có khuôn mặt gồm nền hoạ tiết + một hình theo ý của tập + tiêu đề ngắn + "DAVID · PODCAST", không lộ các bước giải pháp | [14](../modules/14-thumbnail/README.md) |
 | 3 | Tách lượt người nói (`PY=$(zsh $SKILL/scripts/install-python.sh)` → `$PY $SKILL/scripts/split-speaker-turns.py "$P" [số người]` — **podcast 1 người ghi `1`**, nếu không ghi thì cách dự phòng mặc định là 2 người) · sóng âm (`$PY $SKILL/scripts/audio-envelope.py "$P"`) · sân khấu, TOPICS, PHẦN n, nền lắng | [12](../modules/12-podcast-stage/README.md) |
 | 4 | Phong cách · **tuyến nội dung → nhạc nền** (`project.route`, bắt buộc) | [10](../modules/10-brand-identity/README.md) · [09](../modules/09-audio/README.md) |
 | 5–6 | Chẩn đoán (`python3 -I $BASE/scripts/diagnosis.py "$P"` + mục `## Chẩn đoán` trong `scene-plan.md`, thiếu thì công cụ chặn render) → tự chọn lớp thông tin, kiểu cảnh ([selection-guide](../layout-design/selection-guide.md)) · cảnh minh hoạ (bố cục tự cân) · màn chốt nguyên văn | [07](../modules/07-illustration-scenes/README.md) · [08](../modules/08-ending/README.md) |
@@ -100,10 +100,10 @@ Podcast 15 phút: sân khấu mất khoảng 25 phút, phụ đề khoảng 10 p
 Âm thanh được kiểm như khối 17 (chuẩn khối âm thanh (khối 09); nguồn để so sánh tiếng rè là `audio.wav`), thời lượng bằng `audio.wav` (+ màn kết YouTube nếu có).
 
 ### 10. Phát hành + bàn giao
-Phát hành theo `../shared-rules.md` mục 7. Thumbnail podcast (khi có):
-`THUMB_HINH=<hình> THUMB_TAG=PODCAST zsh $BASE/scripts/thumbnail.sh "$P" - "<DÒNG 1>" "<DÒNG 2>" 1|2` (khối 14, chữ do Claude tự chọn).
+Phát hành theo `../shared-rules.md` mục 7. Thumbnail podcast khi xuất ngang, ảnh bìa dọc khi xuất dọc (thêm `THUMBNAIL_FRAME=vertical` ở đầu lệnh):
+`THUMBNAIL_ICON=<hình> THUMBNAIL_TAG=PODCAST zsh $BASE/scripts/thumbnail.sh "$P" - "<DÒNG 1>" "<DÒNG 2>" 1|2` (khối 14, chữ do Claude tự chọn).
 Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md`.
-Claude gửi `final-video.mp4` (+ thumbnail nếu có) (SendUserFile). Báo cáo tiếng Việt: người nói (tên/vai trò, tỉ lệ, chỗ chưa chắc chắn), danh sách cảnh + TOPICS theo mốc, `image-credits.txt` nếu có ảnh, đã kiểm gì / chưa kiểm gì, tên riêng cần xác nhận chính tả, phiếu chấm Tài chính, Thị trường, Con người (`knowledge-base/business-model.md` mục 5b "Phiếu chấm ba phạm trù cho mọi đầu ra giao David").
+Claude gửi `final-video.mp4` kèm thumbnail ngang hoặc ảnh bìa dọc (SendUserFile). Báo cáo tiếng Việt: người nói (tên/vai trò, tỉ lệ, chỗ chưa chắc chắn), danh sách cảnh + TOPICS theo mốc, `image-credits.txt` nếu có ảnh, đã kiểm gì / chưa kiểm gì, tên riêng cần xác nhận chính tả, phiếu chấm Tài chính, Thị trường, Con người (`knowledge-base/business-model.md` mục 5b "Phiếu chấm ba phạm trù cho mọi đầu ra giao David").
 
 ## Bảng phụ thuộc (sửa X thì chạy lại Y)
 | Sửa | Chạy lại |
@@ -127,7 +127,7 @@ Claude gửi `final-video.mp4` (+ thumbnail nếu có) (SendUserFile). Báo cáo
 │                    <id>.mov (cảnh, nền trong suốt) · captions.mov (phụ đề + thanh thời gian)
 ├── motion/src/      scenes.js (STAGE, TOPICS, SCENES) · captions.js · speakers.js · audio-envelope.js · podcast-frame.js · theme.js
 ├── checks/           source-trim.txt (chỉ khi trim-excess) · source/ (transcript, words) · speakers.md · stills.jpg · contact-sheet.jpg
-├── publishing/  publishing.md · thumbnail-1.jpg · thumbnail-2.jpg
+├── publishing/  publishing.md · thumbnail-1.jpg · thumbnail-2.jpg (xuất ngang) · cover-vertical-1.jpg · cover-vertical-2.jpg (xuất dọc)
 ├── images/ · scene-plan.md · image-credits.txt · metrics.md
 └── final-video.mp4
 ```
@@ -139,7 +139,7 @@ Claude gửi `final-video.mp4` (+ thumbnail nếu có) (SendUserFile). Báo cáo
 4. Hình phủ khoảng 30% thời lượng, dày hơn ở đoạn khó, không để trống lâu ở phần đầu.
 5. Phụ đề đúng chữ, đủ dấu, khớp lượt người nói; không có gì tràn vùng đỏ.
 6. Âm lượng và thời lượng khớp bản âm thanh gốc.
-7. Đủ gói phát hành (tiêu đề, chương, teaser làm mở đầu đại diện, thumbnail không có khuôn mặt nếu xuất ngang, mẫu số liệu).
+7. Đủ gói phát hành (tiêu đề, chương, teaser làm mở đầu đại diện, thumbnail không có khuôn mặt nếu xuất ngang, ít nhất hai ảnh bìa dọc không có khuôn mặt nếu xuất dọc, mẫu số liệu).
 
 ## Tài liệu kèm (chỉ đọc khi bước cần, khi cân nhắc đổi luật hoặc gỡ lỗi)
 - `references/podcast-design.md` — cấu tạo sân khấu, chọn cảnh cho lời hội thoại, vùng giữa.

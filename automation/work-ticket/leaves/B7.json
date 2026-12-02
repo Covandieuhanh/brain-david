@@ -169,16 +169,18 @@
   },
   {
    "id": "publishing",
-   "name": "Gói phát hành: tiêu đề, chương, teaser khi đủ dài, thumbnail không mặt khi ngang, mẫu số liệu",
+   "name": "Gói phát hành: tiêu đề, chương, teaser khi đủ dài, thumbnail không mặt khi ngang, ảnh bìa dọc không mặt khi dọc, mẫu số liệu",
    "read": [
     "{REPO}/skills/video-production/modules/15-publishing/README.md",
-    "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md"
+    "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md",
+    "{REPO}/skills/video-production/modules/14-thumbnail/README.md"
    ],
    "evidence": [
     "publishing/publishing.md"
    ],
    "checks": [
-    "grep -qi 'tiêu đề' {PROJECT}/publishing/publishing.md"
+    "grep -qi 'tiêu đề' {PROJECT}/publishing/publishing.md",
+    "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-cover-image.py {PROJECT}"
    ],
    "skippable_when": "clip highlight dựng bằng create-podcast.sh (tên highlight-*): gói đăng của clip nằm ở phiếu B8"
   },

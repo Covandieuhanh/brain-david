@@ -72,14 +72,15 @@ khối âm thanh (khối 09). Khi sửa nhận diện thì giữ đồng bộ c�
 ## 7. Phát hành (bước cuối của MỌI skill — chuẩn MrBeast / Paddy Galloway; cách làm: khối 15)
 Ghi `<dự án>/publishing/publishing.md`:
 - **3 tiêu đề** (tối đa 60 ký tự, một ý, gây tò mò nhưng đúng ý video) xếp theo độ mạnh; tiêu đề và thumbnail **bổ sung** cho nhau, không lặp chữ. Cách viết tiêu đề, chữ trên thumbnail, mô tả: `modules/15-publishing/packaging-standard.md`.
-- **Thumbnail** chỉ làm khi video xuất ngang VÀ đăng YouTube; luật và mẫu ở khối thumbnail (khối 14). **Video dọc**: không ghép bìa trước video (giây đầu dành cho câu mở); ghi **mốc khung bìa đề xuất** (giây) để David chọn khi đăng.
+- **Thumbnail ngang** chỉ làm khi video xuất ngang VÀ đăng YouTube; luật và mẫu ở khối thumbnail (khối 14).
+- **Ảnh bìa dọc:** mọi video xuất dọc (bản dài dọc, từng clip highlight dọc, podcast dọc) có ít nhất hai ảnh bìa dọc 1080×1920, mỗi ảnh một ý tưởng khác nhau; luật và mẫu ở khối thumbnail (khối 14). Ảnh bìa là tệp riêng, David tải lên làm ảnh bìa khi đăng Reels, TikTok hay Shorts. Ảnh bìa không ghép vào đầu video, vì giây đầu dành cho câu mở. Claude vẫn ghi thêm giây của khung nên chọn làm bìa, dùng cho nền tảng chỉ cho chọn khung có sẵn trong video.
 - **Video trên 3 phút đăng YouTube** (với mọi video trên 3 phút, ngang hay dọc, Claude tự quyết theo hướng nội dung và `brand-profiles/channel.json`, ghi trong báo cáo):
   - **Màn kết YouTube 15–20 s**: 1 video/podcast `project.youtubeEndSeconds = 20` (ghi sau bước làm sạch — apply-cleanup.py viết lại projects.js);
     vlog ghép `"youtube_end_seconds": 20` trong plan.json. Ghi vào publishing.md: "gắn màn kết trong YouTube Studio: 2 video (trái/phải hoặc trên/dưới) + nút đăng ký (tròn giữa dưới)".
   - **Chương YouTube**: `python3 -I edit-video-by-style/scripts/chapters.py <dự án>` → `publishing/chapters.txt` dán vào mô tả.
   - **Teaser** (câu then chốt, trọn câu, nguyên văn; số câu và độ dài do Claude tự chọn theo nội dung) khi video đủ dài để người xem cần một lời mời xem tiếp (podcast, nói trước camera, vlog nói chuyện): sau render, chọn các câu then chốt (trọn câu, nguyên văn) → `python3 -I edit-video-by-style/scripts/teaser.py <dự án> <từ-đến> …` (chạy TRƯỚC chapters.py).
 - Mô tả bài đăng và bình luận ghim theo luật kênh (khối 15), hashtag theo `brand-profiles/david-brand-voice.md`.
-- Gửi David: video, thumbnail (SendUserFile), tiêu đề.
+- Gửi David: video, thumbnail hoặc ảnh bìa dọc (SendUserFile), tiêu đề.
 
 ## 8. Quy trình chung
 

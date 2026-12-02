@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Mẫu ảnh bìa Zalo cá nhân 640x700, cùng bộ với ảnh bìa Facebook (cover-template.html): ảnh nền khung vuông không có người do ChatGPT tạo, chữ do mẫu này đặt để đúng dấu tiếng Việt.
+     Vùng an toàn: các trang hướng dẫn ghi Zalo có thể chỉ hiện dải giữa 640x340 (y khoảng 180–520), nên toàn bộ chữ nằm trong dải đó và căn giữa.
+     Ảnh đại diện Zalo nằm giữa, đè mép dưới ảnh bìa, nên chữ dừng trước y khoảng 450 và ảnh nền để trống cột giữa.
+     Ảnh nền đặt cạnh tệp này với tên background.png; chỉnh vị trí ở biến --background-left, --background-top, --background-width. -->
+<html lang="vi"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@300;400;500&display=block" rel="stylesheet">
+<style>
+  :root{--background-left:-45px;--background-top:-15px;--background-width:745px}
+  html,body{margin:0;padding:0;background:#111111}
+  .cover{position:relative;width:640px;height:700px;overflow:hidden;background:#111111;font-family:'Be Vietnam Pro',sans-serif}
+  .background{position:absolute;left:var(--background-left);top:var(--background-top);width:var(--background-width)}
+  .vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.6) 0%,rgba(17,17,17,0) 30%,rgba(17,17,17,0) 75%,rgba(17,17,17,.55) 100%)}
+  .text-shade{position:absolute;left:50%;top:150px;width:600px;height:340px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(17,17,17,.88) 0%,rgba(17,17,17,.75) 45%,rgba(17,17,17,0) 72%)}
+  .text{position:absolute;left:0;right:0;top:205px;text-align:center;white-space:nowrap}
+  .title{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:58px;line-height:1.05;color:#F4F2EE;margin:0;letter-spacing:4px;text-transform:uppercase}
+  .rule{width:110px;height:1px;margin:18px auto 16px;background:linear-gradient(90deg,rgba(231,147,119,0),#E79377,rgba(231,147,119,0))}
+  .line{display:block;font-weight:400;font-size:19px;line-height:1.35;letter-spacing:.3px;color:#E6E2DA}
+  .line + .line{margin-top:12px;padding-top:12px;background:linear-gradient(90deg,rgba(231,147,119,0),rgba(231,147,119,.6),rgba(231,147,119,0)) top center/40px 1px no-repeat}
+</style></head><body>
+<div class="cover">
+  <img class="background" src="background.png" alt="">
+  <div class="vignette"></div>
+  <div class="text-shade"></div>
+  <div class="text">
+    <h1 class="title">Cố vấn điều hành</h1>
+    <div class="rule"></div>
+    <span class="line">Định hướng &amp; tái cấu trúc<br>mô hình kinh doanh cá nhân</span>
+    <span class="line">Trainer giải pháp công nghệ &amp; AI</span>
+  </div>
+</div>
+<script>
+  // Địa chỉ có đuôi #text-only thì ẩn ảnh nền, để công cụ mô phỏng đo đúng khung chữ.
+  if (location.hash === '#text-only') document.querySelector('.background').style.display = 'none';
+</script>
+</body></html>

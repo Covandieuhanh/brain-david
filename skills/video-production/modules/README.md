@@ -22,8 +22,8 @@ Khi sửa một cách làm, người sửa chỉ sửa đúng một khối (READ
 | [11-montage](11-montage/README.md) | Ghép cảnh từ nhiều clip: hiểu clip, giữ/bỏ, bản đồ liên kết, khung vlog, cut-list.js | ghép vlog, highlight người nói |
 | [12-podcast-stage](12-podcast-stage/README.md) | Sân khấu podcast: tên tập, ý đang bàn (TOPICS + PHẦN n), sóng âm theo người nói, nền lắng | podcast, highlight từ podcast |
 | [13-select-highlights](13-select-highlights/README.md) | Chọn khoảnh khắc highlight: lập bản đồ toàn bộ video, tự chọn ý theo 4 câu hỏi, chọn câu, bố trí lời kêu gọi, cắt và kiểm lời | highlight |
-| [14-thumbnail](14-thumbnail/README.md) | Thumbnail YouTube 1280×720 (chỉ video ngang đăng YouTube): quay hình = mặt + tối đa 3 tầng chữ; podcast = bìa không mặt | làm video, ghép vlog, podcast |
-| [15-publishing](15-publishing/README.md) | Phát hành: 3 tiêu đề, mô tả, mốc khung bìa, chương YouTube, teaser, bình luận ghim | cả 4 |
+| [14-thumbnail](14-thumbnail/README.md) | Thumbnail YouTube 1280×720 (video ngang đăng YouTube) và ảnh bìa dọc 1080×1920 (mọi video dọc): quay hình = ChatGPT tạo từ khung thật; podcast = bìa không mặt | làm video, ghép vlog, podcast |
+| [15-publishing](15-publishing/README.md) | Phát hành: 3 tiêu đề, mô tả, thumbnail ngang hoặc ảnh bìa dọc, chương YouTube, teaser, bình luận ghim | cả 4 |
 | [16-metrics-analysis](16-metrics-analysis/README.md) | Số liệu sau đăng (báo lỗi, không quyết định): ảnh chụp số liệu 7 ngày → metrics.md | cả 4 |
 | [17-quality-control](17-quality-control/README.md) | Dựng và kiểm tra: chụp thử từng cảnh, render, ghép bản cuối, rà soát khung / âm lượng / tiếng rè | cả 4 |
 | [19-posting](19-posting/README.md) | Tạm ngưng: Claude không đăng, David tự đăng (gói đăng ở khối 15); giữ cách đăng, hẹn giờ để tham khảo | multichannel-distribution |

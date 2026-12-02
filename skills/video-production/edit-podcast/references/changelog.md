@@ -4,6 +4,9 @@ description: "Nhật ký thay đổi skill dựng podcast: quyết định của
 
 # Nhật ký thay đổi — edit-podcast (quyết định của người dùng và lý do)
 
+## 02/12/2026 — Ảnh bìa dọc không mặt khi xuất dọc
+- David xác nhận hai lần: mọi video xuất dọc có ít nhất hai ảnh bìa dọc 1080×1920 (chi tiết ở nhật ký thay đổi của edit-video-by-style cùng ngày). Podcast dọc dùng mẫu bìa không mặt ở khung dọc (`THUMBNAIL_FRAME=vertical`). Sửa luôn lệnh ở mục 10 đang dùng tên biến cũ `THUMB_HINH`, `THUMB_TAG` (script đã đổi thành `THUMBNAIL_ICON`, `THUMBNAIL_TAG`).
+
 ## Tái bản 3 — 14/11/2026: bản luật viết lại từ bảng projects/upgrades/republish-3-video.md
 - Claude bỏ dấu ngày, lời kể, chỗ ngược luật khỏi bản luật; mục "Nhật ký" cuối SKILL.md chuyển về đây:
 - 2026-11-08 · chuẩn hoá (`projects/standardize-skills.md` bước 3): hỏi một lần đầu + giữ cổng chụp thử trước render (06/11) thay "chạy một mạch không hỏi"; bỏ thẻ tên tập mở đầu (N2); màn chốt nguyên văn (N4); bỏ con số nhịp 60–120 s, 40–60 s (N6), giữ cỡ chữ đã chốt; phụ đề dọc cụm 5–8 chữ cỡ 58 (08/11); "bố cục tự cân" thay "2 trạng thái" (C3); sửa chữ "đã cắt"; đọc trước 3 file; bước nhẹ 1·2; rút mô tả; thêm "Tiêu chí nghiệm thu". Chi tiết các quyết định trước: `references/changelog.md`.

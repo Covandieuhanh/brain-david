@@ -38,6 +38,6 @@ table tag tail talking tap target task tasks taste team teaser technical technol
 unclear understand uniqueness unreadable untracked up upgrade upgrades upload uppercase url urlencode usage user
 venv verbatim verification verify version veltrix versions versus vertical via video videos vietnam vietnamese view viewer viewers visual visuals vlog vlogs vocals voice virtual
 wait waiting warnings watch watchdog wav weekly what when whisper white why width window wipe with without woff2 word wording words work workflows working workspace world wrapped write writing wrong
-yml yourself youtube
+yml yourself youtube zalo
 zone
 ```

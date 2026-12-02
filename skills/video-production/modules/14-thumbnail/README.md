@@ -1,28 +1,43 @@
 ---
-description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang, chỉ dùng hình của chính video đó."
+description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang và ảnh bìa dọc 1080×1920 cho mọi video dọc, chỉ dùng hình của chính video đó."
 ---
 
-# Khối 14-thumbnail: Thumbnail YouTube 1280×720 (chỉ video ngang đăng YouTube): quay hình = ChatGPT tạo từ khung thật, bố cục theo ý tưởng; podcast = nền hoạ tiết + hình + tiêu đề
+# Khối 14-thumbnail: Thumbnail YouTube 1280×720 (video ngang đăng YouTube) và ảnh bìa dọc 1080×1920 (mọi video dọc): quay hình = ChatGPT tạo từ khung thật, bố cục theo ý tưởng; podcast = nền hoạ tiết + hình + tiêu đề
 
 **Dùng trong:** làm video, ghép vlog, podcast
 **Đầu vào:** quay hình: khung của CHÍNH video này (gửi ChatGPT) / ảnh David gửi riêng cho video này · podcast không mặt: tiêu đề + tên hình
-**Đầu ra:** publishing/thumb-N.jpg (+ @160)
+**Đầu ra:** publishing/thumbnail-N.jpg (video ngang) · publishing/cover-vertical-N.jpg (video dọc) · kèm bản @160
 **Tham số hồ sơ:** chung: thumbnail.*
 **Sửa khối này thì chạy lại:** —
 
 **File thật (code, một bản duy nhất):**
 - `edit-video-by-style/scripts/thumbnail.sh`
-- `edit-video-by-style/assets/thumbnail-template/`
+- `edit-video-by-style/assets/thumbnail-template/` (khung `thumbnail` 1280×720 và khung `cover-vertical` 1080×1920)
+- `edit-video-by-style/scripts/check-cover-image.py` (bộ kiểm ở bước phát hành của phiếu việc: video dọc thiếu hai ảnh bìa dọc thì không qua)
 
 ## Luật
-- Skill chỉ làm thumbnail khi video xuất **ngang** và đăng YouTube (Claude tự quyết theo hướng nội dung và `channel.json`, ghi báo cáo). Video dọc: chỉ ghi mốc khung bìa đề xuất.
+- Skill làm thumbnail ngang 1280×720 khi video xuất **ngang** và đăng YouTube (Claude tự quyết theo hướng nội dung và `channel.json`, ghi báo cáo). Skill làm ảnh bìa dọc 1080×1920 cho mọi video xuất **dọc** (mục "Ảnh bìa dọc 1080×1920" bên dưới).
 - **Thumbnail video ngang do ChatGPT tạo từ khung hình thật của chính video này** (Claude gửi khung hình kèm yêu cầu qua Chrome). Mỗi thumbnail bắt đầu từ một câu hỏi và một cảm xúc người xem sẽ có; chữ trên thumbnail tối đa năm chữ, được viết lại cho gợi tò mò hoặc cảm xúc nhưng chỉ nói điều có trong video; bố cục chọn theo ý tưởng (kiểu hộp tối của Sang Huỳnh là một lựa chọn), được thêm mũi tên, vòng khoanh, cảnh nền hay chia khung khi ý tưởng cần; giữ nguyên mặt David, không logo bên khác; mỗi video ít nhất hai phương án khác ý tưởng. Bản dựng bằng `thumbnail.sh` (kiểu hộp tối) là dự phòng khi ChatGPT lỗi hoặc vẽ mặt khác đi.
 - Cách viết yêu cầu gửi ChatGPT, cách chọn chữ, chọn khung và cách kiểm ảnh trả về: **tiêu chuẩn đóng gói** ở `../15-publishing/packaging-standard.md` (một nguồn chung cho tiêu đề, mô tả và chữ trên thumbnail).
-- Chọn khung: xem `frame-sheet.jpg`/`half_XX.jpg`, lấy khoảnh khắc cảm xúc mạnh nhất, mặt rõ, mắt mở; video ngang thì Claude tự quyết có làm thumbnail theo `channel.json`.
+- Chọn khung: xem `frame-sheet.jpg`/`half_XX.jpg`, lấy khoảnh khắc cảm xúc mạnh nhất, mặt rõ, mắt mở, nhìn về phía máy quay; video ngang thì Claude tự quyết có làm thumbnail theo `channel.json`.
 - Tiêu đề và thumbnail bổ sung cho nhau, không lặp chữ. Người dựng rà soát bản @160 (cỡ điện thoại); nếu không đọc được chữ thì giảm bớt chữ.
 - **Chỉ hình của chính video đang làm:** thumbnail / ảnh bìa / khung bìa lấy từ khung của chính video này (hoặc ảnh David gửi RIÊNG cho video này) — không bao giờ lấy mặt, cảnh, ảnh từ video / dự án khác, kể cả khi "đẹp hơn" hay thuận tiện (trường hợp thumbnail podcast từng lấy mặt từ vlog Miếu Bà Cam là sai). AI không hỏi "lấy ảnh từ video cũ" như một lựa chọn. Podcast không mặt: theo mẫu dưới (hình vẽ theo nội dung là ngoại lệ duy nhất của luật lấy khung từ video).
-- Lệnh bản dự phòng: `THUMBNAIL_TOP=<px> zsh edit-video-by-style/scripts/thumbnail.sh "$P" <giây | cN@giây | ảnh> "<dòng dẫn>" "<DÒNG CHÍNH>" <số> [left|right] [vị trí] [mức phóng]`.
-- Ảnh ChatGPT lưu bằng ảnh chụp vùng phóng to (không tải tệp khi David chưa cho phép), xuất 1280×720 về `publishing/thumbnail-N.jpg` kèm bản @160.
+- Lệnh bản dự phòng: `THUMBNAIL_TOP=<px> zsh edit-video-by-style/scripts/thumbnail.sh "$P" <giây | cN@giây | ảnh> "<dòng dẫn>" "<DÒNG CHÍNH>" <số> [left|right] [vị trí] [mức phóng]`; thêm `THUMBNAIL_FRAME=vertical` ở đầu lệnh thì ra ảnh bìa dọc.
+- Ảnh ChatGPT lưu bằng ảnh chụp vùng phóng to (không tải tệp khi David chưa cho phép), xuất 1280×720 về `publishing/thumbnail-N.jpg` (ảnh bìa dọc: 1080×1920 về `publishing/cover-vertical-N.jpg`) kèm bản @160.
+
+## Ảnh bìa dọc 1080×1920 (mọi video xuất dọc)
+Facebook Reels, TikTok và Shorts hiện ảnh bìa khung dọc, nên mọi video xuất dọc (bản dài dọc, từng clip highlight dọc, podcast dọc) có ít nhất hai ảnh bìa dọc, mỗi ảnh một ý tưởng khác nhau.
+- **Video quay hình:** ChatGPT tạo ảnh từ khung thật của chính video, theo kiểu ảnh bìa video ngắn của Sang Huỳnh (`../../layout-design/reference-sources/sang-huynh-thumbnail-2026-11-30.md`). Kiểu đó gồm hình thật sạch, một hộp tối bo góc nằm phía trên đầu, một dòng dẫn nhỏ chữ thường, một dòng chính chữ hẹp đậm in hoa màu nhấn, tối đa năm chữ. Bố cục khác được dùng khi ý tưởng cần. Yêu cầu gửi ChatGPT: `../15-publishing/packaging-standard.md` mục 5.
+- **Podcast dọc không có mặt người:** dùng mẫu bìa podcast không mặt ở mục dưới, đổi sang khung dọc (`THUMBNAIL_FRAME=vertical`).
+- **Vùng an toàn của Reels:** chữ và mặt không nằm trong khoảng 15 phần trăm phía trên và khoảng 25 phần trăm phía dưới, vì tên trang, chú thích và các nút che hai vùng đó. Chữ đặt ở một phần ba phía trên của vùng giữa.
+- Ảnh bìa là tệp riêng, David tải lên làm ảnh bìa khi đăng; ảnh bìa không ghép vào đầu video. Claude vẫn ghi thêm giây của khung nên chọn làm bìa, dùng cho nền tảng chỉ cho chọn khung có sẵn trong video.
+- Ảnh lưu thành `publishing/cover-vertical-N.jpg`, kèm bản thu nhỏ `@160` để kiểm trên điện thoại. Lệnh dự phòng:
+
+```bash
+THUMBNAIL_FRAME=vertical zsh edit-video-by-style/scripts/thumbnail.sh "$P" <giây | cN@giây | ảnh> "<dòng dẫn>" "<DÒNG CHÍNH>" <số>
+```
+
+Khung dọc tự căn hộp chữ giữa bề ngang, đặt hộp ngay dưới vùng tên trang (`THUMBNAIL_TOP` không nhỏ hơn 290 điểm ảnh), ảnh phủ kín khung (vị trí mặc định "50% 35%", mức phóng mặc định 1).
 
 ## Mẫu ảnh bìa podcast không mặt (mẫu: `standard-samples/thumbnail-podcast/standard.jpg`)
 Video chỉ có tiếng thì bìa **không có mặt người**, kể cả ảnh chụp riêng: bìa phải khớp thứ có trong video. Luật mặt người ở trên chỉ dùng cho video quay hình.
@@ -37,6 +52,9 @@ Video chỉ có tiếng thì bìa **không có mặt người**, kể cả ảnh
 
 ```bash
 THUMBNAIL_ICON=list THUMBNAIL_TAG=PODCAST zsh edit-video-by-style/scripts/thumbnail.sh "$P" - "MÌNH GIỎI" "CÁI GÌ?" 1
-``` `THUMBNAIL_ICON` = `list` hoặc tên trong `ICONS` của `asset-library/icons.jsx` (puzzle, target, people, tree...). Khi thiếu hình phù hợp, người dựng vẽ thêm vào `ICONS`. Nền và hình nằm ở `assets/thumbnail-template/podcast-visuals.jsx`.
+# podcast dọc: thêm THUMBNAIL_FRAME=vertical, hình đặt giữa vùng an toàn, chữ phía trên hình
+```
+
+`THUMBNAIL_ICON` = `list` hoặc tên trong `ICONS` của `asset-library/icons.jsx` (puzzle, target, people, tree...). Khi thiếu hình phù hợp, người dựng vẽ thêm vào `ICONS`. Nền và hình nằm ở `assets/thumbnail-template/podcast-visuals.jsx`.
 
 **Căn cứ:** 5 kênh podcast không mặt có lượt xem cao (Better Version, Tri Kỷ Cảm Xúc, Hieu Nguyen, Vì sao thế nhỉ!, Tư Duy Và Sách) đều dùng hình theo nội dung cộng câu ngắn. Chỉ là mẫu nhỏ, có thể thử thêm bằng Test & Compare của YouTube.
