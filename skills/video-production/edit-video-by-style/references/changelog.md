@@ -4,6 +4,9 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+
+## 03/12/2026: ba thumbnail ngang và ba ảnh bìa dọc
+- Video xuất ngang có ba thumbnail ngang và ba ảnh bìa dọc; video xuất dọc có ba ảnh bìa dọc (trước đây: thumbnail ngang chỉ khi đăng YouTube, ảnh bìa dọc ít nhất hai và chỉ cho video dọc). Lý do: trên Facebook, video ngang hay dọc đều hiện ảnh bìa khung dọc, và luật ba hướng để chọn. `check-cover-image.py` kiểm theo luật mới (David xác nhận hai lần ngày 03/12/2026).
 ## 02/12/2026 — Tách khoảng cách dòng dẫn và dòng chính trên thumbnail và ảnh bìa
 - David: "2 dòng trên dưới đang bị khá sát và dính vào nhau".
 - Sửa: `thumbnail.jsx` tăng khoảng cách dưới dòng dẫn (dọc 18, ngang 12 điểm ảnh) và độ cao dòng chính lên 1,12 để dấu trên chữ in hoa không chạm dòng dẫn; thêm dòng kiểm "Khoảng cách hai dòng chữ" ở `packaging-standard.md` và luật trong khối thumbnail.

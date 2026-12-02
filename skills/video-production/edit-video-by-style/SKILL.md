@@ -154,7 +154,7 @@ Với yêu cầu "Giữ lại đoạn bị cắt"/"cắt thêm đoạn X", Claud
 4. Có motion graphics phù hợp nội dung (vài kiểu, không rối), bố cục tự cân, không che mặt, không có gì tràn vùng đỏ.
 5. Phụ đề đúng chữ, đủ dấu, không bị đè; âm lượng đạt chuẩn chung.
 6. Đã chụp kiểm tra đúng các mốc dễ lỗi trước khi bàn giao.
-7. Đủ gói phát hành (tiêu đề, thumbnail nếu xuất ngang, ít nhất hai ảnh bìa dọc nếu xuất dọc, mẫu số liệu); David không phải sửa lại vì vi phạm luật đã chốt.
+7. Đủ gói phát hành (tiêu đề, ba ảnh bìa dọc, thêm ba thumbnail ngang nếu xuất ngang, mẫu số liệu); David không phải sửa lại vì vi phạm luật đã chốt.
 8. Đã bàn giao bản cuối ngay khi hoàn thành, tải đủ toàn bộ lên Drive `videos/<mã video gốc>/<ngày>-<tên>/ready-to-post/` (cả bản xem dung lượng thấp; kết quả chung của buổi trong tập phân hướng khi tách theo hướng), đã so khớp. Sau khi David chốt: bản cuối ở `<tập>/ready-to-post/` và Drive `videos/<mã video gốc>/<ngày>-<tên>/ready-to-post/` (✅ trên trang `localhost:8765/mac`); đã chạy `clean-episode.py --delete` rồi `save-to-drive.sh`; tập đã lên Drive `videos/<mã video gốc>/<ngày>-<tên>/`, đã xoá trên Mac, đã ghi loại vào `projects/drive-storage.md`; phần ⏸ (làm chưa xong) đã hỏi David.
 
 ## Tài liệu kèm (chỉ đọc khi bước cần, khi cân nhắc đổi luật hoặc gỡ lỗi)

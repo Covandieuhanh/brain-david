@@ -497,7 +497,7 @@ Nguồn áp dụng: [Bản đồ sản xuất video](../maps/video-production.md
 | Tách lượt người nói | Speaker diarization | Phân chia âm thanh theo các lượt của từng người nói; có thể gắn nhãn chưa biết danh tính. |
 | Nhận diện thương hiệu | Brand identity | Tập yếu tố hình, âm và dấu hiệu nhận biết thương hiệu. |
 | Giọng thương hiệu | Brand voice | Cách thương hiệu diễn đạt nhất quán trong giao tiếp. |
-| Ảnh thu nhỏ | Thumbnail | Hình đại diện của nội dung trước khi người xem mở video. |
+| Ảnh thu nhỏ | Thumbnail | Hình đại diện của nội dung trước khi người xem mở video. Trong lời nói, David gọi chung thumbnail là "ảnh bìa": "làm ảnh bìa" cho video nghĩa là làm cả thumbnail ngang (video xuất ngang) và ảnh bìa dọc 1080×1920 theo luật thumbnail và ảnh bìa trong `skills/video-production/shared-rules.md`. |
 | Bản xem trước | Preview | Bản dùng để kiểm tra trước khi hoàn tất hoặc xuất bản. |
 | Thành phẩm | Final deliverable | Tệp hoặc tập tệp hoàn chỉnh được bàn giao cho mục đích đã thống nhất. |
 | Gói phát hành | Publishing package | Thành phẩm và tài liệu cần cho bước đăng, theo yêu cầu của kênh. |

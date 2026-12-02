@@ -24,14 +24,14 @@ Luật phát hành chung (3 tiêu đề, thumbnail ngang, ảnh bìa dọc, màn
 - **Không ghi lên video:** số tập, ngày ghi âm, thông tin phát hành. **Đo:** số người nhắn "gỡ" (khối 16), không lấy lượt xem làm thước đo chính.
 
 ## Cách làm — video thường (làm video, podcast, vlog)
-Người dựng ghi `publishing/publishing.md` (3 tiêu đề, mô tả, hashtag) · **video xuất ngang VÀ David đăng YouTube** (đã hỏi lúc đầu): ít nhất 2 thumbnail khác ý tưởng do ChatGPT tạo từ khung thật (khối 14, `packaging-standard.md` mục 5 "Yêu cầu gửi ChatGPT tạo thumbnail"; dự phòng `thumbnail.sh`), xem bản @160. Video dọc: ít nhất hai ảnh bìa dọc khác ý tưởng (khối 14), kèm giây của khung nên chọn làm bìa.
+Người dựng ghi `publishing/publishing.md` (3 tiêu đề, mô tả, hashtag) · **video xuất ngang**: ba thumbnail ngang khác ý tưởng do ChatGPT tạo từ khung thật (khối 14, `packaging-standard.md` mục 5 "Yêu cầu gửi ChatGPT tạo thumbnail"; dự phòng `thumbnail.sh`), xem bản @160. Mọi video (ngang và dọc): ba ảnh bìa dọc khác ý tưởng (khối 14), kèm giây của khung nên chọn làm bìa.
  Video dài hơn 3 phút đăng YouTube: `project.youtubeEndSeconds = 20` trước render (màn kết), `teaser.py` (> 10 phút) rồi `chapters.py`.
 Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md` (điền phần đầu).
 Gửi `final-video.mp4` kèm thumbnail ngang hoặc ảnh bìa dọc (SendUserFile). Báo cáo ngắn gọn bằng tiếng Việt: danh sách cảnh theo mốc thời gian, nếu có ảnh thì kèm nội dung `image-credits.txt` (dán vào mô tả bài đăng), tên riêng/chữ chưa chắc chính tả, đã kiểm tra gì, chưa kiểm tra gì (ví dụ chưa đăng thử thật). Mẫu báo cáo: `edit-video-by-style/references/handover.md`.
 
 ## Cách làm — highlight
 Gửi `final-video.mp4` và ảnh bìa dọc của từng clip (SendUserFile). Ghi `$P/posting.md` và báo cáo tiếng Việt (một dòng phiếu chấm Tài chính, Thị trường, Con người cho cả đợt clip, `knowledge-base/business-model.md` mục 5b "Phiếu chấm ba phạm trù cho mọi đầu ra giao David"), **cho từng clip**:
-0. **Lịch đăng**: thứ tự clip (A mạnh nhất trước), cách nhau 1–2 ngày, đăng sau video dài; mỗi clip: thẻ tiêu đề (gọn, trọn ý, đúng lời), ít nhất hai ảnh bìa dọc cho mỗi clip (khối 14), kèm giây của khung nên chọn làm bìa (mặc định 0,3 giây), độ dài. Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md`, một bảng cho mỗi clip.
+0. **Lịch đăng**: thứ tự clip (A mạnh nhất trước), cách nhau 1–2 ngày, đăng sau video dài; mỗi clip: thẻ tiêu đề (gọn, trọn ý, đúng lời), ba ảnh bìa dọc cho mỗi clip (khối 14), kèm giây của khung nên chọn làm bìa (mặc định 0,3 giây), độ dài. Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md`, một bảng cho mỗi clip.
 1. **Loại video gốc thì loại highlight**, **ý chính + lời kêu gọi chính của cả video**, **kiểu bố trí** + lý do, **tông** từng đoạn,
    **ý được chừa cho bản đầy đủ**, bốn câu chọn ý + lời đọc nối.
 2. **Bảng cắt** + **tổng độ dài** + kết quả kiểm lời; mọi chữ trên video kèm mốc gốc của nó.

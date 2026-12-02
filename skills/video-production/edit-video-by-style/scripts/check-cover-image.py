@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Kiểm ảnh bìa của gói phát hành (khối thumbnail của bộ dựng video, modules/14-thumbnail).
 
-Video xuất dọc phải có ít nhất hai ảnh bìa dọc 1080×1920 khác nhau (publishing/cover-vertical-1.jpg, cover-vertical-2.jpg)
-kèm bản thu nhỏ @160, vì Facebook Reels, TikTok và Shorts hiện ảnh bìa khung dọc.
-Video xuất ngang thì không bắt buộc ở đây: thumbnail ngang chỉ làm khi đăng YouTube, Claude tự quyết theo channel.json.
+Luật thumbnail và ảnh bìa (shared-rules.md, David xác nhận hai lần ngày 03/12/2026):
+- mọi video có ba ảnh bìa dọc 1080×1920 khác nhau (publishing/cover-vertical-1.jpg đến cover-vertical-3.jpg) kèm bản thu nhỏ @160,
+  vì Facebook (cả video ngang lẫn dọc), Reels, TikTok và Shorts hiện ảnh bìa khung dọc;
+- video xuất ngang có thêm ba thumbnail ngang 1280×720 khác nhau (publishing/thumbnail-1.jpg đến thumbnail-3.jpg) kèm bản thu nhỏ @160.
 Thư mục highlight (không có final-video.mp4 nhưng có các thư mục clip-*) thì bộ kiểm xét từng clip.
 Cách dùng: python3 -I check-cover-image.py <thư mục dự án hoặc thư mục highlight>
 """
@@ -14,7 +15,11 @@ import re
 import subprocess
 import sys
 
-COVER_NAME = re.compile(r'^cover-vertical-(\d+)\.jpg$')
+REQUIRED_COUNT = 3
+IMAGE_KINDS = {
+    'vertical': ('cover-vertical', (1080, 1920), 'ảnh bìa dọc'),
+    'horizontal': ('thumbnail', (1280, 720), 'thumbnail ngang'),
+}
 
 
 def image_size(path):
@@ -39,28 +44,36 @@ def check_project(project):
     if size is None:
         return [f'Không đọc được kích thước của {final_video}, chưa kiểm được ảnh bìa.']
     width, height = size
-    if height <= width:
-        print(f'{project.name}: video xuất ngang, ảnh bìa dọc không bắt buộc; thumbnail ngang làm theo khối thumbnail của bộ dựng video.')
-        return []
+    kinds = ['vertical'] if height > width else ['horizontal', 'vertical']
     errors = []
-    covers = sorted(path for path in (project / 'publishing').glob('cover-vertical-*.jpg') if COVER_NAME.match(path.name))
+    for kind in kinds:
+        errors += check_images(project, kind)
+    if not errors:
+        print(f'{project.name}: đạt, ' + ' và '.join(f'{REQUIRED_COUNT} {IMAGE_KINDS[kind][2]}' for kind in kinds) + ' kèm bản thu nhỏ.')
+    return errors
+
+
+def check_images(project, kind):
+    """Kiểm một loại ảnh (dọc hoặc ngang): đủ ba ảnh đúng kích thước, khác nhau, có bản thu nhỏ."""
+    prefix, required_size, label = IMAGE_KINDS[kind]
+    name_pattern = re.compile(rf'^{re.escape(prefix)}-(\d+)\.jpg$')
+    errors = []
+    images = sorted(path for path in (project / 'publishing').glob(f'{prefix}-*.jpg') if name_pattern.match(path.name))
     fingerprints = {}
-    for cover in covers:
-        cover_size = image_size(cover)
-        if cover_size != (1080, 1920):
-            errors.append(f'{project.name}/{cover.name} phải là ảnh 1080×1920, đang là {"×".join(map(str, cover_size)) if cover_size else "tệp không đọc được"}.')
+    for image in images:
+        size = image_size(image)
+        if size != required_size:
+            errors.append(f'{project.name}/{image.name} phải là ảnh {"×".join(map(str, required_size))}, đang là {"×".join(map(str, size)) if size else "tệp không đọc được"}.')
             continue
-        small = cover.with_name(cover.stem + '@160.jpg')
+        small = image.with_name(image.stem + '@160.jpg')
         if image_size(small) is None:
             errors.append(f'{project.name}: thiếu hoặc hỏng bản thu nhỏ {small.name} để kiểm trên điện thoại.')
-        digest = hashlib.sha256(cover.read_bytes()).hexdigest()
+        digest = hashlib.sha256(image.read_bytes()).hexdigest()
         if digest in fingerprints:
-            errors.append(f'{project.name}: {cover.name} trùng hệt {fingerprints[digest]}; mỗi ảnh bìa phải là một ý tưởng khác.')
-        fingerprints.setdefault(digest, cover.name)
-    if len(fingerprints) < 2:
-        errors.append(f'{project.name}: video dọc cần ít nhất hai ảnh bìa dọc khác nhau ở publishing/cover-vertical-N.jpg, mới có {len(fingerprints)} ảnh hợp lệ.')
-    if not errors:
-        print(f'{project.name}: đạt, {len(fingerprints)} ảnh bìa dọc 1080×1920 kèm bản thu nhỏ.')
+            errors.append(f'{project.name}: {image.name} trùng hệt {fingerprints[digest]}; mỗi {label} phải là một ý tưởng khác.')
+        fingerprints.setdefault(digest, image.name)
+    if len(fingerprints) < REQUIRED_COUNT:
+        errors.append(f'{project.name}: cần {REQUIRED_COUNT} {label} khác nhau ở publishing/{prefix}-N.jpg, mới có {len(fingerprints)} ảnh hợp lệ.')
     return errors
 
 

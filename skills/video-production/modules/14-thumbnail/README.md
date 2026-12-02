@@ -13,7 +13,7 @@ description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang và ảnh b�
 **File thật (code, một bản duy nhất):**
 - `edit-video-by-style/scripts/thumbnail.sh`
 - `edit-video-by-style/assets/thumbnail-template/` (khung `thumbnail` 1280×720 và khung `cover-vertical` 1080×1920)
-- `edit-video-by-style/scripts/check-cover-image.py` (bộ kiểm ở bước phát hành của phiếu việc: video dọc thiếu hai ảnh bìa dọc thì không qua)
+- `edit-video-by-style/scripts/check-cover-image.py` (bộ kiểm ở bước phát hành của phiếu việc: video thiếu ba ảnh bìa dọc, hoặc video ngang thiếu ba thumbnail ngang, thì không qua)
 
 ## Luật
 - Skill làm thumbnail ngang 1280×720 khi video xuất **ngang** và đăng YouTube (Claude tự quyết theo hướng nội dung và `channel.json`, ghi báo cáo). Skill làm ảnh bìa dọc 1080×1920 cho mọi video xuất **dọc** (mục "Ảnh bìa dọc 1080×1920" bên dưới).
@@ -25,8 +25,8 @@ description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang và ảnh b�
 - Lệnh bản dự phòng: `THUMBNAIL_TOP=<px> zsh edit-video-by-style/scripts/thumbnail.sh "$P" <giây | cN@giây | ảnh> "<dòng dẫn>" "<DÒNG CHÍNH>" <số> [left|right] [vị trí] [mức phóng]`; thêm `THUMBNAIL_FRAME=vertical` ở đầu lệnh thì ra ảnh bìa dọc.
 - Ảnh ChatGPT lưu bằng ảnh chụp vùng phóng to (không tải tệp khi David chưa cho phép), xuất 1280×720 về `publishing/thumbnail-N.jpg` (ảnh bìa dọc: 1080×1920 về `publishing/cover-vertical-N.jpg`) kèm bản @160.
 
-## Ảnh bìa dọc 1080×1920 (mọi video xuất dọc)
-Facebook Reels, TikTok và Shorts hiện ảnh bìa khung dọc, nên mọi video xuất dọc (bản dài dọc, từng clip highlight dọc, podcast dọc) có ít nhất hai ảnh bìa dọc, mỗi ảnh một ý tưởng khác nhau.
+## Ảnh bìa dọc 1080×1920 (mọi video)
+Facebook (cả video ngang lẫn dọc), Reels, TikTok và Shorts hiện ảnh bìa khung dọc, nên mọi video có ba ảnh bìa dọc, mỗi ảnh một ý tưởng khác nhau; video xuất ngang có thêm ba thumbnail ngang 1280×720 (luật thumbnail và ảnh bìa trong `../../shared-rules.md`).
 - **Video quay hình:** ChatGPT tạo ảnh từ khung thật của chính video, theo kiểu ảnh bìa video ngắn của Sang Huỳnh (`../../layout-design/reference-sources/sang-huynh-thumbnail-2026-11-30.md`). Kiểu đó gồm hình thật sạch, một hộp tối bo góc nằm phía trên đầu, một dòng dẫn nhỏ chữ thường, một dòng chính chữ hẹp đậm in hoa màu nhấn, tối đa năm chữ. Bố cục khác được dùng khi ý tưởng cần. Yêu cầu gửi ChatGPT: `../15-publishing/packaging-standard.md` mục 5.
 - **Podcast dọc không có mặt người:** dùng mẫu bìa podcast không mặt ở mục dưới, đổi sang khung dọc (`THUMBNAIL_FRAME=vertical`).
 - **Vùng an toàn của Reels:** chữ và mặt không nằm trong khoảng 15 phần trăm phía trên và khoảng 25 phần trăm phía dưới, vì tên trang, chú thích và các nút che hai vùng đó. Chữ đặt ở một phần ba phía trên của vùng giữa.

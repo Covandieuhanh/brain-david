@@ -58,7 +58,7 @@ Vị trí và thành phần cố định theo bộ nhận diện chung `../asset
 13. **Học từ 20 đoạn nổi bật Việt** (`references/learn-from-20-vietnamese-highlights.md`):
     - **Tiêu đề ghim** (mặc định tắt, hồ sơ `pinned_title: false`, vì khung dọc mỗi lúc ít thành phần): ghi `"title"` vào từng option của options.json (thẻ tiêu đề mở đầu là cảnh câu then chốt của mục 7A); `"pin": true` để tiêu đề thu nhỏ thành dải dưới dấu kênh suốt clip tới màn chốt (`pinTitle`).
       Nhánh podcast: `STAGE.title` là tiêu đề.
-    - **Ảnh bìa dọc:** mỗi clip dọc có ít nhất hai ảnh bìa dọc 1080×1920 (khối thumbnail, khối 14); ghi thêm vào posting.md giây của khung nên chọn làm bìa, mặc định 0,3 giây (thẻ tiêu đề và mặt người nói rõ).
+    - **Ảnh bìa dọc:** mỗi clip có ba ảnh bìa dọc 1080×1920, clip ngang có thêm ba thumbnail ngang (khối thumbnail, khối 14); ghi thêm vào posting.md giây của khung nên chọn làm bìa, mặc định 0,3 giây (thẻ tiêu đề và mặt người nói rõ).
     - **Cảnh phản ứng**: nguồn có khán giả hoặc người dẫn thì piece thêm `"reaction": {"at": <giây nguồn ngay sau cụm đắt>, "from": <giây nguồn có mặt người nghe>, "duration": 0.8–1.5}` — hình người nghe, tiếng người nói vẫn chạy.
     - **Danh sách đếm / hướng dẫn từng bước**: giữ đủ các ý trong danh sách để ý được trọn.
 

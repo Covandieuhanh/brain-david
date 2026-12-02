@@ -139,7 +139,7 @@ Claude gửi `final-video.mp4` kèm thumbnail ngang hoặc ảnh bìa dọc (Sen
 4. Hình phủ khoảng 30% thời lượng, dày hơn ở đoạn khó, không để trống lâu ở phần đầu.
 5. Phụ đề đúng chữ, đủ dấu, khớp lượt người nói; không có gì tràn vùng đỏ.
 6. Âm lượng và thời lượng khớp bản âm thanh gốc.
-7. Đủ gói phát hành (tiêu đề, chương, teaser làm mở đầu đại diện, thumbnail không có khuôn mặt nếu xuất ngang, ít nhất hai ảnh bìa dọc không có khuôn mặt nếu xuất dọc, mẫu số liệu).
+7. Đủ gói phát hành (tiêu đề, chương, teaser làm mở đầu đại diện, ba ảnh bìa dọc không có khuôn mặt, thêm ba thumbnail ngang không có khuôn mặt nếu xuất ngang, mẫu số liệu).
 
 ## Tài liệu kèm (chỉ đọc khi bước cần, khi cân nhắc đổi luật hoặc gỡ lỗi)
 - `references/podcast-design.md` — cấu tạo sân khấu, chọn cảnh cho lời hội thoại, vùng giữa.
