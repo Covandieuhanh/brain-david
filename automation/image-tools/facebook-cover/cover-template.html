@@ -2,7 +2,8 @@
 <!-- Mẫu ảnh bìa Facebook cá nhân 1640x624, tông sang trọng: ảnh nền không có người do ChatGPT tạo (không gian phòng điều hành tối, chất liệu đá đen, kính, kim loại, đường sáng đồng hồng mảnh; nửa phải tối trống), chữ do mẫu này đặt để đúng dấu tiếng Việt.
      Ảnh bìa không cần mặt David vì trang đã có ảnh đại diện (David góp ý 02/12/2026).
      Vùng an toàn: chữ nằm trong x 280–1360 vì điện thoại cắt hai bên; ảnh đại diện đè góc dưới trái (trên điện thoại tới khoảng x 800, y từ 390), nên chữ đặt bên phải.
-     Ảnh nền đặt cạnh tệp này với tên background.png; chỉnh vị trí ảnh nền ở biến --background-left, --background-top, --background-width. Đổi chữ ở các phần tử có lớp role, name, line. -->
+     Ảnh nền đặt cạnh tệp này với tên background.png; chỉnh vị trí ảnh nền ở biến --background-left, --background-top, --background-width. Đổi chữ ở các phần tử có lớp title, line.
+     Không hiển thị tên David vì Facebook đã hiện tên dưới ảnh đại diện; chức danh là chữ lớn nhất; ảnh nền phải gợi được công việc (sơ đồ tổ chức, mạng nút AI, quân cờ) và không chạm chữ (David góp ý 02/12/2026). -->
 <html lang="vi"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@300;400;500&display=block" rel="stylesheet">
 <style>
@@ -11,11 +12,10 @@
   .cover{position:relative;width:1640px;height:624px;overflow:hidden;background:#111111;font-family:'Be Vietnam Pro',sans-serif}
   .background{position:absolute;left:var(--background-left);top:var(--background-top);width:var(--background-width)}
   .vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.55) 0%,rgba(17,17,17,0) 22%,rgba(17,17,17,0) 78%,rgba(17,17,17,.6) 100%)}
-  .text-shade{position:absolute;right:0;top:0;bottom:0;width:820px;background:linear-gradient(90deg,rgba(17,17,17,0) 0%,rgba(17,17,17,.5) 40%,rgba(17,17,17,.5) 100%)}
-  .text{position:absolute;left:860px;top:172px;width:460px;white-space:nowrap}
-  .role{font-weight:500;font-size:20px;letter-spacing:7px;text-transform:uppercase;color:#E79377;margin:0 0 10px}
-  .name{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:96px;line-height:1.05;color:#F4F2EE;margin:0;letter-spacing:5px}
-  .rule{width:150px;height:1px;background:linear-gradient(90deg,#E79377,rgba(231,147,119,0));margin:26px 0 24px}
+  .text-shade{position:absolute;right:0;top:0;bottom:0;width:940px;background:linear-gradient(90deg,rgba(17,17,17,0) 0%,rgba(17,17,17,.7) 9%,rgba(17,17,17,.9) 16%,rgba(17,17,17,.9) 100%)}
+  .text{position:absolute;left:840px;top:150px;width:500px;white-space:nowrap}
+  .title{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:100px;line-height:1.12;color:#F4F2EE;margin:0;letter-spacing:5px;text-transform:uppercase}
+  .rule{width:150px;height:1px;background:linear-gradient(90deg,#E79377,rgba(231,147,119,0));margin:28px 0 24px}
   .focus{display:flex;flex-direction:column;gap:12px}
   .line{font-weight:400;font-size:27px;letter-spacing:.5px;color:#E6E2DA}
 </style></head><body>
@@ -24,8 +24,7 @@
   <div class="vignette"></div>
   <div class="text-shade"></div>
   <div class="text">
-    <p class="role">Cố vấn điều hành</p>
-    <h1 class="name">DAVID TRẦN</h1>
+    <h1 class="title">Cố vấn<br>điều hành</h1>
     <div class="rule"></div>
     <div class="focus">
       <span class="line">Định hướng &amp; tái cấu trúc nhân sự</span>
