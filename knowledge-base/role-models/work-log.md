@@ -6,6 +6,12 @@ description: "Nhật ký hình mẫu: mỗi lần nghiên cứu một mục — 
 
 Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số mẫu · kết luận · áp dụng. Luật: [README](README.md).
 
+## 03/12/2026 — 1.8 bộ nhận diện kênh YouTube chia sẻ phát triển bản thân
+- Câu hỏi: khán giả của các kênh chia sẻ phát triển bản thân thành công thích ảnh đại diện, ảnh bìa, mô tả, tên, tiêu đề thế nào.
+- Mẫu: 12 kênh (7 Việt Nam, 5 quốc tế), đo số người theo dõi, trung vị lượt xem và độ dài 15 video mới nhất bằng `yt-dlp`.
+- Kết luận: mặt thật cười chiếm phần lớn khung tròn trên nền một màu; ảnh bìa tối giản chỉ tên và một câu; tên là tên người hoặc ý tưởng kèm tên; mô tả ngắn, xưng "mình"; tiêu đề mở bằng vấn đề người xem; khán giả thể loại này quen video dài.
+- Áp dụng: bộ nhận diện kênh "4 phút mỗi ngày cùng David Cường" (ảnh đại diện nền san hô đồng, ảnh bìa hai cấp chữ, quy tắc tiêu đề trong kế hoạch).
+
 ## 02/12/2026 — 1.7 ấn phẩm thương hiệu nổi tiếng, cách bớt vẻ AI
 - Câu hỏi: vì sao ảnh trông như AI tạo, và ấn phẩm của thương hiệu nổi tiếng làm gì để trông như do người thiết kế.
 - Mẫu: 13 dòng (Monocle, OpenAI, Geist cho Anthropic, Stripe Press, Pentagram Yale, Leica, Base Design Saigon, Rice Creative, Pentagram cho The New York Times Magazine, thí nghiệm nhận diện ảnh AI, hướng dẫn OpenAI; Coca-Cola 2024 và Techcombank để không lấy). Bảy dòng chỉ thấy trong kết quả tìm kiếm, đã ghi rõ.
@@ -66,3 +72,7 @@ Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số 
 
 ## 04/11/2026 — 4.1 khung lãnh đạo (CCL)
 - Hồ sơ CCL 42 trang, chuyển thành bản văn bản 07/11. Áp dụng: khung ba tầng làm chủ, thuật ngữ dịch chuẩn.
+
+## 03/12/2026 — 1.6 thiệp mời nhiều chữ (5 hình mẫu có giải thiết kế)
+- Vòng một học nhầm hình mẫu ít chữ, David chấm kém thẩm mỹ; vòng hai học thiệp và chương trình hội nghị nhiều chữ (Type Directors Club, D&AD, Red Dot).
+- Áp dụng: ba hướng thư mời Veltrix 06/12/2026 (lưới Thuỵ Sĩ, bìa tạp chí, foil vàng), chữ nhỏ nhất 13 điểm ảnh, khoảng trống 44–62%, vàng dưới 1%; mục 7 "Nghiệm thu" của `skills/image-design-standard.md`.

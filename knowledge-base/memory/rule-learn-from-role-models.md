@@ -13,4 +13,6 @@ David 23/11/2026: *"không có cái gì ở trên cuộc đời này là chưa c
 quy trình gốc bước 2 (tra) và bước 6 (đối chiếu). Học nguyên lý, không sao chép từng hiệu ứng rời: [[rule-learning-is-additive]]. Học cho skill theo số liệu:
 skill `continuous-learning` Việc 2. Hình mẫu cho công ty Veltrix ghi ở bộ não công ty [[knowledge-base-company-brain]].
 
+David 03/12/2026, về bộ ảnh kênh YouTube: *"làm kênh là cho khán giả xem, vậy nên cứ lấy tiêu chí từ khán giả xem cùng 1 thể loại các hình mẫu thành công thì họ thích cái gì là được"*. Sản phẩm cho khán giả thì tiêu chí nghiệm thu là điều khán giả của hình mẫu cùng thể loại đang chọn, không phải ý thích của người làm hay của David; luật ở `role-models/README.md` điểm 6 "Sản phẩm cho khán giả thì tiêu chí lấy từ khán giả". Hỏi David "có duyệt bộ ảnh không" sau khi đã chấm đạt bảng tiêu chí là thừa; chỉ hỏi điều chỉ David quyết được.
+
 Gốc: khối 2 (Hành động) của root-thinking.md — bí thì giải bài tương tự đã có người giải thành công, và hình mẫu cho mốc để đối chiếu kết quả khi giao.

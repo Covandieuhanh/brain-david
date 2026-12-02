@@ -49,6 +49,18 @@ Nghiên cứu 02/12/2026 cho thiệp ngang hội thảo Veltrix ngày 06/12/2026
 | Nielsen Norman Group "Visual hierarchy" (quốc tế, nghiên cứu) · nngroup.com/articles/visual-hierarchy-ux-definition | tổ chức nghiên cứu trải nghiệm người dùng hàng đầu | không quá hai yếu tố lớn; ba cấp cỡ chữ; nhấn bằng độ sáng tối; thử nheo mắt | ba cấp chữ của thiệp ngang |
 | Backdrop và thiệp đen vàng Veltrix 26/11/2026 (Việt Nam, nội bộ) · `~/Documents/brain-veltrix/projects/workshop-2026-12-06/sources/` | đã dùng ở sự kiện trước | phong cách đen vàng, doanh nhân bên cửa kính thành phố | giữ phong cách; sửa lỗi vàng ở mọi chỗ |
 
+**Thiệp mời nhiều chữ (đủ chương trình, bảng vấn đề, đặt chỗ)** — nghiên cứu 03/12/2026 sau khi vòng một bị chấm kém thẩm mỹ vì học nhầm hình mẫu ít chữ ở bảng trên. Bằng chứng là giải thưởng thiết kế; các con số ngưỡng bên dưới là đề xuất, chưa kiểm chứng bằng số liệu khách.
+
+| Hình mẫu | Bằng chứng | Học được | Đã dùng |
+|---|---|---|---|
+| Chương trình hội nghị Brand New Conference 2012 (quốc tế) | giải Best in Show của Type Directors Club | lưới trước, chữ sau; nội dung gom thành khối đơn vị lặp lại | hướng lưới Thuỵ Sĩ trên giấy ngà, ba cột phạm trù cùng một khuôn |
+| Bộ ấn phẩm TypeCon 2014 (quốc tế) | giải Wood Pencil của D&AD | tối đa bốn cấp chữ, nhấn bằng độ đậm thay vì thêm màu | bốn cấp chữ ở cả ba hướng |
+| Ấn phẩm TEDx Houses of Parliament (quốc tế) | chưa đo | nhiều thông tin vẫn sạch khi có vạch kẻ mảnh và khoảng trắng đều | vạch kẻ mảnh chia khối ở hướng lưới và hướng tạp chí |
+| Bộ nhận diện giải RTS Cambridge 2024 (quốc tế) | giải Yellow Pencil của D&AD | chữ có chân lớn kết hợp chữ không chân nhỏ cho thông tin phụ | hướng bìa tạp chí: tiêu đề chữ có chân, thân chữ không chân |
+| Thiệp Golden Camera 46, SCAD FASH × Pierre Cardin (quốc tế) | giải Red Dot | dập foil vàng trên nền đen: vàng chỉ ở điểm nhấn, khung mảnh, bố cục đối xứng | hướng thiệp foil vàng; vàng đo được dưới 1% diện tích |
+
+Bài học: thiệp nhiều chữ phải học từ hình mẫu cùng loại nhiều chữ; ảnh chủ đạo ít chữ (Adobe MAX, Apple) chỉ dùng cho tông màu, không dùng cho bố cục. Kết quả vòng hai: `~/Documents/brain-veltrix/projects/workshop-2026-12-06/invitation-two-layer/` (ba hướng, bộ sinh `build-overlays.py`).
+
 ## 1.7 Ấn phẩm thương hiệu nổi tiếng, cách làm ảnh AI bớt vẻ AI 🟡
 Nghiên cứu 02/12/2026 theo yêu cầu của David: ảnh do AI tạo phải trông như ấn phẩm của nhà thiết kế, không giống ảnh AI đại trà. Cột bằng chứng ghi rõ nguồn đã mở trang hay chỉ thấy trong kết quả tìm kiếm. Chuẩn rút ra: [chuẩn thiết kế ảnh bằng AI, mục 6 "Bớt vẻ AI"](../../skills/image-design-standard.md).
 
@@ -68,3 +80,28 @@ Nghiên cứu 02/12/2026 theo yêu cầu của David: ảnh do AI tạo phải t
 | Quảng cáo AI của Coca-Cola 2024 và Toys R Us 06/2024 (quốc tế) · adweek.com; nbcnews.com | báo chí ghi phản ứng chê "vô hồn" | **không lấy**: vẻ AI làm khán giả nghi thương hiệu cắt chi phí | lý do phải bớt vẻ AI |
 | Giải Stevie của Techcombank (Việt Nam) | giải chiến lược thương hiệu, không phải giải thiết kế ấn phẩm | **không lấy** làm mẫu thị giác | — |
 
+## 1.8 Bộ nhận diện kênh YouTube chia sẻ phát triển bản thân (ảnh đại diện, ảnh bìa, mô tả, tên) ✅
+Nghiên cứu 03/12/2026 cho kênh "4 phút mỗi ngày cùng David Cường". Đo bằng `yt-dlp` (số người theo dõi, trung vị lượt xem và độ dài của 15 video mới nhất), xem ảnh bìa và ảnh đại diện gốc.
+
+| Hình mẫu | Bằng chứng (03/12/2026) | Học được | Đã dùng |
+|---|---|---|---|
+| Duy Thanh Nguyen (Việt Nam) · youtube.com/channel/UCUuXPlozzyzcC0PHjLh6YaA | 740 nghìn theo dõi; trung vị 433 nghìn lượt xem; video khoảng 29 phút | ảnh bìa tối giản một đèn bàn, tên kênh và một câu; lượt xem trên người theo dõi cao nhất nhóm | ảnh bìa góc bàn đêm, chỉ tên kênh và một câu |
+| Nguyễn Hữu Trí (Việt Nam) · youtube.com/channel/UCmeACgf1NkWm7NQ3RJGRyGw | 1,05 triệu; trung vị 47 nghìn; khoảng 28 phút | ảnh đại diện mặt cười cận cảnh nền sáng; ảnh bìa một câu hứa "đồng hành…" | ảnh đại diện mặt cười, nền sáng |
+| Khánh Vy (Việt Nam) · youtube.com/channel/UCwe0_8ud1vpKbWUHnkagorw | 2,22 triệu; trung vị 173 nghìn; khoảng 20 phút | mô tả mở bằng "Xin chào, mình là…" giọng gần gũi | mô tả xưng "mình" |
+| Câu Hỏi Của Vivian (Việt Nam) · youtube.com/channel/UCOROzJ4IJKDxa0O-PyR_EEg | chưa công khai số theo dõi; trung vị 208 nghìn; khoảng 11 phút | tên kênh là ý tưởng kèm tên người; ảnh bìa chỉ một câu; tiêu đề nói thẳng nỗi đau người xem | tên "4 phút mỗi ngày cùng David Cường"; tiêu đề mở bằng vấn đề của người xem |
+| Giang Ơi (Việt Nam) · youtube.com/channel/UC-AJnWGWhPt3ReFnvzRZ-Kg | 1,67 triệu; trung vị 105 nghìn; khoảng 21 phút | mô tả một câu "ghi lại hành trình…"; mặt cười cận cảnh | mô tả kể hành trình rèn bộ não mỗi ngày |
+| The Quinnverse (Việt Nam) · youtube.com/channel/UCvm0B7Qw0v_PP7QGjEe_TGA | chưa công khai số theo dõi; trung vị 15,5 nghìn; video thành công nhất hơn 1 triệu lượt | tiêu đề gọi đúng người xem ("nếu bạn tham vọng nhưng lười…") | cách đặt tiêu đề trong kế hoạch |
+| Tri Kỷ Cảm Xúc (Việt Nam) · youtube.com/channel/UCkgjUHB8sdWbmdp39swMrTg | 4,25 triệu; trung vị 70 nghìn; khoảng 29 phút | ảnh đại diện logo vẫn lớn vì kênh có từ lâu; không lấy cho kênh mới | không lấy |
+| Daily Stoic (quốc tế) · youtube.com/channel/UCkUaT0T03TJvafYkfATM2Ag | 2,07 triệu; trung vị 24 nghìn; khoảng 30 phút | mô tả dòng đầu là lời hứa cho người xem ("Stoicism for everyday life") | dòng đầu mô tả nói điều người xem nhận được |
+| Mel Robbins (quốc tế) · youtube.com/channel/UCk2U-Oqn7RXf-ydPqfSxG5g | 6,53 triệu; trung vị 211 nghìn; khoảng 56 phút | mặt cười rạng rỡ, nhìn thẳng, chiếm gần hết khung tròn | mặt chiếm phần lớn khung tròn |
+| Jay Shetty (quốc tế) · youtube.com/channel/UCbk_QsfaFZG6PdQeCvaYXJQ | 6,28 triệu; trung vị 151 nghìn; khoảng 39 phút | ảnh bìa tông tối ấm, ánh đèn vàng, cảm giác trò chuyện riêng | tông tối ấm cho chủ đề buổi tối |
+| Ali Abdaal (quốc tế) · youtube.com/channel/UCoOae5nYA7VqaXzerajD0lg | 6,71 triệu; trung vị 145 nghìn; khoảng 26 phút | ảnh đại diện nền một màu tươi tách khỏi tóc; mô tả nói kênh dạy gì cho người xem | nền ảnh đại diện màu san hô đồng một màu |
+| Matt D'Avella (quốc tế) · youtube.com/channel/UCJ24N4O0bP7LGLBDvye7oCA | 4,06 triệu; trung vị 640 nghìn; khoảng 15 phút | ảnh bìa tối giản nhiều khoảng trống; mô tả ngắn, hài hước | ảnh bìa nhiều khoảng trống |
+
+**Bảng tiêu chí từ khán giả (điểm chung của các kênh trên):**
+1. Ảnh đại diện là mặt thật cận cảnh, cười, nhìn thẳng, mặt chiếm phần lớn khung tròn; nền một màu tách rõ khỏi tóc; không chữ, không ký hiệu (11 trên 12 kênh có người dẫn dùng mặt).
+2. Ảnh bìa tối giản: một hình nền gợi không khí kênh, tên kênh và nhiều nhất một câu hứa; không lịch đăng, không ký hiệu phụ.
+3. Tên kênh là tên người hoặc ý tưởng kèm tên người.
+4. Mô tả ngắn, xưng "mình", kể hành trình và nói người xem nhận được gì.
+5. Tiêu đề video mở bằng nỗi đau hay câu hỏi của người xem, không mở bằng số tập.
+6. Khán giả thể loại này xem video dài: trung vị độ dài 11 tới 56 phút. Video 4 phút là điểm khác biệt chưa có bằng chứng, cần đo sau 30 ngày.
