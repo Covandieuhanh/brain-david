@@ -6,6 +6,12 @@ description: "Nhật ký hình mẫu: mỗi lần nghiên cứu một mục — 
 
 Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số mẫu · kết luận · áp dụng. Luật: [README](README.md).
 
+## 02/12/2026 — 1.7 ấn phẩm thương hiệu nổi tiếng, cách bớt vẻ AI
+- Câu hỏi: vì sao ảnh trông như AI tạo, và ấn phẩm của thương hiệu nổi tiếng làm gì để trông như do người thiết kế.
+- Mẫu: 13 dòng (Monocle, OpenAI, Geist cho Anthropic, Stripe Press, Pentagram Yale, Leica, Base Design Saigon, Rice Creative, Pentagram cho The New York Times Magazine, thí nghiệm nhận diện ảnh AI, hướng dẫn OpenAI; Coca-Cola 2024 và Techcombank để không lấy). Bảy dòng chỉ thấy trong kết quả tìm kiếm, đã ghi rõ.
+- Kết luận: ảnh lộ AI ở da mịn như nhựa, ánh sáng phẳng và viền phát sáng, chi tiết nhỏ sai; ấn phẩm chuyên nghiệp dùng một màu nhấn một chỗ, một ký hiệu lặp lại, cặp chữ có tính cách, ảnh thật làm neo, chất liệu in, lưới tạp chí; chữ chính xác nhất khi ghép bằng font thật trên ảnh nền do AI vẽ.
+- Áp dụng: chuẩn thiết kế ảnh mục 6 "Bớt vẻ AI"; cách ghép chữ bằng font thật chờ David xác nhận vì khác quy trình hiện hành.
+
 ## 02/12/2026 — 1.6 thiệp mời, ảnh chủ đạo sự kiện
 - Câu hỏi: thiệp mời khung ngang cho hội thảo trông chuyên nghiệp thế nào, ảnh tạo bằng AI phân cấp ra sao để không chỗ nào cũng là điểm nhấn.
 - Mẫu: 12 dòng (Adobe MAX 2023, 2024; Figma Config 2024, 2026; CLEVER°FRANKE; Apple; Google I/O; NVIDIA GTC, Web Summit, FPT Techday; mẫu đại trà Picsart, Adobe Stock để tránh; Envato; Nielsen Norman Group; ảnh Veltrix 26/11). Hướng dẫn viết yêu cầu tạo ảnh chính thức của OpenAI.

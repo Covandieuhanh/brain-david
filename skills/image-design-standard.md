@@ -55,11 +55,42 @@ CẤM: {robot, bộ não, mạch điện, biểu tượng mạ vàng, khung phá
 
 Sửa ảnh: mỗi lượt chỉ đổi một thứ, ghi rõ "chỉ đổi … giữ nguyên …". AI vẽ lại cả ảnh mỗi lượt, nên soát lại toàn bộ chữ sau mỗi lượt.
 
-## 6. Nghiệm thu
+## 6. Bớt vẻ AI
+
+Nguồn: [bản đồ hình mẫu, mục 1.7 "Ấn phẩm thương hiệu nổi tiếng, cách bớt vẻ AI"](../knowledge-base/role-models/1-personal-image.md). Người xem nhận ra ảnh AI nhiều nhất ở mặt người; vẻ AI làm khán giả nghĩ thương hiệu làm cho có, cắt chi phí.
+
+| Dấu hiệu lộ AI | Cách tránh trong yêu cầu | Cách sửa sau khi có ảnh |
+|---|---|---|
+| Da mịn như nhựa, không lỗ chân lông | ghi "real skin texture, visible pores, natural imperfections"; không dùng "flawless", "glamorous" | thêm hạt phim mịn, bớt làm mịn |
+| Ánh sáng phẳng như đèn vòng, không bóng | ghi đúng một nguồn sáng: "soft window light from the left", có bóng đổ | chỉnh đường cong sáng tối theo một nguồn sáng |
+| Viền phát sáng, ảnh bóng bẩy kiểu HDR | ghi "natural exposure, no HDR, no glow, no retouching"; không dùng "cinematic", "stunning", "8k", "hyperrealistic", "vivid" | giảm độ rõ và độ bão hoà |
+| Màu cam và xanh ngọc lặp lại | ghi bảng màu cụ thể (than chì, xanh than, một điểm vàng ấm) | đường cong màu riêng, bớt bão hoà |
+| Chủ thể chính giữa, đối xứng hoàn hảo | ghi vị trí: chủ thể ở một phần ba bên phải, khoảng trống bên trái cho chữ | cắt khung lại |
+| Nền mờ đều, hậu cảnh chung chung | ghi cảnh thật có địa danh (cửa kính văn phòng Hà Nội, sương chiều), ống kính 85mm, độ sâu trường ảnh nông | thêm hạt phim đồng nhất |
+| Chi tiết vô nghĩa (tay, khuy áo, logo, biển hiệu) | bỏ chi tiết nhỏ không cần; ghi "no visible logos, no extra objects, natural hands" | che hoặc cắt bớt |
+| Chữ sai, dấu tiếng Việt méo | chữ đặt trong ngoặc kép, ghi vị trí và kiểu chữ, "no extra text" | chỉnh từng lỗi bằng Python (bảng phân vai đội AI, mục "Tạo ảnh") |
+
+Học từ ấn phẩm của thương hiệu nổi tiếng:
+1. **Ảnh thật làm neo** (OpenAI, Monocle): một ảnh chụp chân thực là hình chính; đồ hoạ quanh nó tối giản; không dùng hoạ tiết AI làm nền chính.
+2. **Một màu nhấn ở một chỗ** (Monocle ép kim, Leica đỏ): vàng như ép kim, chỉ trên một đường nét, một chữ hoặc một biểu tượng.
+3. **Một ký hiệu lặp lại** (dấu ngoặc của Yale, chấm tròn của OpenAI): cả bộ ấn phẩm một sự kiện dùng chung một ký hiệu.
+4. **Cặp chữ có tính cách** (Geist cho Anthropic): chữ có chân cho tiêu đề, chữ không chân cho chi tiết; ghi rõ trong yêu cầu, không để AI tự chọn.
+5. **Chất liệu in** (Monocle, Stripe Press): mô tả như ấn phẩm in thật, ví dụ "printed on uncoated matte paper, gold foil only on the title, subtle paper texture".
+6. **Lưới kiểu tạp chí** (Pentagram cho The New York Times Magazine): lề rộng, cột chữ thẳng hàng, khoảng trống có chủ đích.
+7. **Bản sắc Việt trong chủ đề** (Base Design Saigon, Rice Creative): cảnh và chất liệu Việt Nam thật, không thành phố chung chung.
+
+Khung cho hình chính (tiếng Anh, ghép vào nhãn HÌNH CHÍNH của mục 5 "Khung yêu cầu gửi ChatGPT"):
+
+```text
+Photorealistic editorial photograph, a Vietnamese businessman in his late thirties, real skin texture with visible pores, natural expression, dark charcoal suit with no visible logos, standing near a large office window in Hanoi, late afternoon, soft directional window light from the left, city haze outside slightly out of focus. Muted palette: charcoal, deep navy, one restrained warm gold accent. Subject on the right third, generous negative space on the left. 85mm lens look, shallow depth of field, subtle natural film grain, natural exposure, no HDR, no glow, no retouching, no text, no watermark, natural hands.
+```
+
+## 7. Nghiệm thu
 
 - Thử nheo mắt thấy đúng một điểm nhấn chính.
 - Đếm màu nhấn: chỉ ở các vị trí đã định.
 - Đủ ba cấp chữ, không cấp thứ tư.
 - Không có hình trong danh sách cấm.
 - Mọi chữ tiếng Việt đúng từng dấu ở độ phóng to 100%.
+- Soát bảng dấu hiệu lộ AI ở mục 6 "Bớt vẻ AI": da, ánh sáng, viền sáng, màu, bố cục, tay, logo; còn dấu hiệu nào thì sửa trước khi giao.
 - Ghi 2–3 dòng "so với hình mẫu" khi giao.

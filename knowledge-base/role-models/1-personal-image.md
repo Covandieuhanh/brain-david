@@ -48,3 +48,23 @@ Nghiên cứu 02/12/2026 cho thiệp ngang hội thảo Veltrix ngày 06/12/2026
 | Mẫu nhiều khung của Envato (quốc tế) · elements.envato.com | chưa đo | tệp chuyên nghiệp chia lớp nền, ánh sáng, hình chính, chữ theo cấp, lề an toàn | cấu trúc lớp trong chuẩn thiết kế ảnh |
 | Nielsen Norman Group "Visual hierarchy" (quốc tế, nghiên cứu) · nngroup.com/articles/visual-hierarchy-ux-definition | tổ chức nghiên cứu trải nghiệm người dùng hàng đầu | không quá hai yếu tố lớn; ba cấp cỡ chữ; nhấn bằng độ sáng tối; thử nheo mắt | ba cấp chữ của thiệp ngang |
 | Backdrop và thiệp đen vàng Veltrix 26/11/2026 (Việt Nam, nội bộ) · `~/Documents/brain-veltrix/projects/workshop-2026-12-06/sources/` | đã dùng ở sự kiện trước | phong cách đen vàng, doanh nhân bên cửa kính thành phố | giữ phong cách; sửa lỗi vàng ở mọi chỗ |
+
+## 1.7 Ấn phẩm thương hiệu nổi tiếng, cách làm ảnh AI bớt vẻ AI 🟡
+Nghiên cứu 02/12/2026 theo yêu cầu của David: ảnh do AI tạo phải trông như ấn phẩm của nhà thiết kế, không giống ảnh AI đại trà. Cột bằng chứng ghi rõ nguồn đã mở trang hay chỉ thấy trong kết quả tìm kiếm. Chuẩn rút ra: [chuẩn thiết kế ảnh bằng AI, mục 6 "Bớt vẻ AI"](../../skills/image-design-standard.md).
+
+| Hình mẫu | Bằng chứng | Học được | Đã dùng |
+|---|---|---|---|
+| Monocle, nhận diện doanh nghiệp (quốc tế) · dandad.org/work/d-ad-awards-archive/monocle-corporate-identity | lưu trong kho lưu trữ giải D&AD năm 2008 (đã mở trang, mức giải không ghi) | tông đơn sắc, giấy không tráng, chỉ một biểu tượng ép kim | vàng chỉ ở một đường nét hoặc một chữ, như ép kim trên nền đen |
+| OpenAI, nhận diện mới 04/02/2025 (quốc tế) · wallpaper.com, bài "OpenAI has undergone its first-ever rebrand" | đội nội bộ cùng ABC Dinamo và Studio Dumbar (đã mở trang) | một dấu lặp lại làm điểm neo; ảnh chụp đặt hàng làm chính | ảnh doanh nhân thật làm neo, không dùng hoạ tiết AI làm nền chính |
+| Geist cho Anthropic (quốc tế) · geist.co/work/anthropic | trang dự án của studio (đã mở trang) | cặp chữ có chân cho tiêu đề và không chân cho thân, tạo cảm giác ấm, có văn hoá | ghi tên kiểu chữ trong yêu cầu; không lấy bảng màu kem và đất nung vì khác tông đen |
+| Stripe Press, sách "Scaling People" (quốc tế) · stripepress.substack.com, bài "Behind the cover" | bìa và ruột do hai nhà thiết kế có tên (đã mở trang) | lớp phủ bóng chỉ ở vài vùng; màu phụ có chức năng dẫn đường, không trang trí | mô tả chất liệu in trong yêu cầu; màu nhấn chỉ để dẫn mắt |
+| Pentagram, nhận diện Đại học Yale (quốc tế) · bpando.org, bài 24/07/2025 | kiểu chữ Yale do Matthew Carter vẽ riêng; bản 2013 và bản cập nhật 2024 (đã mở trang) | một ký hiệu lõi lặp lại trên in ấn, biển hiệu, áp phích | một ký hiệu duy nhất cho cả bộ ấn phẩm của một sự kiện |
+| Leica, bộ quy chuẩn thương hiệu (quốc tế) · brandguide.leica-camera.com | Red Dot cho hệ chữ (chỉ thấy trong kết quả tìm kiếm) | bộ quy tắc màu và chữ viết rõ, mọi ấn phẩm cùng chuẩn | chuẩn thiết kế ảnh là bộ quy tắc chung cho mọi ảnh AI |
+| Base Design Saigon và Rice Studios, dự án "ĐÂY" (Việt Nam) · oneclub.org giải ADC 2026; monocle.com | giải ADC 2026, Monocle đưa tin (chỉ thấy trong kết quả tìm kiếm) | bản sắc Việt đi vào chất liệu và chủ đề, không chỉ vào màu | cảnh Hà Nội thật (cửa kính, phố) thay cho thành phố chung chung |
+| Rice Creative, kiểu chữ BAEMIN (Việt Nam) · vietcetera.com | Red Dot Best of the Best 2021 (chỉ thấy trong kết quả tìm kiếm) | kiểu chữ riêng có tính cách thay cho chữ mặc định | không để AI tự chọn kiểu chữ |
+| Pentagram cho The New York Times Magazine (quốc tế) · lbbonline.com | sáu giải Type Directors Club lần 71 (chỉ thấy trong kết quả tìm kiếm) | lưới và chữ kiểu tạp chí làm nên vẻ "do người dàn trang" | bố cục kiểu trang tạp chí: lưới, lề rộng, chủ thể lệch một phía |
+| Thí nghiệm nhận diện ảnh AI khoảng 12.500 người, 287.000 lượt (quốc tế, nghiên cứu) · arxiv.org/html/2507.18640v1 | đúng 62% tổng thể; nhận ra tốt nhất ở chân dung người | mặt người là chỗ lộ AI nhiều nhất | yêu cầu kết cấu da thật, ánh sáng một nguồn |
+| Hướng dẫn viết yêu cầu tạo ảnh của OpenAI (quốc tế) · developers.openai.com/api/docs/guides/image-prompting | hướng dẫn chính thức | mô tả cụ thể thay cho tính từ cảm xúc; thuật ngữ máy ảnh là gợi ý vẻ ngoài; chữ đặt trong ngoặc kép | khung yêu cầu bớt vẻ AI |
+| Quảng cáo AI của Coca-Cola 2024 và Toys R Us 06/2024 (quốc tế) · adweek.com; nbcnews.com | báo chí ghi phản ứng chê "vô hồn" | **không lấy**: vẻ AI làm khán giả nghi thương hiệu cắt chi phí | lý do phải bớt vẻ AI |
+| Giải Stevie của Techcombank (Việt Nam) | giải chiến lược thương hiệu, không phải giải thiết kế ấn phẩm | **không lấy** làm mẫu thị giác | — |
+
