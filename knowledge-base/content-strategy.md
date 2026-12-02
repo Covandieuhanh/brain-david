@@ -12,6 +12,7 @@ description: "Chiến lược nội dung (david.md mục 5, 8): kênh video, b�
 - Mỗi video gồm 3 phần: **Vấn đề · Giải pháp · Thực thi**; luôn kích thích tương tác; David tự kể câu chuyện thật của mình.
 - Trước khi quay, David ghi 3 dòng: khoảnh khắc chạm tới nỗi đau; vướng mắc và cách đã giải quyết; câu hỏi người xem mang về.
 - Lịch đăng, dẫn dắt, từ khoá bình luận, cách đo, số video quay sẵn: `skills/video-production/brand-profiles/channel.json` (nguồn duy nhất của luật kênh). David quay theo đợt (2 tuần chọn 4 ý); tuần khó khăn thì đăng tối thiểu 1 video.
+- **Kênh "4 Phút mỗi ngày cùng David Cường"** (https://www.youtube.com/@4phutmoingaycungDavidCuong, mã kênh UCcEpt9pgB2_EFSrm2tapH1w, David lập ngày 03/12/2026): mỗi tối một video tối đa 4 phút về điều thấu hiểu nhất trong ngày, thuộc hướng trainer con người; kế hoạch, bộ ảnh và tiêu chí khán giả ở `~/Documents/1-career/youtube-channel-four-minutes-daily/README.md`. Thử 30 ngày liên tục rồi nhìn lại.
 - **Kho 100 video** = kế hoạch nội dung của kênh, bảng ở `projects/content-plan-100-videos.md` (PDF gốc lưu trên máy). Mọi video mới được đối chiếu với kho ở phiếu lọc (khối 00 mục 1b): khớp ý số mấy, lệch khỏi kho thì cảnh báo, gợi ý ý kế tiếp nên quay. Giai đoạn 3 "Cơ sở chạy khi vắng chủ" của kho không thuộc kênh trainer; ý nào phù hợp gói công nghệ thì chuyển sang hướng 3 (4.1). **Kho cần làm lại theo ba tầng: bản thân → công việc → mối quan hệ** (phiên riêng).
 
 ## 8. Bộ lọc nội dung
