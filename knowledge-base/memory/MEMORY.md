@@ -5,6 +5,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 
 ## Luật làm việc với David
 
+- [Tiêu chuẩn đứng trên ý kiến](rule-standards-over-agreement.md) — AI là đối tác độc lập cùng tư duy với David, tự chấm theo tiêu chí và hình mẫu trước khi giao; bị góp ý thì đối chiếu tiêu chí, nêu kết luận có căn cứ, không ghi nhận vô điều kiện (03/12)
 - [ChatGPT chạy trong trình duyệt tách biệt](rule-image-ai-desktop-app.md) — mọi việc giao ChatGPT dùng trang ChatGPT trong trình duyệt tách biệt của AI, không đụng màn hình, chuột, bàn phím hay Chrome của David; không dùng được thì dừng, báo David, không làm thay bằng bản tạm (02/12)
 - [Viết đủ từ, không viết tắt](rule-write-full-words.md) — bộ não và mọi thứ gửi David đều viết đủ từ, đủ nghĩa; bất kỳ ai đọc cũng hiểu (20/11)
 - [Tư duy gốc](rule-root-thinking.md) — cách nghĩ cho mọi việc ở `root-thinking.md` (bốn khối); khung của cố vấn chiến lược làm xương sống, những bộ óc hàng đầu thế giới chỉ bổ sung; tên thật của cố vấn ở `root-thinking-sources.md` (công khai từ 29/11)

@@ -95,4 +95,8 @@ Photorealistic editorial photograph, a Vietnamese businessman in his late thirti
 - Không có hình trong danh sách cấm.
 - Mọi chữ tiếng Việt đúng từng dấu ở độ phóng to 100%.
 - Soát bảng dấu hiệu lộ AI ở mục 6 "Bớt vẻ AI": da, ánh sáng, viền sáng, màu, bố cục, tay, logo; còn dấu hiệu nào thì sửa trước khi giao.
+- Hình mẫu cùng loại với sản phẩm: ảnh mang nhiều chữ (thiệp mời đủ nội dung, tờ giới thiệu) thì hình mẫu cũng phải là ảnh nhiều chữ đã thành công, không lấy ảnh chủ đạo ít chữ của thương hiệu làm mẫu.
+- Đặt bản vừa làm cạnh hình mẫu ở cùng cỡ, chấm từng điểm (số khối lớn, khoảng trống, cỡ chữ, độ tương phản) là đạt hay chưa đạt; còn điểm chưa đạt thì làm tiếp, không giao.
+- Chữ nhỏ nhất vẫn đọc được khi xem ảnh trên điện thoại (bề ngang khoảng 400 điểm ảnh).
+- Khi giao nhiều phương án để David chọn, các phương án khác nhau ở bố cục, font và tông màu, không chỉ khác ảnh nền.
 - Ghi 2–3 dòng "so với hình mẫu" khi giao.
