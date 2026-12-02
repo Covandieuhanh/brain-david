@@ -36,8 +36,8 @@ if [ "$SOURCE" = "-" ]; then BACKGROUND_WIDTH=1280; BACKGROUND_HEIGHT=720; else
 read BACKGROUND_WIDTH BACKGROUND_HEIGHT <<< $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of default=nw=1:nk=1 "$BACKGROUND" | tr '\n' ' ')
 fi
 PANEL=$([ "$FRAME" = horizontal ] && [ "$BACKGROUND_HEIGHT" -gt "$BACKGROUND_WIDTH" ] && echo 1 || echo 0)   # thumbnail ngang từ nguồn dọc → ảnh thành khung một bên
-PROPS=$(python3 -c 'import json,sys; print(json.dumps(dict(background=sys.argv[1], leadLine=sys.argv[2], mainLine=sys.argv[3], side=sys.argv[4], position=sys.argv[5], zoom=float(sys.argv[6] or 0), panel=sys.argv[7] == "1", top=int(sys.argv[8]), size=int(sys.argv[9]), image=sys.argv[10], tag=sys.argv[11], vertical=sys.argv[12] == "vertical"), ensure_ascii=False))' \
-  "background-$NUMBER.jpg" "$LEAD_LINE" "$MAIN_LINE" "$SIDE" "$POSITION" "$ZOOM" "$PANEL" "${THUMBNAIL_TOP:-0}" "${THUMBNAIL_FONT_SIZE:-0}" "${THUMBNAIL_ICON:-}" "${THUMBNAIL_TAG:-}" "$FRAME")
+PROPS=$(python3 -c 'import json,sys; print(json.dumps(dict(background=sys.argv[1], leadLine=sys.argv[2], mainLine=sys.argv[3], side=sys.argv[4], position=sys.argv[5], zoom=float(sys.argv[6] or 0), panel=sys.argv[7] == "1", top=int(sys.argv[8]) if sys.argv[8] else None, size=int(sys.argv[9]), image=sys.argv[10], tag=sys.argv[11], vertical=sys.argv[12] == "vertical"), ensure_ascii=False))' \
+  "background-$NUMBER.jpg" "$LEAD_LINE" "$MAIN_LINE" "$SIDE" "$POSITION" "$ZOOM" "$PANEL" "${THUMBNAIL_TOP:-}" "${THUMBNAIL_FONT_SIZE:-0}" "${THUMBNAIL_ICON:-}" "${THUMBNAIL_TAG:-}" "$FRAME")
 OUTPUT="$OUTPUT_DIR/$OUTPUT_NAME-$NUMBER"
 cd "$MOTION_DIR" && node thumbnail/export-thumbnail.mjs "$PROPS" "$OUTPUT.png" >/dev/null
 ffmpeg -v error -y -i "$OUTPUT.png" -q:v 3 "$OUTPUT.jpg" && rm "$OUTPUT.png"

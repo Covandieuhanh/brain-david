@@ -29,6 +29,8 @@ const useFonts = () => {
 // Vùng an toàn của ảnh bìa dọc: tên trang che khoảng 15 phần trăm phía trên, chú thích và nút che khoảng 25 phần trăm phía dưới.
 export const VERTICAL_SAFE_TOP = 290;
 export const VERTICAL_SAFE_BOTTOM = 1440;
+// Chiều cao tối đa ước tính của hộp chữ dọc (dòng dẫn 54 cộng dòng chính tối đa 200 cộng phần đệm), để hộp không lấn xuống vùng nút và chú thích.
+const VERTICAL_BOX_HEIGHT = 360;
 
 const VerticalPodcastCover = ({image, leadLine, mainLine, tag}) => {
   const line = (text, color) => text && (
@@ -77,7 +79,7 @@ const VerticalCover = ({background, position, zoom, top, leadLine, mainLine, siz
       <Img src={staticFile(background)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: position,
         transform: `scale(${zoom})`, transformOrigin: position, filter: 'contrast(1.06) saturate(1.08)'}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(17,17,17,0.55) 0%, rgba(17,17,17,0.18) 28%, transparent 42%)'}} />
-      <div style={{position: 'absolute', top: Math.max(top, VERTICAL_SAFE_TOP), left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
+      <div style={{position: 'absolute', top: Math.min(Math.max(top, VERTICAL_SAFE_TOP), VERTICAL_SAFE_BOTTOM - VERTICAL_BOX_HEIGHT), left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
         <div style={{maxWidth: 980, background: 'rgba(17,17,17,0.86)', border: `2px solid ${COLORS.line}`, borderRadius: 30, padding: '26px 44px 22px',
           boxShadow: '0 22px 60px rgba(0,0,0,0.45)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'}}>
           {leadLine && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 54, color: COLORS.text, lineHeight: 1.2, marginBottom: 4}}>{leadLine}</div>}
@@ -91,9 +93,9 @@ const VerticalCover = ({background, position, zoom, top, leadLine, mainLine, siz
 export const Thumbnail = ({background, position, zoom, side = 'left', top, leadLine = '', mainLine = '', size = 0, panel = false, image = '', tag = '', vertical = false}) => {
   useFonts();
   if (image) return <PodcastThumbnail image={image} leadLine={leadLine} mainLine={mainLine} tag={tag} vertical={vertical} />;
-  if (vertical) return <VerticalCover background={background} position={position || '50% 35%'} zoom={zoom || 1} top={top || VERTICAL_SAFE_TOP + 10}
+  if (vertical) return <VerticalCover background={background} position={position || '50% 35%'} zoom={zoom || 1} top={top ?? VERTICAL_SAFE_TOP + 10}
     leadLine={leadLine} mainLine={mainLine} size={size} />;
-  position = position || '0% 30%'; zoom = zoom || 1.2; top = top || 90;
+  position = position || '0% 30%'; zoom = zoom || 1.2; top = top ?? 90;
   const onLeft = side === 'left';
   const headlineSize = size || Math.min(130, Math.round(600 / Math.max(mainLine.length, 1) * 1.9));
   return (
