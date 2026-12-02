@@ -1,10 +1,11 @@
 // Khuôn clip sự kiện (event highlight): học bố cục, thứ tự hiện, chuyển động và nhịp từ clip mẫu "highlight-veltrix-cuoc-hoi-ngo"
 // (phiếu học: layout-design/reference-sources/veltrix-event-highlight-2026-12-02.md). Màu và font lấy từ bộ nhận diện chung
-// (design-tokens.js, hình mẫu Sang Huỳnh), không lấy màu vàng kim của mẫu.
+// (design-tokens.js) với biến thể vàng kim `event-gold`: ngoại lệ duy nhất dành cho clip sự kiện (shared-identity.md mục 0, David xác nhận 02/12/2026).
 // Cấu trúc mỗi clip đọc từ plan.json: mỗi cảnh có kiểu (collage, title, framed, triptych, outro), phách vào và phách ra theo nhịp nhạc.
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
-import {COLORS} from './design-tokens';
+import {COLORS as BASE_COLORS, THEMES} from './design-tokens';
+const COLORS = {...BASE_COLORS, ...THEMES['event-gold']};   // nền tối của bộ chung, màu nhấn vàng kim
 import plan from './plan.json';
 
 export const FPS = plan.fps;
@@ -69,16 +70,22 @@ const TitleBlock = ({title, subtitle, size = 150, delay = 0, exitAt = null}) => 
   const spacing = interpolate(frame, [delay + 4, delay + 40], [0.12, 0.03], clamp);
   const sub = easeOut(frame, delay + 16, delay + 30);
   const exit = exitAt == null ? 1 : interpolate(frame, [exitAt, exitAt + 10], [1, 0], clamp);
-  const lineStyle = (width) => ({width: width * line, height: 2, background: `linear-gradient(90deg, rgba(${COLORS.accentRgb},0), ${COLORS.accent}, rgba(${COLORS.accentRgb},0))`});
+  // Vạch vàng kim mảnh, hai đầu có chấm tròn (mẫu: vạch mở rộng từ giữa ra).
+  const Line = ({width}) => (
+    <div style={{position: 'relative', width: width * line, height: 2, backgroundColor: COLORS.accent, opacity: line > 0.01 ? 1 : 0}}>
+      {[0, 1].map((side) => <div key={side} style={{position: 'absolute', top: -4, [side ? 'right' : 'left']: -5, width: 10, height: 10, borderRadius: 5,
+        backgroundColor: COLORS.goldTop, boxShadow: `0 0 10px rgba(${COLORS.accentRgb},0.8)`}} />)}
+    </div>
+  );
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: size * 0.12, opacity: exit}}>
-      <div style={lineStyle(size * 3.2)} />
+      <Line width={size * 3.2} />
       <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: size, lineHeight: 1, textTransform: 'uppercase', letterSpacing: `${spacing}em`,
-        backgroundImage: `linear-gradient(180deg, ${COLORS.text} 20%, ${COLORS.accent} 120%)`, WebkitBackgroundClip: 'text', color: 'transparent',
+        backgroundImage: `linear-gradient(180deg, ${COLORS.goldTop} 8%, ${COLORS.goldMiddle} 52%, ${COLORS.goldDeep} 100%)`, WebkitBackgroundClip: 'text', color: 'transparent',
         clipPath: `inset(-20% ${(1 - wipe) * 100}% -20% 0)`, filter: `drop-shadow(0 6px 18px rgba(0,0,0,0.55))`, whiteSpace: 'nowrap'}}>{title}</div>
       <div style={{fontFamily: BODY, fontWeight: 600, fontSize: size * 0.24, letterSpacing: '0.32em', color: COLORS.text, textTransform: 'uppercase',
         opacity: sub, transform: `translateY(${(1 - sub) * 14}px)`, whiteSpace: 'nowrap'}}>{subtitle}</div>
-      <div style={lineStyle(size * 2.2)} />
+      <Line width={size * 2.2} />
     </div>
   );
 };

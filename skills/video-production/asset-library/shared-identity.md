@@ -13,6 +13,8 @@ description: "Bộ nhận diện chung của mọi loại video: vị trí, thà
 **Luật (nguồn duy nhất, các tệp khác chỉ trỏ về đây):** Mọi hiệu ứng trong kho dùng chung một bộ nhận diện lấy từ hình mẫu Sang Huỳnh:
 màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp, rồi viết lại một lần ở kho theo bộ nhận diện này, chụp ảnh thử ở khung dọc và ngang, David duyệt rồi mới dùng. Khi dựng video, AI chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh.
 
+**Ngoại lệ duy nhất: clip sự kiện không lời (chuyến thăm, buổi gặp, hội ngộ; khuôn `event-highlight-template`) dùng biến thể thứ tư `event-gold` (vàng kim sang trọng): nền tối, chữ tiêu đề chuyển màu vàng kim, vạch và chấm nhãn vàng kim, font giữ Barlow Condensed và Be Vietnam Pro. Mọi loại video khác, cùng phụ đề, dấu góc, thanh thời gian và màn chốt, vẫn dùng ba biến thể lấy từ hình mẫu Sang Huỳnh.** (David xác nhận hai lần ngày 02/12/2026: "Chỉ clip sự kiện", "Xác nhận".)
+
 **Vì sao:** một bộ nhận diện duy nhất giúp người xem nhận ra video của David ở bất kỳ video nào; Sang Huỳnh là hình mẫu đã được người xem thật kiểm qua, còn thẩm mỹ tự dựng hoặc phối nhiều bộ trong một video hay sinh lỗi nhỏ.
 
 **Bộ nhận diện** (mã nguồn duy nhất: `design-tokens.js`; số đo gốc: `../layout-design/reference-sources/sang-huynh-claude-graphics-2026-11-07.md` mục "Giao diện đo"). Ba biến thể của cùng một bộ, Sang Huỳnh dùng cả ba:
@@ -33,7 +35,7 @@ màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ
 - **Màu nhấn khoá cứng:** Sang Huỳnh đổi màu nhấn theo từng video; kho khoá theo hai màu đo được (đất nung trên nền sáng, đỏ cá hồi trên nền tối), không đổi màu nhấn theo video.
 
 Cách áp dụng:
-1. Mỗi loại cảnh có một biến thể cố định (bảng `THEME_OF` trong `design-tokens.js`; loại không có trong bảng dùng `channel`). `props.theme` chỉ nhận ba tên `channel`, `sang-huynh-light`, `sang-huynh-card`; công cụ `check-effects-have-models.py` chặn tên khác.
+1. Mỗi loại cảnh có một biến thể cố định (bảng `THEME_OF` trong `design-tokens.js`; loại không có trong bảng dùng `channel`). `props.theme` của cảnh trong khuôn dựng chung chỉ nhận ba tên `channel`, `sang-huynh-light`, `sang-huynh-card` (biến thể `event-gold` chỉ dùng trong khuôn clip sự kiện); công cụ `check-effects-have-models.py` chặn tên khác.
 2. Thành phần cố định ở mục 1 (dấu góc, phụ đề, thanh thời gian, màn chốt) cũng vẽ theo bộ tối `channel` qua token. Intro và thumbnail có quy trình riêng nên giữ thiết kế đã được David duyệt.
 3. **Học từ hình mẫu khác:** lấy bố cục, vị trí so với người, thứ tự hiện, chuyển động, nhịp; số đo màu và font của mẫu đó chỉ là tư liệu.
    Viết lại một lần trong kho theo bộ nhận diện này, chụp ảnh thử khung dọc và khung ngang, David duyệt rồi mới đưa vào danh mục dùng được.

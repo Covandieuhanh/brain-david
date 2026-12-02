@@ -1,6 +1,6 @@
 # Khuôn clip sự kiện (chờ David duyệt)
 
-Khuôn dựng clip ghép nhiều cảnh không lời theo nhịp nhạc, học bố cục và chuyển động từ clip mẫu Veltrix (phiếu: `../../../layout-design/reference-sources/veltrix-event-highlight-2026-12-02.md`). Màu và font lấy từ bộ nhận diện chung.
+Khuôn dựng clip ghép nhiều cảnh không lời theo nhịp nhạc, học bố cục và chuyển động từ clip mẫu Veltrix (phiếu: `../../../layout-design/reference-sources/veltrix-event-highlight-2026-12-02.md`). Màu: biến thể vàng kim `event-gold` trong `design-tokens.js`, ngoại lệ duy nhất dành cho clip sự kiện (`asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho"); font giữ Barlow Condensed và Be Vietnam Pro.
 
 1. `zsh create-event-highlight.sh <thư mục dự án>`: chép mã, bộ màu, font vào `<dự án>/motion`.
 2. Cắt sẵn từng cảnh vào `motion/public/` (30 hình/giây, 1920×1080, không tiếng), ảnh tĩnh cho cụm mở đầu, nhạc `music.mp3`, `transition.wav`, `sting.wav` từ `../sound-effects/`.

@@ -10,7 +10,7 @@ File này là **tiêu chí gốc**: dù học thêm loại video nào, mọi th�
 
 | Lớp | Gồm | Ở đâu | Khi học video mẫu |
 |---|---|---|---|
-| **Bộ nhận diện chung** | một bộ lấy từ hình mẫu Sang Huỳnh cho mọi hiệu ứng và thành phần cố định: màu (ba biến thể tối, sáng kem, thẻ sáng), font Barlow Condensed và Be Vietnam Pro, nét, bo góc, bóng, nền; nhạc kênh | `asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho", `design-tokens.js`, `brand.json` | Không đổi theo mẫu; số đo màu và font của mẫu chỉ là tư liệu |
+| **Bộ nhận diện chung** | một bộ lấy từ hình mẫu Sang Huỳnh cho mọi hiệu ứng và thành phần cố định: màu (ba biến thể tối, sáng kem, thẻ sáng), font Barlow Condensed và Be Vietnam Pro, nét, bo góc, bóng, nền; nhạc kênh | `asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho", `design-tokens.js`, `brand.json` | Không đổi theo mẫu; số đo màu và font của mẫu chỉ là tư liệu. Ngoại lệ duy nhất: clip sự kiện không lời dùng biến thể vàng kim `event-gold` (`shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho") |
 | **Phần học từ mẫu** | bố cục, vị trí so với người, thứ tự thông tin hiện ra, cách nối cảnh, chuyển động, nhịp, chỗ đặt hiệu ứng âm thanh — đúng như mẫu, không thêm | thư mục này + `layout.jsx`, `asset-library/` | **Chỉ thêm từ mẫu.** Mỗi điều học được viết lại một lần trong kho theo bộ nhận diện chung, chụp ảnh thử khung dọc và ngang, David duyệt rồi mới dùng; khi dựng Claude chỉ chọn mục đã duyệt hợp nội dung |
 
 Học càng nhiều thì càng có nhiều tài nguyên để chọn; khi dựng, người dựng chọn các cách thể hiện theo nội dung (`shared-rules.md` mục 0 "Kim chỉ nam", hiểu hơn cầu kì).

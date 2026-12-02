@@ -26,6 +26,14 @@ export const THEMES = {
     background: '#ECE9E5', card: '#FFFFFF', surface: '#F3F1EE', line: 'rgba(30,24,20,0.10)', text: '#1C1B1A', muted: '#6E6A66', dim: '#BDB7B0',
     accent: '#B5604A', accentSoft: 'rgba(181,96,74,0.12)', accentRgb: '181,96,74', accentDeep: '#8E4634', lightRgb: '30,24,20', shadowRgb: '40,28,18',
     cardRgb: '255,255,255', onAccent: '#FFFFFF', personFrame: '#FFFFFF', good: '#49725D', bad: '#B5483A', shadowOpacity: 0.22},
+  'event-gold': {   // NGOẠI LỆ DUY NHẤT (shared-identity.md mục 0, David xác nhận hai lần 02/12/2026): chỉ khuôn clip sự kiện không lời
+    // (event-highlight-template). Nền tối, tiêu đề chuyển màu vàng kim (goldTop → goldMiddle → goldDeep), vạch và chấm nhãn vàng kim; font giữ nguyên.
+    accent: '#E6C46E', accentSoft: 'rgba(230,196,110,0.16)', accentRgb: '230,196,110', accentDeep: '#B98A2E', onAccent: '#1A1408',
+    goldTop: '#FFF3C8', goldMiddle: '#F2CF7A', goldDeep: '#C9963A'},
+  'event-gold': {   // NGOẠI LỆ DUY NHẤT (shared-identity.md mục 0, David xác nhận hai lần 02/12/2026): chỉ khuôn clip sự kiện không lời
+    // (event-highlight-template). Nền tối, tiêu đề chuyển màu vàng kim (goldTop → goldMiddle → goldDeep), vạch và chấm nhãn vàng kim; font giữ nguyên.
+    accent: '#E6C46E', accentSoft: 'rgba(230,196,110,0.16)', accentRgb: '230,196,110', accentDeep: '#B98A2E', onAccent: '#1A1408',
+    goldTop: '#FFF3C8', goldMiddle: '#F2CF7A', goldDeep: '#C9963A'},
 };
 // Biến thể của từng loại cảnh (loại · kiểu → biến thể). Loại không có trong bảng dùng `channel`. `props.theme` chỉ nhận ba tên ở trên.
 export const THEME_OF = {'layout:person-box': 'sang-huynh-light', 'layout:side-card': 'sang-huynh-card', 'layout:contents': 'sang-huynh-light',

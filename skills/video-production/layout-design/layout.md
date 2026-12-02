@@ -192,4 +192,4 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 
 | Kiểu | Hợp khi | Ngang / dọc | Code |
 |---|---|---|---|
-| **Khuôn clip sự kiện** (`event-highlight-template`): cụm ảnh mở đầu → tiêu đề lớn → cảnh trong thẻ khung trên nền mờ, nhãn nơi chốn → chớp sáng → chia ba khung → tiêu đề lặp lại ở màn kết; cắt theo phách nhạc | ghép nhiều cảnh quay điện thoại của một chuyến thăm, buổi gặp, sự kiện không có lời nói | ngang (dọc chưa thử) | có, chờ duyệt (phiếu `reference-sources/veltrix-event-highlight-2026-12-02.md`) |
+| **Khuôn clip sự kiện** (`event-highlight-template`): cụm ảnh mở đầu → tiêu đề lớn → cảnh trong thẻ khung trên nền mờ, nhãn nơi chốn → chớp sáng → chia ba khung → tiêu đề lặp lại ở màn kết; màu vàng kim `event-gold`; cắt theo phách nhạc | ghép nhiều cảnh quay điện thoại của một chuyến thăm, buổi gặp, sự kiện không có lời nói | ngang (dọc chưa thử) | có, chờ duyệt (phiếu `reference-sources/veltrix-event-highlight-2026-12-02.md`) |

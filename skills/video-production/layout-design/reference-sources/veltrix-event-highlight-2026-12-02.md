@@ -30,7 +30,8 @@
 | Chia ba khung | khung trượt lên lần lượt cách nhau khoảng 1/3 phách | ba tư liệu chạy song song | cắt cứng |
 
 ## 3. Không lấy
-- Màu vàng kim và nền xanh than của mẫu: kho vẽ bằng bộ tối `channel` (nền #111111, chữ kem, màu nhấn đỏ cá hồi) và hai font Barlow Condensed, Be Vietnam Pro.
+- Nền xanh than và font chữ tròn của mẫu: kho giữ nền tối #111111 và hai font Barlow Condensed, Be Vietnam Pro.
+- Màu vàng kim của mẫu được lấy cho riêng clip sự kiện qua biến thể `event-gold` (David xác nhận hai lần 02/12/2026: "Chỉ clip sự kiện", "Xác nhận"; luật ở `asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho").
 
 ## 4. Thêm vào skill
 - Khuôn clip sự kiện: `edit-video-by-style/assets/event-highlight-template/` (đã có code, chờ David duyệt bản thử trước khi đưa vào danh mục dùng được).
