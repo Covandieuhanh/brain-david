@@ -104,7 +104,7 @@ Trả lời câu hỏi của David: **không đăng y nguyên một tệp lên b
 
 | Nơi | Vai trò | Nhịp | Việc chuẩn hoá (AI soạn sẵn, David tự đổi) |
 |---|---|---|---|
-| **YouTube "David Trần - Trainer định hướng"** | Nhà chính: video dài trụ cột, nơi khách xem kỹ trước khi nhắn | video dài khi có việc thật đủ nội dung (mục tiêu 2–4 video mỗi tháng) và 3 Shorts mỗi tuần | Đổi tên kênh theo câu định vị, ảnh bìa, mô tả, đường dẫn |
+| **YouTube "David Trần - Trainer định hướng"** | Nhà chính: video dài trụ cột, nơi khách xem kỹ trước khi nhắn | 1 video dài mỗi tuần, khoảng 4 video mỗi tháng (David chốt 03/12/2026), lấy từ việc thật đủ nội dung nhất trong tuần; 3 Shorts mỗi tuần | Đổi tên kênh theo câu định vị, ảnh bìa, mô tả, đường dẫn |
 | **TikTok** | Cửa vào: người lạ gặp David lần đầu | 3–5 clip mỗi tuần | **Đề xuất mở tài khoản mới chỉ làm AI** (lịch sử sạch, nền tảng nhận đúng nhóm khách); @davidsuckhoe ngừng đăng, chuyển video cũ sang riêng tư dần. Phương án thay thế: giữ @davidsuckhoe, đổi tên định danh và ẩn hết video không phải AI |
 | **Trang Facebook** | Nơi bán: Reels, bài viết, nút nhắn tin, sau này chạy quảng cáo | 3 Reels và 2 bài viết mỗi tuần | Đổi tên trang và tên định danh, ảnh bìa, giới thiệu; nút nhắn tin dẫn về từ khoá "số hoá" |
 | **Facebook cá nhân** | **Nơi tạo niềm tin và chốt khách quen:** người thật phía sau thương hiệu. Đăng hậu trường nghề (đứng lớp, gặp khách, sự kiện, đội làm giải pháp, không nêu tên đơn vị phía sau), chia sẻ lại bài trang Facebook kèm một hai câu riêng, trò chuyện trực tiếp với người quen có nhu cầu | 2 bài mỗi tuần và chia sẻ lại khi có bài hay | Ảnh bìa và giới thiệu theo câu định vị mới; liên kết tới trang Facebook và kênh "4 phút mỗi ngày" (mục "con người tôi") |
