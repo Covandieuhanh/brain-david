@@ -87,6 +87,7 @@ Người là thứ nổi bật nhất, bỏ chi tiết rối ở nền. Không v
 | Hai giây | bản @160 đọc được dòng chính, nhận ra mặt |
 | Nửa trên | che nửa dưới vẫn thấy chữ và hiểu video nói gì (thumbnail ngang) |
 | Vùng an toàn dọc | ảnh bìa dọc: chữ và mặt không lọt vào khoảng 15 phần trăm phía trên và khoảng 25 phần trăm phía dưới |
+| Khoảng cách hai dòng chữ | dòng dẫn và dòng chính tách rõ, dấu tiếng Việt trên chữ in hoa (Ả, Ố, Ọ) không chạm dòng dẫn |
 | Tự gây hứng thú | bỏ tiêu đề đi, chỉ nhìn thumbnail vẫn gợi một câu hỏi hoặc một cảm xúc |
 | Đứng cạnh ngách | đặt cạnh thumbnail của ba video cùng chủ đề đang đứng đầu tìm kiếm, vẫn nổi bật nhờ tương phản |
 | Một gói | thumbnail, tiêu đề, dòng đầu mô tả không lặp chữ nhau, cùng phục vụ một lời hứa |

@@ -4,6 +4,10 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
+## 02/12/2026 — Tách khoảng cách dòng dẫn và dòng chính trên thumbnail và ảnh bìa
+- David: "2 dòng trên dưới đang bị khá sát và dính vào nhau".
+- Sửa: `thumbnail.jsx` tăng khoảng cách dưới dòng dẫn (dọc 18, ngang 12 điểm ảnh) và độ cao dòng chính lên 1,12 để dấu trên chữ in hoa không chạm dòng dẫn; thêm dòng kiểm "Khoảng cách hai dòng chữ" ở `packaging-standard.md` và luật trong khối thumbnail.
+
 ## 02/12/2026 — Ảnh bìa dọc cho mọi video xuất dọc
 - David: "các video bây giờ làm ra để đăng lên facebook reels thì cũng toàn được hiển thị ảnh bìa khung dọc thôi nên cần bổ sung làm ảnh bìa cho các video khung dọc để đăng lên". Xác nhận hai lần: "Đồng ý đổi", "Xác nhận, làm đi".
 - Quyết định: mọi video xuất dọc (bản dài dọc, từng clip highlight dọc, podcast dọc) có ít nhất hai ảnh bìa dọc 1080×1920 khác ý tưởng, là tệp riêng `publishing/cover-vertical-N.jpg` kèm bản @160; không ghép vào đầu video; chữ và mặt nằm trong vùng an toàn của Reels (tránh khoảng 15 phần trăm phía trên và khoảng 25 phần trăm phía dưới); vẫn ghi giây của khung nên chọn làm bìa. Thay luật cũ "video dọc không làm thumbnail, chỉ ghi mốc khung bìa".

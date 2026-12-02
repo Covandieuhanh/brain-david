@@ -82,8 +82,8 @@ const VerticalCover = ({background, position, zoom, top, leadLine, mainLine, siz
       <div style={{position: 'absolute', top: Math.min(Math.max(top, VERTICAL_SAFE_TOP), VERTICAL_SAFE_BOTTOM - VERTICAL_BOX_HEIGHT), left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
         <div style={{maxWidth: 980, background: 'rgba(17,17,17,0.86)', border: `2px solid ${COLORS.line}`, borderRadius: 30, padding: '26px 44px 22px',
           boxShadow: '0 22px 60px rgba(0,0,0,0.45)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'}}>
-          {leadLine && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 54, color: COLORS.text, lineHeight: 1.2, marginBottom: 4}}>{leadLine}</div>}
-          <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: headlineSize, lineHeight: 1.0, color: COLORS.accent, textTransform: 'uppercase', whiteSpace: 'nowrap'}}>{mainLine}</div>
+          {leadLine && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 54, color: COLORS.text, lineHeight: 1.2, marginBottom: 18}}>{leadLine}</div>}
+          <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: headlineSize, lineHeight: 1.12, paddingTop: 6, color: COLORS.accent, textTransform: 'uppercase', whiteSpace: 'nowrap'}}>{mainLine}</div>
         </div>
       </div>
     </AbsoluteFill>
@@ -110,8 +110,8 @@ export const Thumbnail = ({background, position, zoom, side = 'left', top, leadL
       <div style={{position: 'absolute', top, [onLeft ? 'left' : 'right']: 40, background: 'rgba(17,17,17,0.86)', border: `2px solid ${COLORS.line}`,
         borderRadius: 22, padding: '20px 34px 18px', boxShadow: '0 18px 50px rgba(0,0,0,0.45)',
         display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'}}>
-        {leadLine && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 38, color: COLORS.text, lineHeight: 1.2, marginBottom: 2}}>{leadLine}</div>}
-        <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: headlineSize, lineHeight: 1.0, color: COLORS.accent, textTransform: 'uppercase', whiteSpace: 'nowrap'}}>{mainLine}</div>
+        {leadLine && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 38, color: COLORS.text, lineHeight: 1.2, marginBottom: 12}}>{leadLine}</div>}
+        <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: headlineSize, lineHeight: 1.12, paddingTop: 6, color: COLORS.accent, textTransform: 'uppercase', whiteSpace: 'nowrap'}}>{mainLine}</div>
       </div>
     </AbsoluteFill>
   );
