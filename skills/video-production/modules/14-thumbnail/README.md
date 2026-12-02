@@ -2,10 +2,10 @@
 description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang và ảnh bìa dọc 1080×1920 cho mọi video dọc, chỉ dùng hình của chính video đó."
 ---
 
-# Khối 14-thumbnail: Thumbnail YouTube 1280×720 (video ngang đăng YouTube) và ảnh bìa dọc 1080×1920 (mọi video dọc): quay hình = người thật giữ nguyên từ khung gốc, Claude ghép cảnh nền và chữ, bố cục theo ý tưởng; podcast = nền hoạ tiết + hình + tiêu đề
+# Khối 14-thumbnail: Thumbnail YouTube 1280×720 (video ngang đăng YouTube) và ảnh bìa dọc 1080×1920 (mọi video dọc): quay hình = giữ đúng người trong video (mặc định người thật từ khung gốc; AI chỉ vẽ lại người khi mặt rõ và gần chính diện), Claude ghép cảnh nền và chữ, bố cục theo ý tưởng; podcast = nền hoạ tiết + hình + tiêu đề
 
 **Dùng trong:** làm video, ghép vlog, podcast
-**Đầu vào:** quay hình: khung của CHÍNH video này / ảnh David gửi riêng cho video này (cảnh nền, biểu tượng do AI vẽ thì không có người) · podcast không mặt: tiêu đề + tên hình
+**Đầu vào:** quay hình: khung của CHÍNH video này / ảnh David gửi riêng cho video này (cảnh nền, biểu tượng do AI vẽ; khung có mặt rõ và gần chính diện mới được gửi AI làm đẹp người) · podcast không mặt: tiêu đề + tên hình
 **Đầu ra:** publishing/thumbnail-N.jpg (video ngang) · publishing/cover-vertical-N.jpg (video dọc) · kèm bản @160
 **Tham số hồ sơ:** chung: thumbnail.*
 **Sửa khối này thì chạy lại:** —
@@ -28,7 +28,7 @@ description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang và ảnh b�
 
 ## Ảnh bìa dọc 1080×1920 (mọi video)
 Facebook (cả video ngang lẫn dọc), Reels, TikTok và Shorts hiện ảnh bìa khung dọc, nên mọi video có ba ảnh bìa dọc, mỗi ảnh một ý tưởng khác nhau; video xuất ngang có thêm ba thumbnail ngang 1280×720 (luật thumbnail và ảnh bìa trong `../../shared-rules.md`).
-- **Video quay hình:** người thật giữ nguyên từ khung gốc của chính video (luật ở mục "Luật" bên trên), theo kiểu ảnh bìa video ngắn của Sang Huỳnh (`../../layout-design/reference-sources/sang-huynh-thumbnail-2026-11-30.md`). Kiểu đó gồm hình thật sạch, một hộp tối bo góc nằm phía trên đầu, một dòng dẫn nhỏ chữ thường, một dòng chính chữ hẹp đậm in hoa màu nhấn, tối đa năm chữ. Bố cục khác được dùng khi ý tưởng cần. Cách làm: `../15-publishing/packaging-standard.md` mục 5 "Cách làm thumbnail và ảnh bìa: giữ đúng người trong video".
+- **Video quay hình:** giữ đúng người trong video, mặc định người thật từ khung gốc (luật ở mục "Luật" bên trên), theo kiểu ảnh bìa video ngắn của Sang Huỳnh (`../../layout-design/reference-sources/sang-huynh-thumbnail-2026-11-30.md`). Kiểu đó gồm hình thật sạch, một hộp tối bo góc nằm phía trên đầu, một dòng dẫn nhỏ chữ thường, một dòng chính chữ hẹp đậm in hoa màu nhấn, tối đa năm chữ. Bố cục khác được dùng khi ý tưởng cần. Cách làm: `../15-publishing/packaging-standard.md` mục 5 "Cách làm thumbnail và ảnh bìa: giữ đúng người trong video".
 - **Podcast dọc không có mặt người:** dùng mẫu bìa podcast không mặt ở mục dưới, đổi sang khung dọc (`THUMBNAIL_FRAME=vertical`).
 - **Vùng an toàn của Reels:** chữ và mặt không nằm trong khoảng 15 phần trăm phía trên và khoảng 25 phần trăm phía dưới, vì tên trang, chú thích và các nút che hai vùng đó. Chữ đặt ở một phần ba phía trên của vùng giữa.
 - Ảnh bìa là tệp riêng, David tải lên làm ảnh bìa khi đăng; ảnh bìa không ghép vào đầu video. Claude vẫn ghi thêm giây của khung nên chọn làm bìa, dùng cho nền tảng chỉ cho chọn khung có sẵn trong video.
