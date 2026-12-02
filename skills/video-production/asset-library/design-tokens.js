@@ -27,10 +27,10 @@ export const THEMES = {
     accent: '#B5604A', accentSoft: 'rgba(181,96,74,0.12)', accentRgb: '181,96,74', accentDeep: '#8E4634', lightRgb: '30,24,20', shadowRgb: '40,28,18',
     cardRgb: '255,255,255', onAccent: '#FFFFFF', personFrame: '#FFFFFF', good: '#49725D', bad: '#B5483A', shadowOpacity: 0.22},
   'event-gold': {   // NGOẠI LỆ DUY NHẤT (shared-identity.md mục 0, David xác nhận hai lần 02/12/2026): chỉ khuôn clip sự kiện không lời
-    // (event-highlight-template). Nền tối, tiêu đề chuyển màu vàng kim (goldTop → goldMiddle → goldDeep) viết bằng Playfair Display, vạch và chấm nhãn vàng kim;
+    // (event-highlight-template). Nền tối, tiêu đề vàng kim nổi khối (mặt chữ ánh kim goldShine → goldDeep, khối đồng goldExtrusionLight → goldExtrusionDark) viết bằng Playfair Display, khung tư liệu viền vàng kim, vạch và chấm nhãn vàng kim;
     // dòng phụ và nhãn nhỏ giữ Be Vietnam Pro.
     accent: '#E6C46E', accentSoft: 'rgba(230,196,110,0.16)', accentRgb: '230,196,110', accentDeep: '#B98A2E', onAccent: '#1A1408',
-    goldTop: '#FFF3C8', goldMiddle: '#F2CF7A', goldDeep: '#C9963A', titleFont: '"Playfair Display", serif'},
+    goldShine: '#FFFBEA', goldTop: '#FFF3C8', goldMiddle: '#F2CF7A', goldDeep: '#C9963A', goldExtrusionLight: '#8C5E1E', goldExtrusionDark: '#4A300C', titleFont: '"Playfair Display", serif'},
 };
 // Biến thể của từng loại cảnh (loại · kiểu → biến thể). Loại không có trong bảng dùng `channel`. `props.theme` chỉ nhận ba tên ở trên (biến thể `event-gold` chỉ dùng trong khuôn clip sự kiện).
 export const THEME_OF = {'layout:person-box': 'sang-huynh-light', 'layout:side-card': 'sang-huynh-card', 'layout:contents': 'sang-huynh-light',

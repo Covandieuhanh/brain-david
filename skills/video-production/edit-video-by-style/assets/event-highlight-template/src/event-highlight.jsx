@@ -39,14 +39,33 @@ const BlurredBackground = ({item, length, darkness = 0.62}) => (
   </AbsoluteFill>
 );
 
-// Thẻ khung bo góc chứa tư liệu: viền mảnh sáng, bóng mềm (bộ tối `channel`).
+// Thẻ khung bo góc chứa tư liệu: viền vàng kim ánh kim (sáng ở hai góc chéo, đậm ở giữa cạnh, mẫu Veltrix), quầng vàng mờ và bóng mềm.
+const GOLD_BORDER_WIDTH = 3;
 const FrameCard = ({left, top, width, height, children, opacity = 1, transform = 'none', radius = 22}) => (
-  <div style={{position: 'absolute', left, top, width, height, borderRadius: radius, overflow: 'hidden', opacity, transform,
-    border: `2px solid rgba(${COLORS.lightRgb},0.22)`, boxShadow: `0 30px 80px rgba(0,0,0,${COLORS.shadowOpacity + 0.15})`,
-    backgroundColor: COLORS.surface}}>
-    {children}
+  <div style={{position: 'absolute', left, top, width, height, borderRadius: radius, padding: GOLD_BORDER_WIDTH, opacity, transform,
+    backgroundImage: `linear-gradient(135deg, ${COLORS.goldTop} 0%, ${COLORS.goldDeep} 22%, ${COLORS.goldMiddle} 50%, ${COLORS.goldDeep} 78%, ${COLORS.goldTop} 100%)`,
+    boxShadow: `0 0 26px rgba(${COLORS.accentRgb},0.28), 0 30px 80px rgba(0,0,0,${COLORS.shadowOpacity + 0.15})`}}>
+    <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: radius - GOLD_BORDER_WIDTH, overflow: 'hidden', backgroundColor: COLORS.surface}}>
+      {children}
+    </div>
   </div>
 );
+
+// Chữ vàng kim nổi khối: lớp khối đồng đậm đổ xuống dưới tạo độ dày, lớp mặt chữ chuyển màu ánh kim phủ cả phần dấu phía trên.
+// Không dùng viền chữ (WebkitTextStroke): font Playfair Display có nét chồng nhau nên viền hiện thành vệt sáng giữa chữ.
+const GoldText = ({children, size, style}) => {
+  const depth = Math.max(4, Math.round(size * 0.06));
+  const extrusion = Array.from({length: depth}, (_, step) => `0 ${step + 1}px 0 ${step < depth / 2 ? COLORS.goldExtrusionLight : COLORS.goldExtrusionDark}`).join(', ');
+  const layer = {position: 'absolute', inset: 0, paddingTop: size * 0.22};
+  return (
+    <div style={{position: 'relative', marginTop: -size * 0.22, whiteSpace: 'nowrap',
+      filter: `drop-shadow(0 0 22px rgba(${COLORS.accentRgb},0.32))`, ...style}}>
+      <div style={{...layer, color: COLORS.goldExtrusionDark, textShadow: `${extrusion}, 0 ${depth + 8}px 22px rgba(0,0,0,0.7)`}}>{children}</div>
+      <div style={{position: 'relative', paddingTop: size * 0.22, backgroundImage: `linear-gradient(180deg, ${COLORS.goldShine} 0%, ${COLORS.goldShine} 22%, ${COLORS.goldTop} 36%, ${COLORS.goldMiddle} 56%, ${COLORS.goldDeep} 76%, ${COLORS.goldMiddle} 90%, ${COLORS.goldTop} 100%)`,
+        WebkitBackgroundClip: 'text', color: 'transparent'}}>{children}</div>
+    </div>
+  );
+};
 
 // Nhãn nơi chốn ở góc trên trái của thẻ: chấm màu nhấn và chữ in hoa (mẫu: "• VĂN PHÒNG VELTRIX").
 const Chip = ({text, delay = 6}) => {
@@ -78,11 +97,12 @@ const TitleBlock = ({title, subtitle, size = 118, delay = 0, exitAt = null}) => 
     </div>
   );
   return (
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: size * 0.12, opacity: exit}}>
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: size * 0.2, opacity: exit}}>
       <Line width={size * 3.2} />
       <div style={{fontFamily: COLORS.titleFont, fontWeight: 700, fontSize: size, lineHeight: 1.15, textTransform: 'uppercase', letterSpacing: `${spacing}em`,
-        backgroundImage: `linear-gradient(180deg, ${COLORS.goldTop} 8%, ${COLORS.goldMiddle} 52%, ${COLORS.goldDeep} 100%)`, WebkitBackgroundClip: 'text', color: 'transparent',
-        clipPath: `inset(-80% ${(1 - wipe) * 100}% -40% 0)`, paddingTop: size * 0.22, marginTop: -size * 0.22, filter: `drop-shadow(0 6px 18px rgba(0,0,0,0.55))`, whiteSpace: 'nowrap'}}>{title}</div>
+        clipPath: `inset(-80% ${(1 - wipe) * 100}% -40% 0)`}}>
+        <GoldText size={size}>{title}</GoldText>
+      </div>
       <div style={{fontFamily: BODY, fontWeight: 600, fontSize: Math.max(24, size * 0.27), letterSpacing: '0.32em', color: COLORS.text, textTransform: 'uppercase',
         opacity: sub, transform: `translateY(${(1 - sub) * 14}px)`, whiteSpace: 'nowrap'}}>{subtitle}</div>
       <Line width={size * 2.2} />

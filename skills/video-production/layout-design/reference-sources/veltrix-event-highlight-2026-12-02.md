@@ -31,6 +31,7 @@
 
 ## 3. Không lấy
 - Nền xanh than và font chữ tròn của mẫu: kho giữ nền tối #111111. Tiêu đề clip sự kiện viết bằng Playfair Display (David chọn và xác nhận hai lần 02/12/2026), dòng phụ giữ Be Vietnam Pro.
+- Viền vàng kim và chữ vàng nổi khối của mẫu (David 02/12/2026: "cho thành vàng gold nổi khối hẳn cho ấn tượng"), đang ở bản thử, chờ David duyệt: khung tư liệu viền vàng kim 3 điểm ảnh, sáng ở hai góc chéo và đậm ở giữa cạnh, kèm quầng vàng mờ; chữ tiêu đề gồm lớp khối đồng đậm đổ xuống dưới (độ dày khoảng 6% cỡ chữ) và lớp mặt chữ ánh kim phủ cả phần dấu. Không dùng viền chữ vì font Playfair Display có nét chồng nhau, viền hiện thành vệt sáng giữa chữ.
 - Màu vàng kim của mẫu được lấy cho riêng clip sự kiện qua biến thể `event-gold` (David xác nhận hai lần 02/12/2026: "Chỉ clip sự kiện", "Xác nhận"; luật ở `asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho").
 
 ## 4. Thêm vào skill

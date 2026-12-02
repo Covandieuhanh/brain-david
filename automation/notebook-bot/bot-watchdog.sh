@@ -214,6 +214,11 @@ Em đã mở Terminal: trên trình duyệt anh bấm cho phép."
       fi
     else
       rm -f "$STATUS_DIRECTORY/offline-since" "$STATUS_DIRECTORY/restated"
+      # 3b. Phiên mất công cụ Telegram (gặp 02/12/2026 sau /clear: tin vẫn vào phiên nhưng bot không tải được tin thoại,
+      #     không trả lời được): mở lại phiên; tin bị lỡ được missed-messages.py đưa lại ở bước tin sót.
+      if [ "$(python3 -I "$SCRIPT_DIRECTORY/missed-messages.py" telegram-tools-missing --since "$(cat "$STATUS_DIRECTORY/opened-at" 2>/dev/null || echo 0)" 2>>"$LOG")" = 1 ]; then
+        stop_bot; open_bot "phiên thiếu công cụ Telegram"
+      fi
       # 4. Hết hạn mức gói Claude: báo David một lần mỗi 3 giờ.
       if echo "$SCREEN_TEXT" | grep -qiE "usage limit|limit reached|hit your limit|reached your|out of (extra )?usage"; then
         alert_david usage-limit 10800 "Thư ký tạm chưa trả lời được" "Gói Claude đã hết hạn mức.
