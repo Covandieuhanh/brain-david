@@ -1,3 +1,7 @@
+---
+description: "Mẫu ghép chữ, logo và mã QR bằng font thật lên ảnh nền ChatGPT vẽ (quy trình tạo ảnh hai lớp): overlay.html và render-overlay.sh xuất ảnh bằng Chrome chạy ẩn."
+---
+
 # Mẫu ghép chữ lên ảnh nền (quy trình tạo ảnh hai lớp)
 
 Dùng cho ảnh có chữ (thiệp mời, poster, banner, backdrop, ảnh bài đăng có chữ) theo [bảng phân vai đội AI, mục "Tạo ảnh"](../../ai-team/README.md#tạo-ảnh): ChatGPT vẽ ảnh nền và hình chính không có chữ; Claude ghép chữ, logo và mã QR bằng font thật có hỗ trợ tiếng Việt.

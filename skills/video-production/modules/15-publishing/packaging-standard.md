@@ -52,7 +52,7 @@ Mô tả và từ khoá quyết định ít hơn nhiều so với thumbnail, ti�
 
 Trước khi viết yêu cầu, Claude ghi cho từng phương án bốn dòng: **câu hỏi** người xem sẽ tự hỏi · **cảm xúc** · **nhân vật chính** · **ý tưởng hình** (bố cục, yếu tố thêm nếu cần). Ý tưởng hình chọn tự do theo câu hỏi và cảm xúc, ví dụ: người đứng trước cảnh sự kiện lớn có vòng khoanh hoặc mũi tên chỉ vào; chia đôi khung "họ" và "mình"; mặt phóng to với một câu hỏi lớn; kiểu hộp tối của Sang Huỳnh khi ý tưởng chỉ cần chữ và mặt.
 
-Claude mở ChatGPT qua Chrome, tải lên **khung hình thật của chính video** (có thể thêm khung thứ hai của cùng video làm cảnh nền) và gửi yêu cầu theo khung sau, điền phần trong ngoặc nhọn:
+Claude mở app ChatGPT trên máy Mac (bảng phân vai đội AI, dòng ChatGPT), tải lên **khung hình thật của chính video** (có thể thêm khung thứ hai của cùng video làm cảnh nền) và gửi yêu cầu theo khung sau, điền phần trong ngoặc nhọn:
 
 ```text
 Tạo thumbnail YouTube 1280×720 (16:9) từ ảnh tôi gửi. Giữ nguyên khuôn mặt, kính, tóc, râu, trang phục của người trong ảnh; không vẽ lại khuôn mặt, không làm mịn da, không đổi biểu cảm.

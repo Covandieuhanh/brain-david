@@ -5,6 +5,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 
 ## Luật làm việc với David
 
+- [ChatGPT chạy trong app trên máy Mac](rule-image-ai-desktop-app.md) — mọi việc giao ChatGPT dùng app ChatGPT trên máy Mac, không dùng web; app không dùng được thì dừng, báo David, không làm thay bằng bản tạm (02/12)
 - [Viết đủ từ, không viết tắt](rule-write-full-words.md) — bộ não và mọi thứ gửi David đều viết đủ từ, đủ nghĩa; bất kỳ ai đọc cũng hiểu (20/11)
 - [Tư duy gốc](rule-root-thinking.md) — cách nghĩ cho mọi việc ở `root-thinking.md` (bốn khối); khung của cố vấn chiến lược làm xương sống, những bộ óc hàng đầu thế giới chỉ bổ sung; tên thật của cố vấn ở `root-thinking-sources.md` (công khai từ 29/11)
 - [Trục tri thức cố định](rule-knowledge-axis.md) — mọi việc học, sửa, lưu đều đi qua `knowledge-axis.md` (bốn tầng, sáu câu, luật thăng cấp, lỗi thì thành câu kiểm), không đổi cách mỗi lần học (20/11)
