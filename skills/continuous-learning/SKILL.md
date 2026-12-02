@@ -18,7 +18,7 @@ Phần phân tích (đếm skill, đọc tín hiệu, so số liệu) và **ph�
 - **Phạm vi Claude tự sửa:** mọi `SKILL.md`, khối, script, `references/`; giọng văn (`skills/video-production/brand-profiles/david-brand-voice.md`);
   luật kênh (`skills/video-production/brand-profiles/channel.json`: lịch đăng, dẫn dắt, từ khoá bình luận, cách đo); hiệu ứng, motion graphics.
 - **Trình David chờ "duyệt" trước khi sửa (điểm duyệt thông tin về David, thông tin về David):** `knowledge-base/david.md`, `knowledge-base/personal-profile.md`, ghi nhớ David đã chốt; **màu chủ đạo** và **chữ ký nhận diện**; mọi thao tác trên mạng xã hội của David.
-- **Không bao giờ vi phạm:** chữ trên video đúng lời David (luật video đúng lời David: phụ đề và màn chốt nguyên văn; chữ đồ hoạ khác viết gọn, trọn ý, chỉ nói điều David đã nói ở đúng đoạn đó); quyền riêng tư (mật khẩu, OTP, token).
+- **Không bao giờ vi phạm:** chữ trên video đúng lời David (luật video đúng lời David: phụ đề và màn chốt nguyên văn; chữ đồ hoạ khác viết gọn, trọn ý, chỉ nói điều David đã nói ở đúng đoạn đó; ngoại lệ video AI cho trang Facebook ở `skills/video-production/shared-rules.md` mục "Nội dung"); quyền riêng tư (mật khẩu, OTP, token).
 
 ## Cách sửa một skill (mọi việc dưới đây dùng chung)
 1. Tìm **đúng một nguồn duy nhất** của luật (mỗi luật một chỗ, `working-standards.md`); sửa trực tiếp vào câu cũ, không chồng thêm lớp mới; góp ý của David làm khác quy trình hiện hành thì qua điểm xác nhận hai lần khi yêu cầu khác quy trình (hỏi xác nhận hai lần) trước khi sửa.

@@ -4,6 +4,9 @@ description: "Nhật ký thay đổi skill dựng podcast: quyết định của
 
 # Nhật ký thay đổi — edit-podcast (quyết định của người dùng và lý do)
 
+## 03/12/2026 — Ngoại lệ video AI cho trang Facebook
+- David xác nhận hai lần: tuyến video AI của trang Facebook được dùng lời AI viết từ ý của David và giọng đọc AI tiếng Việt; David duyệt kịch bản trước khi dựng; khi đăng bật nhãn AI. Luật gốc ở `../../shared-rules.md` mục 1.
+
 ## 02/12/2026 — Ảnh bìa dọc không mặt khi xuất dọc
 - David xác nhận hai lần: mọi video xuất dọc có ít nhất hai ảnh bìa dọc 1080×1920 (chi tiết ở nhật ký thay đổi của edit-video-by-style cùng ngày). Podcast dọc dùng mẫu bìa không mặt ở khung dọc (`THUMBNAIL_FRAME=vertical`). Sửa luôn lệnh ở mục 10 đang dùng tên biến cũ `THUMB_HINH`, `THUMB_TAG` (script đã đổi thành `THUMBNAIL_ICON`, `THUMBNAIL_TAG`).
 
