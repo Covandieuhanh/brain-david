@@ -30,7 +30,7 @@
 | Chia ba khung | khung trượt lên lần lượt cách nhau khoảng 1/3 phách | ba tư liệu chạy song song | cắt cứng |
 
 ## 3. Không lấy
-- Nền xanh than và font chữ tròn của mẫu: kho giữ nền tối #111111 và hai font Barlow Condensed, Be Vietnam Pro.
+- Nền xanh than và font chữ tròn của mẫu: kho giữ nền tối #111111. Tiêu đề clip sự kiện viết bằng Playfair Display (David chọn và xác nhận hai lần 02/12/2026), dòng phụ giữ Be Vietnam Pro.
 - Màu vàng kim của mẫu được lấy cho riêng clip sự kiện qua biến thể `event-gold` (David xác nhận hai lần 02/12/2026: "Chỉ clip sự kiện", "Xác nhận"; luật ở `asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho").
 
 ## 4. Thêm vào skill

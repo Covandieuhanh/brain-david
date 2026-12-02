@@ -63,11 +63,11 @@ const Chip = ({text, delay = 6}) => {
 };
 
 // Khối tiêu đề: vạch mảnh trên và dưới mở rộng từ giữa, chữ lớn hiện theo vệt quét trái sang phải, dòng phụ giãn chữ hiện sau.
-const TitleBlock = ({title, subtitle, size = 150, delay = 0, exitAt = null}) => {
+const TitleBlock = ({title, subtitle, size = 118, delay = 0, exitAt = null}) => {
   const frame = useCurrentFrame();
   const line = easeInOut(frame, delay, delay + 16);
   const wipe = easeOut(frame, delay + 4, delay + 22);
-  const spacing = interpolate(frame, [delay + 4, delay + 40], [0.12, 0.03], clamp);
+  const spacing = interpolate(frame, [delay + 4, delay + 40], [0.1, 0.04], clamp);
   const sub = easeOut(frame, delay + 16, delay + 30);
   const exit = exitAt == null ? 1 : interpolate(frame, [exitAt, exitAt + 10], [1, 0], clamp);
   // Vạch vàng kim mảnh, hai đầu có chấm tròn (mẫu: vạch mở rộng từ giữa ra).
@@ -80,10 +80,10 @@ const TitleBlock = ({title, subtitle, size = 150, delay = 0, exitAt = null}) => 
   return (
     <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: size * 0.12, opacity: exit}}>
       <Line width={size * 3.2} />
-      <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: size, lineHeight: 1, textTransform: 'uppercase', letterSpacing: `${spacing}em`,
+      <div style={{fontFamily: COLORS.titleFont, fontWeight: 700, fontSize: size, lineHeight: 1.15, textTransform: 'uppercase', letterSpacing: `${spacing}em`,
         backgroundImage: `linear-gradient(180deg, ${COLORS.goldTop} 8%, ${COLORS.goldMiddle} 52%, ${COLORS.goldDeep} 100%)`, WebkitBackgroundClip: 'text', color: 'transparent',
-        clipPath: `inset(-20% ${(1 - wipe) * 100}% -20% 0)`, filter: `drop-shadow(0 6px 18px rgba(0,0,0,0.55))`, whiteSpace: 'nowrap'}}>{title}</div>
-      <div style={{fontFamily: BODY, fontWeight: 600, fontSize: size * 0.24, letterSpacing: '0.32em', color: COLORS.text, textTransform: 'uppercase',
+        clipPath: `inset(-80% ${(1 - wipe) * 100}% -40% 0)`, paddingTop: size * 0.22, marginTop: -size * 0.22, filter: `drop-shadow(0 6px 18px rgba(0,0,0,0.55))`, whiteSpace: 'nowrap'}}>{title}</div>
+      <div style={{fontFamily: BODY, fontWeight: 600, fontSize: Math.max(24, size * 0.27), letterSpacing: '0.32em', color: COLORS.text, textTransform: 'uppercase',
         opacity: sub, transform: `translateY(${(1 - sub) * 14}px)`, whiteSpace: 'nowrap'}}>{subtitle}</div>
       <Line width={size * 2.2} />
     </div>
@@ -152,7 +152,7 @@ const FramedShot = ({shot, length}) => {
         {shot.chip && <Chip text={shot.chip} />}
         {shot.lowerTitle && (
           <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: HEIGHT * 0.1}}>
-            <TitleBlock title={shot.lowerTitle.text} subtitle={shot.lowerTitle.subtitle} size={92} delay={8} />
+            <TitleBlock title={shot.lowerTitle.text} subtitle={shot.lowerTitle.subtitle} size={74} delay={8} />
           </AbsoluteFill>
         )}
       </FrameCard>

@@ -2,6 +2,7 @@
 import React from 'react';
 import {Composition, registerRoot} from 'remotion';
 import './fonts';
+import './event-fonts';
 import {EventHighlight, FPS, TOTAL_FRAMES} from './event-highlight';
 import plan from './plan.json';
 

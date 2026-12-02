@@ -13,7 +13,7 @@ description: "Bộ nhận diện chung của mọi loại video: vị trí, thà
 **Luật (nguồn duy nhất, các tệp khác chỉ trỏ về đây):** Mọi hiệu ứng trong kho dùng chung một bộ nhận diện lấy từ hình mẫu Sang Huỳnh:
 màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp, rồi viết lại một lần ở kho theo bộ nhận diện này, chụp ảnh thử ở khung dọc và ngang, David duyệt rồi mới dùng. Khi dựng video, AI chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh.
 
-**Ngoại lệ duy nhất: clip sự kiện không lời (chuyến thăm, buổi gặp, hội ngộ; khuôn `event-highlight-template`) dùng biến thể thứ tư `event-gold` (vàng kim sang trọng): nền tối, chữ tiêu đề chuyển màu vàng kim, vạch và chấm nhãn vàng kim, font giữ Barlow Condensed và Be Vietnam Pro. Mọi loại video khác, cùng phụ đề, dấu góc, thanh thời gian và màn chốt, vẫn dùng ba biến thể lấy từ hình mẫu Sang Huỳnh.** (David xác nhận hai lần ngày 02/12/2026: "Chỉ clip sự kiện", "Xác nhận".)
+**Ngoại lệ duy nhất: clip sự kiện không lời (chuyến thăm, buổi gặp, hội ngộ; khuôn `event-highlight-template`) dùng biến thể thứ tư `event-gold` (vàng kim sang trọng): nền tối, chữ tiêu đề chuyển màu vàng kim viết bằng font Playfair Display (chữ có chân), vạch và chấm nhãn vàng kim; dòng phụ và nhãn nhỏ giữ Be Vietnam Pro. Mọi loại video khác, cùng phụ đề, dấu góc, thanh thời gian và màn chốt, vẫn dùng ba biến thể và hai font lấy từ hình mẫu Sang Huỳnh.** (David xác nhận hai lần ngày 02/12/2026: màu "Chỉ clip sự kiện", "Xác nhận"; font "Playfair Display", "oke".)
 
 **Vì sao:** một bộ nhận diện duy nhất giúp người xem nhận ra video của David ở bất kỳ video nào; Sang Huỳnh là hình mẫu đã được người xem thật kiểm qua, còn thẩm mỹ tự dựng hoặc phối nhiều bộ trong một video hay sinh lỗi nhỏ.
 
@@ -25,7 +25,7 @@ màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ
 | `sang-huynh-light` (bộ sáng kem) | màn đồ hoạ toàn màn hình, người trong ô | kem #ECE9E5, nền giấy sáng giữa tối dần ra mép, lưới chấm rất mờ | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | đất nung #B5604A |
 | `sang-huynh-card` (bộ sáng dạng thẻ) | thẻ trắng đè lên video | không phủ nền, video giữ nguyên | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | đất nung #B5604A |
 
-- **Font:** `HEAD` là Barlow Condensed (chữ hẹp đậm, in hoa) cho tiêu đề và chữ to; `BODY` là Be Vietnam Pro cho chữ thường. Không có font thứ ba.
+- **Font:** `HEAD` là Barlow Condensed (chữ hẹp đậm, in hoa) cho tiêu đề và chữ to; `BODY` là Be Vietnam Pro cho chữ thường. Không có font thứ ba, trừ tiêu đề clip sự kiện dùng Playfair Display (ngoại lệ ở trên).
 - **Từ nhấn:** cùng font `HEAD`, đậm 800, màu nhấn, gạch chân màu nhấn (`emphasisStyle` trong `word-reveal.jsx`); mỗi cụm chữ tối đa một chỗ nhấn.
   Không dùng chữ có chân nghiêng để nhấn.
 - **Nét:** nét mảnh, đường nối và biểu tượng vẽ một màu theo chữ hoặc màu nhấn; khung người trong ô viền trắng dày khoảng 5 px ở khung 1080.
