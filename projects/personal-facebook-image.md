@@ -11,7 +11,7 @@ Trang: https://www.facebook.com/davidsuckhoe108 · Claude chỉ soạn; David t�
 Người xem lướt qua trang hiểu ngay trong 5 giây: **David là trainer, giúp người và doanh nghiệp làm chủ bằng con người và công nghệ AI**, và thấy David đăng đều. Người có vấn đề nhắn tới: "số hoá" (công nghệ) hoặc "gỡ" (con người).
 
 ## 1. Định vị
-- **Câu định vị:** *Trainer giúp người và doanh nghiệp làm chủ, bằng con người và công nghệ AI.*
+- **Câu định vị:** *Cố vấn điều hành: định hướng và tái cấu trúc nhân sự; trainer giải pháp công nghệ & AI.*
 - **Bên ngoài chỉ thấy David:** người có năng lực giải quyết vấn đề trong các lĩnh vực David định hướng. Bài viết không nhắc vai điều hành, không nêu tên đơn vị phía sau (nói "đội của mình", "đội công nghệ" thì được); giải pháp làm cho khách kể là "giải pháp mình làm cho khách".
 - **Hai lĩnh vực, một cách làm:** trainer đồng hành, dẫn từng bước, tới khi người học tự làm được.
   - **Con người:** người lần đầu dẫn người, muốn làm chủ bản thân, rồi công việc, rồi các mối quan hệ (ba tầng làm chủ).
@@ -19,10 +19,11 @@ Người xem lướt qua trang hiểu ngay trong 5 giây: **David là trainer, g
 - **Dẫn chứng:** các hệ thống tự động David đang tự dùng hằng ngày (dựng video bằng AI, tổng hợp tin nhắn mỗi sáng, trợ lý nhắc việc trên Telegram, tự tổng kết tuần) · trường hợp khách thật (ẩn danh).
 
 ## 2. Phần giới thiệu, ảnh bìa, mục nổi bật
-- **Giới thiệu (tối đa 101 ký tự):** `Trainer · Con người & công nghệ AI · Giúp người và doanh nghiệp tự làm chủ, tự đứng được`
+- **Danh xưng và mô tả công khai:** *Cố vấn điều hành* · *Định hướng & tái cấu trúc nhân sự* · *Trainer giải pháp công nghệ & AI*.
+- **Giới thiệu (tối đa 101 ký tự):** `Cố vấn điều hành · Định hướng & tái cấu trúc nhân sự · Trainer giải pháp công nghệ & AI`
 - **Công việc:** Trainer tại David Trần - Trainer định hướng.
 - **Liên kết:** kênh YouTube trainer · (sau này) trang giới thiệu gói công nghệ.
-- **Ảnh bìa:** ảnh thật của David đang đứng lớp hoặc làm việc bên máy, chữ ngắn: *"Con người · Công nghệ AI — dẫn tới khi bạn tự đứng được"*. Không dùng chữ kinh doanh cũ.
+- **Ảnh bìa:** ảnh nền chân thực do ChatGPT tạo từ ảnh mẫu của David (người bên trái, nửa phải tối trống, không có chữ), chữ do mẫu `automation/image-tools/facebook-cover/cover-template.html` đặt lên: *CỐ VẤN ĐIỀU HÀNH* · *DAVID TRẦN* · *Định hướng & tái cấu trúc nhân sự* · *Trainer giải pháp công nghệ & AI*. Khung 1640×624; mặt và chữ nằm trong x 280–1360 vì điện thoại cắt hai bên; mặt nằm trên y 380 và chữ đặt bên phải vì ảnh đại diện đè góc dưới trái. Xuất bằng `bash automation/image-tools/facebook-cover/render-cover.sh <thư mục có background.png>`.
 - **Mục nổi bật (ghim 3 bài):** bài công nghệ đầu tiên · bài kết quả thật đầu tiên · video trainer hay nhất.
 
 ## 3. Bốn trụ nội dung
@@ -72,3 +73,4 @@ Claude dùng kiểu bài nền khi tuần không có video hoặc không có ngu
 - 17/11/2026: David tự sửa đoạn bước ngoặt bài 19/11 (bỏ "để máy làm phần gom") thì luật mới là: thân bài không lộ cách làm bên trong; luật này nằm ở giọng văn.
 - 17/11/2026: David: "lấy ảnh của tôi trên facebook, thay toàn bộ ảnh của các nhân vật chính là chính tôi trong các bài đăng" và "có người thì tôi là nhân vật chính đang được nội dung nhắc đến là được" thì luật ảnh có người là: nhân vật chính là David (ảnh mẫu từ Facebook), ảnh cảnh giữ nguyên, lời bài giữ nguyên; Claude đã thay 15 ảnh 19/11–17/12 (ảnh cũ giữ ở `anh-cu.png`).
 - 17/11/2026: David: "tạm hoãn tạo ảnh, tôi thấy ở gpt bạn cần lấy ảnh mẫu rồi tạo hẳn ra ảnh mới, không sửa trên ảnh cũ hoặc làm liên tiếp trên cùng 1 khung chat… mỗi khung chat chỉ làm 1 ảnh, so sánh nhân vật rồi xong thì xoá khung chat đó đi" thì luật mới là mỗi ảnh một cuộc trò chuyện mới, ảnh 20/11 làm mẫu chuẩn; Claude đã tạo lại 14 ảnh có người 19/11–17/12.
+- 02/12/2026: David xác nhận hai lần đổi danh xưng công khai trên Facebook ("Đổi hẳn", "Xác nhận, làm luôn"), rồi chỉnh câu: "tôi vẫn là trainer nhưng là trainer giải pháp công nghệ & AI" và "cố vấn điều hành và tái cấu trúc nhân sự vẫn có trên ảnh bìa … có thể ghi là định hướng & tái cấu trúc nhân sự" thì danh xưng là Cố vấn điều hành · Định hướng & tái cấu trúc nhân sự · Trainer giải pháp công nghệ & AI. David hỏi "tạo ảnh bạn không giao cho gpt à" thì ảnh bìa dùng ảnh nền ChatGPT tạo, chữ do mẫu HTML đặt.

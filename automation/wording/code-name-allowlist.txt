@@ -32,3 +32,5 @@ libgbm libgl libglib libnss libpango libxcomposite libxdamage libxfixes libxkbco
 libre astimezone qv dc
 subviews
 superview
+# Thêm cho automation/image-tools: cờ của Chrome chạy ẩn (disable-gpu, hide-scrollbars) và lớp Core Image của macOS (CIImage, CIFilter, CIContext).
+gpu scrollbars ci

@@ -28,5 +28,5 @@ Nhận diện chung (màu cam, hai font, dấu góc) chốt từ các hình mẫ
 Hình mẫu hiện là chính lời nói, lời nhắn thật của David: `../../skills/video-production/brand-profiles/david-brand-voice.md`.
 Chưa nghiên cứu người ngoài. Câu hỏi khi có việc: trainer nào viết bài, caption đạt tương tác cao, giọng gần David.
 
-## 1.5 Ảnh đại diện, ảnh bìa, trang giới thiệu ⬜
-Chưa nghiên cứu. Luật ảnh Facebook hiện hành: `../../projects/personal-facebook-image.md`.
+## 1.5 Ảnh đại diện, ảnh bìa, trang giới thiệu 🟡
+Đã tra bài phân tích (Buffer, Taplio, HubSpot, 02/12/2026), chưa có hình mẫu đo được: một thông điệp; chữ và mặt ở vùng giữa vì điện thoại cắt hai bên; chừa góc dưới trái cho ảnh đại diện; chữ sáng trên nền tối; kiểm trên điện thoại trước khi đăng. Đã dùng cho ảnh bìa 02/12/2026. Luật ảnh Facebook hiện hành: `../../projects/personal-facebook-image.md`.

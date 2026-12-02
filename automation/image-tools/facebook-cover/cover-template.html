@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Mẫu ảnh bìa Facebook cá nhân 1640x624: ảnh nền chân thực do ChatGPT tạo (người bên trái, nửa phải tối trống), chữ do mẫu này đặt để đúng dấu tiếng Việt.
+     Vùng an toàn: chữ và mặt nằm trong x 280–1360 vì điện thoại cắt hai bên; ảnh đại diện đè góc dưới trái (trên điện thoại tới khoảng x 800, y từ 390), nên mặt phải nằm trên y 380 và chữ đặt bên phải.
+     Ảnh nền đặt cạnh tệp này với tên background.png; chỉnh vị trí ảnh nền ở biến --background-left, --background-top, --background-width. Đổi chữ ở các phần tử có lớp role, name, chip. -->
+<html lang="vi"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  :root{--background-left:170px;--background-top:-110px;--background-width:1690px}
+  html,body{margin:0;padding:0;background:#111111}
+  .cover{position:relative;width:1640px;height:624px;overflow:hidden;background:#111111;font-family:'Be Vietnam Pro',sans-serif}
+  .background{position:absolute;left:var(--background-left);top:var(--background-top);width:var(--background-width)}
+  .left-fade{position:absolute;left:0;top:0;bottom:0;width:420px;background:linear-gradient(90deg,#111111 0%,#111111 38%,rgba(17,17,17,0) 100%)}
+  .text-shade{position:absolute;right:0;top:0;bottom:0;width:900px;background:linear-gradient(90deg,rgba(17,17,17,0) 0%,rgba(17,17,17,.55) 35%,rgba(17,17,17,.55) 100%)}
+  .text{position:absolute;left:825px;top:150px;width:520px;white-space:nowrap}
+  .role{font-weight:600;font-size:24px;letter-spacing:4px;text-transform:uppercase;color:#E79377;margin:0 0 4px}
+  .name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:112px;line-height:1.12;color:#F4F2EE;margin:0;letter-spacing:1px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+  .bar{width:96px;height:6px;border-radius:3px;background:#E79377;margin:16px 0 24px}
+  .focus{display:flex;flex-direction:column;gap:12px}
+  .chip{display:inline-flex;align-items:center;gap:14px;font-weight:500;font-size:28px;color:#F4F2EE;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+  .chip i{width:12px;height:12px;border-radius:50%;background:#E79377;flex:none}
+</style></head><body>
+<div class="cover">
+  <img class="background" src="background.png" alt="">
+  <div class="left-fade"></div>
+  <div class="text-shade"></div>
+  <div class="text">
+    <p class="role">Cố vấn điều hành</p>
+    <h1 class="name">DAVID TRẦN</h1>
+    <div class="bar"></div>
+    <div class="focus">
+      <span class="chip"><i></i>Định hướng &amp; tái cấu trúc nhân sự</span>
+      <span class="chip"><i></i>Trainer giải pháp công nghệ &amp; AI</span>
+    </div>
+  </div>
+</div>
+</body></html>
