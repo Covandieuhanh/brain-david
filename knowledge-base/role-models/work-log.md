@@ -76,3 +76,4 @@ Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số 
 ## 03/12/2026 — 1.6 thiệp mời nhiều chữ (5 hình mẫu có giải thiết kế)
 - Vòng một học nhầm hình mẫu ít chữ, David chấm kém thẩm mỹ; vòng hai học thiệp và chương trình hội nghị nhiều chữ (Type Directors Club, D&AD, Red Dot).
 - Áp dụng: ba hướng thư mời Veltrix 06/12/2026 (lưới Thuỵ Sĩ, bìa tạp chí, foil vàng), chữ nhỏ nhất 13 điểm ảnh, khoảng trống 44–62%, vàng dưới 1%; mục 7 "Nghiệm thu" của `skills/image-design-standard.md`.
+- 03/12/2026 · Câu hỏi: kênh AI nào thành công và họ đăng nhiều nền tảng thế nào · 15 hình mẫu (11 Việt Nam, 4 quốc tế) · Kết luận: video dài trụ cột rồi cắt clip; kênh dạy công cụ nhỏ và bão hoà; nét riêng là góc nhìn · Áp dụng: `projects/social-channel-plan.md`.

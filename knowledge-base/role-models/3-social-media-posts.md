@@ -15,5 +15,5 @@ Chưa nghiên cứu. Câu hỏi nghiên cứu khi có việc: trainer, coach Vi�
 ## 3.3 Lịch, nhịp đăng ⬜
 Chưa nghiên cứu hình mẫu bên ngoài; lịch hiện hành ở `../../projects/posting-schedule.md` và `channel.json`.
 
-## 3.4 TikTok, Reels ⬜
-Chưa nghiên cứu riêng ngoài mục 2.5 (clip ngắn).
+## 3.4 TikTok, Reels, đăng một nội dung lên nhiều nền tảng 🟡
+Đo 03/12/2026: 11 kênh AI Việt Nam và 4 kênh quốc tế (Dan Martell, Jeff Su, Ali Abdaal, Liam Ottley); bảng số liệu và năm nguyên lý ở [kế hoạch các kênh mạng xã hội](../../projects/social-channel-plan.md) mục 2. Kết luận: video dài là gốc, clip dọc cắt từ đó và xuất sạch cho từng nền tảng; nét riêng đến từ góc nhìn người nói, không đến từ công cụ. Còn thiếu: số liệu TikTok của hình mẫu (cần đăng nhập).

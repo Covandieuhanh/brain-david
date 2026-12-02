@@ -12,7 +12,7 @@ project_directory="$(cd "$1" && pwd)"
 frame_width="${2:-1600}"
 frame_height="${3:-900}"
 [[ -f "$project_directory/overlay.html" ]] || { echo "Thiếu overlay.html trong thư mục dự án."; exit 1; }
-[[ -f "$project_directory/background.png" ]] || { echo "Thiếu background.png (ảnh nền do ChatGPT vẽ)."; exit 1; }
+[[ -f "$project_directory/background.png" ]] || { echo "Thiếu background.png (ảnh nền do ChatGPT vẽ, hoặc khung gốc của video đã ghép người thật khi làm thumbnail và ảnh bìa)."; exit 1; }
 chrome_binary="${CHROME_BINARY:-}"
 if [[ -z "$chrome_binary" ]]; then
   for candidate in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" "$(command -v google-chrome || true)" "$(command -v chromium || true)"; do

@@ -1,20 +1,21 @@
 {
- "_": "Hồ sơ KÊNH của David (nguồn: knowledge-base/david.md mục 4.1 + 5; Facebook cá nhân: projects/personal-facebook-image.md). Khối 00 (lọc), 08 (màn chốt), 15 (phát hành), 16 (số liệu) đọc file này.",
+ "_": "Hồ sơ KÊNH của David (nguồn: knowledge-base/knowledge-base/career-strategy.md mục 4.1 + content-strategy.md; Facebook cá nhân: projects/personal-facebook-image.md). Khối 00 (lọc), 08 (màn chốt), 15 (phát hành), 16 (số liệu) đọc file này.",
  "channels": {
   "youtube_official": {
-   "role": "hướng tài chính — video giao dịch hàng hoá + Shorts",
+   "role": "hướng ẩn tài chính — không lập công khai (David xác nhận hai lần 03/12/2026); khách tài chính đi qua đối tác",
    "name": "David Trần Official",
    "link": "chưa có — hỏi David",
    "note": "13/11/2026: David chốt kênh tài chính. Lịch đăng do David chọn từng video."
   },
   "youtube": {
-   "role": "hướng trainer — bản gốc hoặc bản biên tập (dài theo nội dung) + Shorts",
+   "role": "hướng công khai duy nhất: giải pháp công nghệ và AI — video dài làm nội dung trụ cột + Shorts (David xác nhận hai lần 03/12/2026; David tự đổi tên kênh sau)",
    "link": "https://www.youtube.com/channel/UCfcu5vNUxUkIp4s73FSCYng",
    "name": "David Trần - Trainer định hướng",
-   "account": "trainer.davidtran@gmail.com"
+   "account": "trainer.davidtran@gmail.com",
+   "note": "03/12/2026: kênh có 3 người theo dõi, đổi hẳn sang công nghệ và AI không mất gì. Kế hoạch: projects/social-channel-plan.md"
   },
   "fanpage": {
-   "role": "hướng giải pháp công nghệ AI — Reels + bài viết theo giọng David, mỗi bài dẫn về gói; nhận cả highlight kênh YouTube trainer",
+   "role": "hướng công khai duy nhất: giải pháp công nghệ và AI — Reels + bài viết theo giọng David, mỗi bài dẫn về gói",
    "link": "https://www.facebook.com/davidsuckhoe",
    "message_link": "https://m.me/davidsuckhoe",
    "name": "David Sức khoẻ",
@@ -23,16 +24,22 @@
    "target_name": "David Trần - Trainer định hướng"
   },
   "tiktok": {
-   "role": "hướng giải pháp công nghệ AI — clip ngắn, chia sẻ không giới hạn, dẫn về gói",
+   "role": "hướng công khai duy nhất: giải pháp công nghệ và AI — clip dọc, dẫn về gói",
    "link": "https://www.tiktok.com/@davidsuckhoe",
    "name": "David Trần Trainer định hướng",
    "note": "05/11/2026: tên + bio mới (khoá đổi tên tới 12/11/2026). Link ahasale chỉ sửa được trên app — David tự gỡ. Video cũ chạm lằn ranh (luân xa, diện chẩn, spa) — chờ David quyết ẩn hay giữ."
   },
   "facebook_personal": {
-   "role": "hình ảnh trainer hai lĩnh vực — giải pháp công nghệ AI (hướng 3) + con người, dẫn đội (hướng 2); không đăng tài chính, không đăng đời thường ngoài ba hướng",
+   "role": "chỉ công nghệ và AI (David xác nhận hai lần 03/12/2026); không đăng tài chính, con người, đời thường ngoài hướng công khai; cách dùng chi tiết: projects/social-channel-plan.md",
    "link": "https://www.facebook.com/davidsuckhoe108",
    "name": "David Trần (Trainer)",
    "note": "05/11/2026: link ahasale thay bằng kênh YouTube."
+  },
+  "youtube_four_minutes": {
+   "role": "ngoại lệ duy nhất thể hiện con người David: mỗi ngày một video 4 phút như một mẹo sống; không bán, không nói tiền thời gian đầu; được giới thiệu nghề, đối tác, lĩnh vực đang làm",
+   "name": "4 phút mỗi ngày cùng David Cường",
+   "link": "https://www.youtube.com/@4phutmoingaycungDavidCuong",
+   "project": "~/Documents/1-career/youtube-channel-four-minutes-daily/"
   }
  },
  "schedule": {

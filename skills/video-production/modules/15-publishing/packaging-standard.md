@@ -1,5 +1,5 @@
 ---
-description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đề, chữ trên thumbnail, yêu cầu gửi ChatGPT tạo thumbnail ngang và ảnh bìa dọc, mô tả và cách kiểm; một nguồn chung cho khối thumbnail (khối 14) và khối phát hành (khối 15)."
+description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đề, chữ trên thumbnail và ảnh bìa (đánh vào nỗi đau hoặc nhu cầu, không trích nguyên lời), cách làm thumbnail ngang và ảnh bìa dọc giữ nguyên người thật từ khung gốc, mô tả và cách kiểm; một nguồn chung cho khối thumbnail (khối 14) và khối phát hành (khối 15)."
 ---
 
 # Tiêu chuẩn đóng gói video (tiêu đề · thumbnail · mô tả)
@@ -13,7 +13,7 @@ description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đ
 Đóng gói làm **trước hoặc ngay khi lọc ý tưởng**, không sát giờ đăng: ý tưởng không viết được tiêu đề và thumbnail mạnh thì ý tưởng còn yếu (khối 00).
 
 1. **Một câu lời hứa:** người xem nhận được gì khi xem hết video (kết quả, cảm xúc, câu trả lời). Mọi phần đóng gói phục vụ câu này.
-2. **Câu hỏi và cảm xúc:** viết ra người xem sẽ **tự hỏi gì** và **cảm thấy gì** khi lướt qua; chọn hình và chữ sau, mỗi yếu tố phục vụ một trong hai. Khi cần lượt nhấp, câu hỏi và cảm xúc thắng sự liên quan.
+2. **Câu hỏi và cảm xúc:** viết ra người xem đang có **nỗi đau hoặc nhu cầu** gì, sẽ **tự hỏi gì** và **cảm thấy gì** khi lướt qua; chọn hình và chữ sau, mỗi yếu tố phục vụ một trong hai. Khi cần lượt nhấp, câu hỏi và cảm xúc thắng sự liên quan.
 3. **Khoảng cách tò mò:** chọn một kiểu: khoảnh khắc ngay trước phản ứng · câu chuyện có căng thẳng · kết quả hay sự biến đổi · cái mới lạ. Đóng gói mở khoảng cách, video lấp khoảng cách.
 4. **Hình tham khảo:** xem nhanh năm đến mười thumbnail từ video nổi trội của chính kênh, của kênh cùng ngách, kênh cùng định dạng khác chủ đề và nguồn ngoài YouTube (áp phích phim, bìa sách); với mỗi hình ghi nó gợi câu hỏi gì, cảm xúc gì, bằng cách nào; chỉ mượn cơ chế, không chép.
 5. **Nhân vật chính của ảnh:** thứ đại diện nhất cho lời hứa (thường là mặt David có cảm xúc; có thể là cảnh thật nếu cảnh đó mới là điều video nói). Một nhân vật, mọi thứ khác chỉ hỗ trợ.
@@ -22,7 +22,9 @@ description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đ
 
 ## 2. Chữ trên thumbnail
 
-- Chữ trên thumbnail là **phần đóng gói**, Claude được viết lại cho gợi câu hỏi hoặc cảm xúc, nhưng **chỉ nói điều có trong video**: không hứa điều video không có, không đặt vào ngoặc kép như lời David một câu David không nói (luật video đúng lời David chỉ áp cho phụ đề và chữ trong video).
+- Chữ trên thumbnail và ảnh bìa là **phần đóng gói**, Claude được viết lại cho gợi câu hỏi hoặc cảm xúc, nhưng **chỉ hứa điều video thật sự giải quyết**: không hứa điều video không có, không đặt vào ngoặc kép như lời David một câu David không nói. Luật video đúng lời David đòi nguyên văn chỉ ở phụ đề và màn chốt; chữ đồ hoạ trong video chỉ nói điều David đã nói ở đúng đoạn đó.
+- **Chữ đánh trúng nỗi đau hoặc nhu cầu của người xem:** người xem nhìn chữ phải thấy đúng điều mình đang khổ hoặc đang muốn, rồi khao khát giải pháp và muốn bấm vào xem. Trước khi viết, Claude ghi một câu nỗi đau hoặc nhu cầu của người xem mà video giải quyết; chữ ảnh bìa phục vụ câu đó.
+- **Không trích nguyên lời trong video làm chữ ảnh bìa**, kể cả dòng dẫn nhỏ, vì câu trích nguyên lời không gây hứng thú cho người chưa xem. Claude viết câu mới bằng lời của người xem. Ví dụ: David nói "mình phải tự hỏi mình giỏi cái gì" thì chữ ảnh bìa không ghi lại câu đó, mà ghi điều người xem đang khổ như "LÀM MÃI KHÔNG BIẾT MÌNH GIỎI GÌ?".
 - Dòng chính tối đa năm chữ; có thể thêm một dòng dẫn nhỏ khi cần. Chữ **không gọi tên chủ đề** (đó là việc của tiêu đề) mà nói điều gây tò mò: mâu thuẫn, kết quả bất ngờ, lựa chọn, nỗi lo, con số có trong video. Ví dụ dở: "CÔNG NGHỆ AI" (nhãn chủ đề). Ví dụ tốt hơn: "HỌ ĐÃ CHỌN AI", "MÌNH THÌ SAO?".
 - Chữ nói **cảm xúc hoặc kết quả**; tiêu đề nói **chủ đề**. Hiểu trong hai giây ở cỡ điện thoại (bản @160).
 - **Thumbnail tự gây hứng thú:** giao diện YouTube mới cho thumbnail rất to, tiêu đề nhỏ; người xem lướt thumbnail trước, nên không dựa vào tiêu đề để gây tò mò.
@@ -48,42 +50,35 @@ Mô tả và từ khoá quyết định ít hơn nhiều so với thumbnail, ti�
 - **Dòng đầu** (hiện dưới tiêu đề và trong kết quả tìm kiếm): nói rõ lời hứa bằng từ người xem hay tìm.
 - Thân: tóm ý theo lời David, chương khi video trên 3 phút (tên chương dùng cụm người xem hay tìm), câu kết theo kiểu dẫn dắt của bài (khối 08), nguồn hình nếu có, hashtag theo giọng văn David.
 
-## 5. Yêu cầu gửi ChatGPT tạo thumbnail
+## 5. Cách làm thumbnail và ảnh bìa: người thật giữ nguyên từ khung gốc
 
-Trước khi viết yêu cầu, Claude ghi cho từng phương án bốn dòng: **câu hỏi** người xem sẽ tự hỏi · **cảm xúc** · **nhân vật chính** · **ý tưởng hình** (bố cục, yếu tố thêm nếu cần). Ý tưởng hình chọn tự do theo câu hỏi và cảm xúc, ví dụ: người đứng trước cảnh sự kiện lớn có vòng khoanh hoặc mũi tên chỉ vào; chia đôi khung "họ" và "mình"; mặt phóng to với một câu hỏi lớn; kiểu hộp tối của Sang Huỳnh khi ý tưởng chỉ cần chữ và mặt.
+**Luật:** Thumbnail video ngang và ảnh bìa video dọc giữ nguyên người thật 100% từ khung hình cắt ra từ chính video, không AI nào vẽ lại hay chỉnh khuôn mặt, dáng người, vì AI dễ biến nhân vật thành người khác. Cảnh nền, biểu tượng và các yếu tố khác được dùng AI vẽ thoải mái, rồi Claude ghép người thật (tách nền từ khung gốc) lên trên. Claude ghép hộp chữ và chữ bằng phông thật hỗ trợ tiếng Việt theo tiêu chuẩn đóng gói. Khi soát, khuôn mặt trên ảnh bìa phải trùng từng điểm ảnh với khung gốc.
 
-Claude mở trang ChatGPT trong trình duyệt tách biệt của AI (Claude dùng trình duyệt có sẵn trong ứng dụng Claude) (bảng phân vai đội AI, dòng ChatGPT), tải lên **khung hình thật của chính video** (có thể thêm khung thứ hai của cùng video làm cảnh nền) và gửi yêu cầu theo khung sau, điền phần trong ngoặc nhọn:
+Trước khi làm, Claude ghi cho từng phương án năm dòng: **nỗi đau hoặc nhu cầu** của người xem · **câu hỏi** người xem sẽ tự hỏi · **cảm xúc** · **nhân vật chính** · **ý tưởng hình** (bố cục, yếu tố thêm nếu cần). Ý tưởng hình chọn tự do theo câu hỏi và cảm xúc, ví dụ: người đứng trước cảnh sự kiện lớn có vòng khoanh hoặc mũi tên chỉ vào; chia đôi khung "họ" và "mình"; mặt phóng to với một câu hỏi lớn; kiểu hộp tối của Sang Huỳnh khi ý tưởng chỉ cần chữ và mặt.
 
-```text
-Tạo thumbnail YouTube 1280×720 (16:9) từ ảnh tôi gửi. Giữ nguyên khuôn mặt, kính, tóc, râu, trang phục của người trong ảnh; không vẽ lại khuôn mặt, không làm mịn da, không đổi biểu cảm.
-Mục tiêu tâm lý: người xem lướt qua sẽ tự hỏi "{câu hỏi}" và cảm thấy {cảm xúc}.
-Ý tưởng hình: {mô tả bố cục, vị trí người, cảnh nền, yếu tố thêm như mũi tên, vòng khoanh, chia khung}.
-Chữ tiếng Việt có dấu, viết đúng từng chữ, đặt trong một phần ba phía trên, không đè mặt: "{DÒNG CHÍNH}" (chữ hẹp đậm in hoa, màu cam đất #E79377 hoặc trắng ngà #F4F2EE trên nền tối) {+ dòng nhỏ "{dòng dẫn}" nếu có}.
-Người là thứ nổi bật nhất, bỏ chi tiết rối ở nền. Không viền chữ đen dày, không logo, không thêm chữ nào khác. Tương phản rõ, ảnh sắc nét.
-```
+1. **Chọn khung thật:** xem `frame-sheet.jpg` hoặc `half_XX.jpg`, chọn khung sắc nét (không nhoè vì chuyển động), mặt rõ, mắt mở, biểu cảm hợp cảm xúc của phương án. Cắt khung ở độ phân giải gốc thành ảnh PNG: `ffmpeg -ss <giây> -i media/source-video.mp4 -frames:v 1 publishing/frame-N.png`. Khung chỉ được cắt khung và phóng to hoặc thu nhỏ đều; không làm mịn da, không đổi màu hay đổi dáng vùng người.
+2. **Chọn cách dựng nền:**
+   - **Chỉ dùng khung thật** (mặc định khi ý tưởng không cần cảnh mới): khung gốc làm nền luôn.
+   - **Cần cảnh nền hoặc biểu tượng mới:** ChatGPT vẽ cảnh nền hoặc biểu tượng **không có người, không có chữ**, chừa sẵn vùng cho người và chữ (cách giao và lấy ảnh về theo bảng phân vai đội AI `automation/ai-team/README.md`, mục "Tạo ảnh"). Claude tách nền người thật từ khung gốc bằng `swift automation/image-tools/remove-background.swift publishing/frame-N.png publishing/person-N.png`, rồi đặt lớp người lên trên cảnh nền trong trang HTML ghép chữ. Claude không gửi khung có người cho AI để vẽ lại, không nhờ AI ghép người vào cảnh.
+3. **Ghép hộp chữ và chữ bằng phông thật hỗ trợ tiếng Việt**, theo một trong hai cách:
+   - `thumbnail.sh` (khối thumbnail, khối 14): kiểu hộp tối của Sang Huỳnh, nguồn là giây trong video, khung gốc hoặc ảnh nền đã ghép người; thêm `THUMBNAIL_FRAME=vertical` thì ra ảnh bìa dọc.
+   - Trang HTML ghép chữ ở `automation/image-tools/text-overlay/` (chép vào thư mục dự án, đặt khung gốc hoặc cảnh nền đã ghép người làm `background.png`, viết chữ vào `overlay.html`, xuất bằng `render-overlay.sh`); dùng khi bố cục khác kiểu hộp tối (mũi tên, vòng khoanh, chia khung). Tệp HTML lưu trong dự án để lần sau sửa chữ không phải làm lại ảnh.
+   - Chữ theo mục 2 "Chữ trên thumbnail": dòng chính chữ hẹp đậm in hoa, màu cam đất #E79377 hoặc trắng ngà #F4F2EE trên nền tối, có thể thêm một dòng dẫn nhỏ; chữ không đè mặt; không viền chữ đen dày, không logo, không thêm chữ nào khác.
+   - Thumbnail ngang: chữ trong một phần ba phía trên. Ảnh bìa dọc: chữ và mặt không nằm trong khoảng 15 phần trăm phía trên và khoảng 25 phần trăm phía dưới (tên trang, chú thích và nút che hai vùng đó); hộp chữ căn giữa ngay dưới vùng 15 phần trăm phía trên, mặt ở vùng giữa.
+4. **Xuất:** 1280×720 về `publishing/thumbnail-N.jpg`, ảnh bìa dọc 1080×1920 về `publishing/cover-vertical-N.jpg`, kèm bản @160; giữ bản PNG chưa nén nếu cách dựng có xuất PNG, để soát mặt.
+5. **Soát mặt trùng từng điểm ảnh:** cắt vùng mặt trên ảnh bìa và vùng mặt tương ứng trên khung gốc (đã qua cùng phép cắt và phóng), rồi so bằng `ffmpeg -i <ảnh bìa> -i <khung gốc> -lavfi "[0]crop=<rộng>:<cao>:<x trên ảnh bìa>:<y trên ảnh bìa>[a];[1]crop=<rộng>:<cao>:<x trên khung gốc>:<y trên khung gốc>[b];[a][b]psnr" -f null -`. Trên bản PNG chưa nén, chỉ số PSNR phải là `inf` (không điểm ảnh nào khác); chỉ khi so trên tệp JPG mới chấp nhận từ 40 dB trở lên, vì nén JPG làm lệch nhẹ. Lệch thì làm lại từ khung gốc, không sửa tiếp trên bản lệch.
 
-**Ảnh bìa dọc 1080×1920** (mọi video xuất dọc): cùng bốn dòng chuẩn bị, gửi yêu cầu theo khung sau:
-
-```text
-Tạo ảnh bìa video dọc 1080×1920 (9:16) cho Facebook Reels từ ảnh tôi gửi. Giữ nguyên khuôn mặt, kính, tóc, râu, trang phục của người trong ảnh; không vẽ lại khuôn mặt, không làm mịn da, không đổi biểu cảm.
-Mục tiêu tâm lý: người xem lướt qua sẽ tự hỏi "{câu hỏi}" và cảm thấy {cảm xúc}.
-Ý tưởng hình: {mô tả bố cục, vị trí người, cảnh nền, yếu tố thêm}.
-Vùng an toàn: không đặt chữ hay khuôn mặt trong 15% phía trên và 25% phía dưới của ảnh (tên trang, chú thích và nút sẽ che). Mặt người nằm ở vùng giữa.
-Chữ tiếng Việt có dấu, viết đúng từng chữ, đặt trong một hộp tối bo góc ngay dưới vùng 15% phía trên, căn giữa, không đè mặt: "{DÒNG CHÍNH}" (chữ hẹp đậm in hoa, màu cam đất #E79377) {+ dòng nhỏ "{dòng dẫn}" chữ thường màu trắng ngà #F4F2EE phía trên}.
-Người là thứ nổi bật nhất, bỏ chi tiết rối ở nền. Không viền chữ đen dày, không logo, không thêm chữ nào khác. Tương phản rõ, ảnh sắc nét.
-```
-
-- **Mỗi video ít nhất hai phương án khác ý tưởng** (khác khoảng cách tò mò hoặc khác nhân vật chính), không chỉ khác màu.
+- **Mỗi video ba phương án khác ý tưởng** cho mỗi khung (khác khoảng cách tò mò, khác nỗi đau hoặc khác nhân vật chính), không chỉ khác màu (luật thumbnail và ảnh bìa trong `../../shared-rules.md`).
 - **Hình động trên thumbnail:** thumbnail là ảnh tĩnh, không có hiệu ứng chuyển động; chuyển động thuộc về video (cảnh mở đầu, cắt cảnh). Cảm giác "đang diễn ra" lấy từ khoảnh khắc trong khung hình (đang nói, đang cười, đang làm), không thêm vệt mờ hay tia sáng giả.
-- Yếu tố thêm (mũi tên, vòng khoanh, chia khung, làm mờ nền, cảnh nền là khung khác của cùng video) dùng khi ý tưởng cần; mỗi yếu tố phải phục vụ câu hỏi hoặc cảm xúc, không thêm cho vui.
-- Ảnh trả về: lưu bằng ảnh chụp vùng phóng to (tải tệp cần David cho phép), xuất 1280×720 về `publishing/thumbnail-N.jpg` (ảnh bìa dọc: 1080×1920 về `publishing/cover-vertical-N.jpg`) kèm bản @160.
+- Yếu tố thêm (mũi tên, vòng khoanh, chia khung, làm mờ nền, cảnh nền là khung khác của cùng video hoặc cảnh do AI vẽ) dùng khi ý tưởng cần; mỗi yếu tố phải phục vụ câu hỏi hoặc cảm xúc, không thêm cho vui.
 
 ## 6. Bảng kiểm trước khi giao
 
 | Kiểm | Đạt khi |
 |---|---|
-| Mặt | giống khung gốc: kính, râu, nếp mặt không bị vẽ lại; lệch rõ thì gửi lại một lần, vẫn lệch thì dùng bản dựng bằng `thumbnail.sh` |
-| Chữ | đúng từng chữ, đúng dấu tiếng Việt; chỉ nói điều có trong video; không phải nhãn chủ đề |
+| Mặt thật | khuôn mặt trùng từng điểm ảnh với khung gốc (bước "Soát mặt trùng từng điểm ảnh" ở mục 5 "Cách làm thumbnail và ảnh bìa: người thật giữ nguyên từ khung gốc"); dáng người không bị AI vẽ lại hay chỉnh |
+| Chữ | đúng từng chữ, đúng dấu tiếng Việt; chỉ hứa điều video thật sự giải quyết; không phải nhãn chủ đề |
+| Chữ gây khao khát | chữ đánh vào nỗi đau hoặc nhu cầu của người xem; không phải câu trích nguyên từ lời video, kể cả dòng dẫn nhỏ |
 | Hai giây | bản @160 đọc được dòng chính, nhận ra mặt |
 | Nửa trên | che nửa dưới vẫn thấy chữ và hiểu video nói gì (thumbnail ngang) |
 | Vùng an toàn dọc | ảnh bìa dọc: chữ và mặt không lọt vào khoảng 15 phần trăm phía trên và khoảng 25 phần trăm phía dưới |
@@ -91,8 +86,8 @@ Người là thứ nổi bật nhất, bỏ chi tiết rối ở nền. Không v
 | Tự gây hứng thú | bỏ tiêu đề đi, chỉ nhìn thumbnail vẫn gợi một câu hỏi hoặc một cảm xúc |
 | Đứng cạnh ngách | đặt cạnh thumbnail của ba video cùng chủ đề đang đứng đầu tìm kiếm, vẫn nổi bật nhờ tương phản |
 | Một gói | thumbnail, tiêu đề, dòng đầu mô tả không lặp chữ nhau, cùng phục vụ một lời hứa |
-| Phương án | ít nhất hai, khác ý tưởng |
-| Hình | chỉ khung của chính video; không logo của bên khác ngoài điều có sẵn trong khung |
+| Phương án | ba phương án mỗi khung, khác ý tưởng |
+| Hình | người chỉ lấy từ khung của chính video; cảnh nền và biểu tượng do AI vẽ được dùng nhưng không có người; không logo của bên khác ngoài điều có sẵn trong khung |
 
 ## 7. Sau khi đăng
 

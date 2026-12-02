@@ -15,7 +15,7 @@ description: "Khối 15 phát hành: 3 tiêu đề, mô tả, thumbnail ngang ho
 - `edit-video-by-style/scripts/teaser.py`
 
 Luật phát hành chung (3 tiêu đề, thumbnail ngang, ảnh bìa dọc, màn kết, chương, teaser): `../../shared-rules.md` mục 7.
-**Tiêu chuẩn đóng gói** (tiêu đề, chữ trên thumbnail, yêu cầu gửi ChatGPT tạo thumbnail, mô tả, bảng kiểm): `packaging-standard.md`; đọc trước khi viết `publishing.md`.
+**Tiêu chuẩn đóng gói** (tiêu đề, chữ trên thumbnail và ảnh bìa, cách làm thumbnail và ảnh bìa giữ nguyên người thật, mô tả, bảng kiểm): `packaging-standard.md`; đọc trước khi viết `publishing.md`.
 
 ## Luật kênh David (`brand-profiles/channel.json`, áp cho mọi bài lên kênh thương hiệu)
 - **Lịch:** thứ Ba + thứ Sáu 20:00 giờ Việt Nam (lịch gợi ý; David tự hẹn giờ bằng chức năng có sẵn của nền tảng).
@@ -24,7 +24,7 @@ Luật phát hành chung (3 tiêu đề, thumbnail ngang, ảnh bìa dọc, màn
 - **Không ghi lên video:** số tập, ngày ghi âm, thông tin phát hành. **Đo:** số người nhắn "gỡ" (khối 16), không lấy lượt xem làm thước đo chính.
 
 ## Cách làm — video thường (làm video, podcast, vlog)
-Người dựng ghi `publishing/publishing.md` (3 tiêu đề, mô tả, hashtag) · **video xuất ngang**: ba thumbnail ngang khác ý tưởng do ChatGPT tạo từ khung thật (khối 14, `packaging-standard.md` mục 5 "Yêu cầu gửi ChatGPT tạo thumbnail"; dự phòng `thumbnail.sh`), xem bản @160. Mọi video (ngang và dọc): ba ảnh bìa dọc khác ý tưởng (khối 14), kèm giây của khung nên chọn làm bìa.
+Người dựng ghi `publishing/publishing.md` (3 tiêu đề, mô tả, hashtag) · **video xuất ngang**: ba thumbnail ngang khác ý tưởng, người thật giữ nguyên từ khung gốc, Claude ghép cảnh nền và chữ (khối 14, `packaging-standard.md` mục 5 "Cách làm thumbnail và ảnh bìa: người thật giữ nguyên từ khung gốc"), xem bản @160. Mọi video (ngang và dọc): ba ảnh bìa dọc khác ý tưởng (khối 14), kèm giây của khung nên chọn làm bìa.
  Video dài hơn 3 phút đăng YouTube: `project.youtubeEndSeconds = 20` trước render (màn kết), `teaser.py` (> 10 phút) rồi `chapters.py`.
 Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md` (điền phần đầu).
 Gửi `final-video.mp4` kèm thumbnail ngang hoặc ảnh bìa dọc (SendUserFile). Báo cáo ngắn gọn bằng tiếng Việt: danh sách cảnh theo mốc thời gian, nếu có ảnh thì kèm nội dung `image-credits.txt` (dán vào mô tả bài đăng), tên riêng/chữ chưa chắc chính tả, đã kiểm tra gì, chưa kiểm tra gì (ví dụ chưa đăng thử thật). Mẫu báo cáo: `edit-video-by-style/references/handover.md`.

@@ -1,6 +1,6 @@
 #!/bin/zsh
-# ẢNH THUMBNAIL YOUTUBE VÀ ẢNH BÌA DỌC BẢN DỰNG BẰNG MÃ — DỰ PHÒNG (khối 14): bản chính do ChatGPT tạo từ khung hình thật của chính video;
-# lệnh này dùng khi ChatGPT lỗi hoặc vẽ mặt khác đi. Cùng kiểu ảnh bìa video ngắn Sang Huỳnh.
+# ẢNH THUMBNAIL YOUTUBE VÀ ẢNH BÌA DỌC (khối 14): ghép hộp tối và chữ bằng phông thật lên khung gốc của chính video, kiểu ảnh bìa video ngắn Sang Huỳnh.
+# Người thật giữ nguyên từ khung gốc, không AI nào vẽ lại; cảnh nền do AI vẽ thì ghép người đã tách nền lên trước rồi đưa ảnh đã ghép làm <nguồn> (packaging-standard.md mục 5 "Cách làm thumbnail và ảnh bìa: người thật giữ nguyên từ khung gốc").
 #   thumbnail.sh <dự án> <nguồn> "<dòng dẫn>" "<DÒNG CHÍNH>" [số] [left|right] [vị trí] [mức phóng]
 #   <nguồn>: giây trong media/source-video.mp4 (một video) · cN@giây (dự án ghép: motion/public/video-segments/cN.mp4) · đường dẫn ảnh .jpg/.png
 #   CHỈ hình của CHÍNH dự án này (hoặc ảnh David gửi riêng cho video này).

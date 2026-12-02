@@ -75,7 +75,8 @@
    "read": [
     "{REPO}/skills/video-production/modules/15-publishing/README.md",
     "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md",
-    "{REPO}/skills/video-production/modules/14-thumbnail/README.md"
+    "{REPO}/skills/video-production/modules/14-thumbnail/README.md",
+    "{REPO}/skills/video-production/modules/15-publishing/packaging-standard.md"
    ],
    "evidence": [
     "publishing/*.md"
