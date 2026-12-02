@@ -29,4 +29,4 @@ Hình mẫu hiện là chính lời nói, lời nhắn thật của David: `../.
 Chưa nghiên cứu người ngoài. Câu hỏi khi có việc: trainer nào viết bài, caption đạt tương tác cao, giọng gần David.
 
 ## 1.5 Ảnh đại diện, ảnh bìa, trang giới thiệu 🟡
-Đã tra bài phân tích (Buffer, Taplio, HubSpot, 02/12/2026), chưa có hình mẫu đo được: một thông điệp; chữ và mặt ở vùng giữa vì điện thoại cắt hai bên; chừa góc dưới trái cho ảnh đại diện; chữ sáng trên nền tối; kiểm trên điện thoại trước khi đăng. Đã dùng cho ảnh bìa 02/12/2026. Luật ảnh Facebook hiện hành: `../../projects/personal-facebook-image.md`.
+Đã tra bài phân tích (Buffer, Taplio, HubSpot, 02/12/2026), chưa có hình mẫu đo được: một thông điệp; chữ và mặt ở vùng giữa vì điện thoại cắt hai bên; chừa góc dưới trái cho ảnh đại diện; chữ sáng trên nền tối; kiểm trên điện thoại trước khi đăng. Đã dùng cho ảnh bìa 02/12/2026; ảnh bìa không cần mặt vì đã có ảnh đại diện, tông sang trọng hợp nghề. Luật ảnh Facebook hiện hành: `../../projects/personal-facebook-image.md`.
