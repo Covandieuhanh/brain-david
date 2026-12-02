@@ -1,0 +1,30 @@
+{
+ "fps": 30, "width": 1920, "height": 1080,
+ "beatSeconds": 0.60362,
+ "music": {"file": "music.mp3", "volume": 0.9, "fadeOutBeats": 3},
+ "title": {"text": "CHUYẾN THĂM VĂN PHÒNG", "subtitle": "AIA PHỐ NỐI · HƯNG YÊN"},
+ "shots": [
+  {"id": "collage", "kind": "collage", "startBeat": 0, "endBeat": 3, "sound": "transition.wav", "soundLead": 0, "soundVolume": 0.3,
+   "media": [{"file": "photo-office-sign.jpg", "type": "image"}, {"file": "shot-arrival.mp4", "type": "video", "from": 0.5},
+             {"file": "shot-office.mp4", "type": "video", "from": 1.0}, {"file": "shot-meeting.mp4", "type": "video", "from": 3.0}]},
+  {"id": "title", "kind": "title", "startBeat": 3, "endBeat": 8, "sound": "sting.wav", "soundLead": -4, "soundVolume": 0.35, "media": []},
+  {"id": "office-sign", "kind": "framed", "startBeat": 8, "endBeat": 12, "chip": "AIA Phố Nối · Hưng Yên", "push": 0.09,
+   "sound": "transition.wav", "soundVolume": 0.3,
+   "media": [{"file": "photo-office-sign.jpg", "type": "image", "focus": "50% 45%"}]},
+  {"id": "arrival", "kind": "framed", "startBeat": 12, "endBeat": 16, "chip": "David Trần ghé thăm",
+   "media": [{"file": "shot-arrival.mp4", "type": "video", "from": 0.1}]},
+  {"id": "office", "kind": "framed", "startBeat": 16, "endBeat": 20, "transitionIn": "flash",
+   "lowerTitle": {"text": "VĂN PHÒNG TỔNG ĐẠI LÝ", "subtitle": "AIA Phố Nối"},
+   "media": [{"file": "shot-office.mp4", "type": "video", "from": 0.0}]},
+  {"id": "triptych", "kind": "triptych", "startBeat": 20, "endBeat": 24, "sound": "transition.wav", "soundVolume": 0.3,
+   "media": [{"file": "shot-walk.mp4", "type": "video", "from": 0.0, "focus": "45% 50%"},
+             {"file": "shot-meeting.mp4", "type": "video", "from": 0.5, "focus": "50% 50%"},
+             {"file": "shot-office.mp4", "type": "video", "from": 1.2, "focus": "60% 50%"}]},
+  {"id": "meeting", "kind": "framed", "startBeat": 24, "endBeat": 31, "chip": "Họp cấp quản lý · tháng 12.2026", "transitionIn": "flash",
+   "media": [{"file": "shot-meeting.mp4", "type": "video", "from": 2.6}]},
+  {"id": "closing", "kind": "framed", "startBeat": 31, "endBeat": 33,
+   "media": [{"file": "shot-closing.mp4", "type": "video", "from": 0.0}]},
+  {"id": "outro", "kind": "outro", "startBeat": 33, "endBeat": 40,
+   "media": [{"file": "shot-meeting.mp4", "type": "video", "from": 5.4}]}
+ ]
+}

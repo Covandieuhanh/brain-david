@@ -187,3 +187,9 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 {id: 'm1', type: 'illus', start: 132.6, end: 137.7, props: {mode: 'count', …, backgroundStyle: 'blurred-person'}},
 ```
 
+
+## Clip sự kiện không lời (chờ David duyệt)
+
+| Kiểu | Hợp khi | Ngang / dọc | Code |
+|---|---|---|---|
+| **Khuôn clip sự kiện** (`event-highlight-template`): cụm ảnh mở đầu → tiêu đề lớn → cảnh trong thẻ khung trên nền mờ, nhãn nơi chốn → chớp sáng → chia ba khung → tiêu đề lặp lại ở màn kết; cắt theo phách nhạc | ghép nhiều cảnh quay điện thoại của một chuyến thăm, buổi gặp, sự kiện không có lời nói | ngang (dọc chưa thử) | có, chờ duyệt (phiếu `reference-sources/veltrix-event-highlight-2026-12-02.md`) |
