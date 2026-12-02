@@ -1,0 +1,29 @@
+---
+description: "Quy trình góp ý một ứng dụng web theo quy trình bốn bước của David (mã C4): khảo sát mọi trang ở khung máy tính và điện thoại, đối chiếu bốn bước, bảng lỗi có cách tái hiện, đề xuất tinh gọn, hướng dẫn dùng theo vai, Codex soát, PDF khổ giấy 210 × 297 milimét; dùng lại cho lượt khảo sát lại sau mỗi bản cập nhật."
+---
+
+# Góp ý ứng dụng web theo quy trình bốn bước (mã C4)
+
+Quy trình này thành quy trình sau hai lần làm đạt phiếu chấm: bản góp ý ứng dụng VELTRIX WORK ngày 30/11/2026 và lượt khảo sát lại sau bản cập nhật ngày 03/12/2026. Dự án mẫu và bài học chi tiết nằm ở bộ não công ty: `brain-veltrix/projects/work-app-review/README.md`. Ứng dụng của công ty Veltrix thì kết quả ghi vào bộ não công ty, không ghi vào bộ não này.
+
+Mục tiêu: ứng dụng chạy đúng quy trình bốn bước của David (Dự án là Mục tiêu, Công việc là Kế hoạch, Các bước là Quy trình, Thực thi là nộp kết quả, báo vấn đề, nghiệm thu), đơn giản tới mức người mới không cần hướng dẫn vẫn dùng được.
+
+## Các bước
+
+1. Mở phiếu việc quy trình gốc (mã ROOT) trong thư mục dự án; ghi ở bước duyệt rằng việc đã có quy trình (mã C4) nên tự chạy.
+2. Đọc quy ước đã chốt và bản góp ý trước (nếu có) để biết chuẩn đối chiếu.
+3. Dùng trình duyệt đã đăng nhập (quy trình điều khiển trình duyệt, mã C2), đi hết mọi trang ở khung máy tính 1440 điểm ảnh và khung điện thoại 375 điểm ảnh; chụp ảnh sau khi trang tải xong 2 đến 3 giây. Không gửi biểu mẫu, không sửa dữ liệu thật. Lấy đường dẫn liên kết bằng đọc cây trang rồi mở trực tiếp, không bấm theo toạ độ đoán.
+4. Kiểm lỗi kỹ thuật: ảnh và tệp đính kèm có tải được không (đọc đường dẫn ảnh, kích thước ảnh thật), số liệu cùng một chỉ tiêu ở các trang có khớp nhau không, ai thấy nút duyệt của khoản do chính mình tạo.
+5. Viết báo cáo HTML gồm: (a) bảng "đề xuất cũ · hiện trạng · đã sửa / sửa một phần / chưa sửa", con số tóm tắt khớp số dòng; (b) bảng đối chiếu bốn bước; (c) bảng lỗi xếp mức Nặng, Vừa, Nhẹ, mỗi lỗi có cách tái hiện và cách sửa; (d) đề xuất tinh gọn, tách rõ phần sửa cho đúng quy ước đã chốt và phần đề xuất mới ghi "Đề xuất mới, David chốt"; (e) hướng dẫn dùng ngắn theo vai, chỉ dùng nút ứng dụng đang có; (f) ảnh khảo sát. Ẩn tên thành viên trong chữ.
+6. Nhờ Codex soát chỉ đọc bằng `automation/ai-team/codex-review.sh`, yêu cầu đối chiếu quy ước và bản cũ; kiểm từng phát hiện, sửa, lặp tới khi Codex trả "Đạt".
+7. Xuất PDF khổ giấy 210 × 297 milimét bằng Chrome chạy ngầm với `--print-to-pdf`. Luật giao diện hẹp phải viết `@media screen and (max-width:…)`, nếu không khung in khổ giấy 210 × 297 milimét bị nhận là khung điện thoại và số trang tăng gấp đôi. Kiểm số trang và chụp tài liệu ở khung rộng.
+8. Gửi PDF cho David; David tự chuyển cho đối tác phát triển và đội. AI không gửi đối tác, không sửa mã nguồn của ứng dụng.
+9. Trước khi đẩy GitHub, chạy `git check-ignore -v` cho mọi ảnh và PDF mới, kể cả trong thư mục con (mẫu bỏ qua `**/*.pdf` và `**/screenshots/`); ghi dòng vào README dự án, báo cáo trạng thái, rồi đẩy.
+
+## Tiêu chí nghiệm thu
+
+- Đi đủ mọi trang ở hai khung, có ảnh cho mỗi kết luận quan trọng.
+- Mỗi lỗi có cách tái hiện; con số tóm tắt khớp số dòng của bảng.
+- Không câu nào mâu thuẫn quy ước đã chốt; đề xuất mới có nhãn chờ David chốt.
+- Codex lượt cuối "Đạt"; PDF đủ ảnh, không trang trắng, không ảnh phóng sai cỡ.
+- Ảnh và PDF có tên thành viên không lên GitHub.
