@@ -38,6 +38,8 @@ Tệp chuyên nghiệp (PSD, Figma) chia nhóm lớp theo vai trò. Yêu cầu g
 
 `background` (nền) → `light` (ánh sáng, mờ) → `hero` (hình chính) → `title` (chữ cấp 1) → `subtitle` (chữ cấp 2) → `details` (chữ cấp 3) → `call-to-action` (ô mã QR, số liên hệ) → `safe-margin` (lề an toàn, không hiện).
 
+Ảnh có chữ làm theo hai lớp: ChatGPT vẽ ba lớp đầu (`background`, `light`, `hero`) thành ảnh nền không có chữ; Claude ghép các lớp còn lại (`title`, `subtitle`, `details`, `call-to-action`) bằng font thật có hỗ trợ tiếng Việt trong trang HTML, theo mẫu `automation/image-tools/text-overlay/`. Kiểu chữ mặc định của mẫu: tiêu đề Playfair Display (chữ có chân), chi tiết Be Vietnam Pro (chữ không chân); thương hiệu có kiểu chữ riêng thì dùng kiểu chữ đó.
+
 ## 5. Khung yêu cầu gửi ChatGPT
 
 Viết theo nhãn, mỗi nhãn một đoạn (cách OpenAI khuyên):
@@ -49,11 +51,11 @@ PHÂN CẤP: điểm nhấn chính duy nhất là {…}. Yếu tố phụ: {…}
 BỐ CỤC THEO VÙNG: {vùng trái, vùng phải, dải dưới; tỉ lệ phần trăm; chỗ để trống}.
 HÌNH CHÍNH: ảnh chụp chân thực, {chủ thể, ống kính, ánh sáng, chất liệu}.
 MÀU: nền {màu} khoảng 60%, chữ {màu} khoảng 30%, nhấn {màu} khoảng 10% chỉ ở {vị trí}.
-CHỮ (tiếng Việt có dấu, đúng từng chữ, không thêm chữ nào khác): cấp 1 "{…}"; cấp 2 "{…}"; cấp 3 "{…}".
+CHỮ: ảnh không có chữ, số, logo hay ký hiệu nào; chừa vùng trống nền tối trơn tại {vùng cho tiêu đề, vùng cho chi tiết, ô mã QR} để ghép chữ sau. (Ảnh không cần chữ thì bỏ ý chừa vùng.)
 CẤM: {robot, bộ não, mạch điện, biểu tượng mạ vàng, khung phát sáng, chữ thừa, logo giả, watermark}.
 ```
 
-Sửa ảnh: mỗi lượt chỉ đổi một thứ, ghi rõ "chỉ đổi … giữ nguyên …". AI vẽ lại cả ảnh mỗi lượt, nên soát lại toàn bộ chữ sau mỗi lượt.
+Sửa ảnh: mỗi lượt chỉ đổi một thứ, ghi rõ "chỉ đổi … giữ nguyên …". AI vẽ lại cả ảnh mỗi lượt, nên soát lại toàn bộ ảnh sau mỗi lượt. Sửa chữ thì chỉ sửa tệp HTML ghép chữ, không gửi lại ChatGPT.
 
 ## 6. Bớt vẻ AI
 
@@ -68,7 +70,7 @@ Nguồn: [bản đồ hình mẫu, mục 1.7 "Ấn phẩm thương hiệu nổi 
 | Chủ thể chính giữa, đối xứng hoàn hảo | ghi vị trí: chủ thể ở một phần ba bên phải, khoảng trống bên trái cho chữ | cắt khung lại |
 | Nền mờ đều, hậu cảnh chung chung | ghi cảnh thật có địa danh (cửa kính văn phòng Hà Nội, sương chiều), ống kính 85mm, độ sâu trường ảnh nông | thêm hạt phim đồng nhất |
 | Chi tiết vô nghĩa (tay, khuy áo, logo, biển hiệu) | bỏ chi tiết nhỏ không cần; ghi "no visible logos, no extra objects, natural hands" | che hoặc cắt bớt |
-| Chữ sai, dấu tiếng Việt méo | chữ đặt trong ngoặc kép, ghi vị trí và kiểu chữ, "no extra text" | chỉnh từng lỗi bằng Python (bảng phân vai đội AI, mục "Tạo ảnh") |
+| Chữ sai, dấu tiếng Việt méo, kiểu chữ mặc định của AI | ảnh nền ghi "no text, no letters, no logos" | chữ do Claude ghép bằng font thật qua HTML, đúng từng dấu |
 
 Học từ ấn phẩm của thương hiệu nổi tiếng:
 1. **Ảnh thật làm neo** (OpenAI, Monocle): một ảnh chụp chân thực là hình chính; đồ hoạ quanh nó tối giản; không dùng hoạ tiết AI làm nền chính.

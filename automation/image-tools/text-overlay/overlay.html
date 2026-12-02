@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- Mẫu ghép chữ lên ảnh nền do ChatGPT vẽ (quy trình tạo ảnh hai lớp, bảng phân vai đội AI mục "Tạo ảnh").
+     Chép cả thư mục này vào dự án, đặt ảnh nền là background.png, sửa chữ trong phần thân rồi chạy render-overlay.sh.
+     Khung mặc định 1600×900 (16:9); đổi khung thì sửa --frame-width, --frame-height và truyền cùng số cho render-overlay.sh. -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&display=block&subset=vietnamese" rel="stylesheet">
+<style>
+  :root{
+    --frame-width:1600px; --frame-height:900px;
+    --background-color:#0b0b0c;   /* màu nền khoảng 60% */
+    --text-color:#efe9df;         /* chữ trắng ngà khoảng 30% */
+    --muted-text-color:#b9b2a6;   /* chữ cấp 3 */
+    --accent-color:#c9a45c;       /* màu nhấn vàng khoảng 10%, chỉ ở chỗ đã định */
+    --safe-margin:5%;             /* lề an toàn mỗi cạnh */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:var(--frame-width);height:var(--frame-height);background:var(--background-color)}
+  .frame{position:relative;width:100%;height:100%;overflow:hidden;font-family:'Be Vietnam Pro',sans-serif;color:var(--text-color)}
+  .background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* Lớp chữ: mỗi vùng đặt đúng chỗ ảnh nền đã chừa trống. */
+  .text-area{position:absolute;left:var(--safe-margin);top:var(--safe-margin);width:46%}
+  .brand{font-size:14px;letter-spacing:4px;text-transform:uppercase;color:var(--muted-text-color)}
+  .eyebrow{margin-top:28px;font-size:15px;letter-spacing:3px;text-transform:uppercase;color:var(--accent-color)}
+  .title{margin-top:14px;font-family:'Playfair Display',serif;font-weight:600;font-size:64px;line-height:1.08}
+  .title .accent{color:var(--accent-color)}
+  .rule{margin-top:22px;width:72px;height:2px;background:var(--accent-color)}
+  .subtitle{margin-top:20px;font-size:21px;line-height:1.5;font-weight:400}
+  .details{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:16px;line-height:1.5;color:var(--muted-text-color)}
+  .details dt{letter-spacing:2px;text-transform:uppercase;font-size:13px;padding-top:2px;color:var(--text-color)}
+  .call-to-action{position:absolute;right:var(--safe-margin);bottom:var(--safe-margin);display:flex;align-items:center;gap:18px;font-size:15px;line-height:1.5}
+  .call-to-action img{width:120px;height:120px;background:#fff;padding:8px}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <img class="background" src="background.png" alt="">
+  <div class="text-area">
+    <div class="brand">TÊN THƯƠNG HIỆU | trang-web.vn</div>
+    <div class="eyebrow">Hội thảo · Dành cho chủ doanh nghiệp</div>
+    <h1 class="title">Tiêu đề cấp một có chữ <span class="accent">nhấn</span></h1>
+    <div class="rule"></div>
+    <p class="subtitle">Câu phụ cấp hai, ngày giờ hoặc lời mời ngắn.</p>
+    <dl class="details">
+      <dt>Thời gian</dt><dd>9:00 – 12:00, Chủ nhật 06/12/2026</dd>
+      <dt>Địa điểm</dt><dd>Địa chỉ đầy đủ</dd>
+    </dl>
+  </div>
+  <div class="call-to-action">
+    <div>Quét mã để giữ chỗ<br><strong>Tên người liên hệ</strong></div>
+    <img src="qr-code.png" alt="">
+  </div>
+</div>
+<script>if(location.hash==='#text-only'){document.querySelector('.background').style.display='none'}</script>
+</body>
+</html>
