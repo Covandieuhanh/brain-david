@@ -1,4 +1,4 @@
-// ẢNH THUMBNAIL YOUTUBE 1280×720 VÀ ẢNH BÌA DỌC 1080×1920 — BẢN DỰNG BẰNG MÃ, DỰ PHÒNG khi ChatGPT lỗi hoặc vẽ mặt khác đi (khối 14).
+// ẢNH THUMBNAIL YOUTUBE 1280×720 VÀ ẢNH BÌA DỌC 1080×1920 — BẢN DỰNG BẰNG MÃ, CÁCH LÀM CHÍNH: người thật lấy nguyên từ khung hình của video, mã chỉ ghép chữ (khối 14).
 // Kiểu ảnh bìa video ngắn Sang Huỳnh: hình thật sạch, một hộp tối bo góc gồm dòng dẫn nhỏ chữ thường (leadLine) và dòng chính chữ hẹp đậm
 // in hoa màu nhấn (mainLine, tối đa năm chữ, phần đóng gói chỉ nói điều có trong video); không viền chữ đen dày, không dấu DAVID, không logo.
 // props: {background: ảnh nền, position: object-position (gốc phóng), zoom: 1.0–1.4, side: 'left'|'right' (phía đặt hộp, mặt ở phía còn lại),

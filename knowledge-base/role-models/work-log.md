@@ -28,7 +28,7 @@ Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số 
 - Câu hỏi: thumbnail đẹp, dễ nhấp cho video ngang của David; tiêu đề, mô tả, chữ trên ảnh làm theo chuẩn nào.
 - Mẫu: 19 ảnh bìa video ngắn và 8 thumbnail video dài của Sang Huỳnh (hình); 13 video giảng của Aprilynne Alter (kiến thức, không học hình).
 - Kết luận: hình thật sạch, một hộp tối, dòng dẫn nhỏ và dòng chính tối đa năm chữ màu nhấn; đóng gói làm trước, một lời hứa, một khoảng cách tò mò, ba lớp thumbnail, tiêu đề, mô tả không lặp nhau; thử phương án khác ý tưởng, chọn theo thời gian xem.
-- Áp dụng: khối 14 (ChatGPT tạo thumbnail từ khung thật), tiêu chuẩn đóng gói `skills/video-production/modules/15-publishing/packaging-standard.md`, bảng phân vai đội AI.
+- Áp dụng: khối 14 (ChatGPT tạo thumbnail từ khung thật; cách này đã bị thay ngày 03/12/2026 bằng cách giữ người thật từ khung gốc, Claude ghép chữ), tiêu chuẩn đóng gói `skills/video-production/modules/15-publishing/packaging-standard.md`, bảng phân vai đội AI.
 
 ## 28/11/2026 — 8.4 thư ký, trợ lý điều hành
 - Câu hỏi: thư ký giỏi làm gì để chủ tin tưởng giao việc; bot Sổ nhớ còn thiếu gì.

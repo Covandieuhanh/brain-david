@@ -212,7 +212,7 @@
   },
   {
    "id": "publishing",
-   "name": "Gói phát hành: tiêu đề, mô tả, thumbnail khi ngang, ảnh bìa dọc khi dọc, mẫu số liệu",
+   "name": "Gói phát hành: tiêu đề, mô tả, ba ảnh bìa dọc cho mọi video, thêm ba thumbnail khi ngang, mẫu số liệu",
    "read": [
     "{REPO}/skills/video-production/modules/15-publishing/README.md",
     "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md",
