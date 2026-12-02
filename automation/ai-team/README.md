@@ -49,8 +49,8 @@ Các bước:
 
 1. **Tìm bản cũ cùng sự kiện hoặc cùng loại trước khi viết yêu cầu:** tìm trong thư mục dự án, bộ não công ty `~/Documents/brain-veltrix/projects/`, `~/Documents`, `~/Downloads` và Drive (tên tệp có `invitation`, `banner`, `backdrop`, `poster`, `cover`, `thiep`). Có bản cũ thì giữ đúng phong cách đó (màu, bố cục, kiểu chữ, logo) và đính kèm bản cũ vào yêu cầu; nhiều phong cách khác nhau thì hỏi David một câu chọn phong cách. Bản cũ tìm thấy thì chép vào thư mục `sources/` của dự án để lần sau không phải tìm lại.
 2. **Viết yêu cầu:** kích thước và tỉ lệ, phong cách, rồi toàn bộ chữ theo thứ tự, ghi rõ "chép nguyên văn từng chữ, không thêm chữ nào khác".
-3. **Lấy ảnh về:** tải ảnh gốc về thư mục `output/` của dự án (ảnh có số điện thoại hay dữ liệu riêng thì thư mục đó phải bị `.gitignore` chặn).
-4. **Soát:** phóng to từng vùng, đối chiếu từng chữ và từng con số với nội dung đã chốt; sai thì yêu cầu ChatGPT sửa đúng chỗ đó.
+3. **Lấy ảnh về:** tải ảnh gốc về thư mục `output/` của dự án (ảnh có số điện thoại hay dữ liệu riêng thì thư mục đó phải bị `.gitignore` chặn). Chrome thường chặn tải tự động từ lần thứ hai, nên cách chắc chắn là bấm nút "Sao chép ảnh" dưới ảnh của ChatGPT rồi ghi ảnh từ bộ nhớ tạm ra tệp bằng `osascript -e 'set f to open for access POSIX file "<đường dẫn>.png" with write permission' -e 'write (the clipboard as «class PNGf») to f' -e 'close access f'` (chỉ chạy trên máy Mac).
+4. **Soát:** phóng to từng vùng, đối chiếu từng chữ và từng con số với nội dung đã chốt; sai thì yêu cầu ChatGPT sửa đúng chỗ đó. Mỗi lần sửa, ChatGPT vẽ lại toàn bộ ảnh, nên phải soát lại cả ảnh chứ không chỉ chỗ vừa sửa. Lỗi nhỏ về kiểu chữ (ví dụ viết hoa chữ đầu mỗi từ trong tiêu đề) mà ChatGPT sửa hai lần không được thì giữ bản đúng chính tả gần nhất và báo David.
 5. **Hoàn thiện:** chèn phần cần chính xác tuyệt đối (mã QR, logo gốc) vào ô trống, kiểm mã QR quét ra đúng nội dung, phóng ảnh lên đủ nét rồi gửi David.
 
 ### Bảng vai trò của từng công cụ
