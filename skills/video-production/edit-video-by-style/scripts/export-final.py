@@ -146,6 +146,10 @@ if not music_tracks and background_track:
                                          capture_output=True, text=True).stdout)
     music_tracks = [{"file": background_track, "start": 0.0, "end": base_duration, "gain": track_gains.get(background_track, 1.0)}]
     compressor_ratio, compressor_release = MUSIC_PROFILE.get("ducking_ratio", 20), MUSIC_PROFILE.get("ducking_release_ms", 1500)
+    if voice_loudness < -50:
+        # Vlog ghép cảnh câm (không có lời nói): nhạc là tiếng chính, giữ mức cân của bài (khoảng −15 LUFS), không nén theo giọng
+        print("nguồn không có lời nói → nhạc nền là tiếng chính, không nén theo giọng")
+        music_volume, compressor_threshold = 1.0, 1.0
 
 
 def intro_boost():

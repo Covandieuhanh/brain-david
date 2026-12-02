@@ -298,7 +298,7 @@ for (let index = 1; index < sequence.length; index++) {
     // chú ý; tối thiểu khoảng 2 cụm mỗi phút lời (03-captions/README.md mục "Chọn cụm nhấn là bước bắt buộc").
     const phraseCount = captionList.reduce((count, caption) => count + (caption.highlights || []).filter((mark) => !/^[+-]/.test(mark)).length, 0);
     const requiredMinimum = Math.max(1, Math.floor((duration || 0) / 60 * 2));
-    if (phraseCount < requiredMinimum)
+    if (captionList.length && phraseCount < requiredMinimum)   // vlog câm không có dòng phụ đề nào thì không có cụm để nhấn
       addFinding(OFFICIAL ? 'P0' : 'P1', 0, 'captions',
         `phụ đề mới có ${phraseCount} cụm nhấn cam, cần ít nhất ${requiredMinimum} (khoảng 2 cụm mỗi phút lời)`,
         'đọc lại cả lời, chọn cụm then chốt (con số, so sánh, kết quả, câu chốt ý) ghi vào highlights của dòng phụ đề, rồi gắn hiệu ứng qua props.captionFocus');
