@@ -5,6 +5,11 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
 
+## 03/12/2026: tiêu chí người trên ảnh bìa là giữ đúng người, không cố định cách làm
+- David: "Cái lo của tôi nó chỉ là không khiến cho nhân vật bị biến thành nhân vật khác thôi. Còn nếu như AI có thể làm được việc này thì cứ thoải mái… có những video nó là góc nghiêng, hoặc là có những video do nó mờ mặt nhân vật quá nên khi AI vẽ lại thì nó thành nhân vật khác." Xác nhận hai lần: "Đổi theo hướng mới", "Xác nhận, ghi câu này".
+- Quyết định: thay luật "người thật 100% từ khung gốc, mặt trùng từng điểm ảnh, ngưỡng 40 dB" bằng: giữ đúng người trong video; mặc định khung thật; AI được vẽ lại hoặc làm đẹp người khi mặt rõ và gần chính diện; mặt nghiêng hoặc mờ thì giữ khung thật; soát bằng cách đặt cạnh khung gốc xem có nhận ra ngay không, không ngưỡng đo cố định.
+- Sửa: `packaging-standard.md` mục 5 và bảng kiểm, khối thumbnail (khối 14), khối phát hành (khối 15), bảng phân vai đội AI, quy trình tạo ảnh (mã C3) trong `process-tree.md`, ghi nhớ `rule-image-ai-desktop-app.md`, chú thích `thumbnail.sh`, `text-overlay/README.md`, mục lục.
+
 ## 03/12/2026: thumbnail và ảnh bìa giữ nguyên người thật; chữ ảnh bìa đánh vào nỗi đau hoặc nhu cầu
 - Quyết định (David xác nhận hai lần): "Thumbnail video ngang và ảnh bìa video dọc giữ nguyên người thật 100% từ khung hình cắt ra từ chính video, không AI nào vẽ lại hay chỉnh khuôn mặt, dáng người, vì AI dễ biến nhân vật thành người khác. Cảnh nền, biểu tượng và các yếu tố khác được dùng AI vẽ thoải mái, rồi Claude ghép người thật (tách nền từ khung gốc) lên trên. Claude ghép hộp chữ và chữ bằng phông thật hỗ trợ tiếng Việt theo tiêu chuẩn đóng gói. Khi soát, khuôn mặt trên ảnh bìa phải trùng từng điểm ảnh với khung gốc." Câu này thay quy trình trước đây: ChatGPT vẽ thumbnail ngang và ảnh bìa dọc từ khung hình thật, `thumbnail.sh` là dự phòng.
 - Lý do: trong các ảnh bìa ChatGPT vừa vẽ cho reel Facebook, rất nhiều ảnh vẽ lại làm nhân vật biến thành người khác.

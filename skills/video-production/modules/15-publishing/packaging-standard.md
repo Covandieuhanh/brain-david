@@ -1,5 +1,5 @@
 ---
-description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đề, chữ trên thumbnail và ảnh bìa (đánh vào nỗi đau hoặc nhu cầu, không trích nguyên lời), cách làm thumbnail ngang và ảnh bìa dọc giữ nguyên người thật từ khung gốc, mô tả và cách kiểm; một nguồn chung cho khối thumbnail (khối 14) và khối phát hành (khối 15)."
+description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đề, chữ trên thumbnail và ảnh bìa (đánh vào nỗi đau hoặc nhu cầu, không trích nguyên lời), cách làm thumbnail ngang và ảnh bìa dọc giữ đúng người trong video, mô tả và cách kiểm; một nguồn chung cho khối thumbnail (khối 14) và khối phát hành (khối 15)."
 ---
 
 # Tiêu chuẩn đóng gói video (tiêu đề · thumbnail · mô tả)
@@ -50,23 +50,23 @@ Mô tả và từ khoá quyết định ít hơn nhiều so với thumbnail, ti�
 - **Dòng đầu** (hiện dưới tiêu đề và trong kết quả tìm kiếm): nói rõ lời hứa bằng từ người xem hay tìm.
 - Thân: tóm ý theo lời David, chương khi video trên 3 phút (tên chương dùng cụm người xem hay tìm), câu kết theo kiểu dẫn dắt của bài (khối 08), nguồn hình nếu có, hashtag theo giọng văn David.
 
-## 5. Cách làm thumbnail và ảnh bìa: người thật giữ nguyên từ khung gốc
+## 5. Cách làm thumbnail và ảnh bìa: giữ đúng người trong video
 
-**Luật:** Thumbnail video ngang và ảnh bìa video dọc giữ nguyên người thật 100% từ khung hình cắt ra từ chính video, không AI nào vẽ lại hay chỉnh khuôn mặt, dáng người, vì AI dễ biến nhân vật thành người khác. Cảnh nền, biểu tượng và các yếu tố khác được dùng AI vẽ thoải mái, rồi Claude ghép người thật (tách nền từ khung gốc) lên trên. Claude ghép hộp chữ và chữ bằng phông thật hỗ trợ tiếng Việt theo tiêu chuẩn đóng gói. Khi soát, khuôn mặt trên ảnh bìa phải trùng từng điểm ảnh với khung gốc.
+**Luật:** Thumbnail và ảnh bìa phải giữ đúng là người trong video, không được biến thành người khác. Mặc định dùng người thật cắt từ khung hình của chính video. AI chỉ được vẽ lại hoặc làm đẹp người khi mặt trong khung gốc rõ và gần chính diện; mặt nghiêng hoặc mờ thì giữ khung thật. Claude soát bằng cách đặt ảnh bìa cạnh khung gốc và hỏi: nhìn vào có nhận ra ngay đúng người này không; không dùng ngưỡng đo cố định. Cảnh nền và biểu tượng thì AI vẽ thoải mái. Claude ghép hộp chữ và chữ bằng phông thật hỗ trợ tiếng Việt theo tiêu chuẩn đóng gói.
 
 Trước khi làm, Claude ghi cho từng phương án năm dòng: **nỗi đau hoặc nhu cầu** của người xem · **câu hỏi** người xem sẽ tự hỏi · **cảm xúc** · **nhân vật chính** · **ý tưởng hình** (bố cục, yếu tố thêm nếu cần). Ý tưởng hình chọn tự do theo câu hỏi và cảm xúc, ví dụ: người đứng trước cảnh sự kiện lớn có vòng khoanh hoặc mũi tên chỉ vào; chia đôi khung "họ" và "mình"; mặt phóng to với một câu hỏi lớn; kiểu hộp tối của Sang Huỳnh khi ý tưởng chỉ cần chữ và mặt.
 
-1. **Chọn khung thật:** xem `frame-sheet.jpg` hoặc `half_XX.jpg`, chọn khung sắc nét (không nhoè vì chuyển động), mặt rõ, mắt mở, biểu cảm hợp cảm xúc của phương án. Cắt khung ở độ phân giải gốc thành ảnh PNG: `ffmpeg -ss <giây> -i media/source-video.mp4 -frames:v 1 publishing/frame-N.png`. Khung chỉ được cắt khung và phóng to hoặc thu nhỏ đều; không làm mịn da, không đổi màu hay đổi dáng vùng người.
+1. **Chọn khung thật:** xem `frame-sheet.jpg` hoặc `half_XX.jpg`, chọn khung sắc nét (không nhoè vì chuyển động), mặt rõ, mắt mở, biểu cảm hợp cảm xúc của phương án. Cắt khung ở độ phân giải gốc thành ảnh PNG: `ffmpeg -ss <giây> -i media/source-video.mp4 -frames:v 1 publishing/frame-N.png`. Khi dùng khung thật, khung chỉ được cắt và phóng to hoặc thu nhỏ đều.
 2. **Chọn cách dựng nền:**
    - **Chỉ dùng khung thật** (mặc định khi ý tưởng không cần cảnh mới): khung gốc làm nền luôn.
-   - **Cần cảnh nền hoặc biểu tượng mới:** ChatGPT vẽ cảnh nền hoặc biểu tượng **không có người, không có chữ**, chừa sẵn vùng cho người và chữ (cách giao và lấy ảnh về theo bảng phân vai đội AI `automation/ai-team/README.md`, mục "Tạo ảnh"). Claude tách nền người thật từ khung gốc bằng `swift automation/image-tools/remove-background.swift publishing/frame-N.png publishing/person-N.png`, rồi đặt lớp người lên trên cảnh nền trong trang HTML ghép chữ. Claude không gửi khung có người cho AI để vẽ lại, không nhờ AI ghép người vào cảnh.
+   - **Cần cảnh nền hoặc biểu tượng mới:** ChatGPT vẽ cảnh nền hoặc biểu tượng **không có người, không có chữ**, chừa sẵn vùng cho người và chữ (cách giao và lấy ảnh về theo bảng phân vai đội AI `automation/ai-team/README.md`, mục "Tạo ảnh"). Claude tách nền người thật từ khung gốc bằng `swift automation/image-tools/remove-background.swift publishing/frame-N.png publishing/person-N.png`, rồi đặt lớp người lên trên cảnh nền trong trang HTML ghép chữ. Muốn AI vẽ lại hoặc làm đẹp người thì chỉ gửi khung có mặt rõ và gần chính diện; mặt nghiêng hoặc mờ thì giữ người thật từ khung gốc.
 3. **Ghép hộp chữ và chữ bằng phông thật hỗ trợ tiếng Việt**, theo một trong hai cách:
    - `thumbnail.sh` (khối thumbnail, khối 14): kiểu hộp tối của Sang Huỳnh, nguồn là giây trong video, khung gốc hoặc ảnh nền đã ghép người; thêm `THUMBNAIL_FRAME=vertical` thì ra ảnh bìa dọc.
    - Trang HTML ghép chữ ở `automation/image-tools/text-overlay/` (chép vào thư mục dự án, đặt khung gốc hoặc cảnh nền đã ghép người làm `background.png`, viết chữ vào `overlay.html`, xuất bằng `render-overlay.sh`); dùng khi bố cục khác kiểu hộp tối (mũi tên, vòng khoanh, chia khung). Tệp HTML lưu trong dự án để lần sau sửa chữ không phải làm lại ảnh.
    - Chữ theo mục 2 "Chữ trên thumbnail": dòng chính chữ hẹp đậm in hoa, màu cam đất #E79377 hoặc trắng ngà #F4F2EE trên nền tối, có thể thêm một dòng dẫn nhỏ; chữ không đè mặt; không viền chữ đen dày, không logo, không thêm chữ nào khác.
    - Thumbnail ngang: chữ trong một phần ba phía trên. Ảnh bìa dọc: chữ và mặt không nằm trong khoảng 15 phần trăm phía trên và khoảng 25 phần trăm phía dưới (tên trang, chú thích và nút che hai vùng đó); hộp chữ căn giữa ngay dưới vùng 15 phần trăm phía trên, mặt ở vùng giữa.
-4. **Xuất:** 1280×720 về `publishing/thumbnail-N.jpg`, ảnh bìa dọc 1080×1920 về `publishing/cover-vertical-N.jpg`, kèm bản @160; giữ bản PNG chưa nén nếu cách dựng có xuất PNG, để soát mặt.
-5. **Soát mặt trùng từng điểm ảnh:** cắt vùng mặt trên ảnh bìa và vùng mặt tương ứng trên khung gốc (đã qua cùng phép cắt và phóng), rồi so bằng `ffmpeg -i <ảnh bìa> -i <khung gốc> -lavfi "[0]crop=<rộng>:<cao>:<x trên ảnh bìa>:<y trên ảnh bìa>[a];[1]crop=<rộng>:<cao>:<x trên khung gốc>:<y trên khung gốc>[b];[a][b]psnr" -f null -`. Trên bản PNG chưa nén, chỉ số PSNR phải là `inf` (không điểm ảnh nào khác); chỉ khi so trên tệp JPG mới chấp nhận từ 40 dB trở lên, vì nén JPG làm lệch nhẹ. Lệch thì làm lại từ khung gốc, không sửa tiếp trên bản lệch.
+4. **Xuất:** 1280×720 về `publishing/thumbnail-N.jpg`, ảnh bìa dọc 1080×1920 về `publishing/cover-vertical-N.jpg`, kèm bản @160.
+5. **Soát đúng người:** đặt ảnh bìa cạnh khung gốc và hỏi: nhìn vào có nhận ra ngay đúng người này không. Không dùng ngưỡng đo cố định. Không nhận ra ngay thì làm lại từ khung gốc, không sửa tiếp trên bản lệch.
 
 - **Mỗi video ba phương án khác ý tưởng** cho mỗi khung (khác khoảng cách tò mò, khác nỗi đau hoặc khác nhân vật chính), không chỉ khác màu (luật thumbnail và ảnh bìa trong `../../shared-rules.md`).
 - **Hình động trên thumbnail:** thumbnail là ảnh tĩnh, không có hiệu ứng chuyển động; chuyển động thuộc về video (cảnh mở đầu, cắt cảnh). Cảm giác "đang diễn ra" lấy từ khoảnh khắc trong khung hình (đang nói, đang cười, đang làm), không thêm vệt mờ hay tia sáng giả.
@@ -76,7 +76,7 @@ Trước khi làm, Claude ghi cho từng phương án năm dòng: **nỗi đau h
 
 | Kiểm | Đạt khi |
 |---|---|
-| Mặt thật | khuôn mặt trùng từng điểm ảnh với khung gốc (bước "Soát mặt trùng từng điểm ảnh" ở mục 5 "Cách làm thumbnail và ảnh bìa: người thật giữ nguyên từ khung gốc"); dáng người không bị AI vẽ lại hay chỉnh |
+| Đúng người | đặt cạnh khung gốc, nhìn vào nhận ra ngay đúng người trong video (bước "Soát đúng người" ở mục 5 "Cách làm thumbnail và ảnh bìa: giữ đúng người trong video") |
 | Chữ | đúng từng chữ, đúng dấu tiếng Việt; chỉ hứa điều video thật sự giải quyết; không phải nhãn chủ đề |
 | Chữ gây khao khát | chữ đánh vào nỗi đau hoặc nhu cầu của người xem; không phải câu trích nguyên từ lời video, kể cả dòng dẫn nhỏ |
 | Hai giây | bản @160 đọc được dòng chính, nhận ra mặt |
