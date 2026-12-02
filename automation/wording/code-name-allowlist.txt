@@ -36,3 +36,4 @@ superview
 gpu scrollbars ci
 # Thêm cho automation/notebook-bot/find-large-file.py: thư viện Python asyncio (chuẩn) và gói cryptg (tăng tốc mã hoá cho Telethon).
 asyncio cryptg
+decodebytes
