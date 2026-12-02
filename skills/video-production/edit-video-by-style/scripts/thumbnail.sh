@@ -1,19 +1,24 @@
 #!/bin/zsh
-# ẢNH THUMBNAIL YOUTUBE BẢN DỰNG BẰNG MÃ — DỰ PHÒNG (khối 14): bản chính do ChatGPT tạo từ khung hình thật của chính video;
+# ẢNH THUMBNAIL YOUTUBE VÀ ẢNH BÌA DỌC BẢN DỰNG BẰNG MÃ — DỰ PHÒNG (khối 14): bản chính do ChatGPT tạo từ khung hình thật của chính video;
 # lệnh này dùng khi ChatGPT lỗi hoặc vẽ mặt khác đi. Cùng kiểu ảnh bìa video ngắn Sang Huỳnh.
 #   thumbnail.sh <dự án> <nguồn> "<dòng dẫn>" "<DÒNG CHÍNH>" [số] [left|right] [vị trí] [mức phóng]
 #   <nguồn>: giây trong media/source-video.mp4 (một video) · cN@giây (dự án ghép: motion/public/video-segments/cN.mp4) · đường dẫn ảnh .jpg/.png
 #   CHỈ hình của CHÍNH dự án này (hoặc ảnh David gửi riêng cho video này).
 #   dòng dẫn: nửa câu gợi tò mò, chữ thường, màu chữ chính · DÒNG CHÍNH: tối đa năm chữ, in hoa, màu nhấn; không lặp tiêu đề.
-#   left|right: phía đặt hộp (mặt nằm phía còn lại) · vị trí: gốc phóng của ảnh, mặc định "0% 30%" · mức phóng: mặc định 1.2
-#   THUMBNAIL_TOP=<px> đặt hộp ngang tầm mắt, không đè mặt (mặc định 90, hộp nằm trong một phần ba phía trên) · THUMBNAIL_FONT_SIZE=<px> cỡ dòng chính (mặc định tự tính)
+#   left|right: phía đặt hộp (mặt nằm phía còn lại; khung dọc bỏ qua, hộp luôn căn giữa) · vị trí: gốc phóng của ảnh, mặc định "0% 30%" (khung dọc "50% 35%") · mức phóng: mặc định 1.2 (khung dọc 1)
+#   THUMBNAIL_TOP=<px> đặt hộp ngang tầm mắt, không đè mặt (mặc định 90, hộp nằm trong một phần ba phía trên; khung dọc mặc định 300 và không nhỏ hơn 290) · THUMBNAIL_FONT_SIZE=<px> cỡ dòng chính (mặc định tự tính)
+#   ẢNH BÌA DỌC 1080×1920 (mọi video xuất dọc): THUMBNAIL_FRAME=vertical → <dự án>/publishing/cover-vertical-<số>.jpg + cover-vertical-<số>@160.jpg
+#     chữ và mặt nằm trong vùng an toàn của Reels: dưới khoảng 15 phần trăm phía trên (tên trang), trên khoảng 25 phần trăm phía dưới (chú thích, nút)
+#     THUMBNAIL_FRAME=vertical zsh thumbnail.sh "$PROJECT_DIR" 12.5 "điều mà ít ai" "DÁM NÓI THẲNG" 1
 #   ẢNH BÌA PODCAST KHÔNG MẶT (mẫu riêng, giữ nguyên): <nguồn> = - · THUMBNAIL_ICON=list|<tên trong ICONS> · THUMBNAIL_TAG=PODCAST
-#     THUMBNAIL_ICON=list THUMBNAIL_TAG=PODCAST zsh thumbnail.sh "$PROJECT_DIR" - "MÌNH GIỎI" "CÁI GÌ?" 1
-# → <dự án>/publishing/thumbnail-<số>.jpg (1280×720, < 2 MB) + thumbnail-<số>@160.jpg (cỡ xem trên điện thoại — soát đọc được không)
+#     THUMBNAIL_ICON=list THUMBNAIL_TAG=PODCAST zsh thumbnail.sh "$PROJECT_DIR" - "MÌNH GIỎI" "CÁI GÌ?" 1   (thêm THUMBNAIL_FRAME=vertical cho podcast dọc)
+# → <dự án>/publishing/thumbnail-<số>.jpg (1280×720, < 2 MB) + thumbnail-<số>@160.jpg (cỡ xem trên điện thoại — soát đọc được không); khung dọc ra cover-vertical-<số>.jpg (1080×1920)
 set -e
 export PATH=/opt/homebrew/bin:$PATH
 SKILL_DIR=${0:A:h:h}
-PROJECT_DIR="${1:?Thiếu thư mục dự án.}"; SOURCE="${2:?Thiếu tệp nguồn làm nền.}"; LEAD_LINE=${3:-}; MAIN_LINE=${4:-}; NUMBER=${5:-1}; SIDE=${6:-left}; POSITION=${7:-0% 30%}; ZOOM=${8:-1.2}
+PROJECT_DIR="${1:?Thiếu thư mục dự án.}"; SOURCE="${2:?Thiếu tệp nguồn làm nền.}"; LEAD_LINE=${3:-}; MAIN_LINE=${4:-}; NUMBER=${5:-1}; SIDE=${6:-left}; POSITION=${7:-}; ZOOM=${8:-}
+FRAME=${THUMBNAIL_FRAME:-horizontal}
+case "$FRAME" in horizontal) OUTPUT_NAME=thumbnail;; vertical) OUTPUT_NAME=cover-vertical;; *) echo "THUMBNAIL_FRAME chỉ nhận horizontal hoặc vertical"; exit 1;; esac
 MOTION_DIR="$PROJECT_DIR/motion"; THUMBNAIL_DIR="$MOTION_DIR/thumbnail"; OUTPUT_DIR="$PROJECT_DIR/publishing"
 [ -d "$MOTION_DIR/node_modules" ] || { echo "Không thấy $MOTION_DIR/node_modules — dự án chưa cài gói"; exit 1; }
 mkdir -p "$THUMBNAIL_DIR/public" "$OUTPUT_DIR"
@@ -30,10 +35,11 @@ fi
 if [ "$SOURCE" = "-" ]; then BACKGROUND_WIDTH=1280; BACKGROUND_HEIGHT=720; else
 read BACKGROUND_WIDTH BACKGROUND_HEIGHT <<< $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of default=nw=1:nk=1 "$BACKGROUND" | tr '\n' ' ')
 fi
-PANEL=$([ "$BACKGROUND_HEIGHT" -gt "$BACKGROUND_WIDTH" ] && echo 1 || echo 0)   # nguồn dọc → ảnh thành khung một bên
-PROPS=$(python3 -c 'import json,sys; print(json.dumps(dict(background=sys.argv[1], leadLine=sys.argv[2], mainLine=sys.argv[3], side=sys.argv[4], position=sys.argv[5], zoom=float(sys.argv[6]), panel=sys.argv[7] == "1", top=int(sys.argv[8]), size=int(sys.argv[9]), image=sys.argv[10], tag=sys.argv[11]), ensure_ascii=False))' \
-  "background-$NUMBER.jpg" "$LEAD_LINE" "$MAIN_LINE" "$SIDE" "$POSITION" "$ZOOM" "$PANEL" "${THUMBNAIL_TOP:-90}" "${THUMBNAIL_FONT_SIZE:-0}" "${THUMBNAIL_ICON:-}" "${THUMBNAIL_TAG:-}")
-cd "$MOTION_DIR" && node thumbnail/export-thumbnail.mjs "$PROPS" "$OUTPUT_DIR/thumbnail-$NUMBER.png" >/dev/null
-ffmpeg -v error -y -i "$OUTPUT_DIR/thumbnail-$NUMBER.png" -q:v 3 "$OUTPUT_DIR/thumbnail-$NUMBER.jpg" && rm "$OUTPUT_DIR/thumbnail-$NUMBER.png"
-ffmpeg -v error -y -i "$OUTPUT_DIR/thumbnail-$NUMBER.jpg" -vf scale=160:-2 "$OUTPUT_DIR/thumbnail-$NUMBER@160.jpg"
-echo "$OUTPUT_DIR/thumbnail-$NUMBER.jpg"
+PANEL=$([ "$FRAME" = horizontal ] && [ "$BACKGROUND_HEIGHT" -gt "$BACKGROUND_WIDTH" ] && echo 1 || echo 0)   # thumbnail ngang từ nguồn dọc → ảnh thành khung một bên
+PROPS=$(python3 -c 'import json,sys; print(json.dumps(dict(background=sys.argv[1], leadLine=sys.argv[2], mainLine=sys.argv[3], side=sys.argv[4], position=sys.argv[5], zoom=float(sys.argv[6] or 0), panel=sys.argv[7] == "1", top=int(sys.argv[8]), size=int(sys.argv[9]), image=sys.argv[10], tag=sys.argv[11], vertical=sys.argv[12] == "vertical"), ensure_ascii=False))' \
+  "background-$NUMBER.jpg" "$LEAD_LINE" "$MAIN_LINE" "$SIDE" "$POSITION" "$ZOOM" "$PANEL" "${THUMBNAIL_TOP:-0}" "${THUMBNAIL_FONT_SIZE:-0}" "${THUMBNAIL_ICON:-}" "${THUMBNAIL_TAG:-}" "$FRAME")
+OUTPUT="$OUTPUT_DIR/$OUTPUT_NAME-$NUMBER"
+cd "$MOTION_DIR" && node thumbnail/export-thumbnail.mjs "$PROPS" "$OUTPUT.png" >/dev/null
+ffmpeg -v error -y -i "$OUTPUT.png" -q:v 3 "$OUTPUT.jpg" && rm "$OUTPUT.png"
+ffmpeg -v error -y -i "$OUTPUT.jpg" -vf scale=160:-2 "$OUTPUT@160.jpg"
+echo "$OUTPUT.jpg"
