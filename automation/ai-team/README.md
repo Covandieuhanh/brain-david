@@ -38,8 +38,20 @@ Quy trình video đã có skill đủ bước, nên Claude tự dựng. Chỉ gi
 | Nghiên cứu video hình mẫu | Gemini (Chrome) | Kho hình mẫu (`knowledge-base/role-models/2-video-content.md`) chưa đủ cho loại video đang làm |
 | Đọc thử tiêu đề, mô tả và kế hoạch cảnh như "người xem lạ" | ChatGPT (Chrome) | Một lượt cho mỗi video trước khi xuất bản cuối: lượt kiểm độc lập cho phạm trù Thị trường |
 | Tạo thumbnail video ngang và ảnh bìa video dọc | ChatGPT (Chrome) | Mặc định cho mọi thumbnail video ngang và ảnh bìa video dọc, từ khung hình thật của chính video, theo tiêu chuẩn đóng gói (`skills/video-production/modules/15-publishing/packaging-standard.md`); bản dựng bằng `thumbnail.sh` là dự phòng |
-| Tạo ảnh minh hoạ | ChatGPT hoặc Gemini (Chrome) | Chỉ khi kho ảnh của kênh không có ảnh hợp |
+| Tạo ảnh minh hoạ | ChatGPT (Chrome) | Chỉ khi kho ảnh của kênh không có ảnh hợp; làm theo mục "Tạo ảnh" bên dưới |
 | Soát mã cảnh | Codex (`codex-review.sh`) | Chỉ khi cảnh đồ hoạ chuyển động phức tạp |
+
+### Tạo ảnh
+
+Mọi việc tạo ảnh (thiệp mời, poster, ảnh bìa, ảnh bài đăng, thumbnail, ảnh minh hoạ) đều giao ChatGPT trên Chrome tạo; Claude không tự dựng ảnh. Claude viết yêu cầu đủ nội dung, soát từng chữ tiếng Việt trên ảnh, chữ sai thì yêu cầu ChatGPT sửa tới khi đúng. Phần cần chính xác tuyệt đối như mã QR thì để ChatGPT chừa ô trống, Claude chèn vào sau. (David xác nhận hai lần ngày 02/12/2026: "Đồng ý đổi", "ok xác nhận".)
+
+Các bước:
+
+1. **Tìm bản cũ cùng sự kiện hoặc cùng loại trước khi viết yêu cầu:** tìm trong thư mục dự án, bộ não công ty `~/Documents/brain-veltrix/projects/`, `~/Documents`, `~/Downloads` và Drive (tên tệp có `invitation`, `banner`, `backdrop`, `poster`, `cover`, `thiep`). Có bản cũ thì giữ đúng phong cách đó (màu, bố cục, kiểu chữ, logo) và đính kèm bản cũ vào yêu cầu; nhiều phong cách khác nhau thì hỏi David một câu chọn phong cách. Bản cũ tìm thấy thì chép vào thư mục `sources/` của dự án để lần sau không phải tìm lại.
+2. **Viết yêu cầu:** kích thước và tỉ lệ, phong cách, rồi toàn bộ chữ theo thứ tự, ghi rõ "chép nguyên văn từng chữ, không thêm chữ nào khác".
+3. **Lấy ảnh về:** tải ảnh gốc về thư mục `output/` của dự án (ảnh có số điện thoại hay dữ liệu riêng thì thư mục đó phải bị `.gitignore` chặn).
+4. **Soát:** phóng to từng vùng, đối chiếu từng chữ và từng con số với nội dung đã chốt; sai thì yêu cầu ChatGPT sửa đúng chỗ đó.
+5. **Hoàn thiện:** chèn phần cần chính xác tuyệt đối (mã QR, logo gốc) vào ô trống, kiểm mã QR quét ra đúng nội dung, phóng ảnh lên đủ nét rồi gửi David.
 
 ### Bảng vai trò của từng công cụ
 
