@@ -14,6 +14,42 @@
    "timestamp": 1796185968.0608552,
    "fingerprints": {},
    "note": "Tra nhật ký phiên bot: tự làm vì cần đọc trực tiếp lịch sử phiên · Sửa công cụ dò tin sót và máy giữ bot: tự làm vì thay đổi nhỏ, nằm trong một thư mục"
+  },
+  "study-role-models": {
+   "status": "passed",
+   "timestamp": 1796186102.8224819,
+   "fingerprints": {},
+   "note": "Đã đọc trọn skills/working-standards.md và knowledge-base/role-models/README.md. Hình mẫu tham chiếu: cơ chế tin sót sẵn có của bot (missed-messages.py, khối đưa lại tin) — mở rộng thay vì làm cơ chế mới."
+  },
+  "approval": {
+   "status": "passed",
+   "timestamp": 1796186102.861901,
+   "fingerprints": {},
+   "note": "có quy trình vận hành bot Sổ nhớ (mã E3), tự chạy"
+  },
+  "execute": {
+   "status": "passed",
+   "timestamp": 1796186102.902622,
+   "fingerprints": {},
+   "note": "Nguyên nhân: phiên bot sau lệnh dọn ngữ cảnh lúc 10:31 mất công cụ Telegram; tin vẫn vào phiên nhưng bot không tải được ghi âm, không trả lời được. Sửa missed-messages.py: tin có lượt xử lý không gọi được công cụ Telegram tính là tin sót, khối đưa lại kèm mã tệp đính kèm, thêm lệnh telegram-tools-missing. Sửa bot-watchdog.sh: phiên thiếu công cụ Telegram thì tự mở lại phiên."
+  },
+  "self-review": {
+   "status": "passed",
+   "timestamp": 1796186102.943582,
+   "fingerprints": {},
+   "note": "Dò tin sót ba ngày chỉ ra đúng hai tin 10:41 và 10:43, không báo nhầm tin khác; telegram-tools-missing cho phiên lỗi ra 1, phiên lành ra 0; bash -n đạt; ba bộ kiểm ngôn ngữ, độc lập AI và bí mật đạt."
+  },
+  "deliver": {
+   "status": "passed",
+   "timestamp": 1796186103.0105228,
+   "fingerprints": {},
+   "note": "Tài chính: Kết quả – ba khoản chi 10:41 đã có trong sổ tài chính, không ghi trùng · Thị trường: Kết quả – tin thoại về khách hàng tiềm năng AIA Phố Nối (chị Linh, em Hùng) đã ghi vào sổ, danh bạ, việc cần làm · Con người: Kết quả – David nhận tin xử lý bù lúc 11:34, máy tự phát hiện lỗi này từ nay"
+  },
+  "write-back": {
+   "status": "passed",
+   "timestamp": 1796186103.0512698,
+   "fingerprints": {},
+   "note": "Mã đã lên GitHub ở commit 2c269985 (đẩy chung cùng phiên khác); ghi chú nguyên nhân nằm trong đầu tệp missed-messages.py và bot-watchdog.sh"
   }
  }
 }
