@@ -19,7 +19,7 @@ Về sau David chỉ cần mở một file là thấy toàn bộ ý của hướ
 - **Chỉ thêm, không sửa mục cũ**; mục mới nhất nằm ở cuối file. Một tập liên quan tới nhiều hướng thì có một mục ở mỗi file hướng đó.
 - **Đủ ý, không bịa đặt**: mỗi ý một dòng, có lời gốc ngắn (nguyên văn, tối đa 1 câu) và mốc để tìm lại trong tập.
 - **Ẩn danh**: khách và người được nhắc tên được viết theo vai ("chủ quán", "bạn hướng dẫn viên"). Claude không ghi giá khách trả, số điện thoại,
-  chuyện riêng. Claude không nêu tên đơn vị phía sau; "đội của mình", "đội công nghệ" thì ghi được (hồ sơ 4.7, hướng 3).
+  chuyện riêng. Được nêu tên Veltrix và tên phần mềm; chỉ che thông tin nhạy cảm (`knowledge-base/career-strategy.md`, 03/12/2026).
 - Ý thuộc **đội đối tác công nghệ** (khách của công ty, giải pháp cụ thể đang làm) được ghi bên bộ não Veltrix; các file nhật ký nội dung chỉ ghi ý của David.
 - Công cụ gom `productize` đọc các file này làm nguồn "lời trong video" (không phân loại lại).
 

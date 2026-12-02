@@ -75,7 +75,7 @@ Giới hạn: số người theo dõi TikTok của các hình mẫu không đọ
 | Thư ký tổng hợp tin nhắn mỗi sáng, trợ lý nhắc việc trên Telegram, bộ não dùng chung cho mọi AI | màn hình thật mỗi sáng | viết quy trình trước, AI làm đúng nhờ có quy trình | Hệ thống của chính David |
 | Buổi làm việc với khách, đối tác, sự kiện (ví dụ văn phòng AIA Hưng Yên, hội nghị HDBank) | đoạn trao đổi thật, hậu trường | vấn đề thật của doanh nghiệp, cách David bóc tách | Vấn đề và giải pháp |
 
-**Điều cần David quyết:** tên phần mềm của đội công nghệ có được hiện trên video không. Luật hiện hành là không nêu tên đơn vị phía sau; trong lúc chờ quyết, video gọi là "phần mềm đội mình làm" và che tên trên màn hình.
+**Tên phần mềm và tên Veltrix:** được hiện bình thường trên video và màn hình; chỉ che thông tin nhạy cảm như dữ liệu khách, số điện thoại, giá nội bộ, tài khoản đăng nhập (David chốt 03/12/2026).
 
 **Từ một việc thật ra bốn nơi đăng:**
 

@@ -14,7 +14,7 @@ Người xem lướt qua trang hiểu ngay trong 5 giây: **David là trainer, g
 
 ## 1. Định vị
 - **Câu định vị:** *Cố vấn điều hành: định hướng và tái cấu trúc mô hình kinh doanh cá nhân; trainer giải pháp công nghệ & AI.*
-- **Bên ngoài chỉ thấy David:** người có năng lực giải quyết vấn đề trong các lĩnh vực David định hướng. Bài viết không nhắc vai điều hành, không nêu tên đơn vị phía sau (nói "đội của mình", "đội công nghệ" thì được); giải pháp làm cho khách kể là "giải pháp mình làm cho khách".
+- **Bên ngoài thấy David là cố vấn định hướng và điều hành doanh nghiệp bằng công nghệ và AI, làm cùng đội Veltrix** (03/12/2026, `knowledge-base/career-strategy.md`). Được nêu tên Veltrix và tên phần mềm; chỉ che thông tin nhạy cảm.
 - **Hai lĩnh vực, một cách làm:** trainer đồng hành, dẫn từng bước, tới khi người học tự làm được.
   - **Con người:** người lần đầu dẫn người, muốn làm chủ bản thân, rồi công việc, rồi các mối quan hệ (ba tầng làm chủ).
   - **Công nghệ AI:** hộ kinh doanh, doanh nghiệp nhỏ dưới 20 người, chủ tự làm, gặp vướng mắc ở việc lặp lại thì David số hoá đúng vấn đề, kèm đào tạo tới khi đội dùng ra kết quả.
@@ -39,7 +39,7 @@ Người xem lướt qua trang hiểu ngay trong 5 giây: **David là trainer, g
 - **Tỉ lệ:** bốn bài mỗi tuần đều thuộc công nghệ và AI, chia giữa trụ 1 (vấn đề và cách giải) và trụ 4 (kết quả thật) (bỏ trụ con người từ 03/12/2026, bỏ phần đời thường từ 25/11/2026). Tỉ lệ tính trên 4 bài viết kèm ảnh mỗi tuần; video không tính vào lịch (mục Video sẵn, `posting-schedule.md`).
 - **Dẫn dắt:** bài viết kèm ảnh luôn kết bằng gợi mở chia sẻ (mục 4 "Năm kiểu bài nền"), không lời mời từ khoá; bài video theo tỉ lệ Không · Gợi mở · Mời 4 · 4 · 2 (`channel.json`). Bài không nói giá, không hứa kết quả chưa làm ra.
 - **Không đăng ở đây:** tài chính, giao dịch hàng hoá (chỉ YouTube David Trần Official).
-- **Lằn ranh:** trường hợp khách chỉ đăng khi David đưa chi tiết; tên khách ẩn trừ khi khách đồng ý; không nêu tên đơn vị phía sau.
+- **Lằn ranh:** trường hợp khách chỉ đăng khi David đưa chi tiết; tên khách ẩn trừ khi khách đồng ý; được nêu tên Veltrix và tên phần mềm, chỉ che thông tin nhạy cảm.
 
 ## 4. Năm kiểu bài nền (không cần video)
 Claude dùng kiểu bài nền khi tuần không có video hoặc không có nguyên liệu mới; mọi ý lấy từ việc thật David đang làm, không bịa đặt trường hợp, không bịa đặt số. Kiểu bài là **ý**; cách viết luôn theo **khung kể chuyện** dưới.

@@ -4,7 +4,7 @@ description: "Nhật ký nội dung hướng 3 giải pháp công nghệ AI (s�
 
 # Nhật ký nội dung — Hướng 3: Giải pháp công nghệ AI
 
-Luật ghi và khung mục: [README.md](README.md). Lằn ranh hướng này: David chỉ hứa kết quả làm ra được thật, không nêu tên đơn vị phía sau ("đội của mình" thì được),
+Luật ghi và khung mục: [README.md](README.md). Lằn ranh hướng này: David chỉ hứa kết quả làm ra được thật, được nêu tên Veltrix và tên phần mềm, chỉ che thông tin nhạy cảm,
 tên khách doanh nghiệp được ẩn trừ khi khách đồng ý.
 
 ## 19/11/2026 · episode-marketing-pain-points-and-needs · buổi 1:1 ở quán cà phê với một chị đang vận hành quán

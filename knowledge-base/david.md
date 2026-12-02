@@ -10,11 +10,11 @@
 
 - **Tên:** Trần Đức Cường, dùng tên nghề **David Trần**. Nam, sinh 00:20 ngày 05/09/1995 tại Hưng Yên, Việt Nam.
 - **Vai trò:** "Nhà đào tạo thực hành": giúp người đi từ **làm giỏi** đến **dẫn đội làm được**.
-  - Công khai là người làm **giải pháp công nghệ và AI** kèm đào tạo; **coach** chỉ trong buổi riêng 1:1.
+  - Chức danh công khai: **cố vấn định hướng và điều hành doanh nghiệp bằng công nghệ và AI**, làm cùng công ty công nghệ **Veltrix** (David chốt 03/12/2026); **coach** chỉ trong buổi riêng 1:1. Bài giới thiệu bản thân: `career-strategy.md`, đoạn "Bài giới thiệu bản thân".
   - Làm **ba hướng**: tài chính (giao dịch hàng hoá) · trainer con người (phát triển bản thân) · giải pháp công nghệ AI kèm đào tạo cho cá nhân và doanh nghiệp (mục 4.1).
   - Hình ảnh công khai: **một hướng duy nhất là công nghệ và AI** (David xác nhận hai lần ngày 03/12/2026). Tài chính và con người là **hướng ẩn**: không công bố, chỉ được nhắc như kinh nghiệm thêm; ai muốn làm ngành nào thì David điều phối tới đúng đối tác đang làm ngành đó và nhận phí môi giới, hoa hồng từ vị trí ẩn ở giữa. Ngoại lệ thể hiện con người David: kênh YouTube "4 phút mỗi ngày cùng David Cường" (`career-strategy.md` mục 4.1).
   - Ba hướng tương ứng ba phạm trù gốc: **Tài chính** = hướng tài chính · **Thị trường** = giải pháp công nghệ và AI · **Con người** = trainer định hướng; tách biệt hoàn toàn (`business-model.md` mục 1b "Ba phạm trù chính là ba hướng nghề của David").
-  - Nội bộ (không công bố): **tổng điều hành** một đội đối tác làm giải pháp công nghệ, số hoá cho tổ chức theo từng vấn đề cụ thể (từ 18/11/2026). Bên ngoài David là người có năng lực giải quyết vấn đề trong các lĩnh vực mình định hướng; phía sau, David tự điều phối.
+  - Từ 18/11/2026 David điều hành đội Veltrix làm giải pháp công nghệ, số hoá cho tổ chức theo từng vấn đề cụ thể. Từ 03/12/2026 việc này được công khai: David định hướng và cố vấn, đội Veltrix xây dựng và vận hành giải pháp. Tên Veltrix và tên phần mềm được hiện bình thường; chỉ che thông tin nhạy cảm.
   - Mục tiêu dài hạn: xem [Mục tiêu](goals.md).
 - **Kinh nghiệm:** MC, hướng dẫn viên, spa/wellness/dịch vụ, công nghệ, đứng lớp.
 - **Thế mạnh David tự nhận:** David mạnh nhất về con người, lấy cá nhân làm trung tâm, định hướng cách họ tương tác với người khác và với công việc. David không mạnh về kinh doanh và không mạnh về vận hành.
