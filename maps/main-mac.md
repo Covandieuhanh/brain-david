@@ -10,6 +10,7 @@ Mọi tệp dưới đây nằm trong repo công khai brain-david như các ph�
 
 - [notebook-bot](../automation/notebook-bot/README.md) — Bot Sổ nhớ: David nhắn điều cần nhớ, phiên Claude trên Mac ghi vào sổ tay; cài đặt, máy canh bot, nhắc giờ, duyệt từ xa.
 - [bot-rules](../automation/notebook-bot/bot-rules.md) — Luật bot Sổ nhớ (chép thành CLAUDE.md của bot).
+- [secretary-summary](../automation/notebook-bot/secretary-summary.py) — Phần của bot Thư ký ở đầu mỗi phiên Claude Code và Codex: hàng chờ bộ não `brain-queue.md` và tin David nhắn thư ký 24 giờ qua (một bộ não chung).
 - [bot-rules.draft](../automation/notebook-bot/bot-rules.draft.md) — Bản nháp luật bot cho bộ nhận tin mới (`receive-messages.py`), chưa dùng.
 - [operations-bot](../automation/archive/operations-bot/README.md) — Bot Điều hành (đã chuyển vào lưu trữ, việc gộp về một bot thư ký đang làm): giao việc, nhắn tiếp #N, đóng phiên, duyệt 🔐 ❓ bằng nút, báo cáo và cảnh báo máy; script, không tốn token.
 

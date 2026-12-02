@@ -1,0 +1,49 @@
+{
+ "leaf": "ROOT",
+ "opened_at": 1796243601.968579,
+ "commit": "80410d5d",
+ "steps": {
+  "goals": {
+   "status": "passed",
+   "timestamp": 1796243614.9843671,
+   "fingerprints": {},
+   "note": "Mục tiêu: bot thư ký và Claude Code chạy chung một bộ não, chung bộ nhớ, chung nhật ký. Tiêu chí: (1) bot phản biện có căn cứ khi David nói ý sai; (2) tư duy mới nói với bot hiện ngay ở phiên Claude Code kế tiếp qua hàng chờ bộ não; (3) bot biết việc Claude Code vừa làm trong 24 giờ. Quy trình khớp: sửa bot theo quy trình bot Sổ nhớ (mã E3) và lưu bộ não (mã A5); phần nối chung chưa có quy trình riêng nên đi quy trình gốc."
+  },
+  "assign-roles": {
+   "status": "passed",
+   "timestamp": 1796243630.105259,
+   "fingerprints": {},
+   "note": "Sửa công cụ tạo thẻ bộ não, luật bot, phần mở phiên và nhật ký chung: tự làm vì bộ não đã có đủ script và quy trình bot Sổ nhớ (mã E3), việc nằm trong một repo · Soát chỉ đọc bản sửa: giao Codex vì cần lượt kiểm độc lập cho luật và bộ kiểm của bộ não theo cách phối hợp đã ra kết quả tốt"
+  },
+  "study-role-models": {
+   "status": "passed",
+   "timestamp": 1796243647.800104,
+   "fingerprints": {},
+   "note": "Đã đọc trọn process-tree.md, goals.md, skills/working-standards.md, automation/ai-team/README.md, role-models/README.md và đoạn thư ký của 8-brain-and-automation.md. Hình mẫu: David Allen Getting Things Done (một hệ thống đáng tin tuyệt đối, mọi ý vào một hộp thu rồi được xử lý về 0, nên lời David nói với bot vào hàng chờ bộ não rồi phiên Claude Code xử lý về 0) · Văn phòng Thư ký Nhà Trắng (điều tiết dòng thông tin đủ và đúng lúc, nên đầu phiên chỉ hiện phần phát sinh mới) · Hermes (một bộ nhớ chung cho mọi giao diện)."
+  },
+  "approval": {
+   "status": "passed",
+   "timestamp": 1796243656.331365,
+   "fingerprints": {},
+   "note": "David đã duyệt: lần xác nhận thứ nhất 'Đồng ý đổi', lần xác nhận thứ hai và duyệt kế hoạch bốn phần 'làm đi' (03/12/2026)."
+  },
+  "execute": {
+   "status": "passed",
+   "timestamp": 1796244311.892928,
+   "fingerprints": {},
+   "note": "Thẻ bộ não lấy sáu luật, điểm Tiêu chuẩn đứng trên ý kiến và việc vừa làm 24 giờ từ nguồn gốc, làm mới mỗi 10 phút; luật bot ghi hàng chờ brain-queue.md; secretary-summary.py nối vào hook đầu phiên Claude Code và Codex; sửa quy trình bot Sổ nhớ (mã E3): thêm tiêu chí thẻ có luật chung và hàng chờ hiện ở đầu phiên"
+  },
+  "self-review": {
+   "status": "passed",
+   "timestamp": 1796244374.978899,
+   "fingerprints": {},
+   "note": "Tiêu chí bot phản biện có căn cứ: thẻ có câu đối tác độc lập và điểm Tiêu chuẩn đứng trên ý kiến (đạt phần máy), chưa kiểm trên bot thật vì cần David nhắn thử. Tiêu chí tư duy nói với bot hiện ở phiên Claude Code kế tiếp: dòng thử trong brain-queue.md hiện ở đầu phiên Claude Code và Codex (đạt). Tiêu chí bot biết việc Claude Code làm 24 giờ qua: thẻ có 8 việc gần nhất từ nhật ký chung (đạt). Codex soát chỉ đọc ra 8 điểm, đã sửa 7, điểm cắt bớt luật giữ vì chi phí, chỉ giữ trọn luật ngôn ngữ chuẩn. post-task-review đạt. Phiên mới chỉ đọc GitHub làm lại được: script, luật, README đều trong repo; sổ riêng không lên GitHub."
+  },
+  "deliver": {
+   "status": "passed",
+   "timestamp": 1796244387.079958,
+   "fingerprints": {},
+   "note": "Đã làm: thẻ bộ não của bot có luật chung, việc Claude Code vừa làm, làm mới 10 phút; hàng chờ bộ não; phần thư ký ở đầu phiên Claude Code và Codex · Đã kiểm: ba tiêu chí bằng máy, Codex soát, post-task-review đạt · Chưa kiểm: bot phản biện trên Telegram thật · Cần David: nhắn bot một ý sai và một tư duy mới để thử · Tài chính: Kết quả – David không phải nhắc lại tư duy ở hai nơi; chi phí bot tăng khoảng 2 nghìn token mỗi lượt (thẻ từ khoảng 5,5 nghìn lên 12,5 nghìn ký tự) · Thị trường: Vấn đề – người dùng cuối là David, chưa chạy trên một cuộc trò chuyện thật với bot nên chưa có bằng chứng bot phản biện đúng · Con người: Kết quả – Claude Code làm phần máy, Codex soát chỉ đọc, David chỉ cần nhắn thử bot"
+  }
+ }
+}

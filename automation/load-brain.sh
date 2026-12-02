@@ -2,7 +2,8 @@
 # Hook SessionStart (mọi phiên Claude Code, mọi thư mục): đưa vào đầu phiên bảng chỉ đường tới bộ não của David
 # bằng đường dẫn đầy đủ, lệnh bắt buộc đọc trước việc đầu tiên, và trạng thái việc hiện tại (David 28/11/2026:
 # "mở bất kì phiên mới nào thì cũng mặc định phải đọc qua bộ não trước").
-# Nạp sẵn (qua ~/.claude/CLAUDE.md): luật chung, sáu luật AGENTS.md, mục tiêu, hồ sơ david.md. Phần dài đọc theo việc,
+# Nạp sẵn (qua ~/.claude/CLAUDE.md): luật chung, sáu luật AGENTS.md, mục tiêu, hồ sơ david.md; cuối bảng là phần của bot Thư ký
+# (hàng chờ bộ não, tin nhắn thư ký 24 giờ qua). Phần dài đọc theo việc,
 # để mỗi phiên chỉ tốn khoảng 8 nghìn token nạp sẵn thay vì khoảng 40 nghìn (David chọn 28/11/2026).
 # Bỏ qua: phiên bot Sổ nhớ (đã có luật riêng, tối ưu token).
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -33,5 +34,11 @@ if [ -f "$REPO/status-report.md" ]; then
   awk '/^## (Ưu tiên|Đang làm chưa xong|Chờ David quyết định)/{f=1; print; next} /^## /{f=0} f && /^[-|0-9]/' "$REPO/status-report.md" \
     | cut -c1-220 | head -c 1500
   echo
+fi
+
+# Phần của bot Thư ký (một bộ não chung): hàng chờ bộ não và tin David nhắn thư ký trong 24 giờ qua, để lúc mở Claude Code
+# đã thấy ngay điều David vừa trao đổi từ xa (David 03/12/2026: "chung một bộ nhớ, chung một nhật ký, chung một bộ não").
+if [ -f "$REPO/automation/notebook-bot/secretary-summary.py" ]; then
+  python3 -I "$REPO/automation/notebook-bot/secretary-summary.py" 2>/dev/null | head -c 4000
 fi
 exit 0

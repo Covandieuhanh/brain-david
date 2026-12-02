@@ -469,9 +469,11 @@ Anh nhắn gì trong lúc đó mà chưa thấy em trả lời thì nhắn lại
     fi
   fi
 
-  # Thẻ bộ não cho bot Thư ký (CLAUDE.md của bot nhập .status/brain-card.md): làm mới mỗi giờ từ bộ não; đổi thì phiên sau /clear tự nạp bản mới.
-  if [ "$(cat "$STATUS_DIRECTORY/brain-card-hour" 2>/dev/null)" != "$TODAY $HOUR" ]; then
-    python3 -I "$SCRIPT_DIRECTORY/build-brain-card.py" >/dev/null 2>>"$LOG" && echo "$TODAY $HOUR" > "$STATUS_DIRECTORY/brain-card-hour"
+  # Thẻ bộ não cho bot Thư ký (CLAUDE.md của bot nhập .status/brain-card.md): làm mới mỗi 10 phút từ bộ não chung và nhật ký làm việc chung,
+  # để luật, tư duy và việc Claude Code vừa làm tới bot nhanh; đổi thì phiên bot nạp bản mới ở lần dọn phiên kế tiếp (sau 10 phút nghỉ).
+  BRAIN_CARD_BUCKET="$TODAY $(date +%H):$(( 10#$(date +%M) / 10 ))"
+  if [ "$(cat "$STATUS_DIRECTORY/brain-card-hour" 2>/dev/null)" != "$BRAIN_CARD_BUCKET" ]; then
+    python3 -I "$SCRIPT_DIRECTORY/build-brain-card.py" >/dev/null 2>>"$LOG" && echo "$BRAIN_CARD_BUCKET" > "$STATUS_DIRECTORY/brain-card-hour"
   fi
 
   # Nhịp sống cho lệnh kiểm tra sức khoẻ.

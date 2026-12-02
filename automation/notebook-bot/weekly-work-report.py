@@ -119,6 +119,19 @@ def commit_count(since):
         return 0
 
 
+def session_kind(session, prefixes):
+    """Phân loại một phiên: "bot" (phiên của bot Sổ nhớ), "scheduled" (lịch tự chạy), "work" (việc làm cùng David), "short" (hỏi nhanh) hoặc "" (không có lời giao).
+    Dùng chung cho báo cáo tuần và thẻ bộ não của bot, để hai nơi lọc phiên giống nhau."""
+    prompt = session["prompt"].lstrip()
+    if "notebook-bot" in session["cwd"] or "so-tay" in session["cwd"] or re.match(r"\[[A-Z-]+\]", prompt):  # keep-old-name: thư mục khoá bot Sổ nhớ cũ
+        return "bot"
+    if prompt.startswith(("(Chạy bù", "This is an automated run", "Làm việc trong thư mục")) or any(session["prompt"].strip().startswith(prefix) for prefix in prefixes):
+        return "scheduled"
+    if session["recap"] or session["prompts"] > 2:
+        return "work"
+    return "short" if session["prompts"] else ""
+
+
 def short_path(path):
     path = path.rstrip("/")
     parts = path.split("/")
@@ -140,14 +153,14 @@ def main():
     prefixes = schedule_prefixes()
     bot, scheduled, short, work = 0, 0, 0, []
     for session in sessions.values():
-        prompt = session["prompt"].lstrip()
-        if "notebook-bot" in session["cwd"] or "so-tay" in session["cwd"] or re.match(r"\[[A-Z-]+\]", prompt):  # keep-old-name: thư mục khoá bot Sổ nhớ cũ
+        kind = session_kind(session, prefixes)
+        if kind == "bot":
             bot += 1
-        elif prompt.startswith(("(Chạy bù", "This is an automated run", "Làm việc trong thư mục")) or any(session["prompt"].strip().startswith(prefix) for prefix in prefixes):
+        elif kind == "scheduled":
             scheduled += 1
-        elif session["recap"] or session["prompts"] > 2:
+        elif kind == "work":
             work.append(session)
-        elif session["prompts"]:
+        elif kind == "short":
             short += 1
     # Phiên tiếp nối cùng tên (mở lại, chạy tiếp sau khi hết ngữ cảnh) gộp thành một việc, giữ kết quả mới nhất.
     merged = {}
