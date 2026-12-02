@@ -1,5 +1,5 @@
 ---
-description: "Quy trình đội AI (mã A14): dùng ba gói Claude Max, ChatGPT Plus có Codex, Google AI Plus có Gemini và NotebookLM như một đội; Claude Code là tổng điều phối, tự phân vai mọi việc qua bước Phân vai của phiếu việc, giao, kiểm và tổng hợp; giao Codex soát chỉ đọc qua codex-review.sh, giao Gemini CLI nghiên cứu chỉ đọc qua gemini-research.sh, ChatGPT qua app ChatGPT trên máy Mac, Gemini, NotebookLM trên web qua Claude in Chrome; bàn giao khi đổi tài khoản Claude."
+description: "Quy trình đội AI (mã A14): dùng ba gói Claude Max, ChatGPT Plus có Codex, Google AI Plus có Gemini và NotebookLM như một đội; Claude Code là tổng điều phối, tự phân vai mọi việc qua bước Phân vai của phiếu việc, giao, kiểm và tổng hợp; giao Codex soát chỉ đọc qua codex-review.sh, giao Gemini CLI nghiên cứu chỉ đọc qua gemini-research.sh, ChatGPT trên trang ChatGPT trong trình duyệt tách biệt của AI, Gemini, NotebookLM trên web qua Claude in Chrome; bàn giao khi đổi tài khoản Claude."
 ---
 
 # Đội AI: một đầu mối, nhiều gói (quy trình đội AI, mã A14)
