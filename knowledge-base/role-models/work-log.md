@@ -6,6 +6,12 @@ description: "Nhật ký hình mẫu: mỗi lần nghiên cứu một mục — 
 
 Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số mẫu · kết luận · áp dụng. Luật: [README](README.md).
 
+## 02/12/2026 — 1.6 thiệp mời, ảnh chủ đạo sự kiện
+- Câu hỏi: thiệp mời khung ngang cho hội thảo trông chuyên nghiệp thế nào, ảnh tạo bằng AI phân cấp ra sao để không chỗ nào cũng là điểm nhấn.
+- Mẫu: 12 dòng (Adobe MAX 2023, 2024; Figma Config 2024, 2026; CLEVER°FRANKE; Apple; Google I/O; NVIDIA GTC, Web Summit, FPT Techday; mẫu đại trà Picsart, Adobe Stock để tránh; Envato; Nielsen Norman Group; ảnh Veltrix 26/11). Hướng dẫn viết yêu cầu tạo ảnh chính thức của OpenAI.
+- Kết luận: một điểm nhấn chính, không quá hai yếu tố lớn, ba cấp chữ, màu 60-30-10 (vàng chỉ khoảng 10%), hoạ tiết tương phản thấp, tránh hình AI quen thuộc, yêu cầu viết theo vùng bố cục có điều cấm.
+- Áp dụng: `skills/image-design-standard.md`, thiệp ngang hội thảo Veltrix 06/12/2026.
+
 ## 30/11/2026 — 2.7 thumbnail và đóng gói video
 - Câu hỏi: thumbnail đẹp, dễ nhấp cho video ngang của David; tiêu đề, mô tả, chữ trên ảnh làm theo chuẩn nào.
 - Mẫu: 19 ảnh bìa video ngắn và 8 thumbnail video dài của Sang Huỳnh (hình); 13 video giảng của Aprilynne Alter (kiến thức, không học hình).
