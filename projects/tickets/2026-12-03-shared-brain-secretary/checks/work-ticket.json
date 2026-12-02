@@ -44,6 +44,12 @@
    "timestamp": 1796244387.079958,
    "fingerprints": {},
    "note": "Đã làm: thẻ bộ não của bot có luật chung, việc Claude Code vừa làm, làm mới 10 phút; hàng chờ bộ não; phần thư ký ở đầu phiên Claude Code và Codex · Đã kiểm: ba tiêu chí bằng máy, Codex soát, post-task-review đạt · Chưa kiểm: bot phản biện trên Telegram thật · Cần David: nhắn bot một ý sai và một tư duy mới để thử · Tài chính: Kết quả – David không phải nhắc lại tư duy ở hai nơi; chi phí bot tăng khoảng 2 nghìn token mỗi lượt (thẻ từ khoảng 5,5 nghìn lên 12,5 nghìn ký tự) · Thị trường: Vấn đề – người dùng cuối là David, chưa chạy trên một cuộc trò chuyện thật với bot nên chưa có bằng chứng bot phản biện đúng · Con người: Kết quả – Claude Code làm phần máy, Codex soát chỉ đọc, David chỉ cần nhắn thử bot"
+  },
+  "write-back": {
+   "status": "passed",
+   "timestamp": 1796244409.43222,
+   "fingerprints": {},
+   "note": "Đã ghi nháp cách làm vào projects/new-task-log.md (lần một), cập nhật status-report.md, quy trình bot Sổ nhớ (mã E3), bản đồ Mac chính; đã đẩy GitHub"
   }
  }
 }

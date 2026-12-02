@@ -11,4 +11,4 @@ Quy trình: `process-tree.md` · mở lúc 03/12/2026 03:33 · bộ não 80410d5
 | 5 | execute · Làm đúng từng bước của quy trình theo thứ tự, không thêm, không bớt | ✓  | Thẻ bộ não lấy sáu luật, điểm Tiêu chuẩn đứng trên ý kiến và việc vừa làm 24 giờ từ nguồn gốc, làm mới mỗi 10 phút; luật |
 | 6 | self-review · Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm | ✓  | Tiêu chí bot phản biện có căn cứ: thẻ có câu đối tác độc lập và điểm Tiêu chuẩn đứng trên ý kiến (đạt phần máy), chưa ki |
 | 7 | deliver · Giao kết quả kèm báo cáo ngắn | ✓  | Đã làm: thẻ bộ não của bot có luật chung, việc Claude Code vừa làm, làm mới 10 phút; hàng chờ bộ não; phần thư ký ở đầu  |
-| 8 | write-back · Ghi lại: việc chưa có quy trình thì ghi nháp hoặc tự thành quy trình, ghi cách phối hợp đội AI tốt, đẩy GitHub | ·  |  |
+| 8 | write-back · Ghi lại: việc chưa có quy trình thì ghi nháp hoặc tự thành quy trình, ghi cách phối hợp đội AI tốt, đẩy GitHub | ✓  | Đã ghi nháp cách làm vào projects/new-task-log.md (lần một), cập nhật status-report.md, quy trình bot Sổ nhớ (mã E3), bả |
