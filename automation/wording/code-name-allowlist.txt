@@ -37,3 +37,5 @@ gpu scrollbars ci
 # Thêm cho automation/notebook-bot/find-large-file.py: thư viện Python asyncio (chuẩn) và gói cryptg (tăng tốc mã hoá cho Telethon).
 asyncio cryptg
 decodebytes
+# Thêm cho automation/image-tools/profile-avatar/render-avatar.py: hàm và hằng của thư viện Pillow (getchannel, putalpha, LANCZOS).
+getchannel putalpha lanczos
