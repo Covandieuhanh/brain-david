@@ -36,7 +36,7 @@ Mọi video theo khung ba đoạn:
 3. **Nội dung chính.**
 
 - **Clip ngắn dưới 1 phút** (highlight, video dọc ngắn) chỉ có mở đầu đại diện, không có intro.
-- **Intro thương hiệu chung DAVID TRẦN 10–13 giây không còn chèn vào video** (`../../edit-video-by-style/references/brand-intro.md`).
+- **Intro thương hiệu chung DAVID CƯỜNG 10–13 giây không còn chèn vào video** (`../../edit-video-by-style/references/brand-intro.md`).
 
 ## Cách dựng
 

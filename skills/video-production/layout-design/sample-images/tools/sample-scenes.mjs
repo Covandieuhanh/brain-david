@@ -33,10 +33,10 @@ const SAMPLES = [
  ['draw-prompt', 'drawing', {drawing: 'TypedPrompt', label: 'PROMPT', text: 'Viết kịch bản 60 giây về thói quen buổi sáng', at: 0.3, annotation: {text: 'một câu là đủ', subtext: 'không cần biết code', at: 2.4}}],
  ['draw-card-row', 'drawing', {drawing: 'CardRow', eyebrow: 'Làm từ', eyebrowAt: 0.2, cards: [{at: 0.4, image: {photo: 'image1.jpg'}, label: 'ẢNH'}, {at: 0.9, image: {photo: 'image2.jpg'}, label: 'VIDEO'}, {at: 1.4, label: 'GIỌNG NÓI'}], headline: {text: 'một người làm hết', at: 2.2}}],
  ['draw-two-cards', 'drawing', {drawing: 'TwoCards', heading: {text: 'So sánh', at: 0.2}, cards: [{at: 0.5, tag: 'TRƯỚC', headline: 'Thuê đội', number: '20 triệu', subtext: 'mỗi tháng'}, {at: 1.3, tag: 'SAU', headline: 'Tự làm', number: '2 triệu', subtext: 'mỗi tháng', image: {photo: 'image2.jpg'}}]}],
- ['draw-greeting-card', 'drawing', {drawing: 'GreetingCard', onRight: false, eyebrow: 'Xin chào', chips: [{text: 'Trainer', at: 0.6}, {text: 'AI', at: 1}], top: {text: 'Mình là', at: 0.3}, middle: {text: 'David Trần', at: 0.8}, bottom: {text: 'người dẫn đội làm được', at: 1.6}}],
+ ['draw-greeting-card', 'drawing', {drawing: 'GreetingCard', onRight: false, eyebrow: 'Xin chào', chips: [{text: 'Trainer', at: 0.6}, {text: 'Công nghệ', at: 1}], top: {text: 'Mình là', at: 0.3}, middle: {text: 'David Cường', at: 0.8}, bottom: {text: 'người dẫn đội làm được', at: 1.6}}],
  ['draw-person-cards', 'drawing', {drawing: 'PersonCards', eyebrow: 'Ba bước', steps: [{at: 0.3, name: 'Ghi', image: {photo: 'image1.jpg'}}, {at: 0.9, name: 'Đo', image: {photo: 'image2.jpg'}}, {at: 1.5, name: 'Sửa', image: {photo: 'image1.jpg'}}]}],
  ['draw-dark-column', 'drawing', {drawing: 'DarkColumn', eyebrow: 'Công cụ', headline: {text: 'Ba thứ cần có', at: 0.3}, items: [{at: 0.8, text: 'máy tính', number: '01'}, {at: 1.3, text: 'một AI', number: '02'}, {at: 1.8, text: 'ý tưởng', number: '03'}], footer: {text: 'vậy là đủ', at: 2.6}}],
- ['draw-name-card', 'drawing', {drawing: 'StitchLine', keepCaptions: true, nameTag: {label: 'Trainer', name: {text: 'David Trần', at: 0.3}, role: {text: 'dẫn đội làm được', at: 1}}}],
+ ['draw-name-card', 'drawing', {drawing: 'StitchLine', keepCaptions: true, nameTag: {label: 'Trainer', name: {text: 'David Cường', at: 0.3}, role: {text: 'dẫn đội làm được', at: 1}}}],
  ['draw-quote', 'drawing', {drawing: 'StitchLine', keepCaptions: true, quote: {text: 'Làm giỏi chưa đủ, phải *dẫn đội* làm được', at: 0.3}}],
 ];
 // Cộng thời điểm bắt đầu khe vào mọi khoá mốc thời gian (at và các khoá …At) của cảnh mẫu.

@@ -1,16 +1,16 @@
 ---
-description: "Quy trình dựng đoạn mở đầu thương hiệu (mã B14): dựng intro thương hiệu DAVID TRẦN (khung ngang, 10–13 giây theo hình mẫu kênh lớn, sang trọng kiểu intro diễn giả) từ album / thư mục tư liệu, chỉ cảnh đẹp và ấn tượng nhất, chuyển cảnh mềm, nhạc tiếng Anh có lời CC BY trích trọn câu, nhạc nhỏ dần 2 giây ở cuối."
+description: "Quy trình dựng đoạn mở đầu thương hiệu (mã B14): dựng intro thương hiệu DAVID CƯỜNG (khung ngang, 10–13 giây theo hình mẫu kênh lớn, sang trọng kiểu intro diễn giả) từ album / thư mục tư liệu, chỉ cảnh đẹp và ấn tượng nhất, chuyển cảnh mềm, nhạc tiếng Anh có lời CC BY trích trọn câu, nhạc nhỏ dần 2 giây ở cuối."
 ---
 
-# Intro thương hiệu DAVID TRẦN (cây quy trình lá B14)
+# Intro thương hiệu DAVID CƯỜNG (cây quy trình lá B14)
 
 **Khi nào dùng:** David muốn một đoạn intro thương hiệu đứng riêng (giới thiệu kênh, hồ sơ diễn giả, đăng riêng), hoặc David gửi thêm cảnh mới để thay.
 
 **Không còn chèn vào video** (David xác nhận hai lần 30/11/2026): mỗi video dùng intro riêng 3–6 giây làm từ cảnh của chính video, chỉ có chữ "TRAINER DAVID CƯỜNG" (khối 06, `../../modules/06-opening/README.md`).
-Bản hiện hành được làm ngày 23/11/2026 (việc #41, bản 7, 12,7 giây): `videos/intro-david-tran/2026-11-23-intro-david-tran/ready-to-post/long-version/intro-david-tran.mp4`, bản trên Drive cùng đường dẫn. Mẫu code: `assets/intro-template/`.
+Bản hiện hành được làm ngày 23/11/2026 (việc #41, bản 7, 12,7 giây): `videos/intro-david-tran/2026-11-23-intro-david-tran/ready-to-post/long-version/intro-david-tran.mp4`, bản trên Drive cùng đường dẫn; bản này còn chữ DAVID TRẦN, khuôn đã đổi sang DAVID CƯỜNG ngày 03/12/2026 nên lần dựng lại kế tiếp phải xuất thử khung hình hiện tên để soát chữ không tràn ngang và dấu chữ Ờ không bị cắt. Mẫu code: `assets/intro-template/`.
 
 **Đầu vào:** album Google Photos / thư mục Drive (quy trình nhận liên kết hoặc tệp, mã B2, tải về `~/Movies/videos/intro-david-tran/source/`) · chữ trên intro (mặc định chỉ tên
-**DAVID TRẦN**: chữ trên video chỉ lấy từ David).
+**DAVID CƯỜNG**: chữ trên video chỉ lấy từ David).
 
 ## Lời David (23/11/2026, theo thứ tự; lời sau thắng lời trước)
 1. "Chỉ giữ lại các hình ảnh chất lượng và sang trọng thôi." · Logo của tổ chức khác (DFS) thì tránh. · Nhạc tiếng Anh có lời, không vi phạm bản quyền.
@@ -30,7 +30,7 @@ Hình mẫu đã học và nhật ký: `knowledge-base/role-models/1-personal-im
 4. **Chuyển cảnh mềm, mỗi lần một kiểu khác** (bảng `SHOTS`, cột kiểu chuyển; mỗi lần dài 12 khung hình, nửa trước nửa sau điểm cắt):
    `bright` tan qua vệt sáng ấm · `zoom` phóng xuyên có nhòe · `slide` / `slideReverse` lướt ngang có nhòe · `diagonal-wipe` quét chéo mép mềm có đường sáng · `blur` mở nét dần · `ring` mở tròn từ giữa có vòng sáng · `rotate` xoay phóng nhẹ · `white-flash` lóe trắng ấm (chỉ cho cảnh nhấn)
    · `cut` cắt thẳng có chớp nhẹ. Claude không dùng hai kiểu giống nhau liền nhau.
-5. **Nhạc trích trọn câu, có đuôi:** đoạn bắt đầu ở chữ đầu câu (nằm đúng phách), tên DAVID TRẦN hiện ở chữ then chốt của câu hát, sau chữ cuối câu nhạc nhỏ dần khoảng 2 giây; tên mờ dần cùng lúc đó.
+5. **Nhạc trích trọn câu, có đuôi:** đoạn bắt đầu ở chữ đầu câu (nằm đúng phách), tên DAVID CƯỜNG hiện ở chữ then chốt của câu hát, sau chữ cuối câu nhạc nhỏ dần khoảng 2 giây; tên mờ dần cùng lúc đó.
 6. **Chốt tên kiểu diễn giả:** nền đen ấm, chữ HEAD giãn rộng rồi khép dần, hai vạch cam mảnh mở từ giữa, một vệt sáng quét qua chữ.
 
 ## Các bước

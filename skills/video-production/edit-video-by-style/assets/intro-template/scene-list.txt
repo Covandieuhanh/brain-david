@@ -1,4 +1,4 @@
-# Danh sách đoạn cho intro DAVID TRẦN (bản 7, 23/11/2026): intro ngắn theo hình mẫu (thẻ thương hiệu kênh lớn 4–11 giây), chỉ 9 cảnh
+# Danh sách đoạn cho intro thương hiệu (bản 7, 23/11/2026; khuôn đổi tên hiện thành DAVID CƯỜNG ngày 03/12/2026): intro ngắn theo hình mẫu (thẻ thương hiệu kênh lớn 4–11 giây), chỉ 9 cảnh
 # đẹp và ấn tượng nhất (David: "không phải là cần cố để nhét hết tất cả các cái cảnh"). Cảnh thay được về sau: đổi dòng ở đây
 # (giữ tên đoạn) rồi cắt lại, không cần sửa code. e06 là cảnh nhấn (quay chậm, lóe sáng, đẩy vào).
 # Mỗi dòng: tên-đoạn  file-gốc (tính từ thư mục source/ của video gốc)  giây-bắt-đầu  độ-dài  [khung]

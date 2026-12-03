@@ -1,0 +1,95 @@
+---
+description: "Hướng dẫn nhận diện thương hiệu David Cường - Cố vấn công nghệ: tên, chức danh, bài giới thiệu dài và bản 5 giây, màu đồng, phông Barlow Condensed và Be Vietnam Pro, dấu nhận diện chỉ bằng chữ, hashtag, giọng, cách dùng trên từng kênh và khuôn họ trang cho trang theo ngành. Giá trị máy đọc nằm ở brand-tokens.json. David duyệt ngày 03/12/2026."
+---
+
+# Hướng dẫn nhận diện thương hiệu David Cường
+
+Một nguồn duy nhất cho mọi thứ người xem nhìn thấy và nhận ra David: tên, chức danh, màu, phông chữ, dấu nhận diện, giọng. Khuôn ảnh và khuôn video đọc giá trị từ [brand-tokens.json](brand-tokens.json); đổi một giá trị ở đó thì mọi khuôn đổi theo. Định vị gốc: [david.md](../../knowledge-base/david.md) mục 1 "David là ai", [career-strategy.md](../../knowledge-base/career-strategy.md) đoạn "Bài giới thiệu bản thân".
+
+Sửa tên, chức danh, màu chủ đạo hay dấu nhận diện là sửa thông tin về David: AI luôn hỏi David trước (luật bốn bước làm việc trong `AGENTS.md`, điểm "Luôn hỏi trước").
+
+## 1. Tên và chức danh
+
+| Mục | Giá trị | Dùng ở đâu |
+|---|---|---|
+| Tên | **David Cường** (chữ in hoa: DAVID CƯỜNG) | mọi kênh, dấu nhận diện, đoạn mở đầu video, ảnh bìa |
+| Chức danh ngắn | Cố vấn công nghệ | dấu nhận diện, tên trang, ảnh bài |
+| Chức danh đầy đủ | Cố vấn định hướng và điều hành doanh nghiệp bằng công nghệ | phần giới thiệu, ảnh bìa, mô tả kênh |
+| Tên trang Facebook | David Cường - Cố vấn công nghệ | trang chính (David tự đổi tên trang) |
+| Câu về đội ngũ | Đội ngũ Veltrix xây dựng và vận hành | ảnh bìa, phần giới thiệu |
+
+Tên khai sinh Trần Đức Cường và tên cũ "David Trần" không dùng ở phần nhìn thấy mới; tên tài khoản cũ (địa chỉ thư, đường dẫn kênh) giữ nguyên tới khi David tự đổi.
+
+Chữ AI không đứng trong tên, chức danh, tiêu đề, khẩu hiệu hay dấu nhận diện. AI chỉ được nhắc khi một giải pháp cụ thể có dùng (David xác nhận hai lần ngày 03/12/2026).
+
+## 2. Bài giới thiệu
+
+- **Bản đầy đủ:** lấy nguyên văn ở [career-strategy.md](../../knowledge-base/career-strategy.md) đoạn "Bài giới thiệu bản thân" (bốn câu: vì sao cần, David là ai, làm việc thế nào, khách giữ lại được gì). Không chép sang nơi khác để tránh hai bản lệch nhau.
+- **Bản 5 giây:** "Tôi giúp doanh nghiệp đưa công nghệ vào việc thật: tôi định hướng, đội tôi xây dựng, doanh nghiệp tự vận hành."
+
+## 3. Màu
+
+| Vai trò | Mã màu | Luật dùng |
+|---|---|---|
+| Màu nhấn đồng (trên nền sáng) | `#C9694C` | khoảng 10% diện tích: từ khoá trong tiêu đề, một đường kẻ, nhãn "Thực tế" |
+| Màu nhấn đồng (trên nền tối) | `#E79377` | thay cho màu đồng gốc khi nền tối để đủ tương phản |
+| Mực | `#111111` | chữ chính trên nền sáng |
+| Mực nhạt | `#7A716A` | nhãn phụ, chữ cấp 3 |
+| Giấy | `#F2EEE6` | nền sáng mặc định (khuôn ảnh bài lấy màu giấy thật của ảnh nền) |
+| Nền tối | `#141414` | ảnh bìa, thumbnail tông tối |
+| Chữ sáng | `#F4F2EE` | chữ chính trên nền tối |
+
+Luật chia màu 60-30-10 theo [chuẩn thiết kế ảnh](../image-design-standard.md) mục 3 "Luật cụ thể": một màu nhấn duy nhất là màu đồng; không thêm màu nhấn thứ hai trên cùng một ảnh, trừ nhãn ngành nhỏ ở mục 6.
+
+## 4. Phông chữ
+
+| Cấp | Phông | Độ đậm | Dùng cho |
+|---|---|---|---|
+| Tiêu đề | Barlow Condensed, chữ in hoa | 600–700 | tiêu đề ảnh, tên trên ảnh bìa, dấu nhận diện, nhãn |
+| Nội dung | Be Vietnam Pro | 400–700 | câu phụ, câu kết luận, mô tả |
+
+Cả hai phông có đủ dấu tiếng Việt. Đường dẫn tải phông dùng chung nằm ở khoá `fonts.google_fonts_link` của tệp giá trị.
+
+## 5. Dấu nhận diện, hashtag, giọng
+
+- **Dấu nhận diện chỉ bằng chữ, không biểu tượng:** "David Cường · Cố vấn công nghệ", Barlow Condensed in hoa, giãn chữ, đặt cố định ở cạnh dưới của mọi ảnh bài. Trên nền tối có thể thêm một gạch ngắn màu đồng đứng trước.
+- **Hashtag thương hiệu:** `#giaiphapcongnghe`, đứng trong ba hashtag cuối mỗi bài.
+- **Giọng:** [david-brand-voice.md](../video-production/brand-profiles/david-brand-voice.md) mục "Bài giải pháp công nghệ": câu khẳng định, ngắn, không giọng bán hàng. Số liệu chỉ dùng số thật đã đo, không hứa kết quả (luật viết bài ở `automation/image-tools/daily-post-card/README.md` mục "Viết bài").
+
+## 6. Khuôn họ trang và cách mở trang theo ngành
+
+Hình mẫu: KiotViet (mọi ảnh cùng khung, dấu cố định một góc, ngành khác nhau chỉ đổi cảnh và tên ngành) và các trang mang tên một người như Gary Vaynerchuk, Simon Sinek (mặt và tên người là gốc tin cậy). Nguồn: [3-social-media-posts.md](../../knowledge-base/role-models/3-social-media-posts.md).
+
+**Họ trang:** trang chính mang tên David Cường là gốc. Mỗi trang ngành dùng chung khung ảnh, phông, màu đồng và dấu nhận diện với trang chính; chỉ đổi ba thứ: tên ngành, cảnh nền và một màu phụ nhỏ ở nhãn ngành (khoá `industry_pages` trong tệp giá trị). Mọi trang ngành ghi dòng "do David Cường tổ chức" để người xem biết cùng một người đứng sau. Tên trang ngành David tự đặt sau (David 03/12/2026: "sau này xác định lấy tên gì cũng được, tôi sẽ tự đứng ra tổ chức các chương trình này").
+
+**Mở trang theo nấc:**
+
+1. Bây giờ: một trang chính, mỗi tuần nói về một ngành (quản trị doanh nghiệp, spa và sức khoẻ, quán cà phê, bất động sản), ảnh bài mang nhãn ngành.
+2. Tách một ngành thành trang riêng chỉ khi đủ ba điều kiện: có ít nhất một khách thật đang dùng giải pháp của ngành đó, có người hỏi thật về ngành đó, và sổ chủ đề có ít nhất 30 chủ đề bài cho ngành đó.
+3. Trang thứ hai trở đi được AI tự đăng chỉ khi David đổi luật một trang tự đăng qua luật xác nhận hai lần trước khi đổi quy trình.
+
+Khuôn ảnh bìa trang ngành: [automation/image-tools/industry-page/](../../automation/image-tools/industry-page/README.md).
+
+## 7. Dùng trên từng kênh
+
+| Kênh | Ảnh đại diện | Ảnh bìa | Tên hiện | Mô tả ngắn |
+|---|---|---|---|---|
+| Trang Facebook chính | ảnh chân dung, viền hoặc nền màu đồng | một trong ba hướng ảnh bìa David chọn | David Cường - Cố vấn công nghệ | chức danh đầy đủ và câu về đội ngũ |
+| Facebook cá nhân | cùng ảnh đại diện với trang chính | cùng ảnh bìa với trang chính | tên tài khoản do David tự đổi | bản 5 giây |
+| YouTube (kênh công khai hướng giải pháp công nghệ, tên hiện tại "David Trần - Trainer định hướng" giữ tới khi David tự đổi) | cùng ảnh đại diện | ảnh bìa khổ kênh, cùng hướng với Facebook | tên đích: David Cường - Cố vấn công nghệ | chỉnh sau khi David chọn hướng ảnh bìa |
+| TikTok | cùng ảnh đại diện | không có | David Cường | bản 5 giây |
+| Đoạn mở đầu video | không có | không có | DAVID CƯỜNG | không có |
+
+AI chỉ chuẩn bị ảnh và chữ; David tự đổi tên, ảnh và phần giới thiệu trên tài khoản (luật không tự động vào mạng xã hội và quyền riêng tư của David).
+
+## 8. Khuôn đọc từ tệp giá trị
+
+| Khuôn | Tệp | Đọc gì |
+|---|---|---|
+| Ảnh bài hai khung | `automation/image-tools/daily-post-card/build-two-panel-post.py` | dấu nhận diện, màu đồng, phông |
+| Ảnh bìa Facebook và Zalo | `automation/image-tools/facebook-cover/` | câu về đội ngũ, phông (ảnh bìa không ghi tên vì Facebook đã hiện tên dưới ảnh đại diện) |
+| Ảnh bìa trang ngành | `automation/image-tools/industry-page/` | toàn bộ khoá `industry_pages` |
+| Đoạn mở đầu thương hiệu (quy trình dựng đoạn mở đầu thương hiệu, mã B14) | `skills/video-production/edit-video-by-style/assets/intro-template/src/intro.jsx` | tên in hoa DAVID CƯỜNG ghi thẳng trong mã, vì khuôn được chép sang thư mục dự án video nên không đọc được tệp giá trị; đổi tên thì sửa cả tệp này |
+| Thumbnail video | `skills/video-production/edit-video-by-style/assets/thumbnail-template/` | không đọc gì: luật thumbnail không đặt tên hay dấu nhận diện |
+
+Đoạn mở đầu riêng của từng video (khối mở đầu, khối 06) đang ghi chữ "TRAINER DAVID CƯỜNG" theo lời David xác nhận hai lần ngày 01/12/2026; đổi chữ này phải qua luật xác nhận hai lần trước khi đổi quy trình.

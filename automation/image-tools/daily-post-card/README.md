@@ -12,7 +12,7 @@ Mỗi bài là một thư mục trong `~/Documents/1-career/facebook-page-manage
 
 | Tệp | Nội dung |
 |---|---|
-| `card.json` | khoá `two_panel` cho hướng đang dùng (`title` với phần nhấn màu đồng trong [ngoặc vuông], `expectation`, `reality` ngắt dòng bằng "|", `lesson_accent`, `lesson_rest`, tuỳ chọn `title_size`, `top_label`, `bottom_label`); thêm `industry_label`, `series_number`, `pain_title` (nỗi đau khách tự nhận ra, khoảng 12 chữ), `solution_teaser` (hướng giải ở mức mở đầu, một câu), `catalog_post_numbers` (mục trong sổ chủ đề); tuỳ chọn `direction`, `pain_tag`, `solution_tag`, `contact_line` |
+| `card.json` | khoá `two_panel` cho hướng đang dùng (`title` với phần nhấn màu đồng trong [ngoặc vuông], `expectation`, `reality` ngắt dòng bằng "|", `lesson_accent`, `lesson_rest`, tuỳ chọn `expectation_heading` (nhãn khung trên, mặc định "Chủ spa nghĩ"; ngành khác ghi "Chủ quán nghĩ"...), `title_size`, `top_label`, `bottom_label`); thêm `industry_label`, `series_number`, `pain_title` (nỗi đau khách tự nhận ra, khoảng 12 chữ), `solution_teaser` (hướng giải ở mức mở đầu, một câu), `catalog_post_numbers` (mục trong sổ chủ đề); tuỳ chọn `direction`, `pain_tag`, `solution_tag`, `contact_line` |
 | `post.md` | chữ bài ngắn: câu hỏi mở đầu → cảnh thực tế trong một hai câu → giải pháp công nghệ làm được gì (không nói cách làm chi tiết) → lời mời nhắn trang → 3 hashtag |
 | `image.png` | ảnh làm theo quy trình tạo ảnh hai lớp: ChatGPT vẽ nền không chữ, Claude ghép chữ bằng `automation/image-tools/text-overlay/` |
 | `approved.txt` | chỉ tạo khi David duyệt; thiếu tệp này thì công cụ đăng chặn |
@@ -34,10 +34,10 @@ Ba hướng đã thử, học từ bài thật của hình mẫu (`knowledge-bas
 | Hướng | Hình mẫu | Nền ChatGPT vẽ | Chữ ghép |
 |---|---|---|---|
 | Chữ trong cảnh thật | Gary Vaynerchuk | tấm thẻ giấy trên bàn lễ tân spa về đêm, chụp từ trên xuống | chữ viết tay Patrick Hand trên thẻ, câu kết luận ở vùng tối phía dưới |
-| Thẻ chữ nền giấy | Simon Sinek, Phạm Thành Long | giấy trắng ngà, đồ vật ở một góc | tiêu đề lớn Be Vietnam Pro, từ khoá màu đồng, dấu nhận diện cố định |
+| Thẻ chữ nền giấy | Simon Sinek, Phạm Thành Long | giấy trắng ngà, đồ vật ở một góc | tiêu đề lớn Be Vietnam Pro (hướng đã thử, không còn dùng; tiêu đề theo bộ nhận diện là Barlow Condensed), từ khoá màu đồng, dấu nhận diện cố định |
 | Tranh tưởng và thực tế (đang dùng) | Phạm Thành Long | hai khung tranh nét mực, không chữ | nhãn "Chủ spa nghĩ" và "Thực tế" ở góc mỗi khung |
 
-Mọi hướng giữ dấu nhận diện nhỏ "David Cường · Cố vấn công nghệ" ở cạnh dưới. Chữ đăng ngắn theo hình mẫu: câu hỏi mở đầu, vài dòng ngắn, lời mời nhắn trang.
+Mọi hướng giữ dấu nhận diện nhỏ "David Cường · Cố vấn công nghệ" ở cạnh dưới. Tên, chức danh, màu đồng và phông lấy từ tệp giá trị nhận diện chung (`skills/brand-guide/README.md`), lệnh dựng tự điền qua `automation/image-tools/fill-brand-tokens.py`. Chữ đăng ngắn theo hình mẫu: câu hỏi mở đầu, vài dòng ngắn, lời mời nhắn trang.
 
 `render-card.py` (thẻ chỉ có chữ, không có lớp nền) không còn dùng cho bài đăng vì sai quy trình tạo ảnh hai lớp; chỉ giữ để dựng nhanh bản nháp bố cục chữ.
 

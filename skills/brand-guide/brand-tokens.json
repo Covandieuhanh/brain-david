@@ -1,0 +1,38 @@
+{
+  "_": "Giá trị nhận diện thương hiệu David Cường dùng chung cho mọi khuôn (ảnh bài, ảnh bìa, thumbnail, đoạn mở đầu video). Một nguồn duy nhất: khuôn nào cần tên, chức danh, màu, phông chữ thì đọc tệp này. Giải thích từng giá trị: skills/brand-guide/README.md. David duyệt ngày 03/12/2026.",
+  "name": "David Cường",
+  "name_uppercase": "DAVID CƯỜNG",
+  "title": "Cố vấn công nghệ",
+  "title_long": "Cố vấn định hướng và điều hành doanh nghiệp bằng công nghệ",
+  "signature": "David Cường · Cố vấn công nghệ",
+  "page_name": "David Cường - Cố vấn công nghệ",
+  "team_line": "Đội ngũ Veltrix xây dựng và vận hành",
+  "hashtag": "#giaiphapcongnghe",
+  "intro_short": "Tôi giúp doanh nghiệp đưa công nghệ vào việc thật: tôi định hướng, đội tôi xây dựng, doanh nghiệp tự vận hành.",
+  "colors": {
+    "accent": "#C9694C",
+    "accent_on_dark": "#E79377",
+    "ink": "#111111",
+    "ink_muted": "#7A716A",
+    "paper": "#F2EEE6",
+    "dark": "#141414",
+    "light_text": "#F4F2EE"
+  },
+  "fonts": {
+    "display": "Barlow Condensed",
+    "display_weights": [600, 700],
+    "body": "Be Vietnam Pro",
+    "body_weights": [400, 500, 600, 700],
+    "google_fonts_link": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=block&subset=vietnamese"
+  },
+  "industry_pages": {
+    "_": "Khuôn họ trang: trang theo ngành dùng chung khung, phông, màu đồng và dấu nhận diện của trang chính; chỉ đổi tên ngành, cảnh nền và một màu phụ nhỏ ở nhãn ngành. Mở trang ngành theo nấc ở README.md mục 6.",
+    "organizer_line": "do David Cường tổ chức",
+    "industries": {
+      "business-management": {"label": "Quản trị doanh nghiệp", "tag_color": "#3E5C76"},
+      "spa-health": {"label": "Spa và sức khoẻ", "tag_color": "#6F8F72"},
+      "coffee-shop": {"label": "Quán cà phê", "tag_color": "#8A5A3C"},
+      "real-estate": {"label": "Bất động sản", "tag_color": "#4F5D6B"}
+    }
+  }
+}

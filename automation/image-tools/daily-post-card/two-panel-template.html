@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <!-- Khuôn chữ cho bài hai khung "Chủ spa nghĩ / Thực tế" (hướng tranh tưởng và thực tế, David chọn 03/12/2026 vì người xem dễ hiểu nhất).
-     Ảnh nền background.png do ChatGPT vẽ (hai khung tranh nét, không chữ). Lệnh build-two-panel-post.py thay các ô {{...}} bằng nội dung trong card.json. -->
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Barlow+Condensed:wght@600;700&display=block&subset=vietnamese" rel="stylesheet">
+     Ảnh nền background.png do ChatGPT vẽ (hai khung tranh nét, không chữ). Lệnh build-two-panel-post.py thay các ô {{...}} bằng nội dung trong card.json, rồi fill-brand-tokens.py thay các ô {{BRAND_...}} bằng giá trị trong skills/brand-guide/brand-tokens.json. -->
+<link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
 <style>
-  :root{--frame-width:1080px;--frame-height:1350px;--ink:#111111;--accent:#C9694C;--paper:{{PAPER}}}
+  :root{--frame-width:1080px;--frame-height:1350px;--ink:{{BRAND_COLORS_INK}};--accent:{{BRAND_COLORS_ACCENT}};--paper:{{PAPER}}}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:var(--frame-width);height:var(--frame-height);background:var(--paper)}
   .frame{position:relative;width:100%;height:100%;overflow:hidden;font-family:'Be Vietnam Pro',sans-serif;color:var(--ink)}
@@ -17,7 +17,7 @@
   .label{position:absolute;font-size:27px;line-height:1.3;font-weight:600;background:var(--paper);padding:10px 16px;border-radius:10px}
   .label b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:26px;letter-spacing:4px;text-transform:uppercase;font-weight:700}
   .label.top{left:{{TOP_LEFT}}px;top:{{TOP_TOP}}px}
-  .label.top b{color:#7a716a}
+  .label.top b{color:{{BRAND_COLORS_INK_MUTED}}}
   .label.bottom{left:{{BOTTOM_LEFT}}px;top:{{BOTTOM_TOP}}px}
   .label.bottom b{color:var(--accent)}
   .footer{position:absolute;left:60px;right:60px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end}
@@ -30,11 +30,11 @@
 <div class="frame">
   <img class="background" src="background.png" alt="">
   <div class="title">{{TITLE}}</div>
-  <div class="label top"><b>Chủ spa nghĩ</b>{{EXPECTATION}}</div>
+  <div class="label top"><b>{{EXPECTATION_HEADING}}</b>{{EXPECTATION}}</div>
   <div class="label bottom"><b>Thực tế</b>{{REALITY}}</div>
   <div class="footer">
     <div class="lesson"><span>{{LESSON_ACCENT}}</span><br>{{LESSON_REST}}</div>
-    <div class="signature">David Cường<br>Cố vấn công nghệ</div>
+    <div class="signature">{{BRAND_NAME}}<br>{{BRAND_TITLE}}</div>
   </div>
 </div>
 <script>if(location.hash==='#text-only'){document.querySelector('.background').style.display='none'}</script>

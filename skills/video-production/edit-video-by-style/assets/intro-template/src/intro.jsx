@@ -1,4 +1,4 @@
-// Intro DAVID TRẦN — bản 7, 23/11/2026, khung ngang 1920×1080, 12,65 giây (cả 2 giây nhạc nhỏ dần ở cuối).
+// Intro thương hiệu — bản 7, 23/11/2026 (bản xuất ngày đó mang chữ DAVID TRẦN; khuôn đổi sang DAVID CƯỜNG ngày 03/12/2026), khung ngang 1920×1080, 12,65 giây (cả 2 giây nhạc nhỏ dần ở cuối).
 // Độ dài theo hình mẫu: thẻ thương hiệu của kênh lớn 4–11 giây (Mel Robbins khoảng 5, Tony Robbins khoảng 5, Vietcetera
 // "10.000 hours" khoảng 10), đặt sau đoạn mở đầu hút người xem. Chỉ 9 cảnh đẹp và ấn tượng nhất, 1 cảnh nhấn (quay chậm, lóe sáng).
 // Thay cảnh về sau: sửa scene-list.txt (giữ tên đoạn) rồi cắt lại, không cần sửa code.
@@ -192,7 +192,7 @@ const NameReveal = () => {
         letterSpacing: `${spacing}em`, paddingLeft: `${spacing}em`, transform: `scale(${0.96 + 0.04 * reveal})`,
         backgroundImage: `linear-gradient(100deg, ${COLORS.text} ${sweep - 12}%, #fff3e6 ${sweep}%, ${COLORS.text} ${sweep + 12}%)`,
         WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent',
-      }}>DAVID TRẦN</div>
+      }}>DAVID CƯỜNG</div>
       <AbsoluteFill style={{ background: '#fff4ea', opacity: chop }} />
     </AbsoluteFill>
   );
@@ -202,7 +202,7 @@ export const Intro = () => {
   const frame = useCurrentFrame();
   const [renderHandle] = useState(() => delayRender('phông chữ'));
   useEffect(() => {
-    document.fonts.load(`800 100px "Barlow Condensed"`, 'DAVID TRẦN').then(() => continueRender(renderHandle));
+    document.fonts.load(`800 100px "Barlow Condensed"`, 'DAVID CƯỜNG').then(() => continueRender(renderHandle));
   }, [renderHandle]);
   const openingFade = interpolate(frame, [0, 8], [1, 0], { extrapolateRight: 'clamp' });
   return (

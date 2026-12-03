@@ -18,6 +18,8 @@ if [[ -z "$chrome_binary" ]]; then
 fi
 [[ -z "$chrome_binary" ]] && { echo "Không tìm thấy Chrome; đặt biến CHROME_BINARY."; exit 3; }
 cp "$template_file" "$project_directory/cover.html"
+# Điền tên, chức danh, màu từ tệp giá trị nhận diện (skills/brand-guide/brand-tokens.json).
+python3 "$script_directory/../fill-brand-tokens.py" "$project_directory/cover.html"
 for scale in 1 2; do
   width=$((frame_width * scale)); height=$((frame_height * scale))
   "$chrome_binary" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor="$scale" \

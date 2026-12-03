@@ -11,7 +11,7 @@
   {"id": "office-sign", "kind": "framed", "startBeat": 8, "endBeat": 12, "chip": "AIA Phố Nối · Hưng Yên", "push": 0.09,
    "sound": "transition.wav", "soundVolume": 0.3,
    "media": [{"file": "photo-office-sign.jpg", "type": "image", "focus": "50% 45%"}]},
-  {"id": "arrival", "kind": "framed", "startBeat": 12, "endBeat": 16, "chip": "David Trần ghé thăm",
+  {"id": "arrival", "kind": "framed", "startBeat": 12, "endBeat": 16, "chip": "David Cường ghé thăm",
    "media": [{"file": "shot-arrival.mp4", "type": "video", "from": 0.1}]},
   {"id": "office", "kind": "framed", "startBeat": 16, "endBeat": 20, "transitionIn": "flash",
    "lowerTitle": {"text": "VĂN PHÒNG TỔNG ĐẠI LÝ", "subtitle": "AIA Phố Nối"},
