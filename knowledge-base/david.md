@@ -1,4 +1,4 @@
-# david.md — Hồ sơ của David Trần cho Claude
+# david.md — Hồ sơ của David Cường cho Claude
 
 > File này giúp Claude (Claude Code, Claude chat) hiểu David là ai và làm việc với David đúng cách.
 > Đặt file vào thư mục hay mở Claude Code, hoặc nhập vào `CLAUDE.md` bằng dòng `@david.md`.
@@ -8,7 +8,7 @@
 
 ## 1. David là ai
 
-- **Tên:** Trần Đức Cường, dùng tên nghề **David Trần**. Nam, sinh 00:20 ngày 05/09/1995 tại Hưng Yên, Việt Nam.
+- **Tên:** Trần Đức Cường, tên công khai **David Cường** (David duyệt 03/12/2026; tên cũ David Trần chỉ còn ở tên tài khoản cũ tới khi David tự đổi, xem `skills/brand-guide/README.md` mục 1 "Tên và chức danh"). Nam, sinh 00:20 ngày 05/09/1995 tại Hưng Yên, Việt Nam.
 - **Vai trò:** "Nhà đào tạo thực hành": giúp người đi từ **làm giỏi** đến **dẫn đội làm được**.
   - Chức danh công khai: **cố vấn định hướng và điều hành doanh nghiệp bằng công nghệ**, làm cùng công ty công nghệ **Veltrix** (David chốt 03/12/2026); **coach** chỉ trong buổi riêng 1:1. Bài giới thiệu bản thân: `career-strategy.md`, đoạn "Bài giới thiệu bản thân".
   - Làm **ba hướng**: tài chính (giao dịch hàng hoá) · trainer con người (phát triển bản thân) · giải pháp công nghệ kèm đào tạo cho cá nhân và doanh nghiệp (mục 4.1).
