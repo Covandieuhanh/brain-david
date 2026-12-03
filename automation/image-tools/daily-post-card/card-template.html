@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Khuôn ảnh thẻ bài hằng ngày cho trang Facebook "David Cường - Cố vấn công nghệ AI", khổ 1080x1350 (tỉ lệ 4:5, chiếm nhiều chỗ nhất trên bảng tin điện thoại).
+     Công cụ render-card.py thay các chỗ {{...}} bằng nội dung trong card.json của từng bài rồi chụp bằng Chrome chạy ngầm.
+     Ba hướng thiết kế (lớp trên thẻ body): direction-dark-copper (nền tối, nhấn đồng, đúng bộ nhận diện ảnh bìa trang),
+     direction-paper (nền giấy sáng, chữ đứng khổ hẹp in hoa), direction-split (chia đôi: nửa trên nỗi đau trên nền đồng, nửa dưới hướng giải trên nền tối).
+     Ba cấp chữ: cấp 1 nỗi đau, cấp 2 hướng giải, cấp 3 nhãn ngành, số bài, chân thẻ. -->
+<html lang="vi"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0}
+  .card{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Be Vietnam Pro',sans-serif;box-sizing:border-box}
+  .label{display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:500;letter-spacing:4px;text-transform:uppercase}
+  .pain-tag,.solution-tag{font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase}
+  .footer{position:absolute;left:84px;right:84px;bottom:72px;display:flex;justify-content:space-between;align-items:flex-end;font-size:24px;line-height:1.4}
+  .footer .contact{text-align:right}
+
+  /* Hướng 1: nền tối, nhấn đồng */
+  .direction-dark-copper .card{background:#111111;color:#F4F2EE;padding:96px 84px}
+  .direction-dark-copper .glow{position:absolute;right:-260px;bottom:-300px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(231,147,119,.16) 0%,rgba(231,147,119,0) 62%)}
+  .direction-dark-copper .label{color:rgba(230,226,218,.62)}
+  .direction-dark-copper .label .number{color:#E79377}
+  .direction-dark-copper .pain-tag{margin-top:190px;color:rgba(230,226,218,.62)}
+  .direction-dark-copper .pain{margin:22px 0 0;font-size:80px;line-height:1.16;font-weight:700;letter-spacing:-.5px}
+  .direction-dark-copper .rule{width:160px;height:3px;background:#E79377;margin:56px 0 44px}
+  .direction-dark-copper .solution-tag{color:#E79377}
+  .direction-dark-copper .solution{margin:18px 0 0;font-size:38px;line-height:1.4;font-weight:400;color:#E6E2DA}
+  .direction-dark-copper .footer{color:rgba(230,226,218,.62);border-top:1px solid rgba(230,226,218,.16);padding-top:28px}
+  .direction-dark-copper .footer .contact{color:#E79377}
+
+  /* Hướng 2: nền giấy sáng, chữ đứng khổ hẹp in hoa */
+  .direction-paper .card{background:#F4F2EE;color:#111111;padding:96px 84px}
+  .direction-paper .glow{position:absolute;right:56px;top:150px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(231,147,119,.35)}
+  .direction-paper .glow::after{content:attr(data-number)}
+  .direction-paper .label{color:#5b5753}
+  .direction-paper .label .number{display:none}
+  .direction-paper .pain-tag{margin-top:300px;color:#B8664D}
+  .direction-paper .pain{margin:18px 0 0;font-family:'Barlow Condensed',sans-serif;font-size:104px;line-height:1.08;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+  .direction-paper .rule{width:100%;height:2px;background:#111111;margin:52px 0 40px}
+  .direction-paper .solution-tag{color:#B8664D}
+  .direction-paper .solution{margin:16px 0 0;font-size:36px;line-height:1.42;font-weight:300;color:#2a2826}
+  .direction-paper .footer{color:#5b5753}
+  .direction-paper .footer .contact{color:#111111;font-weight:600}
+
+  /* Hướng 3: chia đôi, nỗi đau trên nền đồng, hướng giải trên nền tối */
+  .direction-split .card{background:#111111;color:#F4F2EE}
+  .direction-split .top{position:absolute;left:0;right:0;top:0;height:760px;background:#E79377;color:#111111;padding:96px 84px;box-sizing:border-box}
+  .direction-split .glow{display:none}
+  .direction-split .label{color:rgba(17,17,17,.7)}
+  .direction-split .pain-tag{margin-top:120px;color:rgba(17,17,17,.7)}
+  .direction-split .pain{margin:20px 0 0;font-size:76px;line-height:1.16;font-weight:800;letter-spacing:-.5px}
+  .direction-split .rule{display:none}
+  .direction-split .bottom{position:absolute;left:84px;right:84px;top:836px}
+  .direction-split .solution-tag{color:#E79377}
+  .direction-split .solution{margin:18px 0 0;font-size:38px;line-height:1.4;font-weight:400;color:#E6E2DA}
+  .direction-split .footer{color:rgba(230,226,218,.62)}
+  .direction-split .footer .contact{color:#E79377}
+</style></head><body class="{{DIRECTION}}">
+<div class="card">
+  <div class="glow" data-number="{{SERIES_NUMBER}}"></div>
+  <div class="top">
+    <div class="label"><span>{{INDUSTRY_LABEL}}</span><span class="number">{{SERIES_NUMBER}}</span></div>
+    <div class="pain-tag">{{PAIN_TAG}}</div>
+    <h1 class="pain">{{PAIN_TITLE}}</h1>
+  </div>
+  <div class="bottom">
+    <div class="rule"></div>
+    <div class="solution-tag">{{SOLUTION_TAG}}</div>
+    <p class="solution">{{SOLUTION_TEASER}}</p>
+  </div>
+  <div class="footer"><span>David Cường<br>Cố vấn công nghệ AI cho doanh nghiệp</span><span class="contact">{{CONTACT_LINE}}</span></div>
+</div>
+</body></html>

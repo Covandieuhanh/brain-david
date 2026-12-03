@@ -25,3 +25,17 @@ Chưa nghiên cứu hình mẫu bên ngoài; lịch hiện hành ở `../../proj
 - **Vận hành:** mô tả mở bằng câu hỏi nỗi đau, 1–2 hashtag; bình luận từ khoá thì gửi đúng một tin trả lời riêng trong 7 ngày; giọng tổng hợp giống người thật thì bật nhãn AI.
 - **Kiếm tiền ở Việt Nam:** Subscriptions không có Việt Nam, Kiếm tiền từ nội dung chỉ theo lời mời, Stars chưa xác nhận; đường chính là gián tiếp (trang → nhắn tin → buổi riêng, dự án).
 - Còn thiếu: trang Facebook trainer người Việt có số liệu kiểm được; tỷ lệ chuyển đổi phễu gián tiếp; chất lượng giọng tiếng Việt đo độc lập.
+
+## 3.6 Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ 🟡
+Đo 03/12/2026 (số người theo dõi do công cụ bên thứ ba đo, chưa đối chiếu nền tảng; bố cục ảnh chưa đo trực tiếp). Hình mẫu Việt Nam có số liệu: chưa tìm được.
+
+| Hình mẫu | Bằng chứng | Học được | Đã dùng |
+|---|---|---|---|
+| Justin Welsh (quốc tế, LinkedIn) | khoảng 853 nghìn người theo dõi (MagicPost, 06/2026); bài phân tích một bài khoảng 4,77 triệu lượt hiển thị | dòng mở bài quyết định gần hết kết quả: chỉ ra "kẻ thù" người đọc nhận ra ngay, rồi lối ra | khuôn ảnh thẻ bài hằng ngày `automation/image-tools/daily-post-card/` |
+| Alex Hormozi (quốc tế, Instagram) | khoảng 5,06 triệu người theo dõi (Virlo, 10/2026); 12 trên 300 bài gần nhất là ảnh trích một dòng | ảnh tĩnh chỉ một câu lớn, nền tối, chữ tương phản mạnh | như trên |
+| Dan Koe (quốc tế, Instagram) | khoảng 1,75–1,8 triệu người theo dõi (CreatorDB, 2026) | ảnh tối giản một ý, nhận diện cố định mọi bài nên nhìn là nhận ra người đăng | như trên |
+| Sahil Bloom (quốc tế, X) | khoảng 1,1 triệu người theo dõi (Favikon, 2026, số các nguồn lệch nhau) | bài một ý, chia dòng ngắn có khoảng trắng | như trên |
+| Chase Dimond (quốc tế, LinkedIn) | hơn 438 nghìn người theo dõi (YesPress, 04/2026) | bài bài toán kinh doanh cụ thể theo ngành, kết bằng lời mời mềm | như trên |
+| Liam Ottley (quốc tế, YouTube, Instagram) | 838 nghìn người theo dõi YouTube, 41 nghìn Instagram (CreatorDB, 08/2026) | nói giải pháp AI cho doanh nghiệp bằng ví dụ công việc cụ thể, không nói công cụ | như trên |
+
+Bảng tiêu chí khán giả (điểm chung; "suy luận" là chưa có số đo): dòng đầu là câu nỗi đau khách tự nhận ra, nằm trong khoảng 125 ký tự đầu để không bị Facebook cắt (bằng chứng: Justin Welsh) · một ý mỗi bài, dòng ngắn có khoảng trắng (bằng chứng một phần) · chữ trên ảnh chỉ một câu lớn, dưới khoảng 12 chữ (suy luận) · nhận diện cố định mọi bài (suy luận từ Dan Koe, Hormozi) · ví dụ công việc cụ thể thay cho tên công cụ (suy luận từ Liam Ottley) · lời mời mềm ở cuối, không báo giá (suy luận).
