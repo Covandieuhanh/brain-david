@@ -22,7 +22,7 @@ from pathlib import Path
 EXTENSIONS_PATTERN = 'js|jsx|mjs|ts|tsx|py|sh|json|md|txt|html|css|png|jpg|jpeg|webp|svg|mp3|wav|m4a|mp4|mov|srt|vtt|swift|env|toml|yml|yaml|pdf|docx|pptx|tsv|csv|gif'
 TEXT_EXTENSIONS = {'.md', '.py', '.sh', '.mjs', '.js', '.jsx', '.ts', '.tsx', '.json', '.txt', '.html', '.css', '.swift', '.env',
            '.toml', '.yml', '.yaml', '.plist', '.srt', '.vtt', '.tsv', '.csv', '.gitignore', ''}
-SKIPPED_DIRECTORIES = {'.git', 'node_modules', '__pycache__', '.venv', 'DaVinci Resolve', 'TV', '.Trash'}
+SKIPPED_DIRECTORIES = {'.git', 'node_modules', '__pycache__', '.venv', 'DaVinci Resolve', 'TV', '.Trash', '.remotion', '.cache'}   # .remotion và .cache: bộ nhớ đệm của thư viện ngoài, tên do thư viện đặt
 # Vùng không đổi: thư mục khoá bot (~/.claude/channels/…), thư mục riêng của Claude (projects, backups), nhãn lịch com.david.*,
 # tên repo GitHub và địa chỉ web bên ngoài. Thư mục riêng của David (~/Documents/1-…, 2-…) đổi theo bảng như mọi nơi (David 29/11/2026).
 PROTECTED_PATTERN = re.compile(r"com\.david\.[a-z0-9.-]+|channels/[a-z0-9-]+"

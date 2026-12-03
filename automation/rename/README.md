@@ -25,6 +25,7 @@ Lớp máy đọc áp dụng **mọi nơi làm việc** (David 29/11/2026: "ph�
 - Thư mục của ứng dụng ngoài (`~/Documents/ChatGPT`, `Codex`, `Zoom`) và dữ liệu Làng Taiga trên Drive (khoảng 138 nghìn mục của đơn vị khác).
 - Thư mục chứa khoá bot (`~/.claude/channels/so-tay`, `~/.claude/channels/dieu-hanh`; công cụ tự giữ), hồ sơ trình duyệt có đăng nhập (`~/.cache/david-mxh-chrome`), thư mục riêng của Claude và Codex (`~/.claude/projects/…`).
 - Tên repo trên GitHub (`brain-david`, `veltrix`).
+- Bộ nhớ đệm của thư viện ngoài trong dự án (`node_modules`, `.remotion`, `.cache`): tên do thư viện đặt, đổi sẽ hỏng; `rename.py` và `find-old-names.py` không đi vào.
 - Dòng có chữ `keep-old-name`: cố ý nói tới tên cũ (ví dụ thư mục của David); công cụ đổi tên và bộ kiểm bỏ qua dòng đó.
 
 ## 2. Đặt một tên mới (việc hằng ngày)

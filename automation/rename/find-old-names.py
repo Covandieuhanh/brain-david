@@ -3,7 +3,7 @@
 còn từ tiếng Việt không dấu hoặc có dấu, để đặt tên tiếng Anh (thêm vào bảng đổi tên hoặc bảng riêng rồi đổi).
   python3 -I automation/rename/find-old-names.py <thư mục>… [--skip <tên>]… [--allow-file <tệp>]
 Từ tiếng Việt không dấu lấy từ cột tên cũ của bảng đổi tên (như check-two-layer-language.py) cộng danh sách âm tiết hay gặp.
-Không đi vào: .git, node_modules, __pycache__, .obsidian, .venv và thư mục truyền qua --skip (ngoại lệ có chủ đích).
+Không đi vào: .git, node_modules, __pycache__, .obsidian, .venv, .remotion và .cache (bộ nhớ đệm của thư viện ngoài, tên do thư viện đặt), và thư mục truyền qua --skip (ngoại lệ có chủ đích).
 Ngoại lệ có sẵn (quy trình đặt tên và đổi tên, mã A11 mục 1): tệp sinh theo mã cảnh của dự án video cũ (media/<mã>.mov, checks/motion*/<mã>@<giây>.png).
 --allow-file: mỗi dòng một biểu thức chính quy so với đường dẫn đầy đủ (tên riêng: người, địa danh, bài hát); dòng # là chú thích.
 Mã thoát 1 khi còn tên cần đổi.
@@ -20,7 +20,7 @@ EXTRA_VIETNAMESE_WORDS = set('nghe nghiep ca nhan nhac ghep bai dang loi tuan ng
            'phan nho thuc hanh nghien cuu luu tru chung'.split()) - language_check.ENGLISH_WORDS
 ENGLISH_OVERLAP = {'to', 'ready', 'call', 'action', 'post', 'an'}   # từ tiếng Anh trùng mảnh tiếng Việt
 SCENE_CODE_FILE = re.compile(r'/(media|checks/motion[^/]*)/[^/]+\.(mov|png)$')   # tệp sinh theo mã cảnh của dự án cũ
-SKIPPED_DIRECTORIES = {'.git', 'node_modules', '__pycache__', '.obsidian', '.venv', '.Trash'}
+SKIPPED_DIRECTORIES = {'.git', 'node_modules', '__pycache__', '.obsidian', '.venv', '.Trash', '.remotion', '.cache'}
 
 
 def main():

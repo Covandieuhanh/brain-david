@@ -210,7 +210,8 @@ def main():
         print(f"ĐÃ LẤY: {copied} ({size:.0f} MB, lấy từ {source}). Đọc tệp này như tệp đính kèm bình thường.")
         return
     os.makedirs(TRANSCRIPTION_DIRECTORY, exist_ok=True)
-    output_file = os.path.join(TRANSCRIPTION_DIRECTORY, time.strftime("%Y-%m-%d-") + os.path.splitext(os.path.basename(copied).split('-', 1)[-1])[0] + ".md")
+    # Tên tệp lời chép theo lớp máy đọc (quy trình đặt tên và đổi tên, mã A11): ngày giờ cộng chữ "recording", không lấy tên tệp do người đặt; tên gốc vẫn ghi ở đầu tệp lời chép.
+    output_file = os.path.join(TRANSCRIPTION_DIRECTORY, time.strftime("%Y-%m-%d-%H%M-recording.md"))
     log_file = open(os.path.join(DATA, ".status", "find-large-file.log"), "a")
     subprocess.Popen([sys.executable, "-I", os.path.abspath(__file__), "--transcribe", copied, output_file],
                      stdout=log_file, stderr=log_file, stdin=subprocess.DEVNULL, start_new_session=True)
