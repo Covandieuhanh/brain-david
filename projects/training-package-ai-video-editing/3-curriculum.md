@@ -30,7 +30,7 @@ Liên kết slide thuộc tài khoản Claude cũ (13/11/2026). Bản xem trên 
 
 ## Bài 2 · Giao việc dựng cho AI
 - **Mục tiêu:** học viên biết giao việc cho AI để ra đúng ý.
-- **Nội dung:** thư mục làm việc và cách đặt tên tập; quy trình vận hành chuẩn (SOP, biểu mẫu 02): phong cách, luật, 8 bước; câu giao việc rõ: tư liệu gì · ra gì · khung nào · dài bao nhiêu; xem kết quả, phản hồi từng điểm.
+- **Nội dung:** giao việc cho AI như giao cho một người trong đội: nói mục tiêu trước (video để làm gì, cho ai xem, xem xong họ làm gì), rồi kế hoạch và quy trình, công cụ chọn sau cùng; quy trình rõ thì AI mới làm đúng; thư mục làm việc và cách đặt tên tập; quy trình vận hành chuẩn (SOP, biểu mẫu 02): phong cách, luật, 8 bước; câu giao việc rõ: tư liệu gì · ra gì · khung nào · dài bao nhiêu; xem kết quả, phản hồi từng điểm.
 - **Thực hành:** chép biểu mẫu 02 vào thư mục, điền phong cách, cho AI dựng video thử 30 giây từ bộ tư liệu thử.
 - **Bài tập:** đổi một dòng phong cách (màu chữ, cỡ phụ đề), dựng lại, so sánh hai bản.
 - **Tiêu chí nghiệm thu:** đổi SOP thì video đổi đúng.

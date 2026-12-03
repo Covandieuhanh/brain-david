@@ -6,7 +6,7 @@ description: "Biểu mẫu 04 cho học viên: danh sách kiểm soát chất l�
 
 ## Trước khi giao AI
 - [ ] Tư liệu đã chép vào `episode-<name>/1-source/`, tên tiếng Anh viết đủ chữ, chữ thường, gạch nối
-- [ ] Biết muốn ra gì: loại video · dài khoảng · khung · không khí
+- [ ] Biết muốn ra gì: mục tiêu (cho ai xem, xem xong họ làm gì) · loại video · dài khoảng · khung · không khí
 - [ ] Quy trình vận hành chuẩn (SOP, biểu mẫu 02) đã có phong cách
 - [ ] Người khác xuất hiện trong video đã đồng ý cho đăng; phần không công khai đã đánh dấu để AI cắt
 - [ ] Ổ máy còn trống đủ cho bản xuất (ít nhất gấp 3 dung lượng bản xuất)
@@ -27,4 +27,4 @@ description: "Biểu mẫu 04 cho học viên: danh sách kiểm soát chất l�
 
 ## Sau khi xong
 - [ ] Phản hồi đã sửa vào quy trình vận hành chuẩn (SOP), không chỉ sửa video
-- [ ] Giữ gốc + bản cuối, xoá file tạm trong `2-work/`
+- [ ] Giữ gốc + bản cuối, xoá file tạm trong `2-work/`; bản cuối đã lên ổ đám mây và mở xem được thì xoá bản trên máy

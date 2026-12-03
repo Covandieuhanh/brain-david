@@ -80,6 +80,9 @@ Cả hai lệnh in ra chữ, không báo lỗi thì đạt. Sau đó học viên
 - **"command not found"**: đóng rồi mở lại Terminal / PowerShell; vẫn lỗi thì học viên nhờ trợ lý AI sửa đường dẫn.
 - **Whisper chậm**: dùng mô hình nhỏ hơn (`--model small`) khi thử, `medium` khi làm thật.
 - **Không tìm thấy file vừa làm, không biết đường dẫn**: kéo thả file hay thư mục vào cửa sổ Terminal / PowerShell thì đường dẫn hiện ra; hoặc nói với trợ lý AI "mở thư mục 3-export của episode-…" (Mac: `open`, Windows: `explorer`). Học viên đặt tên thư mục bằng tiếng Anh viết đủ chữ, chữ thường, gạch nối để AI và người cùng tìm ra.
-- **Hết ổ đĩa**: trước khi xuất bản dài, học viên nhờ AI kiểm tra ổ trống (ít nhất gấp 3 dung lượng bản xuất); AI xoá file tạm ngay khi xong mỗi bước; mỗi tập xong chỉ giữ bản gốc + bản cuối.
+- **Hết ổ đĩa**: trước khi xuất bản dài, học viên nhờ AI kiểm tra ổ trống (ít nhất gấp 3 dung lượng bản xuất); AI xoá file tạm ngay khi xong mỗi bước; mỗi tập xong chỉ giữ bản gốc + bản cuối. Mọi kết quả của cùng một video gốc nằm chung một thư mục `episode-…`; bản cuối đã lưu lên ổ đám mây (Google Drive, iCloud) và mở xem được thì xoá bản cuối trên máy cho nhẹ.
 - **Trang nhạc miễn phí chặn AI tải tự động**: học viên tự tải nhạc bằng trình duyệt vào thư mục `music/`, chép kèm tên bài, tác giả, loại giấy phép vào một file chữ cùng tên; nhạc có lời dùng cho kênh kinh doanh thì chọn giấy phép CC BY và ghi tên tác giả ở mô tả.
 - **AI hết hạn mức khi đang làm chưa xong**: tài khoản AI thường có hai hạn mức, một theo phiên vài giờ và một theo tuần (giờ mở lại xem trong phần mức dùng của app). Trước khi giao việc dài, học viên dặn AI ghi tiến độ vào `2-work/plan.md` sau mỗi bước; hết hạn mức thì chờ mở lại rồi nói "đọc plan.md, làm tiếp", không phải làm lại từ đầu.
+
+## Câu hỏi thường gặp
+- **"Dùng công cụ nào làm video đó?"**: không có một ứng dụng làm hết. Video do trợ lý AI chạy lệnh trên máy làm theo quy trình vận hành chuẩn (biểu mẫu 02), gọi ffmpeg, Whisper, Remotion trong bảng đầu trang. Công cụ đổi được; thứ giữ chất lượng đều là quy trình. Trainer trả lời bằng cách mở cho người hỏi xem thư mục `episode-…` và quy trình vận hành chuẩn của chính video đó.

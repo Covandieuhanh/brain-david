@@ -14,6 +14,7 @@ liệt kê chữ không chắc. Chụp khung hình mỗi [10] giây, mô tả t�
 
 ### Kế hoạch sản xuất
 ```
+Video này để: [cho ai xem, xem xong họ hiểu gì hoặc làm gì].
 Tôi muốn ra: [video gì, dài khoảng bao nhiêu, khung nào, không khí gì].
 Viết kế hoạch sản xuất dạng bảng: giây bắt đầu – giây kết thúc – cảnh / lời – chữ – hình – nhạc.
 Chưa dựng, cho tôi xem trước.
