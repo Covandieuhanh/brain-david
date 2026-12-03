@@ -161,6 +161,10 @@ class WorkTicketTest(unittest.TestCase):
         self.assertEqual(run_checker('tự làm vì abcdef ghi gì'), 1)                         # thiếu tên phần việc
         self.assertEqual(run_checker('Dựng: tự làm vì lý do lý do'), 1)                     # lý do giữ chỗ
         self.assertEqual(run_checker('Dựng video: Claude tự làm vì skill dựng có sẵn'), 0)
+        self.assertEqual(run_checker('Khuôn ảnh thẻ: tự làm vì ảnh chỉ có chữ dựng bằng HTML'), 1)   # tạo ảnh phải giao ChatGPT
+        self.assertEqual(run_checker('Ảnh nền bài đăng: giao ChatGPT vì quy trình tạo ảnh hai lớp · Ghép chữ lên ảnh: tự làm vì chữ tiếng Việt cần font thật'), 0)
+        self.assertEqual(run_checker('Xem bài ảnh của hình mẫu: tự làm vì cần mở trang thật trong trình duyệt'), 0)
+        self.assertEqual(run_checker('Ảnh bìa dọc từ khung hình thật: tự làm vì phải giữ đúng người trong video'), 0)
         for name in ['ROOT', 'B1', 'B6', 'B7', 'B8']:
             leaf_data = json.loads((HERE / 'leaves' / f'{name}.json').read_text(encoding='utf-8'))
             ids = [candidate['id'] for candidate in leaf_data['steps']]
