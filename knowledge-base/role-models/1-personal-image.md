@@ -4,7 +4,7 @@ description: "Hình mẫu mục lớn 1 — hình tượng cá nhân, nhân hi�
 
 # 1. Hình tượng cá nhân, nhân hiệu
 
-Định hướng hiện hành: "một trainer, hai lĩnh vực" — con người và công nghệ AI (`../career-strategy.md` 4.1). Luật bản đồ: [README](README.md).
+Định hướng hiện hành: một hướng công khai duy nhất là giải pháp công nghệ cho doanh nghiệp, AI chỉ là lựa chọn thêm bên trong giải pháp (`../career-strategy.md` 4.1); hình mẫu hai lĩnh vực bên dưới là bản cũ. Luật bản đồ: [README](README.md).
 
 ## 1.1 Định vị trainer hai lĩnh vực ⬜
 Chưa nghiên cứu. Câu hỏi nghiên cứu khi có việc: người nào đã định vị thành công một người, hai lĩnh vực (con người + công nghệ) và nói câu định vị thế nào.

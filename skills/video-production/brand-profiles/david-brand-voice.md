@@ -42,10 +42,10 @@ Phần này giúp Claude hiểu đúng ý và trả lời phù hợp giọng; kh
 - **Người thầy đứng cạnh, không đứng trên**: kể "mình từng kẹt ở…", không ra lệnh, không áp đặt; dùng câu hỏi để người đọc tự xét lại mình thay vì khẳng định.
 - **Cụ thể hơn cảm hứng**: một việc làm được ngay (Thực thi) quan trọng hơn câu truyền động lực chung chung.
 - Giữ sự ấm áp của David: "các bạn", "mình", thỉnh thoảng "nha" ở câu kết — tối đa 1 lần / bài.
-- Hashtag thương hiệu mới (2–3 / bài): #DavidTran + bài con người #TrainerDinhHuong + 1 chủ đề (#lamchubanthan #quanlymoi #danguoi); bài công nghệ #AIthucchien + 1 chủ đề (#sohoa #tudonghoa).
+- Hashtag thương hiệu mới (2–3 / bài): #DavidTran + bài con người #TrainerDinhHuong + 1 chủ đề (#lamchubanthan #quanlymoi #danguoi); bài giải pháp công nghệ #giaiphapcongnghe + 1 chủ đề (#sohoa #tudonghoa).
 - **Bài kể chuyện đồng cảm: không lộ cách làm bên trong.** Bước ngoặt được kể là "tìm ra được giải pháp", không nói "máy", "AI", "tự động" làm; người đọc thấy kết quả trước, người đọc tò mò về cách làm thì sẽ tự hỏi. Bài công nghệ AI vẫn nói trực tiếp việc cụ thể (dòng dưới).
 - **Bước ngoặt rõ và chắc chắn:** kể vướng mắc kéo dài ("một thời gian rất dài") rồi chốt dứt khoát ("cho đến khi tìm ra được giải pháp để xử lý dứt điểm vấn đề này. Giờ…"), không chuyển ý nhẹ kiểu "khá lâu… Rồi…".
-- **Bài công nghệ AI**: nói bằng việc cụ thể và kết quả đo được ("trước mất 3 tiếng, giờ 20 phút"), không dùng thuật ngữ khoe khoang; người đọc là chủ doanh nghiệp nhỏ, không phải người làm kỹ thuật.
+- **Bài giải pháp công nghệ**: nói bằng việc cụ thể và kết quả đo được ("trước mất 3 tiếng, giờ 20 phút"), không dùng thuật ngữ khoe khoang; người đọc là chủ doanh nghiệp nhỏ, không phải người làm kỹ thuật.
 
 ## Luật khi viết (chuyển lời nói thành chữ)
 1. **Ý và chữ của David**: Claude lấy ý từ chính tài nguyên; được rút gọn, bỏ từ đệm, sắp xếp lại câu — không thêm ý, ví dụ, con số David không nói.

@@ -1,8 +1,8 @@
 ---
-description: "Nhật ký nội dung hướng 3 giải pháp công nghệ AI (số hoá, AI cho cá nhân và tổ chức, kèm đào tạo): ý tưởng và nỗi đau khách rút từ từng tập, mới nhất ở cuối."
+description: "Nhật ký nội dung hướng 3 giải pháp công nghệ (số hoá cho cá nhân và tổ chức, AI chỉ là lựa chọn thêm, kèm đào tạo): ý tưởng và nỗi đau khách rút từ từng tập, mới nhất ở cuối."
 ---
 
-# Nhật ký nội dung — Hướng 3: Giải pháp công nghệ AI
+# Nhật ký nội dung — Hướng 3: Giải pháp công nghệ
 
 Luật ghi và khung mục: [README.md](README.md). Lằn ranh hướng này: David chỉ hứa kết quả làm ra được thật, được nêu tên Veltrix và tên phần mềm, chỉ che thông tin nhạy cảm,
 tên khách doanh nghiệp được ẩn trừ khi khách đồng ý.

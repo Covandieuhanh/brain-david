@@ -12,7 +12,7 @@ Về sau David chỉ cần mở một file là thấy toàn bộ ý của hướ
 |---|---|
 | 1. Tài chính | [direction-1-finance.md](direction-1-finance.md) |
 | 2. Trainer con người | [direction-2-people-trainer.md](direction-2-people-trainer.md) |
-| 3. Giải pháp công nghệ AI | [direction-3-ai-technology-solutions.md](direction-3-ai-technology-solutions.md) |
+| 3. Giải pháp công nghệ | [direction-3-ai-technology-solutions.md](direction-3-ai-technology-solutions.md) |
 
 ## Luật ghi
 - **Luôn ghi**: Claude ghi kể cả tập không dựng (⛔ / 🗂) và hướng không ra bản, vì ý vẫn là nguyên liệu.

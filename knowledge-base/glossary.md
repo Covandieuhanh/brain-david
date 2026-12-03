@@ -330,7 +330,7 @@ Nguồn áp dụng: [Tư duy gốc](root-thinking.md), [Mô hình kinh doanh](bu
 | Kiểm sai | Error checking | Chủ động tìm điều kiện hoặc bằng chứng khiến nhận định hiện tại sai. |
 | Nguyên nhân gốc | Root cause | Điều kiện căn bản tạo ra vấn đề, được xác định để có thể xử lý tận nguồn. |
 | Triệu chứng | Symptom | Biểu hiện quan sát được của vấn đề, dùng làm dấu hiệu để chẩn đoán. |
-| Thị trường | Market | Phạm trù xét nhu cầu, cung cầu, kênh, quan hệ và quy mô. Hướng nghề tương ứng là giải pháp công nghệ và AI. |
+| Thị trường | Market | Phạm trù xét nhu cầu, cung cầu, kênh, quan hệ và quy mô. Hướng nghề tương ứng là giải pháp công nghệ. |
 | Con người | People | Phạm trù xét chủ thể, nhu cầu, năng lực, động lực và trách nhiệm. Hướng nghề tương ứng là đào tạo định hướng. |
 | Phạm trù | Category | Góc phân tích của khung kinh doanh. Một vấn đề có thể được xét qua nhiều phạm trù. |
 | Hướng nghề | Career direction | Một trong ba hướng David chọn để triển khai nghề và phân loại nội dung theo giá trị đem lại. |

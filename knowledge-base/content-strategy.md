@@ -18,7 +18,7 @@ description: "Chiến lược nội dung (david.md mục 5, 8): kênh video, b�
 
 ## 8. Bộ lọc nội dung
 
-- **Bước 1, phân hướng:** chia tài nguyên thành các phân đoạn theo ý, gán đủ ba hướng (4.1): nội dung tài chính đưa về David Trần Official · phát triển bản thân đưa về kênh trainer · giải pháp công nghệ AI đưa về trang khác, hướng về gói công nghệ. Hướng nào có ý trọn vẹn thì tạo ra một bản riêng; mọi ý được ghi vào nhật ký nội dung theo hướng `projects/content-log/` (khối 00 mục 0b).
+- **Bước 1, phân hướng:** chia tài nguyên thành các phân đoạn theo ý, gán đủ ba hướng (4.1): nội dung tài chính đưa về David Trần Official · phát triển bản thân đưa về kênh trainer · giải pháp công nghệ đưa về trang khác, hướng về gói công nghệ. Hướng nào có ý trọn vẹn thì tạo ra một bản riêng; mọi ý được ghi vào nhật ký nội dung theo hướng `projects/content-log/` (khối 00 mục 0b).
 - **Bước 2, câu hỏi gốc theo hướng:**
   - Tài chính: có giúp người xem hiểu giao dịch hàng hoá hợp pháp thêm một bước, và tin David trong lĩnh vực này không?
   - Trainer: có giúp người xem **tự làm chủ bản thân** (tài chính, thị trường, con người của chính họ) hoặc áp dụng vào công việc của họ thêm một bước không?

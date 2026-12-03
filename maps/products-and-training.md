@@ -8,7 +8,7 @@ Gốc: [bản đồ bộ não](README.md). Định hướng: [career-strategy.md
 
 ## Bán
 - [technology-package-sales-funnel.md](../projects/technology-package-sales-funnel.md) — phễu, rồi bán thử, rồi bán thật cho hướng 3.
-- [personal-facebook-image.md](../projects/personal-facebook-image.md) — Facebook cá nhân: trainer hai lĩnh vực (con người · công nghệ AI), 4 trụ cột, 5 kiểu bài nền, luật ảnh; nơi phễu hướng 3 chạy.
+- [personal-facebook-image.md](../projects/personal-facebook-image.md) — Facebook cá nhân: trainer hai lĩnh vực (con người · công nghệ AI, bản cũ), 4 trụ cột, 5 kiểu bài nền, luật ảnh; nơi phễu hướng 3 chạy.
 - [posting-schedule.md](../projects/posting-schedule.md) — hệ thống lịch đăng 4 bài mỗi tuần kể cả khi không có video: kho bài nền, lịch thứ 6, ảnh ChatGPT, nhắc 19:45, sổ lịch.
 
 ## Gói 1: dựng video bằng AI trên máy tính

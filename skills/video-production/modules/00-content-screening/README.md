@@ -21,7 +21,7 @@ description: "Khối lọc nội dung (khối 00) bộ lọc nội dung: lọc t
 |---|---|---|---|
 | **1. Tài chính (phạm trù Tài chính)** | giao dịch hàng hoá, thông tin và dữ liệu tài chính, đầu tư, hành trình làm tài chính | YouTube David Trần Official (+ clip ngắn kênh đó) | hợp tác môi giới / mở tài khoản hợp pháp |
 | **2. Trainer con người (phạm trù Con người)** | **chỉ phát triển con người**: làm chủ bản thân, mối quan hệ, dẫn người; lấy trụ cột chín kỹ năng để định hướng; từ trường số và dẫn chứng (thần số học, thiền, "nghiệp"…), hệ 135 | YouTube trainer + highlight, Facebook cá nhân | gói trainer (hồ sơ 4.4) |
-| **3. Giải pháp công nghệ AI (phạm trù Thị trường)** | marketing, khách hàng, nhu cầu thị trường (kể cả của chính người xem) và công nghệ / AI thực chiến, số hoá cho tổ chức | Facebook cá nhân, fanpage, TikTok | gói công nghệ cá nhân, giải pháp số hoá cho tổ chức + đào tạo tới khi ra kết quả |
+| **3. Giải pháp công nghệ (phạm trù Thị trường)** | marketing, khách hàng, nhu cầu thị trường (kể cả của chính người xem) và giải pháp công nghệ ứng dụng thực tế, số hoá cho tổ chức | Facebook cá nhân, fanpage, TikTok | gói công nghệ cá nhân, giải pháp số hoá cho tổ chức + đào tạo tới khi ra kết quả |
 
 Mọi tài nguyên đều **phân đủ theo cả ba hướng** (mục 0b "Phân hướng từng đoạn, ghép bản theo hướng"): hướng nào có ý trọn thì ra một bản riêng, phần không thuộc hướng nào thì bỏ; chưa xếp được (đời thường, hành trình) thì hỏi David (`business-model.md` mục 1b "Ba phạm trù chính là ba hướng nghề của David"). Ba hướng chính là ba phạm trù **Tài chính · Thị trường · Con người** (`knowledge-base/business-model.md` mục 1b "Ba phạm trù chính là ba hướng nghề của David"), tách biệt hoàn toàn; marketing, khách hàng, thị trường của chính người xem thuộc **hướng 3** (cũng là dữ liệu tốt để làm giải pháp công nghệ), không thuộc hướng 2.
 
@@ -32,7 +32,7 @@ Mọi tài nguyên đều **phân đủ theo cả ba hướng** (mục 0b "Phân
    |---|---|---|
    | 1 Tài chính | bản YouTube + clip ngắn | David Trần Official |
    | 2 Trainer con người | bản dài + highlight | YouTube trainer, Facebook cá nhân |
-   | 3 Giải pháp công nghệ AI | bản vừa (độ dài Claude tự chọn theo nội dung) + clip ngắn, đều cùng khung video gốc | Facebook cá nhân, fanpage, TikTok |
+   | 3 Giải pháp công nghệ | bản vừa (độ dài Claude tự chọn theo nội dung) + clip ngắn, đều cùng khung video gốc | Facebook cá nhân, fanpage, TikTok |
 3. **Ghép trọn ý** (cùng bốn câu của highlight, khối 13):
    - **Bối cảnh**: đoạn mở phải đủ để người xem hiểu ai đang nói gì; thiếu thì kéo thêm câu bối cảnh liền trước, không tự viết lời dẫn.
    - **Ý trọn**: vào / ra ở cuối câu, bắt chỗ lặng gần nhất; không cắt giữa lập luận. Trong mỗi đoạn để nguyên (shared-rules mục 2 "Nhịp").
@@ -46,7 +46,7 @@ Mọi tài nguyên đều **phân đủ theo cả ba hướng** (mục 0b "Phân
 ## 1. Câu hỏi gốc (theo hướng)
 - **Tài chính:** có giúp người xem hiểu giao dịch hàng hoá hợp pháp thêm một bước, và tin David trong lĩnh vực này không?
 - **Trainer:** có giúp người xem **phát triển chính con người họ** (làm chủ bản thân; lõi là người lần đầu dẫn người; định hướng theo chín kỹ năng, gốc từ trường số) thêm một bước không? Chuyện marketing, khách hàng của họ thì chuyển hướng 3.
-- **Giải pháp công nghệ AI:** có chạm một **mục tiêu / nỗi đau / vấn đề** mà một gói hay giải pháp công nghệ giải được, hoặc cho thấy David làm được thật không?
+- **Giải pháp công nghệ:** có chạm một **mục tiêu / nỗi đau / vấn đề** mà một gói hay giải pháp công nghệ giải được, hoặc cho thấy David làm được thật không?
 
 **Cây nội dung kênh trainer** (hồ sơ David mục 4.2): **Gốc** = làm chủ bản thân · **Nhánh chính** = áp dụng vào công việc của chính họ · **Nhánh phụ** = mối quan hệ, chỉ khi bắt nguồn từ bản thân · **Nhân hiệu** = hành trình của David chỉ khi dẫn tới phát triển con người (ví dụ dùng từ trường số để định hướng), chỉ khi giúp người xem tin David là trainer.
 

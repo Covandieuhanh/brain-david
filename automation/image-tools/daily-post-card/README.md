@@ -1,10 +1,10 @@
 ---
-description: "Khuôn ảnh thẻ bài hằng ngày cho trang Facebook công nghệ AI của David: mỗi bài một nỗi đau ở phần ngọn của một ngành, khổ 1080x1350, hướng tranh tưởng và thực tế (David chọn 03/12/2026 vì người xem dễ hiểu nhất), làm theo quy trình tạo ảnh hai lớp (ChatGPT vẽ nền, Claude ghép chữ bằng HTML)."
+description: "Khuôn ảnh thẻ bài hằng ngày cho trang Facebook giải pháp công nghệ của David: mỗi bài một nỗi đau ở phần ngọn của một ngành, khổ 1080x1350, hướng tranh tưởng và thực tế (David chọn 03/12/2026 vì người xem dễ hiểu nhất), làm theo quy trình tạo ảnh hai lớp (ChatGPT vẽ nền, Claude ghép chữ bằng HTML)."
 ---
 
 # Ảnh thẻ bài hằng ngày cho trang Facebook
 
-Định hướng trang: `knowledge-base/career-strategy.md`, đoạn "Trang Facebook công nghệ AI". Đăng bài: quy trình quản lý trang Facebook qua Graph API (mã E4, `skills/facebook-page/SKILL.md`). Cách làm còn ở dạng nháp trong sổ việc phát sinh (`projects/new-task-log.md`), lần làm thứ hai đạt thì viết thành quy trình.
+Định hướng trang: `knowledge-base/career-strategy.md`, đoạn về trang Facebook "David Cường - Cố vấn công nghệ". Đăng bài: quy trình quản lý trang Facebook qua Graph API (mã E4, `skills/facebook-page/SKILL.md`). Cách làm còn ở dạng nháp trong sổ việc phát sinh (`projects/new-task-log.md`), lần làm thứ hai đạt thì viết thành quy trình.
 
 ## Một bài gồm gì
 
@@ -13,7 +13,7 @@ Mỗi bài là một thư mục trong `~/Documents/1-career/facebook-page-manage
 | Tệp | Nội dung |
 |---|---|
 | `card.json` | khoá `two_panel` cho hướng đang dùng (`title` với phần nhấn màu đồng trong [ngoặc vuông], `expectation`, `reality` ngắt dòng bằng "|", `lesson_accent`, `lesson_rest`, tuỳ chọn `title_size`, `top_label`, `bottom_label`); thêm `industry_label`, `series_number`, `pain_title` (nỗi đau khách tự nhận ra, khoảng 12 chữ), `solution_teaser` (hướng giải ở mức mở đầu, một câu), `catalog_post_numbers` (mục trong sổ chủ đề); tuỳ chọn `direction`, `pain_tag`, `solution_tag`, `contact_line` |
-| `post.md` | chữ bài ngắn: câu hỏi mở đầu → cảnh thực tế trong một hai câu → công nghệ và AI làm được gì (không nói cách làm chi tiết) → lời mời nhắn trang → 3 hashtag |
+| `post.md` | chữ bài ngắn: câu hỏi mở đầu → cảnh thực tế trong một hai câu → giải pháp công nghệ làm được gì (không nói cách làm chi tiết) → lời mời nhắn trang → 3 hashtag |
 | `image.png` | ảnh làm theo quy trình tạo ảnh hai lớp: ChatGPT vẽ nền không chữ, Claude ghép chữ bằng `automation/image-tools/text-overlay/` |
 | `approved.txt` | chỉ tạo khi David duyệt; thiếu tệp này thì công cụ đăng chặn |
 
@@ -37,12 +37,12 @@ Ba hướng đã thử, học từ bài thật của hình mẫu (`knowledge-bas
 | Thẻ chữ nền giấy | Simon Sinek, Phạm Thành Long | giấy trắng ngà, đồ vật ở một góc | tiêu đề lớn Be Vietnam Pro, từ khoá màu đồng, dấu nhận diện cố định |
 | Tranh tưởng và thực tế (đang dùng) | Phạm Thành Long | hai khung tranh nét mực, không chữ | nhãn "Chủ spa nghĩ" và "Thực tế" ở góc mỗi khung |
 
-Mọi hướng giữ dấu nhận diện nhỏ "David Cường · Cố vấn công nghệ AI" ở cạnh dưới. Chữ đăng ngắn theo hình mẫu: câu hỏi mở đầu, vài dòng ngắn, lời mời nhắn trang.
+Mọi hướng giữ dấu nhận diện nhỏ "David Cường · Cố vấn công nghệ" ở cạnh dưới. Chữ đăng ngắn theo hình mẫu: câu hỏi mở đầu, vài dòng ngắn, lời mời nhắn trang.
 
 `render-card.py` (thẻ chỉ có chữ, không có lớp nền) không còn dùng cho bài đăng vì sai quy trình tạo ảnh hai lớp; chỉ giữ để dựng nhanh bản nháp bố cục chữ.
 
 ## Viết bài
 
 - Chọn trong mỗi ngành những mục có nỗi đau chủ doanh nghiệp nhận ra ngay, không đi theo thứ tự trong tài liệu.
-- Không con số bịa, không báo giá, không hứa kết quả, không giọng bán hàng; giọng David (`skills/video-production/brand-profiles/david-brand-voice.md`, mục "Bài công nghệ AI").
+- Không con số bịa, không báo giá, không hứa kết quả, không giọng bán hàng; giọng David (`skills/video-production/brand-profiles/david-brand-voice.md`, mục "Bài giải pháp công nghệ").
 - Tiêu chí khán giả: `knowledge-base/role-models/3-social-media-posts.md` mục 3.6.

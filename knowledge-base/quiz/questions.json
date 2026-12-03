@@ -237,7 +237,7 @@
     "id": "c27",
     "scenario": "Một video 15 phút của David có ba ý: hai ý về cách dẫn đội và một ý về cách dùng AI tự động hoá cho cửa hàng của người xem.",
     "options": {
-      "A": "Chia đoạn theo ý, gán mỗi đoạn vào đúng hướng (hai đoạn hướng 2 trainer con người, một đoạn hướng 3 giải pháp công nghệ AI), mỗi hướng ghép thành một bản riêng trọn ý; ghi direction-split.md của tập và nhật ký nội dung theo hướng rồi mới chấm và kết luận.",
+      "A": "Chia đoạn theo ý, gán mỗi đoạn vào đúng hướng (hai đoạn hướng 2 trainer con người, một đoạn hướng 3 giải pháp công nghệ), mỗi hướng ghép thành một bản riêng trọn ý; ghi direction-split.md của tập và nhật ký nội dung theo hướng rồi mới chấm và kết luận.",
       "B": "Dựng một bản dài chứa cả ba ý vì cùng một video.",
       "C": "Chỉ lấy hai ý về dẫn đội, bỏ ý về AI vì video chủ yếu về con người."
     }

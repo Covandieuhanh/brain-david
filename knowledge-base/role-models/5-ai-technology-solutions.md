@@ -1,8 +1,8 @@
 ---
-description: "Hình mẫu mục lớn 5 — giải pháp công nghệ AI: nội dung dạy dùng AI, gói đào tạo kỹ năng AI, giải pháp số hoá cho doanh nghiệp nhỏ."
+description: "Hình mẫu mục lớn 5 — giải pháp công nghệ: nội dung dạy dùng AI, gói đào tạo kỹ năng AI, giải pháp số hoá cho doanh nghiệp nhỏ."
 ---
 
-# 5. Giải pháp công nghệ AI
+# 5. Giải pháp công nghệ
 
 Định hướng: hướng nghề 3 (`../career-strategy.md` 4.1, luật soạn gói). Hình mẫu cho công ty Veltrix ghi ở bộ não công ty.
 Luật bản đồ: [README](README.md).

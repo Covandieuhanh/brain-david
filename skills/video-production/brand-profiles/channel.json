@@ -8,14 +8,14 @@
    "note": "13/11/2026: David chốt kênh tài chính. Lịch đăng do David chọn từng video."
   },
   "youtube": {
-   "role": "hướng công khai duy nhất: giải pháp công nghệ và AI — video dài làm nội dung trụ cột + Shorts (David xác nhận hai lần 03/12/2026; David tự đổi tên kênh sau)",
+   "role": "hướng công khai duy nhất: giải pháp công nghệ — video dài làm nội dung trụ cột + Shorts (David xác nhận hai lần 03/12/2026; David tự đổi tên kênh sau)",
    "link": "https://www.youtube.com/channel/UCfcu5vNUxUkIp4s73FSCYng",
    "name": "David Trần - Trainer định hướng",
    "account": "trainer.davidtran@gmail.com",
-   "note": "03/12/2026: kênh có 3 người theo dõi, đổi hẳn sang công nghệ và AI không mất gì. Kế hoạch: projects/social-channel-plan.md"
+   "note": "03/12/2026: kênh có 3 người theo dõi, đổi hẳn sang giải pháp công nghệ không mất gì. Kế hoạch: projects/social-channel-plan.md"
   },
   "fanpage": {
-   "role": "hướng công khai duy nhất: giải pháp công nghệ và AI — Reels + bài viết theo giọng David, mỗi bài dẫn về gói",
+   "role": "hướng công khai duy nhất: giải pháp công nghệ — Reels + bài viết theo giọng David, mỗi bài dẫn về gói",
    "link": "https://www.facebook.com/davidsuckhoe",
    "message_link": "https://m.me/davidsuckhoe",
    "name": "David Sức khoẻ",
@@ -24,13 +24,13 @@
    "target_name": "David Trần - Trainer định hướng"
   },
   "tiktok": {
-   "role": "hướng công khai duy nhất: giải pháp công nghệ và AI — clip dọc, dẫn về gói",
+   "role": "hướng công khai duy nhất: giải pháp công nghệ — clip dọc, dẫn về gói",
    "link": "https://www.tiktok.com/@davidsuckhoe",
    "name": "David Trần Trainer định hướng",
    "note": "05/11/2026: tên + bio mới (khoá đổi tên tới 12/11/2026). Link ahasale chỉ sửa được trên app — David tự gỡ. Video cũ chạm lằn ranh (luân xa, diện chẩn, spa) — chờ David quyết ẩn hay giữ."
   },
   "facebook_personal": {
-   "role": "chỉ công nghệ và AI (David xác nhận hai lần 03/12/2026); không đăng tài chính, con người, đời thường ngoài hướng công khai; cách dùng chi tiết: projects/social-channel-plan.md",
+   "role": "chỉ giải pháp công nghệ (David xác nhận hai lần 03/12/2026); không đăng tài chính, con người, đời thường ngoài hướng công khai; cách dùng chi tiết: projects/social-channel-plan.md",
    "link": "https://www.facebook.com/davidsuckhoe108",
    "name": "David Trần (Trainer)",
    "note": "05/11/2026: link ahasale thay bằng kênh YouTube."
@@ -124,7 +124,7 @@
     "facebook_personal"
    ],
    "content": "công nghệ / AI ứng dụng thực chiến cho cá nhân và doanh nghiệp, mỗi bài dẫn về gói",
-   "sells": "gói công nghệ cá nhân + giải pháp số hoá kết hợp AI cho tổ chức (đội đối tác), kèm đào tạo tới khi ra kết quả (projects/technology-package-sales-funnel.md)"
+   "sells": "gói công nghệ cá nhân + giải pháp số hoá cho tổ chức (đội đối tác), kèm đào tạo tới khi ra kết quả (projects/technology-package-sales-funnel.md)"
   }
  }
 }

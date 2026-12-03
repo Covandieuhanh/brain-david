@@ -6,7 +6,7 @@ description: "Phễu bán hàng gói công nghệ (hướng 3): ba giai đoạn:
 
 Hướng 3 trong `knowledge-base/david.md` mục 4.1. Khung tư duy: `knowledge-base/business-model.md` (Tài chính · Thị trường · Con người; Kết quả / Vấn đề).
 Ý tưởng "Company OS" của anh Phú Ông (`idea-list.md` #1) được gộp vào đây.
-Hai dòng sản phẩm: **gói công nghệ cho cá nhân** (gói 1 dựng video) và **giải pháp số hoá kết hợp AI cho tổ chức** do đội đối tác làm, David tổng điều hành và đào tạo — nội bộ, bên ngoài không công bố (`knowledge-base/career-strategy.md` mục 4.1). Phễu chạy trên Facebook cá nhân theo [personal-facebook-image.md](personal-facebook-image.md) và [posting-schedule.md](posting-schedule.md).
+Hai dòng sản phẩm: **gói công nghệ cho cá nhân** (gói 1 dựng video) và **giải pháp số hoá cho tổ chức** do đội đối tác làm, David tổng điều hành và đào tạo — nội bộ, bên ngoài không công bố (`knowledge-base/career-strategy.md` mục 4.1). Phễu chạy trên Facebook cá nhân theo [personal-facebook-image.md](personal-facebook-image.md) và [posting-schedule.md](posting-schedule.md).
 
 ## Mục tiêu
 Mục tiêu là có **khoản thu đầu tiên từ một gói công nghệ**, khách **ra được kết quả của gói**. Gói gồm công cụ (tự động hoá, AI) và đào tạo, trainer hướng dẫn từng bước; khách chưa ra kết quả thì gói chưa xong.

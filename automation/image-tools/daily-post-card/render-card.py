@@ -11,7 +11,7 @@ from pathlib import Path
 
 TEMPLATE = Path(__file__).resolve().parent / 'card-template.html'
 DIRECTIONS = ('dark-copper', 'paper', 'split')
-DEFAULTS = {'pain_tag': 'Nỗi đau', 'solution_tag': 'Công nghệ và AI giải được', 'contact_line': 'Nhắn tin cho trang<br>để nhận cách làm chi tiết', 'direction': 'dark-copper'}
+DEFAULTS = {'pain_tag': 'Nỗi đau', 'solution_tag': 'Công nghệ giải được', 'contact_line': 'Nhắn tin cho trang<br>để nhận cách làm chi tiết', 'direction': 'dark-copper'}
 
 
 def keep_together(text):

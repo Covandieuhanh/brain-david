@@ -49,4 +49,4 @@ Bảng tiêu chí khán giả (rút ra từ điều đã xem):
 - Cấu trúc chữ học từ Haravan nhưng giao bằng giọng một người: câu hỏi nỗi đau, rồi cụm lối ra ngắn.
 - Dấu nhận diện nhỏ và cố định ở cùng một chỗ mọi bài (logo góc trên của Phạm Thành Long, tên ở chân của Simon Sinek).
 
-Đã dùng: ba hướng ảnh của bài ảnh và chữ hằng ngày trang Facebook công nghệ AI (`automation/image-tools/daily-post-card/README.md`).
+Đã dùng: ba hướng ảnh của bài ảnh và chữ hằng ngày trang Facebook giải pháp công nghệ (`automation/image-tools/daily-post-card/README.md`).

@@ -10,10 +10,10 @@
 
 - **Tên:** Trần Đức Cường, dùng tên nghề **David Trần**. Nam, sinh 00:20 ngày 05/09/1995 tại Hưng Yên, Việt Nam.
 - **Vai trò:** "Nhà đào tạo thực hành": giúp người đi từ **làm giỏi** đến **dẫn đội làm được**.
-  - Chức danh công khai: **cố vấn định hướng và điều hành doanh nghiệp bằng công nghệ và AI**, làm cùng công ty công nghệ **Veltrix** (David chốt 03/12/2026); **coach** chỉ trong buổi riêng 1:1. Bài giới thiệu bản thân: `career-strategy.md`, đoạn "Bài giới thiệu bản thân".
-  - Làm **ba hướng**: tài chính (giao dịch hàng hoá) · trainer con người (phát triển bản thân) · giải pháp công nghệ AI kèm đào tạo cho cá nhân và doanh nghiệp (mục 4.1).
-  - Hình ảnh công khai: **một hướng duy nhất là công nghệ và AI** (David xác nhận hai lần ngày 03/12/2026). Tài chính và con người là **hướng ẩn**: không công bố, chỉ được nhắc như kinh nghiệm thêm; ai muốn làm ngành nào thì David điều phối tới đúng đối tác đang làm ngành đó và nhận phí môi giới, hoa hồng từ vị trí ẩn ở giữa. Ngoại lệ thể hiện con người David: kênh YouTube "4 phút mỗi ngày cùng David Cường" (`career-strategy.md` mục 4.1).
-  - Ba hướng tương ứng ba phạm trù gốc: **Tài chính** = hướng tài chính · **Thị trường** = giải pháp công nghệ và AI · **Con người** = trainer định hướng; tách biệt hoàn toàn (`business-model.md` mục 1b "Ba phạm trù chính là ba hướng nghề của David").
+  - Chức danh công khai: **cố vấn định hướng và điều hành doanh nghiệp bằng công nghệ**, làm cùng công ty công nghệ **Veltrix** (David chốt 03/12/2026); **coach** chỉ trong buổi riêng 1:1. Bài giới thiệu bản thân: `career-strategy.md`, đoạn "Bài giới thiệu bản thân".
+  - Làm **ba hướng**: tài chính (giao dịch hàng hoá) · trainer con người (phát triển bản thân) · giải pháp công nghệ kèm đào tạo cho cá nhân và doanh nghiệp (mục 4.1).
+  - Hình ảnh công khai: **một hướng duy nhất là giải pháp công nghệ cho doanh nghiệp** (David xác nhận hai lần ngày 03/12/2026, sau buổi nói chuyện với doanh nghiệp). AI chỉ là một lựa chọn thêm bên trong giải pháp: không đứng trong tên, chức danh, tiêu đề, khẩu hiệu hay dấu nhận diện, chỉ nhắc khi giải pháp cụ thể có dùng. Tài chính và con người là **hướng ẩn**: không công bố, chỉ được nhắc như kinh nghiệm thêm; ai muốn làm ngành nào thì David điều phối tới đúng đối tác đang làm ngành đó và nhận phí môi giới, hoa hồng từ vị trí ẩn ở giữa. Ngoại lệ thể hiện con người David: kênh YouTube "4 phút mỗi ngày cùng David Cường" (`career-strategy.md` mục 4.1).
+  - Ba hướng tương ứng ba phạm trù gốc: **Tài chính** = hướng tài chính · **Thị trường** = giải pháp công nghệ · **Con người** = trainer định hướng; tách biệt hoàn toàn (`business-model.md` mục 1b "Ba phạm trù chính là ba hướng nghề của David").
   - Từ 18/11/2026 David điều hành đội Veltrix làm giải pháp công nghệ, số hoá cho tổ chức theo từng vấn đề cụ thể. Từ 03/12/2026 việc này được công khai: David định hướng và cố vấn, đội Veltrix xây dựng và vận hành giải pháp. Tên Veltrix và tên phần mềm được hiện bình thường; chỉ che thông tin nhạy cảm.
   - Mục tiêu dài hạn: xem [Mục tiêu](goals.md).
 - **Kinh nghiệm:** MC, hướng dẫn viên, spa/wellness/dịch vụ, công nghệ, đứng lớp.
@@ -46,7 +46,7 @@ Số mục giữ như cũ, nên nơi khác ghi "`david.md` mục 4.1" vẫn tra 
 
 | Mục | Nội dung | Mở khi | File |
 |---|---|---|---|
-| 4 (4.1–4.7) | Ba hướng nghề (tài chính · trainer con người · giải pháp công nghệ AI, mục tiêu chung **tạo doanh thu**), hình ảnh trainer hai lĩnh vực, đội đối tác công nghệ, ba tầng làm chủ, các giai đoạn, bảng giá, quy trình một trường hợp, quyết định đã chốt, **lằn ranh nghề** | việc liên quan tới nghề, sản phẩm, giá, khách, hay nội dung công khai | [career-strategy.md](career-strategy.md) |
+| 4 (4.1–4.7) | Ba hướng nghề (tài chính · trainer con người · giải pháp công nghệ, mục tiêu chung **tạo doanh thu**), hình ảnh trainer hai lĩnh vực, đội đối tác công nghệ, ba tầng làm chủ, các giai đoạn, bảng giá, quy trình một trường hợp, quyết định đã chốt, **lằn ranh nghề** | việc liên quan tới nghề, sản phẩm, giá, khách, hay nội dung công khai | [career-strategy.md](career-strategy.md) |
 | 5, 8 | Kênh video (bản gốc 10 phút, 3 phần, kho 100 video) và bộ lọc nội dung (phân hướng → câu hỏi gốc → bán được gì) | lọc, dựng, đăng nội dung | [content-strategy.md](content-strategy.md) |
 | 6 | Nghiên cứu CCL: tài liệu chuẩn, sách tự mua | xây phương pháp, dịch thuật ngữ CCL | [ccl-research.md](ccl-research.md) |
 | 7, 9 | Từ trường số (nội dung hướng trainer, xem số cá nhân chỉ buổi riêng) và dữ liệu nền huyền học | nội dung từ trường số, buổi riêng có dùng số học; hiểu nhịp làm việc của David | [metaphysics-base-data.md](metaphysics-base-data.md) |

@@ -1,8 +1,8 @@
 ---
-description: "Kế hoạch các kênh mạng xã hội theo hình ảnh công khai một hướng công nghệ và AI (03/12/2026): nét riêng, nguồn nội dung là việc thật đang diễn ra, một lần quay dùng cho bốn nơi, vai trò TikTok, YouTube, trang Facebook, Facebook cá nhân, kênh 4 phút mỗi ngày, nhịp làm việc, chỉ số 30 ngày; bản chờ David chốt."
+description: "Kế hoạch các kênh mạng xã hội theo hình ảnh công khai một hướng giải pháp công nghệ (03/12/2026): nét riêng, nguồn nội dung là việc thật đang diễn ra, một lần quay dùng cho bốn nơi, vai trò TikTok, YouTube, trang Facebook, Facebook cá nhân, kênh 4 phút mỗi ngày, nhịp làm việc, chỉ số 30 ngày; bản chờ David chốt."
 ---
 
-# Kế hoạch các kênh mạng xã hội — một hướng công khai là công nghệ và AI
+# Kế hoạch các kênh mạng xã hội — một hướng công khai là giải pháp công nghệ
 
 Trạng thái: **bản đề xuất, chờ David chốt** (03/12/2026). Căn cứ: hình ảnh công khai trong `knowledge-base/career-strategy.md` mục 4.1, hồ sơ kênh `skills/video-production/brand-profiles/channel.json`. Số liệu thô của kênh TikTok cũ: `~/Documents/1-career/tiktok-channel-research/data/` (không đưa lên repo).
 
@@ -11,7 +11,7 @@ Trạng thái: **bản đề xuất, chờ David chốt** (03/12/2026). Căn c�
 | Kênh | Số liệu | Nhận xét |
 |---|---|---|
 | TikTok @davidsuckhoe | 84 video công khai, tổng 4,65 triệu lượt xem; 99% lượt xem nằm ở năm 2024 (khu vui chơi Vinhome Ocean Park 2,4 triệu lượt; "Tôi rất hối hận vì đã ngủ muộn" 1,6 triệu lượt); năm 2025–2026 trung vị khoảng 450 lượt mỗi video; hai video giải pháp AI gần nhất 276 và 79 lượt | Người theo dõi cũ thích du lịch, sức khoẻ, đời sống, không phải chủ doanh nghiệp cần AI; kênh trộn nhiều chủ đề nên nền tảng không biết đưa video cho ai |
-| YouTube "David Trần - Trainer định hướng" | 3 người theo dõi, trung vị 4 lượt xem | Gần như kênh mới: đổi hẳn sang công nghệ và AI không mất gì |
+| YouTube "David Trần - Trainer định hướng" | 3 người theo dõi, trung vị 4 lượt xem | Gần như kênh mới: đổi hẳn sang giải pháp công nghệ không mất gì |
 | YouTube "4 phút mỗi ngày cùng David Cường" | lập ngày 03/12/2026, chưa có video | Kênh con người, ngoại lệ duy nhất |
 | Trang Facebook "David Sức khoẻ" | tên và ảnh bìa còn của hướng sức khoẻ cũ | Cần đổi tên, ảnh bìa, giới thiệu |
 | Facebook cá nhân | đang chạy lịch bốn bài mỗi tuần, có trụ con người (đã bỏ từ 03/12/2026) | Cần vai trò mới khi nội dung chính chuyển sang trang Facebook |
@@ -51,7 +51,7 @@ Giới hạn: số người theo dõi TikTok của các hình mẫu không đọ
 
 Đề xuất: lấy **hướng A làm câu định vị**, dùng hướng B và hướng C làm **bằng chứng** trong từng video.
 
-**Ba trụ nội dung (chỉ công nghệ và AI):**
+**Ba trụ nội dung (chỉ giải pháp công nghệ; AI chỉ nhắc khi giải pháp cụ thể có dùng):**
 1. **Tư duy giao việc cho AI** (góc người dẫn đội): việc nào nên giao, việc nào giữ, cách viết quy trình để AI làm đúng, bốn bước Mục tiêu · Kế hoạch · Quy trình · Thực thi.
 2. **Hệ thống của chính David:** cảnh thật hệ thống đang chạy, trước và sau, thời gian tiết kiệm được.
 3. **Vấn đề và giải pháp:** trường hợp khách (ẩn danh), sản phẩm đội công nghệ đã làm (livestream nhân vật AI, ứng dụng web may đo, số hoá văn phòng).

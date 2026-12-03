@@ -1,10 +1,10 @@
 ---
-description: "Hồ sơ hình ảnh Facebook cá nhân của David: câu định vị trainer hai lĩnh vực (con người · công nghệ AI), giới thiệu, 4 trụ, 5 kiểu bài nền, khung bài kể chuyện đồng cảm, luật ảnh (ảnh của David trước, không có thì ảnh ChatGPT chân thực văn phòng, doanh nhân + motion graphics, nhân vật chính là David dựng từ ảnh mẫu)."
+description: "Hồ sơ hình ảnh Facebook cá nhân của David: câu định vị trainer hai lĩnh vực (con người · công nghệ AI, bản cũ), giới thiệu, 4 trụ, 5 kiểu bài nền, khung bài kể chuyện đồng cảm, luật ảnh (ảnh của David trước, không có thì ảnh ChatGPT chân thực văn phòng, doanh nhân + motion graphics, nhân vật chính là David dựng từ ảnh mẫu)."
 ---
 
 # Hình ảnh trên Facebook cá nhân
 
-> **Đang chuẩn hoá (03/12/2026):** hình ảnh công khai chỉ còn công nghệ và AI (`knowledge-base/career-strategy.md` mục 4.1). Định vị, phần giới thiệu và ảnh bìa dưới đây là bản cũ, sẽ viết lại theo kế hoạch các kênh mạng xã hội (`~/Documents/1-career/tiktok-channel-research/`).
+> **Đang chuẩn hoá (03/12/2026):** hình ảnh công khai chỉ còn giải pháp công nghệ cho doanh nghiệp, AI chỉ là lựa chọn thêm bên trong giải pháp (`knowledge-base/career-strategy.md` mục 4.1). Định vị, phần giới thiệu và ảnh bìa dưới đây là bản cũ, sẽ viết lại theo kế hoạch các kênh mạng xã hội (`~/Documents/1-career/tiktok-channel-research/`).
 
 Nguồn luật: `knowledge-base/career-strategy.md` mục 4.1 (hình ảnh, ba hướng) và 4.7 (lằn ranh) · lịch, từ khoá, đo lường: `skills/video-production/brand-profiles/channel.json` · giọng: `skills/video-production/brand-profiles/david-brand-voice.md` · **hệ thống lịch đăng, sổ lịch, kho bài nền: [posting-schedule.md](posting-schedule.md)**.
 Trang: https://www.facebook.com/davidsuckhoe108 · Claude chỉ soạn; David tự bấm đăng.
@@ -14,7 +14,7 @@ Người xem lướt qua trang hiểu ngay trong 5 giây: **David là trainer, g
 
 ## 1. Định vị
 - **Câu định vị:** *Cố vấn điều hành: định hướng và tái cấu trúc mô hình kinh doanh cá nhân; trainer giải pháp công nghệ & AI.*
-- **Bên ngoài thấy David là cố vấn định hướng và điều hành doanh nghiệp bằng công nghệ và AI, làm cùng đội Veltrix** (03/12/2026, `knowledge-base/career-strategy.md`). Được nêu tên Veltrix và tên phần mềm; chỉ che thông tin nhạy cảm.
+- **Bên ngoài thấy David là cố vấn định hướng và điều hành doanh nghiệp bằng công nghệ, làm cùng đội Veltrix** (03/12/2026, `knowledge-base/career-strategy.md`). Được nêu tên Veltrix và tên phần mềm; chỉ che thông tin nhạy cảm.
 - **Hai lĩnh vực, một cách làm:** trainer đồng hành, dẫn từng bước, tới khi người học tự làm được.
   - **Con người:** người lần đầu dẫn người, muốn làm chủ bản thân, rồi công việc, rồi các mối quan hệ (ba tầng làm chủ).
   - **Công nghệ AI:** hộ kinh doanh, doanh nghiệp nhỏ dưới 20 người, chủ tự làm, gặp vướng mắc ở việc lặp lại thì David số hoá đúng vấn đề, kèm đào tạo tới khi đội dùng ra kết quả.
@@ -32,11 +32,11 @@ Người xem lướt qua trang hiểu ngay trong 5 giây: **David là trainer, g
 | Trụ | Lĩnh vực | Viết gì | Kết bài |
 |---|---|---|---|
 | **1. AI cho doanh nghiệp** | công nghệ | một việc lặp lại làm tổ chức mất thời gian, tiền → cách số hoá → kết quả | câu hỏi mở mời kể |
-| ~~2. Con người, dẫn đội~~ | bỏ từ 03/12/2026 | hình ảnh công khai chỉ còn công nghệ và AI; góc nhìn con người chỉ còn là chất riêng trong cách David kể về AI | — |
+| ~~2. Con người, dẫn đội~~ | bỏ từ 03/12/2026 | hình ảnh công khai chỉ còn giải pháp công nghệ; góc nhìn con người chỉ còn là chất riêng trong cách David kể về giải pháp | — |
 | ~~3. Đời thường, hành trình~~ | bỏ từ 25/11/2026 | ngoài ba hướng thì không đăng; hành trình dẫn tới một hướng thì xếp vào trụ của hướng đó, chưa rõ thì hỏi David | — |
 | **4. Kết quả thật** | công nghệ (chính) | trước / sau: hệ tự động của chính David, trường hợp khách ẩn danh, lời chứng | câu hỏi mở mời kể |
 
-- **Tỉ lệ:** bốn bài mỗi tuần đều thuộc công nghệ và AI, chia giữa trụ 1 (vấn đề và cách giải) và trụ 4 (kết quả thật) (bỏ trụ con người từ 03/12/2026, bỏ phần đời thường từ 25/11/2026). Tỉ lệ tính trên 4 bài viết kèm ảnh mỗi tuần; video không tính vào lịch (mục Video sẵn, `posting-schedule.md`).
+- **Tỉ lệ:** bốn bài mỗi tuần đều thuộc giải pháp công nghệ, chia giữa trụ 1 (vấn đề và cách giải) và trụ 4 (kết quả thật) (bỏ trụ con người từ 03/12/2026, bỏ phần đời thường từ 25/11/2026). Tỉ lệ tính trên 4 bài viết kèm ảnh mỗi tuần; video không tính vào lịch (mục Video sẵn, `posting-schedule.md`).
 - **Dẫn dắt:** bài viết kèm ảnh luôn kết bằng gợi mở chia sẻ (mục 4 "Năm kiểu bài nền"), không lời mời từ khoá; bài video theo tỉ lệ Không · Gợi mở · Mời 4 · 4 · 2 (`channel.json`). Bài không nói giá, không hứa kết quả chưa làm ra.
 - **Không đăng ở đây:** tài chính, giao dịch hàng hoá (chỉ YouTube David Trần Official).
 - **Lằn ranh:** trường hợp khách chỉ đăng khi David đưa chi tiết; tên khách ẩn trừ khi khách đồng ý; được nêu tên Veltrix và tên phần mềm, chỉ che thông tin nhạy cảm.
