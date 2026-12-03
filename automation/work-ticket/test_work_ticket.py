@@ -174,6 +174,16 @@ class WorkTicketTest(unittest.TestCase):
             self.assertTrue(step.get('applies_from') and step.get('recheck') and step.get('blocks_new_steps'))
             self.assertEqual(leaf_data['steps'][2].get('depends_on'), [ids[0]], f'{name}: bước sau Phân vai phải dựa vào bước đầu để phiếu đang mở không hết hiệu lực')
 
+    def test_role_model_samples(self):
+        checker = HERE / 'check-role-model-samples.py'
+        run_checker = lambda note: subprocess.run([sys.executable, '-I', str(checker), str(self.project), note], capture_output=True, text=True).returncode
+        self.assertEqual(run_checker('đã đọc working-standards · hình mẫu bài viết dài'), 0)            # không có sản phẩm nhìn thấy được
+        self.assertEqual(run_checker('hình mẫu ảnh bài đăng: Simon Sinek'), 1)                            # làm ảnh mà không có ảnh chụp mẫu
+        samples = Path(self.project) / 'samples'; samples.mkdir(parents=True, exist_ok=True)
+        for index in range(5): (samples / f'{index}.jpg').write_bytes(b'x')
+        self.assertEqual(run_checker('hình mẫu ảnh bài đăng · mẫu chụp: samples'), 0)
+        self.assertEqual(run_checker('hình mẫu ảnh bài đăng, việc lớn · mẫu chụp: samples'), 1)          # việc lớn cần ít nhất 10 ảnh
+
     def test_inserted_step_keeps_passed_ticket(self):
         self.run_ticket('open', 'TEST', self.project)
         self.write_file('a.txt'); self.run_ticket('done', self.project, 'a')

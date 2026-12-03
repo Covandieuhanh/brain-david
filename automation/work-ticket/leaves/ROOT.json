@@ -36,10 +36,15 @@
     "{REPO}/skills/working-standards.md",
     "{REPO}/knowledge-base/role-models/README.md"
    ],
-   "note": "đã đọc trọn file nào · hình mẫu tham chiếu",
+   "note": "đã đọc trọn file nào · hình mẫu tham chiếu · việc có làm ảnh thì thêm \"mẫu chụp: <thư mục ảnh chụp bài thật của hình mẫu>\"",
    "depends_on": [
     "goals"
-   ]
+   ],
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-model-samples.py \"{PROJECT}\" \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796267190
   },
   {
    "id": "approval",

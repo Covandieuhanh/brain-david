@@ -26,16 +26,27 @@ Chưa nghiên cứu hình mẫu bên ngoài; lịch hiện hành ở `../../proj
 - **Kiếm tiền ở Việt Nam:** Subscriptions không có Việt Nam, Kiếm tiền từ nội dung chỉ theo lời mời, Stars chưa xác nhận; đường chính là gián tiếp (trang → nhắn tin → buổi riêng, dự án).
 - Còn thiếu: trang Facebook trainer người Việt có số liệu kiểm được; tỷ lệ chuyển đổi phễu gián tiếp; chất lượng giọng tiếng Việt đo độc lập.
 
-## 3.6 Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ 🟡
-Đo 03/12/2026 (số người theo dõi do công cụ bên thứ ba đo, chưa đối chiếu nền tảng; bố cục ảnh chưa đo trực tiếp). Hình mẫu Việt Nam có số liệu: chưa tìm được.
+## 3.6 Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ 🟢
+Tự xem trang Facebook thật ngày 03/12/2026 trong trình duyệt riêng của AI (số người theo dõi và lượt tương tác đọc ngay trên Facebook). Ảnh chụp mẫu lưu ở `~/Documents/1-career/facebook-page-management/daily-posts/role-model-samples/` (ngoài repo).
 
-| Hình mẫu | Bằng chứng | Học được | Đã dùng |
+| Hình mẫu (trang Facebook) | Bằng chứng đọc trên Facebook | Cách làm ảnh | Cách viết chữ đăng |
 |---|---|---|---|
-| Justin Welsh (quốc tế, LinkedIn) | khoảng 853 nghìn người theo dõi (MagicPost, 06/2026); bài phân tích một bài khoảng 4,77 triệu lượt hiển thị | dòng mở bài quyết định gần hết kết quả: chỉ ra "kẻ thù" người đọc nhận ra ngay, rồi lối ra | khuôn ảnh thẻ bài hằng ngày `automation/image-tools/daily-post-card/` |
-| Alex Hormozi (quốc tế, Instagram) | khoảng 5,06 triệu người theo dõi (Virlo, 10/2026); 12 trên 300 bài gần nhất là ảnh trích một dòng | ảnh tĩnh chỉ một câu lớn, nền tối, chữ tương phản mạnh | như trên |
-| Dan Koe (quốc tế, Instagram) | khoảng 1,75–1,8 triệu người theo dõi (CreatorDB, 2026) | ảnh tối giản một ý, nhận diện cố định mọi bài nên nhìn là nhận ra người đăng | như trên |
-| Sahil Bloom (quốc tế, X) | khoảng 1,1 triệu người theo dõi (Favikon, 2026, số các nguồn lệch nhau) | bài một ý, chia dòng ngắn có khoảng trắng | như trên |
-| Chase Dimond (quốc tế, LinkedIn) | hơn 438 nghìn người theo dõi (YesPress, 04/2026) | bài bài toán kinh doanh cụ thể theo ngành, kết bằng lời mời mềm | như trên |
-| Liam Ottley (quốc tế, YouTube, Instagram) | 838 nghìn người theo dõi YouTube, 41 nghìn Instagram (CreatorDB, 08/2026) | nói giải pháp AI cho doanh nghiệp bằng ví dụ công việc cụ thể, không nói công cụ | như trên |
+| Gary Vaynerchuk (quốc tế, cá nhân) | bài chữ viết trên kính xe bụi: khoảng 1 nghìn lượt bày tỏ cảm xúc, 37 bình luận, 169 lượt chia sẻ sau 23 giờ | câu nói nằm ngay trong cảnh thật (kính xe, cốc, khăn giấy, giấy nhớ cầm tay, tờ tiền); ảnh chân dung kèm một câu đậm; tranh so sánh "người nói" và "người làm" | hai dòng ngắn |
+| Simon Sinek (quốc tế, cá nhân) | bài thẻ chữ: khoảng 2,8 nghìn lượt bày tỏ cảm xúc, 62 bình luận, 418 lượt chia sẻ | nền một màu trầm (be, rêu, xanh đậm, than), chữ đánh máy nhỏ, một chữ đổi màu nhấn, một dấu nhận diện nhỏ cố định, rất nhiều khoảng trống | không viết gì, ảnh mang trọn ý |
+| Phạm Thành Long (Việt Nam, cá nhân, 2,1 triệu người theo dõi) | thẻ chữ nền giấy: 358 lượt bày tỏ cảm xúc, 21 bình luận; tranh "tưởng thế này, thực tế là": 126 lượt bày tỏ cảm xúc | nền giấy có vân, chữ không chân lớn, từ khoá in đậm; tranh nét đơn hai ô "tưởng" và "thực tế" với từ khoá tô dạ quang; logo nhỏ góc trên; xen ảnh đời thường | thẻ chữ: một dòng "Thông điệp hôm nay!"; tranh: câu hỏi mở bài rồi giải thích bằng dòng ngắn |
+| Alex Hormozi (quốc tế, cá nhân) | 66 nghìn người theo dõi trang cá nhân; bài ảnh chữ: 620 lượt bày tỏ cảm xúc, 113 bình luận | chữ rất lớn đậm trên nền màu một khối, ảnh người với nét mặt mạnh làm điểm nhìn | đoạn kể chuyện cá nhân dài |
+| Codie Sanchez (quốc tế, cá nhân, 1,3 triệu người theo dõi) | xem lúc bài mới đăng, chưa đủ số liệu | thẻ dạng bài đăng mạng xã hội: ảnh đại diện, tên, chữ đen trên trắng hoặc trắng trên đen; ảnh chân dung có câu trích nhỏ | ngắn |
+| Sahil Bloom (quốc tế, cá nhân, 65 nghìn người theo dõi) | xem lưới ảnh | thẻ dạng bài đăng mạng xã hội xen kẽ trắng, đen; thẻ chữ viết tay; ảnh cắt từ video có phụ đề | ngắn |
+| Nguyễn Vân Chia Sẻ (Việt Nam, cá nhân, 225 nghìn người theo dõi) | xem lưới ảnh | ảnh thật của chính người đăng kèm một câu chữ vàng đậm | ngắn |
+| Haravan (Việt Nam, thương hiệu phần mềm, 95 nghìn người theo dõi) | bài "Khách bỏ giỏ? Hệ thống tự nhắc": 0 lượt bày tỏ cảm xúc sau 3 ngày | tiêu đề câu hỏi nỗi đau rồi cụm giải pháp; nền xanh nhạt, màn hình điện thoại dựng ba chiều | chào mời dùng thử |
+| KiotViet (Việt Nam, thương hiệu phần mềm, 308 nghìn người theo dõi) | bài tính năng: 0 lượt bày tỏ cảm xúc, 0 bình luận | ảnh cửa hàng thật, màn hình điện thoại, tiêu đề có khối màu nhấn | "Dùng thử miễn phí" |
+| MISA AMIS (Việt Nam, thương hiệu phần mềm) | xem lưới ảnh | băng rôn sự kiện xanh dày chữ, ảnh diễn giả | chào mời sự kiện |
 
-Bảng tiêu chí khán giả (điểm chung; "suy luận" là chưa có số đo): dòng đầu là câu nỗi đau khách tự nhận ra, nằm trong khoảng 125 ký tự đầu để không bị Facebook cắt (bằng chứng: Justin Welsh) · một ý mỗi bài, dòng ngắn có khoảng trắng (bằng chứng một phần) · chữ trên ảnh chỉ một câu lớn, dưới khoảng 12 chữ (suy luận) · nhận diện cố định mọi bài (suy luận từ Dan Koe, Hormozi) · ví dụ công việc cụ thể thay cho tên công cụ (suy luận từ Liam Ottley) · lời mời mềm ở cuối, không báo giá (suy luận).
+Bảng tiêu chí khán giả (rút ra từ điều đã xem):
+- Trang của một người thắng xa trang thương hiệu phần mềm: bài của Gary Vaynerchuk, Simon Sinek, Phạm Thành Long có hàng trăm tới hàng nghìn lượt bày tỏ cảm xúc; bài tính năng của Haravan, KiotViet có trên 95 nghìn người theo dõi mà gần như không ai bày tỏ cảm xúc. Bài của David phải trông như một suy nghĩ của người cố vấn, không như quảng cáo phần mềm: không màn hình giả lập, không băng rôn dày chữ, không nút "dùng thử".
+- Ảnh mang trọn ý, chữ đăng ngắn: một câu lớn hoặc một đối lập, người lướt hiểu trong khoảng 2 giây; chữ đăng chỉ thêm câu hỏi mở bài và vài dòng ngắn.
+- Bốn kiểu ảnh có kết quả: thẻ chữ có nhận diện cố định (Simon Sinek, Phạm Thành Long) · chữ nằm trong cảnh thật (Gary Vaynerchuk, nhiều lượt chia sẻ nhất) · tranh đối lập "tưởng" và "thực tế" (Phạm Thành Long, Gary Vaynerchuk) · ảnh người kèm câu đậm (Hormozi, Nguyễn Vân).
+- Cấu trúc chữ học từ Haravan nhưng giao bằng giọng một người: câu hỏi nỗi đau, rồi cụm lối ra ngắn.
+- Dấu nhận diện nhỏ và cố định ở cùng một chỗ mọi bài (logo góc trên của Phạm Thành Long, tên ở chân của Simon Sinek).
+
+Đã dùng: ba hướng ảnh của bài ảnh và chữ hằng ngày trang Facebook công nghệ AI (`automation/image-tools/daily-post-card/README.md`).
