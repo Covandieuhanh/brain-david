@@ -14,3 +14,5 @@ automation/check-accounts.sh
 automation/find-session.py
 skills/message-digest/
 skills/productize/
+automation/facebook-page/
+skills/facebook-page/

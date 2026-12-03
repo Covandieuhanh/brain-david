@@ -469,6 +469,14 @@ Anh nhắn gì trong lúc đó mà chưa thấy em trả lời thì nhắn lại
     fi
   fi
 
+  # Máy canh trang Facebook (quy trình quản lý trang Facebook qua Graph API, mã E4): 30 phút một lần quét bình luận mới,
+  # có bình luận chờ thì mở phiên trả lời; từ 21:00 gửi báo cuối ngày. Chạy nền để không làm chậm vòng canh.
+  FACEBOOK_PAGE_BUCKET="$TODAY $(date +%H):$(( 10#$(date +%M) / 30 ))"
+  if [ "$READY" = 1 ] && [ -s "$HOME/.config/facebook-page/page-token" ] && [ "$(cat "$STATUS_DIRECTORY/facebook-page-bucket" 2>/dev/null)" != "$FACEBOOK_PAGE_BUCKET" ]; then
+    echo "$FACEBOOK_PAGE_BUCKET" > "$STATUS_DIRECTORY/facebook-page-bucket"
+    ( bash "$SCRIPT_DIRECTORY/../facebook-page/facebook-page-watch.sh" >/dev/null 2>>"$LOG" ) &
+  fi
+
   # Thẻ bộ não cho bot Thư ký (CLAUDE.md của bot nhập .status/brain-card.md): làm mới mỗi 10 phút từ bộ não chung và nhật ký làm việc chung,
   # để luật, tư duy và việc Claude Code vừa làm tới bot nhanh; đổi thì phiên bot nạp bản mới ở lần dọn phiên kế tiếp (sau 10 phút nghỉ).
   BRAIN_CARD_BUCKET="$TODAY $(date +%H):$(( 10#$(date +%M) / 10 ))"
