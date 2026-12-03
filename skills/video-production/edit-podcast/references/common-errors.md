@@ -26,6 +26,10 @@ description: "Lỗi thường gặp riêng khi dựng podcast và cách tránh."
 - `render-layers.mjs` không có tham số thì render cả `background`; `render-layers.mjs <id>` chỉ render cảnh đó.
 - Khi chụp thử cảnh có `start` sau mốc chụp, bản xem trước lấy khung 0 (trống) — mốc chụp phải nằm trong cảnh.
 
+- **Lệnh xuất cuối treo không chạy** (03/12/2026, video AI thử 40 giây): `export-final.py` chạy nền, tiến trình ffmpeg đứng yên 6 tiếng, không dùng bộ xử lý, tệp tạm không lớn thêm. Cách xử lý: dừng tiến trình, xoá `final-video.temporary.mp4`, chạy lại với đầu vào lấy từ `/dev/null` (`export-final.py "$P" </dev/null`); lần chạy lại xong trong 20 giây. Bằng chứng nhận ra: ffmpeg trạng thái chờ, thời gian dùng bộ xử lý không tăng.
+- **Nguồn chỉ có tiếng thì `diagnosis.py` không tạo `checks/diagnosis.jpg`** (không có khung hình để chụp). Phiếu dựng podcast đòi tệp này, nên tạo ảnh dạng sóng âm làm ảnh chẩn đoán: `ffmpeg -i media/audio.wav -filter_complex "showwavespic=s=1600x300" -frames:v 1 checks/diagnosis.jpg`, rồi ghi trong mục Chẩn đoán là không có hình người.
+- **Giọng đọc AI (ngoại lệ video AI cho trang Facebook) làm Whisper nghe sai nhiều chữ** ("AI" thành "ai", "rối" thành "dối", "quy trình" thành "quẩu trình"): phụ đề thay bằng nguyên văn kịch bản đã viết, mốc lấy từ `checks/source/word-timestamps.srt`.
+
 ## Chữ tiếng Việt
 - Dấu chồng, dấu bị cắt ở chữ lớn: `$BASE/references/common-errors.md` mục "Chữ tiếng Việt". Riêng podcast còn gặp lỗi dấu nặng của dòng nhấn tràn ra khỏi ô màu ("LỰC").
 - Ô màu của hook cao thêm khi chừa chỗ cho dấu nên chạm sóng âm ở cỡ 150, vì vậy cỡ chữ lớn của podcast giới hạn tối đa 118–120.
