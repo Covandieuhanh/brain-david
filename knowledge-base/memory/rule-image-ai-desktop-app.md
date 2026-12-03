@@ -1,6 +1,6 @@
 ---
 name: rule-image-ai-desktop-app
-description: "Mọi việc giao ChatGPT (tạo ảnh, đọc thử) chạy trên trang ChatGPT trong trình duyệt tách biệt của AI, không đụng tới ứng dụng ChatGPT trên Mac, màn hình, chuột, bàn phím hay Chrome của David (riêng việc tải tệp lên thì dùng Claude in Chrome trong một thẻ riêng); không dùng được thì dừng, báo David, không làm thay bằng bản tạm (2026-12-02)"
+description: "Mọi việc giao ChatGPT (tạo ảnh, đọc thử) chạy trên trang ChatGPT trong trình duyệt tách biệt của AI, không can thiệp vào ứng dụng ChatGPT trên Mac, màn hình, chuột, bàn phím hay Chrome của David (riêng việc tải tệp lên thì dùng Claude in Chrome trong một thẻ riêng); không dùng được thì dừng, báo David, không làm thay bằng bản tạm (2026-12-02)"
 metadata:
   type: feedback
 ---
