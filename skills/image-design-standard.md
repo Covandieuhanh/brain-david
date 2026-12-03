@@ -31,6 +31,7 @@ Thử nheo mắt (làm mờ ảnh): vẫn phải thấy đúng thứ tự điể
 5. **Tránh hình AI đại trà:** robot, tay robot, bộ não, mạch điện, máy tính có chữ AI phát sáng, khối hình lơ lửng.
 6. **Thông tin nhiều thì nén, không nhồi:** giữ nguyên lời của khách hay của David, nhưng chuyển chi tiết sang dạng gọn (một dải mảnh, một cột chữ nhỏ); không thêm biểu tượng cho từng dòng.
 7. **Giữ phong cách sự kiện:** cùng sự kiện thì cùng bảng màu, cùng hình chính với ảnh cũ (bước 1 của quy trình tạo ảnh); chỉ sửa phần phân cấp.
+8. **Người xem dễ hiểu đứng đầu** (David 03/12/2026: "luôn ưu tiên cho người xem dễ hiểu"): khi hai cách trình bày cùng đạt, chọn cách người xem lướt qua là hiểu ngay ý chính, kể cả khi cách kia đẹp hơn hay lạ hơn; hình kể được câu chuyện thì chữ chỉ còn nhãn ngắn.
 
 ## 4. Lớp như tệp thiết kế chuyên nghiệp
 

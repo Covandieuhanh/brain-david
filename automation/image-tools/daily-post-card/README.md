@@ -1,5 +1,5 @@
 ---
-description: "Khuôn ảnh thẻ bài hằng ngày cho trang Facebook công nghệ AI của David: mỗi bài một nỗi đau ở phần ngọn của một ngành, khổ 1080x1350, ba hướng thiết kế học từ hình mẫu, làm theo quy trình tạo ảnh hai lớp (ChatGPT vẽ nền, Claude ghép chữ bằng HTML)."
+description: "Khuôn ảnh thẻ bài hằng ngày cho trang Facebook công nghệ AI của David: mỗi bài một nỗi đau ở phần ngọn của một ngành, khổ 1080x1350, hướng tranh tưởng và thực tế (David chọn 03/12/2026 vì người xem dễ hiểu nhất), làm theo quy trình tạo ảnh hai lớp (ChatGPT vẽ nền, Claude ghép chữ bằng HTML)."
 ---
 
 # Ảnh thẻ bài hằng ngày cho trang Facebook
@@ -12,8 +12,8 @@ Mỗi bài là một thư mục trong `~/Documents/1-career/facebook-page-manage
 
 | Tệp | Nội dung |
 |---|---|
-| `card.json` | `industry_label`, `series_number`, `pain_title` (nỗi đau khách tự nhận ra, khoảng 12 chữ), `solution_teaser` (hướng giải ở mức mở đầu, một câu), `catalog_post_numbers` (mục trong sổ chủ đề); tuỳ chọn `direction`, `pain_tag`, `solution_tag`, `contact_line` |
-| `post.md` | chữ bài: cảnh nỗi đau → hậu quả → công nghệ và AI làm được gì (không nói cách làm chi tiết) → lợi ích → lời mời nhắn tin cho trang → 3 hashtag |
+| `card.json` | khoá `two_panel` cho hướng đang dùng (`title` với phần nhấn màu đồng trong [ngoặc vuông], `expectation`, `reality` ngắt dòng bằng "|", `lesson_accent`, `lesson_rest`, tuỳ chọn `title_size`, `top_label`, `bottom_label`); thêm `industry_label`, `series_number`, `pain_title` (nỗi đau khách tự nhận ra, khoảng 12 chữ), `solution_teaser` (hướng giải ở mức mở đầu, một câu), `catalog_post_numbers` (mục trong sổ chủ đề); tuỳ chọn `direction`, `pain_tag`, `solution_tag`, `contact_line` |
+| `post.md` | chữ bài ngắn: câu hỏi mở đầu → cảnh thực tế trong một hai câu → công nghệ và AI làm được gì (không nói cách làm chi tiết) → lời mời nhắn trang → 3 hashtag |
 | `image.png` | ảnh làm theo quy trình tạo ảnh hai lớp: ChatGPT vẽ nền không chữ, Claude ghép chữ bằng `automation/image-tools/text-overlay/` |
 | `approved.txt` | chỉ tạo khi David duyệt; thiếu tệp này thì công cụ đăng chặn |
 
@@ -21,17 +21,21 @@ Sổ chủ đề `daily-posts/topic-catalog.json` (705 mục của 26 ngành, l�
 
 ## Làm ảnh (quy trình tạo ảnh hai lớp, bảng phân vai đội AI mục "Tạo ảnh")
 
-1. Viết lời nhờ ChatGPT vẽ nền theo khung có nhãn ở `skills/image-design-standard.md` mục "Khung yêu cầu gửi ChatGPT", khổ 4:5, chừa đúng vùng ghi chữ, ảnh không có chữ.
+1. Viết lời nhờ ChatGPT vẽ nền theo khung có nhãn ở `skills/image-design-standard.md` mục "Khung yêu cầu gửi ChatGPT", khổ 4:5, chừa đúng vùng ghi chữ, ảnh không có chữ. Hướng đang dùng có khuôn lời nhờ sẵn: `two-panel-prompt.md` (chỉ thay cảnh hai khung).
 2. Lấy ảnh về bằng `automation/image-tools/save-browser-image.py`, soát theo mục "Bớt vẻ AI" của chuẩn thiết kế ảnh.
-3. Chép `automation/image-tools/text-overlay/` vào thư mục bài, đặt nền là `background.png`, sửa chữ trong `overlay.html`, xuất bằng `bash render-overlay.sh <thư mục bài> 1080 1350`, soát `text-only.png` ở cỡ thật.
+3. Đặt nền là `background.png` trong thư mục bài (đổi sang PNG bằng `sips -s format png chatgpt-background-1.jpg --out background.png`), rồi chạy `python3 automation/image-tools/daily-post-card/build-two-panel-post.py <thư mục bài>` (không dùng cờ `-I` vì lệnh cần thư viện ảnh PIL để lấy màu giấy). Lệnh điền khuôn `two-panel-template.html`, xuất ảnh và chép thành `image.png`.
+4. Soát `image.png`: ô nhãn không che mặt hay tóc nhân vật. Bị che thì ngắt dòng ngắn hơn hoặc dời `top_label`, `bottom_label` trong `card.json` rồi dựng lại.
+5. Ghép bảy ảnh của tuần thành `daily-posts/week-<số tuần>-contact-sheet.png` để David duyệt cả tuần một lần.
 
-Ba hướng học từ bài thật của hình mẫu (`knowledge-base/role-models/3-social-media-posts.md` mục "Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ"), mẫu bài 01 nằm ở `daily-posts/direction-samples/`:
+**Hướng đang dùng: tranh tưởng và thực tế** (David 03/12/2026: "tôi thích hướng c, luôn ưu tiên cho người xem dễ hiểu"). Luật của hướng: người xem chỉ nhìn hai khung là hiểu nỗi đau, không cần đọc chữ đăng; mỗi nhãn tối đa ba dòng ngắn; khung trên là điều chủ doanh nghiệp nghĩ, khung dưới là thực tế, câu kết luận ở dải giấy dưới cùng nói công nghệ làm được gì. Lời nhờ ChatGPT vẽ dùng chung đầu và cuối (chừa 13% trên cho tiêu đề, góc trên bên trái mỗi khung cho nhãn, nét mực trên giấy trắng ngà, màu đồng chỉ tô một vật), chỉ thay cảnh của hai khung.
+
+Ba hướng đã thử, học từ bài thật của hình mẫu (`knowledge-base/role-models/3-social-media-posts.md` mục "Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ"), mẫu bài 01 nằm ở `daily-posts/direction-samples/`:
 
 | Hướng | Hình mẫu | Nền ChatGPT vẽ | Chữ ghép |
 |---|---|---|---|
 | Chữ trong cảnh thật | Gary Vaynerchuk | tấm thẻ giấy trên bàn lễ tân spa về đêm, chụp từ trên xuống | chữ viết tay Patrick Hand trên thẻ, câu kết luận ở vùng tối phía dưới |
 | Thẻ chữ nền giấy | Simon Sinek, Phạm Thành Long | giấy trắng ngà, đồ vật ở một góc | tiêu đề lớn Be Vietnam Pro, từ khoá màu đồng, dấu nhận diện cố định |
-| Tranh tưởng và thực tế | Phạm Thành Long | hai khung tranh nét mực, không chữ | nhãn "Chủ spa nghĩ" và "Thực tế" ở góc mỗi khung |
+| Tranh tưởng và thực tế (đang dùng) | Phạm Thành Long | hai khung tranh nét mực, không chữ | nhãn "Chủ spa nghĩ" và "Thực tế" ở góc mỗi khung |
 
 Mọi hướng giữ dấu nhận diện nhỏ "David Cường · Cố vấn công nghệ AI" ở cạnh dưới. Chữ đăng ngắn theo hình mẫu: câu hỏi mở đầu, vài dòng ngắn, lời mời nhắn trang.
 
