@@ -5,7 +5,9 @@
                                                                `node preview-stills.mjs $(…)` trong motion/
   python3 -I check-face-coverage.py <dự án 2-full-version> check [ngưỡng 0.12]
         → đọc ảnh chụp checks/motion/<id>@<giây>.png (PNG trong suốt) và mặt dò được ở checks/faces/faces.json
-          (2 khung mỗi giây, face-position.sh), đo độ phủ trung bình của lớp hiệu ứng trên từng khung mặt (nới 15%).
+          (2 khung mỗi giây, face-position.sh), đo phần ĐẦU bị lớp hiệu ứng đè: vùng đầu = khung mặt nới 25% hai bên và kéo lên
+          thêm 60% chiều cao mặt (tóc, trán); đếm tỉ lệ điểm ảnh có lớp phủ đặc (alpha trên 50%), không lấy trung bình độ trong
+          (lỗi bản Ngày 1 kênh 4 phút, 04/12/2026: tấm chữ đè tóc và trán mà công cụ cũ đo trung bình trên khung mặt nên vẫn báo đạt).
           Cảnh phủ kín khung (người đã được đưa vào ô, màn chương, toàn màn hình) thì bỏ qua: mặt nằm trong ô video của chính cảnh đó.
           In mặt bị phủ quá ngưỡng; mã thoát 1 nếu có.
 Chỉ đọc tệp, không sửa cảnh. Sửa bằng cách đổi phía (`anchor`), vùng `o`, hoặc kiểu khác đặt được ở chỗ trống.
@@ -46,7 +48,7 @@ def main():
             stamps += [f"{scene['id']}@{time_value:.2f}" for time_value in (start + min(0.8, (end - start) * 0.15), (start + end) / 2, end - min(0.6, (end - start) * 0.1))]
         print(' '.join(stamps))
         return
-    threshold = float(sys.argv[3]) if len(sys.argv) > 3 else 0.12
+    threshold = float(sys.argv[3]) if len(sys.argv) > 3 else 0.03
     faces_by_frame = json.load(open(os.path.join(project_dir, 'checks/faces/faces.json')))
     stills_dir = os.path.join(project_dir, 'checks/motion')
     error_count = 0
@@ -60,15 +62,19 @@ def main():
         if mean_channel(png_path, 0, 0, image_width, image_height, 'alphaextract') > 0.9:
             continue   # phủ kín khung: người đã nằm trong ô video của cảnh
         i = min(len(faces_by_frame) - 1, max(0, round(time_value * 2)))
-        for face in faces_by_frame[i] or []:
+        frame_faces = faces_by_frame[i] or []
+        largest_width = max([face['width'] for face in frame_faces] or [0])
+        for face in frame_faces:
+            if face['width'] < largest_width * 0.35:
+                continue   # mặt rất nhỏ so với người chính: người trong ảnh treo tường hoặc ở rất xa (bản Ngày 1: ảnh gia đình trên tường)
             x, y, width, height = face['x'], face['y'], face['width'], face['height']
-            x0, y0 = max(0, x - width * 0.15), max(0, y - height * 0.15)
-            x1, y1 = min(1, x + width * 1.15), min(1, y + height * 1.15)
-            coverage = mean_channel(png_path, int(x0 * image_width), int(y0 * image_height), int((x1 - x0) * image_width), int((y1 - y0) * image_height), 'alphaextract')
+            x0, y0 = max(0, x - width * 0.25), max(0, y - height * 0.6)
+            x1, y1 = min(1, x + width * 1.25), min(1, y + height * 1.05)
+            coverage = mean_channel(png_path, int(x0 * image_width), int(y0 * image_height), int((x1 - x0) * image_width), int((y1 - y0) * image_height), "alphaextract,lut=y='if(gt(val,128),255,0)'")
             if coverage > threshold:
                 error_count += 1
-                print(f'!  {scene_id:22} @{time_value:7.2f}  mặt ({x + width / 2:.2f}, {y + height / 2:.2f}) bị phủ {coverage * 100:.0f}%')
-    print(f'Mặt bị phủ quá {threshold * 100:.0f}%: {error_count}')
+                print(f'!  {scene_id:22} @{time_value:7.2f}  đầu người ({x + width / 2:.2f}, {y + height / 2:.2f}) bị đè {coverage * 100:.0f}%')
+    print(f'Đầu người bị đè quá {threshold * 100:.0f}%: {error_count}')
     sys.exit(1 if error_count else 0)
 
 if __name__ == '__main__':

@@ -11,8 +11,28 @@ import {BODY, COLORS, HEAD, ease, relativeFrame} from '../theme';
 import {WordReveal} from '../library/word-reveal';
 import {pickWordStyle} from '../library/motion';
 import {enterExitStyle, LightSweep} from './effects';
+import FACES from '../faces.js';
+import {people, choosePlace} from '../library/person-space';
+import {SAFE, BRAND_BOT} from '../theme';
 
 const DEFAULT_BOX = {x: 0.305, y: 0.075, width: 0.41, height: 0.18};
+// Né cả ĐẦU người, không chỉ mặt (lỗi bản Ngày 1 kênh 4 phút, 04/12/2026: tấm đặt cứng giữa phía trên khung đè lên tóc và trán người quay cận cảnh).
+// Vùng đầu = khung mặt dò được, kéo lên thêm HEAD_RATIO × chiều cao mặt (tóc, trán) và ra hai bên theo đệm của person-space.
+// Tấm đặt cứng mà chạm vùng đầu thì chuyển sang khoảng trống bên cạnh người (choosePlace), cao hơn để chữ xuống tối đa ba dòng.
+const HEAD_RATIO = 0.6;
+const placeAwayFromHead = (sceneId, wanted, frameWidth, frameHeight) => {
+  const face = FACES[sceneId];
+  if (!face) return wanted;
+  const personList = people(face);
+  const headTop = (person) => (person.top ?? person.centerY - person.height / 2) - person.height * HEAD_RATIO;
+  const touchesHead = personList.some((person) => wanted.x * frameWidth < person.rightEdge && (wanted.x + wanted.width) * frameWidth > person.leftEdge
+    && wanted.y < (person.bottom ?? person.centerY + person.height / 2) && wanted.y + wanted.height > headTop(person) - 0.03);
+  if (!touchesHead) return wanted;
+  const place = choosePlace(personList, frameWidth * 0.3, null, frameWidth * 0.17);
+  const margin = frameWidth * 0.015;
+  const top = Math.max(SAFE.top, BRAND_BOT + frameHeight * 0.03) / frameHeight;
+  return {x: (place.x0 + margin) / frameWidth, y: top, width: Math.min(frameWidth * 0.4, place.width - margin * 2) / frameWidth, height: 0.3};
+};
 const longestWordLength = (text) => Math.max(1, ...String(text ?? '').replace(/\*/g, '').split('\n').map((line) => line.length));
 // Cỡ chữ lớn nhất để chữ vừa ô rộng `boxWidth` cao `boxHeight`, được xuống tối đa `maxLines` dòng (ngắt ở dấu cách). Tính một dòng thì ô hẹp ở khung ngang
 // cho chữ quá nhỏ (lỗi bản xem 27/11/2026: chữ 14–24 px). characterWidth = bề ngang một ký tự theo em, paddingEm = khoảng đệm theo em, lineHeight = chiều cao dòng.
@@ -49,7 +69,8 @@ export const StitchLine = ({sceneId, start, override = DEFAULT_BOX, quote, nameT
   const revealVariant = pickWordStyle(sceneId);
   const motionStyle = enterExitStyle(frame, duration, {enter, exit});
   const sweepStart = sweep != null ? relativeFrame(sweep, start) : null;          // khung bắt đầu vệt sáng quét qua tấm
-  const x = override.x * frameWidth, y = override.y * frameHeight, width = override.width * frameWidth, height = override.height * frameHeight;
+  const placed = placeAwayFromHead(sceneId, override, frameWidth, frameHeight);
+  const x = placed.x * frameWidth, y = placed.y * frameHeight, width = placed.width * frameWidth, height = placed.height * frameHeight;
   const box = {position: 'absolute', left: x, top: y, width, height};
 
   const padding = height * 0.16, radius = height * 0.14;
@@ -90,7 +111,7 @@ export const StitchLine = ({sceneId, start, override = DEFAULT_BOX, quote, nameT
 
   // ── câu đắt (một câu đắt chữ to theo lời, một từ nhấn đổi màu): chữ to giữa tấm
   if (quote) {
-    const quoteSize = Math.min(height * 0.3, fitFontSize(quote.text, width - padding * 2.4, height - padding * 2, {maxLines: 3, characterWidth: 0.5, paddingEm: 0.4}));
+    const quoteSize = Math.min(height * 0.3, fitFontSize(quote.text, width - padding * 2.4, height - padding * 2, {maxLines: width < height * 1.6 ? 4 : 3, characterWidth: 0.5, paddingEm: 0.4}));   // tấm hẹp bên cạnh người: cho bốn dòng để chữ đủ to
     return (
       <AbsoluteFill>
         <div style={box}>

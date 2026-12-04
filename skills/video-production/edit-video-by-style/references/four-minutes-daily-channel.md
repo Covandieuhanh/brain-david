@@ -1,0 +1,53 @@
+---
+description: "Quy trình dựng nhanh một tập của kênh YouTube 4 phút mỗi ngày cùng David Cường: bản dài cả video, khung ba phần, gói đăng có số ngày cuối tiêu đề."
+---
+
+# Dựng nhanh một tập kênh "4 phút mỗi ngày cùng David Cường"
+
+Rút gọn từ tập Ngày 1 (04/12/2026). Đây là cách áp quy trình dựng video tự quay (mã B6) cho kênh này: dùng đúng khuôn dựng `create-video.sh` và phiếu việc của B6, chỉ cố định sẵn các lựa chọn để không phải chẩn đoán lại mỗi tối. Kế hoạch kênh: `~/Documents/1-career/youtube-channel-four-minutes-daily/README.md`.
+
+## Lựa chọn cố định của kênh
+
+| Mục | Cố định | Vì sao |
+|---|---|---|
+| Đầu ra | bản dài cả video, không cắt (video trên 3 phút giữ nguyên khoảng lặng và tiếng ờ ừm); không làm highlight trừ khi David yêu cầu | luật video dài không cắt |
+| Khung | khung gốc của điện thoại (`keepOriginalFrame: true`) | quay một chỗ cố định mỗi tối |
+| Mở đầu | khung ba phần: đoạn mở đại diện (câu điều thấu hiểu hôm nay, khoảng 15 giây, chọn đúng câu David nói trong video) → intro câm khoảng 5 giây, bốn cảnh ngắn trong chính video, chữ "4 PHÚT MỖI NGÀY" và "DAVID CƯỜNG" → toàn bộ video gốc | khối mở đầu (khối 06) |
+| Tuyến nhạc | `heartfelt` (lắng, ấm) | kênh tối muộn, giọng tâm tình |
+| Phạm trù | Con người; không giá, không bán | kế hoạch kênh |
+| Cảnh đồ hoạ | 10 đến 14 cảnh trong kho đã duyệt, mỗi cảnh một ý David vừa nói; đỉnh cảm xúc là câu chúc hoặc câu khẳng định của David | bộ nhận diện chung |
+| Màn chốt | câu chào cuối nguyên văn của David | khối kết (khối 08) |
+| Màn kết YouTube | `youtubeEndSeconds: 20` | khối kết (khối 08) |
+| Kiểu dẫn dắt | Không (mời bình luận "Vấn đề" hoặc "Kết quả") trừ khi phiếu lọc gán khác | khối kết (khối 08) |
+
+## Các bước (theo phiếu việc của B6)
+
+1. Tạo dự án bằng `create-video.sh` (phiếu tự mở); thư mục tập đặt tên `<ngày>-four-minutes-day-<số ngày>`.
+2. Chép lời, làm sạch tối thiểu (chỉ sửa lật hình nếu có), phụ đề nguyên văn.
+3. Chọn câu mở đại diện, dựng khung ba phần ngay khi tạo dự án (đừng thêm sau, vì thêm sau phải ghép lại nguồn, dời mọi phụ đề và cảnh; nếu buộc phải thêm sau thì làm như mục "Thêm khung ba phần vào dự án đã có" bên dưới).
+4. Chẩn đoán và kế hoạch cảnh theo bảng lựa chọn cố định ở trên; viết `scene-plan.md` ngắn.
+5. Tránh che người (`face-position.sh`), chụp thử khung, rồi render và kiểm bản cuối như B6.
+6. Gói đăng (`publishing/publishing.md`):
+   - Ba tiêu đề, mở bằng câu hỏi hay nỗi đau của người xem, số ngày đứng cuối: "… | Ngày N"; không hứa điều video không làm (tập Ngày 1: người đọc thử hiểu "bộ não như cơ bắp" là video dạy luyện não, nên tiêu đề đề xuất là câu hỏi cố định của kênh "Hôm nay bạn hiểu ra điều gì nhất?").
+   - Dòng đầu mô tả nói đúng video là gì, rồi tóm ý bằng lời David, chương, câu mời "Vấn đề" / "Kết quả", hashtag `#4phutmoingay #phattrienbanthan #thauhieubanthan`.
+   - Ba thumbnail ngang và ba ảnh bìa dọc bằng `thumbnail.sh` (thêm `THUMBNAIL_FRAME=vertical` cho bản dọc); hộp chữ đặt phía không có mặt; chữ chính tối đa 5 chữ.
+   - ChatGPT đọc thử một lượt như người xem lạ (bảng phân vai đội AI).
+7. Giao qua `ready-to-post.sh send`, cập nhật sổ danh mục, đẩy GitHub.
+
+## Điểm duyệt
+- Không có điểm duyệt kế hoạch bốn phần: đã có quy trình nên Claude tự dựng trọn theo bảng lựa chọn cố định, ghi "đã chọn X vì Y" trong tin giao.
+- Claude không đăng: David tự đăng lên YouTube; góp ý của David sau khi giao thì Claude sửa và render lại toàn bộ.
+- Chữ nghe không chắc trong phụ đề thì Claude giữ đúng âm nghe được và hỏi David trong tin giao.
+
+## Tiêu chí nghiệm thu
+- Bản cuối 1920×1080 (hoặc khung gốc), trọn video không cắt, có khung ba phần và 20 giây màn kết YouTube, khoảng −14 LUFS.
+- Máy kiểm đè đầu người (`check-face-coverage.py <dự án> check`) báo 0 lỗi; soát bảng khung mỗi 2 giây trên chính bản cuối không thấy chữ hay hình chạm đầu, tóc, trán.
+- Phiếu việc của quy trình dựng video tự quay (mã B6) đạt; video và gói đăng (ba tiêu đề có "| Ngày N", mô tả có chương, ba thumbnail, ba ảnh bìa dọc) đã giao qua `ready-to-post.sh send`, Drive khớp bản trên máy.
+
+## Thêm khung ba phần vào dự án đã có
+
+Chưa có công cụ riêng (đã ghi vào `checks/skill-errors.md` của tập Ngày 1, đề xuất `apply-three-part-frame.py`). Cách làm tay đã chạy được:
+1. Ghi `checks/opening/segment-list.tsv`: dòng đoạn mở đại diện, bốn dòng cảnh intro câm, một dòng toàn bộ gốc.
+2. Ghép lại `media/source-video.mp4` bằng phần ghép trong `create-video.sh`; giữ bản cũ ở `checks/opening/original-source-video.mp4`.
+3. Dời mọi phụ đề và cảnh của nội dung chính thêm đúng độ dài đoạn mở cộng intro; thêm phụ đề cho đoạn mở; đặt `intro: {start, end}` trong `projects.js`.
+4. Xuất lại `checks/captions/captions.json`, đánh dấu lại các bước phiếu việc đã hết hạn theo thứ tự.

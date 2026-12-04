@@ -170,14 +170,15 @@
   {
    "id": "trial-preview",
    "name": "Chụp thử các cảnh liên tiếp trước khi render",
-   "command": "cd {PROJECT}/motion && node preview-stills.mjs",
+   "command": "cd {PROJECT}/motion && node preview-stills.mjs <các cảnh cần xem> $(python3 -I {SKILL}/scripts/check-face-coverage.py {PROJECT} capture) (zsh: lưu danh sách vào biến rồi viết ${=capture_list} để tách từng mốc)",
    "evidence": [
     "checks/motion/**/*"
    ],
    "checks": [
-    "node {SKILL}/scripts/review-scenes.mjs {PROJECT} --motion-preview"
+    "node {SKILL}/scripts/review-scenes.mjs {PROJECT} --motion-preview",
+    "python3 -I {SKILL}/scripts/check-face-coverage.py {PROJECT} check"
    ],
-   "visual_review": "xem hai phương án ở nơi có bố cục lặp và ảnh tĩnh các cảnh liên tiếp: bố cục, mặt người nói ở điểm chuyển, chữ một chỗ đọc mỗi lúc, vùng an toàn"
+   "visual_review": "xem hai phương án ở nơi có bố cục lặp và ảnh tĩnh các cảnh liên tiếp: bố cục, mặt người nói ở điểm chuyển, chữ một chỗ đọc mỗi lúc, vùng an toàn; tấm chữ, thẻ không chạm đầu người (cả tóc, trán) ở đầu, giữa, cuối mỗi cảnh"
   },
   {
    "id": "render",

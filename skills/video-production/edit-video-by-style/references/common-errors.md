@@ -210,3 +210,8 @@ Nguyên nhân gốc chung: template được dựng cho khung dọc trước; c�
 - **Hiện tượng:** ba ý trong một thẻ viết thường, cách nhau bằng đúng khoảng cách dòng, không có gạch đầu dòng nên đọc như một đoạn.
 - **Nguyên nhân gốc:** mẫu thẻ chỉ xếp dòng, chưa có kiểu trình bày danh sách; khi chụp thử chỉ soát che mặt, chưa soát "đếm được mấy ý".
 - **Đã chặn:** mẫu thẻ tự vẽ gạch, viết hoa chữ đầu, giãn giữa các ý. Câu kiểm khi xem ảnh chụp thử: **nhìn thẻ một giây có đếm được số ý không?**
+
+## Tấm chữ đè lên đầu người quay cận cảnh (04/12/2026, tập Ngày 1 kênh 4 phút)
+- **Hiện tượng:** tấm câu then chốt (`StitchLine`) nằm giữa phía trên khung, đè lên tóc và trán David ở ba cảnh (giây 3–8, 75–81, 177–181), dù luật khối tránh che người (khối 05) đã cấm chạm đầu.
+- **Nguyên nhân gốc:** ba chỗ cùng hở. Một: `stitch-line.jsx` đặt tấm ở vị trí cứng (`DEFAULT_BOX`), không đọc vị trí mặt. Hai: `check-face-coverage.py` chỉ đo khung mặt (kính tới cằm) và lấy trung bình độ trong, nên tấm đè tóc, trán vẫn báo đạt. Ba: phiếu việc dựng video tự quay (mã B6) không chạy công cụ kiểm đó, nên luật chỉ nằm trên giấy.
+- **Đã chặn:** `stitch-line.jsx` tự đo vùng đầu (mặt kéo lên 60% chiều cao mặt) và chuyển tấm sang khoảng trống cạnh người khi chạm; `check-face-coverage.py` đo vùng đầu, đếm điểm ảnh bị đè đặc, ngưỡng 3%, bỏ qua mặt rất nhỏ (ảnh treo tường); bước chụp thử (`trial-preview`) của phiếu B6 bắt buộc chạy công cụ này trên đầu, giữa, cuối mỗi cảnh. Đã thử: bản cũ bị bắt cả ba chỗ (đè 20–25%), bản sửa đạt 0.
