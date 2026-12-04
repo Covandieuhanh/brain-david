@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hướng C, Zalo 640x700: phòng họp tông than chì trung tính, tiêu đề in hoa và ba bước xếp dọc căn giữa trong dải y 180–450. Nội dung theo bài giới thiệu bản thân bốn phần (knowledge-base/career-strategy.md): nỗi đau, chức danh, ba bước làm việc, khách nhận về. Không chữ AI; câu nói về việc David làm ghi "David Cường". -->
+<!-- Hướng C, Zalo 640x700: phòng họp tông than chì trung tính, tiêu đề in hoa và ba bước xếp dọc căn giữa phía trên vòng ảnh đại diện (y 175–412), khối đối tác bên phải vòng ảnh đại diện; số đo từ ảnh chụp Zalo trên iPhone 04/12/2026: điện thoại thấy y 110–590, ảnh đại diện tâm (320, 540) bán kính khoảng 116. Nội dung theo bài giới thiệu bản thân bốn phần (knowledge-base/career-strategy.md): nỗi đau, chức danh, ba bước làm việc, khách nhận về. Không chữ AI; câu nói về việc David làm ghi "David Cường". -->
 <html lang="vi"><head><meta charset="utf-8">
 <link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
 <style>
@@ -9,13 +9,14 @@
   .cover{position:relative;width:640px;height:700px;overflow:hidden;background:#161718;font-family:'Be Vietnam Pro',sans-serif}
   .background{position:absolute;left:var(--background-left);top:var(--background-top);width:var(--background-width);filter:saturate(.15) brightness(.95)}
   .shade{position:absolute;left:50%;top:140px;width:640px;height:370px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(22,23,24,.9) 0%,rgba(22,23,24,.78) 52%,rgba(22,23,24,0) 75%)}
-  .text{position:absolute;left:0;right:0;top:188px;text-align:center;white-space:nowrap}
+  .text{position:absolute;left:0;right:0;top:180px;text-align:center;white-space:nowrap}
   .title{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:33px;line-height:1.08;letter-spacing:1px;text-transform:uppercase;color:{{BRAND_COLORS_LIGHT_TEXT}}}
   .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT_ON_DARK}}}
   .steps{display:inline-flex;flex-direction:column;gap:1px;margin-top:10px;text-align:left}
   .step{display:flex;align-items:baseline;gap:12px;font-size:18px;line-height:1.35;color:#E4E4E2}
   .number{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;color:{{BRAND_COLORS_ACCENT_ON_DARK}};width:26px}
-  .partners{margin-top:9px;display:flex;align-items:center;justify-content:center;gap:14px}
+  .partners{position:absolute;left:452px;width:148px;top:462px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .partners-shade{position:absolute;left:430px;top:430px;width:200px;height:130px;background:radial-gradient(ellipse at center,rgba(22,23,24,.85) 0%,rgba(22,23,24,0) 70%)}
   .partners-label{font-size:16px;color:#A3A6A8}
   .partner-logo{height:24px;width:auto;display:block}
   .result{margin-top:7px;line-height:1.35;font-size:16px;font-weight:500;color:#C9CBCC}
@@ -31,9 +32,10 @@
       <div class="step"><span class="number">03</span><span>Đội ngũ Veltrix triển khai và vận hành giải pháp công nghệ</span></div>
     </div>
     <div class="result">Doanh nghiệp chuẩn hoá quy trình, tinh gọn bộ máy<br>và có khả năng tự vận hành</div>
-    <!-- Dải đối tác: thêm logo bằng một thẻ img class partner-logo; giữ chữ trong y 180–450. -->
-    <div class="partners"><span class="partners-label">Đối tác đồng hành</span><img class="partner-logo" src="veltrix-logo.png" alt="Veltrix"></div>
   </div>
+  <div class="partners-shade"></div>
+  <!-- Khối đối tác bên phải vòng ảnh đại diện: chỉ đặt logo của đối tác đã đồng ý hợp tác. -->
+  <div class="partners"><span class="partners-label">Đối tác đồng hành</span><img class="partner-logo" src="veltrix-logo.png" alt="Veltrix"></div>
 </div>
 <script>if (location.hash === '#text-only') document.querySelector('.background').style.display = 'none';</script>
 </body></html>
