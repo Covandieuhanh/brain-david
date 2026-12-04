@@ -77,6 +77,7 @@ Mỗi dòng là một cách phối hợp có phiếu chấm đạt; lần sau g�
 | Soát lời văn tự đủ nghĩa và cách hiểu chung của các AI | Claude chấm trước 20 câu ngẫu nhiên và trả lời câu hỏi khái niệm · Gemini trên Chrome và Codex chấm cùng câu theo người đọc chuẩn, Codex đọc thêm diff tìm chỗ bộ kiểm cho lọt · Claude so từng câu, viết lại mọi câu ít nhất một bên báo thiếu | phiếu `full-wording-standalone-audit` (01/12/2026), sổ `projects/ai-team/trial-log.md` |
 | Tổng hợp nỗi đau khách hàng từ nhiều nguồn | Gemini tìm số liệu thị trường kèm nguồn · ChatGPT đóng vai khách hàng để nói nỗi đau · Claude tổng hợp, đối chiếu tài liệu sản phẩm · Codex soát bản tổng hợp, chỉ ra nhận định thiếu căn cứ | `veltrix-customer-pain-points` (30/11/2026) |
 | Sửa luật và bộ kiểm của bộ não | Claude sửa và viết bài kiểm · Codex soát chỉ đọc, tìm trường hợp bộ kiểm cho lọt | `output-evaluation-three-categories` (30/11/2026) · nhìn lại tuần 04/12/2026 (Codex soát bảy lượt, tìm ra lỗi tin không kèm tên tệp làm script tải tệp lớn thoát sớm) |
+| Soát bảo mật trang web trước khi mở ra Internet | Claude viết mã và tự thử bằng curl, socket thô · Codex soát chỉ đọc theo bốn câu (đọc tệp và chiếm tài nguyên, chèn mã vào trang, dữ liệu nhập bị ghi lại, tiêu đề bảo mật); mỗi lượt Claude đối chiếu từng phát hiện với mã rồi sửa; yêu cầu tách rủi ro chỉ xử lý ở Cloudflare và gợi ý không có đường khai thác ra khỏi kết luận để vòng soát hội tụ | phiếu `~/Documents/1-career/tutruongso-website` (04/12/2026), sáu lượt Codex tới Đạt |
 
 ## Các bước
 

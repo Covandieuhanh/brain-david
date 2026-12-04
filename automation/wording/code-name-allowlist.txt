@@ -40,3 +40,4 @@ decodebytes
 # Thêm cho automation/image-tools/profile-avatar/render-avatar.py: hàm và hằng của thư viện Pillow (getchannel, putalpha, LANCZOS).
 getchannel putalpha lanczos
 getpixel
+dns ipaddress deque maxlen popleft popitem ip rfile

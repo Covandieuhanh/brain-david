@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Từ trường số · Tra Mệnh và Vận</title>
+<meta name="description" content="Tra Mệnh, Vận, Trở ngại, Đỉnh thành công và Nhân bản theo bộ môn Từ trường số từ họ tên và ngày sinh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2EEE6;--ink:#111111;--ink-soft:#7A716A;--copper:#C9694C;--line:#D9D2C5;--card:#FBF9F5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:0 24px 72px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{white-space:nowrap;font:600 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.brand span{color:var(--copper)}
+.header-note{color:var(--ink-soft);font-size:13px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:64px 0 48px}
+.eyebrow{font:600 14px/1.5 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);margin:0 0 18px}
+h1{font:700 clamp(44px,7vw,84px)/.95 "Barlow Condensed",sans-serif;margin:0 0 22px;text-transform:uppercase;letter-spacing:.01em}
+.lead{font-size:18px;color:#3a3530;max-width:30em;margin:0}
+form{font-size:clamp(20px,2.6vw,26px);line-height:2.1}
+form label{white-space:nowrap}
+.field{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:0 4px;outline:none;border-radius:0}
+.field:focus{border-color:var(--copper)}
+.field::placeholder{color:#b3aaa0}
+#name{width:min(100%,15em)}
+.date{width:2.4em;text-align:center}
+#year{width:3.4em}
+.check{white-space:normal;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--ink-soft);margin:18px 0 22px}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--copper)}
+button{font:600 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;padding:16px 34px;cursor:pointer}
+button:hover{background:var(--copper)}
+button:disabled{opacity:.5;cursor:wait}
+.error{color:#a3321c;font-size:15px;min-height:1.6em;margin:12px 0 0}
+#result[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-top:8px}
+.tile{padding:22px 16px 20px;border-right:1px solid var(--line);text-align:left;background:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none;cursor:pointer}
+.tile:last-child{border-right:0}
+.tile:hover,.tile[aria-pressed=true]{background:var(--card)}
+.tile-label{font:600 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.tile-value{display:block;font:700 64px/1 "Barlow Condensed",sans-serif;margin:12px 0 6px}
+.tile[aria-pressed=true] .tile-value{color:var(--copper)}
+.tile-name{font-size:14px;color:#3a3530}
+.cards{display:grid;gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);padding:26px 28px}
+.card h2{font:700 30px/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px;text-transform:uppercase}
+.card h2 span{color:var(--copper)}
+.summary{color:var(--ink-soft);margin:0 0 18px;font-size:15px}
+.rows{display:grid;grid-template-columns:150px 1fr;gap:10px 22px;margin:0}
+.rows dt{font:600 14px/1.6 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.rows dd{margin:0}
+.note{font-size:14px;color:var(--ink-soft);margin:14px 0 0}
+section.about{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.about h3{font:700 20px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+.about p{margin:0;font-size:15px;color:#3a3530}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:32px;padding:44px 0 32px}
+  h1 br{display:none}
+}
+@media (max-width:820px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .tile{border-bottom:1px solid var(--line)}
+  .tile:nth-child(2n){border-right:0}
+  .tile:last-child{grid-column:1/-1}
+  .rows{grid-template-columns:1fr;gap:2px}
+  .rows dd{margin-bottom:10px}
+  section.about{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){.card{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Từ trường <span>số</span></div>
+    <div class="header-note">Không lưu tên, không lưu ngày sinh</div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Mệnh · Vận · Trở ngại · Đỉnh thành công · Nhân bản</p>
+      <h1>Hiểu mình qua năm con số</h1>
+      <p class="lead">Mệnh tính từ ngày sinh, Vận tính từ họ tên đầy đủ. Từ hai số đó ra ba số còn lại. Đây là một lăng kính để tự quan sát bản thân, không phải lời phán.</p>
+    </div>
+    <form id="form" method="post" action="/" novalidate>
+      <label for="name">Tôi tên là</label>
+      <input class="field" id="name" name="name" autocomplete="name" placeholder="họ và tên khai sinh" maxlength="120" required>,
+      <br><label for="day">sinh ngày</label>
+      <input class="field date" id="day" inputmode="numeric" placeholder="dd" maxlength="2" aria-label="Ngày sinh">/<input class="field date" id="month" inputmode="numeric" placeholder="mm" maxlength="2" aria-label="Tháng sinh">/<input class="field" id="year" inputmode="numeric" placeholder="yyyy" maxlength="4" aria-label="Năm sinh">.
+      <label class="check"><input type="checkbox" id="adult"> <span>Tôi từ 18 tuổi trở lên và hiểu kết quả chỉ để tự quan sát, không dùng làm căn cứ cho quyết định lớn.</span></label>
+      <button type="submit" id="submit" disabled>Xem năm con số</button>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="result" hidden>
+    <div class="tiles" id="tiles" role="group" aria-label="Năm con số"></div>
+    <div class="cards" id="cards"></div>
+  </div>
+
+  <section class="about">
+    <div><h3>Mệnh là nghiệp</h3><p>Bài học bạn vẫn sẽ đi qua để thấu hiểu và buông bỏ. Lúc nào hiểu ra là tuỳ mỗi người.</p></div>
+    <div><h3>Vận là phước</h3><p>Hướng phát huy để tạo phước, đạt kết quả tốt nhất và giữ kết quả đến cùng.</p></div>
+    <div><h3>Ba số còn lại</h3><p>Trở ngại là điều cần bổ sung. Đỉnh thành công là đích hướng tới. Nhân bản là tích của Mệnh và Vận.</p></div>
+  </section>
+
+  <footer>
+    Kết quả tính theo cách tính của bộ môn Từ trường số, dùng như một lăng kính để tự quan sát. Trang không lưu bất kỳ thông tin nào bạn nhập, không dành cho người dưới 18 tuổi, không thay cho tư vấn tâm lý, sức khoẻ hay tài chính, và không khuyên đổi tên.
+  </footer>
+</main>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

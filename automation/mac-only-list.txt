@@ -16,3 +16,4 @@ skills/message-digest/
 skills/productize/
 automation/facebook-page/
 skills/facebook-page/
+automation/number-field-website/
