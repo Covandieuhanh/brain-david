@@ -17,7 +17,7 @@ Cách dùng:
   facebook-page.py forward <mã bình luận> "<lý do>"         ghi bình luận đã chuyển David quyết (không trả lời)
   facebook-page.py delete <mã bài hoặc mã bình luận>        chỉ xoá được thứ chính script đã tạo (có trong nhật ký)
   facebook-page.py stats                                   số người theo dõi, số bài, bình luận 24 giờ qua
-  facebook-page.py evening-report [--send]                 bản báo cuối ngày (ghi sổ báo cáo khi có --send, không nhắn David)
+  facebook-page.py evening-report [--send]                 bản báo cuối ngày cho David (gửi qua bot Telegram khi có --send)
 """
 import datetime
 import json
@@ -293,8 +293,8 @@ def command_evening_report(arguments):
     message = "\n".join(lines)
     print(message)
     if "--send" in arguments:
-        # Luật báo gọn (04/12/2026): số liệu trang là việc AI tự xử lý xong, chỉ ghi sổ báo cáo, không nhắn David.
-        subprocess.run(["bash", str(REPOSITORY / "automation/notebook-bot/report.sh"), "--log-only", message], check=False)
+        # Báo cáo kết quả cuối ngày của trang (luật báo cáo kết quả hoặc vấn đề, README sổ nhớ).
+        subprocess.run(["bash", str(REPOSITORY / "automation/notebook-bot/report.sh"), message], check=False)
         state = read_state()
         state["evening_report_date"] = datetime.date.today().isoformat()
         write_state(state)

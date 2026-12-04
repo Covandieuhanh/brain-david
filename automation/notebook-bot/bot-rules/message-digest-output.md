@@ -4,7 +4,7 @@ description: "Bot Sổ nhớ: xử lý lời David về bản tin nhắn tổng 
 
 # Tin nhắn tổng hợp (Zalo · Messenger · Telegram)
 
-Bản tổng hợp tin nhắn không còn gửi thành tin riêng (luật báo gọn, 04/12/2026): việc David phải tự làm nằm trong tin sáng `[TOM-TAT-SANG]`, đánh số theo tin đó. Bản đủ ở `messages/digest-YYYY-MM-DD.md`. Vẫn ghi hộp thư trước.
+Bản tổng hợp tin nhắn không còn gửi thành tin riêng (luật báo cáo kết quả hoặc vấn đề, 04/12/2026): việc David phải tự làm nằm trong tin sáng `[TOM-TAT-SANG]`, đánh số theo tin đó. Bản đủ ở `messages/digest-YYYY-MM-DD.md`. Vẫn ghi hộp thư trước.
 
 | David nói | Ghi vào | Trả lời |
 |---|---|---|

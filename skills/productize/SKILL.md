@@ -45,7 +45,7 @@ Lời David gõ trong mọi phiên Claude (bỏ phiên bot Sổ nhớ vì bot đ
    - Lời David sửa Claude khi dựng video, làm slide… là **lỗi thường gặp khi dùng AI** → nguyên liệu bài học cho gói 3.
 4. Cộng `KG/pain-points.md`: bảng `| nỗi đau | hướng | số người | ai (ẩn danh) | nguồn gần nhất | gói khớp | trạng thái |`. Cùng nghĩa thì gộp một dòng,
    **số người** = số người khác nhau gặp nỗi đau đó (một người nói nhiều lần, nhiều ngày vẫn tính một; David tự gặp tính một và ghi "David tự gặp", đó là bằng chứng gói chạy thật trên chính David). Trạng thái: `theo dõi` · `≥5 chờ đề xuất` · `đã đề xuất` · `có gói`.
-5. Không báo Telegram mỗi đêm. Khi một nỗi đau vừa chạm 5 người thì chỉ ghi sổ báo cáo (luật báo gọn, `automation/notebook-bot/README.md`): `bash automation/notebook-bot/report.sh --log-only "🔔 Nỗi đau 5 người gặp: … · sẽ đề xuất gói ở phiếu sáng thứ 6"`.
+5. Không báo Telegram mỗi đêm. Chỉ báo khi một nỗi đau vừa chạm 5 người: `bash automation/notebook-bot/report.sh "🔔 Nỗi đau 5 người gặp: … · sẽ đề xuất gói ở phiếu sáng thứ 6"`.
 
 ## Việc 2 — Đóng gói sáng thứ 6 (lịch 06:30; kết quả vào tin tổng kết tuần tối thứ 6)
 Đọc `KG/raw-materials.md` 7 ngày qua, `KG/pain-points.md`, `projects/technology-package-sales-funnel.md`, README của gói đang chạy.
@@ -55,7 +55,7 @@ Lời David gõ trong mọi phiên Claude (bỏ phiên bot Sổ nhớ vì bot đ
    Kế hoạch (số buổi, công cụ) · Quy trình (bước dạy) · Thực thi (việc làm ngay để bán thử). Đổi trạng thái `đã đề xuất`. Không tạo thư mục gói khi David chưa chọn.
 4. **Ý video mới:** ý `ý video mới` theo hướng 1 và 2, đối chiếu `projects/content-plan-100-videos.md` (khớp ý số mấy, hay ý mới).
 5. **Phiếu tuần** `projects/packaged/<ngày>.md` (đã ẩn danh): Top nỗi đau (số người) · Đã bổ sung vào gói nào, ở đâu · Bài phễu nháp (tên, nỗi đau) · Đề xuất gói mới · Ý video mới · Chờ David quyết.
-6. Ghi sổ báo cáo, không nhắn David (luật báo gọn; tin tổng kết tuần tối thứ 6 đọc dòng "Chờ anh:"): `bash automation/notebook-bot/report.sh --log-only "📦 Đóng gói tuần: … · Bài phễu: N nháp ở data-store/funnel-post · Chờ anh: …"`.
+6. Báo David theo luật báo cáo kết quả hoặc vấn đề (`automation/notebook-bot/README.md`): `bash automation/notebook-bot/report.sh "📦 Kết quả: … · Bài phễu: N nháp ở data-store/funnel-post · Vấn đề: …"`, ngắn gọn, đủ ý.
 7. Cuối việc theo `working-standards.md` mục 4 (đẩy GitHub phiếu tuần và phần sửa gói: `bash automation/sync.sh --push`).
 
 ## Tiêu chí nghiệm thu

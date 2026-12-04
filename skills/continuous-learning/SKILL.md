@@ -14,7 +14,7 @@ Ba vòng học (mỗi việc · mỗi tuần · Nâng cấp) và luật thăng c
 
 ## Tự sửa theo quy trình, báo sau
 
-Phần phân tích (đếm skill, đọc tín hiệu, so số liệu) và **phần sửa** đều tự chạy, không hỏi. Claude sửa liền một mạch theo "Cách sửa" dưới, ghi nhật ký thay đổi, push, rồi ghi một dòng cho mỗi thay đổi kèm lý do có số liệu vào sổ báo cáo bằng `report.sh --log-only` (luật báo gọn ở `automation/notebook-bot/README.md`: việc tự sửa xong không nhắn David; tin tổng kết tuần tối thứ 6 đọc sổ này; chạy theo lời David trong phiên thì báo ngay trong phiên) (`working-standards.md` mục 2 "Có quy trình thì tự động hoàn toàn, chưa có thì duyệt bốn phần"). Thăng cấp tầng 1 (nguyên lý), cập nhật dần tầng 0 (trục) cũng tự chạy theo luật của trục; chỉ chờ David duyệt khi sửa thông tin về David (mục dưới).
+Phần phân tích (đếm skill, đọc tín hiệu, so số liệu) và **phần sửa** đều tự chạy, không hỏi. Claude sửa liền một mạch theo "Cách sửa" dưới, ghi nhật ký thay đổi, push, rồi báo David Kết quả: mỗi thay đổi một dòng kèm lý do có số liệu (luật báo cáo kết quả hoặc vấn đề, `automation/notebook-bot/README.md`) (`working-standards.md` mục 2 "Có quy trình thì tự động hoàn toàn, chưa có thì duyệt bốn phần"). Thăng cấp tầng 1 (nguyên lý), cập nhật dần tầng 0 (trục) cũng tự chạy theo luật của trục; chỉ chờ David duyệt khi sửa thông tin về David (mục dưới).
 - **Phạm vi Claude tự sửa:** mọi `SKILL.md`, khối, script, `references/`; giọng văn (`skills/video-production/brand-profiles/david-brand-voice.md`);
   luật kênh (`skills/video-production/brand-profiles/channel.json`: lịch đăng, dẫn dắt, từ khoá bình luận, cách đo); hiệu ứng, motion graphics.
 - **Trình David chờ "duyệt" trước khi sửa (điểm duyệt thông tin về David, thông tin về David):** `knowledge-base/david.md`, `knowledge-base/personal-profile.md`, ghi nhớ David đã chốt; **màu chủ đạo** và **chữ ký nhận diện**; mọi thao tác trên mạng xã hội của David.
@@ -80,7 +80,7 @@ Bước 2–3 là phần sửa: Claude tự làm theo quy trình này (mục "T�
 - Việc tốn nhiều tài nguyên chạy trong phiên Claude Code riêng (bot giao qua `assign-task.sh`), không chạy trong bot Telegram.
 
 ## Tiêu chí nghiệm thu
-- **Việc 1 (nhìn lại tuần):** đã sửa xong mọi điều lặp (hoặc báo "tuần này không có gì cần sửa" kèm số tín hiệu đã đọc); phần sửa nằm ở đúng một nguồn duy nhất, có dòng nhật ký thay đổi, đã push lên GitHub, đã ghi vào sổ báo cáo một dòng cho mỗi thay đổi.
+- **Việc 1 (nhìn lại tuần):** đã sửa xong mọi điều lặp (hoặc báo "tuần này không có gì cần sửa" kèm số tín hiệu đã đọc); phần sửa nằm ở đúng một nguồn duy nhất, có dòng nhật ký thay đổi, đã push lên GitHub, đã báo David một dòng cho mỗi thay đổi.
 - **Việc 2 (học hình mẫu):** phiếu học có số liệu đo kèm ngày đo, mỗi cách học có dấu hiệu nhận biết và nguồn; phần đưa vào skill có code hoặc luật thật, đã báo David.
 - **Việc 3 (học thành skill):** cách làm trở thành một quy trình trong cây quy trình `process-tree.md` (file quy trình đủ khung, script trong repo), chạy thử một lần ra đúng kết quả.
 - **Việc 4 (nâng cấp):** thước đo sau tốt hơn hoặc bằng trước ở thước đo 2–5, `measure-overlap.py` dưới ngưỡng, có mốc `upgrades-<n>`.
