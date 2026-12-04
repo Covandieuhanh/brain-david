@@ -10,7 +10,7 @@
   .background{position:absolute;left:var(--background-left);top:var(--background-top);width:var(--background-width);filter:saturate(.15) brightness(.95)}
   .shade{position:absolute;left:50%;top:140px;width:640px;height:370px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(22,23,24,.9) 0%,rgba(22,23,24,.78) 52%,rgba(22,23,24,0) 75%)}
   .text{position:absolute;left:0;right:0;top:188px;text-align:center;white-space:nowrap}
-  .title{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:36px;line-height:1.06;letter-spacing:1.5px;text-transform:uppercase;color:{{BRAND_COLORS_LIGHT_TEXT}}}
+  .title{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:33px;line-height:1.08;letter-spacing:1px;text-transform:uppercase;color:{{BRAND_COLORS_LIGHT_TEXT}}}
   .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT_ON_DARK}}}
   .steps{display:inline-flex;flex-direction:column;gap:3px;margin-top:12px;text-align:left}
   .step{display:flex;align-items:baseline;gap:12px;font-size:18px;line-height:1.4;color:#E4E4E2}
@@ -24,15 +24,15 @@
   <img class="background" src="background.png" alt="">
   <div class="shade"></div>
   <div class="text">
-    <h1 class="title">Cố vấn định hướng và điều hành<br>doanh nghiệp <em>bằng công nghệ</em></h1>
+    <h1 class="title">Cố vấn định hướng và điều hành<br>doanh nghiệp <em>với giải pháp công nghệ</em></h1>
     <div class="steps">
-      <div class="step"><span class="number">01</span><span>Anh chị nói vấn đề</span></div>
-      <div class="step"><span class="number">02</span><span>Tôi bóc tách và đưa giải pháp</span></div>
-      <div class="step"><span class="number">03</span><span>Đội ngũ Veltrix xây dựng và vận hành</span></div>
+      <div class="step"><span class="number">01</span><span>Doanh nghiệp trình bày vấn đề vận hành</span></div>
+      <div class="step"><span class="number">02</span><span>Tôi phân tích và đề xuất giải pháp công nghệ</span></div>
+      <div class="step"><span class="number">03</span><span>Đội ngũ Veltrix triển khai và vận hành giải pháp</span></div>
     </div>
-    <div class="result">Nhận về: bộ quy trình chuẩn, tinh gọn, tự vận hành</div>
+    <div class="result">Doanh nghiệp chuẩn hoá quy trình, tinh gọn bộ máy và tự vận hành</div>
     <!-- Dải đối tác: thêm logo bằng một thẻ img class partner-logo; giữ chữ trong y 180–450. -->
-    <div class="partners"><span class="partners-label">Đồng hành cùng</span><img class="partner-logo" src="veltrix-logo.png" alt="Veltrix"></div>
+    <div class="partners"><span class="partners-label">Đối tác đồng hành</span><img class="partner-logo" src="veltrix-logo.png" alt="Veltrix"></div>
   </div>
 </div>
 <script>if (location.hash === '#text-only') document.querySelector('.background').style.display = 'none';</script>
