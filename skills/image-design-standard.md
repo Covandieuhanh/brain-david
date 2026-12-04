@@ -45,6 +45,11 @@ Thử nheo mắt (làm mờ ảnh): vẫn phải thấy đúng thứ tự điể
    - Vạch kẻ ít nhất 1,5 điểm ảnh; mã QR ít nhất 150 điểm ảnh; logo nhà tài trợ cao ít nhất 46 điểm ảnh.
    - Ảnh nền nhỏ hơn khổ xuất thì phóng đúng khổ bằng Lanczos và làm nét nhẹ trước khi ghép chữ, không để trình duyệt tự kéo.
    - Kiểm trước khi giao: thu ảnh về 1280 điểm ảnh, nén JPEG chất lượng 70, xem từng dòng chữ còn đọc rõ và mã QR vẫn quét được. Giao thêm bản JPEG 2048×1152 chất lượng 93 để đăng mạng xã hội, giảm lần nén thứ hai.
+11. **Hoạ tiết không chồng lên nội dung** (David 04/12/2026: "các chữ với các hoạ tiết đang chồng lên nhau ... có trang trí thì cũng không được phép gây rối cho các nội dung"; "tôi chỉ quan tâm là người xem đọc được trong cả trường hợp bị vỡ ảnh"):
+   - Thước đo là đọc được sau khi ảnh bị nén, không phải chữ to hay nhỏ.
+   - Dưới mọi chữ, logo, mã phản hồi nhanh (QR) và ảnh khách mời, nền phải dịu và phẳng: không vân đá, cánh hoa, hoạ tiết cây cỏ, tia sáng đi qua. Hoạ tiết chỉ nằm ở viền ngoài vùng nội dung.
+   - Cách làm với ảnh nền có sẵn: chạy `automation/image-tools/text-overlay/calm-under-content.py` sau lượt xuất đầu, công cụ đọc `text-only.png` để biết vùng nội dung, nới thêm khoảng đệm rồi làm mờ và pha màu nền vào đúng vùng đó; xuất lại lần hai.
+   - Soát: thu ảnh về 1280 điểm ảnh, nén JPEG chất lượng 70, phóng từng vùng chữ xem còn nét hoạ tiết nào cắt qua chữ không.
 
 ## 4. Lớp như tệp thiết kế chuyên nghiệp
 
