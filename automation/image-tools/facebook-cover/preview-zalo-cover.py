@@ -27,6 +27,8 @@ print('Khung chữ: x', left_edge, '–', right_edge, ', y', top_edge, '–', bo
 full = cover.copy()
 drawing = ImageDraw.Draw(full)
 drawing.rectangle((0, 180, 639, 520), outline=(231, 147, 119), width=2)
+# Vạch giới hạn chữ ở y 450 (chữ phải dừng trên vạch này vì ảnh đại diện đè phía dưới).
+for x in range(0, 640, 12): drawing.line((x, 450, x + 6, 450), fill=(231, 147, 119), width=2)
 drawing.ellipse((250, 460, 390, 600), fill=(70, 70, 70), outline=(240, 240, 240), width=5)
 full.save(project_folder + '/preview-zalo-full.png')
 

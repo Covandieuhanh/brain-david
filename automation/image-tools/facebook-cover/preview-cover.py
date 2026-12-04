@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mô phỏng ảnh bìa Facebook trên máy tính và điện thoại: python3 preview-cover.py <thư mục có cover-1640x624.png>
 Công cụ in mép trái và mép phải của chữ (mép trái không dưới 280, mép phải không quá 1360 vì điện thoại cắt hai bên khung 1640),
-rồi xuất preview-desktop.png và preview-mobile.png, trong đó vòng tròn xám là chỗ ảnh đại diện đè lên ảnh bìa.
+kiểm chữ không nằm trong vùng ảnh đại diện, rồi xuất preview-desktop.png và preview-mobile.png, trong đó vòng tròn xám là chỗ ảnh đại diện đè lên ảnh bìa.
 Cần thư viện Pillow."""
 import sys
 from PIL import Image, ImageDraw
@@ -24,6 +24,14 @@ for x in range(200, 1640):
         if is_text(x, y):
             text_left_edge, text_right_edge = min(text_left_edge, x), max(text_right_edge, x)
 print('Mép trái của chữ:', text_left_edge, '(đạt khi không dưới 280) · Mép phải của chữ:', text_right_edge, '(đạt khi không quá 1360)')
+
+# Chữ không được nằm trong vùng ảnh đại diện: điện thoại hình tròn x 280–800 từ y 390, máy tính x 60–420 từ y 450.
+def inside_circle(x, y, left, top, right, bottom):
+    center_x, center_y, radius_x, radius_y = (left + right) / 2, (top + bottom) / 2, (right - left) / 2, (bottom - top) / 2
+    return ((x - center_x) / radius_x) ** 2 + ((y - center_y) / radius_y) ** 2 <= 1
+covered = sum(1 for x in range(200, 820, 2) for y in range(380, 624, 2)
+              if is_text(x, y) and (inside_circle(x, y, 280, 390, 800, 910) or inside_circle(x, y, 60, 450, 420, 810)))
+print('Chữ trong vùng ảnh đại diện:', covered, 'điểm (đạt khi bằng 0)')
 
 # Máy tính: ảnh đại diện đè khoảng x 60–420, từ y 450.
 desktop = cover.copy()

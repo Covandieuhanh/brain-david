@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Hướng B, Facebook 1640x624: giấy ngà sáng, sơ đồ quy trình đồng bên trái, tiêu đề in hoa Barlow màu mực, phần khách nhận về thành ba ô. Nội dung theo bài giới thiệu bản thân bốn phần (knowledge-base/career-strategy.md): nỗi đau, chức danh, ba bước làm việc, khách nhận về. Không chữ AI, không tên David. -->
+<html lang="vi"><head><meta charset="utf-8">
+<link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
+<style>
+
+  :root{--background-left:40px;--background-top:-150px;--background-width:1640px}
+  html,body{margin:0;padding:0;background:{{BRAND_COLORS_PAPER}}}
+  .cover{position:relative;width:1640px;height:624px;overflow:hidden;background:{{BRAND_COLORS_PAPER}};font-family:'Be Vietnam Pro',sans-serif}
+  .background{position:absolute;left:var(--background-left);top:var(--background-top);width:var(--background-width)}
+  .edge{position:absolute;left:0;top:0;bottom:0;width:200px;background:linear-gradient(90deg,{{BRAND_COLORS_PAPER}} 40%,rgba(242,238,230,0))}
+  .text{position:absolute;left:700px;top:88px;width:650px;white-space:nowrap}
+  .hook{font-size:18px;line-height:1.5;color:{{BRAND_COLORS_INK_MUTED}}}
+  .title{margin:14px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:49px;line-height:1.06;letter-spacing:1.5px;text-transform:uppercase;color:{{BRAND_COLORS_INK}}}
+  .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT}}}
+  .steps{margin-top:18px;font-size:18px;line-height:1.6;color:#3A3530}.steps b{color:{{BRAND_COLORS_ACCENT}};margin:0 6px}
+  .chips{display:flex;gap:10px;margin-top:16px}
+  .chips span{border:1px solid {{BRAND_COLORS_ACCENT}};border-radius:999px;padding:7px 16px;font-size:16px;font-weight:500;color:{{BRAND_COLORS_INK}}}
+</style></head><body>
+<div class="cover">
+  <img class="background" src="background.png" alt="">
+  <div class="edge"></div>
+  <div class="text">
+    <div class="hook">Công nghệ rất quan trọng, nhưng rất ít doanh nghiệp<br>ứng dụng được vào thực tế.</div>
+    <h1 class="title">Cố vấn định hướng và điều hành<br>doanh nghiệp <em>bằng công nghệ</em></h1>
+    <div class="steps">Anh chị nói vấn đề<b>→</b>Tôi bóc tách, đưa giải pháp<b>→</b><br>Đội ngũ Veltrix xây dựng và vận hành</div>
+    <div class="chips"><span>Bộ quy trình chuẩn</span><span>Doanh nghiệp tinh gọn</span><span>Tự vận hành</span></div>
+  </div>
+</div>
+<script>if (location.hash === '#text-only') document.querySelector('.background').style.display = 'none';</script>
+</body></html>
