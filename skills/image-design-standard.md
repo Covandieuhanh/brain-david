@@ -38,6 +38,14 @@ Thử nheo mắt (làm mờ ảnh): vẫn phải thấy đúng thứ tự điể
    - Khoảng cách nhất quán: cùng một khoảng giữa các khối cùng nhóm; giữa hai nhóm khác nhau (hàng thẻ và dải thông tin cuối) để khoảng lớn hơn, ít nhất 16 điểm ảnh trên khung 1600×900; không khối nào chạm khối khác hay chạm hoạ tiết trang trí của ảnh nền.
    - Logo đặt cạnh nhau cân theo độ đậm thị giác, không theo cùng chiều cao: logo nhiều chữ nhỏ cần cao hơn logo chữ khối.
 
+10. **Chịu nén mạng xã hội** (David 04/12/2026: "nếu tải lên các trang mạng xã hội mà bị giảm chất lượng thì các chi tiết vẫn phải rõ ràng, cho to ra cũng được"): Zalo và Facebook thu ảnh về khoảng 1280 đến 2048 điểm ảnh chiều ngang rồi nén JPEG, nên chữ mảnh và chữ nhỏ bị nhoè. Trên khung 1600×900:
+   - Chữ nhỏ nhất 18 điểm ảnh; chữ dưới 24 điểm ảnh đậm từ 600 trở lên, giãn chữ không quá 3 điểm ảnh.
+   - Không dùng chữ nghiêng nét mảnh (Cormorant) cho dòng dưới 30 điểm ảnh; đổi sang chữ có chân đậm (Playfair Display từ 600).
+   - Tiêu đề chữ viết tay (Allura, Great Vibes) thêm viền cùng màu khoảng 1,5 điểm ảnh cho nét dày lên.
+   - Vạch kẻ ít nhất 1,5 điểm ảnh; mã QR ít nhất 150 điểm ảnh; logo nhà tài trợ cao ít nhất 46 điểm ảnh.
+   - Ảnh nền nhỏ hơn khổ xuất thì phóng đúng khổ bằng Lanczos và làm nét nhẹ trước khi ghép chữ, không để trình duyệt tự kéo.
+   - Kiểm trước khi giao: thu ảnh về 1280 điểm ảnh, nén JPEG chất lượng 70, xem từng dòng chữ còn đọc rõ và mã QR vẫn quét được. Giao thêm bản JPEG 2048×1152 chất lượng 93 để đăng mạng xã hội, giảm lần nén thứ hai.
+
 ## 4. Lớp như tệp thiết kế chuyên nghiệp
 
 Tệp chuyên nghiệp (PSD, Figma) chia nhóm lớp theo vai trò. Yêu cầu gửi AI mô tả đúng các lớp này theo thứ tự từ sau ra trước:
