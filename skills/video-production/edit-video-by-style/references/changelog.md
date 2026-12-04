@@ -5,6 +5,11 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
 
+## 05/12/2026: một màu nhấn duy nhất là màu cam của logo Claude
+- David: "tôi muốn màu cam đất tươi hơn, giống với màu của logo claude nhé. lưu lại màu sắc để áp dụng cho video sau"; chọn "Mọi nơi"; xác nhận lần hai: "đồng ý, màu sắc cũng giống như mọi thứ mà tôi đang làm và trao đổi, luôn học từ các hình mẫu thành công mà áp dụng".
+- Quyết định: màu nhấn `#D97757` (đo trên logo ngôi sao ở claude.com) dùng chung cho nền tối và nền sáng; màu nhấn đậm `#B85F42`; bỏ `#E79377`, `#C9694C`, `#B5604A`.
+- Sửa: `asset-library/design-tokens.js` (ba biến thể), `asset-library/shared-identity.md`, `brand-guide/README.md` mục 3 và `brand-tokens.json`, chuẩn đóng gói thumbnail, mọi khuôn ảnh trong `automation/image-tools/`. Video đã giao trước ngày này giữ màu cũ.
+
 ## 03/12/2026: tiêu chí người trên ảnh bìa là giữ đúng người, không cố định cách làm
 - David: "Cái lo của tôi nó chỉ là không khiến cho nhân vật bị biến thành nhân vật khác thôi. Còn nếu như AI có thể làm được việc này thì cứ thoải mái… có những video nó là góc nghiêng, hoặc là có những video do nó mờ mặt nhân vật quá nên khi AI vẽ lại thì nó thành nhân vật khác." Xác nhận hai lần: "Đổi theo hướng mới", "Xác nhận, ghi câu này".
 - Quyết định: thay luật "người thật 100% từ khung gốc, mặt trùng từng điểm ảnh, ngưỡng 40 dB" bằng: giữ đúng người trong video; mặc định khung thật; AI được vẽ lại hoặc làm đẹp người khi mặt rõ và gần chính diện; mặt nghiêng hoặc mờ thì giữ khung thật; soát bằng cách đặt cạnh khung gốc xem có nhận ra ngay không, không ngưỡng đo cố định.

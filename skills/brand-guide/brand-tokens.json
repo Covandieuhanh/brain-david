@@ -10,8 +10,9 @@
   "hashtag": "#giaiphapcongnghe",
   "intro_short": "Tôi giúp doanh nghiệp đưa công nghệ vào việc thật: tôi định hướng, đội tôi xây dựng, doanh nghiệp tự vận hành.",
   "colors": {
-    "accent": "#C9694C",
-    "accent_on_dark": "#E79377",
+    "accent": "#D97757",
+    "accent_on_dark": "#D97757",
+    "accent_deep": "#B85F42",
     "ink": "#111111",
     "ink_muted": "#7A716A",
     "paper": "#F2EEE6",
@@ -26,7 +27,7 @@
     "google_fonts_link": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=block&subset=vietnamese"
   },
   "industry_pages": {
-    "_": "Khuôn họ trang: trang theo ngành dùng chung khung, phông, màu đồng và dấu nhận diện của trang chính; chỉ đổi tên ngành, cảnh nền và một màu phụ nhỏ ở nhãn ngành. Mở trang ngành theo nấc ở README.md mục 6.",
+    "_": "Khuôn họ trang: trang theo ngành dùng chung khung, phông, màu cam và dấu nhận diện của trang chính; chỉ đổi tên ngành, cảnh nền và một màu phụ nhỏ ở nhãn ngành. Mở trang ngành theo nấc ở README.md mục 6.",
     "organizer_line": "do David Cường tổ chức",
     "industries": {
       "business-management": {"label": "Quản trị doanh nghiệp", "tag_color": "#3E5C76"},

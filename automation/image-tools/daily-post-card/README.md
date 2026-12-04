@@ -12,7 +12,7 @@ Mỗi bài là một thư mục trong `~/Documents/1-career/facebook-page-manage
 
 | Tệp | Nội dung |
 |---|---|
-| `card.json` | khoá `two_panel` cho hướng đang dùng (`title` với phần nhấn màu đồng trong [ngoặc vuông], `problem` (nhãn khung trên "Vấn đề"), `solution` (nhãn khung dưới "Có công nghệ") ngắt dòng bằng "|", `lesson_accent`, `lesson_rest`, `title_size`, `top_label`, `bottom_label`); thêm `industry_label`, `series_number`, `pain_title` (nỗi đau khách tự nhận ra, khoảng 12 chữ), `solution_teaser` (hướng giải ở mức mở đầu, một câu), `catalog_post_numbers` (mục trong sổ chủ đề), `schedule` (giờ đăng); tuỳ chọn `direction`, `pain_tag`, `solution_tag`, `contact_line` |
+| `card.json` | khoá `two_panel` cho hướng đang dùng (`title` với phần nhấn màu cam trong [ngoặc vuông], `problem` (nhãn khung trên "Vấn đề"), `solution` (nhãn khung dưới "Có công nghệ") ngắt dòng bằng "|", `lesson_accent`, `lesson_rest`, `title_size`, `top_label`, `bottom_label`); thêm `industry_label`, `series_number`, `pain_title` (nỗi đau khách tự nhận ra, khoảng 12 chữ), `solution_teaser` (hướng giải ở mức mở đầu, một câu), `catalog_post_numbers` (mục trong sổ chủ đề), `schedule` (giờ đăng); tuỳ chọn `direction`, `pain_tag`, `solution_tag`, `contact_line` |
 | `post.md` | câu hỏi mở đầu → vấn đề thực tế trong một hai câu → giải pháp công nghệ làm gì cụ thể trong hai ba câu (nêu việc máy làm, không nêu tên phần mềm, không báo giá) → lời mời nhắn trang → 3 hashtag |
 | `image.png` | ảnh làm theo quy trình tạo ảnh hai lớp: ChatGPT vẽ nền không chữ, Claude ghép chữ bằng `automation/image-tools/text-overlay/` |
 | `approved.txt` | chỉ tạo khi David duyệt; thiếu tệp này thì công cụ đăng chặn |
@@ -29,17 +29,17 @@ Sổ chủ đề `daily-posts/topic-catalog.json` (705 mục của 26 ngành, l�
 
 **Lịch đăng:** mỗi ngày ba bài ở ba khung giờ 07:30, 12:00 và 20:00, mỗi khung giờ một ngành khác nhau trong cùng ngày (David xác nhận hai lần ngày 05/12/2026). Bài được làm theo lô một tháng, khoảng 90 bài, và ghép thành bảng xem theo tuần, mỗi bảng 21 bài. David duyệt cả tháng trong một lần, rồi AI hẹn giờ đủ cả tháng. Mỗi bài ghi giờ đăng ở khoá `schedule` ("YYYY-MM-DD HH:MM") trong `card.json`; số bài trong tuần đánh theo thứ tự giờ đăng.
 
-**Hướng đang dùng: vấn đề và giải pháp trong cùng một bài** (David xác nhận hai lần 04/12/2026: "để người xem dễ hiểu"). Ảnh hai khung: khung trên nhãn "Vấn đề" là cảnh thực tế đang mất khách hay mất tiền, khung dưới nhãn "Có công nghệ" là cùng cảnh đó khi đã có giải pháp, cho thấy công nghệ làm gì cụ thể. Người xem chỉ nhìn hai khung là hiểu cả vấn đề lẫn giải pháp; mỗi nhãn tối đa ba dòng ngắn; câu kết luận ở dải dưới cùng nói kết quả cho chủ doanh nghiệp. Lời nhờ ChatGPT vẽ dùng chung đầu và cuối (chừa 13% trên cho tiêu đề, góc trên bên trái mỗi khung cho nhãn, nét mực trên giấy trắng ngà, màu đồng chỉ tô một vật), chỉ thay cảnh của hai khung. Hướng trước đó, tranh tưởng và thực tế (khung trên "Chủ spa nghĩ", khung dưới "Thực tế", David chọn 03/12/2026), chỉ còn là hướng đã thử.
+**Hướng đang dùng: vấn đề và giải pháp trong cùng một bài** (David xác nhận hai lần 04/12/2026: "để người xem dễ hiểu"). Ảnh hai khung: khung trên nhãn "Vấn đề" là cảnh thực tế đang mất khách hay mất tiền, khung dưới nhãn "Có công nghệ" là cùng cảnh đó khi đã có giải pháp, cho thấy công nghệ làm gì cụ thể. Người xem chỉ nhìn hai khung là hiểu cả vấn đề lẫn giải pháp; mỗi nhãn tối đa ba dòng ngắn; câu kết luận ở dải dưới cùng nói kết quả cho chủ doanh nghiệp. Lời nhờ ChatGPT vẽ dùng chung đầu và cuối (chừa 13% trên cho tiêu đề, góc trên bên trái mỗi khung cho nhãn, nét mực trên giấy trắng ngà, màu cam chỉ tô một vật), chỉ thay cảnh của hai khung. Hướng trước đó, tranh tưởng và thực tế (khung trên "Chủ spa nghĩ", khung dưới "Thực tế", David chọn 03/12/2026), chỉ còn là hướng đã thử.
 
 Ba hướng đã thử, học từ bài thật của hình mẫu (`knowledge-base/role-models/3-social-media-posts.md` mục "Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ"), mẫu bài 01 nằm ở `daily-posts/direction-samples/`:
 
 | Hướng | Hình mẫu | Nền ChatGPT vẽ | Chữ ghép |
 |---|---|---|---|
 | Chữ trong cảnh thật | Gary Vaynerchuk | tấm thẻ giấy trên bàn lễ tân spa về đêm, chụp từ trên xuống | chữ viết tay Patrick Hand trên thẻ, câu kết luận ở vùng tối phía dưới |
-| Thẻ chữ nền giấy | Simon Sinek, Phạm Thành Long | giấy trắng ngà, đồ vật ở một góc | tiêu đề lớn Be Vietnam Pro (hướng đã thử, không còn dùng; tiêu đề theo bộ nhận diện là Barlow Condensed), từ khoá màu đồng, dấu nhận diện cố định |
+| Thẻ chữ nền giấy | Simon Sinek, Phạm Thành Long | giấy trắng ngà, đồ vật ở một góc | tiêu đề lớn Be Vietnam Pro (hướng đã thử, không còn dùng; tiêu đề theo bộ nhận diện là Barlow Condensed), từ khoá màu cam, dấu nhận diện cố định |
 | Tranh tưởng và thực tế (hướng đã thử, thay bằng hai khung Vấn đề và Có công nghệ) | Phạm Thành Long | hai khung tranh nét mực, không chữ | nhãn "Chủ spa nghĩ" và "Thực tế" ở góc mỗi khung |
 
-Mọi hướng giữ dấu nhận diện nhỏ "David Cường · Cố vấn công nghệ" ở cạnh dưới. Tên, chức danh, màu đồng và phông lấy từ tệp giá trị nhận diện chung (`skills/brand-guide/README.md`), lệnh dựng tự điền qua `automation/image-tools/fill-brand-tokens.py`. Chữ đăng ngắn theo hình mẫu: câu hỏi mở đầu, vài dòng ngắn, lời mời nhắn trang.
+Mọi hướng giữ dấu nhận diện nhỏ "David Cường · Cố vấn công nghệ" ở cạnh dưới. Tên, chức danh, màu cam và phông lấy từ tệp giá trị nhận diện chung (`skills/brand-guide/README.md`), lệnh dựng tự điền qua `automation/image-tools/fill-brand-tokens.py`. Chữ đăng ngắn theo hình mẫu: câu hỏi mở đầu, vài dòng ngắn, lời mời nhắn trang.
 
 `render-card.py` (thẻ chỉ có chữ, không có lớp nền) không còn dùng cho bài đăng vì sai quy trình tạo ảnh hai lớp; chỉ giữ để dựng nhanh bản nháp bố cục chữ.
 

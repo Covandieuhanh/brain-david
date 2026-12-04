@@ -10,7 +10,7 @@ import {Easing, interpolate} from 'remotion';
 // · shadowRgb bóng đổ · cardRgb nền thẻ đặt đè lên video. tot / bad: màu nghĩa "nên" / "tránh" (dấu tích, dấu gạch, phụ đề + / -).
 export const COLORS = {
   background: '#111111', card: '#30302D', surface: '#1A1A18', line: 'rgba(255,255,255,0.08)', text: '#F4F2EE', muted: '#B0B0AB', dim: '#55534F',
-  accent: '#E79377', accentSoft: 'rgba(231,147,119,0.16)', accentRgb: '231,147,119', accentDeep: '#B5604A', lightRgb: '255,255,255', shadowRgb: '0,0,0',
+  accent: '#D97757', accentSoft: 'rgba(217,119,87,0.16)', accentRgb: '217,119,87', accentDeep: '#B85F42', lightRgb: '255,255,255', shadowRgb: '0,0,0',
   cardRgb: '46,46,43', onAccent: '#120C09', personFrame: '#F4F2EE', good: '#6FBF8E', bad: '#E5675A', chip: '#201D1A', paper: false, shadowOpacity: 0.45,
   head: '"Barlow Condensed", sans-serif', body: '"Be Vietnam Pro", sans-serif', headingCase: 'uppercase',
 };
@@ -20,11 +20,11 @@ export const THEMES = {
   channel: {...COLORS},
   'sang-huynh-light': {   // màn đồ hoạ: nền giấy #EEEBE8 → #E5E1DB, thẻ trắng bóng mềm, chữ đen than, chip đen, dấu tích xanh
     background: '#ECE9E5', card: '#FFFFFF', surface: '#E5E1DB', line: 'rgba(30,24,20,0.10)', text: '#1C1B1A', muted: '#6E6A66', dim: '#BDB7B0',
-    accent: '#B5604A', accentSoft: 'rgba(181,96,74,0.13)', accentRgb: '181,96,74', accentDeep: '#8E4634', lightRgb: '30,24,20', shadowRgb: '70,50,35',
+    accent: '#D97757', accentSoft: 'rgba(217,119,87,0.13)', accentRgb: '217,119,87', accentDeep: '#B85F42', lightRgb: '30,24,20', shadowRgb: '70,50,35',
     cardRgb: '255,255,255', onAccent: '#FFFFFF', personFrame: '#FFFFFF', good: '#49725D', bad: '#B5483A', paper: true, shadowOpacity: 0.16},
   'sang-huynh-card': {   // thẻ trắng đè lên video: thẻ #FFFFFF bóng mềm, chữ đen than, nhãn nhỏ in hoa màu nhấn, viên thuốc trắng chấm nhấn
     background: '#ECE9E5', card: '#FFFFFF', surface: '#F3F1EE', line: 'rgba(30,24,20,0.10)', text: '#1C1B1A', muted: '#6E6A66', dim: '#BDB7B0',
-    accent: '#B5604A', accentSoft: 'rgba(181,96,74,0.12)', accentRgb: '181,96,74', accentDeep: '#8E4634', lightRgb: '30,24,20', shadowRgb: '40,28,18',
+    accent: '#D97757', accentSoft: 'rgba(217,119,87,0.12)', accentRgb: '217,119,87', accentDeep: '#B85F42', lightRgb: '30,24,20', shadowRgb: '40,28,18',
     cardRgb: '255,255,255', onAccent: '#FFFFFF', personFrame: '#FFFFFF', good: '#49725D', bad: '#B5483A', shadowOpacity: 0.22},
   'event-gold': {   // NGOẠI LỆ DUY NHẤT (shared-identity.md mục 0, David xác nhận hai lần 02/12/2026): chỉ khuôn clip sự kiện không lời
     // (event-highlight-template). Nền tối, tiêu đề vàng kim nổi khối (mặt chữ ánh kim goldShine → goldDeep, khối đồng goldExtrusionLight → goldExtrusionDark) viết bằng Playfair Display, khung tư liệu viền vàng kim, vạch và chấm nhãn vàng kim;

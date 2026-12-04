@@ -1,5 +1,5 @@
 ---
-description: "Khuôn ảnh bìa trang Facebook theo ngành (khuôn họ trang của David Cường): cùng khung, phông, màu đồng với ảnh bìa trang chính, chỉ đổi tên ngành, cảnh nền ChatGPT vẽ và màu nhãn ngành; dòng \"do David Cường tổ chức\" nối trang ngành về trang chính."
+description: "Khuôn ảnh bìa trang Facebook theo ngành (khuôn họ trang của David Cường): cùng khung, phông, màu cam với ảnh bìa trang chính, chỉ đổi tên ngành, cảnh nền ChatGPT vẽ và màu nhãn ngành; dòng \"do David Cường tổ chức\" nối trang ngành về trang chính."
 ---
 
 # Ảnh bìa trang theo ngành

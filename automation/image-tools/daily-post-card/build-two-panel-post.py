@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """DỰNG ẢNH BÀI HAI KHUNG "Vấn đề / Có công nghệ": build-two-panel-post.py <thư mục bài>
 Thư mục bài cần background.png (ChatGPT vẽ hai khung tranh nét, không chữ) và card.json có khoá "two_panel":
-  title (chữ tiêu đề, phần nhấn màu đồng đặt trong [ngoặc vuông]), problem (khung trên "Vấn đề"), solution (khung dưới "Có công nghệ") (dùng "|" để ngắt dòng),
+  title (chữ tiêu đề, phần nhấn màu cam đặt trong [ngoặc vuông]), problem (khung trên "Vấn đề"), solution (khung dưới "Có công nghệ") (dùng "|" để ngắt dòng),
   lesson_accent, lesson_rest; tuỳ chọn title_size (mặc định 88), top_label [trái, trên], bottom_label [trái, trên] tính bằng điểm ảnh khổ 1080x1350.
 Lệnh điền khuôn two-panel-template.html thành overlay.html trong thư mục bài, xuất ảnh bằng text-overlay/render-overlay.sh,
 rồi chép bản 1080x1350 thành image.png (tệp công cụ đăng trang Facebook dùng)."""

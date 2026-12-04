@@ -21,9 +21,9 @@ màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ
 
 | Biến thể (`theme`) | Dùng cho | Nền | Thẻ | Chữ | Chữ phụ | Màu nhấn |
 |---|---|---|---|---|---|---|
-| `channel` (bộ tối, mặc định) | thẻ đè lên video, màn chương, cảnh toàn màn hình tối, thành phần cố định | #111111 | #30302D | kem #F4F2EE | xám #B0B0AB | đỏ cá hồi #E79377 |
-| `sang-huynh-light` (bộ sáng kem) | màn đồ hoạ toàn màn hình, người trong ô | kem #ECE9E5, nền giấy sáng giữa tối dần ra mép, lưới chấm rất mờ | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | đất nung #B5604A |
-| `sang-huynh-card` (bộ sáng dạng thẻ) | thẻ trắng đè lên video | không phủ nền, video giữ nguyên | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | đất nung #B5604A |
+| `channel` (bộ tối, mặc định) | thẻ đè lên video, màn chương, cảnh toàn màn hình tối, thành phần cố định | #111111 | #30302D | kem #F4F2EE | xám #B0B0AB | cam logo Claude #D97757 |
+| `sang-huynh-light` (bộ sáng kem) | màn đồ hoạ toàn màn hình, người trong ô | kem #ECE9E5, nền giấy sáng giữa tối dần ra mép, lưới chấm rất mờ | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | cam logo Claude #D97757 |
+| `sang-huynh-card` (bộ sáng dạng thẻ) | thẻ trắng đè lên video | không phủ nền, video giữ nguyên | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | cam logo Claude #D97757 |
 
 - **Font:** `HEAD` là Barlow Condensed (chữ hẹp đậm, in hoa) cho tiêu đề và chữ to; `BODY` là Be Vietnam Pro cho chữ thường. Không có font thứ ba, trừ tiêu đề clip sự kiện dùng Playfair Display (ngoại lệ ở trên).
 - **Từ nhấn:** cùng font `HEAD`, đậm 800, màu nhấn, gạch chân màu nhấn (`emphasisStyle` trong `word-reveal.jsx`); mỗi cụm chữ tối đa một chỗ nhấn.
@@ -32,7 +32,7 @@ màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ
 - **Bo góc:** thẻ bo mềm vừa phải, chip và viên thuốc bo tròn; không dùng góc vuông sắc lẫn bo tròn quá mức trong cùng một cảnh.
 - **Bóng:** bóng mềm, không viền cứng; bộ tối bóng đen đậm vừa, hai bộ sáng bóng nâu rất nhẹ (độ đậm ở khoá `shadowOpacity`).
 - **Nghĩa màu:** xanh lục là "nên", đỏ là "tránh", dùng cho dấu tích và dấu gạch; hai màu này nằm ở khoá màu "nên" và khoá màu "tránh" trong `design-tokens.js`.
-- **Màu nhấn khoá cứng:** Sang Huỳnh đổi màu nhấn theo từng video; kho khoá theo hai màu đo được (đất nung trên nền sáng, đỏ cá hồi trên nền tối), không đổi màu nhấn theo video.
+- **Màu nhấn khoá cứng:** Sang Huỳnh đổi màu nhấn theo từng video; kho khoá một màu nhấn duy nhất là màu cam của logo Claude #D97757 cho cả ba biến thể, màu nhấn đậm #B85F42 (David xác nhận hai lần ngày 05/12/2026), không đổi màu nhấn theo video.
 
 Cách áp dụng:
 1. Mỗi loại cảnh có một biến thể cố định (bảng `THEME_OF` trong `design-tokens.js`; loại không có trong bảng dùng `channel`). `props.theme` của cảnh trong khuôn dựng chung chỉ nhận ba tên `channel`, `sang-huynh-light`, `sang-huynh-card` (biến thể `event-gold` chỉ dùng trong khuôn clip sự kiện); công cụ `check-effects-have-models.py` chặn tên khác.
