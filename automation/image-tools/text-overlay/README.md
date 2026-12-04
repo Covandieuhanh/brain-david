@@ -11,5 +11,6 @@ Dùng cho ảnh có chữ (thiệp mời, poster, banner, backdrop, ảnh bài �
 3. Mã QR: ghi nội dung vào `qr-content.txt` (tệp này và ảnh xuất ra phải bị `.gitignore` chặn nếu có số điện thoại).
 4. Xuất: `bash automation/image-tools/text-overlay/render-overlay.sh <thư mục dự án> [chiều rộng] [chiều cao]`.
 5. Soát `text-only.png` (chỉ chữ) và ảnh nét gấp đôi ở độ phóng to 100%; quét thử mã QR.
+6. Ảnh có khối lặp lại (thẻ, ô, cột): đo bằng `python3 automation/image-tools/text-overlay/measure-repeated-cells.py <overlay.html> "<bộ chọn của khối>" [rộng] [cao]`; phải báo ĐẠT (cùng rộng, cùng cao, thẳng hàng, chữ căn giữa).
 
 Kiểu chữ mặc định: Playfair Display cho tiêu đề (chữ có chân), Be Vietnam Pro cho chi tiết (chữ không chân); cả hai có đủ dấu tiếng Việt và tải từ Google Fonts nên máy cần mạng khi xuất. Chuẩn thẩm mỹ: [chuẩn thiết kế ảnh bằng AI](../../../skills/image-design-standard.md).

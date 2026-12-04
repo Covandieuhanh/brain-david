@@ -32,6 +32,11 @@ Thử nheo mắt (làm mờ ảnh): vẫn phải thấy đúng thứ tự điể
 6. **Thông tin nhiều thì nén, không nhồi:** giữ nguyên lời của khách hay của David, nhưng chuyển chi tiết sang dạng gọn (một dải mảnh, một cột chữ nhỏ); không thêm biểu tượng cho từng dòng.
 7. **Giữ phong cách sự kiện:** cùng sự kiện thì cùng bảng màu, cùng hình chính với ảnh cũ (bước 1 của quy trình tạo ảnh); chỉ sửa phần phân cấp.
 8. **Người xem dễ hiểu đứng đầu** (David 03/12/2026: "luôn ưu tiên cho người xem dễ hiểu"): khi hai cách trình bày cùng đạt, chọn cách người xem lướt qua là hiểu ngay ý chính, kể cả khi cách kia đẹp hơn hay lạ hơn; hình kể được câu chuyện thì chữ chỉ còn nhãn ngắn.
+9. **Bố cục theo lưới, khối lặp lại phải bằng nhau** (David 04/12/2026: "các vùng nội dung về nỗi đau có 6 vùng thì 6 vùng này phải bố trí sao cho tương đương nhau, văn bản căn ở giữa các vùng"):
+   - Các khối cùng vai trò (thẻ nỗi đau, cột lợi ích, ô diễn giả, logo nhà tài trợ) cùng rộng, cùng cao, cùng khoảng cách, thẳng hàng theo hàng và theo cột trên một lưới chung. Khối có nhiều chữ hơn không được to hơn: mọi khối lấy theo khối cao nhất.
+   - Trong khối đối xứng (thẻ, ô có khung), chữ căn giữa cả chiều ngang lẫn chiều dọc; đề mục của từng cột cũng căn giữa, đường kẻ trang trí hai bên cân nhau. Khung đối xứng thì viền cũng đối xứng (viền trên hoặc viền quanh, không viền một bên).
+   - Khoảng cách nhất quán: cùng một khoảng giữa các khối cùng nhóm; giữa hai nhóm khác nhau (hàng thẻ và dải thông tin cuối) để khoảng lớn hơn, ít nhất 16 điểm ảnh trên khung 1600×900; không khối nào chạm khối khác hay chạm hoạ tiết trang trí của ảnh nền.
+   - Logo đặt cạnh nhau cân theo độ đậm thị giác, không theo cùng chiều cao: logo nhiều chữ nhỏ cần cao hơn logo chữ khối.
 
 ## 4. Lớp như tệp thiết kế chuyên nghiệp
 
@@ -98,6 +103,7 @@ Photorealistic editorial photograph, a Vietnamese businessman in his late thirti
 - Soát bảng dấu hiệu lộ AI ở mục 6 "Bớt vẻ AI": da, ánh sáng, viền sáng, màu, bố cục, tay, logo; còn dấu hiệu nào thì sửa trước khi giao.
 - Hình mẫu cùng loại với sản phẩm: ảnh mang nhiều chữ (thiệp mời đủ nội dung, tờ giới thiệu) thì hình mẫu cũng phải là ảnh nhiều chữ đã thành công, không lấy ảnh chủ đạo ít chữ của thương hiệu làm mẫu.
 - Đặt bản vừa làm cạnh hình mẫu ở cùng cỡ, chấm từng điểm (số khối lớn, khoảng trống, cỡ chữ, độ tương phản) là đạt hay chưa đạt; còn điểm chưa đạt thì làm tiếp, không giao.
+- Khối lặp lại đo bằng máy, không ước bằng mắt: `python3 automation/image-tools/text-overlay/measure-repeated-cells.py <overlay.html> "<bộ chọn của khối>"` phải báo ĐẠT (cùng rộng, cùng cao, thẳng hàng, chữ căn giữa); nhìn ảnh thêm một lượt để soát khoảng cách giữa các nhóm và chỗ chạm hoạ tiết.
 - Chữ nhỏ nhất vẫn đọc được khi xem ảnh trên điện thoại (bề ngang khoảng 400 điểm ảnh).
 - Khi giao nhiều phương án để David chọn, các phương án khác nhau ở bố cục, font và tông màu, không chỉ khác ảnh nền.
 - Ghi 2–3 dòng "so với hình mẫu" khi giao.
