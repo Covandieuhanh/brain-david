@@ -27,10 +27,12 @@ for scale in 1 2; do
     --screenshot="$project_directory/cover-${width}x${height}.png" "file://$project_directory/cover.html" >/dev/null 2>&1
   echo "Đã xuất: $project_directory/cover-${width}x${height}.png"
 done
+# Bản chỉ có chữ (ẩn ảnh nền có lớp background) để preview-cover.py và preview-zalo-cover.py đo khung chữ trên cả nền tối lẫn nền sáng.
+python3 -c 'import sys; t=open(sys.argv[1],encoding="utf-8").read(); open(sys.argv[2],"w",encoding="utf-8").write(t.replace("</head>","<style>.background{visibility:hidden!important}</style></head>",1))' \
+  "$project_directory/cover.html" "$project_directory/cover-text-only.html"
+"$chrome_binary" --headless=new --disable-gpu --hide-scrollbars --window-size=${frame_width},${frame_height} --virtual-time-budget=8000 \
+  --screenshot="$project_directory/text-only-${frame_width}x${frame_height}.png" "file://$project_directory/cover-text-only.html" >/dev/null 2>&1
 if [[ "$platform" == "zalo" ]]; then
-  # Bản chỉ có chữ (ẩn ảnh nền) để preview-zalo-cover.py đo khung chữ.
-  "$chrome_binary" --headless=new --disable-gpu --hide-scrollbars --window-size=640,700 --virtual-time-budget=8000 \
-    --screenshot="$project_directory/text-only-640x700.png" "file://$project_directory/cover.html#text-only" >/dev/null 2>&1
   # Zalo nhận ảnh tối đa 1 MB: xuất thêm bản JPG chất lượng 88 (cần thư viện Pillow).
   python3 -c 'import sys; from PIL import Image; Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2], quality=88)' \
     "$project_directory/cover-1280x1400.png" "$project_directory/cover-1280x1400.jpg"
