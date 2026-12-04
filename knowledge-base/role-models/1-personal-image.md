@@ -61,6 +61,21 @@ Nghiên cứu 02/12/2026 cho thiệp ngang hội thảo Veltrix ngày 06/12/2026
 
 Bài học: thiệp nhiều chữ phải học từ hình mẫu cùng loại nhiều chữ; ảnh chủ đạo ít chữ (Adobe MAX, Apple) chỉ dùng cho tông màu, không dùng cho bố cục. Kết quả vòng hai: `~/Documents/brain-veltrix/projects/workshop-2026-12-06/invitation-two-layer/` (ba hướng, bộ sinh `build-overlays.py`).
 
+**Bộ ấn phẩm truyền thông của một sự kiện (trước, trong, sau)** — nghiên cứu 04/12/2026 cho hội thảo Veltrix số đầu tiên 13/12/2026. Bằng chứng là quy mô do chính tổ chức công bố; chưa nguồn nào có kích thước in đã kiểm chứng. Ảnh chụp trang thật: `~/Documents/brain-veltrix/projects/workshop-2026-12-06/communication-materials-plan/role-model-samples/`.
+
+| Hình mẫu | Bằng chứng | Học được | Đã dùng |
+|---|---|---|---|
+| Cvent, danh sách việc tổ chức sự kiện (quốc tế) · cvent.com/en/blog/events/event-planning-checklist | 8,3 triệu sự kiện, 89% nhóm Fortune 100 dùng (Cvent tự công bố, chưa kiểm chứng độc lập) | chia ấn phẩm theo ba giai đoạn trước, trong, sau; có bảng tên, mã QR điểm danh, khảo sát, nội dung xem lại | ba giai đoạn của danh mục 37 ấn phẩm |
+| Eventbrite, khuôn kế hoạch tiếp thị sự kiện (quốc tế) · eventbrite.com/blog/event-marketing-plan-template | chưa đo; "hàng trăm nghìn nhà tổ chức" (tự công bố) | mỗi ấn phẩm gắn một mốc: tin nhắc trước 48 giờ, cảm ơn sau 1 ngày, thuê người chụp để có ảnh cho lần sau | cột "Mốc" của danh mục |
+| Bizzabo, kế hoạch tiếp thị sự kiện 12 bước (quốc tế) · bizzabo.com/blog/event-marketing-plan | chưa đo | trang sự kiện là tài sản chuyển đổi chính; đồ hoạ nhà tài trợ; lời mời sự kiện nối tiếp | mọi ấn phẩm trước sự kiện dẫn về workshop.veltrix.vn; thư mời số tiếp theo |
+| Google, quy định logo khi tài trợ (quốc tế) · about.google/brand-resource-center/guidance/sponsorships | tập đoàn công nghệ hàng đầu | logo cùng hạng cùng cỡ, chỉ dùng logo đã duyệt, chừa khoảng trống tối thiểu | quy định logo DFS Group và Longtrip |
+| Web Summit Qatar 2026, trang tài liệu cho đối tác (quốc tế) · sites.google.com/websummit.com/partnerhub2026 | hội nghị công nghệ quốc tế lớn | phát sẵn bộ ảnh mạng xã hội, bộ logo, câu chú thích có chỗ điền, hashtag chính thức cho đối tác | bộ khuôn mạng xã hội có ô thay đổi, hashtag sự kiện |
+| AWS, Microsoft Ignite, Salesforce: trang tài trợ (quốc tế; chỉ đọc được trang tổng quan hoặc đoạn tóm tắt) | AWS tiếp cận hơn nửa triệu khách mỗi năm (tự công bố) | nhà tài trợ được hiện diện cả trước, trong và sau sự kiện | báo cáo tổng kết gửi nhà tài trợ |
+| ITE HCMC 2025, Vietnam Energy Week 2025 (Việt Nam; chỉ có đoạn tóm tắt) | sự kiện cấp thành phố, cấp ngành | công bố bộ nhận diện và ảnh chủ đạo trước, mọi ấn phẩm theo sau | đợt nền tảng làm trước mọi ấn phẩm |
+| Tuấn Việt Media, Mytour (Việt Nam; bài quảng cáo của đơn vị in, không phải nguồn độc lập) | chưa đo | gói in sự kiện ở Việt Nam: backdrop bạt Hiflex, standee, băng rôn, thư mời, bảng hashtag | danh mục in ấn; kích thước phải hỏi nhà in |
+
+Bài học: sự kiện mẫu nên làm ấn phẩm thành khuôn có ô thay đổi (số kỳ, chủ đề, ngày, khách, nhà tài trợ). Nguồn Việt Nam độc lập còn thiếu: lần sau xin bảng quy cách của một nhà in Hà Nội. Kết quả: `~/Documents/brain-veltrix/projects/workshop-2026-12-06/communication-materials-plan/materials-plan.md`.
+
 ## 1.7 Ấn phẩm thương hiệu nổi tiếng, cách làm ảnh AI bớt vẻ AI 🟡
 Nghiên cứu 02/12/2026 theo yêu cầu của David: ảnh do AI tạo phải trông như ấn phẩm của nhà thiết kế, không giống ảnh AI đại trà. Cột bằng chứng ghi rõ nguồn đã mở trang hay chỉ thấy trong kết quả tìm kiếm. Chuẩn rút ra: [chuẩn thiết kế ảnh bằng AI, mục 6 "Bớt vẻ AI"](../../skills/image-design-standard.md).
 
