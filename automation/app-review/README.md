@@ -28,6 +28,7 @@ Dùng khi David muốn kiểm cả luồng làm việc thật giữa cấp trên
 - Luồng Công việc giữa hai tài khoản: AI được tạo dữ liệu thử có tên bắt đầu bằng chữ "Thử" và bấm gửi, duyệt, nghiệm thu giữa hai tài khoản. Các tính năng phụ (ví dụ Đi thị trường, khoản chi, gặp đột xuất): AI chỉ mở từng màn hình, đọc nút và luồng, không bấm gửi, không nhập dữ liệu thử hay dữ liệu thật (David xác nhận hai lần 04/12/2026). AI không sửa hay xoá dữ liệu thật của người khác, không cấp quyền cho tài khoản (cấp quyền là thao tác tài khoản, phải hỏi David).
 - Mỗi luồng ghi vào `checks/test-log.md` theo thứ tự: ai bấm gì, trạng thái trước và sau, ảnh minh chứng; đủ bốn luồng: cấp trên giao việc, nhân viên tự tạo việc lẻ, cấp trên tự giao cho mình, nghiệm thu dự án; cộng phần xem luồng của các tính năng phụ (ví dụ đi thị trường, khoản chi).
 - Báo cáo có thêm mục danh sách dữ liệu thử và mục "điểm nhờ lãnh đạo kiểm bằng tài khoản khác" cho phần hai tài khoản không thấy được.
+- Sau báo cáo đầy đủ, làm hai bản rút gọn mỗi bản khoảng hai trang giấy in trong thư mục `short-versions/`: bản góp ý gửi cấp trên chỉ gồm chỗ chưa đúng (quy trình bốn bước đứng đầu, quy tắc mới ghi "Đề xuất thêm", phần chưa thử được ghi thành điểm nhờ cấp trên kiểm), và bản hướng dẫn nhân viên chỉ dùng nút đã thấy trong lượt thử, viết theo quy ước đã chốt, nhãn dễ hiểu nhầm có bảng giải nghĩa. Codex soát cả hai tới "Đạt".
 - Cuối việc hỏi David giữ hay xoá dữ liệu thử; chưa có lời David thì giữ nguyên.
 
 ## Tiêu chí nghiệm thu
