@@ -11,7 +11,8 @@ from pathlib import Path
 if len(sys.argv) < 3: sys.exit(__doc__)
 project = Path(sys.argv[1]).expanduser()
 note = unicodedata.normalize('NFC', ' '.join(sys.argv[2:])).strip()
-VISUAL_PATTERN = re.compile(r'(ảnh|thiệp|poster|banner|backdrop|thumbnail|giao diện)', re.IGNORECASE)
+# Chỉ bắt đúng từ đứng riêng: chữ "bối cảnh" hay "nhanh" không được tính là việc có ảnh.
+VISUAL_PATTERN = re.compile(r'(?<!\w)(ảnh|thiệp|poster|banner|backdrop|thumbnail|giao diện)(?!\w)', re.IGNORECASE)
 IMAGE_SUFFIXES = {'.png', '.jpg', '.jpeg', '.webp'}
 
 role_note = ''
