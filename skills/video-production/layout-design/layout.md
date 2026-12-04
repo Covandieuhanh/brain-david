@@ -193,3 +193,12 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 | Kiểu | Hợp khi | Ngang / dọc | Code |
 |---|---|---|---|
 | **Khuôn clip sự kiện** (`event-highlight-template`): cụm ảnh mở đầu → tiêu đề lớn → cảnh trong thẻ khung trên nền mờ, nhãn nơi chốn → chớp sáng → chia ba khung → tiêu đề lặp lại ở màn kết; màu vàng kim `event-gold`; cắt theo phách nhạc | ghép nhiều cảnh quay điện thoại của một chuyến thăm, buổi gặp, sự kiện không có lời nói | ngang (dọc chưa thử) | có, chờ duyệt (phiếu `reference-sources/veltrix-event-highlight-2026-12-02.md`) |
+
+## Sơ đồ, thẻ đo và con dấu học từ "Mỗi ngày một AI" (chờ David duyệt)
+
+| Kiểu | Hợp khi | Ngang / dọc | Code |
+|---|---|---|---|
+| **Sơ đồ toả nút** (`HubNodes`): ô tâm màu nhấn, nút toả theo đường cong, mỗi nút hiện từ nhoè sang rõ đúng lúc được nhắc | một ý gốc có 2–6 trường hợp, nguồn hay lựa chọn | cả hai | có, chờ duyệt (phiếu `reference-sources/daily-ai-facebook-2026-12-05.md`) |
+| **Thẻ đo tiến độ** (`MeterCard`): thẻ trắng, số đếm lên, thanh đo chạy theo số, chip cảnh báo, con dấu góc | thời lượng, tiến độ, tỉ lệ, mức đầy | cả hai | có, chờ duyệt |
+| **Số lớn kèm con dấu** (`StampNumber`): số đếm nhanh có nhoè, vòng loang, nhãn, con dấu nghiêng đập xuống cạnh số | một con số then chốt và một cụm chốt ngắn | cả hai | có, chờ duyệt |
+
