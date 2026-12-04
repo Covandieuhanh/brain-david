@@ -74,7 +74,7 @@ Bài học: thiệp nhiều chữ phải học từ hình mẫu cùng loại nhi
 | ITE HCMC 2025, Vietnam Energy Week 2025 (Việt Nam; chỉ có đoạn tóm tắt) | sự kiện cấp thành phố, cấp ngành | công bố bộ nhận diện và ảnh chủ đạo trước, mọi ấn phẩm theo sau | đợt nền tảng làm trước mọi ấn phẩm |
 | Tuấn Việt Media, Mytour (Việt Nam; bài quảng cáo của đơn vị in, không phải nguồn độc lập) | chưa đo | gói in sự kiện ở Việt Nam: backdrop bạt Hiflex, standee, băng rôn, thư mời, bảng hashtag | danh mục in ấn; kích thước phải hỏi nhà in |
 
-Bài học: sự kiện mẫu nên làm ấn phẩm thành khuôn có ô thay đổi (số kỳ, chủ đề, ngày, khách, nhà tài trợ). Nguồn Việt Nam độc lập còn thiếu: lần sau xin bảng quy cách của một nhà in Hà Nội. Kết quả: `~/Documents/brain-veltrix/projects/workshop-2026-12-06/communication-materials-plan/materials-plan.md`.
+Bài học: sự kiện mẫu nên làm ấn phẩm thành khuôn có ô thay đổi (số kỳ, chủ đề, ngày, khách, nhà tài trợ). Mỗi ấn phẩm làm một việc và mang một thông điệp chính riêng; khuôn chung chỉ giữ dữ liệu dùng lại, không chép cùng một khối nội dung sang mọi khổ (góp ý David 04/12/2026). Nguồn Việt Nam độc lập còn thiếu: lần sau xin bảng quy cách của một cơ sở in ở Hà Nội. Kết quả: `~/Documents/brain-veltrix/projects/workshop-2026-12-06/communication-materials-plan/materials-plan.md`.
 
 ## 1.7 Ấn phẩm thương hiệu nổi tiếng, cách làm ảnh AI bớt vẻ AI 🟡
 Nghiên cứu 02/12/2026 theo yêu cầu của David: ảnh do AI tạo phải trông như ấn phẩm của nhà thiết kế, không giống ảnh AI đại trà. Cột bằng chứng ghi rõ nguồn đã mở trang hay chỉ thấy trong kết quả tìm kiếm. Chuẩn rút ra: [chuẩn thiết kế ảnh bằng AI, mục 6 "Bớt vẻ AI"](../../skills/image-design-standard.md).
