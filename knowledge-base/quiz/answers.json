@@ -228,5 +228,25 @@
     "correct": "B",
     "rule_file": "AGENTS.md, luật ngôn ngữ chuẩn; automation/wording/README.md",
     "source": "David 29/11/2026: \"từng ý nhỏ trong đó đứng riêng thì cũng phải hiểu được vấn đề đang truyền tải\"."
+  },
+  "c47": {
+    "correct": "B",
+    "rule_file": "process-tree.md quy trình tạo ảnh (mã C3); automation/ai-team/README.md mục \"Tạo ảnh\"; knowledge-base/memory/rule-learn-from-role-models.md",
+    "source": "David 02/12/2026: \"tôi đã nói là tạo ảnh thì dùng chatgpt nhé\" và \"làm gì cũng phải làm tham khảo hình mẫu thành công rồi mới cải tiến\"."
+  },
+  "c48": {
+    "correct": "C",
+    "rule_file": "automation/notebook-bot/bot-rules.md mục ghi nguyên văn, điểm \"Tệp quá 20 MB\"; automation/notebook-bot/find-large-file.py",
+    "source": "David 02/12/2026: \"lần trước đã fix để làm sao file lớn thì có cách tự xử lý rồi mà bây giờ lại hỏi lại và yêu cầu tôi làm là không được\"."
+  },
+  "c49": {
+    "correct": "B",
+    "rule_file": "skills/message-digest/SKILL.md mục phân loại việc cần làm và cập nhật trao đổi; AGENTS.md luật bốn bước làm việc, điểm việc liên quan tới người khác thì David tự làm",
+    "source": "David 02/12/2026: \"việc cần làm tức là vấn đề, vấn đề thì cần có kết quả để xác nhận, thì đó mới là việc cần làm\"."
+  },
+  "c50": {
+    "correct": "C",
+    "rule_file": "skills/video-production/asset-library/shared-identity.md mục 0 \"Một bộ nhận diện cho cả kho\"; knowledge-base/memory/video-aesthetics-keep-identity-only.md",
+    "source": "David 29–30/11/2026: \"học từ video dọc thì đừng áp dụng cho video ngang\"; \"sự phù hợp mới là quan trọng\"."
   }
 }

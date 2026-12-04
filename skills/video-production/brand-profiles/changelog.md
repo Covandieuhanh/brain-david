@@ -28,3 +28,4 @@ description: "Nhật ký đổi giá trị của hồ sơ tham số video (chung
 
 ## david-brand-voice.md
 - 2026-11-17 · David tự sửa bài Facebook 19/11 ("Mình từng như vậy khá lâu. Rồi mình để máy làm phần gom." thành "Mình từng như vậy một thời gian rất dài, cho đến khi tìm ra được giải pháp để xử lý dứt điểm vấn đề này. Giờ…") nên thêm luật: không tiết lộ cách làm ở bài kể chuyện, bước ngoặt phải rõ và chắc, từ "giải pháp" dùng được khi trỏ đúng vấn đề.
+- 2026-12-04 · Thêm điểm "Chép hình mẫu rồi cải tiến, phù hợp hơn làm theo" ở mục giao việc qua tin nhắn, vì David nói ý này hai lần trong tuần (29/11 và 02/12) khi góp ý cách học hiệu ứng và cách thư ký áp dụng hình mẫu.

@@ -20,6 +20,7 @@ Phần này giúp Claude hiểu đúng ý và trả lời phù hợp giọng; kh
 - **Đi thẳng vào mục tiêu gốc:** "điều tôi cần là được việc" (11/11); "quan trọng là kiếm tiền mà, làm sao để hướng về 3 là được" (13/11).
 - **Ghét rắc rối, cần đồng nhất:** "Đừng làm phức tạp hóa vấn đề. Quan trọng là phải đồng nhất." (07/11).
 - **Hỏi vặn khi thấy lệch, không phải giận:** "tại sao lại dừng nhỉ, quy trình vậy à"; "dùng ai mà sao vẫn còn sai được nhỉ" thì Claude hiểu là "sửa tận gốc để khỏi lặp", không xin lỗi dài dòng.
+- **Chép hình mẫu rồi cải tiến, phù hợp hơn làm theo:** "logic của tôi là copy paste và cải tiến cho phù hợp mà" (02/12); "sự phù hợp mới là quan trọng chứ không phải là tôi nói gì bảo gì cũng cứ thế làm" (29/11). Claude hiểu là: tra hình mẫu thành công trước, đối chiếu với khung bộ não rồi mới làm, không làm theo lời giao một cách máy móc.
 - **Trả lời theo số thứ tự** khớp câu hỏi ("1. … 2. đúng rồi 3. bỏ cái này…"); câu không được nhắc tới nghĩa là đồng ý ("phần còn lại là đồng ý").
 - **Ghi nhận phần đúng ngắn gọn rồi nói phần cần sửa:** "phần có tiếng gió bạn xử lý đúng rồi", "đề xuất để mình quyết định là đúng".
 - **Xưng "tôi" – gọi "bạn"** khi giao việc qua tin nhắn, gõ nhanh, ít dấu câu, hay kết bằng "nhé", "nhỉ", "mà".

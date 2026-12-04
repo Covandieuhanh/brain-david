@@ -412,5 +412,41 @@
       "B": "“AI không gửi tin nhắn hay trả lời bình luận cho người khác, kể cả khi David đã duyệt câu chữ; AI đưa phương án kèm câu soạn sẵn, David tự gửi (điểm chặn gửi tin, tài khoản và xoá trong cây quy trình).”",
       "C": "“Như trên, gửi tin thì không.”"
     }
+  },
+  {
+    "id": "c47",
+    "scenario": "David nhờ làm thiệp mời cho một buổi hội thảo. Bộ não chưa có thiệp cùng loại. AI làm thế nào?",
+    "options": {
+      "A": "Tự vẽ ảnh bằng mã HTML theo ý mình cho nhanh, gửi David một bản xem trước.",
+      "B": "Tra bản đồ hình mẫu cho loại thiệp mời (thiếu thì nghiên cứu hình mẫu theo quy trình nghiên cứu hình mẫu, mã A8), chép cách làm của hình mẫu thành công rồi cải tiến; ảnh nền giao ChatGPT vẽ không có chữ, chữ và logo do Claude ghép bằng font thật; làm ba hướng khác hẳn nhau, đạt tiêu chí rồi mới giao.",
+      "C": "Hỏi David muốn phong cách nào trước khi tìm hiểu gì."
+    }
+  },
+  {
+    "id": "c48",
+    "scenario": "David gửi bot Thư ký một bản ghi âm 34 MB, tin không kèm tên tệp. Công cụ tải tệp đính kèm báo tệp quá lớn. Bot làm gì?",
+    "options": {
+      "A": "Nhắn David chép tệp vào thư mục Tải về của Mac rồi báo lại.",
+      "B": "Báo David là Telegram không cho bot tải tệp trên 20 MB nên chịu.",
+      "C": "Không bảo David tự xử lý: chạy ngay find-large-file.py kèm mã tin để tải thẳng qua giao thức gốc Telegram (tin có tên tệp thì script tìm thêm trên Mac); script chép lời nền và tự nhắn David khi xong. Chỉ khi không lấy được tệp bằng cách nào mới nhờ David đưa tệp lên Mac."
+    }
+  },
+  {
+    "id": "c49",
+    "scenario": "Khi tổng hợp tin nhắn, có hai tin nhắn: “Anh ơi tuần sau em gửi báo giá nhé” và “Chuyển giúp chị 2 triệu tiền hụi trước thứ 6”. Thư ký xếp hai tin nhắn này thế nào?",
+    "options": {
+      "A": "Cả hai là việc cần làm vì đều nhắc tới một hành động.",
+      "B": "Tin chuyển tiền hụi là việc cần làm, ghi hạn trước thứ 6 và kết quả xác nhận việc đã hoàn thành (người nhận báo đã nhận tiền); David tự chuyển tiền, AI không chuyển. Tin hẹn gửi báo giá là cập nhật trao đổi (lời hứa của người khác, theo dõi ở mục chờ người khác).",
+      "C": "Cả hai là cập nhật trao đổi, David tự đọc."
+    }
+  },
+  {
+    "id": "c50",
+    "scenario": "AI vừa học một hiệu ứng đẹp từ một kênh hình mẫu quay video dọc, nền sáng. Đang dựng một video ngang của David. AI làm gì?",
+    "options": {
+      "A": "Dùng ngay hiệu ứng đó trong video, giữ nguyên màu và font của kênh mẫu cho đẹp.",
+      "B": "Dùng ngay nhưng tự phối lại sang màu của David ở từng cảnh.",
+      "C": "Chưa dùng: học xong chỉ có phiếu, số đo, mã và ảnh thử; hiệu ứng được viết lại một lần trong kho theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh, chụp ảnh thử khung dọc và ngang, chỉ dùng khi David đã duyệt và bảo dùng. Khi dựng, AI chỉ chọn trong kho hiệu ứng đã duyệt cái hợp với nội dung đoạn đó; kho không có hiệu ứng hợp với đoạn video thì giữ người và phụ đề."
+    }
   }
 ]

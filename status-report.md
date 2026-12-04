@@ -53,6 +53,7 @@ Tạo doanh thu (David chốt 13/11/2026), ba hướng chạy song song (`knowle
 ## Chờ David quyết định (câu hỏi mở từ trước, chưa thấy trả lời)
 
 
+- (04/12) Nhìn lại tuần: duyệt ba câu đề xuất cho hồ sơ thấu hiểu con người David (thiền và hơi thở, nhịp ngủ sớm dậy sớm, chép hình mẫu rồi cải tiến) ở `projects/continuous-learning/2026-12-04.md` mục "Cần David duyệt".
 - (05–07/11) Cắt lại Clip 1 và 2 của "Đi trainer" theo luật mới? · "bạn ấy" hay "bạn em" ở khoảng 5:12 video dài "Mục tiêu"? · kế hoạch đăng "Đi trainer".
 - (19/11) Trên Mac chạy một lần lệnh `! sudo pmset repeat wakeorpoweron MTWRFSU 06:55:00` để lịch 7:00 chạy được khi Mac ngủ.
 - Fanpage: đổi tên thành "David Trần - Trainer định hướng", ảnh bìa còn chữ kinh doanh cũ · TikTok: gỡ liên kết ahasale, quyết định ẩn hay giữ video cũ chạm lằn ranh.

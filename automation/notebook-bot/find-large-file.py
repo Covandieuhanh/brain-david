@@ -16,10 +16,10 @@ tìm theo tên tệp, chép vào thư mục tệp đính kèm của bot, rồi c
 Dùng (bot Thư ký gọi khi công cụ tải tệp đính kèm báo tệp quá lớn):
   python3 -I find-large-file.py "<tên tệp đúng như trong tin Telegram>" --message-id <message_id của tin>
 In ra một dòng kết quả để bot trả lời David. Tệp tiếng hoặc video thì việc chép lời chạy nền, từng đoạn 30 giây (khoảng 3 phút cho mỗi 10 phút ghi âm);
-chép xong, script ghi lời vào sổ nhớ ở thư mục transcription/ và tự nhắn David qua reply.py.
+chép xong, script ghi lời vào sổ nhớ ở thư mục transcription/ và tự nhắn David qua report.sh (tin có số #N).
 Không tìm thấy thì in hướng dẫn để David đưa tệp lên Mac (AirDrop vào thư mục Tải về, hoặc Drive), rồi nhắn lại để bot tìm lần nữa.
 """
-import os, shutil, subprocess, sys, time, unicodedata
+import json, os, shutil, subprocess, sys, time, unicodedata
 
 SCRIPT_DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.expanduser("~/Documents/2-personal/notebook-bot")
@@ -94,11 +94,13 @@ def download_by_protocol(message_id, output_file):
             message = await client.get_messages(None, ids=int(message_id))
             if not message or not message.media:
                 print(f"KHÔNG CÓ TỆP: tin {message_id} không có tệp đính kèm"); sys.exit(4)
-            await client.download_media(message, file=output_file)
+            # Telethon tự thêm đuôi tệp khi output_file không có đuôi, nên trả về đường dẫn thật đã ghi.
+            return await client.download_media(message, file=output_file)
         finally:
             await client.disconnect()
-    asyncio.run(work())
+    saved_path = asyncio.run(work())
     print("OK")
+    print(json.dumps(saved_path or output_file))  # Dạng JSON để tên tệp có ký tự xuống dòng không bị cắt.
 
 
 def transcribe(source, output_file):
@@ -145,7 +147,8 @@ def transcribe(source, output_file):
     else:
         message = (f"Em đã lấy được {os.path.basename(source).split('-', 1)[-1]} nhưng chép lời chưa đạt (chỉ có lời ở {covered_minutes}/{total_minutes} phút). "
                    f"Bản chép dở lưu ở {relative}; anh giao một phiên Claude trong app chép lại giúp em.")
-    subprocess.run(["python3", "-I", os.path.join(SCRIPT_DIRECTORY, "reply.py"), message], env=environment)
+    # Gửi qua report.sh để tin máy gửi thẳng cũng có số #N ở dòng đầu (reply.py không đánh số; David nhắc đánh số #N nhiều lần, lần gần nhất 02/12/2026).
+    subprocess.run(["bash", os.path.join(SCRIPT_DIRECTORY, "report.sh"), message], env=environment)
 
 
 def main():
@@ -154,13 +157,11 @@ def main():
             transcribe(sys.argv[2], sys.argv[3])
         except Exception as error:
             # Chép lời hỏng thì vẫn báo David, không để David chờ mãi.
-            subprocess.run(["python3", "-I", os.path.join(SCRIPT_DIRECTORY, "reply.py"),
+            subprocess.run(["bash", os.path.join(SCRIPT_DIRECTORY, "report.sh"),
                             f"Em đã lấy được tệp {os.path.basename(sys.argv[2])} nhưng chép lời bị lỗi ({str(error)[:150]}). "
                             f"Tệp lưu ở {sys.argv[2]}; anh giao một phiên Claude trong app xử lý giúp em."], env={"PATH": PATH, "HOME": os.path.expanduser("~")})
             raise
         return
-    if len(sys.argv) < 2 or not sys.argv[1].strip():
-        print("Dùng: find-large-file.py \"<tên tệp>\""); sys.exit(2)
     if len(sys.argv) >= 4 and sys.argv[1] == "--protocol-download":
         download_by_protocol(sys.argv[2], sys.argv[3]); return
     arguments = sys.argv[1:]
@@ -170,24 +171,35 @@ def main():
         message_id = arguments[position + 1] if position + 1 < len(arguments) else ""
         del arguments[position:position + 2]
     name = " ".join(arguments).strip()
+    # Tin không kèm tên tệp vẫn tải được bằng mã tin; chỉ dừng khi thiếu cả tên tệp lẫn mã tin.
+    if not name and not message_id:
+        print("Dùng: find-large-file.py \"<tên tệp>\" --message-id <mã tin>"); sys.exit(2)
     source, protocol_note = "", ""
     if message_id:
         os.makedirs(ATTACHMENT_DIRECTORY, exist_ok=True)
-        target = os.path.join(ATTACHMENT_DIRECTORY, f"{int(time.time() * 1000)}-{name or 'telegram-file'}")
+        target = os.path.join(ATTACHMENT_DIRECTORY, f"{int(time.time() * 1000)}-{os.getpid()}-{name or 'telegram-file'}")
         if os.path.exists(ENVIRONMENT_PYTHON):
             try:
                 # Giới hạn 9 phút, dưới mức 10 phút mà bot đặt cho lệnh Bash (luật bot).
                 result = subprocess.run([ENVIRONMENT_PYTHON, "-I", os.path.abspath(__file__), "--protocol-download", message_id, target],
                                         capture_output=True, text=True, timeout=540)
                 output_lines = (result.stdout.strip() + "\n" + result.stderr.strip()).strip().splitlines()
-                if output_lines and output_lines[0] == "OK" and os.path.isfile(target):
-                    source = target
+                # Dòng thứ hai là đường dẫn thật (tin không kèm tên tệp thì tên đích không có đuôi và Telethon tự thêm đuôi; 02/12/2026 script báo nhầm là không tải được).
+                try:
+                    saved_path = json.loads(output_lines[1]) if len(output_lines) > 1 else target
+                except ValueError:
+                    saved_path = target
+                if output_lines and output_lines[0] == "OK" and os.path.isfile(saved_path):
+                    source = target = saved_path
                 else:
                     protocol_note = (output_lines[-1] if output_lines else "lỗi không rõ")[:200]
             except subprocess.TimeoutExpired:
                 protocol_note = "tải quá 9 phút"
             if not source and os.path.exists(target):
-                os.remove(target)
+                try:
+                    os.remove(target)
+                except OSError:
+                    pass  # Xoá tệp tải dở không được thì vẫn đi tiếp sang bước tìm trên Mac.
         else:
             protocol_note = "chưa cài môi trường Python riêng (chạy install.sh)"
     if not source and name:
@@ -210,8 +222,8 @@ def main():
         print(f"ĐÃ LẤY: {copied} ({size:.0f} MB, lấy từ {source}). Đọc tệp này như tệp đính kèm bình thường.")
         return
     os.makedirs(TRANSCRIPTION_DIRECTORY, exist_ok=True)
-    # Tên tệp lời chép theo lớp máy đọc (quy trình đặt tên và đổi tên, mã A11): ngày giờ cộng chữ "recording", không lấy tên tệp do người đặt; tên gốc vẫn ghi ở đầu tệp lời chép.
-    output_file = os.path.join(TRANSCRIPTION_DIRECTORY, time.strftime("%Y-%m-%d-%H%M-recording.md"))
+    # Tên tệp lời chép theo lớp máy đọc (quy trình đặt tên và đổi tên, mã A11): ngày giờ tới giây, mã tiến trình (hai lượt cùng lúc không ghi đè nhau) cộng chữ "recording", không lấy tên tệp do người đặt; tên gốc vẫn ghi ở đầu tệp lời chép.
+    output_file = os.path.join(TRANSCRIPTION_DIRECTORY, time.strftime("%Y-%m-%d-%H%M%S-") + f"{os.getpid()}-recording.md")
     log_file = open(os.path.join(DATA, ".status", "find-large-file.log"), "a")
     subprocess.Popen([sys.executable, "-I", os.path.abspath(__file__), "--transcribe", copied, output_file],
                      stdout=log_file, stderr=log_file, stdin=subprocess.DEVNULL, start_new_session=True)
