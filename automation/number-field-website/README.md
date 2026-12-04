@@ -59,3 +59,19 @@ Trang web công khai tính năm con số của bộ môn Từ trường số (M�
 
 - `launchctl bootout gui/$(id -u)/com.david.number-field-website && rm ~/Library/LaunchAgents/com.david.number-field-website.plist`
 - `launchctl bootout gui/$(id -u)/com.david.number-field-tunnel && rm ~/Library/LaunchAgents/com.david.number-field-tunnel.plist`
+
+## Bản mã nguồn đầy đủ hiện hành (04/12/2026)
+
+Bản đang chạy thật tại `tutruongso.nhanviec.vn` (máy Windows, máy chủ Python thư viện chuẩn, Caddy lo HTTPS) nằm trong tệp nén `website-source-2026-12-04.zip` cùng thư mục này. Tệp nén gồm toàn bộ mã nguồn, ảnh, font tự lưu (giấy phép OFL), thư viện mã QR và các tập lệnh chạy; không có cơ sở dữ liệu tài khoản, mật khẩu quản trị, thông tin ngân hàng hay tài liệu pháp lý nội bộ. Các tệp lẻ bên cạnh (`server.py`, `app.js`, `index.html`, `calculation.py`) là bản đầu tiên chạy trên Mac, giữ lại để tham khảo.
+
+Lý do đóng gói: mã của bản mới đặt tên tiếng Việt không dấu (ví dụ `tra_cuu`, `thanh_toan.py`) để người vận hành đọc nhanh, trái quy ước tên tiếng Anh đủ chữ của kho này, nên để từng tệp rời sẽ làm các bộ kiểm tra trước khi đẩy chặn mọi lần đồng bộ sau.
+
+Cách dùng: giải nén, chạy `python server.py --host 127.0.0.1 --port 8800 --dev` để xem thử; chạy thật theo `HUONG_DAN_DONG_BO.md` trong tệp nén.
+
+Điểm chính của bản mới:
+
+- Công cụ tính: Mệnh từ ngày sinh, Vận từ họ tên (chữ theo bảng Pythagoras, chữ số giữ nguyên giá trị), Trở ngại, Đỉnh, Nhân bản; kết quả chỉ từ 1 đến 9; khách tính được nhưng phần luận giải khoá cho đến khi tài khoản được mở hạn.
+- Tài khoản và thời hạn: mở hạn thủ công theo gói tháng và năm, lịch sử tra cứu riêng của từng thành viên (tự bật), điều khoản và cảnh báo lừa đảo.
+- Quản trị `/admin`: năm mục (Tổng quan, Tài khoản, Thanh toán, Thông tin, Tài liệu), đăng nhập nhớ thiết bị 30 ngày, hộp xác nhận cho mọi thao tác. Quản lý tài khoản dùng tìm kiếm, bộ lọc và chia trang ngay trong cơ sở dữ liệu (chỉ mục thường và chỉ mục trigram), chọn nhiều để cộng hạn hoặc khoá, tải CSV; đã thử với một triệu tài khoản giả, mọi thao tác dưới khoảng 0,4 giây.
+- Thanh toán: chọn ngân hàng, tự tạo mã VietQR kèm số tiền và nội dung, liên hệ có cấu trúc kèm mã QR.
+- Giao diện ưu tiên điện thoại nhỏ, font Be Vietnam Pro và Barlow Condensed tự lưu, không gọi Google.
