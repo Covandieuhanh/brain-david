@@ -15,7 +15,6 @@ DRIVE = os.environ.get("DRIVE_ROOT") or os.path.join(HOME_DIRECTORY, "Library/Cl
 ROOTS = {  # id → (thư mục, nhãn)
     "mac": (os.environ.get("VIDEOS_ROOT") or os.path.join(HOME_DIRECTORY, "Movies/videos"), "Mac · đang làm"),   # cùng biến môi trường với storage-location.sh
     "drive": (os.path.join(DRIVE, "videos"), "Drive · dự án"),
-    "post": (os.path.join(HOME_DIRECTORY, "Documents/1-career/posts"), "Bài đăng Facebook cá nhân"),
 }
 CATALOG_FILE = os.path.join(HOME_DIRECTORY, "Movies/_content-catalog/content-catalog.md")
 PORT = int(os.environ.get("PORT", 8765))
@@ -270,7 +269,7 @@ def section(episode):
 
 def page_home(episodes):
     count = sum(1 for episode in episodes if not group_label(episode.key)); test_count = len(episodes) - count
-    return (f'<header><h1>Kết quả video</h1><a class=navigation-link href=/post>Bài đăng →</a><a class=navigation-link href=/mac>Chờ đăng →</a><span class=counter>{count} video</span>'
+    return (f'<header><h1>Kết quả video</h1><a class=navigation-link href=/mac>Chờ đăng →</a><span class=counter>{count} video</span>'
             f'<input id=search type=search placeholder="Tìm…" oninput="filterEpisodes()">'
             f'{f"<label class=test-toggle><input type=checkbox id=show-tests onchange=filterEpisodes()> Bản thử ({test_count})</label>" if test_count else ""}</header>'
             + "".join(section(episode) for episode in episodes)
@@ -386,87 +385,6 @@ def _mac_html(inner):
             f"<title>Chờ đăng</title><style>{CSS} td,th{{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}} code{{color:var(--accent)}}</style>"
             f"<main>{inner}</main></html>")
 
-# ---------- trang bài đăng (David 17/11/2026: "tạo riêng 1 trang … với đầy đủ mọi thứ trong 1 bài đăng để tôi lên copy nội dung và tự tải ảnh") ----------
-# Đọc ~/Documents/1-career/posts/YYYY-MM-DD/post.md (đầu file: "# tiêu đề", các dòng ghi chú, "Tệp: <đường dẫn video>" nếu có; sau "---" là chữ đăng)
-# + image.png. Nút Đã đăng ghi file .posted trong thư mục ngày. Hệ thống lịch: projects/posting-schedule.md.
-POST_ID_PATTERN = r"(\d{4}-\d{2}-\d{2}|ready-video/[a-z0-9-]+)"   # bài theo ngày, hoặc video sẵn (không thuộc lịch)
-WEEKDAYS = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật"]
-
-def read_post(post_id):
-    post_folder = os.path.join(ROOTS["post"][0], post_id); text = read("post", f"{post_id}/post.md")
-    head_text, _, body = text.partition("\n---\n")
-    head_lines = head_text.strip().splitlines(); title = head_lines[0].lstrip("# ").strip() if head_lines else post_id
-    notes = [line for line in head_lines[1:] if line.strip() and not line.startswith(("Tệp:", "Lọc:"))]
-    duplicate_filter = next((line[4:].strip() for line in head_lines if line.startswith("Lọc:")), "")   # dòng lọc trùng do lịch thứ 6 ghi
-    posted_marker = os.path.join(post_folder, ".posted"); posted_text = open(posted_marker, encoding="utf-8").read().strip() if is_file(posted_marker) else ""
-    video_file = next((os.path.expanduser(line[4:].strip()) for line in head_lines if line.startswith("Tệp:")), "")
-    return {"post_id": post_id, "title": title, "notes": notes, "body": body.strip(), "has_image": is_file(os.path.join(post_folder, "image.png")),
-            "video": video_file if is_file(video_file) else "", "video_missing": bool(video_file) and not is_file(video_file), "posted": is_file(posted_marker), "self_posted": "tự đăng" in posted_text, "duplicate_filter": duplicate_filter}
-
-def post_card(post):
-    import datetime
-    post_id = post["post_id"]; anchor_id = post_id.replace("/", "-")
-    heading = f'{WEEKDAYS[datetime.date.fromisoformat(post_id).weekday()]} {datetime.date.fromisoformat(post_id):%d/%m}' if post_id[:1].isdigit() else escape_html(post["title"].split(" · ")[0])
-    status = (f'<span class="status-tag posted">{"David tự đăng" if post["self_posted"] else "Đã đăng"}</span>' if post["posted"] else ('<span class=status-tag>Chờ đăng · 20:00</span>' if post_id[:1].isdigit() else '<span class=status-tag>Đăng thêm khi muốn</span>'))
-    status += f'<span class=filter-tag title="{escape_html(post["duplicate_filter"])}">Lọc: {escape_html(post["duplicate_filter"][:70])}</span>' if post["duplicate_filter"] else '<span class="filter-tag unfiltered">Chưa lọc trùng</span>'
-    media = ""
-    if post["video"]:
-        media = (f'<div class=post-media><video controls preload=metadata playsinline src="/post-video/{post_id}"></video>'
-                 f'<a class=file-button href="/post-video/{post_id}" download="video-{anchor_id}.mp4">Tải video</a></div>')
-    elif post["has_image"]:
-        media = (f'<div class=post-media><img src="/file/post/{post_id}/image.png" alt="Ảnh bài {post_id}" onclick="viewImage(this.src)">'
-                 f'<a class=file-button href="/file/post/{post_id}/image.png" download="image-{anchor_id}.png">Tải ảnh</a></div>')
-    else:
-        media = f'<div class="post-media pending"><div>{"Không thấy tệp video" if post["video_missing"] else "Chưa có ảnh"}</div></div>'
-    notes = "".join(f"<div>{escape_html(note)}</div>" for note in post["notes"])
-    return (f'<section class="post{" posted" if post["posted"] else ""}" id="post-{anchor_id}"><div class=post-header><h2>{heading}</h2>{status}'
-            f'<button class=more onclick="togglePosted(\'{post_id}\',this)">{"Bỏ đánh dấu" if post["posted"] else "Đã đăng"}</button></div>'
-            f'<div class=post-title>{escape_html(post["title"])}</div><div class=post-body>{media}<div class=post-content>'
-            f'<pre class=post-text id="post-text-{anchor_id}">{escape_html(post["body"])}</pre><button class=copy-post onclick="copyPost(\'{anchor_id}\',this)">Chép bài</button>'
-            f'{f"<details><summary>Ghi chú soạn</summary>{notes}</details>" if notes else ""}</div></div></section>')
-
-def page_posts():
-    posts_root = ROOTS["post"][0]
-    days = [day for day in list_visible(posts_root) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) and is_file(os.path.join(posts_root, day, "post.md"))]
-    posts = [read_post(day) for day in days]; waiting = [post for post in posts if not post["posted"]]; posted = [post for post in posts if post["posted"]]   # đã đăng: ẩn, chỉ đếm (David 17/11)
-    ready_videos = [read_post("ready-video/" + day) for day in list_visible(os.path.join(posts_root, "ready-video")) if is_file(os.path.join(posts_root, "ready-video", day, "post.md"))]
-    ready_videos = [post for post in ready_videos if not post["posted"]]
-    base_posts = [file_name for file_name in list_visible(os.path.join(posts_root, "base-post-bank")) if file_name.endswith(".md")]
-    body = (f'<header><h1>Bài đăng Facebook cá nhân</h1><a class=navigation-link href=/>← Kết quả video</a>'
-            f'<span class=counter>{len(waiting)} bài chờ đăng · đã đăng {len(posted)} (ẩn) · kho bài nền {len(base_posts)}</span></header>'
-            '<p class=guide>Mỗi bài: bấm <b>Chép bài</b> → dán vào Facebook · <b>Tải ảnh</b> (hay video) → đính kèm · đăng xong bấm <b>Đã đăng</b>.</p>'
-            + ("".join(post_card(post) for post in waiting) or "<div class=empty>Chưa có bài chờ đăng.</div>")
-            + (f'<h3 class=group-heading>Video sẵn ({len(ready_videos)}) · không thuộc lịch 4 bài/tuần, đăng thêm khi muốn</h3>' + "".join(post_card(post) for post in ready_videos) if ready_videos else "")
-            + '<dialog id=dialog><div class=dialog-header><b id=dialog-title></b><button id=dialog-finder hidden></button><button id=copy-button hidden></button><button onclick="dialogElement.close()" aria-label="Đóng">✕</button></div><div id=dialog-body></div></dialog>')
-    return (f'<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">'
-            f"<title>Bài đăng</title><style>{CSS}{CSS_POSTS}</style><main>{body}</main><script>{JS_POSTS}</script></html>")
-
-CSS_POSTS = """
-.guide{color:var(--dim);font-size:13.5px;margin:10px 0 0}
-.post{padding:22px 0;border-bottom:1px solid var(--border)} .post.posted{opacity:.55}
-.post-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap} .post-header h2{max-width:none}
-.status-tag{font-size:12.5px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px} .status-tag.posted{color:#2e9e5b;border-color:#2e9e5b}
-.filter-tag{font-size:12px;color:#7fc8a9;border:1px solid #2f5f4c;border-radius:999px;padding:2px 10px;max-width:52ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .filter-tag.unfiltered{color:var(--dim);border-color:var(--border)}
-.post-title{color:var(--dim);font-size:13px;margin:6px 0 14px}
-.post-body{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
-.post-media{flex:none;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.post-media img,.post-media video{width:300px;max-width:86vw;border-radius:10px;background:#000;display:block;cursor:zoom-in}
-.post-media.pending div{width:300px;height:200px} .post-media .file-button{text-decoration:none}
-.post-content{flex:1;min-width:260px} .post-text{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:0 0 10px;font:15px/1.6 -apple-system,system-ui,sans-serif;max-height:460px;overflow:auto}
-.copy-post{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 18px;font-size:14px;font-weight:600;cursor:pointer} .copy-post.ok{background:#2e9e5b}
-details{margin-top:10px;color:var(--dim);font-size:12.5px} summary{cursor:pointer}
-.group-heading{color:var(--dim);margin:30px 0 0;font-size:15px}
-"""
-JS_POSTS = r"""
-const dialogElement=document.getElementById('dialog'),dialogTitle=document.getElementById('dialog-title'),dialogBody=document.getElementById('dialog-body');
-function viewImage(address){dialogTitle.textContent='Ảnh';dialogBody.innerHTML='<img src="'+address+'">';dialogElement.showModal()}
-dialogElement.addEventListener('click',event=>{if(event.target===dialogElement)dialogElement.close()});
-function copyPost(anchorId,button){const text=document.getElementById('post-text-'+anchorId).innerText;
- const done=()=>{button.textContent='Đã chép';button.classList.add('ok');setTimeout(()=>{button.textContent='Chép bài';button.classList.remove('ok')},1500)};
- if(navigator.clipboard)navigator.clipboard.writeText(text).then(done);else{const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();done()}}
-function togglePosted(postId,button){fetch('/posted/'+postId,{method:'POST'}).then(response=>{if(response.ok)location.reload()})}
-"""
-
 # ---------- máy chủ ----------
 CACHE = os.path.join(HOME_DIRECTORY, "Library/Caches/results-viewer")
 
@@ -489,16 +407,6 @@ class RequestHandler(http.server.SimpleHTTPRequestHandler):
             except Exception as error: body = f"<pre>Lỗi kiểm video trên Mac: {escape_html(error)}</pre>".encode()
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", len(body)); self.end_headers()
             return self.wfile.write(body)
-        if parsed.path.rstrip("/") == "/post":
-            try: body = page_posts().encode()
-            except Exception as error: body = f"<pre>Lỗi đọc bài đăng: {escape_html(error)}</pre>".encode()
-            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", len(body)); self.end_headers()
-            return self.wfile.write(body)
-        if parsed.path.startswith("/post-video/"):   # /post-video/<ngày> hoặc /post-video/ready-video/<tên>   # video của bài: đường dẫn lấy từ dòng "Tệp:" trong post.md, không nhận đường dẫn từ ngoài
-            post_id = urllib.parse.unquote(parsed.path[len("/post-video/"):])
-            if not re.fullmatch(POST_ID_PATTERN, post_id): return self.send_error(404)
-            video_file = read_post(post_id)["video"]
-            return self.send_file(video_file) if video_file else self.send_error(404)
         if parsed.path.startswith(("/file/", "/poster/", "/document/")):
             kind, root_id, relative_path = parsed.path[1:].split("/", 2) if parsed.path.count("/") > 2 else ("", "", "")
             if root_id not in ROOTS: return self.send_error(404)
@@ -515,13 +423,6 @@ class RequestHandler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(body)
     def do_POST(self):   # nút "Finder": hiện file trong Finder (máy chủ chỉ nghe 127.0.0.1)
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path.startswith("/posted/"):   # bật / tắt dấu đã đăng của một bài
-            post_id = urllib.parse.unquote(parsed.path[len("/posted/"):]); post_folder = os.path.join(ROOTS["post"][0], post_id)
-            if not re.fullmatch(POST_ID_PATTERN, post_id) or not os.path.isdir(post_folder): return self.send_error(404)
-            marker = os.path.join(post_folder, ".posted")
-            if is_file(marker): os.remove(marker)
-            else: open(marker, "w").write(time.strftime("%Y-%m-%d %H:%M\n"))
-            self.send_response(204); self.end_headers(); return
         if not parsed.path.startswith("/finder/"): return self.send_error(404)
         root_id, _, relative_path = parsed.path[8:].partition("/")
         if root_id not in ROOTS: return self.send_error(404)

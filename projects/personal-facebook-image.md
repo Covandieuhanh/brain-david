@@ -4,6 +4,8 @@ description: "Hồ sơ hình ảnh Facebook cá nhân của David: câu định 
 
 # Hình ảnh trên Facebook cá nhân
 
+**Facebook cá nhân không có lịch đăng và không tính số bài: AI không soạn bài theo lịch, không giữ trang đăng bài, không nhắc giờ đăng; David tự đăng khi muốn. AI chỉ tự quản lý trang Facebook (fanpage) qua cổng chính thức của Meta.** Hồ sơ này chỉ dùng khi David nhờ soạn một bài ([posting-schedule.md](posting-schedule.md)).
+
 > **Đang chuẩn hoá (03/12/2026):** hình ảnh công khai chỉ còn giải pháp công nghệ cho doanh nghiệp, AI chỉ là lựa chọn thêm bên trong giải pháp (`knowledge-base/career-strategy.md` mục 4.1). Định vị, phần giới thiệu và ảnh bìa dưới đây là bản cũ, sẽ viết lại theo kế hoạch các kênh mạng xã hội (`~/Documents/1-career/tiktok-channel-research/`).
 
 Nguồn luật: `knowledge-base/career-strategy.md` mục 4.1 (hình ảnh, ba hướng) và 4.7 (lằn ranh) · lịch, từ khoá, đo lường: `skills/video-production/brand-profiles/channel.json` · giọng: `skills/video-production/brand-profiles/david-brand-voice.md` · **hệ thống lịch đăng, sổ lịch, kho bài nền: [posting-schedule.md](posting-schedule.md)**.
@@ -36,13 +38,13 @@ Người xem lướt qua trang hiểu ngay trong 5 giây: **David là trainer, g
 | ~~3. Đời thường, hành trình~~ | bỏ từ 25/11/2026 | ngoài ba hướng thì không đăng; hành trình dẫn tới một hướng thì xếp vào trụ của hướng đó, chưa rõ thì hỏi David | — |
 | **4. Kết quả thật** | công nghệ (chính) | trước / sau: hệ tự động của chính David, trường hợp khách ẩn danh, lời chứng | câu hỏi mở mời kể |
 
-- **Tỉ lệ:** bốn bài mỗi tuần đều thuộc giải pháp công nghệ, chia giữa trụ 1 (vấn đề và cách giải) và trụ 4 (kết quả thật) (bỏ trụ con người từ 03/12/2026, bỏ phần đời thường từ 25/11/2026). Tỉ lệ tính trên 4 bài viết kèm ảnh mỗi tuần; video không tính vào lịch (mục Video sẵn, `posting-schedule.md`).
+- **Trụ:** bài nào cũng thuộc giải pháp công nghệ, trụ 1 (vấn đề và cách giải) hoặc trụ 4 (kết quả thật) (bỏ trụ con người từ 03/12/2026, bỏ phần đời thường từ 25/11/2026). Không có lịch hay số bài mỗi tuần.
 - **Dẫn dắt:** bài viết kèm ảnh luôn kết bằng gợi mở chia sẻ (mục 4 "Năm kiểu bài nền"), không lời mời từ khoá; bài video theo tỉ lệ Không · Gợi mở · Mời 4 · 4 · 2 (`channel.json`). Bài không nói giá, không hứa kết quả chưa làm ra.
 - **Không đăng ở đây:** tài chính, giao dịch hàng hoá (chỉ YouTube David Trần Official).
 - **Lằn ranh:** trường hợp khách chỉ đăng khi David đưa chi tiết; tên khách ẩn trừ khi khách đồng ý; được nêu tên Veltrix và tên phần mềm, chỉ che thông tin nhạy cảm.
 
 ## 4. Năm kiểu bài nền (không cần video)
-Claude dùng kiểu bài nền khi tuần không có video hoặc không có nguyên liệu mới; mọi ý lấy từ việc thật David đang làm, không bịa đặt trường hợp, không bịa đặt số. Kiểu bài là **ý**; cách viết luôn theo **khung kể chuyện** dưới.
+Claude dùng kiểu bài nền khi David nhờ soạn bài mà chưa có nguyên liệu mới; mọi ý lấy từ việc thật David đang làm, không bịa đặt trường hợp, không bịa đặt số. Kiểu bài là **ý**; cách viết luôn theo **khung kể chuyện** dưới.
 1. **Vấn đề thì cách giải** (trụ 1): một việc lặp lại, David số hoá thế nào, giờ ra sao.
 2. **Cách David làm việc** (trụ 1): cách David bóc tách và giải một vấn đề của doanh nghiệp (4 bước Mục tiêu · Kế hoạch · Quy trình · Thực thi, học từ hình mẫu, ghi lại lỗi).
 3. **Dẫn đội dùng giải pháp** (trụ 1): đưa đội vào dùng một giải pháp mới, giao việc rõ, đội tự chạy khi chủ vắng mặt.
@@ -63,7 +65,7 @@ Claude dùng kiểu bài nền khi tuần không có video hoặc không có ngu
 - **Nhân vật chính là David:** ảnh có người thì người được nội dung nhắc tới (nhân vật chính) là David, dựng từ ảnh mẫu `~/Documents/2-personal/david-sample-photos/` (ảnh rõ mặt lấy từ Facebook cá nhân; `david-0-mau-chuan.png` là ảnh giống nhất, luôn tải đầu tiên; không lên GitHub). **Mỗi ảnh một cuộc trò chuyện ChatGPT mới:** Claude tải 3 ảnh mẫu (mẫu chuẩn, chân dung, selfie), yêu cầu "tạo một ảnh MỚI hoàn toàn, nhân vật chính là chính người này (mặt đầy đặn, má đầy, cằm tròn, kính gọng đen dày vuông, tóc đen ngắn chải lên, râu mỏng)" kèm bối cảnh bài; không sửa trên ảnh cũ, không làm nhiều ảnh nối tiếp trong một cuộc trò chuyện. Claude so mặt với ảnh mẫu: không giống thì tạo lại trong một cuộc trò chuyện mới (tối đa 2 lần). Lưu ảnh xong thì Claude xoá cuộc trò chuyện đó (kèm tệp đã tải lên). Người phụ (nhân viên, bạn) là người minh hoạ; ảnh cảnh không người giữ không người. Lời bài giữ nguyên.
 - **Không:** chữ, số, logo trong ảnh (công cụ tạo ảnh hay sai dấu tiếng Việt); mặt người thật khác có tên; màn hình số liệu giả. Người phụ trong ảnh tạo chỉ minh hoạ: bài không gọi họ là "khách của mình".
 - **Dòng "Ảnh:" đầu mỗi bài chỉ là ý nội dung**; phong cách luôn theo mục này.
-- **Một bài một ảnh**, khớp đúng ý chính của bài. Chrome chưa đăng nhập ChatGPT hoặc tạo ảnh lỗi thì bài vẫn giữ trong lịch đăng, Claude ghi "cần ảnh" và báo David.
+- **Một bài một ảnh**, khớp đúng ý chính của bài. Chrome chưa đăng nhập ChatGPT hoặc tạo ảnh lỗi thì Claude ghi "cần ảnh" kèm ý ảnh.
 - Câu lệnh mẫu: *"Tạo một ảnh khung dọc 4:5, phong cách ảnh chụp chân thực, chuyên nghiệp như ảnh thật (máy ảnh full-frame, ánh sáng tự nhiên, chiều sâu trường ảnh nông), kết hợp lớp đồ hoạ motion graphics hiện đại phủ lên ảnh. Bối cảnh: <văn phòng / phòng họp, doanh nhân hoặc quản lý người Việt, đang ở đúng cảnh mở bài>. Lớp đồ hoạ: <ý chính của bài bằng hình: bong bóng, đường sáng, bảng kính mờ, dấu tích…>. Tông ấm, sạch, cao cấp. Không có bất kỳ chữ, số hay logo nào trong ảnh."*
 
 ## Nhật ký
@@ -79,3 +81,4 @@ Claude dùng kiểu bài nền khi tuần không có video hoặc không có ngu
 - 02/12/2026: David: "oke ảnh khá đẹp rồi, thay đổi nội dung chút, từ tái cấu trúc nhân sự thành tái cấu trúc mô hình kinh doanh cá nhân nhé" thì danh xưng là Cố vấn điều hành · Định hướng & tái cấu trúc mô hình kinh doanh cá nhân · Trainer giải pháp công nghệ & AI; ảnh bìa bản bốn giữ ba ảnh nền của bản ba, chỉ đổi chữ.
 - 02/12/2026: David chọn "bàn cố vấn" (ảnh nền có quân cờ, sổ có sơ đồ, máy tính bảng có mạng nút AI); ảnh bìa đã chốt ở `~/Documents/1-career/facebook-cover-executive-advisor/version-4/variant-advisor-desk/cover-3280x1248.png`, David tự tải lên.
 - 02/12/2026: David: "tạo thêm ảnh để tôi cài làm ảnh bìa cho tài khoản zalo cá nhân nữa nhé" thì ảnh bìa Zalo cùng bộ (nền bàn cố vấn vẽ lại khung vuông, cùng chữ, căn giữa), ở `~/Documents/1-career/zalo-cover-executive-advisor/version-1/cover-1280x1400.jpg`; mẫu `automation/image-tools/facebook-cover/zalo-cover-template.html`.
+- 04/12/2026: David xác nhận hai lần bỏ lịch đăng Facebook cá nhân: không tính số bài, không trang đăng bài; hồ sơ này chỉ dùng khi David nhờ soạn một bài.

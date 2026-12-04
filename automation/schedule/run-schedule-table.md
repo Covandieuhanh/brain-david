@@ -28,6 +28,5 @@ Dạng dòng giống `task-reminder.md`: `- mỗi ngày HH:MM · <tên>` · `- m
 - mỗi ngày 07:00 · message-digest · bù 16h
 - mỗi ngày 23:00 · nightly-collect-and-classify · bù 13h
 - mỗi thứ 6 06:30 · weekly-packaging · bù 48h
-- mỗi thứ 6 07:30 · weekly-posting-schedule · bù 36h
 - mỗi thứ 6 07:00 · weekly-self-learning · bù 36h
 - chỉ ngày 2026-11-15 06:30 · weekly-packaging

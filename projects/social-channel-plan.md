@@ -136,4 +136,4 @@ Trả lời câu hỏi của David: **không đăng y nguyên một tệp lên b
 
 - Quy trình xử lý tài nguyên mới (mã B1) đang ghi "clip ngắn chỉ khi David yêu cầu highlight". Mô hình "một việc thật, bốn nơi đăng" cắt clip cho mọi việc thật được quay, nên cần **luật xác nhận hai lần trước khi đổi quy trình**.
 - Đoạn "Facebook cá nhân cho đời tư, trang Facebook cho công việc" trong `career-strategy.md` sẽ viết lại theo vai trò Facebook cá nhân ở mục 5.
-- Lịch đăng Facebook cá nhân (`posting-schedule.md`, `channel.json`) giảm từ bốn bài xuống hai bài mỗi tuần.
+- Lịch đăng Facebook cá nhân đã bỏ hẳn từ 04/12/2026 (`posting-schedule.md`): không còn tính số bài.

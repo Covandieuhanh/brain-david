@@ -21,7 +21,6 @@ Mọi tệp dưới đây nằm trong repo công khai brain-david như các ph�
 - [message-digest](../automation/schedule/assignment-prompts/message-digest.md) — Lời giao 7:00 sáng: tổng hợp tin Zalo, Messenger, Telegram (skill [message-digest](../skills/message-digest/SKILL.md), quy trình tổng hợp tin nhắn (mã E1)).
 - [nightly-collect-and-classify](../automation/schedule/assignment-prompts/nightly-collect-and-classify.md) — Lời giao 23:00: gom và phân loại nguyên liệu (skill [productize](../skills/productize/SKILL.md) Việc 1 (phân loại mỗi đêm), quy trình gom và đóng gói sản phẩm (mã E2)).
 - [weekly-packaging](../automation/schedule/assignment-prompts/weekly-packaging.md) — Lời giao 06:30 thứ 6: đóng gói sản phẩm (productize Việc 2 (đóng gói sáng thứ 6)).
-- [weekly-posting-schedule](../automation/schedule/assignment-prompts/weekly-posting-schedule.md) — Lời giao lịch đăng tuần.
 - [weekly-self-learning](../automation/schedule/assignment-prompts/weekly-self-learning.md) — Lời giao vòng tự học hằng tuần (continuous-learning).
 - [test-open-session](../automation/schedule/assignment-prompts/test-open-session.md) — Lời giao thử mở phiên lịch.
 

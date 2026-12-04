@@ -1,5 +1,5 @@
 #!/bin/bash
-# Cài launchd com.david.results-viewer: trang xem kết quả video + trang bài đăng (http://localhost:8765, /post)
+# Cài launchd com.david.results-viewer: trang xem kết quả video (http://localhost:8765)
 # tự bật mỗi khi mở máy, tự chạy lại nếu tắt (David 17/11/2026: "Có, tự bật").
 # Dùng: bash automation/install-viewer-page.sh   ·   gỡ: launchctl bootout gui/$(id -u)/com.david.results-viewer && rm ~/Library/LaunchAgents/com.david.results-viewer.plist
 set -e
@@ -28,4 +28,4 @@ pkill -f "automation/results-viewer.py" 2>/dev/null || true; sleep 1
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
 sleep 2
-curl -s -o /dev/null -w "Trang xem: http://localhost:8765/post → %{http_code}\n" http://localhost:8765/post
+curl -s -o /dev/null -w "Trang xem: http://localhost:8765 → %{http_code}\n" http://localhost:8765/

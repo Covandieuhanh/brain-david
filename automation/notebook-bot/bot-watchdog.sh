@@ -80,7 +80,7 @@ need_david() { alert_david "$1" "$2" "Cần anh làm 1 việc" "$3"; }
 task_name() { case "$1" in # tên việc tự chạy bằng lời thường cho tin gửi David
   message-digest) echo "tổng hợp tin nhắn";; nightly-collect-and-classify) echo "gom và phân loại đêm";;
   daily-standards-check) echo "kiểm chuẩn mực hằng ngày";; weekly-packaging) echo "đóng gói sản phẩm tuần";;
-  weekly-posting-schedule) echo "lịch đăng bài tuần";; weekly-self-learning) echo "tự học tuần";; *) echo "$1";; esac; }
+  weekly-self-learning) echo "tự học tuần";; *) echo "$1";; esac; }
 stop_bot() { # tắt mọi phiên bot (kể cả phiên thừa) và máy chủ Telegram còn sót
   screen -ls 2>/dev/null | awk -v suffix=".$SESSION_NAME" '$1 ~ suffix"$" {print $1}' | while read -r id; do screen -S "$id" -X quit; done
   sleep 3; pkill -f "^claude --channels" 2>/dev/null; sleep 1; }
