@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<!-- Khuôn chữ cho bài hai khung "Chủ spa nghĩ / Thực tế" (hướng tranh tưởng và thực tế, David chọn 03/12/2026 vì người xem dễ hiểu nhất).
+<!-- Khuôn chữ cho bài hai khung "Vấn đề / Có công nghệ" (vấn đề và giải pháp trong cùng một bài, David xác nhận hai lần 04/12/2026 để người xem dễ hiểu).
      Ảnh nền background.png do ChatGPT vẽ (hai khung tranh nét, không chữ). Lệnh build-two-panel-post.py thay các ô {{...}} bằng nội dung trong card.json, rồi fill-brand-tokens.py thay các ô {{BRAND_...}} bằng giá trị trong skills/brand-guide/brand-tokens.json. -->
 <link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
 <style>
@@ -30,8 +30,8 @@
 <div class="frame">
   <img class="background" src="background.png" alt="">
   <div class="title">{{TITLE}}</div>
-  <div class="label top"><b>{{EXPECTATION_HEADING}}</b>{{EXPECTATION}}</div>
-  <div class="label bottom"><b>Thực tế</b>{{REALITY}}</div>
+  <div class="label top"><b>Vấn đề</b>{{PROBLEM}}</div>
+  <div class="label bottom"><b>Có công nghệ</b>{{SOLUTION}}</div>
   <div class="footer">
     <div class="lesson"><span>{{LESSON_ACCENT}}</span><br>{{LESSON_REST}}</div>
     <div class="signature">{{BRAND_NAME}}<br>{{BRAND_TITLE}}</div>

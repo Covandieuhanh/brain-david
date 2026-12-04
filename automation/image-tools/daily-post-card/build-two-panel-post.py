@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""DỰNG ẢNH BÀI HAI KHUNG "Chủ spa nghĩ / Thực tế": build-two-panel-post.py <thư mục bài>
+"""DỰNG ẢNH BÀI HAI KHUNG "Vấn đề / Có công nghệ": build-two-panel-post.py <thư mục bài>
 Thư mục bài cần background.png (ChatGPT vẽ hai khung tranh nét, không chữ) và card.json có khoá "two_panel":
-  title (chữ tiêu đề, phần nhấn màu đồng đặt trong [ngoặc vuông]), expectation, reality (dùng "|" để ngắt dòng),
-  lesson_accent, lesson_rest; tuỳ chọn expectation_heading (nhãn khung trên, mặc định "Chủ spa nghĩ"; ngành khác ghi "Chủ quán nghĩ"...), title_size (mặc định 88), top_label [trái, trên], bottom_label [trái, trên] tính bằng điểm ảnh khổ 1080x1350.
+  title (chữ tiêu đề, phần nhấn màu đồng đặt trong [ngoặc vuông]), problem (khung trên "Vấn đề"), solution (khung dưới "Có công nghệ") (dùng "|" để ngắt dòng),
+  lesson_accent, lesson_rest; tuỳ chọn title_size (mặc định 88), top_label [trái, trên], bottom_label [trái, trên] tính bằng điểm ảnh khổ 1080x1350.
 Lệnh điền khuôn two-panel-template.html thành overlay.html trong thư mục bài, xuất ảnh bằng text-overlay/render-overlay.sh,
 rồi chép bản 1080x1350 thành image.png (tệp công cụ đăng trang Facebook dùng)."""
 import html, json, re, shutil, subprocess, sys
@@ -31,9 +31,8 @@ title = re.sub(r'\[(.+?)\]', r'<span class="accent">\1</span>', html.escape(pane
 top_left, top_top = panel.get('top_label', [88, 206])
 bottom_left, bottom_top = panel.get('bottom_label', [88, 716])
 values = {
-    'EXPECTATION_HEADING': html.escape(panel.get('expectation_heading', 'Chủ spa nghĩ')),
     'PAPER': paper_color(post / 'background.png'), 'TITLE': title, 'TITLE_SIZE': str(panel.get('title_size', 88)),
-    'EXPECTATION': lines(panel['expectation']), 'REALITY': lines(panel['reality']),
+    'PROBLEM': lines(panel['problem']), 'SOLUTION': lines(panel['solution']),
     'LESSON_ACCENT': html.escape(panel['lesson_accent']), 'LESSON_REST': html.escape(panel['lesson_rest']),
     'TOP_LEFT': str(top_left), 'TOP_TOP': str(top_top), 'BOTTOM_LEFT': str(bottom_left), 'BOTTOM_TOP': str(bottom_top),
 }
