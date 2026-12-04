@@ -12,13 +12,23 @@ Mục tiêu: ứng dụng chạy đúng quy trình bốn bước của David (D�
 
 1. Mở phiếu việc quy trình gốc (mã ROOT) trong thư mục dự án; ghi ở bước duyệt rằng việc đã có quy trình (mã C4) nên tự chạy.
 2. Đọc quy ước đã chốt và bản góp ý trước (nếu có) để biết chuẩn đối chiếu.
-3. Dùng trình duyệt đã đăng nhập (quy trình điều khiển trình duyệt, mã C2), đi hết mọi trang ở khung máy tính 1440 điểm ảnh và khung điện thoại 375 điểm ảnh; chụp ảnh sau khi trang tải xong 2 đến 3 giây. Không gửi biểu mẫu, không sửa dữ liệu thật. Lấy đường dẫn liên kết bằng đọc cây trang rồi mở trực tiếp, không bấm theo toạ độ đoán.
+3. (Thử chéo hai tài khoản: xem mục biến thể bên dưới.) Dùng trình duyệt đã đăng nhập (quy trình điều khiển trình duyệt, mã C2), đi hết mọi trang ở khung máy tính 1440 điểm ảnh và khung điện thoại 375 điểm ảnh; chụp ảnh sau khi trang tải xong 2 đến 3 giây. Không gửi biểu mẫu, không sửa dữ liệu thật. Lấy đường dẫn liên kết bằng đọc cây trang rồi mở trực tiếp, không bấm theo toạ độ đoán.
 4. Kiểm lỗi kỹ thuật: ảnh và tệp đính kèm có tải được không (đọc đường dẫn ảnh, kích thước ảnh thật), số liệu cùng một chỉ tiêu ở các trang có khớp nhau không, ai thấy nút duyệt của khoản do chính mình tạo.
 5. Viết báo cáo HTML gồm: (a) bảng "đề xuất cũ · hiện trạng · đã sửa / sửa một phần / chưa sửa", con số tóm tắt khớp số dòng; (b) bảng đối chiếu bốn bước; (c) bảng lỗi xếp mức Nặng, Vừa, Nhẹ, mỗi lỗi có cách tái hiện và cách sửa; (d) đề xuất tinh gọn, tách rõ phần sửa cho đúng quy ước đã chốt và phần đề xuất mới ghi "Đề xuất mới, David chốt"; (e) hướng dẫn dùng ngắn theo vai, chỉ dùng nút ứng dụng đang có; (f) ảnh khảo sát. Ẩn tên thành viên trong chữ.
 6. Nhờ Codex soát chỉ đọc bằng `automation/ai-team/codex-review.sh`, yêu cầu đối chiếu quy ước và bản cũ; kiểm từng phát hiện, sửa, lặp tới khi Codex trả "Đạt".
 7. Xuất PDF khổ giấy 210 × 297 milimét bằng Chrome chạy ngầm với `--print-to-pdf`. Luật giao diện hẹp phải viết `@media screen and (max-width:…)`, nếu không khung in khổ giấy 210 × 297 milimét bị nhận là khung điện thoại và số trang tăng gấp đôi. Kiểm số trang và chụp tài liệu ở khung rộng.
 8. Gửi PDF cho David; David tự chuyển cho đối tác phát triển và đội. AI không gửi đối tác, không sửa mã nguồn của ứng dụng.
 9. Trước khi đẩy GitHub, chạy `git check-ignore -v` cho mọi ảnh và PDF mới, kể cả trong thư mục con (mẫu bỏ qua `**/*.pdf` và `**/screenshots/`); ghi dòng vào README dự án, báo cáo trạng thái, rồi đẩy.
+
+## Biến thể thử chéo hai tài khoản (dùng lần đầu 04/12/2026)
+
+Dùng khi David muốn kiểm cả luồng làm việc thật giữa cấp trên và cấp dưới, không chỉ xem giao diện. Khác các bước trên ở chỗ:
+
+- Hai trình duyệt, mỗi trình duyệt một tài khoản: tài khoản cấp lãnh đạo ở Chrome của David, tài khoản cấp nhân viên ở trình duyệt trong app; David tự đăng nhập, AI không gõ mật khẩu.
+- Ở bước đi trang, AI được tạo dữ liệu thử có tên bắt đầu bằng chữ "Thử" (dự án, công việc, chuyến đi, khoản chi nhỏ) và bấm gửi, duyệt, nghiệm thu giữa hai tài khoản; không sửa hay xoá dữ liệu thật của người khác, không cấp quyền cho tài khoản (cấp quyền là thao tác tài khoản, phải hỏi David).
+- Mỗi luồng ghi vào `checks/test-log.md` theo thứ tự: ai bấm gì, trạng thái trước và sau, ảnh minh chứng; đủ bốn luồng: cấp trên giao việc, nhân viên tự tạo việc lẻ, cấp trên tự giao cho mình, nghiệm thu dự án; cộng các tính năng phụ (ví dụ đi thị trường, khoản chi).
+- Báo cáo có thêm mục danh sách dữ liệu thử và mục "điểm nhờ lãnh đạo kiểm bằng tài khoản khác" cho phần hai tài khoản không thấy được.
+- Cuối việc hỏi David giữ hay xoá dữ liệu thử; chưa có lời David thì giữ nguyên.
 
 ## Tiêu chí nghiệm thu
 
