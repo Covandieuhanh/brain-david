@@ -21,7 +21,7 @@ Sổ chủ đề `daily-posts/topic-catalog.json` (705 mục của 26 ngành, l�
 
 ## Làm ảnh (quy trình tạo ảnh hai lớp, bảng phân vai đội AI mục "Tạo ảnh")
 
-1. Viết lời nhờ ChatGPT vẽ nền theo khung có nhãn ở `skills/image-design-standard.md` mục "Khung yêu cầu gửi ChatGPT", khổ 4:5, chừa đúng vùng ghi chữ, ảnh không có chữ. Hướng đang dùng có khuôn lời nhờ sẵn: `two-panel-prompt.md` (chỉ thay cảnh hai khung).
+1. Viết lời nhờ ChatGPT vẽ nền theo khung có nhãn ở `skills/image-design-standard.md` mục "Khung yêu cầu gửi ChatGPT", khổ 4:5, chừa đúng vùng ghi chữ, ảnh không có chữ. Hướng đang dùng có khuôn lời nhờ sẵn: `two-panel-prompt.md` (chỉ thay cảnh hai khung). Vẽ nhiều ảnh thì mỗi ảnh một khung chat mới; trước khi chèn lời, xoá bản nháp ChatGPT tự lưu (khoá `composerDraft` và `conversationDrafts` trong bộ nhớ trang) và xoá ô nhập, vì ChatGPT chép bản nháp sang thẻ khác và đè lên lời mới; sau khi gửi, kiểm lời hiện trên trang đúng cảnh của bài rồi mới chờ ảnh.
 2. Lấy ảnh về bằng `automation/image-tools/save-browser-image.py`, soát theo mục "Bớt vẻ AI" của chuẩn thiết kế ảnh.
 3. Đặt nền là `background.png` trong thư mục bài (đổi sang PNG bằng `sips -s format png chatgpt-background-1.jpg --out background.png`), rồi chạy `python3 automation/image-tools/daily-post-card/build-two-panel-post.py <thư mục bài>` (không dùng cờ `-I` vì lệnh cần thư viện ảnh PIL để lấy màu giấy). Lệnh điền khuôn `two-panel-template.html`, xuất ảnh và chép thành `image.png`.
 4. Soát `image.png`: ô nhãn không che mặt hay tóc nhân vật. Bị che thì ngắt dòng ngắn hơn hoặc dời `top_label`, `bottom_label` trong `card.json` rồi dựng lại.
