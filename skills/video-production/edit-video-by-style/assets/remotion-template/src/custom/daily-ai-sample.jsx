@@ -13,7 +13,8 @@ import {BODY, HEAD, relativeFrame} from '../theme';
 import {THEMES} from '../library/design-tokens';
 import {Icon} from '../library/icons';
 
-const PAPER = THEMES['sang-huynh-light'];
+// đọc token lúc vẽ (không đọc lúc nạp mô-đun) để tránh vòng nạp theme → custom → design-tokens
+const PAPER = new Proxy({}, {get: (target, key) => THEMES['sang-huynh-light'][key]});
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 const easeRange = (frame, start, end, easing = Easing.out(Easing.cubic), from = 0, to = 1) => interpolate(frame, [start, end], [from, to], {...clamp, easing});
 const EASE_EXPO = Easing.out(Easing.exp), EASE_BACK = Easing.out(Easing.back(1.7)), EASE_IN_OUT = Easing.inOut(Easing.quad);
@@ -53,11 +54,13 @@ export const HubNodes = ({start, hub = {}, nodes = []}) => {
             strokeDashoffset={1 - easeRange(framesSince(frame, node.at, start), 0, 12, EASE_IN_OUT)} fill="none" stroke={PAPER.accent} strokeWidth={unit * 0.09} strokeLinecap="round" />; })}
       </svg>
       {nodes.map((node, i) => { const [x, y] = nodePosition(i); const progress = easeRange(framesSince(frame, node.at, start), 8, 18, EASE_EXPO); return (
-        <div key={i} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${0.7 + 0.3 * progress})`, opacity: progress,
-          filter: `blur(${(1 - progress) * unit * 0.45}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: unit * 0.3}}>
+        <div key={i} style={{position: 'absolute', left: x, top: y, width: nodeSize, height: nodeSize, transform: `translate(-50%,-50%) scale(${0.7 + 0.3 * progress})`, opacity: progress,
+          filter: `blur(${(1 - progress) * unit * 0.45}px)`}}>
           <div style={{width: nodeSize, height: nodeSize, borderRadius: unit * 0.55, background: PAPER.card, border: `1.5px solid ${PAPER.line}`, boxShadow: cardShadow(unit),
             display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{node.icon && <Icon name={node.icon} size={nodeSize * 0.62} color={PAPER.accent} at={relativeFrame(node.at ?? start, start) + 8} />}</div>
-          <div style={{fontFamily: BODY, fontWeight: 700, fontSize: unit * 0.62, color: PAPER.text, whiteSpace: 'nowrap'}}>{node.text}</div></div>); })}
+          {/* nhãn đặt phía ngoài, xa tâm, để đường nối từ tâm không cắt qua chữ */}
+          <div style={{position: 'absolute', left: '50%', transform: 'translateX(-50%)', ...(y < centerY ? {bottom: nodeSize + unit * 0.3} : {top: nodeSize + unit * 0.3}),
+            fontFamily: BODY, fontWeight: 700, fontSize: unit * 0.62, color: PAPER.text, whiteSpace: 'nowrap'}}>{node.text}</div></div>); })}
       <div style={{position: 'absolute', left: centerX, top: centerY, transform: `translate(-50%,-50%) scale(${hubProgress})`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <div style={{width: hubSize, height: hubSize, borderRadius: unit * 0.75, background: PAPER.accent, boxShadow: `0 ${unit * 0.4}px ${unit * 1.4}px rgba(${PAPER.accentRgb},0.35)`,
           display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{hub.icon && <Icon name={hub.icon} size={hubSize * 0.6} color={PAPER.card} at={relativeFrame(hub.at ?? start, start)} />}</div>
@@ -101,7 +104,7 @@ export const MeterCard = ({start, title, subtitle, label, from = 0, to = 100, ma
           <div style={{display: 'flex', alignItems: 'center', gap: unit * 0.35, background: `rgba(${PAPER.accentRgb},0.1)`, border: `1.5px solid rgba(${PAPER.accentRgb},0.55)`,
             borderRadius: unit * 0.35, padding: `${unit * 0.3}px ${unit * 0.5}px`, fontFamily: BODY, fontWeight: 700, fontSize: unit * 0.58, color: PAPER.accentDeep,
             transform: `translateY(${(1 - warningProgress) * -unit}px)`}}>⚠ {warning.text}</div></div>}
-        {stamp && <Stamp text={stamp.text} progress={stampProgress(frame, stamp.at, start)} size={unit * 3.4} style={{right: -unit * 1.1, top: -unit * 1.7}} />}
+        {stamp && <Stamp text={stamp.text} progress={stampProgress(frame, stamp.at, start)} size={unit * 3.4} style={{right: -unit * 1.6, top: -unit * 2.7}} />}
       </div>
     </AbsoluteFill>
   );
@@ -128,7 +131,7 @@ export const StampNumber = ({start, prefix = '', number = 0, suffix = '', at, la
         filter: `blur(${speed * unit * 0.12}px)`, transform: `translateY(-50%) skewX(${-speed * 8}deg)`}}>
         {prefix}{Math.round(number * count)}{suffix}
         {stamp && <span style={{position: 'relative', display: 'inline-block', width: 0}}>
-          <Stamp text={stamp.text} progress={stampProgress(frame, stamp.at, start)} size={unit * 3} style={{left: -unit * 0.6, top: -unit * 3.2}} /></span>}
+          <Stamp text={stamp.text} progress={stampProgress(frame, stamp.at, start)} size={unit * 3} style={{left: unit * 0.3, top: -unit * 3.9}} /></span>}
       </div>
       {label && <div style={{position: 'absolute', left: 0, right: 0, top: centerY + unit * 3.1, textAlign: 'center', fontFamily: BODY, fontWeight: 700, fontSize: unit * 0.9,
         color: PAPER.text, opacity: labelProgress, transform: `translateY(${(1 - labelProgress) * unit * 0.5}px)`}}>{label}</div>}

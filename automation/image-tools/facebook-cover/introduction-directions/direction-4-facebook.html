@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Bản an toàn cho điện thoại, hướng 1 phòng họp tối (05/12/2026). Bố cục ba phần đối xứng quanh tâm x 820:
+trái x 370–594 là chức danh (ai), giữa là bàn họp (trên điện thoại ảnh đại diện thay chỗ này), phải x 1046–1270 là kết quả và đối tác (khách nhận được gì).
+Dải trên y 240 chỉ để nền vì điện thoại bị nút che. Màu nhấn lấy từ brand-tokens.json. Không chữ AI; chỉ logo Veltrix. -->
+<html lang="vi"><head><meta charset="utf-8">
+<link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#121314}
+  .cover{position:relative;width:1640px;height:624px;overflow:hidden;background:#121314;font-family:'Be Vietnam Pro',sans-serif}
+  .background{position:absolute;left:-300px;top:-1090px;width:1800px;filter:saturate(.55) brightness(.9)}
+  .shade{position:absolute;inset:0;background:
+    linear-gradient(90deg,rgba(18,19,20,.92) 0%,rgba(18,19,20,.72) 30%,rgba(18,19,20,.15) 44%,rgba(18,19,20,.15) 56%,rgba(18,19,20,.72) 70%,rgba(18,19,20,.92) 100%),
+    linear-gradient(180deg,rgba(18,19,20,.55) 0%,rgba(18,19,20,0) 40%)}
+  .column{position:absolute;top:240px;height:310px;width:224px;display:flex;flex-direction:column;justify-content:center}
+  .left{left:370px;align-items:flex-end;text-align:right}
+  .right{left:1046px;align-items:flex-start}
+  .kicker{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;letter-spacing:3px;text-transform:uppercase;color:{{BRAND_COLORS_ACCENT}}}
+  .title{margin:8px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:38px;line-height:1.02;letter-spacing:.5px;text-transform:uppercase;color:{{BRAND_COLORS_LIGHT_TEXT}};white-space:nowrap}
+  .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT}}}
+  .rule{width:48px;height:3px;background:{{BRAND_COLORS_ACCENT}};margin-top:14px}
+  .result{margin:8px 0 0;font-size:21px;line-height:1.38;font-weight:500;color:{{BRAND_COLORS_LIGHT_TEXT}};white-space:nowrap}
+  .partner{margin-top:18px}
+  .partner img{display:block;height:30px;margin-top:8px}
+</style></head><body>
+<div class="cover">
+  <img class="background" src="background.png" alt="">
+  <div class="shade"></div>
+  <div class="column left">
+    <div class="kicker">David Cường</div>
+    <h1 class="title">Cố vấn<br>định hướng và<br>điều hành<br>doanh nghiệp<br><em>với giải pháp<br>công nghệ</em></h1>
+  </div>
+  <div class="column right">
+    <div class="kicker">Kết quả</div>
+    <p class="result">Doanh nghiệp<br>chuẩn hoá quy trình,<br>tinh gọn bộ máy<br>và có khả năng<br>tự vận hành.</p>
+    <div class="partner"><div class="kicker">Đối tác đồng hành</div><img src="veltrix-logo.png" alt="Veltrix"></div>
+  </div>
+</div>
+</body></html>

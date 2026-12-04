@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Bản an toàn cho điện thoại, hướng 3 bàn cố vấn ấm (05/12/2026). Bố cục ba phần đối xứng quanh tâm x 820, đọc từ vấn đề tới người giải:
+trái x 370–594 là câu vấn đề, giữa là bàn làm việc có sổ sơ đồ tổ chức (trên điện thoại ảnh đại diện thay chỗ này), phải x 1046–1270 là chức danh và đối tác.
+Dải trên y 240 chỉ để nền. Màu lấy từ brand-tokens.json. Không chữ AI; chỉ logo Veltrix. -->
+<html lang="vi"><head><meta charset="utf-8">
+<link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#0B0A0A}
+  .cover{position:relative;width:1640px;height:624px;overflow:hidden;background:#0B0A0A;font-family:'Be Vietnam Pro',sans-serif}
+  .background{position:absolute;left:560px;top:0;height:624px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 120px,#000 640px,transparent 900px);mask-image:linear-gradient(90deg,transparent 0,#000 120px,#000 640px,transparent 900px)}
+  .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,10,.9) 0%,rgba(11,10,10,.55) 36%,rgba(11,10,10,0) 46%,rgba(11,10,10,0) 58%,rgba(11,10,10,.6) 66%,rgba(11,10,10,.9) 100%)}
+  .column{position:absolute;top:240px;height:310px;width:224px;display:flex;flex-direction:column;justify-content:center}
+  .left{left:370px;align-items:flex-end;text-align:right}
+  .right{left:1046px}
+  .kicker{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;letter-spacing:3px;text-transform:uppercase;color:{{BRAND_COLORS_ACCENT}}}
+  .mark{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:64px;line-height:.6;height:30px;color:{{BRAND_COLORS_ACCENT}}}
+  .quote{margin:8px 0 0;font-size:22px;line-height:1.36;font-weight:500;font-style:normal;color:{{BRAND_COLORS_LIGHT_TEXT}};white-space:nowrap}
+  .quote b{font-weight:700;color:{{BRAND_COLORS_ACCENT}}}
+  .title{margin:8px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:34px;line-height:1.02;letter-spacing:.5px;text-transform:uppercase;color:{{BRAND_COLORS_LIGHT_TEXT}};white-space:nowrap}
+  .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT}}}
+  .partner{margin-top:16px}
+  .partner img{display:block;height:28px;margin-top:8px}
+</style></head><body>
+<div class="cover">
+  <img class="background" src="background.png" alt="">
+  <div class="shade"></div>
+  <div class="column left">
+    <div class="mark">“</div>
+    <p class="quote">Công nghệ rất<br>quan trọng, nhưng<br><b>ít doanh nghiệp</b><br>ứng dụng được<br>công nghệ vào<br>vận hành thực tế.</p>
+  </div>
+  <div class="column right">
+    <div class="kicker">David Cường</div>
+    <h1 class="title">Cố vấn<br>định hướng và<br>điều hành<br>doanh nghiệp<br><em>với giải pháp<br>công nghệ</em></h1>
+    <div class="partner"><div class="kicker">Đối tác đồng hành</div><img src="veltrix-logo.png" alt="Veltrix"></div>
+  </div>
+</div>
+</body></html>

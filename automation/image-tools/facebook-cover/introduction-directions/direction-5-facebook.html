@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Bản an toàn cho điện thoại, hướng 2 giấy ngà sáng (05/12/2026). Bố cục ba phần đối xứng quanh tâm x 820:
+trái x 370–594 là chức danh (ai), giữa là sơ đồ quy trình và la bàn vẽ nét đồng (trên điện thoại ảnh đại diện thay chỗ này), phải x 1046–1270 là ba bước làm việc (làm thế nào).
+Dải trên y 240 chỉ để nền. Màu lấy từ brand-tokens.json. Không chữ AI; chỉ tên Veltrix. -->
+<html lang="vi"><head><meta charset="utf-8">
+<link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#F5E9DD}
+  .cover{position:relative;width:1640px;height:624px;overflow:hidden;background:#F5E9DD;font-family:'Be Vietnam Pro',sans-serif;color:{{BRAND_COLORS_INK}}}
+  .drawing{position:absolute;left:674px;top:14px;height:570px;-webkit-mask-image:radial-gradient(ellipse 200px 290px at 165px 285px,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 200px 290px at 165px 285px,#000 70%,transparent 100%)}
+  .column{position:absolute;top:240px;height:310px;width:224px;display:flex;flex-direction:column;justify-content:center}
+  .left{left:370px;align-items:flex-end;text-align:right}
+  .right{left:1046px}
+  .kicker{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;letter-spacing:3px;text-transform:uppercase;color:{{BRAND_COLORS_ACCENT_DEEP}}}
+  .title{margin:8px 0 0;font-weight:700;font-size:28px;line-height:1.2;letter-spacing:-.3px;white-space:nowrap}
+  .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT_DEEP}}}
+  .step{display:flex;gap:8px;align-items:baseline}
+  .step + .step{margin-top:12px}
+  .number{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;line-height:1;color:{{BRAND_COLORS_ACCENT_DEEP}};flex:none;width:24px}
+  .label{font-size:17px;line-height:1.32;font-weight:500;white-space:nowrap}
+  .steps{margin-top:10px}
+</style></head><body>
+<div class="cover">
+  <img class="background drawing" src="background.png" alt="">
+  <div class="column left">
+    <div class="kicker">David Cường</div>
+    <h1 class="title">Cố vấn<br>định hướng và<br>điều hành<br>doanh nghiệp<br><em>với giải pháp<br>công nghệ</em></h1>
+  </div>
+  <div class="column right">
+    <div class="kicker">Cách làm việc</div>
+    <div class="steps">
+      <div class="step"><span class="number">01</span><span class="label">Doanh nghiệp nêu<br>vấn đề vận hành</span></div>
+      <div class="step"><span class="number">02</span><span class="label">David Cường phân tích<br>và đề xuất giải pháp</span></div>
+      <div class="step"><span class="number">03</span><span class="label">Đội ngũ Veltrix<br>triển khai, vận hành</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

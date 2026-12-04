@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Bản chỉ tính giao diện máy tính, hướng 5 giấy ngà (05/12/2026; David: "coi như chỉ nhìn ảnh bìa trên giao diện máy tính").
+Trái là sơ đồ quy trình và la bàn nét đồng; giữa là ai và kết quả (chức danh, câu vấn đề, kết quả, đối tác); phải là ba bước làm việc.
+Chỉ tránh nút "Chỉnh sửa ảnh bìa" của chủ trang (x 1283–1584, y 519–580). Màu lấy từ brand-tokens.json. Không chữ AI; chỉ logo Veltrix. -->
+<html lang="vi"><head><meta charset="utf-8">
+<link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#F5E9DD}
+  .cover{position:relative;width:1640px;height:624px;overflow:hidden;background:#F5E9DD;font-family:'Be Vietnam Pro',sans-serif;color:{{BRAND_COLORS_INK}}}
+  .background{position:absolute;left:0;top:0;height:624px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 330px,transparent 420px);mask-image:linear-gradient(90deg,#000 0,#000 330px,transparent 420px)}
+  .middle{position:absolute;left:410px;top:92px;width:600px}
+  .kicker{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;letter-spacing:4px;text-transform:uppercase;color:{{BRAND_COLORS_ACCENT_DEEP}}}
+  .title{margin:12px 0 0;font-weight:700;font-size:44px;line-height:1.16;letter-spacing:-.8px;white-space:nowrap}
+  .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT_DEEP}}}
+  .hook{margin:18px 0 0;font-size:18px;line-height:1.55;color:{{BRAND_COLORS_INK_MUTED}};max-width:560px}
+  .result{margin-top:26px;padding:16px 0 0;border-top:1px solid rgba(17,17,17,.14);display:flex;gap:26px;align-items:flex-start}
+  .result p{margin:6px 0 0;font-size:17px;line-height:1.45;font-weight:500;white-space:nowrap}
+  .result img{display:block;height:28px;margin-top:10px}
+  .divider{position:absolute;left:1060px;top:92px;width:1px;height:400px;background:rgba(17,17,17,.14)}
+  .right{position:absolute;left:1110px;top:92px;width:470px}
+  .step{display:flex;gap:18px;align-items:flex-start;margin-top:24px}
+  .number{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:46px;line-height:.9;color:{{BRAND_COLORS_ACCENT}};width:46px;flex:none}
+  .step-title{font-weight:700;font-size:19px;line-height:1.3}
+  .step-text{margin-top:4px;font-size:16px;line-height:1.45;color:{{BRAND_COLORS_INK_MUTED}}}
+</style></head><body>
+<div class="cover">
+  <img class="background" src="background.png" alt="">
+  <div class="middle">
+    <div class="kicker">David Cường</div>
+    <h1 class="title">Cố vấn định hướng và<br>điều hành doanh nghiệp<br><em>với giải pháp công nghệ</em></h1>
+    <p class="hook">Công nghệ rất quan trọng, nhưng ít doanh nghiệp ứng dụng được công nghệ vào vận hành thực tế.</p>
+    <div class="result">
+      <div><div class="kicker">Kết quả</div><p>Doanh nghiệp chuẩn hoá quy trình,<br>tinh gọn bộ máy và có khả năng tự vận hành.</p></div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="right">
+    <div class="kicker">Cách làm việc</div>
+    <div class="step"><div class="number">01</div><div><div class="step-title">Doanh nghiệp trình bày</div><div class="step-text">vấn đề vận hành đang gặp</div></div></div>
+    <div class="step"><div class="number">02</div><div><div class="step-title">David Cường phân tích</div><div class="step-text">và đề xuất giải pháp công nghệ</div></div></div>
+    <div class="step"><div class="number">03</div><div><div class="step-title">Đội ngũ Veltrix</div><div class="step-text">triển khai và vận hành giải pháp</div></div></div>
+    <div style="margin:30px 0 0 64px;display:flex;align-items:center;gap:14px"><span class="kicker" style="font-size:16px;letter-spacing:3px">Đối tác đồng hành</span><img src="veltrix-logo-dark.png" alt="Veltrix" style="height:26px"></div>
+  </div>
+</div>
+</body></html>
