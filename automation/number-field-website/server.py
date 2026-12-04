@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Máy chủ của trang tutruongso.nhanviec.vn (Từ trường số).
 
-Chạy: python3 -I server.py [--port 8770]
-- Chỉ nghe trên 127.0.0.1: người ngoài vào qua Cloudflare Tunnel, không mở cổng nào của máy ra Internet.
+Chạy: python3 -I server.py [--host 0.0.0.0] [--port 80]
+- Mặc định nghe mọi địa chỉ ở cổng 80: tên miền trỏ thẳng vào địa chỉ IP công khai, router chuyển cổng 80 về máy này.
 - GET /            trang index.html
 - GET /app.js      mã JavaScript của trang (tách riêng để chính sách bảo mật nội dung chặn mọi mã nội tuyến)
 - POST /calculate  nhận JSON {"name", "day", "month", "year", "adult"}, trả kết quả JSON
@@ -289,10 +289,11 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description='Máy chủ trang Từ trường số')
-    parser.add_argument('--port', type=int, default=8770)
+    parser.add_argument('--host', default='0.0.0.0')
+    parser.add_argument('--port', type=int, default=80)
     arguments = parser.parse_args()
-    server = LimitedServer(('127.0.0.1', arguments.port), Handler)
-    sys.stderr.write(f'Trang Từ trường số chạy ở http://127.0.0.1:{arguments.port}\n')
+    server = LimitedServer((arguments.host, arguments.port), Handler)
+    sys.stderr.write(f'Trang Từ trường số chạy ở http://{arguments.host}:{arguments.port}\n')
     server.serve_forever()
 
 
