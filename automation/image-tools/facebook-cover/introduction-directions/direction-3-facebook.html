@@ -20,6 +20,9 @@
   .label{margin-top:8px;font-size:20px;line-height:1.4;color:#E4E4E2}
   .label b{font-weight:600;color:{{BRAND_COLORS_LIGHT_TEXT}}}
   .result{position:absolute;left:820px;width:540px;top:436px;text-align:right;font-size:18px;line-height:1.5;color:#C9CBCC;white-space:nowrap}
+  .partners{position:absolute;right:280px;top:516px;display:flex;align-items:center;justify-content:flex-end;gap:22px;white-space:nowrap}
+  .partners-label{font-size:16px;letter-spacing:.5px;color:#A3A6A8}
+  .partner-logo{height:34px;width:auto;display:block}
   .result span{color:{{BRAND_COLORS_LIGHT_TEXT}};font-weight:500}
 </style></head><body>
 <div class="cover">
@@ -35,6 +38,8 @@
     </div>
   </div>
   <div class="result">Anh chị nhận về <span>bộ quy trình chuẩn,<br>doanh nghiệp tinh gọn và tự vận hành.</span></div>
+  <!-- Dải đối tác: thêm logo bên hợp tác bằng một thẻ img class partner-logo; dải dàn sang trái, giữ trong x 820–1360. Logo bên thứ ba chỉ thêm khi bên đó đồng ý. -->
+  <div class="partners"><span class="partners-label">Đồng hành cùng</span><img class="partner-logo" src="veltrix-logo.png" alt="Veltrix"></div>
 </div>
 <script>if (location.hash === '#text-only') document.querySelector('.background').style.display = 'none';</script>
 </body></html>
