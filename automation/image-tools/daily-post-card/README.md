@@ -12,7 +12,7 @@ Mỗi bài là một thư mục trong `~/Documents/1-career/facebook-page-manage
 
 | Tệp | Nội dung |
 |---|---|
-| `card.json` | khoá `two_panel` cho hướng đang dùng (`title` với phần nhấn màu đồng trong [ngoặc vuông], `problem` (nhãn khung trên "Vấn đề"), `solution` (nhãn khung dưới "Có công nghệ") ngắt dòng bằng "|", `lesson_accent`, `lesson_rest`, `title_size`, `top_label`, `bottom_label`); thêm `industry_label`, `series_number`, `pain_title` (nỗi đau khách tự nhận ra, khoảng 12 chữ), `solution_teaser` (hướng giải ở mức mở đầu, một câu), `catalog_post_numbers` (mục trong sổ chủ đề); tuỳ chọn `direction`, `pain_tag`, `solution_tag`, `contact_line` |
+| `card.json` | khoá `two_panel` cho hướng đang dùng (`title` với phần nhấn màu đồng trong [ngoặc vuông], `problem` (nhãn khung trên "Vấn đề"), `solution` (nhãn khung dưới "Có công nghệ") ngắt dòng bằng "|", `lesson_accent`, `lesson_rest`, `title_size`, `top_label`, `bottom_label`); thêm `industry_label`, `series_number`, `pain_title` (nỗi đau khách tự nhận ra, khoảng 12 chữ), `solution_teaser` (hướng giải ở mức mở đầu, một câu), `catalog_post_numbers` (mục trong sổ chủ đề), `schedule` (giờ đăng); tuỳ chọn `direction`, `pain_tag`, `solution_tag`, `contact_line` |
 | `post.md` | câu hỏi mở đầu → vấn đề thực tế trong một hai câu → giải pháp công nghệ làm gì cụ thể trong hai ba câu (nêu việc máy làm, không nêu tên phần mềm, không báo giá) → lời mời nhắn trang → 3 hashtag |
 | `image.png` | ảnh làm theo quy trình tạo ảnh hai lớp: ChatGPT vẽ nền không chữ, Claude ghép chữ bằng `automation/image-tools/text-overlay/` |
 | `approved.txt` | chỉ tạo khi David duyệt; thiếu tệp này thì công cụ đăng chặn |
@@ -25,7 +25,9 @@ Sổ chủ đề `daily-posts/topic-catalog.json` (705 mục của 26 ngành, l�
 2. Lấy ảnh về bằng `automation/image-tools/save-browser-image.py`, soát theo mục "Bớt vẻ AI" của chuẩn thiết kế ảnh.
 3. Đặt nền là `background.png` trong thư mục bài (đổi sang PNG bằng `sips -s format png chatgpt-background-1.jpg --out background.png`), rồi chạy `python3 automation/image-tools/daily-post-card/build-two-panel-post.py <thư mục bài>` (không dùng cờ `-I` vì lệnh cần thư viện ảnh PIL để lấy màu giấy). Lệnh điền khuôn `two-panel-template.html`, xuất ảnh và chép thành `image.png`.
 4. Soát `image.png`: ô nhãn không che mặt hay tóc nhân vật. Bị che thì ngắt dòng ngắn hơn hoặc dời `top_label`, `bottom_label` trong `card.json` rồi dựng lại.
-5. Ghép bảy ảnh của tuần thành `daily-posts/week-<số tuần>-contact-sheet.png` để David duyệt cả tuần một lần.
+5. Ghép ảnh của từng tuần thành `daily-posts/week-<số tuần>-contact-sheet.png` (mỗi bảng 21 bài, xếp theo ngày và khung giờ).
+
+**Lịch đăng:** mỗi ngày ba bài ở ba khung giờ 07:30, 12:00 và 20:00, mỗi khung giờ một ngành khác nhau trong cùng ngày (David xác nhận hai lần ngày 05/12/2026). Bài được làm theo lô một tháng, khoảng 90 bài, và ghép thành bảng xem theo tuần, mỗi bảng 21 bài. David duyệt cả tháng trong một lần, rồi AI hẹn giờ đủ cả tháng. Mỗi bài ghi giờ đăng ở khoá `schedule` ("YYYY-MM-DD HH:MM") trong `card.json`; số bài trong tuần đánh theo thứ tự giờ đăng.
 
 **Hướng đang dùng: vấn đề và giải pháp trong cùng một bài** (David xác nhận hai lần 04/12/2026: "để người xem dễ hiểu"). Ảnh hai khung: khung trên nhãn "Vấn đề" là cảnh thực tế đang mất khách hay mất tiền, khung dưới nhãn "Có công nghệ" là cùng cảnh đó khi đã có giải pháp, cho thấy công nghệ làm gì cụ thể. Người xem chỉ nhìn hai khung là hiểu cả vấn đề lẫn giải pháp; mỗi nhãn tối đa ba dòng ngắn; câu kết luận ở dải dưới cùng nói kết quả cho chủ doanh nghiệp. Lời nhờ ChatGPT vẽ dùng chung đầu và cuối (chừa 13% trên cho tiêu đề, góc trên bên trái mỗi khung cho nhãn, nét mực trên giấy trắng ngà, màu đồng chỉ tô một vật), chỉ thay cảnh của hai khung. Hướng trước đó, tranh tưởng và thực tế (khung trên "Chủ spa nghĩ", khung dưới "Thực tế", David chọn 03/12/2026), chỉ còn là hướng đã thử.
 

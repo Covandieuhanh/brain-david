@@ -21,7 +21,7 @@ description: "Khối 03 phụ đề: video dài hộp đầy câu, video dọc c
 ```bash
 python3 -I $SKILL/scripts/captions.py "$P"          # checks/source/word-timestamps.srt + transcript.srt → motion/src/captions.js (nháp)
 ``` Đọc lại TỪNG dòng trong `captions.js`, sửa thủ công:
-- **Chính tả** lỗi Whisper (tên riêng, từ nghe nhầm như "tư giãn" thành "thư giãn"). Giữ nguyên lời: không rút gọn, không diễn đạt lại, giữ cả "thì", "là", "cái".
+- **Chính tả** lỗi Whisper (tên riêng, từ nghe nhầm như "tư giãn" thành "thư giãn"; từ địa phương của David như "lôm côm" thì Whisper thường nghe thành "lung cốm"). Giữ nguyên lời: không rút gọn, không diễn đạt lại, giữ cả "thì", "là", "cái".
 - **Câu bị mất / câu bịa đặt**: script bỏ câu kiểu "Hãy subscribe cho kênh…"; nếu chỗ đó người nói có nói thật (ví dụ: "Xin chào" cuối video) thì đối chiếu `checks/cleanup/transcript.srt` (lần chạy khác) và `loudness.txt` rồi thêm thủ công.
 - **Khớp tiếng, không chỉ đúng chữ** (phụ đề đúng chữ vẫn có thể lệch hàng chục giây ở chỗ lời người kia chen vào không có phụ đề, và chỉ lộ ra sau render): trước render đầy đủ chạy `python3 -I $SKILL/scripts/check-caption-sync.py <video> <captions.json> [--from --to] [--fix <ra.json>]` (≈ 45 s mỗi phút video, chạy nền).
   Lệch > 3 s = P0, sửa bằng `--fix` (chỉ thay dòng lệch lớn); lệch 1,5–3 s dồn một chỗ thì nghe lại. Cắt bản theo hướng / clip từ phụ đề bản dài: chép lời lại chính đoạn ghép (không nhạc) rồi canh mốc theo đó.
