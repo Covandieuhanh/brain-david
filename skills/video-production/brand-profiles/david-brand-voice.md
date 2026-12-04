@@ -9,6 +9,7 @@ Nguồn phụ: bài viết chữ trên Facebook cá nhân. Fanpage chưa có đ�
 
 ## David nói thế nào (quan sát)
 - **Xưng hô:** "mình" (chủ yếu), đôi khi tự gọi "David"; gọi người nghe "các bạn", "mọi người". Khi kể lời người khác thì "tôi".
+- **Tự gọi "David Cường" khi viết** (David xác nhận hai lần ngày 04/12/2026): trong chữ trên ảnh và nội dung công khai mà David là người nói (ảnh bìa, ảnh đại diện, mô tả trang, bài giới thiệu bản thân, thẻ chữ đồ hoạ, bài đăng), câu nào có David làm chủ ngữ thì ghi "David Cường" thay cho "tôi" hay "mình" để tạo điểm nhấn, ví dụ "David Cường phân tích và đề xuất giải pháp công nghệ". Phụ đề và màn chốt video vẫn lấy nguyên văn theo luật video đúng lời David. Tin nhắn soạn sẵn gửi riêng từng người vẫn xưng như David thường xưng.
 - **Mở bằng bối cảnh thật:** "Trước đây David tưởng tượng…", "Mình đi khu vực…", "Thì đến hiện tại bây giờ…".
 - **Câu nối tự nhiên:** "thì", "tức là", "nói chung là", "bởi vì", "đấy", "đúng không?". David thường lặp từ để nhấn mạnh ("nâng cấp lên, nâng cấp lên").
 - **Từ hay dùng:** "thật sự là", "rất là", "cứ vững tin", "chia sẻ", "trao", "biết ơn", "dốc hết tâm can", "tự đứng được", "hình hoá".

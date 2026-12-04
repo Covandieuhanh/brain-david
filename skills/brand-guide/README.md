@@ -87,7 +87,7 @@ AI chỉ chuẩn bị ảnh và chữ; David tự đổi tên, ảnh và phần 
 | Khuôn | Tệp | Đọc gì |
 |---|---|---|
 | Ảnh bài hai khung | `automation/image-tools/daily-post-card/build-two-panel-post.py` | dấu nhận diện, màu đồng, phông |
-| Ảnh bìa Facebook và Zalo | `automation/image-tools/facebook-cover/` | câu về đội ngũ, phông (ảnh bìa không ghi tên vì Facebook đã hiện tên dưới ảnh đại diện) |
+| Ảnh bìa Facebook và Zalo | `automation/image-tools/facebook-cover/` | câu về đội ngũ, phông (câu nói về việc David làm ghi tên "David Cường" thay cho "tôi", theo luật tự gọi David Cường trong hồ sơ giọng văn `skills/video-production/brand-profiles/david-brand-voice.md`) |
 | Ảnh bìa trang ngành | `automation/image-tools/industry-page/` | toàn bộ khoá `industry_pages` |
 | Đoạn mở đầu thương hiệu (quy trình dựng đoạn mở đầu thương hiệu, mã B14) | `skills/video-production/edit-video-by-style/assets/intro-template/src/intro.jsx` | tên in hoa DAVID CƯỜNG ghi thẳng trong mã, vì khuôn được chép sang thư mục dự án video nên không đọc được tệp giá trị; đổi tên thì sửa cả tệp này |
 | Thumbnail video | `skills/video-production/edit-video-by-style/assets/thumbnail-template/` | không đọc gì: luật thumbnail không đặt tên hay dấu nhận diện |

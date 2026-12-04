@@ -43,6 +43,7 @@ Quy trình bán gói công nghệ (phễu → bán thử → bán thật): `proj
 > "Ai cũng biết thời đại này công nghệ là rất quan trọng, nhưng rất ít doanh nghiệp ứng dụng được vào thực tế. Tôi là David Cường, cố vấn định hướng và điều hành cho doanh nghiệp bằng công nghệ. Anh chị chỉ cần nói vấn đề, tôi bóc tách và đưa giải pháp, đội ngũ Veltrix của tôi xây dựng và vận hành nó. Anh chị nhận về một bộ quy trình chuẩn, doanh nghiệp tinh gọn hơn và có khả năng tự vận hành."
 
 Bộ quy trình bốn bước thành công, chín kỹ năng và ba hạng mục tài chính, thị trường, con người là công cụ David dùng ở bước bóc tách. Bản 5 giây khi chỉ kịp một câu: "Tôi giúp doanh nghiệp đưa công nghệ vào việc thật: tôi định hướng, đội tôi xây dựng, doanh nghiệp tự vận hành."
+Khi bài giới thiệu được viết thành chữ (ảnh bìa, ảnh đại diện, mô tả trang, bài đăng), câu có David làm chủ ngữ ghi "David Cường" thay cho "tôi" theo luật tự gọi David Cường trong `skills/video-production/brand-profiles/david-brand-voice.md`; khi David nói trực tiếp thì David nói theo cách của mình.
 
 **Luật soạn gói đào tạo hướng 3** (mọi gói `projects/goi-*/`):
 - Mỗi gói dạy đúng **một kỹ năng thuần** (gói 1: dựng video bất kỳ bằng AI trên máy tính); không trộn lẫn tư duy, chiến lược nội dung (tư duy kênh, chọn ý, đăng, đo là gói riêng `projects/training-package-channel-content/`).
