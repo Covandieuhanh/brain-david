@@ -52,33 +52,45 @@ Trạng thái: nháp · đã gửi duyệt · duyệt · đã đăng · thay (gh
 | Chủ nhật 29/11 | bài viết | 3 | Ngồi lâu mới là chăm chỉ → làm theo đợt năng lượng | bài nền #6 | sẵn trên trang |
 | thứ 3 01/12 | bài viết | 4 | Nói hay nhưng ngại lên hình → podcast chỉ có giọng thành video | bài nền #14 | sẵn trên trang |
 | thứ 5 03/12 | bài viết | 1 | Phần mềm mua về không được sử dụng → kèm đào tạo tới khi đội dùng được | bài nền #5 | sẵn trên trang |
-| thứ 6 04/12 | bài viết | 3 | Các tuần trôi qua không đọng lại gì → buổi nhìn lại cuối tuần | bài nền #13 | sẵn trên trang |
-| Chủ nhật 06/12 | bài viết | 2 | Cả ngày trả lời câu hỏi của đội → trao quyền | bài nền #4 | sẵn trên trang |
+| thứ 6 04/12 | bài viết | 4 | Chủ kẹt ở quán, rời đi là việc dừng → giao việc qua tin nhắn | soạn mới (thay bài nền #13 trụ 3, lọc 04/12) | sẵn trên trang, cần ảnh |
+| Chủ nhật 06/12 | bài viết | 1 | Khách hàng nhắc chuyện cũ mà mình lúng túng → sổ từng người tự ghi | bài nền #17 (thay #4 trụ 2, lọc 04/12) | sẵn trên trang, cần ảnh |
 | thứ 3 08/12 | bài viết | 1 | Hay quên việc đã hứa → trợ lý Telegram ghi và nhắc | bài nền #8 | sẵn trên trang |
 | thứ 5 10/12 | bài viết | 4 | Thư mục video quay rồi mà chưa đăng → người làm nội dung chỉ quay và nói ý | bài nền #2 (lọc 17/11: dời từ 26/11) | sẵn trên trang |
-| thứ 6 11/12 | bài viết | 2 | Giữ lại lời góp ý vì sợ mất lòng → nói thật một cách nhẹ nhàng | bài nền #15 | sẵn trên trang |
-| Chủ nhật 13/12 | bài viết | 3 | Mất nhịp ba tuần → nghỉ, gặp người thật, việc nhỏ nhất | bài nền #16 | sẵn trên trang |
+| thứ 6 11/12 | bài viết | 1 | Nếu có người làm thay đúng một việc, bạn chọn việc gì? | bài nền #24 (thay #15 trụ 2, lọc 04/12) | sẵn trên trang, cần ảnh |
+| Chủ nhật 13/12 | bài viết | 4 | Đổi trợ lý là làm thiếu bước → phiếu các bước có bằng chứng | soạn mới (thay #16 trụ 3, lọc 04/12) | sẵn trên trang, cần ảnh |
 | thứ 3 15/12 | bài viết | 4 | "Hôm nay đăng gì?" → bài soạn sẵn, buổi tối chỉ chép và đăng | bài nền #11 | sẵn trên trang |
 | thứ 5 17/12 | bài viết | 1 | Họp xong không ai rõ làm gì → bốn bước trước mọi việc | bài nền #3 | sẵn trên trang |
-| thứ 6 18/12 | bài viết | 3 | Tìm hướng mới cả tháng không ra (Covid 2020) → đúng sai không bằng phù hợp | soạn mới (lời David, video "Bận cả ngày") | sẵn trên trang |
-| Chủ nhật 20/12 | bài viết | 2 | Nhắc mãi một điều → chuyển cảm nhận cá nhân thành quy chuẩn | soạn mới (buổi 1:1 quán cà phê 18/11) | sẵn trên trang |
+| thứ 6 18/12 | bài viết | 1 | Vấn đề rối như một khối → bóc tách thành ba phần tài chính, thị trường, con người | soạn mới (lời David video "Bóc tách ba phần" 01/12; thay bài trụ 3) | sẵn trên trang, cần ảnh |
+| Chủ nhật 20/12 | bài viết | 4 | Thêm việc mới làm hỏng việc cũ → sửa xong tự thử lại việc cũ | soạn mới (thay bài trụ 2) | sẵn trên trang, cần ảnh |
+| thứ 3 22/12 | bài viết | 1 | Nghĩ ra việc lúc đang lái xe → tin thoại thành chữ, vào đúng vị trí | bài nền #19 | sẵn trên trang, cần ảnh |
+| thứ 5 24/12 | bài viết | 4 | Video dài không được sử dụng → tìm đoạn trọn ý thành clip ngắn | bài nền #18 | sẵn trên trang, cần ảnh |
+| thứ 6 25/12 | bài viết | 1 | Phần mềm mua về không khớp cách làm → giải pháp may đo | soạn mới (lời David video cà phê tối 29/11) | sẵn trên trang, cần ảnh |
+| Chủ nhật 27/12 | bài viết | 4 | Dạy trợ lý mãi mà lần sau quên → một chỗ cố định cho mọi chỉ dẫn | soạn mới (sổ nỗi đau, phiên 28/11) | sẵn trên trang, cần ảnh |
+| thứ 3 29/12 | bài viết | 1 | Số hoá là gì? → bắt đầu từ một việc lặp lại | soạn mới (tin nhắn 28/11) | sẵn trên trang, cần ảnh |
+| thứ 5 31/12 | bài viết | 1 | Hỏi nỗi đau trước khi nói công cụ | soạn mới (sổ việc 03/12) | sẵn trên trang, cần ảnh |
+| thứ 6 01/01 | bài viết | 1 | Sửa bảy lần một đoạn → viết kết quả và cách nghiệm thu trước khi giao | soạn mới (phiên 23/11) | sẵn trên trang, cần ảnh |
+| Chủ nhật 03/01 | bài viết | 4 | Đi tìm lại video của chính mình → mọi video trên một trang | bài nền #23 | sẵn trên trang, cần ảnh |
+| thứ 2 16/11 → thứ 4 02/12 | (David tự đăng) | 1, 4 | 20/11 video nhiều nhân sự vẫn không xong việc · 22/11 video may đo giải pháp · 25/11 chúc mừng HDS, mời tham quan Veltrix · 26/11 video AI sản xuất video · 29/11 livestream 24/7 cho shop · 01/12 video tư duy bóc tách · 02/12 cảm ơn văn phòng AIA phố Nối | David tự đăng | đã đăng (thấy khi lọc 04/12) |
 
-Video sẵn (`post/ready-video/`, không thuộc lịch): Bận cả ngày · Mục tiêu và sứ mệnh (clip 76 s) · Đi trainer clip A, B, C · vlog The View Vũng Tàu · May đo giải pháp AI (bản dài 15:24) · May đo clip D "Người nghe không nhớ bạn nói gì".
+Video sẵn (`post/ready-video/`, không thuộc lịch): Bận cả ngày · Mục tiêu và sứ mệnh (clip 76 s) · Đi trainer clip A, B, C · vlog The View Vũng Tàu · May đo clip D "Người nghe không nhớ bạn nói gì" · Tập đoàn lớn dùng AI (sự kiện HDBank, mới 04/12; quyền hình ảnh sự kiện chưa xác nhận). May đo giải pháp AI bản dài: David tự đăng 22/11 nên đã ẩn.
 
 ## Kho bài nền (8)
 | # | Kiểu | Trụ | Bài |
 |---|---|---|---|
-| 17 | Vấn đề → cách giải | 1 | Khách hàng nhắc chuyện cũ mà mình lúng túng → sổ từng người tự ghi |
-| 18 | Kết quả thực tế | 4 | Video dài không được sử dụng → công cụ tìm đoạn trọn ý thành clip ngắn |
-| 19 | Vấn đề → cách giải | 1 | Nghĩ ra việc lúc đang lái xe → tin thoại thành chữ, vào đúng vị trí |
-| 20 | Bài học dẫn dắt người khác | 2 | Người giỏi nhất đội lại khó dẫn dắt nhất → hiểu họ muốn gì |
-| 21 | Câu hỏi cho người xem | 2 | Họp riêng chỉ hỏi tiến độ → dành một câu hỏi về con người |
-| 22 | Cách mình làm việc | 3 | Quyết định lớn chốt trong một tối → chờ vài ngày |
-| 23 | Kết quả thực tế | 4 | Đi tìm lại video của chính mình → mọi video trên một trang |
-| 24 | Câu hỏi cho người xem | 1 | Nếu có người làm thay đúng một việc, bạn chọn việc gì? |
+| 25 | Vấn đề → cách giải | 1 | Việc giao trong nhóm chat bị trôi mất → mỗi việc một chỗ có người nhận và hạn |
+| 26 | Kết quả thực tế | 4 | Có thư ký mà không cần tuyển → chi phí mỗi lượt giảm còn khoảng một phần sáu |
+| 27 | Cách mình làm việc | 1 | Tự nghĩ từ đầu → học từ cách đã chạy tốt rồi cải tiến |
+| 28 | Dẫn đội dùng giải pháp | 1 | Bạn trong đội muốn tự làm như người khác mà chưa biết bắt đầu → dẫn vào dùng giải pháp từng bước |
+| 29 | Câu hỏi cho người xem | 1 | Nếu bạn vắng mặt một tuần, việc nào dừng lại? |
+| 30 | Vấn đề → cách giải | 1 | Lỗi âm thầm không ai báo → tự kiểm và báo khi hỏng |
+| 31 | Kết quả thực tế | 4 | Video tự quay còn ậm ừ → bản dựng gọn từ 24 giây còn 20 giây, giữ nguyên lời |
+| 32 | Cách mình làm việc | 1 | Mỗi lỗi ghi lại một dòng → lần sau không lặp lại |
+
+Đã dùng 04/12: #17 (06/12), #18 (24/12), #19 (22/12), #23 (03/01), #24 (11/12). Rút vì trụ đã bỏ: #20, #21, #22 (ở `archived-old-direction/base-post-bank/`).
 
 ## Nhật ký
 - 17/11/2026: David duyệt hệ thống (kho 8 bài nền, lịch thứ 6 07:30, duyệt cả tuần qua Telegram, nhắc 19:45, David tự bấm đăng, làm Facebook cá nhân trước) và giao Claude dùng ChatGPT trên Chrome tạo ảnh khi David không chuẩn bị nội dung.
 - 17/11/2026: David: "tạo riêng 1 trang trên localhost:8765 đang có với đầy đủ mọi thứ trong 1 bài đăng để tôi lên copy nội dung và tự tải ảnh khi cần… chuẩn bị sẵn 1 số lượng đủ cho hàng tuần luôn" nên Claude làm trang `/post`, luôn có sẵn 2 tuần (David duyệt đề xuất 2 tuần); Telegram chỉ còn tin ngắn kèm link. Cùng ngày David không chọn phương án để Claude tự đăng Facebook.
 - 17/11/2026: David: "cần chức năng tự lên trang facebook cá nhân của tôi để đọc và lọc lại các nội dung… nội dung nào trùng thì bỏ qua khỏi bài đăng chuẩn bị hoặc chỉnh lại" nên Claude thêm bước lọc trùng chỉ đọc, chạy mỗi thứ 6 và khi David nhắn "lọc lại" (David duyệt đề xuất).
 - 17/11/2026: David: "đã đăng rồi thì không hiển thị trong /post nữa cho gọn. làm thêm cho đủ bài đăng cho 1 tháng" và "không tính các bài video nhé, tính hết bằng các bài đăng thôi, theo đúng lịch thì đăng 4 bài / tuần" nên trang ẩn bài đã đăng; 4 ô/tuần đều là bài viết kèm ảnh, luôn có sẵn 30 ngày; video chuyển sang mục Video sẵn.
+- 04/12/2026: lịch tuần: lọc trùng Facebook 04/11–04/12 (video may đo bản dài trùng hẳn, đã ẩn); rút 6 bài tương lai và 3 bài nền thuộc trụ con người, đời thường vào `archived-old-direction/` theo hồ sơ 03/12 (chỉ còn trụ 1 và trụ 4); thêm 8 ô tới 03/01; kho bài nền mới #25–32; thêm video sẵn "Tập đoàn lớn dùng AI"; 14 bài cần ảnh vì Claude in Chrome chặn bước lấy ảnh ChatGPT về máy. Sửa lời giao việc tuần, `channel.json`, hồ sơ mục 4 cho khớp trụ mới.

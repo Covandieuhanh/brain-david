@@ -44,10 +44,10 @@ Người xem lướt qua trang hiểu ngay trong 5 giây: **David là trainer, g
 ## 4. Năm kiểu bài nền (không cần video)
 Claude dùng kiểu bài nền khi tuần không có video hoặc không có nguyên liệu mới; mọi ý lấy từ việc thật David đang làm, không bịa đặt trường hợp, không bịa đặt số. Kiểu bài là **ý**; cách viết luôn theo **khung kể chuyện** dưới.
 1. **Vấn đề thì cách giải** (trụ 1): một việc lặp lại, David số hoá thế nào, giờ ra sao.
-2. **Cách David làm việc** (trụ 1 hoặc 3): 4 bước Mục tiêu · Kế hoạch · Quy trình · Thực thi, nhịp năng lượng, buổi nhìn lại tuần.
-3. **Bài học dẫn người** (trụ 2): làm thay đội, trao quyền, ba tầng làm chủ.
+2. **Cách David làm việc** (trụ 1): cách David bóc tách và giải một vấn đề của doanh nghiệp (4 bước Mục tiêu · Kế hoạch · Quy trình · Thực thi, học từ hình mẫu, ghi lại lỗi).
+3. **Dẫn đội dùng giải pháp** (trụ 1): đưa đội vào dùng một giải pháp mới, giao việc rõ, đội tự chạy khi chủ vắng mặt.
 4. **Kết quả thật** (trụ 4): trước / sau từ hệ của chính David hoặc trường hợp khách ẩn danh.
-5. **Câu hỏi cho người xem** (trụ 1 hoặc 2): một câu hỏi để người xem tự xét, mời bình luận.
+5. **Câu hỏi cho người xem** (trụ 1): một câu hỏi để người xem tự xét, mời bình luận.
 
 **Khung kể chuyện đồng cảm (mọi bài viết kèm ảnh):** mỗi bài là một câu chuyện, người đọc xong thấy được thấu hiểu, không thấy bị bán hàng.
 - **Mở bài, nêu nỗi đau:** một cảnh rất quen ai cũng từng gặp, cụ thể giờ giấc, chỗ ngồi, việc đang làm (ví dụ 10 giờ tối vẫn ngồi trả tin nhắn khách). Bài viết dùng ngôi "mình" / "bạn", thân thiện như kể cho người quen.
@@ -59,7 +59,7 @@ Claude dùng kiểu bài nền khi tuần không có video hoặc không có ngu
 ## 5. Ảnh cho bài
 - **Thứ tự nguồn:** (1) video hoặc ảnh của chính David (khung từ video, ảnh David gửi), rồi tới (2) **ảnh tạo bằng ChatGPT** trên Chrome (David đã đăng nhập ChatGPT trong Chrome) khi không có gì do David chuẩn bị.
 - **Ảnh ChatGPT: ảnh chân thực, chuyên nghiệp như ảnh thật + lớp motion graphics** mô tả đúng nội dung bài (ví dụ tin nhắn rối bay về một bảng việc gọn, đường sáng nối các bước, dấu tích, biểu đồ tăng không số). Ảnh chụp kiểu máy full-frame, ánh sáng tự nhiên, chiều sâu trường ảnh nông, tông ấm, sạch, cao cấp; người Việt Nam. Khung dọc 4:5. Mỗi ảnh là **cảnh mở bài** của câu chuyện.
-- **Bối cảnh doanh nghiệp:** trụ 1, 2, 4 đặt ở văn phòng, doanh nhân Việt (phòng họp, bàn làm việc văn phòng, chủ doanh nghiệp, quản lý mặc lịch sự bên laptop, đội trong buổi họp); trụ 3 đời thường giữ bối cảnh tự nhiên.
+- **Bối cảnh doanh nghiệp:** trụ 1 và trụ 4 đặt ở văn phòng, doanh nhân Việt (phòng họp, bàn làm việc văn phòng, chủ doanh nghiệp, quản lý mặc lịch sự bên laptop, đội trong buổi họp).
 - **Nhân vật chính là David:** ảnh có người thì người được nội dung nhắc tới (nhân vật chính) là David, dựng từ ảnh mẫu `~/Documents/2-personal/david-sample-photos/` (ảnh rõ mặt lấy từ Facebook cá nhân; `david-0-mau-chuan.png` là ảnh giống nhất, luôn tải đầu tiên; không lên GitHub). **Mỗi ảnh một cuộc trò chuyện ChatGPT mới:** Claude tải 3 ảnh mẫu (mẫu chuẩn, chân dung, selfie), yêu cầu "tạo một ảnh MỚI hoàn toàn, nhân vật chính là chính người này (mặt đầy đặn, má đầy, cằm tròn, kính gọng đen dày vuông, tóc đen ngắn chải lên, râu mỏng)" kèm bối cảnh bài; không sửa trên ảnh cũ, không làm nhiều ảnh nối tiếp trong một cuộc trò chuyện. Claude so mặt với ảnh mẫu: không giống thì tạo lại trong một cuộc trò chuyện mới (tối đa 2 lần). Lưu ảnh xong thì Claude xoá cuộc trò chuyện đó (kèm tệp đã tải lên). Người phụ (nhân viên, bạn) là người minh hoạ; ảnh cảnh không người giữ không người. Lời bài giữ nguyên.
 - **Không:** chữ, số, logo trong ảnh (công cụ tạo ảnh hay sai dấu tiếng Việt); mặt người thật khác có tên; màn hình số liệu giả. Người phụ trong ảnh tạo chỉ minh hoạ: bài không gọi họ là "khách của mình".
 - **Dòng "Ảnh:" đầu mỗi bài chỉ là ý nội dung**; phong cách luôn theo mục này.

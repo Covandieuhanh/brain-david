@@ -51,12 +51,12 @@
   "time_zone": "Asia/Ho_Chi_Minh",
   "facebook_personal": {
    "per_week": 4,
-   "Tue": "bài viết kèm ảnh — trụ 1 AI cho doanh nghiệp / trụ 4 kết quả thật",
-   "Thu": "bài viết — trụ 1 AI cho doanh nghiệp (tuần lẻ) / trụ 4 kết quả thật (tuần chẵn)",
-   "Fri": "bài viết kèm ảnh — trụ 2 con người, dẫn đội",
-   "Sun": "bài viết — trụ 2 con người, dẫn đội (tuần lẻ) / trụ 4 kết quả thật (tuần chẵn)",
+   "Tue": "bài viết kèm ảnh — trụ 1 giải pháp cho doanh nghiệp / trụ 4 kết quả thật",
+   "Thu": "bài viết kèm ảnh — trụ 1 giải pháp cho doanh nghiệp / trụ 4 kết quả thật",
+   "Fri": "bài viết kèm ảnh — trụ 1 giải pháp cho doanh nghiệp / trụ 4 kết quả thật",
+   "Sun": "bài viết kèm ảnh — trụ 1 giải pháp cho doanh nghiệp / trụ 4 kết quả thật",
    "vietnam_time": "20:00",
-   "note": "4 ô đều là bài viết kèm ảnh, luôn sẵn 30 ngày trên trang localhost:8765/post (projects/posting-schedule.md); video không chiếm ô, để ở mục Video sẵn, David đăng thêm khi muốn; 4 trụ: projects/personal-facebook-image.md; tuần khó tối thiểu 2 bài."
+   "note": "4 ô đều là bài viết kèm ảnh, luôn sẵn 30 ngày trên trang localhost:8765/post (projects/posting-schedule.md); video không chiếm ô, để ở mục Video sẵn, David đăng thêm khi muốn; trụ nội dung (từ 03/12/2026 chỉ còn trụ 1 và trụ 4): projects/personal-facebook-image.md; tuần khó tối thiểu 2 bài."
   }
  },
  "call_to_action": {
