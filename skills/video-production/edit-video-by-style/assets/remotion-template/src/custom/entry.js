@@ -11,5 +11,7 @@ import {IntroTitle} from './intro-title';
 // 10 cách học từ Sang Huỳnh + kho aislop (27/11/2026, layout-design/README.md mục 4a): toả nhánh, hội tụ, số vang, soi sáng, gõ lệnh,
 // hàng thẻ, hai thẻ, thẻ chào, người trong thẻ, thẻ dọc tối
 import {BranchOut, GatherIn, BigNumber, Spotlight, TypedPrompt, CardRow, TwoCards, GreetingCard, PersonCards, DarkColumn} from './sang-huynh-sample';
-export const DRAWINGS = {StitchLine, IntroTitle,
+// 3 cách học từ trang Facebook "Mỗi ngày một AI" (05/12/2026), CHỜ DAVID DUYỆT ảnh thử: sơ đồ trung tâm mọc nhánh, thẻ thanh đo, số lớn có con dấu
+import {HubNodes, MeterCard, StampNumber} from './daily-ai-sample';
+export const DRAWINGS = {StitchLine, IntroTitle, HubNodes, MeterCard, StampNumber,
   BranchOut, GatherIn, BigNumber, Spotlight, TypedPrompt, CardRow, TwoCards, GreetingCard, PersonCards, DarkColumn};
