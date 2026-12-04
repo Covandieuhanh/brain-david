@@ -50,6 +50,11 @@ Thử nheo mắt (làm mờ ảnh): vẫn phải thấy đúng thứ tự điể
    - Dưới mọi chữ, logo, mã phản hồi nhanh (QR) và ảnh khách mời, nền phải dịu và phẳng: không vân đá, cánh hoa, hoạ tiết cây cỏ, tia sáng đi qua. Hoạ tiết chỉ nằm ở viền ngoài vùng nội dung.
    - Cách làm với ảnh nền có sẵn: chạy `automation/image-tools/text-overlay/calm-under-content.py` sau lượt xuất đầu, công cụ đọc `text-only.png` để biết vùng nội dung, nới thêm khoảng đệm rồi làm mờ và pha màu nền vào đúng vùng đó; xuất lại lần hai.
    - Soát: thu ảnh về 1280 điểm ảnh, nén JPEG chất lượng 70, phóng từng vùng chữ xem còn nét hoạ tiết nào cắt qua chữ không.
+12. **Cân đối bố cục, logo và mã QR tách khỏi nền** (David 04/12/2026: "2 logo của nhà tài trợ bị lẫn với màu nền rồi, và phần qr code bị sát với phần bên trên quá. phía trên cùng của thiệp mời cần làm cho gọn lại, mất nhiều không gian quá mà lại có chỗ trống nữa, phần dưới của thiệp mời thì lại nhiều thông tin"):
+   - Phần đầu chỉ giữ thương hiệu, tên chương trình, tiêu đề và người được mời; bỏ nhãn trang trí lặp ý (ví dụ nhãn "Chủ đề" đứng trên tiêu đề đã tự nói là chủ đề). Phần đầu không cao hơn phần thông tin bên dưới cần.
+   - Phần dưới chiếm toàn bộ khoảng còn lại và căn giữa theo chiều dọc, để khối thông tin không dồn sát khối bên trên; mã QR cách khối bên trên ít nhất 20 điểm ảnh trên khung 1600.
+   - Logo đối tác nhiều màu và mã QR đặt trên thẻ nền trắng có viền, không đặt thẳng lên nền có màu hay vân, vì màu logo dễ trùng tông nền.
+   - Soát: nhìn cả ảnh ở bản nén 1280, xem khoảng trống có đều giữa phần đầu, khối giữa và phần dưới không, và không chữ nào chạm mép ảnh.
 
 ## 4. Lớp như tệp thiết kế chuyên nghiệp
 
