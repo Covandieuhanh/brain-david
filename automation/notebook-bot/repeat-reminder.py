@@ -57,7 +57,7 @@ def unfinished_tasks(file_path, today):
         parts = [x.strip() for x in match.group(1).split(" · ")]
         name = parts[0]
         if name.lower().startswith("thói quen"):
-            continue  # thói quen đã có ba khung hỏi thăm riêng
+            continue  # thói quen đã có hai lần hỏi thăm riêng (07:00 và 19:00)
         deadline = next((x[4:].strip() for x in parts[1:] if x.startswith("hạn ")), "")
         date_match = re.match(r"\d{4}-\d{2}-\d{2}(?: \d{1,2}:\d{2})?", deadline)
         deadline = date_match.group() if date_match else deadline.split(" (")[0]

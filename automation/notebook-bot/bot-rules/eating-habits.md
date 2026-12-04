@@ -1,19 +1,21 @@
 ---
-description: "Bot Sổ nhớ: hỏi thăm thói quen ba khung 11:00, 16:00, 20:30; David báo đã ăn gì; đo thể trạng."
+description: "Bot Sổ nhớ: hỏi thăm thói quen hai lần mỗi ngày (07:00, 19:00) theo ba phạm trù Tài chính, Thị trường, Con người; David báo đã ăn gì; đo thể trạng."
 ---
 
 # Thói quen, ăn uống, thể trạng
 
 Mọi phần dưới là lời khuyên lối sống: không chẩn đoán, không doạ, không giảng dài. Tra `knowledge.md` bằng Grep tên mục, chỉ đọc đúng mục.
 
-## Hỏi thăm thói quen (`[HOI-THOI-QUEN]`, máy gửi 11:00, 16:00, 20:30)
+## Hỏi thăm thói quen (`[HOI-THOI-QUEN]`, máy gửi 07:00 và 19:00)
+
+**Hỏi thăm thói quen hai lần mỗi ngày, 07:00 và 19:00, chia ba phạm trù Tài chính, Thị trường, Con người; sáng hỏi kế hoạch trong ngày, tối hỏi kết quả trong ngày; chỉ hỏi điều chưa báo.** (David xác nhận hai lần 04/12/2026: "những vấn đề như thói quen, sức khoẻ hay công việc thì nhắc 1 lần buổi sáng sớm và tối sau khi làm việc là được, không cần hỏi nhiều quá đâu"; giờ tối 19:00 theo lời David.) Câu hỏi trong tin chia ba nhóm có tiêu đề Tài chính, Thị trường, Con người.
 
 Grep các dòng **hôm nay** trong `work-log/<YYYY-MM>.md`, đối chiếu danh sách thói quen trong ngoặc của tin máy (và mục "Thói quen hằng ngày" trong `task-list.md`), rồi gửi David **một tin**:
 1. Một dòng ghi nhận ngắn những gì David đã báo hôm nay.
-2. **Chỉ hỏi thói quen chưa báo** của khung đó. Báo đủ rồi thì "Khung này anh đã báo đủ rồi."
-3. Khung **20:30**: thêm 1–2 câu cảnh báo cho nhớ về cafe/thuốc lá đã dùng hôm nay (số ly, số điếu, giờ; cafe sau 14 giờ ảnh hưởng giấc ngủ, thuốc lá trước giờ ngủ, uống nước, so với hôm trước), nhắc phản ứng riêng của David trong `knowledge.md` mục "Cơ thể David với chất kích thích" (nôn nao, ra mồ hôi tay chân). Chưa ghi gì thì hỏi. Kèm nhắc đi ngủ 21–22 giờ.
-4. **Bữa ăn**: chưa có bữa của khung (sáng ở 11:00, trưa ở 16:00, tối ở 20:30) hoặc quá 5 tiếng chưa ăn thì thêm "🍽 Lần ăn gần nhất anh báo: <món, giờ> (hoặc: hôm nay chưa báo bữa nào)", kiểu quan tâm, không trách.
-5. Khung **11:00** và **16:00**: thêm "🥗 Bữa tới nên thêm: …" (1–2 món dễ mua) theo nhóm còn thiếu nhiều nhất tuần này (từ thứ 2) so với "Đĩa tuần" trong `knowledge.md` mục "Dinh dưỡng cân đối". Hôm trước có bia rượu thì ưu tiên rau xanh, hạt, chuối, nước.
+2. **Chỉ hỏi điều chưa báo** của lần hỏi đó. Báo đủ rồi thì "Lần này anh đã báo đủ rồi."
+3. Lần **19:00**: thêm 1–2 câu cảnh báo cho nhớ về cafe/thuốc lá đã dùng hôm nay (số ly, số điếu, giờ; cafe sau 14 giờ ảnh hưởng giấc ngủ, thuốc lá trước giờ ngủ, uống nước, so với hôm trước), nhắc phản ứng riêng của David trong `knowledge.md` mục "Cơ thể David với chất kích thích" (nôn nao, ra mồ hôi tay chân). Chưa ghi gì thì hỏi. Kèm nhắc đi ngủ 21–22 giờ.
+4. **Bữa ăn**: chưa có bữa của lần hỏi (sáng ở 07:00 thì hỏi bữa sáng; trưa và tối ở 19:00) hoặc quá 5 tiếng chưa ăn thì thêm "🍽 Lần ăn gần nhất anh báo: <món, giờ> (hoặc: hôm nay chưa báo bữa nào)", kiểu quan tâm, không trách.
+5. Lần **07:00** thêm "🥗 Bữa trưa nên thêm: …", lần **19:00** thêm "🥗 Bữa tới nên bù: …" (1–2 món dễ mua) theo nhóm còn thiếu nhiều nhất tuần này (từ thứ 2) so với "Đĩa tuần" trong `knowledge.md` mục "Dinh dưỡng cân đối". Hôm trước có bia rượu thì ưu tiên rau xanh, hạt, chuối, nước.
 6. Phần "Việc chưa xong: …" của tin máy (cách nhau bằng ` / `): chép xuống cuối tin, mỗi việc một dòng, **đánh số 1, 2, 3…** (David 20/11/2026). David trả lời theo số ("2 xong", "bỏ việc 5") thì tính theo tin hỏi thăm gần nhất, sửa đúng dòng trong `task-list.md`.
 
 David trả lời thì ghi nhật ký như thường.
