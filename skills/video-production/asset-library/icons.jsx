@@ -104,13 +104,13 @@ export const Pictogram = ({name, width, height, at = 0}) => {
   const ring = ease(frame, at, at + 24);
   const iconRatio = side > 400 ? 0.6 : 0.74;   // ô nhỏ (thẻ) → biểu tượng chiếm nhiều hơn
   return (
-    <div style={{position: 'relative', width, height, background: `radial-gradient(circle at 50% 46%, rgba(255,122,69,0.22), ${COLORS.card} 62%)`}}>
+    <div style={{position: 'relative', width, height, background: `radial-gradient(circle at 50% 46%, rgba(${COLORS.accentRgb},0.22), ${COLORS.card} 62%)`}}>
       <svg width={width} height={height} style={{position: 'absolute', inset: 0}}>
         <circle cx={width / 2} cy={height / 2} r={side * 0.42} fill="none" stroke={COLORS.accent} strokeOpacity={0.25} strokeWidth={2}
           strokeDasharray={`${side * 0.06} ${side * 0.05}`} opacity={ring} />
       </svg>
       <div style={{position: 'absolute', left: (width - side * iconRatio) / 2, top: (height - side * iconRatio) / 2,
-        filter: 'drop-shadow(0 0 18px rgba(255,122,69,0.45))'}}>
+        filter: `drop-shadow(0 0 18px rgba(${COLORS.accentRgb},0.45))`}}>
         <Icon name={name} size={side * iconRatio} at={at} stroke={side > 400 ? 2.6 : 3.2} />
       </div>
     </div>

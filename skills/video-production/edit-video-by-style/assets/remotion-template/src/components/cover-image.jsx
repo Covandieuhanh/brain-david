@@ -49,7 +49,7 @@ export const Cover = () => {
   const barCount = IS_LANDSCAPE ? 72 : 40, gap = 8, barWidth = (PODCAST_FRAME_WIDTH - gap * (barCount - 1)) / barCount;
   return (
     <AbsoluteFill style={{background: COLORS.background}}>
-      <AbsoluteFill style={{background: `radial-gradient(circle at ${IS_LANDSCAPE ? '78% 40%' : '50% 28%'}, rgba(255,122,69,0.30), transparent 55%)`}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${IS_LANDSCAPE ? '78% 40%' : '50% 28%'}, rgba(${COLORS.accentRgb},0.30), transparent 55%)`}} />
       <AbsoluteFill style={{backgroundImage: `linear-gradient(${COLORS.line} 2px, transparent 2px), linear-gradient(90deg, ${COLORS.line} 2px, transparent 2px)`,
         backgroundSize: '120px 120px', opacity: 0.35, maskImage: 'radial-gradient(circle at 60% 40%, black, transparent 80%)'}} />
       {/* Vòng micro */}
@@ -58,7 +58,7 @@ export const Cover = () => {
           borderRadius: '50%', border: `${i === 2 ? 4 : 2}px solid ${COLORS.accent}`, opacity: 0.18 + i * 0.16}} />
       ))}
       <div style={{position: 'absolute', left: GEOMETRY.ring.x - GEOMETRY.ring.radius * 0.8, top: GEOMETRY.ring.y - GEOMETRY.ring.radius * 0.8, width: GEOMETRY.ring.radius * 1.6, height: GEOMETRY.ring.radius * 1.6,
-        borderRadius: '50%', background: COLORS.accent, boxShadow: '0 0 120px rgba(255,122,69,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        borderRadius: '50%', background: COLORS.accent, boxShadow: `0 0 120px rgba(${COLORS.accentRgb},0.6)`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         <svg width={GEOMETRY.ring.radius * 0.85} height={GEOMETRY.ring.radius * 0.85} viewBox="0 0 24 24" fill="none" stroke={COLORS.background} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
         </svg>

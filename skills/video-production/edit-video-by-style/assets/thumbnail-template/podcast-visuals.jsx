@@ -4,8 +4,9 @@
 // vertical: true thì vẽ trên khung dọc 1080×1920, hình đặt giữa vùng an toàn (dưới hộp chữ, trên khoảng 25 phần trăm phía dưới).
 import React from 'react';
 import {Icon} from './icons';
+import {COLORS} from './design-tokens';   // màu nhấn lấy từ bộ nhận diện chung
 
-const ACCENT = '#FF7A45';
+const ACCENT = COLORS.accent;
 const HORIZONTAL_LAYOUT = {width: 1280, height: 720, centerX: 945, centerY: 372, barsY: 640, scale: 1};
 const VERTICAL_LAYOUT = {width: 1080, height: 1920, centerX: 540, centerY: 1060, barsY: 1700, scale: 1.25};
 
@@ -63,7 +64,7 @@ export const PodcastVisual = ({image, vertical = false}) => {
       {image === 'list' && <Checklist centerX={centerX} centerY={centerY} scale={scale} />}
     </svg>
     {image !== 'list' && (
-      <div style={{position: 'absolute', left: centerX - iconSize / 2, top: centerY - iconSize / 2, filter: 'drop-shadow(0 0 14px rgba(255,122,69,0.75))'}}>
+      <div style={{position: 'absolute', left: centerX - iconSize / 2, top: centerY - iconSize / 2, filter: `drop-shadow(0 0 14px rgba(${COLORS.accentRgb},0.75))`}}>
         <Icon name={image} size={iconSize} at={-1000} stroke={3.4} />
       </div>
     )}

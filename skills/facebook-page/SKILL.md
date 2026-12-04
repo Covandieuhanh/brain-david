@@ -17,7 +17,7 @@ David duyệt kế hoạch ngày 03/12/2026. Luật nền: luật không tự đ
 | Lời giao phiên trả lời bình luận | `automation/schedule/assignment-prompts/facebook-page-comments.md` | phân loại và trả lời theo mục dưới |
 | Dữ liệu và nhật ký | `~/Documents/1-career/facebook-page-management/data/` (ngoài repo) | `action-log.jsonl` (mọi thao tác), `state.json`, `pending-comments.json`, `watch.log` |
 
-Trang hiện liên kết: mã trang 1395765480287688 (tên cũ "David Trần Official", David tự đổi thành "David Cường - Cố vấn công nghệ"), ứng dụng Meta "claude quan ly". Bài ảnh và chữ hằng ngày của trang: `automation/image-tools/daily-post-card/README.md`.
+Trang hiện liên kết: mã trang 1395765480287688 (tên cũ "David Trần Official", David tự đổi thành "Giải pháp công nghệ cho doanh nhân" ngày 05/12/2026), ứng dụng Meta "claude quan ly". Bài ảnh và chữ hằng ngày của trang: `automation/image-tools/daily-post-card/README.md`.
 
 ## Đăng bài
 

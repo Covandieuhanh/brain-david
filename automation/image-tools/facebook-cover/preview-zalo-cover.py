@@ -37,7 +37,7 @@ print('Kết luận:', 'đạt' if passed else 'chưa đạt')
 avatar_box = (center_x - AVATAR_RADIUS, center_y - AVATAR_RADIUS, center_x + AVATAR_RADIUS, center_y + AVATAR_RADIUS)
 full = cover.copy()
 drawing = ImageDraw.Draw(full)
-drawing.rectangle((0, MOBILE_VISIBLE_TOP, 639, MOBILE_VISIBLE_BOTTOM), outline=(231, 147, 119), width=2)
+drawing.rectangle((0, MOBILE_VISIBLE_TOP, 639, MOBILE_VISIBLE_BOTTOM), outline=(217, 119, 87), width=2)
 drawing.ellipse(avatar_box, fill=(70, 70, 70), outline=(240, 240, 240), width=6)
 full.save(project_folder + '/preview-zalo-full.png')
 

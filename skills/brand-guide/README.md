@@ -15,7 +15,7 @@ Sửa tên, chức danh, màu chủ đạo hay dấu nhận diện là sửa th�
 | Tên | **David Cường** (chữ in hoa: DAVID CƯỜNG) | mọi kênh, dấu nhận diện, đoạn mở đầu video, ảnh bìa |
 | Chức danh ngắn | Cố vấn công nghệ | dấu nhận diện, tên trang, ảnh bài |
 | Chức danh đầy đủ | Cố vấn định hướng và điều hành doanh nghiệp bằng công nghệ | phần giới thiệu, ảnh bìa, mô tả kênh |
-| Tên trang Facebook | David Cường - Cố vấn công nghệ | trang chính (David tự đổi tên trang) |
+| Tên trang Facebook | Giải pháp công nghệ cho doanh nhân | trang chính (David tự đổi tên trang ngày 05/12/2026) |
 | Câu về đội ngũ | Đội ngũ Veltrix xây dựng và vận hành | ảnh bìa, phần giới thiệu |
 
 Tên khai sinh Trần Đức Cường và tên cũ "David Trần" không dùng ở phần nhìn thấy mới; tên tài khoản cũ (địa chỉ thư, đường dẫn kênh) giữ nguyên tới khi David tự đổi.
@@ -76,7 +76,7 @@ Khuôn ảnh bìa trang ngành: [automation/image-tools/industry-page/](../../au
 
 | Kênh | Ảnh đại diện | Ảnh bìa | Tên hiện | Mô tả ngắn |
 |---|---|---|---|---|
-| Trang Facebook chính | ảnh chân dung, viền hoặc nền màu cam | một trong ba hướng ảnh bìa David chọn | David Cường - Cố vấn công nghệ | chức danh đầy đủ và câu về đội ngũ |
+| Trang Facebook chính | ảnh chân dung, viền hoặc nền màu cam | một trong ba hướng ảnh bìa David chọn | Giải pháp công nghệ cho doanh nhân | chức danh đầy đủ và câu về đội ngũ |
 | Facebook cá nhân | cùng ảnh đại diện với trang chính | cùng ảnh bìa với trang chính | tên tài khoản do David tự đổi | bản 5 giây |
 | YouTube (kênh công khai hướng giải pháp công nghệ, tên hiện tại "David Trần - Trainer định hướng" giữ tới khi David tự đổi) | cùng ảnh đại diện | ảnh bìa khổ kênh, cùng hướng với Facebook | tên đích: David Cường - Cố vấn công nghệ | chỉnh sau khi David chọn hướng ảnh bìa |
 | TikTok | cùng ảnh đại diện | không có | David Cường | bản 5 giây |

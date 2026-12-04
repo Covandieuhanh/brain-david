@@ -31,7 +31,7 @@ export const YoutubeEndScreen = ({name = 'DAVID', topic = '', schedule = '', sta
   const big = Math.round(Math.min(videoWidth, videoHeight) * 0.075);
   return (
     <AbsoluteFill style={{background: THEME_COLORS.background, opacity: fadeIn}}>
-      <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 20%, rgba(255,122,69,0.22), transparent 55%)'}} />
+      <AbsoluteFill style={{background: `radial-gradient(circle at 50% 20%, rgba(${COLORS.accentRgb},0.22), transparent 55%)`}} />
       <div style={{position: 'absolute', left: 0, right: 0, top: videoHeight * (videoWidth > videoHeight ? 0.09 : 0.12), display: 'flex', flexDirection: 'column',
         alignItems: 'center', gap: big * 0.25}}>
         <div style={{display: 'flex', alignItems: 'center', gap: big * 0.3}}>
@@ -46,7 +46,7 @@ export const YoutubeEndScreen = ({name = 'DAVID', topic = '', schedule = '', sta
       {box(slots.firstVideo, 0)}{box(slots.secondVideo, 1)}
       <div style={{position: 'absolute', left: slots.subscribe.x * videoWidth - ringSize / 2, top: slots.subscribe.y * videoHeight - ringSize / 2, width: ringSize, height: ringSize, borderRadius: ringSize,
         border: `4px solid ${THEME_COLORS.accent}`, opacity: interpolate(frame, [16, 30], [0, 1], clampOptions), transform: `scale(${pulse})`,
-        boxShadow: '0 0 60px rgba(255,122,69,0.35)'}} />
+        boxShadow: `0 0 60px rgba(${COLORS.accentRgb},0.35)`}} />
     </AbsoluteFill>
   );
 };

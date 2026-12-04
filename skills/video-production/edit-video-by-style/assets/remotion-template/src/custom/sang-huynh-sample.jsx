@@ -293,7 +293,7 @@ export const CardRow = ({start, eyebrow, eyebrowAt, cards = [], headline}) => {
           <React.Fragment key={i}>
             <div style={{position: 'absolute', left: rowLeft + i * (boxWidth + gap), top: y, width: boxWidth, height: boxHeight, borderRadius: unit * 0.5, overflow: 'hidden',
               background: PALETTE.card, border: `2px solid ${isLit && litIndex >= 0 ? PALETTE.accent : PALETTE.border}`,
-              boxShadow: isLit && litIndex >= 0 ? `0 0 ${unit * 1.6}px rgba(224,102,75,.45)` : '0 14px 36px rgba(0,0,0,.5)',
+              boxShadow: isLit && litIndex >= 0 ? `0 0 ${unit * 1.6}px rgba(${COLORS.accentRgb},.45)` : '0 14px 36px rgba(0,0,0,.5)',
               opacity: progress * (isLit ? 1 : 0.45), transform: `translateY(${(1 - progress) * 24}px) scale(${0.95 + 0.05 * progress})`}}>
               <Media source={card.image} start={start} />
               {card.text && <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: card.image ? 'flex-end' : 'center', justifyContent: 'center', padding: unit,

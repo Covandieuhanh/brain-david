@@ -61,7 +61,7 @@ background_path, mask_path = f"{FRAMES_DIR}/background.png", f"{FRAMES_DIR}/mask
 rounded_mask = lambda width, height, radius: f"lte(hypot(max(0,abs(X-{width}/2)-({width}/2-{radius})),max(0,abs(Y-{height}/2)-({height}/2-{radius}))),{radius})"
 glow = f"exp(-((X-{glow_x})*(X-{glow_x})+(Y-{glow_y})*(Y-{glow_y}))/(2*{glow_sigma}*{glow_sigma}))"
 run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=black:s={FRAME_WIDTH}x{FRAME_HEIGHT}:d=1",
-     "-f", "lavfi", "-i", f"color=0xFF7A45:s={PANEL_WIDTH + 2 * BORDER}x{PANEL_HEIGHT + 2 * BORDER}:d=1", "-filter_complex",
+     "-f", "lavfi", "-i", f"color=0xD97757:s={PANEL_WIDTH + 2 * BORDER}x{PANEL_HEIGHT + 2 * BORDER}:d=1", "-filter_complex",
      f"[0:v]format=rgb24,geq=r='13+255*0.10*{glow}':g='13+122*0.10*{glow}':b='16+69*0.10*{glow}'[tinted_background];"
      f"[1:v]format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='150*{rounded_mask(PANEL_WIDTH + 2 * BORDER, PANEL_HEIGHT + 2 * BORDER, CORNER_RADIUS + BORDER)}'[v];"
      f"[tinted_background][v]overlay={PANEL_X - BORDER}:{PANEL_Y - BORDER},format=rgb24", "-frames:v", "1", background_path])

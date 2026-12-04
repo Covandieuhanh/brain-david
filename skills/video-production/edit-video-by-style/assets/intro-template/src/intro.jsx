@@ -12,7 +12,7 @@ import {
 } from 'remotion';
 import '@fontsource/barlow-condensed/800.css';
 
-const COLORS = { text: '#F4F4F5', accent: '#FF7A45' };
+const COLORS = { text: '#F4F4F5', accent: '#D97757' }   // màu cam của logo Claude theo bộ nhận diện chung (05/12/2026);
 const HEAD = '"Barlow Condensed", sans-serif';
 const WIDTH = 1920;
 const BEAT = 0.3831 * 30; // khung hình mỗi phách
@@ -126,7 +126,7 @@ const LightLeak = ({ strength = 0.85, width = 55 }) => {
   return (
     <AbsoluteFill style={{
       mixBlendMode: 'screen', opacity,
-      background: `radial-gradient(ellipse ${width}% 80% at ${-20 + progress * 140}% 45%, rgba(255,170,90,0.95), rgba(255,122,69,0.45) 40%, rgba(0,0,0,0) 72%)`,
+      background: `radial-gradient(ellipse ${width}% 80% at ${-20 + progress * 140}% 45%, rgba(236,160,128,0.95), rgba(217,119,87,0.45) 40%, rgba(0,0,0,0) 72%)`,
     }} />
   );
 };

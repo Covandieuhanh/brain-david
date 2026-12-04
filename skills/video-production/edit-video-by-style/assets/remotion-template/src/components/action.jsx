@@ -47,7 +47,7 @@ export const Action = ({start, icon = 'checks', quote: quoteText, quoteAt, doneA
         justifyContent: 'center', alignItems: 'flex-start', gap: 56}}>
         <div style={{position: 'relative', width: size, height: size, borderRadius: '50%', border: `3px solid ${COLORS.accent}`,
           background: COLORS.accentSoft, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          transform: `scale(${0.85 + 0.15 * popSpring(frame, 2)})`, boxShadow: '0 0 50px rgba(255,122,69,0.25)'}}>
+          transform: `scale(${0.85 + 0.15 * popSpring(frame, 2)})`, boxShadow: `0 0 50px rgba(${COLORS.accentRgb},0.25)`}}>
           <Icon name={icon} size={size * 0.62} at={4} stroke={2.8} />
           <Tick progress={done} size={size} />
         </div>
@@ -82,7 +82,7 @@ const CallToActionBox = ({text, kind, top, frame, tickFrame, left = SAFE.left, w
       display: 'flex', alignItems: 'center', gap: 30, transform: `translateY(${(1 - popSpring(frame, 4)) * 40}px)`, opacity: ease(frame, 2, 10)}}>
       <div style={{position: 'relative', flexShrink: 0, width: 140, height: 140, borderRadius: '50%', background: COLORS.accent,
         display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${1 + 0.04 * Math.sin(frame / 6)})`,
-        boxShadow: '0 0 60px rgba(255,122,69,0.45)'}}>
+        boxShadow: `0 0 60px rgba(${COLORS.accentRgb},0.45)`}}>
         <svg width={82} height={82} viewBox="0 0 24 24" fill="none" stroke={COLORS.background} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           {(CALL_TO_ACTION_ICONS[iconKind] || CALL_TO_ACTION_ICONS.comment).map((pathData, i) => <path key={i} d={pathData} />)}
         </svg>

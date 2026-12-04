@@ -27,7 +27,7 @@ export const Timeline = () => {
   const box = {position: 'absolute', left: PODCAST_FRAME.left, width: PODCAST_FRAME_WIDTH, top: PODCAST_FRAME.timeline.y, height: PODCAST_FRAME.timeline.height, display: 'flex', alignItems: 'center', gap: 18};
   const track = {position: 'relative', flex: 1, height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.18)'};
   const dot = (progress) => <div style={{position: 'absolute', left: `${progress * 100}%`, top: 4, width: 18, height: 18, borderRadius: 9, background: COLORS.text,
-    transform: 'translate(-50%, -50%)', boxShadow: '0 0 12px rgba(255,122,69,0.7)'}} />;
+    transform: 'translate(-50%, -50%)', boxShadow: `0 0 12px rgba(${COLORS.accentRgb},0.7)`}} />;
   if (HIGHLIGHTS && HIGHLIGHTS.bar !== false) {   // bar: false (mặc định từ 2026-11-04) → thanh thường của clip
     const seconds = frame / fps, sourceDuration = HIGHLIGHTS.sourceDuration, now = sourceTimeAt(seconds);
     const bar = (start, width, opacity) => <div style={{position: 'absolute', left: `${start / sourceDuration * 100}%`, width: `${width / sourceDuration * 100}%`, top: 0, bottom: 0,
