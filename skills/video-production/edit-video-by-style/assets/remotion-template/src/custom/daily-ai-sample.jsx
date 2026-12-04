@@ -21,7 +21,7 @@ const EASE_EXPO = Easing.out(Easing.exp), EASE_BACK = Easing.out(Easing.back(1.7
 const framesSince = (frame, at, start) => frame - relativeFrame(at ?? start, start);
 const sceneExit = (frame, duration) => easeRange(frame, duration - 9, duration, Easing.in(Easing.cubic), 1, 0);
 const paperBackground = () => ({background: `radial-gradient(ellipse 80% 70% at 50% 34%, ${PAPER.card}, ${PAPER.background})`});
-const cardShadow = (unit) => `0 ${unit * 0.5}px ${unit * 1.6}px rgba(${PAPER.shadowRgb},0.14)`;
+const cardShadow = (unit) => `0 ${unit * 0.5}px ${unit * 1.6}px rgba(${PAPER.shadowRgb},${PAPER.shadowOpacity ?? 0.16})`;
 
 // Con dấu nghiêng: phóng to rồi đập xuống trong khoảng 6 khung, hai vòng viền màu nhấn (mẫu "Miễn phí", "1 lần duy nhất")
 const Stamp = ({text, progress, size, style}) => (
@@ -34,15 +34,16 @@ const stampProgress = (frame, at, start) => easeRange(framesSince(frame, at, sta
 
 // ───────────────── 1. Sơ đồ trung tâm mọc nhánh ─────────────────
 // {hub: {text, icon, at}, nodes: [{text, icon, at}]} — 2 tới 6 nút; mỗi nút neo vào đúng cụm lời gọi tên nút đó
-const NODE_ANGLES = {2: [-150, -30], 3: [-150, -30, 90], 4: [-145, -35, 145, 35], 5: [-150, -90, -30, 145, 35], 6: [-150, -90, -30, 150, 90, 30]};
-export const HubNodes = ({start, hub = {}, nodes = []}) => {
+const NODE_ANGLES = {1: [-90], 2: [-150, -30], 3: [-150, -30, 90], 4: [-145, -35, 145, 35], 5: [-150, -90, -30, 145, 35], 6: [-150, -90, -30, 150, 90, 30]};
+export const HubNodes = ({start, hub = {}, nodes: allNodes = []}) => {
+  const nodes = allNodes.slice(0, 6);   // bảng góc có tối đa 6 vị trí; nút thứ bảy trở đi bị bỏ để không mất hình
   const frame = useCurrentFrame();
   const {durationInFrames: duration, width: frameWidth, height: frameHeight} = useVideoConfig();
   const isVertical = frameHeight > frameWidth;
   const unit = Math.min(frameWidth, frameHeight) * 0.045;
   const centerX = frameWidth / 2, centerY = frameHeight * (isVertical ? 0.4 : 0.47);
   const radius = Math.min(frameWidth, frameHeight) * (isVertical ? 0.34 : 0.36);
-  const angles = NODE_ANGLES[Math.min(6, Math.max(2, nodes.length))] || NODE_ANGLES[4];
+  const angles = NODE_ANGLES[Math.min(6, Math.max(1, nodes.length))];
   const nodePosition = (i) => { const angle = (angles[i] * Math.PI) / 180; return [centerX + Math.cos(angle) * radius * (isVertical ? 1 : 1.35), centerY + Math.sin(angle) * radius]; };
   const hubProgress = easeRange(framesSince(frame, hub.at, start), 0, 14, EASE_BACK);
   const hubSize = unit * 3.4, nodeSize = unit * 2.5;
@@ -98,12 +99,12 @@ export const MeterCard = ({start, title, subtitle, label, from = 0, to = 100, ma
           <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: unit * 1.6, lineHeight: 0.9, color: PAPER.accent, fontVariantNumeric: 'tabular-nums'}}>{value}{valueUnit}</div>
         </div>
         <div style={{height: unit * 0.38, borderRadius: unit, background: `rgba(${PAPER.lightRgb},0.1)`, overflow: 'hidden'}}>
-          <div style={{height: '100%', width: `${((from + (to - from) * fill) / max) * 100}%`, borderRadius: unit, background: `linear-gradient(90deg, ${PAPER.accentDeep}, ${PAPER.accent})`}} />
+          <div style={{height: '100%', width: `${Math.min(100, ((from + (to - from) * fill) / Math.max(max, 1e-6)) * 100)}%`, borderRadius: unit, background: `linear-gradient(90deg, ${PAPER.accentDeep}, ${PAPER.accent})`}} />
         </div>
         {warning && <div style={{marginTop: unit * 0.7, overflow: 'hidden', maxHeight: unit * 2 * warningProgress}}>
           <div style={{display: 'flex', alignItems: 'center', gap: unit * 0.35, background: `rgba(${PAPER.accentRgb},0.1)`, border: `1.5px solid rgba(${PAPER.accentRgb},0.55)`,
             borderRadius: unit * 0.35, padding: `${unit * 0.3}px ${unit * 0.5}px`, fontFamily: BODY, fontWeight: 700, fontSize: unit * 0.58, color: PAPER.accentDeep,
-            transform: `translateY(${(1 - warningProgress) * -unit}px)`}}>⚠ {warning.text}</div></div>}
+            transform: `translateY(${(1 - warningProgress) * -unit}px)`}}><Icon name="warning" size={unit * 0.7} color={PAPER.accentDeep} /> {warning.text}</div></div>}
         {stamp && <Stamp text={stamp.text} progress={stampProgress(frame, stamp.at, start)} size={unit * 3.4} style={{right: -unit * 1.6, top: -unit * 2.7}} />}
       </div>
     </AbsoluteFill>

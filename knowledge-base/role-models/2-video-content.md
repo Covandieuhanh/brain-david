@@ -52,6 +52,7 @@ Số đo ngày 30/11/2026 bằng yt-dlp: người theo dõi · lượt xem Short
 | Matt Wolfe (quốc tế, youtube.com/@mreflow) | 1,04 triệu · 57 nghìn · trung vị 16 nghìn | thẻ trích bài đăng có tô sáng làm bằng chứng; danh sách việc đánh dấu | bước 4c |
 | Duy Thẩm (Việt Nam, youtube.com/@duytham) | 2,22 triệu · 121 nghìn · trung vị 109 nghìn | màn hình thật có nhãn bước và khung đỏ đúng chỗ | bước 4c (`ve SoiSang`) |
 | Cường Mê AI (Việt Nam, youtube.com/@cuongmeai) | 10,8 nghìn · 47 nghìn | con số hoặc từ khoá gõ to ở trên, một chữ tô màu trong phụ đề | bước 4c (`hl`, `ve SoVang`) |
+| Mỗi ngày một AI (Việt Nam, trang Facebook) | 05/12/2026: reel dẫn đầu 465 nghìn lượt, 203 nghìn lượt, 51 nghìn lượt | sơ đồ toả nút hiện từng nút đúng lúc nhắc; thẻ đo tiến độ; số lớn kèm con dấu nghiêng (phiếu `reference-sources/daily-ai-facebook-2026-12-05.md`) | `HubNodes`, `MeterCard`, `StampNumber` (chờ David duyệt) |
 
 ## 2.7 Thumbnail, tiêu đề ✅
 10/10 video dài Việt đã học: mặt có cảm xúc + tối đa 8 chữ, 3 tầng (`../../skills/video-production/brand-profiles/shared.json` mục `thumbnail`).
