@@ -1,5 +1,10 @@
 <!doctype html>
-<!-- Hướng C, Facebook 1640x624, bố cục theo vùng hiển thị đo từ ảnh chụp ứng dụng Facebook trên iPhone ngày 04/12/2026: điện thoại chỉ thấy x 351–1288, y 0–564, ảnh đại diện tròn ở giữa (tâm khoảng 820, 500, bán kính 214); máy tính đè góc trái dưới (x 60–420 từ y 450). Chữ chính dồn ở dải trên (y dưới 270); dòng kết quả nằm bên trái ảnh đại diện, khối đối tác bên phải; mọi chữ trong x 370–1270. Nội dung theo bài giới thiệu bản thân bốn phần (knowledge-base/career-strategy.md). Không chữ AI; câu nói về việc David làm ghi "David Cường". Khối đối tác: mỗi logo một thẻ img class partner-logo, ô nét đứt partner-slot là chỗ chờ logo; logo bên thứ ba chỉ thêm khi bên đó đồng ý. -->
+<!-- Hướng C, Facebook 1640x624, bố cục theo ảnh chụp trang cá nhân Facebook trên iPhone ngày 05/12/2026 (sau khi tải ảnh lên):
+- Điện thoại chỉ thấy x 351–1288, phía dưới y 565 bị thẻ trắng che; phía trên y 235 bị thanh trạng thái, nút quay lại, nút sửa, tìm, thêm che;
+  ảnh đại diện tròn ở giữa (tâm khoảng 820, 500, bán kính 214) và bong bóng "Bạn đang nghĩ gì?" (x 632–1007, y 246–350).
+- Nên trên điện thoại chỉ còn hai vùng sạch hai bên ảnh đại diện: trái x 370–594, phải x 1046–1270, y 240–550. Chức danh đặt vùng trái, kết quả và đối tác vùng phải, chữ lớn để đọc được.
+- Hai dải ngoài cùng (x dưới 351 và trên 1288) điện thoại không thấy, chỉ máy tính thấy: dải trái là câu nỗi đau (tránh ảnh đại diện máy tính x 60–420 từ y 450), dải phải là ba bước làm việc.
+Nội dung theo bài giới thiệu bản thân bốn phần (knowledge-base/career-strategy.md). Không chữ AI; câu nói về việc David làm ghi "David Cường". Màu nhấn lấy từ brand-tokens.json. Logo bên thứ ba chỉ thêm khi bên đó đồng ý hợp tác. -->
 <html lang="vi"><head><meta charset="utf-8">
 <link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
 <style>
@@ -7,40 +12,45 @@
   html,body{margin:0;padding:0;background:#161718}
   .cover{position:relative;width:1640px;height:624px;overflow:hidden;background:#161718;font-family:'Be Vietnam Pro',sans-serif}
   .background{position:absolute;left:var(--background-left);top:var(--background-top);width:var(--background-width);filter:saturate(.15) brightness(.95)}
-  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,23,24,.9) 0%,rgba(22,23,24,.8) 75%,rgba(22,23,24,.55) 100%)}
-  .text{position:absolute;left:370px;width:900px;top:22px;text-align:center;white-space:nowrap}
-  .hook{font-size:17px;color:#A3A6A8}
-  .title{margin:10px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:48px;line-height:1.04;letter-spacing:2.5px;text-transform:uppercase;color:{{BRAND_COLORS_LIGHT_TEXT}}}
-  .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT_ON_DARK}}}
-  .steps{margin-top:20px;display:flex;justify-content:center}
-  .step{width:290px;padding:0 14px;box-sizing:border-box}
-  .step + .step{border-left:1px solid rgba(217,119,87,.35)}
-  .number{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:38px;line-height:1;color:{{BRAND_COLORS_ACCENT_ON_DARK}}}
-  .label{margin-top:6px;font-size:18px;line-height:1.38;color:#E4E4E2}
-  .side{position:absolute;top:294px;width:212px}
-  .side-label{font-size:16px;color:#A3A6A8}
-  .side-label::after{content:"";display:block;width:36px;height:2px;margin-top:8px;background:{{BRAND_COLORS_ACCENT_ON_DARK}}}
-  .result{left:378px;text-align:left}
-  .result p{margin:10px 0 0;font-size:17px;white-space:nowrap;line-height:1.45;font-weight:500;color:{{BRAND_COLORS_LIGHT_TEXT}}}
-  .partners{right:378px;text-align:right}
-  .partners .side-label::after{margin-left:auto}
-  .partner-row{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px 10px}
-  .partner-logo{height:28px;width:auto;display:block}
-  .partner-slot{height:28px;padding:0 7px;display:flex;align-items:center;border:1.5px dashed rgba(201,203,204,.55);border-radius:5px;font-size:12px;color:#A3A6A8}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,23,24,.55) 0%,rgba(22,23,24,.82) 38%,rgba(22,23,24,.86) 100%)}
+  .zone{position:absolute;top:250px}
+  /* Vùng trái điện thoại thấy: chức danh. */
+  .title-zone{left:372px;width:224px}
+  .title{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:37px;line-height:1.04;letter-spacing:1px;text-transform:uppercase;color:{{BRAND_COLORS_LIGHT_TEXT}};white-space:nowrap}
+  .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT}}}
+  .rule{width:44px;height:3px;margin-top:14px;background:{{BRAND_COLORS_ACCENT}}}
+  /* Vùng phải điện thoại thấy: kết quả và đối tác. */
+  .result-zone{left:1046px;width:224px}
+  .zone-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:21px;letter-spacing:2px;text-transform:uppercase;color:{{BRAND_COLORS_ACCENT}}}
+  .result{margin:6px 0 0;font-size:20px;line-height:1.4;white-space:nowrap;font-weight:500;color:{{BRAND_COLORS_LIGHT_TEXT}}}
+  .partners{margin-top:20px}
+  .partner-logo{height:30px;width:auto;display:block;margin-top:8px}
+  /* Hai dải ngoài cùng chỉ máy tính thấy. */
+  .hook-zone{left:60px;width:262px}
+  .hook{margin:0;font-size:20px;line-height:1.45;color:#B9BBBC}
+  .steps-zone{left:1318px;width:280px}
+  .step{display:flex;gap:12px;align-items:baseline}
+  .step + .step{margin-top:16px}
+  .number{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:30px;line-height:1;color:{{BRAND_COLORS_ACCENT}};width:30px;flex:none}
+  .label{font-size:19px;line-height:1.38;color:#E4E4E2}
 </style></head><body>
 <div class="cover">
   <img class="background" src="background.png" alt="">
   <div class="shade"></div>
-  <div class="text">
-    <div class="hook">Công nghệ rất quan trọng, nhưng ít doanh nghiệp ứng dụng được công nghệ vào vận hành thực tế.</div>
-    <h1 class="title">Cố vấn định hướng và điều hành<br>doanh nghiệp <em>với giải pháp công nghệ</em></h1>
-    <div class="steps">
-      <div class="step"><div class="number">01</div><div class="label">Doanh nghiệp trình bày<br>vấn đề vận hành</div></div>
-      <div class="step"><div class="number">02</div><div class="label">David Cường phân tích và<br>đề xuất giải pháp công nghệ</div></div>
-      <div class="step"><div class="number">03</div><div class="label">Đội ngũ Veltrix triển khai<br>và vận hành giải pháp công nghệ</div></div>
-    </div>
+  <div class="zone hook-zone"><p class="hook">Công nghệ rất quan trọng, nhưng ít doanh nghiệp ứng dụng được công nghệ vào vận hành thực tế.</p></div>
+  <div class="zone title-zone">
+    <h1 class="title">Cố vấn<br>định hướng và<br>điều hành<br>doanh nghiệp<br><em>với giải pháp<br>công nghệ</em></h1>
+    <div class="rule"></div>
   </div>
-  <div class="side result"><div class="side-label">Kết quả</div><p>Doanh nghiệp chuẩn hoá<br>quy trình, tinh gọn bộ máy<br>và có khả năng tự vận hành.</p></div>
-  <div class="side partners"><div class="side-label">Đối tác đồng hành</div><div class="partner-row"><img class="partner-logo" src="veltrix-logo.png" alt="Veltrix"></div></div>
+  <div class="zone result-zone">
+    <div class="zone-label">Kết quả</div>
+    <p class="result">Doanh nghiệp<br>chuẩn hoá quy trình,<br>tinh gọn bộ máy<br>và có khả năng<br>tự vận hành.</p>
+    <div class="partners"><div class="zone-label">Đối tác đồng hành</div><img class="partner-logo" src="veltrix-logo.png" alt="Veltrix"></div>
+  </div>
+  <div class="zone steps-zone">
+    <div class="step"><span class="number">01</span><span class="label">Doanh nghiệp trình bày vấn đề vận hành</span></div>
+    <div class="step"><span class="number">02</span><span class="label">David Cường phân tích và đề xuất giải pháp công nghệ</span></div>
+    <div class="step"><span class="number">03</span><span class="label">Đội ngũ Veltrix triển khai và vận hành giải pháp công nghệ</span></div>
+  </div>
 </div>
 </body></html>
