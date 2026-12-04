@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Mô phỏng ảnh bìa Facebook trên máy tính và điện thoại: python3 preview-cover.py <thư mục có cover-1640x624.png>
-Vùng hiển thị đo từ ảnh chụp trang cá nhân Facebook trên iPhone ngày 05/12/2026, sau khi tải ảnh lên (khung 1640x624):
+Trang cá nhân Facebook chỉ có hai kiểu hiển thị (David 05/12/2026, kèm ảnh chụp cả hai):
+- Máy tính: hiện gần trọn khung, ảnh đại diện nằm dưới ảnh bìa, không đè lên; chỉ chủ trang thấy nút "Chỉnh sửa ảnh bìa" ở góc phải dưới (khoảng x 1283–1584, y 519–580).
+- Điện thoại: ảnh đại diện đè một lần ở giữa ảnh bìa. Số đo từ ảnh chụp iPhone ngày 05/12/2026, sau khi tải ảnh lên (khung 1640x624):
 - Điện thoại chỉ thấy cột x 351–1288; phía dưới y 565 bị thẻ trắng của trang cá nhân che.
 - Phía trên y 235 bị thanh trạng thái, nút quay lại, nút sửa, tìm, thêm che; giữa có bong bóng "Bạn đang nghĩ gì?" (x 632–1007, y 246–350).
 - Ảnh đại diện là hình tròn ở giữa, tâm khoảng (820, 500), bán kính khoảng 214.
 - Nên chữ điện thoại thấy chỉ được nằm ở hai vùng sạch hai bên ảnh đại diện: x 370–1270, y 240–550, ngoài vòng ảnh đại diện và bong bóng (nới 12 điểm ảnh).
 - Hai dải ngoài cùng (x dưới 351, x trên 1288) chỉ máy tính thấy: chữ ở đó phải nằm trong x 30–335 hoặc 1305–1610, y 30–594,
-  và không nằm trong vùng ảnh đại diện máy tính (góc trái dưới, khoảng x 60–420 từ y 450).
-Công cụ in kết quả kiểm, rồi xuất preview-desktop.png và preview-mobile.png (vùng xám là chỗ bị ảnh đại diện, nút và thẻ trắng che).
+  và không nằm dưới nút "Chỉnh sửa ảnh bìa" của máy tính.
+Công cụ in kết quả kiểm, rồi xuất preview-desktop.png (ô trắng là nút chỉnh sửa ảnh bìa) và preview-mobile.png (vùng xám là chỗ bị ảnh đại diện, nút và thẻ trắng che).
 Cần thư viện Pillow."""
 import sys
 from PIL import Image, ImageDraw
@@ -21,7 +23,7 @@ MOBILE_TOP_BLOCKED = 235                                          # phía trên 
 MOBILE_AVATAR_CENTER, MOBILE_AVATAR_RADIUS = (820, 500), 214
 MOBILE_BUBBLE = (632, 246, 1007, 350)                             # bong bóng "Bạn đang nghĩ gì?"
 MOBILE_SAFE = (370, 240, 1270, 550)                               # trái, trên, phải, dưới của chữ điện thoại thấy
-DESKTOP_AVATAR = (60, 450, 420, 810)
+DESKTOP_EDIT_BUTTON = (1283, 519, 1584, 580)                     # nút "Chỉnh sửa ảnh bìa" chủ trang thấy trên máy tính
 DESKTOP_ONLY_LEFT, DESKTOP_ONLY_RIGHT, DESKTOP_ONLY_TOP, DESKTOP_ONLY_BOTTOM = (30, 335), (1305, 1610), 30, 594
 MARGIN = 12
 
@@ -33,20 +35,17 @@ try:
 except FileNotFoundError:
     is_text = lambda x, y: pixels[x, y][0] > 200 and pixels[x, y][1] > 190 and pixels[x, y][2] > 180
 
-def inside_ellipse(x, y, left, top, right, bottom):
-    center_x, center_y, radius_x, radius_y = (left + right) / 2, (top + bottom) / 2, (right - left) / 2, (bottom - top) / 2
-    return ((x - center_x) / radius_x) ** 2 + ((y - center_y) / radius_y) ** 2 <= 1
-
 center_x, center_y = MOBILE_AVATAR_CENTER
 problems = {'ngoài vùng sạch điện thoại': 0, 'trong ảnh đại diện điện thoại': 0, 'dưới bong bóng': 0,
-            'ngoài dải chỉ máy tính thấy': 0, 'trong ảnh đại diện máy tính': 0}
+            'ngoài dải chỉ máy tính thấy': 0, 'dưới nút chỉnh sửa ảnh bìa trên máy tính': 0}
 mobile_points = desktop_only_points = 0
 for x in range(0, 1640, 2):
     for y in range(0, 624, 2):
         if not is_text(x, y):
             continue
-        if inside_ellipse(x, y, *DESKTOP_AVATAR):
-            problems['trong ảnh đại diện máy tính'] += 1
+        button_left, button_top, button_right, button_bottom = DESKTOP_EDIT_BUTTON
+        if button_left - MARGIN <= x <= button_right + MARGIN and button_top - MARGIN <= y <= button_bottom + MARGIN:
+            problems['dưới nút chỉnh sửa ảnh bìa trên máy tính'] += 1
         if MOBILE_LEFT <= x <= MOBILE_RIGHT:
             mobile_points += 1
             left, top, right, bottom = MOBILE_SAFE
@@ -69,7 +68,7 @@ passed = mobile_points > 0 and all(count == 0 for count in problems.values())
 print('Kết luận:', 'đạt' if passed else 'chưa đạt')
 
 desktop = cover.copy()
-ImageDraw.Draw(desktop).ellipse(DESKTOP_AVATAR, fill=(70, 70, 70), outline=(240, 240, 240), width=8)
+ImageDraw.Draw(desktop).rounded_rectangle(DESKTOP_EDIT_BUTTON, radius=10, fill=(255, 255, 255))
 desktop.save(project_folder + '/preview-desktop.png')
 
 mobile = cover.crop((MOBILE_LEFT, 0, MOBILE_RIGHT, 624))
