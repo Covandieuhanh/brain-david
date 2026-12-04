@@ -71,15 +71,15 @@ Kết quả bị cắt thì in theo từng đoạn (`.slice(20)`…). `navigate`
    - **Chống trùng:** trước khi ghi, đọc mọi dòng của người đó. Cùng ý với dòng David tự ghi (dòng không có `(từ tin …)`) → **không ghi**, đưa vào mục "Trùng" của bản tổng hợp kèm ngày dòng cũ. Cùng ý với dòng máy đã ghi hôm trước → bỏ qua, không báo. Chỉ ghi điều mới hoặc đổi (hẹn dời, giá đổi → ghi dòng mới nói rõ "dời từ …").
    - Không ghi: lời chào, sticker, chuyện vặt, quảng cáo, cuộc trong mục "Bỏ qua" của `notes.md`, số điện thoại / số tài khoản / địa chỉ nhà / OTP / mật khẩu.
    - Chỉ thêm dòng; không sửa, không xoá dòng có sẵn.
-7. Gửi bản gọn về bot Sổ nhớ (David trả lời "1 xong", gộp người… ở đó): `bash automation/notebook-bot/report.sh --send-only --notebook "<tin>"` (chạy ở thư mục bộ não). Tin ≤ 3.500 ký tự, chữ thường không markdown.
-8. Báo cuối phiên một dòng: số cuộc đã đọc, số việc, số việc máy tự đánh dấu xong / số việc hỏi, số dòng ghi danh bạ / số trùng, gửi bot được hay lỗi.
+7. **Không gửi tin riêng** (luật báo gọn ở `automation/notebook-bot/README.md`): David đã đọc tin trong ứng dụng, nên thư ký không kể lại. Việc David phải tự làm (người chờ trả lời, tiền cần trả, quyết định cần đưa) ghi ở mục "Việc cần làm" của bản tổng hợp kèm dòng "Phương án cho anh:"; tin sáng của thư ký đọc mục đó. Việc thư ký tự làm xong chỉ ghi dòng "Thư ký đã làm:", không báo. Riêng tin gấp cần David làm ngay trong buổi sáng (hạn trong vài giờ) thì gửi một tin tối đa 3 dòng bằng `bash automation/notebook-bot/report.sh --send-only "<tin>"`.
+8. Báo cuối phiên một dòng: số cuộc đã đọc, số việc, số việc máy tự đánh dấu xong / số việc hỏi, số dòng ghi danh bạ / số trùng, có tin gấp đã gửi hay không.
 
 ## Tiêu chí nghiệm thu
 
 - Có `TN/digest-YYYY-MM-DD.md` của hôm nay theo đúng mẫu dưới, không còn dòng `UNREADABLE` (máy canh bot kiểm 90 phút sau khi mở phiên).
 - Việc rõ đã xong được đánh dấu ở `task-list.md` và `notes.md` kèm bằng chứng; hẹn đã nhận lời có trong `appointments.md`; danh bạ chỉ thêm dòng mới, không trùng.
 - Mỗi việc cần làm có dòng "Kết quả xác nhận việc đã hoàn thành"; tin không có kết quả xác nhận nằm ở "Cập nhật trao đổi"; việc im lặng quá 3 ngày (trừ tiền, nợ, hạn chót) nằm ở "Có lẽ đã xong"; việc cần trả lời người khác có câu soạn sẵn để David tự gửi, thư ký không gửi tin nào.
-- Bản gọn đã gửi về bot Sổ nhớ, dòng báo cuối phiên ghi đủ số liệu ở bước 8.
+- Không gửi tin tổng hợp riêng; việc David phải tự làm có ở mục "Việc cần làm" kèm "Phương án cho anh:" để tin sáng đọc; dòng báo cuối phiên ghi đủ số liệu ở bước 8.
 
 ## Mẫu file
 

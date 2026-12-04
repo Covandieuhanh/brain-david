@@ -58,7 +58,7 @@ bot_received() { # $1 nội dung, $2 khoá: tin thẻ máy đã vào lịch sử
 clear_waiting() { [ -f "$STATUS_DIRECTORY/bot-waiting" ] && { grep -vF -- "$1" "$STATUS_DIRECTORY/bot-waiting" > "$STATUS_DIRECTORY/bot-waiting.temporary"; mv "$STATUS_DIRECTORY/bot-waiting.temporary" "$STATUS_DIRECTORY/bot-waiting"; }; }
 screen_text() { rm -f "$STATUS_DIRECTORY/screen.txt"; screen -S "$(bot_session)" -p 0 -X hardcopy "$STATUS_DIRECTORY/screen.txt" 2>/dev/null; sleep 1; LC_ALL=C tr -d '\000' < "$STATUS_DIRECTORY/screen.txt" 2>/dev/null; }
 send_direct() { REPORT_SKIP_QUEUE=1 bash "$SCRIPT_DIRECTORY/report.sh" --send-only "$1" >/dev/null 2>&1; } # gửi David, không qua Claude (lỗi thì vòng sau tự thử lại, không vào hàng chờ)
-send_reminder() { REPORT_SKIP_QUEUE=1 bash "$SCRIPT_DIRECTORY/report.sh" --send-only --notebook "$1" >/dev/null 2>&1; } # nhắc giờ, cảnh báo máy, 📶: đều qua bot Thư ký
+send_reminder() { REPORT_SKIP_QUEUE=1 REPORT_KEEP_LENGTH=1 bash "$SCRIPT_DIRECTORY/report.sh" --send-only --notebook "$1" >/dev/null 2>&1; } # nhắc giờ, cảnh báo máy, 📶: đều qua bot Thư ký
 late_label() { # $1 "YYYY-MM-DD HH:MM" giờ hẹn: trễ quá 60 phút thì in nhãn trễ
   local appointment_epoch=$(date -j -f "%Y-%m-%d %H:%M" "$1" +%s 2>/dev/null || echo "$NOW_EPOCH")
   [ $(( NOW_EPOCH - appointment_epoch )) -gt 3600 ] && echo " (trễ, hẹn ${1:11:5} ${1:8:2}/${1:5:2} — Mac ngủ hoặc mất mạng)"; }
@@ -258,12 +258,13 @@ Anh cứ nhắn bình thường, khi có hạn mức thư ký xử lý bù và b
     fi
   fi
 
-  # Tóm tắt sáng: chỉ đánh dấu đã gửi khi gửi được (bot chưa sẵn sàng thì thử lại phút sau, tới 12h).
-  if [ "$HOUR" -ge 7 ] && [ "$HOUR" -lt 12 ] && [ "$(cat "$STATUS_DIRECTORY/summary" 2>/dev/null)" != "$TODAY" ]; then
-    YESTERDAY_OPENINGS=$(grep -c "^$(date -v-1d +%F).*mở phiên bot" "$LOG")
-    MACHINE_SUMMARY=$(sed -E 's/^[0-9-]+ ([0-9:]+) · [^·]+ · /\1 /' "$STATUS_DIRECTORY/machine-notes" 2>/dev/null | paste -sd ';' - | sed 's/;/; /g')
-    [ "$YESTERDAY_OPENINGS" -gt 3 ] && MACHINE_SUMMARY="${MACHINE_SUMMARY:+$MACHINE_SUMMARY; }thư ký tự mở lại $YESTERDAY_OPENINGS lần hôm qua"
-    type_into_bot "[TOM-TAT-SANG] Gửi David tóm tắt hôm nay $TODAY.${MACHINE_SUMMARY:+ Cuối tin thêm một dòng \"Máy: ...\" kể gọn bằng lời thường các sự cố máy đã tự xử lý (không thuật ngữ kỹ thuật): $MACHINE_SUMMARY}" \
+  # Tóm tắt sáng (luật báo gọn 04/12/2026, README sổ nhớ): một tin duy nhất, chỉ việc David cần làm hôm nay.
+  # Chờ bản tổng hợp tin nhắn hôm nay (để gộp việc từ tin nhắn vào cùng tin), quá 9 giờ thì gửi luôn.
+  # Sự cố máy đã tự xử lý không đưa vào tin, chỉ chuyển sổ machine-notes sang bản trước để tra khi cần.
+  # Chỉ đánh dấu đã gửi khi gõ được vào bot (bot chưa sẵn sàng thì thử lại phút sau, tới 12 giờ).
+  if [ "$HOUR" -ge 7 ] && [ "$HOUR" -lt 12 ] && [ "$(cat "$STATUS_DIRECTORY/summary" 2>/dev/null)" != "$TODAY" ] \
+     && { [ -f "$DATA/messages/digest-$TODAY.md" ] || [ "$HOUR" -ge 9 ]; }; then
+    type_into_bot "[TOM-TAT-SANG] Gửi David tin sáng $TODAY theo luật báo gọn: tối đa 5 dòng, chỉ việc anh cần làm hôm nay." \
       && { echo "$TODAY" > "$STATUS_DIRECTORY/summary"; [ -f "$STATUS_DIRECTORY/machine-notes" ] && mv "$STATUS_DIRECTORY/machine-notes" "$STATUS_DIRECTORY/machine-notes.previous"; log_line "gửi tóm tắt"; }
   fi
 
@@ -445,7 +446,7 @@ Anh mở app Claude, vào phiên \"Lịch · $CHECK_JOB_ID\" xem giúp (thườn
   if [ "$NETWORK_UP" = 1 ]; then
     for queue_file in $(ls "$STATUS_DIRECTORY/send-queue/"*.txt 2>/dev/null | sort); do
       ORIGINAL_SEND_TIME=$(head -1 "$queue_file"); MESSAGE_BODY=$(tail -n +2 "$queue_file"); NOTEBOOK_FLAG=""; [[ "$queue_file" == *.notebook-bot.txt ]] && NOTEBOOK_FLAG="--notebook"
-      if REPORT_SKIP_QUEUE=1 bash "$SCRIPT_DIRECTORY/report.sh" --send-only $NOTEBOOK_FLAG "↻ Gửi lại tin lúc ${ORIGINAL_SEND_TIME:11:5} ${ORIGINAL_SEND_TIME:8:2}/${ORIGINAL_SEND_TIME:5:2} (lúc đó mất mạng):
+      if REPORT_SKIP_QUEUE=1 REPORT_KEEP_LENGTH=1 bash "$SCRIPT_DIRECTORY/report.sh" --send-only $NOTEBOOK_FLAG "↻ Gửi lại tin lúc ${ORIGINAL_SEND_TIME:11:5} ${ORIGINAL_SEND_TIME:8:2}/${ORIGINAL_SEND_TIME:5:2} (lúc đó mất mạng):
 $MESSAGE_BODY" >/dev/null 2>&1; then
         rm -f "$queue_file"; log_line "gửi lại tin $ORIGINAL_SEND_TIME"; echo "$ORIGINAL_SEND_TIME" >> "$STATUS_DIRECTORY/resend-this-run"
       else break; fi

@@ -31,7 +31,7 @@ Trang hiện liên kết: mã trang 1395765480287688 (tên cũ "David Trần Off
 | Loại | Dấu hiệu | AI làm |
 |---|---|---|
 | Bình luận thường | khen, cảm ơn, đồng ý, hỏi thêm về ý trong bài, kể trải nghiệm của mình | trả lời bằng `reply`: giọng David (`skills/video-production/brand-profiles/david-brand-voice.md`), 1–3 câu, gọi tên người bình luận, chỉ nói điều bài viết và bộ não đã có |
-| Cần David quyết | hỏi giá, hỏi dịch vụ, muốn hẹn, khiếu nại, chê gay gắt, chính trị, tôn giáo, tài chính, đời tư, chạm lằn ranh nghề (`knowledge-base/career-strategy.md`), nghi lừa đảo | không trả lời; gửi David một tin qua `automation/notebook-bot/report.sh --send-only` kèm câu soạn sẵn; ghi `forward` |
+| Cần David quyết | hỏi giá, hỏi dịch vụ, muốn hẹn, khiếu nại, chê gay gắt, chính trị, tôn giáo, tài chính, đời tư, chạm lằn ranh nghề (`knowledge-base/career-strategy.md`), nghi lừa đảo | không trả lời; gửi David một tin tối đa 3 dòng (luật báo gọn) qua `automation/notebook-bot/report.sh --send-only` kèm câu soạn sẵn; ghi `forward` |
 | Rác | quảng cáo, đường dẫn lạ | không trả lời, ghi `forward` lý do "rác"; không ẩn, không xoá |
 
 Câu trả lời không hứa, không báo giá, không mời nhắn tin riêng, không nhắc hướng ẩn (tài chính, con người), không thêm quan điểm David chưa nói.
