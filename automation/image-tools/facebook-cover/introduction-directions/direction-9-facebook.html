@@ -1,44 +1,45 @@
 <!doctype html>
-<!-- Bản chỉ tính giao diện máy tính, hướng 6 sân khấu phòng họp (05/12/2026; David: "coi như chỉ nhìn ảnh bìa trên giao diện máy tính").
-Bố cục đối xứng như một buổi trình bày: chức danh nằm trên màn hình phòng họp, câu vấn đề dưới màn hình, ba bước làm việc thành một hàng, đối tác ở góc trái dưới.
-Chỉ tránh nút "Chỉnh sửa ảnh bìa" của chủ trang (x 1283–1584, y 519–580). Màu lấy từ brand-tokens.json. Không chữ AI; chỉ logo Veltrix. -->
+<!-- Bản 6 sân khấu phòng họp, chữ lớn (05/12/2026; David: "sao không cho chữ to hơn … hơi khó đọc và cũng thừa nhiều khoảng trống").
+Chỉ tính giao diện máy tính: trên máy tính ảnh bìa hiện thu nhỏ khoảng một nửa, nên chức danh ít nhất 70 điểm ảnh, chữ phụ ít nhất 21 điểm ảnh.
+Đọc từ trên xuống: chức danh trên màn hình phòng họp → câu vấn đề → ba bước → kết quả; đối tác góc trái trên. Chỉ tránh nút "Chỉnh sửa ảnh bìa" (x 1283–1584, y 519–580).
+Màu lấy từ brand-tokens.json. Không chữ AI; chỉ logo Veltrix. -->
 <html lang="vi"><head><meta charset="utf-8">
 <link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
 <style>
   html,body{margin:0;padding:0;background:#121314}
   .cover{position:relative;width:1640px;height:624px;overflow:hidden;background:#121314;font-family:'Be Vietnam Pro',sans-serif;color:{{BRAND_COLORS_LIGHT_TEXT}}}
   .background{position:absolute;left:0;top:-70px;width:1640px;filter:saturate(.7)}
-  .shade{position:absolute;inset:0;background:radial-gradient(ellipse 560px 200px at 820px 170px,rgba(18,19,20,.55),rgba(18,19,20,0) 100%),linear-gradient(180deg,rgba(18,19,20,0) 45%,rgba(18,19,20,.88) 70%,rgba(18,19,20,.96) 100%)}
-  .stage{position:absolute;left:0;right:0;top:76px;text-align:center}
-  .kicker{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;letter-spacing:5px;text-transform:uppercase;color:{{BRAND_COLORS_ACCENT}}}
-  .title{margin:10px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:54px;line-height:1;letter-spacing:1px;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+  .shade{position:absolute;inset:0;background:radial-gradient(ellipse 640px 220px at 820px 170px,rgba(18,19,20,.6),rgba(18,19,20,0) 100%),linear-gradient(180deg,rgba(18,19,20,0) 48%,rgba(18,19,20,.88) 66%,rgba(18,19,20,.96) 100%)}
+  .stage{position:absolute;left:0;right:0;top:30px;text-align:center}
+  .kicker{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;letter-spacing:6px;text-transform:uppercase;color:{{BRAND_COLORS_ACCENT}}}
+  .title{margin:6px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:76px;line-height:.95;letter-spacing:1px;text-transform:uppercase;text-shadow:0 2px 20px rgba(0,0,0,.7)}
   .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT}}}
-  .hook{margin:62px auto 0;font-size:19px;line-height:1.5;color:#CFC9C3;max-width:720px}
-  .steps{position:absolute;left:340px;width:960px;top:400px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-  .step{padding:0 26px;text-align:center}
-  .step + .step{border-left:1px solid rgba(244,242,238,.18)}
-  .number{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:32px;line-height:1;color:{{BRAND_COLORS_ACCENT}}}
-  .label{margin-top:8px;font-size:16px;line-height:1.42;color:#E6E2DD;white-space:nowrap}
-  .result{position:absolute;left:0;right:0;top:530px;text-align:center;font-size:17px;font-weight:500;color:#F4F2EE}
-  .result b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:3px;text-transform:uppercase;color:{{BRAND_COLORS_ACCENT}};margin-right:12px}
-  .partner{position:absolute;left:56px;top:532px;display:flex;align-items:center;gap:14px}
-  .partner .kicker{font-size:15px;letter-spacing:3px}
-  .partner img{height:26px}
+  .hook{margin:18px auto 0;font-size:25px;line-height:1.4;color:#E0DAD4;max-width:1000px}
+  .steps{position:absolute;left:250px;width:1140px;top:398px;display:grid;grid-template-columns:repeat(3,1fr)}
+  .step{padding:0 20px;text-align:center}
+  .step + .step{border-left:1px solid rgba(244,242,238,.22)}
+  .number{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1;color:{{BRAND_COLORS_ACCENT}}}
+  .label{margin-top:6px;font-size:22px;line-height:1.35;font-weight:500;color:#F1EDE8;white-space:nowrap}
+  .result{position:absolute;left:250px;width:1000px;top:528px;font-size:22px;line-height:1.35;font-weight:600;color:#F4F2EE;text-align:left}
+  .result b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;letter-spacing:3px;text-transform:uppercase;color:{{BRAND_COLORS_ACCENT}};margin-right:14px}
+  .partner{position:absolute;left:44px;top:36px;display:flex;flex-direction:column;gap:8px}
+  .partner .kicker{font-size:17px;letter-spacing:3px}
+  .partner img{height:34px;width:auto;align-self:flex-start}
 </style></head><body>
 <div class="cover">
   <img class="background" src="background.png" alt="">
   <div class="shade"></div>
+  <div class="partner"><span class="kicker">Đối tác đồng hành</span><img src="veltrix-logo.png" alt="Veltrix"></div>
   <div class="stage">
     <div class="kicker">David Cường</div>
-    <h1 class="title">Cố vấn định hướng và điều hành doanh nghiệp<br><em>với giải pháp công nghệ</em></h1>
-    <p class="hook">Công nghệ rất quan trọng, nhưng ít doanh nghiệp ứng dụng được công nghệ vào vận hành thực tế.</p>
+    <h1 class="title">Cố vấn định hướng và<br>điều hành doanh nghiệp<br><em>với giải pháp công nghệ</em></h1>
+    <p class="hook">Công nghệ rất quan trọng, nhưng ít doanh nghiệp<br>ứng dụng được công nghệ vào vận hành thực tế.</p>
   </div>
   <div class="steps">
     <div class="step"><div class="number">01</div><div class="label">Doanh nghiệp trình bày<br>vấn đề vận hành</div></div>
-    <div class="step"><div class="number">02</div><div class="label">David Cường phân tích và<br>đề xuất giải pháp công nghệ</div></div>
+    <div class="step"><div class="number">02</div><div class="label">David Cường phân tích<br>và đề xuất giải pháp</div></div>
     <div class="step"><div class="number">03</div><div class="label">Đội ngũ Veltrix triển khai<br>và vận hành giải pháp</div></div>
   </div>
   <div class="result"><b>Kết quả</b>Doanh nghiệp chuẩn hoá quy trình, tinh gọn bộ máy và có khả năng tự vận hành.</div>
-  <div class="partner"><span class="kicker">Đối tác đồng hành</span><img src="veltrix-logo.png" alt="Veltrix"></div>
 </div>
 </body></html>
