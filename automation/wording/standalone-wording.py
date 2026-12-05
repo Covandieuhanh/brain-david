@@ -48,7 +48,7 @@ VIDEO_MODULES = {'00': 'lọc nội dung', '01': 'chép lời', '02': 'làm sạ
 LOG_FILES = ('knowledge-base/root-evidence-log.md', 'knowledge-base/rename-table.md', 'knowledge-base/machine-vocabulary.md',
       'projects/standardize-names.md', 'automation/rename/migrate-tickets.py', 'automation/wording/standalone-wording.py')
 LOG_DIRECTORIES = ('/archive/', 'references/', 'research/', 'projects/upgrades/', 'projects/packaged/', 'projects/content-log/',
-              'projects/continuous-learning/', 'node_modules/', '/reference-sources/')
+              'projects/continuous-learning/', 'node_modules/', '/reference-sources/', '/trial-run/')
 RULE_FILES = ('AGENTS.md', 'knowledge-base/global-instructions.md', 'knowledge-base/david.md', 'process-tree.md',
             'skills/working-standards.md', 'knowledge-base/knowledge-axis.md', 'skills/shared-operating-procedure.md')
 PROCESS_CODE_PATTERN = re.compile(r'(?<![\w/.-])(?:quy trình|lá) ([A-H]\d{1,2})\b(?!\.)')

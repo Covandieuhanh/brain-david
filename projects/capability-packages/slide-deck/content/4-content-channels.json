@@ -1,0 +1,155 @@
+{
+  "name": "4-content-channels",
+  "title": "Nội dung và kênh tự vận hành · quy trình bảy bước",
+  "short_name": "Nội dung và kênh tự vận hành",
+  "steps": ["Chọn khách", "Ghi bản nói", "Chép, làm sạch", "Lọc ý", "Viết bài, lịch", "Kiểm, duyệt, đăng", "Đọc số liệu"],
+  "cover_icons": ["megaphone", "mic", "file", "calendar", "chart"],
+  "slides": [
+    {
+      "kind": "cover",
+      "kicker": "Năng lực 4 · Quy trình bảy bước",
+      "title": "Nội dung và kênh<br>tự vận hành",
+      "subtitle": "Chủ nói thật mười phút, cả tuần có bài đúng giọng trên nhiều kênh; con người giữ quyền duyệt và quyền đăng.",
+      "notes": "Giới thiệu năng lực 4. Ý gốc: chủ hiểu khách và sản phẩm nhất nhưng không có thời gian viết. Chủ chỉ cần nói một lần."
+    },
+    {
+      "kicker": "Vấn đề",
+      "title": "Kênh của doanh nghiệp nhỏ im lặng vì chủ không có thời gian viết bài mỗi ngày",
+      "visual": {"type": "compare",
+        "left": {"title": "Hôm nay", "icon": "warning", "items": ["Cả tuần không có bài, rồi một ngày đăng dồn ba bài", "Bài nhân viên hay AI tự viết nghe chung chung, không giống chủ", "Không ai biết kênh nào thật sự mang khách về"]},
+        "right": {"title": "Sau quy trình", "icon": "check", "items": ["Lịch đăng đủ bảy ngày trên ít nhất hai kênh", "Mỗi bài viết từ đúng lời chủ đã nói", "Cuối tuần biết kênh nào mang đơn"]}},
+      "notes": "Bốn dấu hiệu cần quy trình này: đăng lúc có lúc không, bài nghe chung chung, muốn nhiều kênh mà không có người viết, không biết kênh nào mang khách."
+    },
+    {
+      "kicker": "Lời hứa",
+      "title": "Nói thật mười phút thì có bộ bài một tuần cho ít nhất hai kênh trong khoảng một giờ",
+      "visual": {"type": "io", "in_title": "Chủ đưa vào",
+        "inputs": [{"icon": "mic", "text": "Một bản nói thật 5 tới 15 phút"}, {"icon": "file", "text": "Hồ sơ công ty ngắn"}, {"icon": "target", "text": "Thẻ tuần: nhóm khách, kênh"}],
+        "hub": {"icon": "clock", "name": "Khoảng 1 giờ", "hint": "từ lúc có tệp ghi tới lúc chủ duyệt xong"},
+        "out_title": "Doanh nghiệp nhận về",
+        "outputs": [{"icon": "file", "text": "Ít nhất 5 bài, ít nhất hai kênh"}, {"icon": "calendar", "text": "Lịch đăng 7 ngày, có người đăng"}, {"icon": "check", "text": "0 ý bịa, mỗi bài sửa nhiều nhất một chỗ"}]},
+      "caption": "Sau một tuần: bảng số liệu từng kênh và một quyết định giữ, đổi hay giảm kênh nào.",
+      "notes": "Lời hứa đo được: đếm bài, đếm kênh, đếm ý không có nguồn, đếm chỗ chủ sửa. Mỗi bài có một lời kêu gọi rõ, không lộ thông tin nội bộ."
+    },
+    {
+      "kicker": "Toàn bộ quy trình",
+      "title": "Cả quy trình chỉ có bảy bước, con người giữ quyền duyệt và quyền đăng",
+      "visual": {"type": "flow", "hot": [2, 6], "steps": [
+        {"name": "Chọn khách", "hint": "thẻ tuần, bài kiểm", "icon": "target"},
+        {"name": "Ghi bản nói", "hint": "chủ nói như kể khách quen", "icon": "mic"},
+        {"name": "Chép, làm sạch", "hint": "gạch tay câu cấm", "icon": "pen"},
+        {"name": "Lọc ý", "hint": "theo nhóm khách", "icon": "search"},
+        {"name": "Viết bài, lịch", "hint": "mỗi kênh một cách", "icon": "calendar"},
+        {"name": "Kiểm, duyệt, đăng", "hint": "người khác kiểm", "icon": "shield"},
+        {"name": "Đọc số liệu", "hint": "giữ cái hiệu quả", "icon": "chart"}]},
+      "caption": "Bước tô cam là phần **con người làm**: chủ nói, chủ duyệt, người phụ trách tự đăng. AI lo lọc và viết lại; người kiểm đúng lời là người khác hoặc AI mới.",
+      "notes": "Sau bước 7 quay lại bước 1 cho tuần sau. AI không đăng, không trả lời bình luận hay tin nhắn thay người; mục Bàn giao cuối lịch ghi rõ điều này."
+    },
+    {
+      "kicker": "Bước 1 và bước 2",
+      "step": 2,
+      "title": "Chọn một nhóm khách trước rồi mới cầm máy nói như kể cho khách quen",
+      "visual": {"type": "groups", "arrows": true, "groups": [
+        {"name": "Thẻ tuần nội dung", "icon": "list", "items": [{"text": "Nói với nhóm khách nào, họ lo gì"}, {"text": "Muốn khách làm gì: nhắn, đặt, ghé"}, {"text": "Kênh nào, mỗi kênh mấy bài"}, {"text": "Ai duyệt, ai đăng, ai thay"}, {"text": "Điều không được nói", "tone": "hot"}]},
+        {"name": "Ba câu gợi ý trước khi ghi", "icon": "mic", "items": [{"text": "Một chuyện thật tuần này với khách"}, {"text": "Điều khách hay lo và cách mình làm"}, {"text": "Lời mời cho tuần này"}, {"text": "Nói 5 tới 15 phút, lặp, lạc đề vẫn được", "tone": "hot"}]}]},
+      "caption": "Không đọc kịch bản: lời nói thật có chi tiết và cách nói riêng mà bài viết sẵn không có.",
+      "notes": "Chọn khách trước thì lọc ý mới có tiêu chí. Viết điều không được nói trước thì AI không lỡ đưa ra ngoài. Quay video dọc nếu muốn dùng cho video ngắn."
+    },
+    {
+      "kicker": "Bước 3 và bước 4",
+      "step": 4,
+      "title": "Câu nhạy cảm phải được gạch tay trước khi đưa AI, rồi mới lọc ý theo khách",
+      "visual": {"type": "funnel", "levels": [
+        {"name": "Bản chép lời thô, đánh số đoạn", "hint": "sửa tên riêng, con số chép sai"},
+        {"name": "Người lo kênh tự gạch tay câu cấm", "hint": "doanh thu, lương, tên khách, kế hoạch chưa chốt; làm trước khi dán vào AI"},
+        {"name": "AI soát lần hai, rồi lọc ý theo nhóm khách", "hint": "bắt chỗ sót, bỏ ý lạc đề"},
+        {"name": "Bảng ý: ít nhất 5 ý dùng được", "hint": "mỗi ý có trích nguyên văn và số đoạn"}]},
+      "notes": "Công cụ chép lời hay sai tên riêng và con số; một con số sai sẽ đi vào mọi bài. Chủ kể tự nhiên thường nói cả chuyện nội bộ; nếu để AI đọc rồi mới cắt thì nội dung nhạy cảm đã ra khỏi máy người lo kênh, nên phải gạch tay trước."
+    },
+    {
+      "kicker": "Bước 5",
+      "step": 5,
+      "title": "Mỗi ý được viết lại cho hợp từng kênh nhưng không được đổi nghĩa",
+      "visual": {"type": "files", "columns": 2, "items": [
+        {"name": "Trang Facebook", "note": "80 tới 150 chữ, mở bằng chuyện thật · lời mời: nhắn trang", "icon": "chat"},
+        {"name": "Zalo", "note": "40 tới 80 chữ: gì, giá, hạn · lời mời: nhắn Zalo để đặt", "icon": "phone"},
+        {"name": "Video ngắn", "note": "đoạn cắt 20 tới 60 giây từ chính video đã quay, chữ nguyên văn lời chủ", "icon": "video"},
+        {"name": "Google Maps", "note": "1 tới 3 câu kèm một ảnh thật · lời mời: gọi, chỉ đường", "icon": "flag"}]},
+      "caption": "Mỗi bài có **cột nguồn** trỏ về số ý, đúng **một lời kêu gọi**; lịch đủ 7 ngày, cuối lịch có mục **Bàn giao**.",
+      "notes": "Cùng một ý viết lại cho hợp kênh. Video ngắn không viết lời mới: chỉ chọn thời điểm bắt đầu và kết thúc trong video đã quay."
+    },
+    {
+      "kicker": "Bước 6",
+      "step": 6,
+      "title": "Người viết không tự kiểm: người khác hoặc AI mới kiểm đúng lời trước khi chủ duyệt",
+      "visual": {"type": "groups", "arrows": true, "groups": [
+        {"name": "Người khác hoặc AI mới kiểm", "icon": "search", "items": [{"text": "Ý không có nguồn"}, {"text": "Con số lệch"}, {"text": "Lời hứa vượt chính sách"}, {"text": "Thông tin cấm", "tone": "hot"}]},
+        {"name": "Chủ duyệt", "icon": "pen", "items": [{"text": "Đăng"}, {"text": "Sửa: ghi đúng chỗ sửa"}, {"text": "Bỏ"}]},
+        {"name": "Người phụ trách đăng", "icon": "hand", "items": [{"text": "Tự đăng bằng tay theo lịch"}, {"text": "AI không đăng, không trả lời thay; ghi ở mục Bàn giao", "tone": "hot"}]}]},
+      "caption": "Hoàn thành khi: AI kiểm báo **0 ý không có nguồn** và mỗi bài có nhiều nhất **một chỗ sửa**.",
+      "notes": "AI vừa viết thường tin bài của chính nó, nên người hoặc AI đã viết bộ bài không tự kiểm; phải mở cuộc trò chuyện mới hoặc dùng AI khác. Chủ là người duy nhất chịu trách nhiệm điều nói ra với khách."
+    },
+    {
+      "kicker": "Bước 7",
+      "step": 7,
+      "title": "Cuối tuần đọc số liệu để giờ công chảy về kênh mang đơn",
+      "visual": {"type": "cycle", "center": "Mỗi<br>tuần", "nodes": [
+        {"name": "Đăng theo lịch", "hint": "người phụ trách", "icon": "send"},
+        {"name": "Đếm tin nhắn và đơn", "hint": "hỏi khách biết tiệm qua đâu", "icon": "chart"},
+        {"name": "Giữ, đổi hay giảm", "hint": "chủ quyết", "icon": "target"},
+        {"name": "Ghi vào thẻ tuần sau", "hint": "quay lại bước 1", "icon": "list"}]},
+      "caption": "Chỉ kết luận khi có ít nhất **hai tuần** số liệu, vì một tuần dễ bị may rủi.",
+      "notes": "Bảng số liệu tuần: số bài, giờ công, tiền quảng cáo, lượt xem, tin nhắn hỏi, đơn, bài tốt nhất. Câu lệnh 5 để AI đọc số liệu, chủ ra quyết định."
+    },
+    {
+      "kicker": "Ba phạm trù chi tiết",
+      "title": "Một lần nói phục vụ cả ba phạm trù của doanh nghiệp",
+      "visual": {"type": "categories", "items": [
+        {"category": "finance", "question": "Tiền và giờ công đổ vào kênh nào thì mang đơn?", "adds": ["Bảng chi phí một đơn từng kênh", "Giờ công nhân giá một giờ, cộng quảng cáo"], "proof": "Chỉ ra đúng kênh rẻ nhất trên một đơn"},
+        {"category": "market", "question": "Khách là ai, lo gì, ở kênh nào?", "adds": ["Bảng nhóm khách và kênh", "Mỗi bài một nhóm khách, một điều họ lo"], "proof": "Kênh chính không trống hai ngày liền"},
+        {"category": "people", "question": "Ai nói, ai duyệt, ai đăng, ai thay?", "adds": ["Bảng phân vai có người thay", "Bài tuyển dụng và bài đào tạo từ cùng bản ghi"], "proof": "Kênh chạy đều khi người chính nghỉ"}]},
+      "notes": "Ba quy trình chi tiết giữ nguyên bảy bước, chỉ thêm mẫu và câu lệnh riêng."
+    },
+    {
+      "kicker": "Tài chính · ví dụ tiệm bánh mẫu",
+      "title": "Kênh đáng giữ là kênh có chi phí một đơn thấp, không phải kênh nhiều lượt xem",
+      "visual": {"type": "bars", "items": [
+        {"label": "Zalo cửa hàng · 19 đơn", "value": 4.2, "max": 50, "show": "4.211 đồng"},
+        {"label": "Google Maps · 5 đơn", "value": 8, "max": 50, "show": "8.000 đồng"},
+        {"label": "Trang Facebook có quảng cáo · 27 đơn", "value": 45.9, "max": 50, "show": "45.926 đồng"},
+        {"label": "Video ngắn · 8.300 lượt xem", "value": 0, "max": 50, "show": "0 đơn"}]},
+      "caption": "Chi phí = giờ công nhân giá một giờ + tiền quảng cáo. Hai tuần liền không có đơn thì **dừng đăng mới hoặc đổi cách làm**.",
+      "notes": "Số liệu hai tuần của tiệm bánh tự đặt, giá một giờ công 40 nghìn đồng. Video ngắn nhiều lượt xem nhưng không có đơn; không chia cho 0 mà ghi không có đơn."
+    },
+    {
+      "kicker": "Thị trường và Con người",
+      "title": "Mỗi bài nói với đúng một nhóm khách, và mỗi việc của kênh có người giữ, người thay",
+      "visual": {"type": "groups", "groups": [
+        {"name": "Thị trường: nhóm khách", "icon": "market", "items": [{"text": "Mẹ trẻ: lo bánh ít ngọt cho con"}, {"text": "Dân văn phòng: cần nhanh, gần"}, {"text": "Công ty đặt quà: cần hộp quà, hoá đơn"}, {"text": "Ô chưa biết ghi \"chưa có\"", "tone": "hot"}]},
+        {"name": "Con người: bốn việc", "icon": "people", "items": [{"text": "Nói: chủ"}, {"text": "Duyệt: chủ"}, {"text": "Đăng và đọc số liệu: người lo kênh"}, {"text": "Mỗi việc ghi một người thay", "tone": "hot"}]},
+        {"name": "Không bao giờ đăng", "icon": "lock", "items": [{"text": "Lương, thông tin cá nhân", "tone": "off"}, {"text": "Tên người làm sai", "tone": "off"}, {"text": "Bài đào tạo chỉ để nhóm nội bộ", "tone": "hot"}]}]},
+      "notes": "Thị trường: bảng nhóm khách gồm là ai, lo gì, dùng kênh nào, lời kêu gọi mẫu. Con người: cùng bản ghi ra được bài tuyển dụng công khai và bài đào tạo nội bộ; không có lương, không nêu tên người làm sai."
+    },
+    {
+      "kicker": "Lỗi hay gặp",
+      "title": "Lỗi đắt nhất là để AI thêm điều chủ không nói hoặc để lộ chuyện nội bộ",
+      "visual": {"type": "pairs", "items": [
+        {"wrong": "Bài có \"ngon nhất\", \"hơn 1.000 khách\"", "right": "Người khác hoặc AI mới kiểm nguồn, ý không có nguồn thì xoá"},
+        {"wrong": "Bài nhắc doanh thu, lương, chi nhánh chưa chốt", "right": "Người lo kênh gạch tay trước khi dán vào AI"},
+        {"wrong": "Một bài chép y hệt cho mọi kênh", "right": "Viết lại theo luật từng kênh, giữ nguyên ý"},
+        {"wrong": "Không có hoặc có ba lời kêu gọi", "right": "Mỗi bài đúng một hành động, một nơi liên hệ"},
+        {"wrong": "Bỏ kênh sau một tuần", "right": "Chỉ quyết khi có ít nhất hai tuần số liệu"}]},
+      "notes": "Thêm hai lỗi nói miệng: chủ nói theo kịch bản AI viết sẵn nên bài không giống chủ; không hỏi khách biết tiệm qua đâu nên không biết kênh nào mang đơn."
+    },
+    {
+      "kicker": "Bắt đầu hôm nay",
+      "title": "Hôm nay chỉ cần điền thẻ tuần và nói mười phút về một chuyện thật với khách",
+      "visual": {"type": "ladder", "steps": [
+        {"name": "Điền thẻ tuần", "hint": "10 phút: nhóm khách, kênh, điều không được nói", "icon": "list"},
+        {"name": "Nói mười phút", "hint": "quay hoặc ghi âm tại nơi làm việc", "icon": "mic"},
+        {"name": "Giao bản ghi", "hint": "người lo kênh chạy tiếp bảy bước", "icon": "send"},
+        {"name": "Cả tuần có bài", "hint": "chủ chỉ còn việc duyệt", "icon": "calendar"}]},
+      "notes": "Hành động nhỏ nhất: thẻ tuần và một lần nói. Phần còn lại người lo kênh làm theo quy trình."
+    }
+  ]
+}

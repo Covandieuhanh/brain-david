@@ -1,0 +1,155 @@
+{
+  "name": "1-ai-brain",
+  "title": "Hồ sơ công ty cho AI · quy trình bảy bước",
+  "short_name": "Hồ sơ công ty cho AI",
+  "steps": ["Viết bài kiểm", "Tạo năm tệp", "Phỏng vấn", "Chủ duyệt", "Nạp hồ sơ", "Kiểm bằng AI mới", "Sửa và giữ mới"],
+  "cover_icons": ["brain", "file", "chat", "check", "shield"],
+  "slides": [
+    {
+      "kind": "cover",
+      "kicker": "Năng lực 1 · Quy trình bảy bước",
+      "title": "Hồ sơ công ty<br>cho AI",
+      "subtitle": "Hai giờ viết năm tệp chữ, mọi AI và mọi nhân viên trả lời đúng một chuẩn của công ty.",
+      "notes": "Giới thiệu năng lực 1. Người xem sẽ biết cách làm năm tệp hồ sơ, cách kiểm và cách giữ hồ sơ luôn mới. Video này đi theo đúng thứ tự slide."
+    },
+    {
+      "kicker": "Vấn đề",
+      "title": "Không có hồ sơ, mỗi lần dùng AI lại phải kể lại công ty từ đầu",
+      "visual": {"type": "compare",
+        "left": {"title": "Hôm nay", "icon": "warning", "items": ["Lần nào cũng giải thích lại bán gì, giá bao nhiêu", "AI trả lời chung chung, sai giá, sai chính sách", "Mỗi nhân viên dùng AI một kiểu"]},
+        "right": {"title": "Sau khi có hồ sơ", "icon": "check", "items": ["Đưa năm tệp vào là AI hiểu công ty", "Trả lời đúng giá, đúng chính sách, đúng giọng", "Cả đội dùng chung một chuẩn"]}},
+      "notes": "Nêu ba dấu hiệu khi nào cần làm hồ sơ: phải giải thích lại mỗi lần, AI trả lời sai hoặc chung chung, nhân viên dùng AI không đồng đều."
+    },
+    {
+      "kicker": "Lời hứa",
+      "title": "Một AI mới đọc năm tệp trả lời đúng ít nhất 9 trên 10 câu về công ty",
+      "visual": {"type": "metric", "value": "9/10", "share": 0.9, "label": "câu đúng, đo bằng AI chưa từng biết công ty",
+        "items": [{"icon": "clock", "text": "Khoảng 2 giờ, chia được hai buổi"}, {"icon": "file", "text": "Năm tệp chữ trong một thư mục phẳng"}, {"icon": "pen", "text": "Việc mẫu dùng được sau khi sửa nhiều nhất một chỗ"}]},
+      "notes": "Lời hứa đo được: 10 câu hỏi do chủ viết trước, đáp án giữ riêng. Một việc mẫu như trả lời khách hỏi giá, chủ chỉ sửa nhiều nhất một chỗ."
+    },
+    {
+      "kicker": "Năm tệp",
+      "title": "Mỗi loại thông tin nằm ở đúng một tệp, nên sửa một chỗ là đúng mọi nơi",
+      "visual": {"type": "files", "columns": 3, "items": [
+        {"name": "00-read-first.md", "note": "Cửa vào: đọc gì trước, luật AI phải theo", "icon": "flag", "badge": "Đọc đầu tiên"},
+        {"name": "01-company.md", "note": "Sản phẩm, giá, khách, chính sách", "icon": "box"},
+        {"name": "02-voice.md", "note": "Xưng hô, câu nên dùng, ba câu mẫu thật", "icon": "chat"},
+        {"name": "03-processes.md", "note": "Việc lặp lại, các bước, ai quyết", "icon": "list"},
+        {"name": "04-status.md", "note": "Chương trình đang chạy, quyết định mới", "icon": "calendar"},
+        {"name": "test-answers.md", "note": "Bài kiểm, để ngoài thư mục hồ sơ", "icon": "lock", "badge": "Chỉ người chấm", "tone": "ink"}]},
+      "caption": "Một thư mục phẳng tên **company-profile**, không có thư mục con.",
+      "notes": "Giải thích vì sao tách năm tệp: AI tìm đúng chỗ, người sửa sửa đúng một chỗ. Bài kiểm nằm ngoài thư mục để AI không nhìn thấy đáp án."
+    },
+    {
+      "kicker": "Toàn bộ quy trình",
+      "title": "Bảy bước đi từ bài kiểm tới hồ sơ luôn mới",
+      "visual": {"type": "flow", "hot": [1, 6], "steps": [
+        {"name": "Viết bài kiểm", "hint": "10 câu và việc mẫu", "icon": "target"},
+        {"name": "Tạo năm tệp", "hint": "chép từ mẫu", "icon": "file"},
+        {"name": "Phỏng vấn", "hint": "AI hỏi, chủ trả lời", "icon": "chat"},
+        {"name": "Chủ duyệt", "hint": "sự thật do chủ chốt", "icon": "pen"},
+        {"name": "Nạp hồ sơ", "hint": "vào AI hằng ngày", "icon": "inbox"},
+        {"name": "Kiểm bằng AI mới", "hint": "chấm theo đáp án", "icon": "search"},
+        {"name": "Sửa và giữ mới", "hint": "sửa tệp, không sửa câu hỏi", "icon": "loop"}]},
+      "caption": "Hai bước tô cam là hai bước người ta hay bỏ qua: **viết bài kiểm trước** và **kiểm bằng AI mới**.",
+      "notes": "Đi nhanh qua bảy bước, nhấn hai bước hay bị bỏ: bài kiểm phải viết trước khi làm hồ sơ, và phải kiểm bằng AI chưa từng biết công ty."
+    },
+    {
+      "kicker": "Bước 1",
+      "step": 1,
+      "title": "Viết bài kiểm trước khi viết hồ sơ, để biết thế nào là đạt",
+      "visual": {"type": "io", "in_title": "Chủ doanh nghiệp viết",
+        "inputs": [{"icon": "list", "text": "10 câu nhân viên mới phải trả lời đúng"}, {"icon": "key", "text": "Đáp án ngắn cho từng câu"}, {"icon": "chat", "text": "Một việc mẫu, ví dụ khách hỏi giá giao hàng"}],
+        "hub": {"icon": "target", "name": "test-answers.md", "hint": "để ngoài hồ sơ"},
+        "out_title": "Yêu cầu bắt buộc của việc mẫu",
+        "outputs": [{"icon": "check", "text": "Đúng giá, đúng phí"}, {"icon": "check", "text": "Đúng xưng hô"}, {"icon": "check", "text": "Có bước tiếp theo cho khách"}]},
+      "caption": "Hoàn thành khi: có 10 câu kèm đáp án và một việc mẫu có yêu cầu bắt buộc.",
+      "notes": "Câu hỏi viết sau khi có hồ sơ thường dễ quá. Mẫu câu hỏi: bán gì, món bán chạy giá bao nhiêu, giờ mở cửa, đổi trả, giảm tối đa bao nhiêu và ai quyết, xưng hô, khách phàn nàn làm gì đầu tiên, chương trình đang chạy, điều không bao giờ hứa."
+    },
+    {
+      "kicker": "Bước 2 và bước 3",
+      "step": 3,
+      "title": "AI hỏi từng câu, chủ trả lời, AI xếp câu trả lời vào đúng tệp",
+      "visual": {"type": "chat", "messages": [
+        {"side": "right", "who": "AI phỏng vấn", "text": "Món bán chạy nhất là gì, giá bao nhiêu, đã gồm phí giao chưa?"},
+        {"side": "left", "who": "Chủ doanh nghiệp", "text": "Bánh bông lan trứng muối, 180 nghìn một hộp, phí giao tính riêng."},
+        {"side": "right", "who": "AI phỏng vấn", "text": "Đã ghi vào 01-company.md. Giảm giá tối đa bao nhiêu và ai quyết?"},
+        {"side": "note", "text": "Chỗ chủ chưa biết: ghi \"chưa có\", không bỏ trống, không bịa"}],
+        "side": [{"icon": "file", "text": "Tạo thư mục và năm tệp từ mẫu trước"}, {"icon": "pen", "text": "Dán câu lệnh 1 vào một cuộc trò chuyện mới"}, {"icon": "check", "text": "AI trả về đủ năm tệp hoàn chỉnh"}]},
+      "notes": "Bước 2 là chép mẫu năm tệp. Bước 3 dán câu lệnh phỏng vấn; chủ nói thì nhanh hơn tự viết. Dừng hỏi khi chủ xác nhận đã trả lời hết phần mình biết."
+    },
+    {
+      "kicker": "Bước 4",
+      "step": 4,
+      "title": "Chủ doanh nghiệp duyệt từng tệp, vì một con số sai sẽ lặp lại trong mọi câu trả lời",
+      "visual": {"type": "checks", "items": [
+        {"text": "Giá, chính sách, giờ mở cửa khớp tài liệu thật", "tail": "đối chiếu"},
+        {"text": "Xoá điều AI tự thêm mà công ty không làm", "state": "no", "tail": "xoá"},
+        {"text": "Điền chỗ \"chưa có\" nếu chủ biết", "state": "todo", "tail": "bổ sung"},
+        {"text": "Không có mật khẩu, số tài khoản, lương, số điện thoại khách", "state": "no", "tail": "danh sách cấm"},
+        {"text": "Không có giá vốn, doanh thu, chi phí", "state": "no", "tail": "danh sách cấm"}]},
+      "caption": "Hồ sơ được tải lên dịch vụ AI bên ngoài: chỉ ghi điều công ty sẵn sàng nói với khách hoặc nhân viên mới.",
+      "notes": "AI có thể tự dò trước dữ liệu cấm, nhưng bước này chỉ hoàn thành khi chủ đã đọc hết năm tệp."
+    },
+    {
+      "kicker": "Bước 5",
+      "step": 5,
+      "title": "Nạp năm tệp vào AI dùng hằng ngày, bản miễn phí cũng làm được",
+      "visual": {"type": "groups", "groups": [
+        {"name": "Cách miễn phí", "icon": "chat", "items": [{"text": "Mở cuộc trò chuyện mới"}, {"text": "Tải năm tệp lên"}, {"text": "Câu đầu: đọc hồ sơ, bắt đầu từ 00-read-first.md", "tone": "hot"}]},
+        {"name": "Cách lưu lâu", "icon": "layers", "items": [{"text": "Projects của Claude, GPT tuỳ chỉnh, Gem, NotebookLM"}, {"text": "Tải năm tệp vào phần kiến thức"}, {"text": "Dán 00-read-first.md vào ô hướng dẫn", "tone": "hot"}]}]},
+      "caption": "Hoàn thành khi: hỏi \"hồ sơ có những tệp nào\" thì AI kể đúng năm tệp.",
+      "notes": "Hai cách nạp. Cách lưu lâu đỡ phải tải lại mỗi lần. Câu hỏi kiểm nạp đúng: hỏi AI hồ sơ có những tệp nào, mỗi tệp chứa gì."
+    },
+    {
+      "kicker": "Bước 6",
+      "step": 6,
+      "title": "Kiểm bằng một AI chưa từng biết công ty, vì AI cũ nhớ cả điều không có trong hồ sơ",
+      "visual": {"type": "io", "in_title": "Đưa cho AI mới",
+        "inputs": [{"icon": "folder", "text": "Năm tệp hồ sơ"}, {"icon": "list", "text": "10 câu hỏi, không kèm đáp án"}, {"icon": "chat", "text": "Đề bài việc mẫu"}],
+        "hub": {"icon": "search", "name": "AI khác hoặc cuộc trò chuyện mới", "hint": "câu lệnh 2"},
+        "out_title": "Người chấm giữ đáp án",
+        "outputs": [{"icon": "check", "text": "Bảng chấm 10 câu: đúng, sai"}, {"icon": "pen", "text": "Việc mẫu: đếm số chỗ phải sửa"}]},
+      "caption": "Đạt khi: ít nhất **9 trên 10** câu đúng và việc mẫu sửa nhiều nhất **một chỗ**.",
+      "notes": "Kiểm bằng chính AI vừa phỏng vấn thì đạt giả. Mỗi yêu cầu bắt buộc của việc mẫu sai hoặc thiếu tính là một chỗ phải sửa."
+    },
+    {
+      "kicker": "Bước 7",
+      "step": 7,
+      "title": "Câu sai thì sửa tệp gây sai, không bao giờ sửa câu hỏi cho dễ",
+      "visual": {"type": "cycle", "center": "Hồ sơ<br>luôn mới", "nodes": [
+        {"name": "AI trả lời sai", "hint": "một câu kiểm hoặc việc thật", "icon": "cross"},
+        {"name": "Tìm tệp gây sai", "hint": "câu lệnh 3", "icon": "search"},
+        {"name": "Sửa tệp đó", "hint": "thêm một câu kiểm", "icon": "pen"},
+        {"name": "Kiểm lại", "hint": "AI mới, cùng đáp án", "icon": "check"}]},
+      "caption": "Giá đổi thì sửa trong ngày; cuối mỗi tuần cập nhật **04-status.md**.",
+      "notes": "Lỗi đã sửa một lần trong hồ sơ thì mọi AI, mọi nhân viên dùng hồ sơ đều không lặp lại. Đó là lý do sửa tệp chứ không sửa câu hỏi."
+    },
+    {
+      "kicker": "Ba phạm trù chi tiết",
+      "title": "Hồ sơ chung đã chạy thì thêm một tệp cho mỗi phạm trù cần sâu hơn",
+      "visual": {"type": "categories", "items": [
+        {"category": "finance", "question": "AI được nói gì về tiền, với ai?", "adds": ["05-finance.md: bảng giá, cọc, hạn mức giảm", "Số liệu nội bộ để ở tệp riêng của chủ"], "proof": "Báo giá đúng bốn điểm, từ chối câu hỏi bẫy"},
+        {"category": "market", "question": "Khách là ai, hỏi gì, trả lời thế nào cho đúng chất?", "adds": ["05-market.md: nhóm khách, câu hay hỏi", "Câu trả lời chuẩn lấy từ tin nhắn thật"], "proof": "Ba tin trả lời khách, mỗi tin đạt bốn điểm"},
+        {"category": "people", "question": "Ai làm gì, ai quyết, người mới học thế nào?", "adds": ["05-people.md: vai trò, giao ca, lộ trình", "Chỉ nạp vào không gian của nhân viên"], "proof": "Nhân viên mới hỏi 5 câu, đúng cả 5"}]},
+      "notes": "Ba quy trình chi tiết giữ nguyên bảy bước, chỉ thêm một tệp. Một thông tin một nơi chính: giá chỉ nằm ở 05-finance.md. Mỗi không gian AI một bộ tệp: không gian khách không có tệp con người và số liệu nội bộ."
+    },
+    {
+      "kicker": "Lỗi hay gặp",
+      "title": "Năm lỗi làm hồ sơ đạt khi kiểm nhưng sai khi dùng thật",
+      "visual": {"type": "pairs", "items": [
+        {"wrong": "Dồn hết vào một tệp dài", "right": "Tách đúng năm tệp, mỗi tệp một loại"},
+        {"wrong": "Ghi điều mong muốn", "right": "Chỉ ghi điều công ty đang làm được"},
+        {"wrong": "Thiếu mức giảm giá tối đa", "right": "Ghi mức tối đa và người quyết"},
+        {"wrong": "Câu mẫu do AI tự viết", "right": "Ba câu trả lời khách thật chủ ưng"},
+        {"wrong": "Kiểm bằng AI vừa phỏng vấn", "right": "Kiểm bằng AI khác hoặc trò chuyện mới"}]},
+      "notes": "Thêm hai lỗi nói miệng: sửa câu hỏi cho dễ đạt, và quên cập nhật trạng thái nên AI nói chương trình đã hết."
+    },
+    {
+      "kicker": "Bắt đầu hôm nay",
+      "title": "Hôm nay chỉ cần 20 phút để viết bài kiểm, phần còn lại làm vào buổi sau",
+      "visual": {"type": "action", "minutes": "20", "steps": ["Mở một tệp mới tên test-answers.md", "Viết 10 câu nhân viên mới phải trả lời đúng, kèm đáp án", "Chọn một tin nhắn khách hay gặp làm việc mẫu"], "result": "Có thước đo trước, buổi sau làm năm tệp và kiểm ngay"},
+      "notes": "Kêu gọi hành động nhỏ nhất. Bài kiểm là bước dễ bỏ nhất nhưng quyết định chất lượng."
+    }
+  ]
+}

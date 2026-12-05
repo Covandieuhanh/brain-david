@@ -1,0 +1,244 @@
+{
+  "name": "5-knowledge-package",
+  "title": "Đóng gói kinh nghiệm thành sản phẩm · quy trình bảy bước",
+  "short_name": "Đóng gói kinh nghiệm thành sản phẩm",
+  "steps": ["Chọn việc", "Phỏng vấn", "Rút quy trình", "Duyệt", "Thử lượt một", "Thử lượt hai", "Đóng sản phẩm"],
+  "cover_icons": ["box", "mic", "list", "people", "tag"],
+  "slides": [
+    {
+      "kind": "cover",
+      "kicker": "Năng lực 5 · Quy trình bảy bước",
+      "title": "Đóng gói kinh nghiệm<br>thành sản phẩm",
+      "subtitle": "Kinh nghiệm trong đầu người giỏi nghề thành một quy trình người lạ làm đạt, rồi thành sản phẩm bán được hoặc tài liệu đào tạo.",
+      "notes": "Giới thiệu năng lực 5. Công ty mẫu xuyên suốt: tiệm bánh Mộc Hương, thợ chính làm bánh kem tạo hình. Mọi số liệu trong bộ slide là giả định để minh hoạ."
+    },
+    {
+      "kicker": "Vấn đề",
+      "title": "Khi kinh nghiệm chỉ nằm trong đầu một người, người đó nghỉ là doanh nghiệp phải từ chối khách",
+      "visual": {"type": "groups", "arrows": true, "groups": [
+        {"name": "Trong đầu thợ chính", "icon": "brain", "items": [{"text": "Cách làm"}, {"text": "Mẹo"}, {"text": "Lỗi đã gặp"}, {"text": "Chưa ghi ở đâu cả", "tone": "hot"}]},
+        {"name": "Hậu quả", "icon": "warning", "items": [{"text": "Thợ chính nghỉ: đơn bị từ chối", "tone": "hot"}, {"text": "Người mới học bằng đứng xem, mỗi người một kiểu"}, {"text": "Khách hỏi học, doanh nghiệp không có gì để bán"}]}]},
+      "notes": "Ba dấu hiệu cần năng lực này: chỉ một người làm được, dạy bằng đứng xem, có khách muốn học mà không có sản phẩm. Số liệu của tiệm bánh Mộc Hương là giả định."
+    },
+    {
+      "kicker": "Lời hứa",
+      "title": "Trong khoảng 3 giờ, kinh nghiệm thành một quy trình người lạ làm đạt ở lượt thử thứ hai",
+      "visual": {"type": "io", "in_title": "Đưa vào",
+        "inputs": [{"icon": "person", "text": "Người giỏi nghề kể một lần làm gần nhất"}, {"icon": "target", "text": "Phiếu chọn việc có tiêu chí đạt"}],
+        "hub": {"icon": "clock", "name": "Khoảng 3 giờ", "hint": "của người giỏi nghề và người đóng gói"},
+        "out_title": "Nhận về",
+        "outputs": [{"icon": "list", "text": "Quy trình người lạ làm đạt ở lượt hai"}, {"icon": "book", "text": "Nhật ký hai lượt thử"}, {"icon": "tag", "text": "Trang giới thiệu có tên, lời hứa, giá, đối tượng"}]},
+      "caption": "Ba giờ **không tính** thời gian người lạ làm chính việc đó khi làm thử.",
+      "notes": "Lời hứa đo bằng lượt thử thứ hai: người lạ chỉ cầm quy trình, đạt đủ mọi tiêu chí bắt buộc đã viết từ đầu."
+    },
+    {
+      "kicker": "Toàn bộ quy trình",
+      "title": "Bảy bước đi từ chọn việc tới sản phẩm, trong đó người lạ làm thử hai lượt là bước quyết định",
+      "visual": {"type": "flow", "hot": [5, 6], "steps": [
+        {"name": "Chọn việc", "hint": "viết tiêu chí trước", "icon": "target"},
+        {"name": "Phỏng vấn", "hint": "năm nhóm câu hỏi", "icon": "mic"},
+        {"name": "Rút quy trình", "hint": "bản nháp", "icon": "list"},
+        {"name": "Duyệt", "hint": "người giỏi nghề quyết", "icon": "pen"},
+        {"name": "Thử lượt một", "hint": "người lạ, không ai nhắc", "icon": "hand"},
+        {"name": "Thử lượt hai", "hint": "sau khi sửa câu chữ", "icon": "loop"},
+        {"name": "Đóng sản phẩm", "hint": "trang giới thiệu", "icon": "box"}]},
+      "caption": "Người giỏi nghề quyết, người đóng gói sắp xếp. Lượt hai chưa đạt thì sửa tiếp rồi thử lại.",
+      "notes": "Hai bước tô cam là hai lượt thử: đây là bằng chứng quy trình dùng được, không phải cảm giác của người viết."
+    },
+    {
+      "kicker": "Bước 1",
+      "step": 1,
+      "title": "Tiêu chí đạt phải viết trước quy trình, nếu không lượt thử nào cũng sẽ được chấm là đạt",
+      "visual": {"type": "checks", "items": [
+        {"text": "Mặt bánh phẳng", "tail": "đặt thước ngang không hở"},
+        {"text": "Không thấy vụn trên lớp ngoài", "tail": "nhìn gần"},
+        {"text": "Chữ đúng sổ đơn", "tail": "đối chiếu sổ đơn"},
+        {"text": "Hình đúng bản phác đã duyệt", "tail": "đặt cạnh bản phác"},
+        {"text": "\"Bánh đẹp\"", "state": "no", "tail": "không kiểm được"}]},
+      "caption": "Hoàn thành khi: phiếu chọn việc có **năm tới tám tiêu chí**, mỗi tiêu chí có cách kiểm.",
+      "notes": "Không dùng chữ đẹp, chuyên nghiệp. Tiêu chí không được sửa sau khi đã thử. Có hai sản phẩm cho hai nhóm người (ví dụ tài liệu cho thợ mới và buổi dạy cho khách) thì lập hai phiếu, mỗi phiếu đi trọn bảy bước với hai lượt thử riêng; buổi dạy luôn có quy trình nháp riêng."
+    },
+    {
+      "kicker": "Bước 2",
+      "step": 2,
+      "title": "Câu nào người giỏi nghề trả lời \"để chủ quyết\" hoặc \"không biết\" thì thành đúng một câu hỏi còn mở",
+      "visual": {"type": "groups", "arrows": true, "groups": [
+        {"name": "AI hỏi từng câu, năm nhóm", "icon": "mic", "items": [{"text": "Dòng thời gian"}, {"text": "Chỗ phải quyết định"}, {"text": "Dấu hiệu đạt"}, {"text": "Lỗi và mẹo"}, {"text": "An toàn và báo ai"}]},
+        {"name": "Câu trả lời chưa có", "icon": "chat", "items": [{"text": "\"Để chủ quyết\""}, {"text": "\"Chưa đặt thành lệ\""}, {"text": "\"Chưa bao giờ làm\""}, {"text": "\"Không biết\"", "tone": "hot"}]},
+        {"name": "Một dòng câu hỏi mở", "icon": "list", "items": [{"text": "Câu hỏi"}, {"text": "Tên người quyết"}, {"text": "Hạn trả lời", "tone": "hot"}]}]},
+      "caption": "Hoàn thành khi: mỗi câu AI hỏi có trả lời hoặc có **một dòng** trong tệp câu hỏi mở.",
+      "notes": "Người đóng gói gạch từng câu trả lời loại này trong bản hỏi đáp; câu nào chưa có dòng thì thêm dòng. AI không tự trả lời thay người giỏi nghề. Luôn có câu về quy định an toàn, vệ sinh hoặc pháp lý bằng văn bản của doanh nghiệp. Dùng bản hỏi đáp có sẵn thì ghi rõ là lời kể gián tiếp và đánh dấu nháp chưa duyệt."
+    },
+    {
+      "kicker": "Bước 3",
+      "step": 3,
+      "title": "Quy trình nháp chỉ xong khi mỗi câu người giỏi nghề kể đều có chỗ, kể cả việc sau bước cuối",
+      "visual": {"type": "funnel", "levels": [
+        {"name": "Lời kể và bản hỏi đáp", "hint": "kể một lần làm gần nhất"},
+        {"name": "Viết theo mẫu, mỗi bước bốn ý", "hint": "làm gì, điểm then chốt, vì sao, hoàn thành khi"},
+        {"name": "Gạch từng câu lời kể", "hint": "vào quy trình hoặc ghi lý do bỏ; câu hai vế chép đủ hai vế"},
+        {"name": "Quy trình nháp 5 tới 12 bước", "hint": "có việc vượt quyền và dặn khách sau bàn giao"}]},
+      "caption": "Con số chưa ai nói thì ghi **\"chưa có\"**; câu ngoài phạm vi có một dòng trong mục Dùng khi.",
+      "notes": "Câu như báo giá, duyệt, báo ai phải chép đủ hai vế: ai làm trước, ai làm sau. Câu ngoài phạm vi, ví dụ bánh hai tầng cần que đỡ, ghi đúng điều người giỏi nghề đã dặn và chưa thuộc quy trình này."
+    },
+    {
+      "kicker": "Bước 4",
+      "step": 4,
+      "title": "AI không được tự điền thông số an toàn: điều chưa đo thì ghi \"chưa có\" và giao người chịu trách nhiệm",
+      "visual": {"type": "compare",
+        "left": {"title": "AI tự điền", "icon": "warning", "items": ["\"Tủ mát 4 độ, để được 48 giờ\"", "Thông số nghe hợp lý nhưng không ai nói", "Xoá luôn lời dặn không có con số"]},
+        "right": {"title": "Đúng nguồn", "icon": "check", "items": ["\"Tủ mát: chưa có, chủ tiệm đo và xác nhận\"", "Con số theo kinh nghiệm: giữ, kèm nhãn \"cần xác nhận\"", "Lời dặn khách \"chưa ăn ngay thì cho vào tủ mát\" giữ nguyên"]}},
+      "caption": "Hoàn thành khi: người giỏi nghề xác nhận **từng bước**.",
+      "notes": "Nhiệt độ, thời gian bảo quản, dị ứng chỉ lấy từ người thật hoặc quy định. Điều người giỏi nghề gọi là thói quen về vệ sinh hay an toàn chưa phải quy định: đưa vào câu hỏi còn mở. Đây là chỗ sai đắt nhất vì liên quan sức khoẻ khách."
+    },
+    {
+      "kicker": "Bước 4",
+      "step": 4,
+      "title": "Tệp câu hỏi mở chỉ đạt khi đủ số dòng, mỗi dòng có người chịu trách nhiệm và hạn",
+      "visual": {"type": "checks", "items": [
+        {"text": "Có câu về quy định bằng văn bản", "tail": "an toàn, vệ sinh, pháp lý của doanh nghiệp"},
+        {"text": "Số dòng không ít hơn số câu \"để chủ quyết\", \"không biết\"", "tail": "đếm trong bản hỏi đáp"},
+        {"text": "Mỗi dòng có tên người quyết và hạn", "tail": "không để trống người chịu trách nhiệm"},
+        {"text": "Con số kinh nghiệm chưa giấy tờ có dòng", "tail": "giữ kèm nhãn, không xoá"},
+        {"text": "Giả định tài chính có dòng", "tail": "hỏi chủ xác nhận"}]},
+      "caption": "Chưa có người giỏi nghề để duyệt thì quy trình ghi **\"nháp chưa duyệt, lời kể gián tiếp\"**.",
+      "notes": "Mỗi câu người giỏi nghề trả lời để chủ quyết, chưa đặt thành lệ, chưa bao giờ làm hoặc không biết đều thành đúng một dòng. Trạng thái nháp chưa duyệt là hợp lệ."
+    },
+    {
+      "kicker": "Bước 5",
+      "step": 5,
+      "title": "Khi viết bản nháp đầu tiên, không mở ghi chép các lượt thử; làm phạm trù thì được mở mọi tệp",
+      "visual": {"type": "compare",
+        "left": {"title": "Bước 5, viết bản nháp", "icon": "lock", "items": ["Người lạ chỉ cầm quy trình", "Không mở tệp ghi chép lượt thử", "Không ai đứng nhắc"]},
+        "right": {"title": "Làm phạm trù", "icon": "check", "items": ["Bản nháp và các lượt thử đã xong", "Được mở mọi tệp, kể cả ghi chép lượt thử", "Dùng chúng làm nguồn"]}},
+      "caption": "Hoàn thành khi: có **bảng chấm lượt một**, từng chỗ làm sai kèm câu gây hiểu sai.",
+      "notes": "Luật mở tệp ghi chép lượt thử chỉ áp dụng ở bước 5, lúc viết bản nháp đầu tiên, để bản nháp không chép lại điều đã biết từ lượt thử. Việc dài hơn 2 giờ thì làm thật đoạn khó nhất, các đoạn còn lại đi qua trên giấy."
+    },
+    {
+      "kicker": "Bước 5 và bước 6",
+      "step": 6,
+      "title": "Lỗi của người làm theo phần lớn là lỗi câu chữ của quy trình, nên sửa câu chứ không sửa tiêu chí",
+      "visual": {"type": "cycle", "center": "Sửa<br>câu", "nodes": [
+        {"name": "Người lạ làm thử", "hint": "chỉ cầm quy trình", "icon": "hand"},
+        {"name": "Ghi chỗ làm sai", "hint": "không ai đứng nhắc", "icon": "eye"},
+        {"name": "Tìm câu gây hiểu sai", "hint": "trong quy trình", "icon": "search"},
+        {"name": "Viết lại câu", "hint": "người giỏi nghề duyệt", "icon": "pen"}]},
+      "caption": "Câu cũ \"để nguội rồi cắt\" thành **\"bọc kín, để tủ mát qua đêm, sáng hôm sau mới cắt\"**.",
+      "notes": "Lượt hai do người lạ thứ hai làm. Người lạ dùng lại chỉ để dò câu chữ, chưa tính là nghiệm thu: ghi chờ người lạ thứ hai. Lượt hai chưa đạt thì làm tiếp và ghi rõ là lượt ba."
+    },
+    {
+      "kicker": "Bước 7",
+      "step": 7,
+      "title": "Quy trình đã qua hai lượt thử đóng được thành nhiều dạng sản phẩm, và trang giới thiệu có đủ tám dòng",
+      "visual": {"type": "files", "columns": 2, "items": [
+        {"name": "Tài liệu đào tạo nội bộ", "note": "cho thợ mới", "icon": "book"},
+        {"name": "Tài liệu bán ra", "note": "bỏ phần giữ riêng", "icon": "file"},
+        {"name": "Buổi hướng dẫn", "note": "có quy trình nháp riêng của buổi", "icon": "people"},
+        {"name": "Trang giới thiệu tám dòng", "note": "tên · đối tượng · lời hứa · nhận gì · bằng chứng · giá · không hứa · cách đăng ký", "icon": "tag", "tone": "hot"}]},
+      "caption": "Chủ doanh nghiệp tự đăng, tự trả lời khách; người đóng gói chỉ soạn sẵn.",
+      "notes": "Mỗi sản phẩm một tệp trang giới thiệu riêng. Chưa thử thì lời hứa ghi mục tiêu dự kiến, chưa thử, kèm nhãn chưa đăng. Ví dụ lời hứa: sau buổi 3 giờ mang về một bánh tự trang trí có mặt phẳng, không vụn, hình theo bản phác."
+    },
+    {
+      "kicker": "Bước 7 · lời hứa",
+      "step": 7,
+      "title": "Mỗi điều \"không hứa\" phải đi cùng cách doanh nghiệp làm thật, trong cùng một câu",
+      "visual": {"type": "pairs", "items": [
+        {"wrong": "\"Không hứa sản phẩm không đường\"", "right": "\"Không hứa sản phẩm không đường; tiệm chỉ giảm đường ở một thành phần khi khách đặt ít ngọt\""},
+        {"wrong": "\"Không hứa thành thợ sau một buổi\"", "right": "\"Không hứa thành thợ; khách mang về một bánh làm theo bản phác\""},
+        {"wrong": "Lời hứa không có con số, thời gian", "right": "Có con số và thời gian; chưa thử thì ghi \"mục tiêu dự kiến, chưa thử\""}]},
+      "caption": "Dòng chỉ có vế phủ định thì **chưa đạt**.",
+      "notes": "Hai vế: điều không hứa và cách làm thật theo lời người giỏi nghề. Khi đăng cho khách, nhãn mục tiêu dự kiến chưa thử viết bằng lời thân thiện cùng nghĩa, chủ doanh nghiệp chốt cách viết. Không hứa thành nghề, không hứa phần giữ riêng."
+    },
+    {
+      "kicker": "Ba phạm trù chi tiết",
+      "title": "Cùng một quy trình, chủ doanh nghiệp nhìn ba góc: tiền thu về bao nhiêu, ai mua, ai học được",
+      "visual": {"type": "categories", "items": [
+        {"category": "finance", "question": "Giá bao nhiêu, bao nhiêu khách thì hoà vốn?", "adds": ["Bảng định giá nội bộ", "Hoà vốn, doanh thu, lãi dự kiến"], "proof": "Giá không thấp hơn điểm hoà vốn"},
+        {"category": "market", "question": "Ai mua, đang khổ vì gì, tìm ở đâu?", "adds": ["Ba câu khách nói nguyên văn", "Kiểm trang với năm vai"], "proof": "Năm vai đọc thì ít nhất bốn vai nói lại đúng"},
+        {"category": "people", "question": "Ai kèm, ai học, khi nào được làm một mình?", "adds": ["Lộ trình học bốn giai đoạn", "Phiếu nghiệm thu, ghi tên tác giả"], "proof": "Ba sản phẩm liên tiếp đạt, không phải nhắc"}]},
+      "notes": "Mỗi phạm trù giữ nguyên bảy bước, chỉ thêm mẫu và câu lệnh riêng. Một thông tin có một nơi chính: giá và chi phí ở bảng định giá, lời hứa và đối tượng ở trang giới thiệu, lộ trình học ở tài liệu của phạm trù Con người."
+    },
+    {
+      "kicker": "Tài chính · ví dụ tiệm bánh Mộc Hương",
+      "title": "Giá chọn phải cao hơn điểm hoà vốn: giá 550.000 đồng thì từ khách thứ ba buổi học mới có lãi",
+      "visual": {"type": "bars", "items": [
+        {"label": "2 khách", "value": 0, "max": 1200, "show": "lỗ 400.000 đồng"},
+        {"label": "3 khách · hoà vốn", "value": 0, "max": 1200, "show": "0 đồng"},
+        {"label": "4 khách", "value": 400, "max": 1200, "show": "lãi 400.000 đồng"},
+        {"label": "6 khách · đủ chỗ", "value": 1200, "max": 1200, "show": "lãi 1.200.000 đồng"}]},
+      "caption": "Hoà vốn = chi phí cố định ÷ (giá − chi phí mỗi khách). Giá có **ba căn cứ**: giá trị khách nhận, chi phí làm, giá tham khảo.",
+      "notes": "Giả định minh hoạ: chi phí cố định 1.200.000 đồng một buổi, chi phí mỗi khách 150.000 đồng, tối đa 6 khách. Số khách tối thiểu chủ chưa nói nên lấy một nửa số chỗ tối đa là 3 khách, ghi rõ là giả định và hỏi chủ. Giá thấp nhất = 1.200.000 chia 3 cộng 150.000 = 550.000 đồng. Chi phí, tiền công và lãi chỉ nằm ở bảng định giá nội bộ, không lên trang giới thiệu."
+    },
+    {
+      "kicker": "Tài chính · khi chủ đổi phương án",
+      "title": "Chủ đổi phương án thì phải sửa mọi tệp cũ còn số cũ, không chỉ lập lại bảng định giá",
+      "visual": {"type": "flow", "hot": [2], "steps": [
+        {"name": "Lập lại bảng định giá", "hint": "từ số mới", "icon": "coin"},
+        {"name": "Rà mọi tệp cũ", "hint": "sửa mọi chỗ còn số cũ", "icon": "search"},
+        {"name": "Ghi danh sách tệp đã sửa", "hint": "trong ghi chú quy trình", "icon": "list"},
+        {"name": "Kiểm lại", "hint": "không còn tệp chứa số cũ", "icon": "check"}]},
+      "caption": "Số cũ chỉ được giữ ở nơi ghi lịch sử, và phải gắn nhãn **\"phương án cũ\"**.",
+      "notes": "Ví dụ: chủ đổi thành tối đa 8 khách, chi phí cố định 1.500.000 đồng mỗi buổi, ba buổi một tháng. Giá chọn 600.000 đồng, hoà vốn 4 khách, đủ chỗ lãi 6.300.000 đồng một tháng. Câu hỏi còn mở, bảng chọn việc, quy trình, nhật ký thử, trang giới thiệu đều phải hết số cũ (6 khách, 1.200.000 đồng, hai buổi), kể cả giả định số khách tối thiểu."
+    },
+    {
+      "kicker": "Thị trường · nhóm khách",
+      "title": "Trang giới thiệu bán được khi viết bằng chính câu khách đã hỏi, ghi nguyên văn, không tự viết lại",
+      "visual": {"type": "flow", "hot": [2], "steps": [
+        {"name": "Ba câu khách hỏi", "hint": "nguyên văn, bỏ tên", "icon": "chat"},
+        {"name": "Thiếu thì ghi chưa có", "hint": "ghi người chép và hạn", "icon": "warning"},
+        {"name": "Dành cho ai, lời hứa", "hint": "bằng chữ khách dùng", "icon": "target"},
+        {"name": "Trang bán ra", "hint": "mỗi sản phẩm một tệp", "icon": "tag"},
+        {"name": "Chọn kênh", "hint": "chủ tự đăng, tự trả lời", "icon": "megaphone"}]},
+      "caption": "Ví dụ nhóm khách: mẹ trẻ muốn tự làm bánh sinh nhật cho con.",
+      "notes": "Ở tiệm Mộc Hương chỉ có một câu khách thật (\"bên em có dạy làm bánh cho bé không\"), hai câu còn lại ghi chưa có và đưa việc xin thêm vào câu hỏi còn mở. Nhóm khách lấy từ ghi chép của chủ, câu khách lấy từ lời chủ kể: ghi rõ nguồn từng thứ."
+    },
+    {
+      "kicker": "Thị trường · kiểm và kế hoạch",
+      "title": "Kiểm trang bằng năm vai ghi nguyên văn, và kế hoạch thị trường không chứa số nội bộ",
+      "visual": {"type": "groups", "groups": [
+        {"name": "Năm vai đọc một phút", "icon": "people", "items": [{"text": "Mỗi vai một hoàn cảnh khác nhau"}, {"text": "Chỉ nhận trang bán ra"}, {"text": "Ghi nguyên văn: dành cho ai, hứa gì, giá"}, {"text": "Năm bản giống hệt: chưa kiểm thật", "tone": "hot"}]},
+        {"name": "Kế hoạch thị trường chỉ có", "icon": "market", "items": [{"text": "Con số giá và ba căn cứ"}, {"text": "Dòng \"tính toán ở tệp nội bộ của chủ\""}, {"text": "Kênh, ai đăng, ai trả lời"}]},
+        {"name": "Không bao giờ có", "icon": "lock", "items": [{"text": "Chi phí cố định", "tone": "off"}, {"text": "Tiền công", "tone": "off"}, {"text": "Lợi nhuận, số chỉ chủ biết", "tone": "off"}]}]},
+      "caption": "Đạt khi ít nhất **bốn trên năm** vai nói lại đúng đối tượng, lời hứa và giá.",
+      "notes": "Năm cuộc trò chuyện AI mới đóng vai khách cũng được nếu ghi rõ là đóng vai. Năm bản trả lời giống hệt nhau là dấu hiệu chưa kiểm thật, cần chạy lại với vai khác nhau. Tệp kế hoạch có thể chuyển cho người ngoài nên không được chứa số nội bộ."
+    },
+    {
+      "kicker": "Con người · lộ trình học",
+      "title": "Nhân viên đạt khi làm ba sản phẩm liên tiếp đạt mà người kèm không phải nhắc",
+      "visual": {"type": "ladder", "steps": [
+        {"name": "1. Chuẩn bị", "hint": "đọc quy trình, xem ảnh đạt và ảnh lỗi", "icon": "book"},
+        {"name": "2. Trình bày", "hint": "người kèm làm mẫu, đọc quy trình", "icon": "people"},
+        {"name": "3. Làm thử có sửa", "hint": "người kèm sửa ngay chỗ sai", "icon": "pen"},
+        {"name": "4. Làm một mình", "hint": "ba sản phẩm liên tiếp đạt, không nhắc", "icon": "star"}]},
+      "caption": "Phiếu nghiệm thu có năm câu tình huống lấy từ chỗ làm sai thật; **người xác nhận ký**.",
+      "notes": "Bốn giai đoạn theo phương pháp Đào tạo trong công nghiệp (Training Within Industry). Chưa có lượt thử hai thì lấy năm câu từ lượt một và việc vượt quyền, ghi nguồn từng câu. Phiếu ghi theo vai, không ghi lương, số điện thoại hay đánh giá cá nhân."
+    },
+    {
+      "kicker": "Con người · tác giả và quyền hạn",
+      "title": "Người giỏi nghề được ghi tên tác giả và giữ phần riêng, người học thấy rõ việc nào phải báo ai",
+      "visual": {"type": "groups", "groups": [
+        {"name": "Tác giả quy trình", "icon": "person", "items": [{"text": "Ghi theo vai và tên nếu đã đồng ý"}, {"text": "Người đã nói muốn ghi tên: ghi luôn"}, {"text": "Thoả thuận trước khi phỏng vấn"}]},
+        {"name": "Phần giữ riêng", "icon": "key", "items": [{"text": "Ví dụ: công thức cốt bánh, tỉ lệ kem"}, {"text": "Ghi \"người giỏi nghề dạy trực tiếp\""}, {"text": "Không chép nội dung vào tài liệu", "tone": "hot"}]},
+        {"name": "Quy tắc vượt quyền", "icon": "shield", "items": [{"text": "Dòng cuối của lộ trình học"}, {"text": "Hỏng giữa chừng, lùi giờ giao: báo quản lý"}, {"text": "Người học không tự nhắn khách", "tone": "hot"}]}]},
+      "caption": "Phần giữ riêng chỉ được dạy **trực tiếp**, không nằm trong tài liệu.",
+      "notes": "Ví dụ tiệm Mộc Hương: thợ chính là tác giả, giữ riêng công thức cốt bánh và tỉ lệ kem; bánh hỏng giữa chừng có thể lùi giờ giao thì báo quản lý cửa hàng, thợ không tự nhắn khách. Quy tắc vượt quyền chép từ mục Việc vượt quyền của quy trình thành một dòng trong lộ trình."
+    },
+    {
+      "kicker": "Lỗi hay gặp",
+      "title": "Quy trình chỉ hoàn thành khi lượt hai đạt đủ tiêu chí cũ và mọi thông số an toàn có nguồn",
+      "visual": {"type": "pairs", "items": [
+        {"wrong": "AI tự điền nhiệt độ, thời gian bảo quản", "right": "Ghi \"chưa có\", giao chủ tiệm xác nhận"},
+        {"wrong": "Câu \"để chủ quyết\" bị bỏ qua", "right": "Mỗi câu một dòng câu hỏi mở, có người quyết và hạn"},
+        {"wrong": "Người giỏi nghề đứng nhắc khi thử", "right": "Người lạ chỉ cầm quy trình"},
+        {"wrong": "Sửa tiêu chí cho dễ đạt", "right": "Giữ tiêu chí, sửa câu chữ quy trình"},
+        {"wrong": "Đổi giá mà còn số cũ trong tệp khác", "right": "Sửa mọi tệp, số cũ có nhãn \"phương án cũ\""}]},
+      "notes": "Nghiệm thu: lượt hai đạt đủ tiêu chí; thông số an toàn có nguồn; mỗi câu người giỏi nghề kể có chỗ trong quy trình; trang đủ tám dòng, mỗi điều không hứa có hai vế; giá có ba căn cứ và không thấp hơn điểm hoà vốn."
+    },
+    {
+      "kicker": "Bắt đầu hôm nay",
+      "title": "Hôm nay chọn một việc, viết năm tiêu chí và ghi âm người giỏi nghề kể một lần làm gần nhất",
+      "visual": {"type": "action", "minutes": "30", "steps": ["Chọn một việc chỉ một người làm được", "Viết năm tiêu chí, mỗi tiêu chí có cách kiểm", "Ghi âm 15 phút lời kể"], "result": "Ngày mai: dán lời kể vào AI bằng câu lệnh phỏng vấn"},
+      "notes": "Hành động nhỏ nhất: phiếu chọn việc và một bản ghi âm."
+    }
+  ]
+}

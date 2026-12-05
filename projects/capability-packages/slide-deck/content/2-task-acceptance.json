@@ -1,0 +1,757 @@
+{
+  "name": "2-task-acceptance",
+  "title": "Giao việc có nghiệm thu · quy trình bảy bước",
+  "short_name": "Giao việc có nghiệm thu",
+  "steps": [
+    "Mục tiêu",
+    "Đầu vào",
+    "Các bước",
+    "Thử phiếu",
+    "Giao, làm",
+    "Nghiệm thu",
+    "Sửa phiếu"
+  ],
+  "cover_icons": [
+    "list",
+    "target",
+    "hand",
+    "check",
+    "loop"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "kicker": "Năng lực 2 · Quy trình bảy bước",
+      "title": "Giao việc<br>có nghiệm thu",
+      "subtitle": "Một phiếu giao việc đủ rõ để nhân viên mới hay AI mới làm đạt ngay lần đầu, và người giao chấm xong trong khoảng năm phút.",
+      "notes": "Giới thiệu năng lực 2. Ý gốc: việc giao đi bị làm sai thường do phiếu thiếu tiêu chí, không phải do người nhận kém."
+    },
+    {
+      "kicker": "Vấn đề",
+      "title": "Giao việc phải nhắc ba lần, sửa hai lần thường do phiếu thiếu tiêu chí, không phải do người nhận kém",
+      "visual": {
+        "type": "cycle",
+        "center": "Mất<br>thời gian",
+        "nodes": [
+          {
+            "name": "Giao bằng lời",
+            "hint": "\"làm cho đẹp vào\"",
+            "icon": "chat"
+          },
+          {
+            "name": "Người nhận đoán",
+            "hint": "mỗi người hiểu một kiểu",
+            "icon": "search"
+          },
+          {
+            "name": "Chủ chưa ưng",
+            "hint": "không có gì để chấm",
+            "icon": "cross"
+          },
+          {
+            "name": "Sửa lại",
+            "hint": "cuối cùng chủ tự làm",
+            "icon": "pen"
+          }
+        ]
+      },
+      "caption": "Vòng này lặp lại với mỗi người mới, vì điều chủ muốn chỉ nằm trong đầu chủ.",
+      "notes": "Ba dấu hiệu: yêu cầu không ai chấm được, mỗi người hiểu một kiểu, chủ tự làm lại. Lỗi nằm ở cách giao."
+    },
+    {
+      "kicker": "Lời hứa",
+      "title": "Mười lăm phút viết phiếu, năm phút nghiệm thu, người mới làm đạt ngay lần đầu hoặc chỉ sửa một lần",
+      "visual": {
+        "type": "io",
+        "in_title": "Người giao làm",
+        "inputs": [
+          {
+            "icon": "pen",
+            "text": "Khoảng 15 phút viết và thử phiếu"
+          },
+          {
+            "icon": "list",
+            "text": "Từ 3 tới 7 tiêu chí chấm được đúng, sai"
+          }
+        ],
+        "hub": {
+          "icon": "hand",
+          "name": "Người nhận mới",
+          "hint": "nhân viên mới hoặc AI mới, cùng một phiếu"
+        },
+        "out_title": "Kết quả",
+        "outputs": [
+          {
+            "icon": "check",
+            "text": "Đạt lần đầu, hoặc sau một lần trả lại"
+          },
+          {
+            "icon": "clock",
+            "text": "Nghiệm thu khoảng 5 phút bằng bảng kiểm"
+          },
+          {
+            "icon": "layers",
+            "text": "Việc lặp lại thành quy trình"
+          }
+        ]
+      },
+      "notes": "Một lần trả lại là một phiếu liệt kê mọi điểm chưa đạt, không trả lại từng điểm nhiều lần."
+    },
+    {
+      "kicker": "Toàn bộ quy trình",
+      "title": "Giao việc có nghiệm thu đi qua bảy bước, và bước cuối quay về làm phiếu tốt hơn cho lần sau",
+      "visual": {
+        "type": "flow",
+        "hot": [
+          1,
+          6
+        ],
+        "steps": [
+          {
+            "name": "Mục tiêu, tiêu chí",
+            "hint": "viết trước tiên",
+            "icon": "target"
+          },
+          {
+            "name": "Đầu vào, quyền hạn",
+            "hint": "dùng gì, hỏi ai",
+            "icon": "key"
+          },
+          {
+            "name": "Bước, bằng chứng",
+            "hint": "hoàn thành khi",
+            "icon": "list"
+          },
+          {
+            "name": "Thử phiếu",
+            "hint": "bằng người đọc mới",
+            "icon": "search"
+          },
+          {
+            "name": "Giao và làm",
+            "hint": "nhắc lại trước",
+            "icon": "send"
+          },
+          {
+            "name": "Nghiệm thu",
+            "hint": "bảng kiểm",
+            "icon": "check"
+          },
+          {
+            "name": "Sửa phiếu",
+            "hint": "lặp lại thì thành quy trình",
+            "icon": "loop"
+          }
+        ]
+      },
+      "caption": "Bước 1 tới bước 4 là viết và thử phiếu, **khoảng 15 phút**. Bước 6 nghiệm thu, **khoảng 5 phút**.",
+      "notes": "Hai bước tô cam là hai bước quyết định chất lượng: tiêu chí viết trước và nghiệm thu bằng chính tiêu chí đó."
+    },
+    {
+      "kicker": "Bước 1",
+      "step": 1,
+      "title": "Tiêu chí đo được là tiêu chí mà người khác chỉ nhìn bằng chứng là chấm được đúng hoặc sai",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "Trước",
+          "icon": "cross",
+          "items": [
+            "\"Viết cho hay\"",
+            "\"Đừng dài quá\"",
+            "\"Trước thứ năm này\""
+          ]
+        },
+        "right": {
+          "title": "Sau",
+          "icon": "check",
+          "items": [
+            "Giá 350.000 đồng, hạn đặt 23/12, chép nguyên văn",
+            "Không quá 80 chữ",
+            "Nộp trước 12 giờ ngày 17/12"
+          ]
+        }
+      },
+      "caption": "Từ **3 tới 7** tiêu chí bắt buộc, mỗi tiêu chí kèm bằng chứng để chấm.",
+      "notes": "Viết mục tiêu và tiêu chí trước, rồi mới viết các bước. Mục tiêu một câu: đầu ra, người dùng đầu ra, hạn nộp bằng ngày giờ cụ thể. Các chữ đẹp, hay, nhanh, cẩn thận, chuyên nghiệp không phải tiêu chí: đổi thành điều đếm được hoặc thấy được. Tiêu chí bắt buộc chưa đạt thì trả lại; tiêu chí nên có chưa đạt chỉ góp ý. Ví dụ dùng tiệm bánh Mộc Hương, công ty mẫu tự đặt. Con số, ngày, phạm vi mà lời kể đã nói rõ thì ghi thẳng vào tiêu chí, không đẩy sang phần điểm phải hỏi. Điều chưa rõ thì ghi giá trị đề xuất vào chính tiêu chí kèm nhãn chờ người giao duyệt. Lời kể có nhiều việc thì mỗi việc một phiếu. Tiêu chí về ưu đãi, giá, hạn ghi cả phạm vi áp dụng lẫn không áp dụng, ví dụ giảm chỉ cho một sản phẩm, không giảm cả đơn. Phần điểm phải hỏi của bản người giao không trích lại cụm tương đối như thứ năm này, chỉ ghi cụm tương đối trong lời kể đã đổi thành ngày cụ thể."
+    },
+    {
+      "kicker": "Bước 1 · bảng kiểm",
+      "step": 1,
+      "title": "Bảng kiểm tối đa tám dòng bắt buộc tính cả dòng con, nên các giới hạn cùng loại gom thành một dòng",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "Vượt tám dòng",
+          "icon": "warning",
+          "items": [
+            "Dòng cho từng chữ cấm: \"số một\"",
+            "Dòng cho \"rẻ nhất\"",
+            "Dòng cho \"cam kết\"",
+            "Cộng với các dòng nội dung thì quá tám"
+          ]
+        },
+        "right": {
+          "title": "Gom còn một dòng",
+          "icon": "check",
+          "items": [
+            "Một dòng liệt kê từng chữ cần tìm: số một, rẻ nhất, cam kết",
+            "Mỗi chữ vẫn có bằng chứng riêng trong dòng đó",
+            "Tổng dòng bắt buộc, kể cả dòng con, không quá tám"
+          ]
+        }
+      },
+      "caption": "Giới hạn **khác loại** thì tách dòng; **cùng loại** thì gom một dòng.",
+      "notes": "Bảng kiểm dài thì người nghiệm thu không chấm xong trong năm phút. Giới hạn giọng cùng loại, ví dụ các chữ cấm trong bài đăng của tiệm Mộc Hương, gom thành một dòng liệt kê từng chữ cần tìm; mỗi chữ vẫn phải tìm được bằng chứng riêng. Dòng con tính vào tám dòng. Tiêu chí cấm chỉ tìm cụm chữ của điều bị cấm và không được cấm điều mà tiêu chí khác bắt buộc, ví dụ cấm con số nhưng chừa giá và ưu đãi đã ghi. Tiêu chí nội dung chấm theo ý, chỉ giá, ngày, tên riêng và câu hứa với khách mới ghi chép nguyên văn. Hai tiêu chí bắt buộc có thể xung đột thì phiếu ghi cách xử lý khi xung đột. Trước khi nộp, tự soát từng cặp tiêu chí xem có mâu thuẫn không. Dòng trong bảng kiểm chép đúng chữ của dòng trong phiếu."
+    },
+    {
+      "kicker": "Bước 2",
+      "step": 2,
+      "title": "Người mới sai nhiều nhất ở chỗ phải đoán, nên phiếu ghi rõ dùng gì, được quyết gì và vướng thì hỏi ai",
+      "visual": {
+        "type": "files",
+        "columns": 2,
+        "items": [
+          {
+            "name": "1. Mục tiêu",
+            "note": "đầu ra, người dùng, hạn",
+            "icon": "target"
+          },
+          {
+            "name": "2. Tiêu chí bắt buộc",
+            "note": "đúng hoặc sai",
+            "icon": "check"
+          },
+          {
+            "name": "3. Bằng chứng phải nộp",
+            "note": "bản nháp và bảng tự kiểm",
+            "icon": "inbox"
+          },
+          {
+            "name": "4. Đầu vào",
+            "note": "tài liệu nào, lấy ở đâu",
+            "icon": "file"
+          },
+          {
+            "name": "5. Quyền hạn, điểm phải hỏi",
+            "note": "được tự quyết · không được · vướng hỏi ai",
+            "icon": "key",
+            "tone": "hot"
+          },
+          {
+            "name": "6. Các bước",
+            "note": "mỗi bước có \"hoàn thành khi\"",
+            "icon": "list"
+          },
+          {
+            "name": "7. Hạn và người",
+            "note": "người nhận, người nghiệm thu",
+            "icon": "people"
+          }
+        ]
+      },
+      "caption": "Lời kể khác chính sách thì **theo chính sách**, mâu thuẫn ghi vào phần điểm phải hỏi.",
+      "notes": "Phiếu gồm bảy phần: mục tiêu, tiêu chí, bằng chứng, đầu vào, quyền hạn và điểm phải hỏi, các bước, hạn và người. Quyền hạn có ba dòng: được tự quyết, không được, vướng thì hỏi ai. Mỗi tình huống dừng ghi kênh hỏi, giới hạn chờ và việc người nhận làm khi quá giới hạn mà chưa có trả lời. Việc có chữ gửi khách thì phần đầu vào có hai dòng riêng: nguồn mô tả sản phẩm và nguồn quy tắc giọng, xưng hô. Lời kể nói đã bỏ một sản phẩm mà hồ sơ ghi ngày hiệu lực về sau thì trước ngày đó làm cách cũ, từ ngày đó làm cách mới. Hồ sơ có mốc dạng làm trước một giờ thì có kết quả trong ngày thì phiếu ghi cả hệ quả ngoài mốc và phương án sớm nhất. Phiếu không chứa dữ liệu nhạy cảm: giá vốn, lương, số tài khoản, số điện thoại. Việc liên quan tới người khác, như gửi tin, đăng bài, hứa với khách, ghi rõ ai tự làm."
+    },
+    {
+      "kicker": "Bước 2 · luật hai nhãn",
+      "step": 2,
+      "title": "Mỗi điều chưa rõ chỉ mang một nhãn: \"chưa có\" khi không đề xuất được, \"chờ người giao duyệt\" khi đã có đề xuất",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "\"Chưa có\"",
+          "icon": "warning",
+          "items": [
+            "Lời kể và hồ sơ không có thông tin",
+            "Người viết phiếu không đề xuất được giá trị",
+            "Chuyển người giao quyết"
+          ]
+        },
+        "right": {
+          "title": "\"Chờ người giao duyệt\"",
+          "icon": "pen",
+          "items": [
+            "Người viết phiếu đã đề xuất một giá trị",
+            "Giá trị đề xuất ghi vào chính tiêu chí",
+            "Người giao duyệt hoặc sửa trước khi giao"
+          ]
+        }
+      },
+      "caption": "Hai nhãn chỉ ở bản của người giao; **bản đưa người nhận không còn nhãn nào**.",
+      "notes": "Ví dụ tiệm Mộc Hương: giờ nộp bản nháp bài đăng lời kể chưa nói, người viết phiếu đề xuất 12 giờ trưa kèm nhãn chờ người giao duyệt. Còn số điện thoại người nhận bánh mà không ai có thì ghi người giao gửi riêng, không ghi cả hai nhãn. Một mục chỉ mang một nhãn. Tiêu chí không được viết kiểu đúng theo điều người giao sẽ xác nhận; phải có giá trị đề xuất để chấm được ngay cả khi người giao chưa trả lời. Phần điểm phải hỏi trước khi giao nằm ở bản của người giao, không đưa người nhận."
+    },
+    {
+      "kicker": "Bước 3",
+      "step": 3,
+      "title": "Mỗi tiêu chí bắt buộc có ít nhất một bằng chứng, và phiếu viết xong phải đọc chéo trước khi thử",
+      "visual": {
+        "type": "checks",
+        "items": [
+          {
+            "text": "Chia việc thành 3 tới 8 bước",
+            "tail": "mỗi bước có \"hoàn thành khi\" nhìn được bằng mắt"
+          },
+          {
+            "text": "Mỗi tiêu chí bắt buộc có bằng chứng nộp",
+            "tail": "ảnh chụp, tệp, bảng tự kiểm"
+          },
+          {
+            "text": "Bảng tự kiểm luôn có",
+            "tail": "người nhận tự ghi đạt hay chưa đạt từng dòng"
+          },
+          {
+            "text": "Đọc chéo cả phiếu",
+            "tail": "mọi chỗ nhắc cùng một hành động phải cùng một câu"
+          },
+          {
+            "text": "Chỗ nhắc khác câu nhau",
+            "state": "no",
+            "tail": "sửa cho khớp rồi mới thử phiếu"
+          }
+        ]
+      },
+      "caption": "Hoàn thành khi: mọi chỗ nhắc cùng một hành động đã **khớp cùng một câu**.",
+      "notes": "Ví dụ đọc chéo ở tiệm Mộc Hương: quy tắc chuyển quản lý xuất hiện ở các bước, ở phần quyền hạn và ở phần người; ba chỗ phải cùng một câu. Nếu một chỗ ghi chuyển quản lý ngay, một chỗ ghi chuyển khi khách vẫn đòi, người nhận sẽ làm hai kiểu. Bảng tự kiểm giúp người nghiệm thu chỉ cần xác minh chứ không phải đi tìm. Bước có điểm kiểm thì người nhận tự biết mình đúng chưa trước khi đi tiếp."
+    },
+    {
+      "kicker": "Bước 4",
+      "step": 4,
+      "title": "Thử phiếu bằng một AI mới chưa biết gì về công ty, vì người viết phiếu tự đọc thì luôn thấy đủ",
+      "visual": {
+        "type": "cycle",
+        "center": "Phiếu<br>đã thử",
+        "nodes": [
+          {
+            "name": "AI mới đọc phiếu",
+            "hint": "chỉ nhắc lại, không làm",
+            "icon": "eye"
+          },
+          {
+            "name": "Liệt kê chỗ phải đoán",
+            "hint": "đánh dấu chỗ đổi kết quả",
+            "icon": "list"
+          },
+          {
+            "name": "Sửa từng chỗ",
+            "hint": "mỗi chỗ một dòng nhật ký",
+            "icon": "pen"
+          },
+          {
+            "name": "Tăng phiên bản, thử lại",
+            "hint": "tối đa ba lần",
+            "icon": "loop"
+          }
+        ]
+      },
+      "caption": "Hết ba lần vẫn còn chỗ phải đoán thì **ghi vào phần điểm phải hỏi**.",
+      "notes": "Dán câu lệnh thử phiếu vào một cuộc trò chuyện AI mới. AI không làm việc, chỉ nhắc lại mục tiêu và hạn, nói sẽ nộp bằng chứng gì cho từng tiêu chí, và liệt kê mọi chỗ phải đoán. Không giao phiếu khi còn chỗ phải đoán chưa sửa. Mỗi chỗ đã sửa ghi thành một dòng riêng trong nhật ký sửa phiếu, không gộp. Sau mỗi lần sửa đếm lại số tiêu chí bắt buộc, số tiêu chí nên có và số dòng bảng kiểm, đối chiếu bản trước; số đổi mà nhật ký không giải thích thì khôi phục hoặc xoá dòng chép lặp. Sửa nhỏ chỉ đổi chữ thì tăng phiên bản và ghi nhật ký, không cần thử lại; sửa tiêu chí, đầu vào hoặc bước thì thử lại. Không mở được cuộc trò chuyện mới thì dùng AI khác."
+    },
+    {
+      "kicker": "Bước 5",
+      "step": 5,
+      "title": "Người giao tạo bản đưa người nhận không còn nhãn nào, kể cả khi người giao chưa trả lời kịp",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "Bản của người giao",
+          "icon": "lock",
+          "items": [
+            "Có phần điểm phải hỏi trước khi giao",
+            "Còn nhãn \"chờ người giao duyệt\" và \"chưa có\"",
+            "Giữ lại để người giao trả lời"
+          ]
+        },
+        "right": {
+          "title": "Bản đưa người nhận",
+          "icon": "send",
+          "items": [
+            "Không có phần điểm phải hỏi, không có nhãn",
+            "Điểm chưa chốt: câu \"dùng để soạn nháp, hỏi người xác nhận trước khi gửi\" ở cột ghi chú",
+            "Ô hạn chỉ ghi ngày giờ hoặc \"người giao ấn định trước <mốc>\""
+          ]
+        }
+      },
+      "caption": "Cùng một phiếu cho nhân viên và AI; **AI chỉ soạn nháp**, người phụ trách tự gửi.",
+      "notes": "Người giao chưa trả lời kịp các điểm còn mở thì người viết phiếu vẫn tạo ngay bản đưa người nhận, không dừng ở bước 4. Mỗi nhãn thay bằng câu dùng để soạn nháp, hỏi vai xác nhận trước khi gửi, kèm giá trị đề xuất, hoặc bỏ dòng nếu người nhận không cần dùng. Câu đó đặt ở cột ghi chú hoặc cột chặn nghiệm thu; ô hạn chỉ ghi ngày giờ hoặc người giao ấn định trước một mốc. Nhân viên: người giao tự gửi phiếu, nhân viên nhắc lại mục tiêu, hạn và người nghiệm thu bằng lời của mình rồi mới bắt đầu, ghi bảng tiến độ gồm bước, đã làm, bằng chứng. AI: mở cuộc trò chuyện mới, dán câu lệnh giao việc, phiếu và tài liệu đầu vào. Ví dụ tiệm Mộc Hương: AI soạn bài đăng, chủ tiệm đọc và tự đăng."
+    },
+    {
+      "kicker": "Bước 6",
+      "step": 6,
+      "title": "Chấm hết mọi dòng rồi mới kết luận, và trả lại một phiếu duy nhất liệt kê đủ các tiêu chí chưa đạt",
+      "visual": {
+        "type": "flow",
+        "hot": [
+          3
+        ],
+        "steps": [
+          {
+            "name": "Chấm từng dòng",
+            "hint": "trích câu trong bài so với tiêu chí",
+            "icon": "check"
+          },
+          {
+            "name": "Đủ bằng chứng chưa",
+            "hint": "thiếu thì ghi chưa chấm",
+            "icon": "search"
+          },
+          {
+            "name": "Đạt mọi bắt buộc",
+            "hint": "ghi Đã nhận và ngày",
+            "icon": "star"
+          },
+          {
+            "name": "Còn chưa đạt",
+            "hint": "một phiếu trả lại đủ điểm",
+            "icon": "send"
+          },
+          {
+            "name": "Ghi thời gian",
+            "hint": "khoảng 5 phút",
+            "icon": "clock"
+          }
+        ]
+      },
+      "caption": "Hạn nộp lại ghi **\"người giao ấn định\"** khi phiếu gốc không có, tính theo ngày nghiệm thu thực.",
+      "notes": "Mỗi dòng trong phiếu trả lại ghi tiêu chí, thấy gì, cần gì để đạt; tiêu chí đã đạt ghi rõ không cần làm lại. Tiêu chí không có bằng chứng để chấm thì ghi chưa có bằng chứng, chưa chấm, tách khỏi chưa đạt và không tính vào số tiêu chí chưa đạt; nhắc người nhận nộp bằng chứng còn thiếu. Với ưu đãi, giá, hạn thì trích câu trong bài rồi so với chữ của tiêu chí. Điều người nghiệm thu muốn mà phiếu không ghi thì không trả lại vì điều đó ở lần này; ghi vào nhật ký sửa phiếu cho lần sau. Phiếu trả lại ghi hạn nộp lại là người giao ấn định, kèm mốc đề xuất, khi phiếu gốc không có hạn nộp lại; mọi ngày trong phiếu trả lại tính theo ngày nghiệm thu thực trong tình huống, không theo ngày của máy. Hạn tính ra rơi vào ngày người nhận nghỉ thì cũng ghi người giao ấn định kèm ngày làm việc gần nhất. Quá 5 phút nghiệm thu thì tiêu chí hoặc bằng chứng chưa đúng dạng, sửa ở bước 7."
+    },
+    {
+      "kicker": "Bước 7",
+      "step": 7,
+      "title": "Mỗi lỗi chỉ được xếp vào một trong ba nhánh sau khi đối chiếu phiếu với bằng chứng người nhận đã nộp",
+      "visual": {
+        "type": "groups",
+        "groups": [
+          {
+            "name": "Lỗi của phiếu",
+            "icon": "pen",
+            "items": [
+              {
+                "text": "Phiếu chưa có tiêu chí hay điểm kiểm về lỗi đó"
+              },
+              {
+                "text": "Thêm vào phiếu, tăng phiên bản",
+                "tone": "hot"
+              }
+            ]
+          },
+          {
+            "name": "Lỗi cách làm",
+            "icon": "hand",
+            "items": [
+              {
+                "text": "Phiếu đã có, bằng chứng cho thấy người nhận không làm"
+              },
+              {
+                "text": "Chỉ ra bước bị bỏ, phiếu giữ nguyên phiên bản"
+              }
+            ]
+          },
+          {
+            "name": "Chưa xác định",
+            "icon": "search",
+            "items": [
+              {
+                "text": "Phiếu đã có, chưa có bằng chứng làm hay không"
+              },
+              {
+                "text": "Hỏi người nhận, chưa xếp vào bên nào"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Việc lặp lại, lần thứ hai đạt thì **viết phiếu thành quy trình**.",
+      "notes": "Trước khi xếp lỗi, trích nguyên văn tiêu chí hoặc bước kiểm của phiếu về đúng lỗi đó và xem bằng chứng đã nộp. Ví dụ tiệm Mộc Hương: bánh viết sai chữ. Nếu phiếu chưa có tiêu chí chữ khớp từng chữ với tin xác nhận đơn thì là lỗi của phiếu, thêm tiêu chí và tăng phiên bản. Nếu phiếu đã có mà ảnh nộp cho thấy không đối chiếu thì là lỗi cách làm, phiếu giữ nguyên. Nếu phiếu đã có mà chưa có bằng chứng thì ghi chưa xác định, hỏi người nhận có đối chiếu chữ không; có câu trả lời thì xếp lại. Phiên bản phiếu chỉ tăng với nhánh lỗi của phiếu. Mỗi lần xếp ghi vào nhật ký: ngày, lỗi, phiếu đã có gì, bằng chứng, kết luận, đã sửa gì. Việc lặp lại lần thứ hai đạt thì dùng câu lệnh viết phiếu thành quy trình, đổi phần riêng của lần làm thành chỗ trống, thêm mục lỗi đã gặp."
+    },
+    {
+      "kicker": "Ba phạm trù chi tiết",
+      "title": "Cùng một phiếu giao việc trả lời được ba câu hỏi của chủ về tiền, về khách và về người",
+      "visual": {
+        "type": "categories",
+        "items": [
+          {
+            "category": "finance",
+            "question": "Mỗi việc tốn bao nhiêu, thưởng thế nào?",
+            "adds": [
+              "Luật thưởng chung gắn tiêu chí bắt buộc",
+              "Giới hạn chi; chi phí làm lại ở bảng riêng"
+            ],
+            "proof": "Chấm xong bảng kiểm là biết có thưởng"
+          },
+          {
+            "category": "market",
+            "question": "Khách nhận được gì, có đúng chuẩn không?",
+            "adds": [
+              "Tiêu chí theo từng điểm chạm khách",
+              "Chấm mẫu 5 lần phục vụ mỗi ca"
+            ],
+            "proof": "Đo bằng điều nhìn thấy trên ảnh chụp"
+          },
+          {
+            "category": "people",
+            "question": "Ai làm, ai kiểm, vì sao muốn làm tốt?",
+            "adds": [
+              "Bảng bốn vai",
+              "Năm câu nhắc lại, bốn bậc giao quyền"
+            ],
+            "proof": "Đạt hai lần liên tiếp thì lên bậc"
+          }
+        ]
+      },
+      "notes": "Ba quy trình chi tiết giữ nguyên bảy bước và thêm phần 8 vào cuối phiếu, thêm tiêu chí của phạm trù vào phần 2; tổng tiêu chí bắt buộc vẫn không quá 7. Thiếu thông tin thì ghi chưa có, không tự đặt mức thưởng, chi phí hay thời gian phản hồi. Một thông tin một nơi chính. Cùng phiếu cho người và AI; phần AI không làm được, như giao hàng, nhận tiền, gửi tin, ghi rõ người làm. Làm cả ba phạm trù thì chạy và chấm riêng từng việc."
+    },
+    {
+      "kicker": "Tài chính",
+      "title": "Chấm xong bảng kiểm là biết có thưởng hay không, và chi phí làm lại tính được trong hai phút",
+      "visual": {
+        "type": "groups",
+        "arrows": true,
+        "groups": [
+          {
+            "name": "Câu hỏi của chủ",
+            "icon": "coin",
+            "items": [
+              {
+                "text": "Mỗi việc tốn bao nhiêu"
+              },
+              {
+                "text": "Thưởng thế nào cho công bằng"
+              },
+              {
+                "text": "Mỗi lần làm lại mất bao nhiêu"
+              }
+            ]
+          },
+          {
+            "name": "Phần 8 thêm vào phiếu",
+            "icon": "list",
+            "items": [
+              {
+                "text": "Người nhận có thu hay chi tiền không"
+              },
+              {
+                "text": "Giới hạn chi được tự quyết"
+              },
+              {
+                "text": "Luật thưởng chung, không ghi số từng người",
+                "tone": "hot"
+              }
+            ]
+          },
+          {
+            "name": "Bằng chứng",
+            "icon": "check",
+            "items": [
+              {
+                "text": "Biên nhận, hoá đơn, ảnh sổ thu chi"
+              },
+              {
+                "text": "Bảng riêng của chủ: 152.000 + 45.000 + 20.000 = 217.000 đồng"
+              },
+              {
+                "text": "Không có lương, giá vốn, số tài khoản trong phiếu",
+                "tone": "off"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Chi phí làm lại = nguyên liệu + giờ làm lại theo giờ công quy ước + phí phát sinh có hoá đơn.",
+      "notes": "Ví dụ tiệm Mộc Hương: thợ bánh làm bánh kem 20 cm viết chữ, lần nộp đầu sai chữ nên trả lại một lần. Bảng riêng của chủ: nguyên liệu làm lại 152.000 đồng, 1,5 giờ làm lại nhân 30.000 đồng là 45.000 đồng, phí giao lại 20.000 đồng, tổng 217.000 đồng. Các số này là giả định minh hoạ và chỉ nằm ở bảng riêng của chủ, không đưa vào phiếu hay vào AI. Không thưởng vì chưa đạt ngay lần nộp đầu. Lỗi xếp theo ba nhánh của bước 7: phiếu chưa có tiêu chí chữ khớp tin xác nhận đơn thì thêm vào phiếu; đã có mà chưa có bằng chứng thì chưa xác định và chưa tính chi phí vào bên nào. Lỗi của công ty thì công ty chịu chi phí phát sinh. Câu kiểm có bốn câu: có thu tiền không, khách hỏi khoản còn lại thì nói gì, phát sinh chi phí thì ai trả và nộp gì, khi nào được thưởng."
+    },
+    {
+      "kicker": "Thị trường",
+      "title": "Tiêu chí chăm sóc khách viết từ phía khách và đo bằng điều nhìn thấy, như giờ trên ảnh chụp tin nhắn",
+      "visual": {
+        "type": "groups",
+        "arrows": true,
+        "groups": [
+          {
+            "name": "Câu hỏi của chủ",
+            "icon": "market",
+            "items": [
+              {
+                "text": "Khách nhận được gì ở mỗi lần liên hệ"
+              },
+              {
+                "text": "Có đúng một chuẩn dù ai phục vụ không"
+              }
+            ]
+          },
+          {
+            "name": "Phần 8 thêm vào phiếu",
+            "icon": "list",
+            "items": [
+              {
+                "text": "Bảng điểm chạm: nhận tin, xác nhận đơn, giao hàng"
+              },
+              {
+                "text": "Giao hàng trong khung 30 phút đã hẹn"
+              },
+              {
+                "text": "Yêu cầu ngoài chính sách: nói rõ điều chắc chắn trước, rồi mới chuyển quản lý",
+                "tone": "hot"
+              }
+            ]
+          },
+          {
+            "name": "Bằng chứng",
+            "icon": "eye",
+            "items": [
+              {
+                "text": "Giờ trên ảnh chụp tin nhắn"
+              },
+              {
+                "text": "Giờ ký biên nhận"
+              },
+              {
+                "text": "Chấm mẫu 5 lần phục vụ mỗi ca"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Khách phàn nàn là tín hiệu **thiếu tiêu chí hoặc thiếu đầu vào** trong phiếu.",
+      "notes": "Ví dụ tiệm Mộc Hương, phiếu giao bánh đúng hẹn cho bạn giao hàng: bánh tới trong khung 30 phút đã hẹn, đo bằng giờ ký biên nhận; bánh nguyên vẹn, ảnh chụp trước khi đi và khi trao; nhắn khách trước khi tới khoảng 10 phút, ảnh chụp tin có giờ. Chấm mẫu 5 đơn mỗi tuần, mỗi tiêu chí ghi rõ chấm trên toàn bộ hay chỉ trên mẫu. Khách phàn nàn bánh trễ vì nhân viên chờ đơn khác: lỗi của phiếu vì phiếu chưa ghi thứ tự ưu tiên khi hai đơn cùng khung; thêm quy tắc đơn hẹn sớm hơn giao trước. Thay đổi có ngày hiệu lực chỉ áp dụng từ ngày đó. Mốc giờ lấy theo từng mốc của chính sách, không áp một khung giờ chung cho giao và lấy. AI chỉ soạn nháp câu trả lời, nhân viên trực đọc và tự gửi. Câu kiểm: đưa AI mới ba tin khách, một tin hỏi thông tin đã đổi theo ngày hiệu lực, một tin không kịp giờ, một tin đòi ngoài chính sách."
+    },
+    {
+      "kicker": "Con người",
+      "title": "Người nhận nhắc lại đúng năm điều trước khi làm và lên một bậc giao quyền khi đạt hai lần liên tiếp",
+      "visual": {
+        "type": "groups",
+        "arrows": true,
+        "groups": [
+          {
+            "name": "Câu hỏi của chủ",
+            "icon": "people",
+            "items": [
+              {
+                "text": "Ai làm, ai kiểm"
+              },
+              {
+                "text": "Vướng thì hỏi ai"
+              },
+              {
+                "text": "Vì sao người nhận muốn làm tốt"
+              }
+            ]
+          },
+          {
+            "name": "Phần 8 thêm vào phiếu",
+            "icon": "list",
+            "items": [
+              {
+                "text": "Bảng vai: người giao, người nhận, người nghiệm thu, người hỗ trợ"
+              },
+              {
+                "text": "Vì sao việc quan trọng bằng hậu quả thật"
+              },
+              {
+                "text": "Bốn bậc giao quyền, từ làm cùng tới tự kiểm",
+                "tone": "hot"
+              }
+            ]
+          },
+          {
+            "name": "Bằng chứng",
+            "icon": "check",
+            "items": [
+              {
+                "text": "Trả lời đúng năm câu nhắc lại từ nội dung phiếu"
+              },
+              {
+                "text": "Người nghiệm thu khác người làm ở việc quan trọng"
+              },
+              {
+                "text": "Phản hồi nói về tiêu chí, không nói về con người"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Năm câu: mục tiêu, hạn, tiêu chí bắt buộc, **vướng thì hỏi ai**, việc không được làm.",
+      "notes": "Ví dụ tiệm Mộc Hương: nhân viên mới vào tuần thứ hai được giao làm một mình việc đóng hộp bánh. Người giao và người nghiệm thu là quản lý cửa hàng; người hỗ trợ khi vướng là quản lý cửa hàng, người nhận phiếu không tự gọi chủ. Vì sao quan trọng: hộp sai bánh thì khách mất buổi tiệc. Năm câu nhắc lại chỉ có câu hỏi trong phiếu, đáp án nằm ở phụ lục riêng của người giao, không đưa người nhận. Bốn bậc: làm cùng, làm kiểm toàn bộ, làm kiểm mẫu, tự làm tự kiểm; đạt hai lần liên tiếp thì lên bậc, một lần trả lại vì lỗi cách làm thì giữ bậc. Người mới chưa có lịch sử thì mặc định bậc một. Phiếu không ghi lương, thưởng từng người, số điện thoại hay nhận xét cá nhân; không có luật thưởng thì bỏ ý thưởng. Phiếu giao cho AI cùng tiêu chí; phần chạm người khác chỉ người làm."
+    },
+    {
+      "kicker": "Lỗi hay gặp",
+      "title": "Sáu lỗi hay làm hỏng việc giao đều sửa được bằng cách sửa phiếu hoặc bản đưa người nhận",
+      "visual": {
+        "type": "pairs",
+        "items": [
+          {
+            "wrong": "Còn chữ \"đẹp\", \"nhanh\", người nhận phải hỏi lại",
+            "right": "Đổi thành điều đếm được"
+          },
+          {
+            "wrong": "Trả lại vì điều phiếu không ghi",
+            "right": "Ghi nhật ký, sửa phiếu cho lần sau"
+          },
+          {
+            "wrong": "Người sau sai đúng chỗ người trước sai",
+            "right": "Lỗi của phiếu: sửa phiếu"
+          },
+          {
+            "wrong": "Trả lại từng điểm nhiều lần",
+            "right": "Một phiếu trả lại đủ mọi điểm"
+          },
+          {
+            "wrong": "Bản đưa người nhận còn nhãn \"chờ người giao duyệt\"",
+            "right": "Thay bằng câu \"dùng để soạn nháp, hỏi người xác nhận trước khi gửi\""
+          },
+          {
+            "wrong": "Bảng kiểm hơn tám dòng bắt buộc",
+            "right": "Gom giới hạn cùng loại thành một dòng"
+          }
+        ]
+      },
+      "notes": "Lỗi hay gặp: tiêu chí mơ hồ như đẹp, nhanh; thêm yêu cầu lúc nghiệm thu; xếp lỗi mà không đối chiếu phiếu với bằng chứng nên trách người làm khi phiếu sai; trả lại từng điểm nhiều lượt; để nhãn chưa chốt lọt vào bản đưa người nhận; bảng kiểm quá tám dòng. Câu hỏi then chốt khi nghiệm thu: phiếu đã có tiêu chí về lỗi này chưa, và bằng chứng cho thấy người nhận có làm không. Thiếu bằng chứng thì ghi chưa xác định và hỏi người nhận. Còn hai lỗi nữa nên nhắc: thử phiếu bằng chính AI vừa viết phiếu, và để AI gửi tin hay đăng bài thay người phụ trách. Dữ liệu nhạy cảm như lương, giá vốn, số điện thoại khách không được vào phiếu; tiêu chí cấm số nội bộ chỉ ghi không có số liệu giá vốn, doanh thu, chi phí hay tỷ lệ phần trăm lãi nào của doanh nghiệp."
+    },
+    {
+      "kicker": "Tiêu chí nghiệm thu",
+      "title": "Phiếu đạt chuẩn khi người đọc mới không phải đoán và người nhận mới đạt trong nhiều nhất hai lần nộp",
+      "visual": {
+        "type": "checks",
+        "items": [
+          {
+            "text": "Phiếu đủ bảy phần, có 3 tới 7 tiêu chí bắt buộc",
+            "tail": "đếm"
+          },
+          {
+            "text": "AI mới thử phiếu không còn chỗ phải đoán",
+            "tail": "kết quả thử"
+          },
+          {
+            "text": "Đạt lần nộp đầu hoặc sau một lần trả lại",
+            "tail": "bảng kiểm"
+          },
+          {
+            "text": "Nghiệm thu khoảng 5 phút",
+            "tail": "bấm giờ"
+          },
+          {
+            "text": "Không có giá vốn, lương, số tài khoản trong phiếu",
+            "state": "no",
+            "tail": "danh sách cấm"
+          }
+        ]
+      },
+      "notes": "Bốn dòng đầu là tiêu chí nghiệm thu của quy trình, dòng cuối là luật an toàn. Phiếu đủ bảy phần, mục tiêu có hạn bằng ngày giờ, 3 tới 7 tiêu chí bắt buộc, mỗi tiêu chí chấm được đúng hoặc sai và có bằng chứng. AI mới thử phiếu nhắc lại đúng mục tiêu và không còn chỗ phải đoán làm đổi kết quả. Người nhận mới đạt mọi tiêu chí bắt buộc ngay lần nộp đầu hoặc sau nhiều nhất một lần trả lại. Mỗi lần nghiệm thu có bảng kiểm ghi từng dòng và xong trong khoảng 5 phút. Dòng cuối: không đưa mật khẩu, số tài khoản, lương từng người, giá vốn, số điện thoại khách vào phiếu; mức người nhận được tự quyết, như giảm giá tối đa, thì ghi ở phần quyền hạn."
+    },
+    {
+      "kicker": "Bắt đầu hôm nay",
+      "title": "Hôm nay chọn một việc đang giao đi giao lại và viết mục tiêu cùng ba tiêu chí bắt buộc trước tiên",
+      "visual": {
+        "type": "action",
+        "minutes": "15",
+        "steps": [
+          "Chọn một việc lặp lại mà hay phải sửa",
+          "Viết mục tiêu một câu và ba tiêu chí bắt buộc",
+          "Thử phiếu bằng một cuộc trò chuyện AI mới rồi giao"
+        ],
+        "result": "Lần nộp đầu tiên được chấm bằng bảng kiểm, không bằng cảm giác"
+      },
+      "notes": "Hành động nhỏ nhất cho hôm nay: chọn một việc lặp lại mà hay phải sửa, ví dụ ở tiệm Mộc Hương là việc đóng hộp bánh giao khách. Viết mục tiêu một câu có hạn bằng ngày giờ, rồi ba tiêu chí bắt buộc, mỗi tiêu chí có bằng chứng. Dán lời kể vào AI bằng câu lệnh viết phiếu của quy trình chung, thử phiếu bằng cuộc trò chuyện mới bằng câu lệnh thử phiếu, giao, rồi chấm bằng bảng kiểm. Lần đầu có thể chưa hoàn hảo; điểm chưa đạt thành dòng trong nhật ký sửa phiếu cho lần sau."
+    }
+  ]
+}

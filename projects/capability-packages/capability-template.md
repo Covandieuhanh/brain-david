@@ -42,3 +42,24 @@ Mẫu điền và câu lệnh nằm ngay trong quy trình chung, không tách t�
 2. **Chạy thử từng quy trình chi tiết trên công ty mẫu:** đạt thước đo riêng của phạm trù.
 3. **Ghi bảng chấm** vào `trial-run/` (tiêu chí, kết quả, bằng chứng, đã sửa gì).
 4. **David duyệt** rồi mới làm năng lực tiếp theo.
+
+## Cách chạy thử (vai của từng AI)
+
+- **Bài kiểm giữ riêng viết trước:** `trial-run/hidden-tests.md` ghi từng điểm chấm và điểm bắt buộc trước khi chạy; AI chạy thử không được thấy tệp này.
+- **Người điều phối và chấm** (mô hình mạnh vừa, ví dụ Claude Sonnet): gọi một AI mới mô hình nhẹ (ví dụ Claude Haiku) chỉ được đọc thư mục đầu vào (quy trình và dữ liệu công ty mẫu) và ghi vào thư mục đầu ra; quy trình có nhiều vai (người nhận việc, người nghiệm thu) thì mỗi vai là một AI mới riêng. Người điều phối chấm chặt theo bài kiểm giữ riêng rồi nối mục "Lượt <số>" vào tệp kết quả trong `trial-run/`.
+- **Người sửa** (mô hình mạnh vừa): sửa câu chữ quy trình ở chỗ AI hiểu sai, viết chung với chỗ trống `<...>`, mỗi luật một câu, không sửa `trial-run/`. Nhiều người sửa cùng một tệp thì sửa lần lượt, không song song.
+- **Lỗi dịch chuyển giữa các lượt** (lượt này sửa chỗ này, lượt sau sai chỗ khác) là dấu hiệu luật rời rạc: gom các luật của bước đó thành một bảng kiểm điền trước khi viết, mỗi ô là một đáp án, có cột đếm số chỗ phải sửa; không thêm luật rời.
+- **Đạt** khi một lượt chấm chặt đủ mọi điểm bắt buộc; sửa câu chữ nhỏ sau lượt đạt thì tăng phiên bản và ghi một dòng, không chạy lại.
+
+## Bộ slide giảng của một năng lực
+
+Mỗi năng lực có một bộ slide tinh gọn để đọc là hiểu quy trình, David dùng để quay video giảng chi tiết: nội dung ở `slide-deck/content/<số>-<tên năng lực>.json` (các loại sơ đồ ở `slide-deck/content/README.md`), dựng bằng `bash slide-deck/render-slide-deck.sh <số>-<tên năng lực>`. Thứ tự slide: bìa, lời hứa, khi nào dùng, đầu vào, mỗi bước một slide có sơ đồ, ba phạm trù, lỗi hay gặp, tiêu chí nghiệm thu, việc làm ngay hôm nay. Tên bộ slide không có chữ "AI" (bộ nhận diện).
+
+## Điểm duyệt
+
+Không có điểm duyệt kế hoạch bốn phần khi đóng một năng lực theo khung này; David duyệt cả gói khi giao. Ví dụ chỉ dùng công ty mẫu tự đặt, nên không có điểm chặn gửi tin.
+
+## Tiêu chí nghiệm thu
+
+- Quy trình chung và ba quy trình chi tiết đều có một lượt chạy thử bằng AI mới đạt mọi điểm bắt buộc của bài kiểm giữ riêng, ghi trong `trial-run/`.
+- Bộ slide dựng không lỗi tràn khung, tệp PDF có nội dung ở mọi trang, tờ xem nhanh không có slide trắng.

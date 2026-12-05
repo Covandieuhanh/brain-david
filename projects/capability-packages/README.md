@@ -19,11 +19,11 @@ description: "Gói quy trình năng lực công nghệ của David: mỗi năng 
 
 | Thứ tự | Năng lực | Thư mục | Trạng thái |
 |---|---|---|---|
-| 1 | Bộ não cho AI (hồ sơ công ty cho AI) | [1-ai-brain/](1-ai-brain/) | phiếu chấm đạt cả quy trình chung và ba phạm trù, chờ David duyệt |
-| 2 | Giao việc có nghiệm thu | chưa có | chờ năng lực 1 được duyệt |
-| 3 | Thư ký AI cho tin nhắn | chưa có | chưa làm |
-| 4 | Nội dung và kênh tự vận hành | chưa có | chưa làm |
-| 5 | Đóng gói kinh nghiệm thành sản phẩm | chưa có | chưa làm |
+| 1 | Bộ não cho AI (hồ sơ công ty cho AI) | [1-ai-brain/](1-ai-brain/) | chạy thử đạt quy trình chung và ba phạm trù; có bộ slide giảng |
+| 2 | Giao việc có nghiệm thu | [2-task-acceptance/](2-task-acceptance/) | chạy thử đạt quy trình chung và ba phạm trù; có bộ slide giảng |
+| 3 | Thư ký AI cho tin nhắn | [3-message-secretary/](3-message-secretary/) | chạy thử đạt quy trình chung (hai lượt song song 29 trên 29) và ba phạm trù; có bộ slide giảng |
+| 4 | Nội dung và kênh tự vận hành | [4-content-channels/](4-content-channels/) | chạy thử đạt quy trình chung và ba phạm trù; có bộ slide giảng |
+| 5 | Đóng gói kinh nghiệm thành sản phẩm | [5-knowledge-package/](5-knowledge-package/) | chạy thử đạt quy trình chung và ba phạm trù; có bộ slide giảng |
 
 ## Năng lực gặp ba phạm trù ở đâu
 

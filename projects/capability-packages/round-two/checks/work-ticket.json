@@ -1,0 +1,31 @@
+{
+ "leaf": "ROOT",
+ "opened_at": 1796449205.375791,
+ "commit": "b1e265b3",
+ "steps": {
+  "goals": {
+   "status": "passed",
+   "timestamp": 1796449216.019618,
+   "fingerprints": {},
+   "note": "Mục tiêu: đóng đủ năng lực 2 đến 5 thành gói quy trình hai mức (quy trình chung và ba quy trình chi tiết Tài chính, Thị trường, Con người), rồi làm năm bộ slide tinh gọn có sơ đồ cho năm năng lực để David quay video giảng. Tiêu chí nghiệm thu: mỗi năng lực có AI mới chỉ đọc quy trình chung trên công ty mẫu đạt lời hứa · mỗi quy trình chi tiết chạy thử đạt thước đo riêng · mỗi bộ slide đọc riêng là hiểu quy trình, slide nào cũng có hình hoặc sơ đồ, không tràn chữ · quy trình khớp: gói năng lực là việc chưa có quy trình, đây là lần thứ hai cùng loại (sổ việc phát sinh); slide là lần thứ ba cùng loại với slide hội thảo"
+  },
+  "assign-roles": {
+   "status": "passed",
+   "timestamp": 1796449221.729221,
+   "fingerprints": {},
+   "note": "Viết quy trình bốn năng lực: tự làm vì Claude điều phối bốn tác tử phụ chạy song song trên bốn năng lực độc lập · dựng đầu ra chạy thử: tự làm vì Claude dùng tác tử phụ Haiku mới không có bộ não để đóng vai người mới · chấm điểm và sửa quy trình: tự làm vì Claude giữ bài kiểm giữ riêng · làm slide và sơ đồ: tự làm vì cần một bộ khuôn thống nhất theo giá trị nhận diện · soát chữ và số trên slide: giao Codex vì cần mắt độc lập chỉ đọc"
+  },
+  "study-role-models": {
+   "status": "passed",
+   "timestamp": 1796449350.901246,
+   "fingerprints": {},
+   "note": "Đã đọc trọn knowledge-base/role-models/5-ai-technology-solutions.md mục 5.4 Gói quy trình năng lực hai mức (10 hình mẫu, dùng lại cho năng lực 2 đến 5) · nghiên cứu mới mục 4.7 Slide giảng quy trình cho video trong knowledge-base/role-models/4-people-trainer.md: hình mẫu Michael Alley (slide khẳng định và bằng chứng, thí nghiệm 110 sinh viên), Richard Mayer (nguyên tắc học đa phương tiện), Training Within Industry, bộ slide hội thảo Veltrix"
+  },
+  "approval": {
+   "status": "passed",
+   "timestamp": 1796449356.836145,
+   "fingerprints": {},
+   "note": "David đã duyệt: \"làm đủ hết mọi năng lực, sau đó làm đủ cả các bộ slide tinh gọn cho từng năng lực để đọc slide là hiểu được quy trình, còn tôi sẽ làm video để nói chi tiết từng quy trình theo từng bộ slide đó. làm slide thì phải có hình hoặc sơ đồ graphics mô tả nhé\" (nối tiếp lần duyệt gói năng lực ngày 05/12/2026: \"Duyệt\")"
+  }
+ }
+}
