@@ -689,9 +689,11 @@ def people_report(today, open_tasks):
         person = people[heading]
         if len(person["heading_lines"]) > 1:
             duplicates.append({"name": heading, "lines": person["heading_lines"]})
-        days = [note["day"] for note in person["notes"] if note["day"]]
+        # dòng thư ký ghi sinh nhật, dịp đặc biệt, phương án chăm sóc không phải lần liên lạc
+        days = [note["day"] for note in person["notes"] if note["day"] and not RECORD_ONLY_PATTERN.match(note["text"])]
         last_day = max(days) if days else None
-        last_note = next((note for note in reversed(person["notes"]) if note["day"] == last_day), person["notes"][-1] if person["notes"] else None)
+        # chưa có lần liên lạc nào thì không có tin gần nhất (dòng chỉ ghi thông tin không phải tin)
+        last_note = next((note for note in reversed(person["notes"]) if note["day"] == last_day and not RECORD_ONLY_PATTERN.match(note["text"])), None)
         keyword = person["short"]
         # phân biệt chữ hoa: tên người viết hoa, "Minh" không khớp "minh bạch";
         # tên dài hơn có chứa tên này cũng khớp (ví dụ "Vũ Linh" chứa "Linh") thì việc thuộc người tên dài hơn
@@ -724,7 +726,8 @@ def people_report(today, open_tasks):
                "evidence": f"{counts['sinh nhật']} sinh nhật và {counts['dịp đặc biệt']} dịp đặc biệt trong {UPCOMING_DAYS} ngày tới · {counts['chăm sóc lại']} người quá {RECONNECT_DAYS} ngày chưa liên lạc",
                "problems": problems}
     return {"verdict": verdict, "reminders": reminders, "people": result, "duplicates": duplicates,
-            "birthday_known": sum(1 for heading in order if BIRTHDAY_PATTERN.search(heading) or any(BIRTHDAY_PATTERN.search(note["text"]) for note in people[heading]["notes"])),
+            "birthday_known": sum(1 for heading in order if any(real_birthday(match, today) for text, _ in record_texts(heading, people[heading]["notes"])
+                                                          for match in birthday_matches(text, _))),
             "updated": file_time("contacts.md")}
 
 
@@ -738,7 +741,17 @@ def people_report(today, open_tasks):
 #     (ba giải pháp thư ký viết riêng cho người đó; chưa có thì trang dùng ba giải pháp mặc định theo loại lời nhắc)
 UPCOMING_DAYS, RECONNECT_DAYS = 14, 30
 BIRTHDAY_PATTERN = re.compile(r"(?:sinh nhật|ngày sinh)\s+(\d{1,2})/(\d{1,2})(?:/(\d{4}))?(?![\d/])", re.IGNORECASE)
-OCCASION_PATTERN = re.compile(r"(?<!\w)dịp\s+(.+?)\s+(?:(\d{4})-(\d{2})-(\d{2})|(\d{1,2})/(\d{1,2}))(?![\d/])", re.IGNORECASE)
+# tên dịp lấy tới ngày cuối cùng trong cùng một ô (không vượt dấu "·"): "dịp tổng kết 12/12 đội cũ 2026-12-18" là ngày 2026-12-18
+OCCASION_PATTERN = re.compile(r"(?<!\w)dịp\s+([^·,]+)\s+(?:(\d{4})-(\d{2})-(\d{2})|(\d{1,2})/(\d{1,2}))(?![\d/])", re.IGNORECASE)
+# dòng chỉ để ghi thông tin (sinh nhật, dịp đặc biệt, phương án chăm sóc), không tính là ngày liên lạc
+# chỉ khi cả dòng đúng dạng ghi thông tin; "sinh nhật của Bình, David đã gọi chúc mừng" là lần liên lạc
+RECORD_ONLY_PATTERN = re.compile(r"^[-*]?\s*\d{4}-\d{2}-\d{2}\s*·\s*(?:(?:sinh nhật|ngày sinh)\s+\d{1,2}/\d{1,2}(?:/\d{4})?\s*$"
+                                 r"|dịp\s+[^·,]+\s+(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2})\s*$|chăm sóc\s*·)", re.IGNORECASE)
+
+
+def is_care_line(text):
+    """Dòng phương án chăm sóc: câu trong phương án có thể nhắc ngày, không phải ngày sinh hay ngày của dịp."""
+    return "chăm sóc" in [field.strip() for field in text.split(" · ")]
 DEFAULT_CARE = {
     "sinh nhật": (["Nhắn chúc mừng sinh nhật bằng lời riêng, nhắc một kỷ niệm hoặc việc chung gần nhất, kèm món quà nhỏ gửi tận nơi",
                    "Gọi điện chúc mừng vào buổi sáng ngày sinh nhật",
@@ -756,7 +769,9 @@ DEFAULT_CARE = {
 
 
 def next_yearly_day(day, month, today):
-    """Ngày gần nhất từ hôm nay trở đi có ngày và tháng này; 29/02 năm không nhuận tính là 28/02."""
+    """Ngày gần nhất từ hôm nay trở đi có ngày và tháng này; 29/02 năm không nhuận tính là 28/02; ngày không có thật như 31/11 thì bỏ."""
+    if not 1 <= month <= 12 or not 1 <= day <= calendar.monthrange(2024, month)[1]:
+        return None
     for year in (today.year, today.year + 1):
         try:
             candidate = datetime.date(year, month, min(day, calendar.monthrange(year, month)[1]))
@@ -767,13 +782,46 @@ def next_yearly_day(day, month, today):
     return None
 
 
+def real_birthday(match, today):
+    """Ngày sinh có thật: ngày và tháng tồn tại; có năm thì năm từ 1900 tới năm nay và năm đó có ngày này (29/02/2001 không có)."""
+    day, month = int(match.group(1)), int(match.group(2))
+    if not 1 <= month <= 12 or not 1 <= day <= calendar.monthrange(2024, month)[1]:
+        return False
+    if match.group(3):
+        year = int(match.group(3))
+        if not 1900 <= year <= today.year:
+            return False
+        try:
+            datetime.date(year, month, day)
+        except ValueError:
+            return False
+    return True
+
+
+def record_texts(heading, notes):
+    """Nơi đọc ngày sinh và dịp: tên mục và dòng đúng trọn dạng thư ký ghi; câu kể chuyện có ngày ("đã gọi nhắc sinh nhật 01/12
+    của bạn cùng nhóm") và câu trong phương án chăm sóc không phải ngày của đối tác."""
+    return [(heading, None)] + [(note["text"], note) for note in notes
+                                if RECORD_ONLY_PATTERN.match(note["text"]) and not is_care_line(note["text"])]
+
+
+def birthday_matches(text, note):
+    """Ngày sinh trong tên mục, hoặc dòng bắt đầu bằng "sinh nhật"/"ngày sinh"; dòng dịp có chữ sinh nhật trong tên dịp
+    ("dịp kỷ niệm sinh nhật 12/12 của đội 18/12") không phải ngày sinh của đối tác."""
+    if note is None:
+        return list(BIRTHDAY_PATTERN.finditer(text))
+    match = BIRTHDAY_PATTERN.match(re.sub(r"^[-*]?\s*\d{4}-\d{2}-\d{2}\s*·\s*", "", text))
+    return [match] if match else []
+
+
 def written_care(person_notes):
     """Ba giải pháp thư ký viết riêng cho người đó (dòng "chăm sóc" mới nhất), nếu có."""
     for note in reversed(person_notes):
         fields = [field.strip() for field in note["text"].split(" · ")]
         if "chăm sóc" in fields:
             options, reason, _ = task_options(fields)
-            if options:
+            # chỉ dùng khi đủ ba giải pháp, có phương án 1 là đề xuất; thiếu thì dùng bộ mặc định
+            if {option["number"] for option in options} >= {1, 2, 3}:
                 return options, reason
     return None
 
@@ -783,16 +831,17 @@ def partner_reminders(today, order, people, result):
     by_heading = {person["name"]: person for person in result}
     for heading in order:
         notes = people[heading]["notes"]
-        texts = [(heading, None)] + [(note["text"], note) for note in notes]
+        texts = record_texts(heading, notes)
         found = {}
+        # ngày sinh ghi sau cùng là ngày đúng (thư ký sửa thì ghi dòng mới); ngày sinh cũ không tạo lời nhắc
+        birthdays = [(match, note) for text, note in texts for match in birthday_matches(text, note) if real_birthday(match, today)]
+        if birthdays:
+            match, note = birthdays[-1]
+            day = next_yearly_day(int(match.group(1)), int(match.group(2)), today)
+            if day and (day - today).days <= UPCOMING_DAYS:
+                age = f", tròn {day.year - int(match.group(3))} tuổi" if match.group(3) else ""
+                found[("sinh nhật", "")] = {"kind": "sinh nhật", "occasion": "sinh nhật" + age, "day": day, "note": note}
         for text, note in texts:
-            for match in BIRTHDAY_PATTERN.finditer(text):
-                if not 1 <= int(match.group(2)) <= 12:
-                    continue
-                day = next_yearly_day(int(match.group(1)), int(match.group(2)), today)
-                if day and (day - today).days <= UPCOMING_DAYS:
-                    age = f", tròn {day.year - int(match.group(3))} tuổi" if match.group(3) else ""
-                    found[("sinh nhật", "")] = {"kind": "sinh nhật", "occasion": "sinh nhật" + age, "day": day, "note": note}
             for match in OCCASION_PATTERN.finditer(text):
                 name = match.group(1).strip()
                 try:
@@ -801,7 +850,7 @@ def partner_reminders(today, order, people, result):
                 except ValueError:
                     day = None
                 if day and 0 <= (day - today).days <= UPCOMING_DAYS:
-                    found[("dịp đặc biệt", name.lower())] = {"kind": "dịp đặc biệt", "occasion": name, "day": day, "note": note}
+                    found[("dịp đặc biệt", name.lower(), day)] = {"kind": "dịp đặc biệt", "occasion": name, "day": day, "note": note}
         person = by_heading[heading]
         if person["days_since"] is not None and person["days_since"] > RECONNECT_DAYS:
             found[("chăm sóc lại", "")] = {"kind": "chăm sóc lại", "occasion": f"{person['days_since']} ngày chưa liên lạc", "day": None,
