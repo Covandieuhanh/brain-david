@@ -17,7 +17,7 @@ Rút gọn từ tập Ngày 1 (04/12/2026). Đây là cách áp quy trình dựn
 | Phạm trù | Con người; không giá, không bán | kế hoạch kênh |
 | Cảnh đồ hoạ | 10 đến 14 cảnh trong kho đã duyệt, mỗi cảnh một ý David vừa nói; đỉnh cảm xúc là câu chúc hoặc câu khẳng định của David | bộ nhận diện chung |
 | Màn chốt | câu chào cuối nguyên văn của David | khối kết (khối 08) |
-| Màn kết YouTube | `youtubeEndSeconds: 20` | khối kết (khối 08) |
+| Màn kết YouTube | `youtubeEndSeconds: 20`; Claude tự gắn trong YouTube Studio ở bước 9 | khối kết (khối 08) |
 | Kiểu dẫn dắt | Không (mời bình luận "Vấn đề" hoặc "Kết quả") trừ khi phiếu lọc gán khác | khối kết (khối 08) |
 
 ## Các bước (theo phiếu việc của B6)
@@ -34,10 +34,11 @@ Rút gọn từ tập Ngày 1 (04/12/2026). Đây là cách áp quy trình dựn
    - ChatGPT đọc thử một lượt như người xem lạ (bảng phân vai đội AI).
 7. Giao qua `ready-to-post.sh send`, cập nhật sổ danh mục, đẩy GitHub. Tin giao mời David xem bản cuối và trả lời đồng ý để hẹn giờ đăng.
 8. Sau khi David xem bản cuối và nói đồng ý cho đúng video đó ("oke", "đồng ý", "đăng", "đăng youtube" hay lời cùng nghĩa; giờ đăng mặc định 20:00 giờ Việt Nam của ngày gần nhất còn kịp, trừ khi David nói giờ khác): tải lên và hẹn giờ trên YouTube Studio theo [khối đăng bài (khối 19)](../../modules/19-posting/README.md), mục YouTube; dùng tiêu đề và thumbnail đề xuất trong gói đăng, trừ khi David chọn khác; chụp màn hình xác nhận, ghi "đã hẹn giờ <ngày giờ>" vào sổ danh mục. Kênh chưa xác minh số điện thoại thì YouTube không cho đặt thumbnail riêng: Claude vẫn hẹn giờ với ảnh YouTube tự chọn, ghi việc "David xác minh số điện thoại kênh, Claude thay thumbnail đề xuất" vào báo cáo trạng thái, không dừng việc đăng (David 05/12/2026: "đăng lên được đã").
+9. Màn kết và bình luận ghim (David xác nhận hai lần ngày 05/12/2026): khi tải lên, Claude gắn màn kết trong 20 giây cuối (nút đăng ký, ô video mới nhất, một ô video của kênh có lượt xem cao nhất; kênh chưa có video thứ hai thì để màn kết tới tập sau, rồi gắn bù cho tập trước). Claude đặt một lịch tự chạy khoảng 15 phút sau giờ công khai để đăng câu bình luận ghim trong gói đăng, ghim, chụp màn hình xác nhận vào `checks/posting/`, bằng `bash automation/youtube-channel/pin-comment.sh <mã video> <publishing.md> <dự án>/checks/posting` (thử trước bằng cờ `--dry-run`); lịch không chạy được thì Claude ghim ở lần đăng kế tiếp và ghi vào báo cáo trạng thái. Claude không trả lời bình luận của người xem.
 
 ## Điểm duyệt
 - Không có điểm duyệt kế hoạch bốn phần: đã có quy trình nên Claude tự dựng trọn theo bảng lựa chọn cố định, ghi "đã chọn X vì Y" trong tin giao.
-- Điểm chặn đăng: Claude chỉ tải lên và hẹn giờ sau khi David xem bản cuối và nói đồng ý cho đúng video đó (`AGENTS.md`, luật không tự động vào mạng xã hội, ngoại lệ kênh YouTube "4 phút mỗi ngày cùng David Cường", David xác nhận hai lần ngày 05/12/2026). Góp ý của David sau khi giao thì Claude sửa, render lại toàn bộ và chờ lời đồng ý mới.
+- Điểm chặn đăng: Claude chỉ tải lên, hẹn giờ, gắn màn kết và ghim bình luận sau khi David xem bản cuối và nói đồng ý cho đúng video đó (`AGENTS.md`, luật không tự động vào mạng xã hội, ngoại lệ kênh YouTube "4 phút mỗi ngày cùng David Cường", David xác nhận hai lần ngày 05/12/2026). Góp ý của David sau khi giao thì Claude sửa, render lại toàn bộ và chờ lời đồng ý mới.
 - Chữ nghe không chắc trong phụ đề thì Claude giữ đúng âm nghe được và hỏi David trong tin giao.
 
 ## Tiêu chí nghiệm thu
@@ -45,6 +46,7 @@ Rút gọn từ tập Ngày 1 (04/12/2026). Đây là cách áp quy trình dựn
 - Máy kiểm đè đầu người (`check-face-coverage.py <dự án> check`) báo 0 lỗi; soát bảng khung mỗi 2 giây trên chính bản cuối không thấy chữ hay hình chạm đầu, tóc, trán.
 - Phiếu việc của quy trình dựng video tự quay (mã B6) đạt; video và gói đăng (ba tiêu đề có "| Ngày N", mô tả có chương, ba thumbnail, ba ảnh bìa dọc) đã giao qua `ready-to-post.sh send`, Drive khớp bản trên máy.
 - Sau lời đồng ý của David: video đã hẹn giờ trên kênh, ảnh chụp màn hình xác nhận nằm trong `checks/posting/` của dự án, sổ danh mục ghi ngày giờ đăng.
+- Sau giờ công khai: bình luận ghim đúng nguyên văn gói đăng có nhãn "Đã ghim" (ảnh chụp trong `checks/posting/`); màn kết đã gắn khi kênh có từ hai video.
 
 ## Thêm khung ba phần vào dự án đã có
 
