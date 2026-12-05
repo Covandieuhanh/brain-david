@@ -28,9 +28,9 @@
 | Việc thiếu phạm trù, hạng mục, ba phương án hay lý do đề xuất | Tóm tắt có dòng "Việc thiếu …"; trang ghi "Thư ký chưa ghi phương án" hoặc "máy xếp theo nội dung việc" | Thư ký bổ sung ở tóm tắt sáng hoặc khi được giao việc bổ sung giải pháp (`[BO-SUNG-GIAI-PHAP]`) | Phương án ghi "chờ anh cho biết …" | Trả lời thư ký đúng một câu còn thiếu |
 | Phương án David đã chọn bị thư ký viết lại | Ô "chọn phương án" trỏ vào nội dung David chưa duyệt | Thư ký xoá ô "chọn phương án" cũ khi viết lại đúng phương án đó (luật thư ký) | Khi cần chọn lại | Nhắn thư ký "chọn phương án <số>" |
 | Sổ thiếu một số phương án (ví dụ có phương án 1 và 3) | Trang hiện đúng số gốc 1 và 3, ghi "Thư ký mới ghi 2 trong ba phương án" | Thư ký bổ sung ở tóm tắt sáng | Không | Không |
-| Việc quá hạn | Việc nằm ở nhóm Làm ngay, chữ báo quá hạn | Thư ký giữ ba phương án mới nhất, đề xuất đứng đầu | Luôn, vì chỉ David thực thi | Làm phương án đề xuất, hoặc nhắn thư ký phương án khác hay hạn mới |
+| Việc quá hạn | Việc nằm trong khối Vấn đề, chữ báo quá hạn | Thư ký giữ ba phương án mới nhất, đề xuất đứng đầu | Luôn, vì chỉ David thực thi | Làm phương án đề xuất, hoặc nhắn thư ký phương án khác hay hạn mới |
 | Hạn việc sai dạng, máy không tính được cấp độ ưu tiên | Trang báo "dòng việc hoặc lịch hẹn có ngày sai dạng" | Thư ký sửa ngày theo mẫu `YYYY-MM-DD` ở tóm tắt sáng | Không | Không |
-| Phạm trù máy xếp nhầm | Nhãn "(máy xếp theo nội dung việc; sai thì nhắn thư ký đổi)" | Thư ký ghi ô phạm trù theo khung gốc ở tóm tắt sáng | Thấy xếp sai | Nhắn thư ký phạm trù đúng |
+| Phạm trù máy xếp nhầm | Mở việc thấy dòng "Máy xếp vào … theo nội dung việc; sai thì nhắn thư ký đổi" | Thư ký ghi ô phạm trù theo khung gốc ở tóm tắt sáng | Thấy xếp sai | Nhắn thư ký phạm trù đúng |
 | Việc tự chạy quá giờ chưa chạy | Trang báo "việc tự chạy quá giờ chưa chạy" | Máy canh lịch chạy bù ở lượt canh kế tiếp | Sau lượt chạy bù vẫn chưa chạy | Mở app Claude xem phiên của việc đó |
 
 ## Danh bạ (phạm trù Con người)
@@ -49,3 +49,4 @@
 | Tệp sổ thiếu hoặc không đọc được | Trang báo tên tệp không đọc được | Không tự tạo lại, để không ghi đè dữ liệu | Luôn | Mở phiên Claude kiểm tệp đó |
 | Bot thư ký chết, treo hoặc mất mạng | Thư ký không trả lời | Máy canh bot (`notebook-bot/bot-watchdog.sh`) mỗi phút kiểm, tự mở lại phiên, gửi lại tin trong hàng chờ khi có mạng | Máy canh nhắn David: chưa đăng nhập Claude, hết hạn mức, mở lại liên tục hay mất mạng lâu | Làm đúng việc trong tin máy canh gửi |
 | Luật thư ký mới chưa vào phiên bot | Thư ký làm theo luật cũ | Máy canh bot chép `bot-rules.md` vào thẻ của bot mỗi phút; bot nạp lại sau khi dọn phiên (10 phút không dùng) | Không | Không |
+| Trình duyệt còn hiện bản trang cũ sau khi trang được sửa | Trang thiếu phần vừa sửa, ví dụ còn thẻ con đã bỏ | Máy chủ gửi trang với lệnh không lưu tạm; thẻ trình duyệt đang mở chỉ đổi khi tải lại | Không | Bấm tải lại trang một lần |

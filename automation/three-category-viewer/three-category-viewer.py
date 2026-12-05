@@ -425,9 +425,11 @@ def category_tasks(market, category):
     groups = [{"name": name, "tasks": [task_view(task) for task in ordered if task["priority"] == name]} for name in PRIORITIES]
     problems = []
     if overdue:
-        problems.append(issue(f"{len(overdue)} việc quá hạn, lâu nhất {-overdue[0]['due_in_days']} ngày",
+        overdue_issue = issue(f"{len(overdue)} việc quá hạn, lâu nhất {-overdue[0]['due_in_days']} ngày",
                               "Với từng việc, chọn một trong ba: làm xong hôm nay, dời hạn mới, hoặc bỏ; nhắn thư ký để ghi lại.",
-                              [f"{shorten(task['title'], 80)} (quá {-task['due_in_days']} ngày)" for task in overdue]))
+                              [f"{shorten(task['title'], 80)} (quá {-task['due_in_days']} ngày)" for task in overdue])
+        overdue_issue["kind"] = "overdue-tasks"  # trang hiện từng việc quá hạn trong khối Vấn đề, nên không hiện thêm dòng gộp này
+        problems.append(overdue_issue)
     return {"groups": groups, "item_groups": list(ITEM_GROUPS[category])}, problems
 
 
@@ -736,13 +738,19 @@ def alerts(today):
         digests = []
     if digests:
         latest = digests[-1]
-        for index, line in enumerate(read_lines(os.path.join("messages", latest)), start=1):
+        relative = os.path.join("messages", latest)
+        lines = read_lines(relative)
+        if relative in MISSING_FILES:  # có tên tệp nhưng không đọc được thì chưa xác nhận được bản tổng hợp
+            result.append({"text": f"Không đọc được bản tổng hợp tin {latest[15:17]}/{latest[12:14]}, chưa xác nhận được tin của ai cần xử lý", "source": None})
+        for index, line in enumerate(lines, start=1):
             if line.startswith("UNREADABLE-CHROME: "):
-                result.append({"text": f"Tiện ích Claude in Chrome chưa nối khi đọc {line.split(': ', 1)[1]} (bản tổng hợp tin {latest[13:15]}/{latest[10:12]}): mở Chrome, bấm biểu tượng tiện ích Claude", "source": source("messages/" + latest, index, line)})
+                result.append({"text": f"Tiện ích Claude in Chrome chưa nối khi đọc {line.split(': ', 1)[1]} (bản tổng hợp tin {latest[15:17]}/{latest[12:14]}): mở Chrome, bấm biểu tượng tiện ích Claude", "source": source("messages/" + latest, index, line)})
             elif line.startswith("UNREADABLE: "):
-                result.append({"text": f"{line.split(': ', 1)[1]} cần anh đăng nhập lại trên Chrome (theo bản tổng hợp tin {latest[13:15]}/{latest[10:12]}; đã đăng nhập thì bản tổng hợp kế tiếp sẽ hết dòng này)", "source": source("messages/" + latest, index, line)})
+                result.append({"text": f"{line.split(': ', 1)[1]} cần anh đăng nhập lại trên Chrome (theo bản tổng hợp tin {latest[15:17]}/{latest[12:14]}; đã đăng nhập thì bản tổng hợp kế tiếp sẽ hết dòng này)", "source": source("messages/" + latest, index, line)})
         if not latest.startswith(f"digest-{today.isoformat()}") and datetime.datetime.now().hour >= 9:
             result.append({"text": f"Chưa có bản tổng hợp tin hôm nay (bản mới nhất: {latest[7:17]})", "source": None})
+    elif datetime.datetime.now().hour >= 9:  # thư mục tin trống hoặc không đọc được cũng là chưa có bản hôm nay
+        result.append({"text": "Chưa có bản tổng hợp tin hôm nay (không thấy bản tổng hợp tin nào trong sổ)", "source": None})
     return result
 
 
@@ -767,12 +775,20 @@ def build_report_unlocked():
     market = market_report(today)
     open_tasks = market["overdue"] + market["due_today"] + market["this_week"] + market["later"] + market["no_date"]
     people = people_report(today, open_tasks, market["appointments"], finance["debts"])
+    message_alerts = alerts(today)
+    # Cảnh báo của bản tổng hợp tin (Chrome cần đăng nhập lại, chưa có bản hôm nay) thuộc phạm trù Con người, để luôn hiện trong khối Vấn đề
+    people["verdict"]["problems"] += [issue(alert["text"], "Làm đúng việc ghi trong câu; bản tổng hợp tin kế tiếp sẽ tự hết dòng này.",
+                                            [alert["source"]["text"]] if alert["source"] else []) for alert in message_alerts]
     for category, part in (("Tài chính", finance), ("Thị trường", market), ("Con người", people)):
         part["tasks"], overdue_problems = category_tasks(market, category)
         if category == "Tài chính":  # thiếu sổ việc thì chưa kiểm được việc tài chính quá hạn, không được báo Kết quả
             overdue_problems = missing_problem("task-list.md") + overdue_problems
         part["verdict"]["problems"] = overdue_problems + part["verdict"]["problems"]
-        part["verdict"]["verdict"] = "Vấn đề" if part["verdict"]["problems"] else "Kết quả"
+        # Gốc Kết quả hoặc Vấn đề: việc quá hạn hoặc tới hạn trong 3 ngày (nhóm Làm ngay) là Vấn đề, giống khối Vấn đề trên trang
+        now_tasks = next((group["tasks"] for group in part["tasks"]["groups"] if group["name"] == "Làm ngay"), [])
+        other_problems = [problem for problem in part["verdict"]["problems"] if problem.get("kind") != "overdue-tasks"]
+        part["verdict"]["problem_count"] = len(other_problems) + len(now_tasks)
+        part["verdict"]["verdict"] = "Vấn đề" if part["verdict"]["problem_count"] else "Kết quả"
     appointments_today = [item for item in market["appointments"] if item["in_days"] in (0, 1)]
     debts_soon = [record for record in finance["debts"] if record["due_in_days"] is not None and 0 <= record["due_in_days"] <= 7]
     return {
@@ -781,7 +797,7 @@ def build_report_unlocked():
         "today": today.isoformat(),
         "verdicts": [finance["verdict"], market["verdict"], people["verdict"]],
         "today_panel": {"overdue": market["overdue"][:8], "due_today": market["due_today"], "appointments": appointments_today,
-                        "debts_soon": debts_soon, "alerts": alerts(today)},
+                        "debts_soon": debts_soon, "alerts": message_alerts},
         "finance": finance, "market": market, "people": people,
         "sources": {name: file_time(name) for name in ("finance.md", "task-list.md", "appointments.md", "contacts.md")},
     }
@@ -793,6 +809,14 @@ def change_signature():
     # tệp trong sổ đi qua notebook_path: liên kết trỏ ra ngoài sổ thì không lấy dấu của đích
     paths = [notebook_path(name) for name in ("finance.md", "task-list.md", "appointments.md", "contacts.md", "messages", ".status/schedule-runs-done")]
     paths += [os.path.join(REPOSITORY, "status-report.md"), os.path.join(REPOSITORY, "automation/schedule/run-schedule-table.md")]
+    # Bản tổng hợp tin mới nhất: thư ký sửa ngay trong tệp thì dấu của thư mục không đổi, nên lấy thêm dấu của chính tệp đó
+    messages_directory = notebook_path("messages")
+    try:
+        digests = sorted(name for name in os.listdir(messages_directory) if name.startswith("digest-") and name.endswith(".md")) if messages_directory else []
+    except OSError:
+        digests = []
+    if digests:
+        paths.append(notebook_path(os.path.join("messages", digests[-1])))
     parts = []
     for path in paths:
         if path is None:
@@ -869,6 +893,12 @@ if __name__ == "__main__":
         for item in report["verdicts"]:
             for problem in item["problems"]:
                 print(f"- {item['category']}: {problem['text']} → {problem['solution']}")
+        for name, part in (("Tài chính", report["finance"]), ("Thị trường", report["market"]), ("Con người", report["people"])):
+            for group in part["tasks"]["groups"]:  # việc Làm ngay chưa quá hạn cũng là Vấn đề, nên tóm tắt nêu từng việc như trang
+                if group["name"] == "Làm ngay":
+                    for task in group["tasks"]:
+                        if task["due_in_days"] is None or task["due_in_days"] >= 0:
+                            print(f"- {name}: làm ngay, hạn {task['due_text']}: {task['title'][:80]}")
         for part in (report["finance"], report["market"], report["people"]):
             for group in part["tasks"]["groups"]:
                 for task in group["tasks"]:

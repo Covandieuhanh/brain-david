@@ -45,7 +45,9 @@ Khi phân loại hoặc đưa lựa chọn, mọi mục nhỏ hơn phạm trù �
 | **Ba cấp độ ưu tiên của mỗi việc** | Làm ngay: quá hạn hoặc tới hạn trong 3 ngày · Lên lịch: tới hạn trong 4 tới 14 ngày · Theo dõi: xa hơn hoặc chưa có hạn |
 | **Ba phương án giải pháp cho mỗi việc** | phương án đề xuất đứng đầu, kèm lý do; David chọn một phương án và chỉ cần thực thi |
 
-Chuỗi bước nối nhau giữ nguyên số bước của mình, không ép về ba: bốn bước làm việc (Mục tiêu, Kế hoạch, Quy trình, Thực thi), bốn khối của cách nghĩ gốc (`root-thinking.md`). Ba hướng thiết kế để chọn ở `skills/working-standards.md` mục 3 cũng là một trường hợp của luật chia ba. Nơi áp dụng: sổ việc của bot Thư ký (`automation/notebook-bot/bot-rules.md`, dòng `task-list.md`) và trang tổng ba phạm trù (`automation/three-category-viewer/`).
+**Gốc và thêm, để hai lớp không đá nhau** (David xác nhận hai lần ngày 05/12/2026: "logic kết quả và vấn đề là logic gốc của tôi"): **gốc** là vòng Kết quả hoặc Vấn đề sau bước Thực thi (`root-thinking.md` mục 2 "Khối Hành động"); luật chia ba là **lớp thêm** để phân loại và đưa lựa chọn bên trong gốc đó. Khi hai lớp đụng nhau thì gốc thắng: lớp thêm chỉ được làm rõ Vấn đề hay Kết quả, không được tách thành khung trình bày riêng làm rối gốc. Trang tổng ba phạm trù chỉ quản trị trên Vấn đề và Kết quả. Mỗi phạm trù hiện hai khối: khối Vấn đề gồm việc quá hạn và việc làm ngay, kèm phương án đề xuất; khối Kết quả gọn một dòng. Thư ký vẫn ghi hạng mục trong sổ để phân loại, nhưng trang không hiện thẻ con theo hạng mục.
+
+Chuỗi bước nối nhau giữ nguyên số bước của mình, không ép về ba: bốn bước làm việc (Mục tiêu, Kế hoạch, Quy trình, Thực thi), bốn khối của cách nghĩ gốc (`root-thinking.md`). Ba hướng thiết kế để chọn ở `skills/working-standards.md` mục 3 cũng là một trường hợp của luật chia ba. Nơi áp dụng: sổ việc của bot Thư ký (`automation/notebook-bot/bot-rules.md`, dòng `task-list.md`); trang tổng ba phạm trù (`automation/three-category-viewer/`) chỉ dùng ba phương án và ba cấp độ ưu tiên bên trong khối Vấn đề.
 
 ## 2. Ba phần của doanh nghiệp
 
