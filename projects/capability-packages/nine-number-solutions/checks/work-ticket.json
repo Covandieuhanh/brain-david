@@ -44,6 +44,12 @@
    "timestamp": 1796489568.4658601,
    "fingerprints": {},
    "note": "Đã làm: chín quy trình chung cho chín giải pháp theo chín số, mỗi quy trình kèm dữ liệu công ty mẫu, bài kiểm giữ riêng và bảng chấm · đã kiểm: chín lượt chạy thử bằng AI mới đều đạt đủ điểm bắt buộc, bộ kiểm lời văn và hai lớp ngôn ngữ đạt · chưa kiểm: các bước nhờ AI thứ hai soát chưa được kiểm độc lập · cần David xác nhận: đọc chín quy trình chung · Tài chính: Kết quả – nhóm giải pháp số 1, 4, 7 có quy trình đo được tiền ngắn hạn, dòng tiền và tài sản dài hạn để bán cho khách · Thị trường: Kết quả – nhóm giải pháp số 3, 5, 8 có quy trình chung dùng cho mọi ngành, chạy thử trên chín ngành khác nhau · Con người: Vấn đề – quy trình chi tiết theo từng khách chưa làm, giải pháp là làm khi có khách mua"
+  },
+  "write-back": {
+   "status": "passed",
+   "timestamp": 1796489584.217265,
+   "fingerprints": {},
+   "note": "Đã ghi ở: khung chín giải pháp mục Quy trình chung của chín giải pháp, maps/products-and-training.md mục Chín giải pháp công nghệ theo chín số, status-report.md, knowledge-base/machine-vocabulary.md · Việc có quy trình đóng năng lực thành gói (mã A15) nên không thêm dòng vào sổ việc phát sinh · Cách phối hợp đội AI: mỗi người viết mô hình vừa tự gọi người chạy thử mô hình nhẹ mới và tự chấm theo bài kiểm giữ riêng, đúng cách đã ghi trong khung mẫu năng lực, không thêm bảng phân vai · Đẩy GitHub bằng sync.sh --push: xong"
   }
  }
 }
