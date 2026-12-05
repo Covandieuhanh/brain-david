@@ -50,3 +50,5 @@ Chạy `python3 -I tests/test_full_cycle.py` và `python3 -I tests/capture_scree
 - Bài thử tự viết chỉ đi đường thẳng, bỏ sót đường "bị trả lại rồi nộp lại" và bấm lặp nút.
 - Kiểm mật khẩu và chờ bên trong giao dịch ghi làm khoá cơ sở dữ liệu khi nhiều người đăng nhập sai cùng lúc.
 - Vòng lặp tạo ô nhập dùng điều kiện tự tăng, làm treo trang.
+- Kiểm quyền theo tên chặng thay cho theo dữ liệu: một việc quay về chặng cũ (bị trả lại, mở vòng mới) vẫn mang dữ liệu của chặng sau, nên điều kiện "đang ở chặng đầu" mở ra đường vòng bỏ qua duyệt và nghiệm thu. Điều kiện phải hỏi thẳng dữ liệu (đã có kế hoạch chưa, vòng thứ mấy).
+- Phần mềm có hai vai chuyển tay nhau: bài thử phải có điểm kiểm cho từng vai cố làm phần của vai kia ở từng chặng, và cho việc đổi người giữa chừng.
