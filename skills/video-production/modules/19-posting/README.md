@@ -6,6 +6,8 @@ description: "Khối đăng bài (khối 19): cách tải lên và hẹn giờ t
 
 > **Đang dùng cho kênh YouTube "4 phút mỗi ngày cùng David Cường"** (David xác nhận hai lần ngày 05/12/2026): Claude tải lên và hẹn giờ theo mục YouTube bên dưới, chỉ sau khi David xem bản cuối và nói đồng ý cho đúng video đó ("oke", "đồng ý", "đăng" hay lời cùng nghĩa); dùng Claude in Chrome trên Chrome thật mà David đã đăng nhập, hoặc Playwright với hồ sơ Chrome riêng khi tệp quá lớn. Mục YouTube đã sửa theo giao diện thật ở lần đăng đầu tiên (Ngày 1, 05/12/2026).
 >
+> **Đang dùng cho kênh TikTok @giaiphapchodoanhnhan** (David xác nhận hai lần ngày 05/12/2026): Claude tải lên rồi đăng hoặc hẹn giờ theo mục TikTok bên dưới qua TikTok Studio trên Chrome David đã đăng nhập, chỉ sau khi David xem bản cuối và nói đồng ý cho đúng video đó; bật "Tiết lộ nội dung", chọn "Thương hiệu của bạn" khi video giới thiệu giải pháp của chính đội; không đổi cài đặt kênh, không trả lời bình luận, không nhắn tin; đòi đăng nhập hay mã xác thực thì dừng và báo David.
+>
 > **Các kênh khác tạm ngưng:** Claude không đăng bài (`AGENTS.md` luật không tự động vào mạng xã hội và quyền riêng tư). Claude chỉ chuẩn bị gói đăng (khối 15), David tự đăng. Các bước dưới giữ để tham khảo khi David muốn bật lại. Riêng trang Facebook, việc đăng sẽ đi qua cổng lập trình chính thức của Meta (Graph API), không qua trình duyệt như các bước dưới; quy trình đó chưa dựng.
 
 **Dùng trong:** skill `multichannel-distribution` bước 7 · **Đầu vào:** bản cuối + bài đăng trên trang xem kết quả, David đã nói "đăng" · `brand-profiles/channel.json` · `brand-profiles/david-brand-voice.md`

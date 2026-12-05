@@ -10,10 +10,10 @@ automation/notebook-bot/bot-rules.md; dòng sai dạng thì trang báo ở mục
 Phán định Kết quả hoặc Vấn đề của từng phạm trù theo phiếu chấm ba phạm trù (knowledge-base/business-model.md, mục
 "Phiếu chấm ba phạm trù cho mọi đầu ra giao David"): mỗi phán định kèm bằng chứng và dòng sổ gốc.
 
-Bố cục trả lời ba câu hỏi của David (05/12/2026: "kết quả thì cần gọn, vấn đề thì cần chi tiết"): Tài chính cho biết nhập,
-xuất, tồn bao nhiêu; Thị trường cho biết đang cần làm gì, mở ra thấy chi tiết và giải pháp; Con người cho biết cần làm việc
-với ai, cần chăm sóc ai, tin mới. Mỗi việc trong sổ được xếp vào một phạm trù theo khung gốc: ô "phạm trù <tên>" thư ký
-ghi thì theo ô đó, chưa có thì máy xếp theo nội dung; việc nằm ở đúng thẻ phạm trù của nó.
+Ba thẻ, mỗi thẻ đúng việc của phạm trù đó (David xác nhận hai lần 05/12/2026): Tài chính chỉ nhập, xuất, tồn; Thị trường
+quản trị theo vòng gốc Vấn đề, Giải pháp, Kết quả và giữ mọi việc trong sổ (việc nào cũng ghi phạm trù của nó theo khung gốc:
+ô "phạm trù <tên>" thư ký ghi, chưa có thì máy xếp theo nội dung); Đối tác (cách gọi phạm trù Con người trên trang) chỉ lời
+nhắc chăm sóc do thư ký chuẩn bị: sinh nhật, dịp đặc biệt, quá 30 ngày chưa liên lạc, mỗi lời nhắc kèm ba giải pháp.
 
 Chạy:  python3 -I automation/three-category-viewer/three-category-viewer.py   → http://127.0.0.1:8780
 Bản gọn cho bot Thư ký: thêm --summary (phiếu chấm và dòng sổ cần sửa); bản đầy đủ dạng JSON: --print
@@ -353,7 +353,7 @@ FINANCE_WORDS = re.compile(r"(?<!\w)(trả(?! lời)|nợ|vay|lãi|hụi|tiền 
 # mỗi việc ba cấp độ ưu tiên và ba phương án giải pháp, phương án đề xuất đứng đầu.
 ITEM_GROUPS = {"Tài chính": ("nhập", "xuất", "tồn"),
                "Thị trường": ("khách hàng", "kênh và nội dung", "giải pháp"),
-               "Con người": ("người cần làm việc cùng", "người cần chăm sóc", "tin mới")}
+               "Con người": ("sinh nhật", "dịp đặc biệt", "mối quan hệ cần chăm sóc lại")}
 PRIORITIES = ("Làm ngay", "Lên lịch", "Theo dõi")
 CONTENT_WORDS = re.compile(r"video|kênh|bài đăng|bài trang|nội dung|trang Facebook|fanpage|TikTok|YouTube|quay|ấn phẩm|slide|màu nhận diện|truyền thông|thumbnail|ảnh bìa", re.IGNORECASE)
 CUSTOMER_WORDS = re.compile(r"khách|hội thảo|Zoom|mời|phễu|chẩn đoán|ra tiền|đối tác|nhà tài trợ", re.IGNORECASE)
@@ -416,10 +416,11 @@ def task_view(task):
                                        "category", "category_from_notebook", "item_group", "item_group_from_notebook", "priority", "written_day", "source")} | {"reason": reason}
 
 
-def category_tasks(market, category):
-    """Việc của một phạm trù chia ba cấp độ ưu tiên (làm ngay, lên lịch, theo dõi), trong mỗi cấp việc gần hạn đứng đầu; kèm vấn đề quá hạn."""
+def category_tasks(market, category=None):
+    """Việc của một phạm trù (category None: mọi phạm trù, cho thẻ Thị trường) chia ba cấp độ ưu tiên (làm ngay, lên lịch,
+    theo dõi), trong mỗi cấp việc gần hạn đứng đầu; kèm vấn đề quá hạn."""
     def mine(tasks):
-        return [task for task in tasks if task["category"] == category]
+        return [task for task in tasks if category is None or task["category"] == category]
     overdue = mine(market["overdue"])
     ordered = overdue + mine(market["due_today"]) + mine(market["this_week"]) + mine(market["later"]) + mine(market["no_date"])
     groups = [{"name": name, "tasks": [task_view(task) for task in ordered if task["priority"] == name]} for name in PRIORITIES]
@@ -430,7 +431,7 @@ def category_tasks(market, category):
                               [f"{shorten(task['title'], 80)} (quá {-task['due_in_days']} ngày)" for task in overdue])
         overdue_issue["kind"] = "overdue-tasks"  # trang hiện từng việc quá hạn trong khối Vấn đề, nên không hiện thêm dòng gộp này
         problems.append(overdue_issue)
-    return {"groups": groups, "item_groups": list(ITEM_GROUPS[category])}, problems
+    return {"groups": groups, "item_groups": list(ITEM_GROUPS[category]) if category else []}, problems
 
 
 # ---------- Thị trường ----------
@@ -637,11 +638,7 @@ def market_report(today):
         problems.append(issue(f"{len(wrong_lines)} dòng việc hoặc lịch hẹn có ngày sai dạng",
                               "Thư ký tự sửa ngày theo mẫu YYYY-MM-DD khi gửi tóm tắt sáng; anh không cần làm gì.", wrong_lines))
 
-    def market_only(items):
-        """Số đếm trên phiếu chấm Thị trường chỉ tính việc thuộc phạm trù Thị trường; việc Tài chính, Con người đếm ở phiếu của phạm trù đó."""
-        return [task for task in items if task["category"] == "Thị trường"]
-    verdict = {"category": "Thị trường", "verdict": "Vấn đề" if problems else "Kết quả",
-               "evidence": f"{len(market_only(open_tasks))} việc đang mở · {len(market_only(due_today))} tới hạn hôm nay · {len(market_only(this_week))} trong 7 ngày · xong {len([item for item in recent_results if item["category"] == "Thị trường"])} việc trong 7 ngày gần nhất",
+    verdict = {"category": "Thị trường", "verdict": "Vấn đề" if problems else "Kết quả", "evidence": "",  # bằng chứng ghi ở build_report_unlocked
                "problems": problems}
     return {"verdict": verdict, "overdue": overdue, "due_today": due_today, "this_week": this_week, "later": later,
             "no_date": no_date, "recent_results": recent_results, "appointments": upcoming, "schedule": schedule,
@@ -656,7 +653,7 @@ def short_name(heading):
     return name
 
 
-def people_report(today, open_tasks, appointments=(), debts=()):
+def people_report(today, open_tasks):
     lines = read_lines("contacts.md")
     people, order, current = {}, [], None
     for index, raw_line in enumerate(lines, start=1):
@@ -715,55 +712,115 @@ def people_report(today, open_tasks, appointments=(), debts=()):
         if len(headings) > 1 and same_person:
             duplicates.append({"name": " và ".join(headings), "lines": [people[heading]["heading_lines"][0] for heading in headings]})
     result.sort(key=lambda person: (-(len(person["open_tasks"]) > 0), person["days_since"] if person["days_since"] is not None else 9999))
-    waiting_quiet = [person for person in result if person["open_tasks"] and (person["days_since"] is None or person["days_since"] > 7)]
-    active_week = [person for person in result if person["days_since"] is not None and person["days_since"] <= 7]
 
-    short_of = {heading: people[heading]["short"] for heading in order}
-    def belongs(heading, text):
-        keyword = short_of[heading]
-        return mentions(keyword, text) and not any(other != keyword and keyword in other and mentions(other, text) for other in all_short)
-    work_with, care = [], []
-    for person in result:
-        heading = person["name"]
-        meetings = [f"{item['when']} · {item['what']}" for item in appointments
-                    if 0 <= item["in_days"] <= 14 and not item["moved"] and belongs(heading, item["source"]["text"])]
-        if person["open_tasks"] or meetings:
-            work_with.append({"name": heading, "tasks": [task["title"] for task in person["open_tasks"]], "meetings": meetings,
-                              "last_note": person["last_note"], "last_day": person["last_day"]})
-        reasons = []
-        if person["open_tasks"] and (person["days_since"] is None or person["days_since"] > 7):
-            quiet = f"{person['days_since']} ngày" if person["days_since"] is not None else "lâu"
-            reasons.append({"why": f"có việc chung đang mở mà {quiet} chưa có tin",
-                            "solution": f"Hỏi thăm và cập nhật việc: {shorten(person['open_tasks'][0]['title'], 70)}"})
-        owed = [record for record in debts if belongs(heading, record["who"].split(",")[0])]  # chỉ tên chủ nợ, bỏ phần ghi chú sau dấu phẩy
-        for record in owed:
-            reasons.append({"why": f"anh đang nợ {record['amount_text']} (hạn {record['due_text']})",
-                            "solution": "Giữ liên lạc đều, báo trước kế hoạch trả để giữ uy tín."})
-        if person["note_count"] >= 8 and person["days_since"] is not None and 15 <= person["days_since"] <= 60:
-            reasons.append({"why": f"quan hệ gần ({person['note_count']} ghi chép) mà {person['days_since']} ngày chưa có tin",
-                            "solution": "Nhắn một câu hỏi thăm, không cần lý do công việc."})
-        if reasons:
-            care.append({"name": heading, "reasons": reasons, "last_note": person["last_note"], "last_day": person["last_day"]})
-    news = sorted(({"name": heading, "day": note["day"], "text": note["text"], "source": note["source"]}
-                   for heading in order for note in people[heading]["notes"]
-                   if note["day"] and 0 <= (today - datetime.date.fromisoformat(note["day"])).days <= 7),
-                  key=lambda item: item["day"], reverse=True)[:20]
-
-    # cần làm việc với ai, cần chăm sóc ai còn dựa vào lịch hẹn và khoản nợ: thiếu tệp nào thì chưa đủ căn cứ báo Kết quả
-    problems = [problem for name in ("contacts.md", "task-list.md", "appointments.md", "finance.md")
-                for problem in missing_problem(name)]
-    if waiting_quiet:
-        problems.append(issue(f"{len(waiting_quiet)} người có việc chung đang mở mà hơn 7 ngày chưa có tin",
-                              "Nhắn hỏi tiến độ việc chung; việc không còn cần thì báo thư ký đánh dấu bỏ.",
-                              [f"{person['name']}: {shorten(person['open_tasks'][0]['title'], 70)}" for person in waiting_quiet]))
+    reminders = partner_reminders(today, order, people, result)
+    problems = missing_problem("contacts.md")
     if duplicates:
         problems.append(issue(f"{len(duplicates)} người bị ghi trùng mục trong danh bạ",
                               "Thư ký tự gộp các mục trùng khi gửi tóm tắt sáng; anh không cần làm gì.",
                               [item["name"] for item in duplicates]))
-    verdict = {"category": "Con người", "verdict": "Vấn đề" if problems else "Kết quả",
-               "evidence": f"{len(result)} người trong danh bạ · {len(active_week)} người có cập nhật trong 7 ngày · {sum(1 for person in result if person['open_tasks'])} người đang có việc mở",
+    counts = {kind: sum(1 for item in reminders if item["kind"] == kind) for kind in ("sinh nhật", "dịp đặc biệt", "chăm sóc lại")}
+    verdict = {"category": "Đối tác", "verdict": "Vấn đề" if problems else "Kết quả",
+               "evidence": f"{counts['sinh nhật']} sinh nhật và {counts['dịp đặc biệt']} dịp đặc biệt trong {UPCOMING_DAYS} ngày tới · {counts['chăm sóc lại']} người quá {RECONNECT_DAYS} ngày chưa liên lạc",
                "problems": problems}
-    return {"verdict": verdict, "work_with": work_with, "care": care, "news": news, "people": result, "duplicates": duplicates, "updated": file_time("contacts.md")}
+    return {"verdict": verdict, "reminders": reminders, "people": result, "duplicates": duplicates,
+            "birthday_known": sum(1 for heading in order if BIRTHDAY_PATTERN.search(heading) or any(BIRTHDAY_PATTERN.search(note["text"]) for note in people[heading]["notes"])),
+            "updated": file_time("contacts.md")}
+
+
+# Thẻ Đối tác (David xác nhận hai lần 05/12/2026): thư ký chuẩn bị giải pháp chăm sóc từng đối tác: báo ngày sinh nhật,
+# báo các dịp đặc biệt của họ, nhắc chăm sóc lại mối quan hệ quá 30 ngày chưa liên lạc; mỗi lời nhắc kèm ba giải pháp, đề xuất đứng đầu.
+# Dạng dòng trong contacts.md (thư ký ghi khi thấy trong tin nhắn hoặc khi David báo):
+#   - YYYY-MM-DD · sinh nhật dd/mm            (hoặc "ngày sinh dd/mm/yyyy")
+#   - YYYY-MM-DD · dịp <tên dịp> dd/mm        (hằng năm, ví dụ "dịp kỷ niệm ngày cưới 12/03")
+#   - YYYY-MM-DD · dịp <tên dịp> YYYY-MM-DD   (một lần, ví dụ "dịp khai trương văn phòng 2026-12-20")
+#   - YYYY-MM-DD · chăm sóc · phương án 1 <câu> · phương án 2 <câu> · phương án 3 <câu> · lý do đề xuất <câu>
+#     (ba giải pháp thư ký viết riêng cho người đó; chưa có thì trang dùng ba giải pháp mặc định theo loại lời nhắc)
+UPCOMING_DAYS, RECONNECT_DAYS = 14, 30
+BIRTHDAY_PATTERN = re.compile(r"(?:sinh nhật|ngày sinh)\s+(\d{1,2})/(\d{1,2})(?:/(\d{4}))?(?![\d/])", re.IGNORECASE)
+OCCASION_PATTERN = re.compile(r"(?<!\w)dịp\s+(.+?)\s+(?:(\d{4})-(\d{2})-(\d{2})|(\d{1,2})/(\d{1,2}))(?![\d/])", re.IGNORECASE)
+DEFAULT_CARE = {
+    "sinh nhật": (["Nhắn chúc mừng sinh nhật bằng lời riêng, nhắc một kỷ niệm hoặc việc chung gần nhất, kèm món quà nhỏ gửi tận nơi",
+                   "Gọi điện chúc mừng vào buổi sáng ngày sinh nhật",
+                   "Hẹn cà phê hoặc bữa ăn trong tuần sinh nhật để chúc trực tiếp"],
+                  "lời chúc riêng kèm quà nhỏ cho thấy anh nhớ tới họ, tốn ít thời gian mà giữ quan hệ lâu"),
+    "dịp đặc biệt": (["Nhắn chúc mừng đúng ngày, gọi đúng tên dịp của họ",
+                      "Gửi hoa hoặc quà nhỏ tới đúng ngày",
+                      "Gọi điện hỏi thăm sau dịp đó vài ngày"],
+                     "chúc đúng ngày, đúng tên dịp là cách đơn giản nhất cho thấy anh quan tâm"),
+    "chăm sóc lại": (["Nhắn một câu hỏi thăm gắn với điều mới nhất anh biết về họ, không kèm lời nhờ việc",
+                      "Gọi điện ngắn khoảng năm phút hỏi thăm sức khoẻ và công việc",
+                      "Hẹn cà phê khi tiện đường, hoặc gửi một bài viết hay tài liệu hữu ích cho việc của họ"],
+                     "một câu hỏi thăm không kèm lời nhờ việc nối lại quan hệ nhẹ nhàng nhất"),
+}
+
+
+def next_yearly_day(day, month, today):
+    """Ngày gần nhất từ hôm nay trở đi có ngày và tháng này; 29/02 năm không nhuận tính là 28/02."""
+    for year in (today.year, today.year + 1):
+        try:
+            candidate = datetime.date(year, month, min(day, calendar.monthrange(year, month)[1]))
+        except ValueError:
+            return None
+        if candidate >= today:
+            return candidate
+    return None
+
+
+def written_care(person_notes):
+    """Ba giải pháp thư ký viết riêng cho người đó (dòng "chăm sóc" mới nhất), nếu có."""
+    for note in reversed(person_notes):
+        fields = [field.strip() for field in note["text"].split(" · ")]
+        if "chăm sóc" in fields:
+            options, reason, _ = task_options(fields)
+            if options:
+                return options, reason
+    return None
+
+
+def partner_reminders(today, order, people, result):
+    reminders = []
+    by_heading = {person["name"]: person for person in result}
+    for heading in order:
+        notes = people[heading]["notes"]
+        texts = [(heading, None)] + [(note["text"], note) for note in notes]
+        found = {}
+        for text, note in texts:
+            for match in BIRTHDAY_PATTERN.finditer(text):
+                if not 1 <= int(match.group(2)) <= 12:
+                    continue
+                day = next_yearly_day(int(match.group(1)), int(match.group(2)), today)
+                if day and (day - today).days <= UPCOMING_DAYS:
+                    age = f", tròn {day.year - int(match.group(3))} tuổi" if match.group(3) else ""
+                    found[("sinh nhật", "")] = {"kind": "sinh nhật", "occasion": "sinh nhật" + age, "day": day, "note": note}
+            for match in OCCASION_PATTERN.finditer(text):
+                name = match.group(1).strip()
+                try:
+                    day = (datetime.date(int(match.group(2)), int(match.group(3)), int(match.group(4))) if match.group(2)
+                           else next_yearly_day(int(match.group(5)), int(match.group(6)), today))
+                except ValueError:
+                    day = None
+                if day and 0 <= (day - today).days <= UPCOMING_DAYS:
+                    found[("dịp đặc biệt", name.lower())] = {"kind": "dịp đặc biệt", "occasion": name, "day": day, "note": note}
+        person = by_heading[heading]
+        if person["days_since"] is not None and person["days_since"] > RECONNECT_DAYS:
+            found[("chăm sóc lại", "")] = {"kind": "chăm sóc lại", "occasion": f"{person['days_since']} ngày chưa liên lạc", "day": None,
+                                         "note": None}
+        custom = written_care(notes)
+        for item in found.values():
+            options, reason = custom if custom else ([{"number": index + 1, "text": text} for index, text in enumerate(DEFAULT_CARE[item["kind"]][0])],
+                                                     DEFAULT_CARE[item["kind"]][1])
+            in_days = (item["day"] - today).days if item["day"] else None
+            reminders.append({"kind": item["kind"], "name": heading, "occasion": item["occasion"],
+                              "day": item["day"].isoformat() if item["day"] else None, "in_days": in_days,
+                              "options": options, "option_reason": reason, "options_written": bool(custom),
+                              "note_count": person["note_count"], "days_since": person["days_since"],
+                              "last_day": person["last_day"], "last_note": person["last_note"],
+                              "source": item["note"]["source"] if item["note"] else person["last_source"]})
+    kind_order = {"sinh nhật": 0, "dịp đặc biệt": 0, "chăm sóc lại": 1}
+    # sinh nhật và dịp đặc biệt gần ngày đứng đầu; người cần chăm sóc lại thì quan hệ gần (nhiều ghi chép) đứng đầu
+    reminders.sort(key=lambda item: (kind_order[item["kind"]], item["in_days"] if item["in_days"] is not None else 0, -item["note_count"]))
+    return reminders
 
 
 # ---------- Hôm nay ----------
@@ -812,22 +869,24 @@ def build_report_unlocked():
     finance = finance_report(today)
     market = market_report(today)
     open_tasks = market["overdue"] + market["due_today"] + market["this_week"] + market["later"] + market["no_date"]
-    people = people_report(today, open_tasks, market["appointments"], finance["debts"])
+    people = people_report(today, open_tasks)
     message_alerts = alerts(today)
-    # Cảnh báo của bản tổng hợp tin (Chrome cần đăng nhập lại, chưa có bản hôm nay) thuộc phạm trù Con người, để luôn hiện trong khối Vấn đề
-    people["verdict"]["problems"] += [issue(alert["text"], "Làm đúng việc ghi trong câu; bản tổng hợp tin kế tiếp sẽ tự hết dòng này.",
+    # Vòng Vấn đề, Giải pháp, Kết quả chỉ có ở thẻ Thị trường (David xác nhận hai lần 05/12/2026): mọi việc của sổ (cả việc
+    # phạm trù Tài chính, Con người) và cảnh báo của bản tổng hợp tin đều nằm ở khối Vấn đề, Kết quả của thẻ Thị trường.
+    market["verdict"]["problems"] += [issue(alert["text"], "Làm đúng việc ghi trong câu; bản tổng hợp tin kế tiếp sẽ tự hết dòng này.",
                                             [alert["source"]["text"]] if alert["source"] else []) for alert in message_alerts]
-    for category, part in (("Tài chính", finance), ("Thị trường", market), ("Con người", people)):
-        part["tasks"], overdue_problems = category_tasks(market, category)
-        part["results"] = [item for item in market["recent_results"] if item["category"] == category]
-        if category == "Tài chính":  # thiếu sổ việc thì chưa kiểm được việc tài chính quá hạn, không được báo Kết quả
-            overdue_problems = missing_problem("task-list.md") + overdue_problems
-        part["verdict"]["problems"] = overdue_problems + part["verdict"]["problems"]
-        # Gốc Kết quả hoặc Vấn đề: việc quá hạn hoặc tới hạn trong 3 ngày (nhóm Làm ngay) là Vấn đề, giống khối Vấn đề trên trang
-        now_tasks = next((group["tasks"] for group in part["tasks"]["groups"] if group["name"] == "Làm ngay"), [])
-        other_problems = [problem for problem in part["verdict"]["problems"] if problem.get("kind") != "overdue-tasks"]
-        part["verdict"]["problem_count"] = len(other_problems) + len(now_tasks)
-        part["verdict"]["verdict"] = "Vấn đề" if part["verdict"]["problem_count"] else "Kết quả"
+    market["tasks"], overdue_problems = category_tasks(market)
+    market["results"] = market["recent_results"]
+    market["verdict"]["problems"] = overdue_problems + market["verdict"]["problems"]
+    now_tasks = next((group["tasks"] for group in market["tasks"]["groups"] if group["name"] == "Làm ngay"), [])
+    other_problems = [problem for problem in market["verdict"]["problems"] if problem.get("kind") != "overdue-tasks"]
+    market["verdict"]["problem_count"] = len(other_problems) + len(now_tasks)
+    market["verdict"]["verdict"] = "Vấn đề" if market["verdict"]["problem_count"] else "Kết quả"
+    market["verdict"]["evidence"] = (f"{len(open_tasks)} việc đang mở · {len(market['due_today'])} tới hạn hôm nay · {len(market['this_week'])} trong 7 ngày"
+                                     f" · xong {len(market['recent_results'])} việc trong 7 ngày gần nhất")
+    # Thẻ Tài chính chỉ nhập, xuất, tồn; thẻ Đối tác chỉ lời nhắc chăm sóc: phiếu chấm hai phạm trù này chỉ để thư ký sửa sổ
+    for part in (finance, people):
+        part["verdict"]["problem_count"] = len(part["verdict"]["problems"])
     appointments_today = [item for item in market["appointments"] if item["in_days"] in (0, 1)]
     debts_soon = [record for record in finance["debts"] if record["due_in_days"] is not None and 0 <= record["due_in_days"] <= 7]
     return {
@@ -932,16 +991,17 @@ if __name__ == "__main__":
         for item in report["verdicts"]:
             for problem in item["problems"]:
                 print(f"- {item['category']}: {problem['text']} → {problem['solution']}")
-        for name, part in (("Tài chính", report["finance"]), ("Thị trường", report["market"]), ("Con người", report["people"])):
+        for name, part in (("Thị trường", report["market"]),):
             for group in part["tasks"]["groups"]:  # việc Làm ngay chưa quá hạn cũng là Vấn đề, nên tóm tắt nêu từng việc như trang
                 if group["name"] == "Làm ngay":
                     for task in group["tasks"]:
                         if task["due_in_days"] is None or task["due_in_days"] >= 0:
                             print(f"- {name}: làm ngay, hạn {task['due_text']}: {task['title'][:80]}")
-        for part in (report["finance"], report["market"], report["people"]):
+        for part in (report["market"],):
             for group in part["tasks"]["groups"]:
                 for task in group["tasks"]:
-                    missing = [name for name, ok in (("phạm trù", task["category_from_notebook"]), ("hạng mục", task["item_group_from_notebook"]),
+                    # việc phạm trù Con người không cần hạng mục: ba hạng mục của Con người là ba loại lời nhắc chăm sóc đối tác
+                    missing = [name for name, ok in (("phạm trù", task["category_from_notebook"]), ("hạng mục", task["item_group_from_notebook"] or task["category"] == "Con người"),
                                                      ("ba phương án", len(task["options"]) >= 3 or task["options"][:1] and task["options"][0]["text"].startswith("chờ anh")),
                                                      ("lý do đề xuất", bool(task["option_reason"]) or task["options"][:1] and task["options"][0]["text"].startswith("chờ anh"))) if not ok]
                     if missing:
@@ -949,13 +1009,16 @@ if __name__ == "__main__":
         for task in tasks_from_notebook(datetime.date.today()):  # ngày xong thiếu năm dễ đọc nhầm năm: thư ký viết lại dạng YYYY-MM-DD
             if task["state"] == "done" and any(re.match(r"xong \d{1,2}/\d{1,2}(?!/\d{4})(?![\d/])", field, re.ASCII) for field in task["source"]["text"].split(" · ")[1:]):
                 print(f"- Việc đã xong ghi ngày xong thiếu năm (task-list.md dòng {task['source']['line']}): viết lại dạng xong YYYY-MM-DD: {task['title'][:80]}")
-        for part in (report["finance"], report["market"], report["people"]):
+        for part in (report["market"],):
             for item in part["results"]:  # việc xong trong bảy ngày chưa ghi đủ giải pháp đã thực thi và kết quả: thư ký ghi bổ sung
                 missing = [name for name, ok in (("đã làm", item["executed_written"]), ("kết quả", item["outcome_written"])) if not ok]
                 if missing:
                     print(f"- Việc đã xong thiếu {', '.join(missing)} (task-list.md dòng {item['source']['line']}): {item['title'][:80]}")
         for item in report["finance"]["unreadable"]:
             print(f"- Dòng tiền cần sửa dạng (finance.md dòng {item['line']}): {item['text'][:120]}")
+        for item in report["people"]["reminders"]:  # lời nhắc chăm sóc đối tác: thư ký báo anh trong tóm tắt sáng
+            if item["kind"] != "chăm sóc lại":
+                print(f"- Đối tác: {item['occasion']} của {item['name']} ngày {item['day'][8:10]}/{item['day'][5:7]} (còn {item['in_days']} ngày) → {item['options'][0]['text']}")
         for item in report["people"]["duplicates"]:
             print(f"- Mục danh bạ trùng (contacts.md dòng {', '.join(map(str, item['lines']))}): {item['name']}")
         sys.exit(0)

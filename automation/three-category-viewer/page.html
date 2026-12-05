@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ba phạm trù của David</title>
 <!-- Trang tổng ba phạm trù: chỉ đọc. Mọi chữ lấy từ /api/report và được gán bằng textContent, không chèn mã HTML từ sổ.
-     Cách đọc (David 05/12/2026): kết quả thì gọn, vấn đề thì chi tiết. Tài chính: nhập, xuất, tồn. Thị trường: việc cần làm,
-     bấm vào xem chi tiết và giải pháp. Con người: làm việc với ai, chăm sóc ai, tin mới. Việc David nói luôn được xếp vào
-     đúng phạm trù của bộ khung gốc, nên mỗi thẻ có việc cần làm của chính phạm trù đó.
-     Ba thẻ riêng (David 05/12/2026: "phân thành 3 tab riêng… trên cùng 1 màn hình bị nhiều thông tin quá"): thanh thẻ luôn
-     hiện trạng thái Kết quả hoặc Vấn đề của cả ba phạm trù; thẻ đang xem giữ qua lần đọc lại và qua địa chỉ #tai-chinh, #thi-truong, #con-nguoi.
-     Gốc và thêm (knowledge-base/business-model.md mục 1c, David xác nhận hai lần 05/12/2026): gốc là vòng Kết quả hoặc Vấn đề, nên mỗi
-     phạm trù chỉ hiện khối Vấn đề (việc quá hạn và việc làm ngay, kèm ba phương án, đề xuất đứng đầu) và khối Kết quả một dòng.
-     Luật chia ba là lớp thêm bên trong gốc: phần còn lại gập trong mục "Xem thêm"; hạng mục chỉ để thư ký phân loại, trang không hiện thẻ con.
+     Ba thẻ, mỗi thẻ trình bày đúng việc của phạm trù đó (David xác nhận hai lần 05/12/2026):
+     - Tài chính chỉ nhập, xuất, tồn.
+     - Thị trường quản trị theo vòng gốc Vấn đề, Giải pháp, Kết quả (knowledge-base/root-thinking.md mục 2): khối Vấn đề gồm vấn đề
+       máy phát hiện, việc quá hạn và việc làm ngay, kèm ba giải pháp gợi ý, đề xuất đứng đầu; khối Kết quả gồm việc hoàn thành trong
+       bảy ngày, mỗi việc ghi vấn đề, giải pháp đã thực thi và kết quả. Mọi việc trong sổ (cả việc Tài chính, Con người) nằm ở thẻ này.
+     - Đối tác (cách gọi phạm trù Con người trên trang) chỉ lời nhắc chăm sóc do thư ký chuẩn bị: sinh nhật, dịp đặc biệt, mối quan hệ
+       quá 30 ngày chưa liên lạc; mỗi lời nhắc kèm ba giải pháp chăm sóc, đề xuất đứng đầu.
+     Ba thẻ riêng (David 05/12/2026: "phân thành 3 tab riêng… trên cùng 1 màn hình bị nhiều thông tin quá"); thẻ đang xem giữ qua lần
+     đọc lại và qua địa chỉ #tai-chinh, #thi-truong, #doi-tac. Phần thêm gập trong mục "Xem thêm".
      Chữ (David 05/12/2026): Be Vietnam Pro cỡ 18, dòng thưa 1,7, nhãn chữ thường cho dịu mắt khi đọc lâu. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +94,8 @@
   ol.options .tag { font: 600 15px/1.5 var(--body); color: var(--copper-dark); }
   ol.options .why { grid-column: 2; font-size: 16px; color: var(--text-soft); }
   .note { font-size: 15px; color: var(--ink-soft); margin-top: 6px; }
+  .note.warn { color: var(--copper-dark); }
+  .result p.big { font: 700 44px/1.1 var(--display); margin-top: 12px; }
 
 
   /* Hai khối gốc: Vấn đề (tiêu đề màu đồng) và Kết quả (một dòng) */
@@ -150,10 +153,10 @@
 
 <main class="wrap">
   <div class="error" id="error"></div>
-  <nav class="tabs" role="tablist" aria-label="Ba phạm trù">
+  <nav class="tabs" role="tablist" aria-label="Tài chính, Thị trường, Đối tác">
     <button class="tab" role="tab" id="tab-finance" aria-controls="finance" data-hash="tai-chinh"><span class="name">Tài chính</span><span class="state">…</span></button>
     <button class="tab" role="tab" id="tab-market" aria-controls="market" data-hash="thi-truong"><span class="name">Thị trường</span><span class="state">…</span></button>
-    <button class="tab" role="tab" id="tab-people" aria-controls="people" data-hash="con-nguoi"><span class="name">Con người</span><span class="state">…</span></button>
+    <button class="tab" role="tab" id="tab-people" aria-controls="people" data-hash="doi-tac"><span class="name">Đối tác</span><span class="state">…</span></button>
   </nav>
   <section class="panel" id="finance" role="tabpanel" tabindex="-1" aria-labelledby="tab-finance"></section>
   <section class="panel" id="market" role="tabpanel" tabindex="-1" aria-labelledby="tab-market" hidden></section>
@@ -288,7 +291,7 @@ function heading(text, count) {
   return node;
 }
 
-/* Gốc của trang là vòng Kết quả hoặc Vấn đề (knowledge-base/root-thinking.md mục 2). Mỗi phạm trù chỉ hiện hai khối gốc:
+/* Gốc của thẻ Thị trường là vòng Vấn đề, Giải pháp, Kết quả (knowledge-base/root-thinking.md mục 2). Chỉ thẻ Thị trường hiện hai khối gốc:
    khối Vấn đề (vấn đề máy phát hiện, việc quá hạn và việc làm ngay, kèm ba giải pháp gợi ý) và khối Kết quả
    (một dòng tổng hợp và việc hoàn thành trong bảy ngày gần nhất, mỗi việc gồm vấn đề, giải pháp đã thực thi và kết quả).
    Phần thêm (việc lên lịch, việc theo dõi, sổ chi tiết) gập trong một mục "Xem thêm" ở cuối, để không đá vào phần gốc.
@@ -299,20 +302,21 @@ function systemProblems(verdict) { return verdict.problems.filter(problem => pro
 function nowTasks(tasks) { const group = tasks.groups.find(item => item.name === "Làm ngay"); return group ? group.tasks : []; }
 
 /* Trạng thái của phạm trù hiện trên thanh thẻ, nên đang xem thẻ nào vẫn thấy cả ba */
-function setTabState(id, count) {
+function setTabState(id, count, text) {
   const state = document.querySelector("#tab-" + id + " .state");
   state.className = "state" + (count ? " problem" : "");
-  state.textContent = count ? "Vấn đề " + count : "Kết quả";
+  state.textContent = text !== undefined ? text : count ? "Vấn đề " + count : "Kết quả";
 }
 
 /* Một việc: bấm mở ra tiến độ và ba phương án */
 function taskItem(category, task) {
   const parts = [{ label: "Tiến độ đã ghi", lines: task.detail.slice(-4) },
     { label: "Ba phương án" + (task.options.length ? " (thư ký ghi)" : ""), options: task.options, reason: task.option_reason, chosen: task.chosen_option }];
-  if (!task.category_from_notebook) parts.push({ label: "Phạm trù", lines: ["Máy xếp vào " + category + " theo nội dung việc; sai thì nhắn thư ký đổi."] });
+  if (!task.category_from_notebook) parts.push({ label: "Phạm trù", lines: ["Máy xếp vào " + task.category + " theo nội dung việc; sai thì nhắn thư ký đổi."] });
   /* Khoá của việc là tệp, tên việc và ngày ghi, không phải nguyên dòng sổ: thư ký thêm tiến độ, phương án hay ô chọn phương án thì việc vẫn mở và giữ tiêu điểm.
      Hai việc trùng cả khoá thì lúc vẽ lại trang không mở và không đưa tiêu điểm vào việc nào, để không trỏ nhầm việc */
-  return item(category + "-task-" + task.source.file + "|" + task.title + "|" + (task.written_day || ""), task.title, "hạn " + task.due_text, task.reason,
+  const meta = (task.category !== "Thị trường" ? "việc " + task.category + " · " : "") + "hạn " + task.due_text;
+  return item(category + "-task-" + task.source.file + "|" + task.title + "|" + (task.written_day || ""), task.title, meta, task.reason,
     task.due_in_days !== null && task.due_in_days < 0, parts, task.source);
 }
 
@@ -386,22 +390,40 @@ function plainRow(left, right) {
   return row;
 }
 
+/* Thẻ Tài chính chỉ nhập, xuất, tồn. Sổ sai dạng (tồn âm, dòng chưa cộng được) chỉ là lưu ý ngắn: thư ký tự sửa sổ */
 function renderFinance(report) {
   const finance = report.finance, totals = finance.totals, balance = finance.balance;
   const panel = document.getElementById("finance");
-  const balanceText = balance ? "Tồn " + formatMoney(balance.estimated) : "Tồn chưa rõ (sổ chưa có mốc số dư thật)";
-  rootBlocks(panel, "finance", "Tài chính", finance.verdict, finance.tasks,
-    balanceText + " · " + totals.month_label + " nhập " + formatMoney(totals.month_income) + ", xuất " + formatMoney(totals.month_expense) + ".", finance.results);
-  const more = moreBlock("finance-more", "Xem thêm · " + laterCount(finance.tasks) + " việc sau, " + finance.debts.length + " khoản nợ, dòng tiền gần nhất");
-  laterTasks(more, "Tài chính", finance.tasks);
+  setTabState("finance", 0, balance ? "Tồn " + formatMoney(balance.estimated) : "Tồn chưa rõ");
+  const stock = element("section", "result");
+  stock.append(heading("Tồn"));
+  stock.append(element("p", "big", balance ? formatMoney(balance.estimated) : "Chưa rõ"));
+  stock.append(element("div", "note", balance ? "Tính từ mốc số dư thật ngày " + shortDay(balance.anchor_time.slice(0, 10)) + " (" + formatMoney(balance.anchor_value)
+    + "), sau mốc nhập " + formatMoney(balance.income_after) + ", xuất " + formatMoney(balance.expense_after) + "."
+    : "Sổ chưa có dòng tồn làm mốc; anh nhắn thư ký số dư thật để trang tính."));
+  for (const problem of finance.verdict.problems) stock.append(element("div", "note warn", "Lưu ý về sổ: " + problem.text + ". " + problem.solution));
+  const flow = element("section", "result");
+  flow.append(heading("Nhập và xuất"));
+  flow.append(plainRow(totals.month_label + " · nhập", formatMoney(totals.month_income)));
+  flow.append(plainRow(totals.month_label + " · xuất", formatMoney(totals.month_expense)));
+  flow.append(plainRow("tuần này · nhập", formatMoney(totals.week_income)));
+  flow.append(plainRow("tuần này · xuất", formatMoney(totals.week_expense)));
+  const due = finance.debts.filter(debt => debt.due_in_days !== null && debt.due_in_days <= 7);
+  const upcoming = element("section", "result");
+  upcoming.append(heading("Xuất sắp tới · khoản phải trả trong 7 ngày", due.length));
+  if (!due.length) upcoming.append(element("div", "empty", "Không có khoản phải trả trong 7 ngày tới."));
+  for (const debt of due) upcoming.append(plainRow(debt.who + " · " + (debt.due_in_days < 0 ? "quá hạn " + (-debt.due_in_days) + " ngày" : debt.due_in_days === 0 ? "hạn hôm nay" : "còn " + debt.due_in_days + " ngày"), debt.amount_text));
+  const recent = element("section", "result");
+  recent.append(heading("Dòng tiền gần nhất"));
+  for (const entry of finance.recent.slice(0, 8))
+    recent.append(plainRow(shortDay(entry.time.slice(0, 10)) + " · " + cut(entry.description, 80), (entry.kind === "XUẤT" ? "−" : "+") + formatMoney(entry.value)));
+  const more = moreBlock("finance-more", "Xem thêm · " + finance.debts.length + " khoản nợ đang mở, nhập xuất tám tuần");
   more.append(heading("Khoản nợ đang mở", finance.debts.length));
   for (const debt of finance.debts) more.append(plainRow(debt.who + " · hạn " + debt.due_text, debt.amount_text));
-  more.append(heading("Dòng tiền gần nhất"));
-  for (const entry of finance.recent.slice(0, 8))
-    more.append(plainRow(shortDay(entry.time.slice(0, 10)) + " · " + cut(entry.description, 80), (entry.kind === "XUẤT" ? "−" : "+") + formatMoney(entry.value)));
-  panel.append(more);
+  more.append(heading("Nhập và xuất theo tuần"));
+  for (const week of finance.weeks.slice().reverse()) more.append(plainRow(week.label + (week.current ? " (tuần này)" : ""), "+" + formatMoney(week.income) + " · −" + formatMoney(week.expense)));
+  panel.replaceChildren(stock, flow, upcoming, recent, more);
 }
-
 function renderMarket(report) {
   const market = report.market;
   const panel = document.getElementById("market");
@@ -418,38 +440,40 @@ function renderMarket(report) {
   panel.append(more);
 }
 
+/* Thẻ Đối tác: lời nhắc chăm sóc do thư ký chuẩn bị (sinh nhật, dịp đặc biệt, quá 30 ngày chưa liên lạc), mỗi lời nhắc kèm ba giải pháp */
+function reminderItem(reminder) {
+  const badge = reminder.in_days === null ? "" : reminder.in_days === 0 ? "hôm nay" : "còn " + reminder.in_days + " ngày";
+  const meta = reminder.kind === "chăm sóc lại" ? reminder.occasion : reminder.occasion + " · " + shortDay(reminder.day);
+  return item("partner-" + reminder.kind + "-" + reminder.name + "-" + reminder.occasion.replace(/\d+ ngày/, ""), personName(reminder.name), meta, badge, reminder.in_days === 0,
+    [{ label: "Ba giải pháp chăm sóc" + (reminder.options_written ? " (thư ký viết riêng cho người này)" : ""), options: reminder.options, reason: reminder.option_reason },
+     { label: "Tin gần nhất" + (reminder.last_day ? " (" + shortDay(reminder.last_day) + ")" : ""), lines: reminder.last_note ? [reminder.last_note] : [] }], reminder.source);
+}
 function renderPeople(report) {
   const people = report.people;
   const panel = document.getElementById("people");
-  rootBlocks(panel, "people", "Con người", people.verdict, people.tasks, people.verdict.evidence + ".", people.results);
-  const more = moreBlock("people-more", "Xem thêm · " + laterCount(people.tasks) + " việc sau, " + people.work_with.length + " người cần làm việc cùng, "
-    + people.care.length + " người cần chăm sóc, " + people.news.length + " tin mới");
-  laterTasks(more, "Con người", people.tasks);
-  more.append(heading("Cần làm việc với", people.work_with.length));
-  for (const person of people.work_with) {
-    const first = person.meetings[0] || person.tasks[0] || "";
-    const count = person.tasks.length + person.meetings.length;
-    more.append(item("work-" + person.name, personName(person.name), cut(first, 90), count > 1 ? count + " việc" : "", false,
-      [{ label: "Việc chung đang mở", lines: person.tasks }, { label: "Lịch hẹn", lines: person.meetings },
-       { label: "Tin gần nhất" + (person.last_day ? " (" + shortDay(person.last_day) + ")" : ""), lines: person.last_note ? [person.last_note] : [] }]));
+  const dated = people.reminders.filter(reminder => reminder.kind !== "chăm sóc lại");
+  const reconnect = people.reminders.filter(reminder => reminder.kind === "chăm sóc lại");
+  setTabState("people", dated.length, people.reminders.length ? people.reminders.length + " lời nhắc" : "Không có lời nhắc");
+  const days = element("section", "problems");
+  days.append(heading("Sinh nhật và dịp đặc biệt · 14 ngày tới", dated.length));
+  if (!dated.length) days.append(element("div", "empty", "Không có sinh nhật hay dịp đặc biệt nào trong 14 ngày tới."));
+  for (const reminder of dated) days.append(reminderItem(reminder));
+  days.append(element("div", "note", "Sổ người quen đã có ngày sinh nhật của " + people.birthday_known + " trên " + people.people.length
+    + " người; thư ký ghi thêm ngày sinh nhật và dịp đặc biệt khi thấy trong tin nhắn hoặc khi anh báo."));
+  const care = element("section", "result");
+  care.append(heading("Chăm sóc lại · quá 30 ngày chưa liên lạc", reconnect.length));
+  if (!reconnect.length) care.append(element("div", "empty", "Không có mối quan hệ nào quá 30 ngày chưa liên lạc."));
+  for (const reminder of reconnect.slice(0, 10)) care.append(reminderItem(reminder));
+  const blocks = [days, care];
+  if (reconnect.length > 10) {
+    const more = moreBlock("partner-more", "Xem thêm · " + (reconnect.length - 10) + " người cần chăm sóc lại");
+    for (const reminder of reconnect.slice(10)) more.append(reminderItem(reminder));
+    blocks.push(more);
   }
-  more.append(heading("Cần chăm sóc", people.care.length));
-  for (const person of people.care) {
-    more.append(item("care-" + person.name, personName(person.name), person.reasons[0].why, "", false,
-      [{ label: "Lý do", lines: person.reasons.map(reason => reason.why) },
-       { label: "Gợi ý", solution: [...new Set(person.reasons.map(reason => reason.solution))].join(" ") },
-       { label: "Tin gần nhất" + (person.last_day ? " (" + shortDay(person.last_day) + ")" : ""), lines: person.last_note ? [person.last_note] : [] }]));
-  }
-  more.append(heading("Tin mới 7 ngày", people.news.length));
-  for (const news of people.news) {
-    const text = news.text.replace(/^\d{4}-\d{2}-\d{2}\s*·\s*/, "");
-    more.append(item("news-" + sourceKey(news.source), personName(news.name), cut(text, 90), shortDay(news.day), false,
-      [{ label: "Nội dung", lines: [text] }], news.source));
-  }
-  panel.append(more);
+  panel.replaceChildren(...blocks);
 }
 
-/* Chọn thẻ: bấm, phím mũi tên trái phải, hoặc địa chỉ #tai-chinh, #thi-truong, #con-nguoi; nhớ thẻ đang xem */
+/* Chọn thẻ: bấm, phím mũi tên trái phải, hoặc địa chỉ #tai-chinh, #thi-truong, #doi-tac (địa chỉ cũ #con-nguoi mở thẻ Đối tác); nhớ thẻ đang xem */
 const tabs = [...document.querySelectorAll(".tab")];
 function showTab(tab, focus) {
   for (const other of tabs) {
@@ -473,6 +497,7 @@ tabs.forEach((tab, index) => {
 function tabFromAddress() {
   let wanted = location.hash.slice(1);
   if (!wanted) { try { wanted = localStorage.getItem("three-category-tab") || ""; } catch (error) { wanted = ""; } }
+  if (wanted === "con-nguoi") wanted = "doi-tac";
   return tabs.find(tab => tab.dataset.hash === wanted) || tabs[0];
 }
 window.addEventListener("hashchange", () => showTab(tabFromAddress(), false));

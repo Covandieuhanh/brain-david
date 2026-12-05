@@ -33,12 +33,13 @@
 | Phạm trù máy xếp nhầm | Mở việc thấy dòng "Máy xếp vào … theo nội dung việc; sai thì nhắn thư ký đổi" | Thư ký ghi ô phạm trù theo khung gốc ở tóm tắt sáng | Thấy xếp sai | Nhắn thư ký phạm trù đúng |
 | Việc tự chạy quá giờ chưa chạy | Trang báo "việc tự chạy quá giờ chưa chạy" | Máy canh lịch chạy bù ở lượt canh kế tiếp | Sau lượt chạy bù vẫn chưa chạy | Mở app Claude xem phiên của việc đó |
 
-## Danh bạ (phạm trù Con người)
+## Danh bạ (thẻ Đối tác, phạm trù Con người)
 
 | Vấn đề | Dấu hiệu | Máy hoặc thư ký tự xử lý | Cần David khi | Việc David làm |
 |---|---|---|---|---|
 | Một người có hai mục trong danh bạ | Tóm tắt có dòng "Mục danh bạ trùng" | Thư ký gộp ở tóm tắt sáng | Không rõ là cùng một người | Trả lời thư ký "cùng người" hoặc "khác người" |
-| Người có việc chung đang mở mà hơn 7 ngày chưa có tin | Trang báo "người có việc chung đang mở mà hơn 7 ngày chưa có tin" | Thư ký ghi trong ba phương án của việc đó câu hỏi tiến độ soạn sẵn ở `messages/prepared/`; thư ký không tự nhắn | Luôn, vì liên quan tới người khác | Tự gửi câu soạn sẵn; việc không còn cần thì nhắn thư ký đánh dấu bỏ |
+| Thẻ Đối tác không báo sinh nhật dù David biết sắp tới | Thẻ ghi "Sổ người quen đã có ngày sinh nhật của N trên M người" | Thư ký ghi `sinh nhật dd/mm` khi thấy trong tin nhắn | Ngày sinh nhật chưa có trong tin nào | Nhắn thư ký "sinh nhật anh X ngày dd/mm" |
+| Lời nhắc chăm sóc lại báo nhầm người đã liên lạc | Người vừa gặp vẫn nằm trong mục "Chăm sóc lại" | Thư ký ghi dòng mới có ngày `YYYY-MM-DD` vào mục người đó khi thấy tin hay cuộc gặp | Cuộc gặp không có trong tin nhắn | Nhắn thư ký "vừa gặp anh X" |
 
 ## Máy chủ trang và thư ký
 

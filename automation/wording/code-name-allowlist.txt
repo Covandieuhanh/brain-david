@@ -41,3 +41,4 @@ decodebytes
 getchannel putalpha lanczos
 getpixel
 dns ipaddress deque maxlen popleft popitem ip rfile
+dataset onkeydown commonpath casefold toordinal monthrange paid planned
