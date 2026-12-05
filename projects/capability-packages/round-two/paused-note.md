@@ -12,3 +12,6 @@ David nói "dừng lại làm tiếp sau", rồi "tiếp tục cho xong". Việc
 
 ## Còn chờ David
 - Câu hỏi mở của năng lực 2 (lịch theo dõi, bẫy lương ảo, luật thưởng, lời hứa thời gian chưa đo) và năng lực 3 (khoảng đệm 90 phút, thứ tự hạng, ngưỡng gấp).
+
+## Để bổ sung sau
+- David 05/12/2026: mỗi năng lực cần hai bộ quy trình, một quy trình chung để dùng cơ bản và một quy trình chi tiết theo thực tế David đang làm (hiện quy trình chi tiết chia theo ba hạng mục Tài chính, Thị trường, Con người với tiệm bánh mẫu). David nói "cứ lưu lại đó, sẽ bổ sung chi tiết sau"; năm bộ slide quy trình chung là đủ cho giai đoạn này. Khi làm: dữ liệu thật ghi ở bộ não công ty Veltrix, bản công khai che tên khách và số liệu nội bộ; đổi cách chia quy trình chi tiết cần David xác nhận hai lần.
