@@ -1,15 +1,20 @@
 // Mã của trang thiết kế giải pháp: hiện chín câu chọn nhanh, gửi mô tả để nhận ba giải pháp, gửi thông tin liên hệ khi khách đồng ý.
+// Mọi chữ được gán bằng textContent, không chèn mã HTML từ dữ liệu.
 const form = document.getElementById('form');
 const textBox = document.getElementById('text');
 const choicesBox = document.getElementById('choices');
 const submitButton = document.getElementById('submit');
 const errorBox = document.getElementById('error');
 const noticeBox = document.getElementById('notice');
+const resultsArea = document.getElementById('results-area');
 const resultsBox = document.getElementById('results');
 const contactBox = document.getElementById('contact');
 const leadForm = document.getElementById('lead-form');
 const leadError = document.getElementById('lead-error');
 const leadButton = document.getElementById('lead-submit');
+const selectedCount = document.getElementById('selected-count');
+// Trang đặt data-fold-later="true" trên thẻ body thì giải pháp ưu tiên hai và ba thu gọn, khách bấm để mở.
+const foldLater = document.body.dataset.foldLater === 'true';
 let lastSolutions = [];
 
 function element(tag, className, text) {
@@ -30,22 +35,49 @@ function selectedChoices() {
   return [...choicesBox.querySelectorAll('input:checked')].map((input) => Number(input.value));
 }
 
+function updateSelectedCount() {
+  if (!selectedCount) return;
+  const count = selectedChoices().length;
+  selectedCount.textContent = count ? `Đã chọn ${count} câu` : '';
+}
+
+function buildBlock(label, content) {
+  const block = element('div', 'block');
+  block.append(element('p', 'label', label));
+  block.append(content);
+  return block;
+}
+
 function buildCard(result, index) {
   const card = element('article', index === 0 ? 'card first' : 'card');
-  card.append(element('p', 'priority', result.priority));
-  card.append(element('h2', '', 'Giải pháp ' + result.name));
-  card.append(element('p', 'plain-name', result.market_name));
-  card.append(element('p', 'label', 'Vì sao'), element('p', '', result.reason));
-  card.append(element('p', 'label', 'Bạn nhận được'), element('p', '', result.benefit));
-  card.append(element('p', 'label', 'Làm trong 7 ngày'));
-  const list = element('ol');
+  card.dataset.rank = String(index + 1);
+  const head = element('div', 'card-head');
+  head.append(element('span', 'rank', String(index + 1)));
+  const titles = element('div', 'titles');
+  titles.append(element('p', 'priority', result.priority));
+  titles.append(element('h3', 'title', 'Giải pháp ' + result.name));
+  titles.append(element('p', 'plain-name', result.market_name));
+  head.append(titles);
+  const body = element('div', 'card-body');
+  body.append(buildBlock('Vì sao', element('p', 'reason', result.reason)));
+  body.append(buildBlock('Bạn nhận được', element('p', 'benefit', result.benefit)));
+  const list = element('ol', 'steps');
   result.seven_days.forEach((step) => list.append(element('li', '', step)));
-  card.append(list);
+  body.append(buildBlock('Làm trong 7 ngày', list));
+  if (foldLater && index > 0) {
+    const details = element('details', 'fold');
+    const summary = element('summary');
+    summary.append(head);
+    details.append(summary, body);
+    card.append(details);
+  } else {
+    card.append(head, body);
+  }
   return card;
 }
 
 function showNeedMore(data) {
-  resultsBox.hidden = true;
+  resultsArea.hidden = true;
   contactBox.hidden = true;
   noticeBox.textContent = data.message;
   noticeBox.hidden = false;
@@ -55,10 +87,11 @@ function showNeedMore(data) {
 function showResults(data) {
   noticeBox.hidden = true;
   resultsBox.replaceChildren(...data.results.map(buildCard));
-  resultsBox.hidden = false;
+  resultsArea.hidden = false;
   contactBox.hidden = false;
   lastSolutions = data.results.map((result) => result.number);
-  resultsBox.scrollIntoView({behavior: 'smooth', block: 'start'});
+  document.body.classList.add('has-results');
+  resultsArea.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 
 form.addEventListener('submit', async (event) => {
@@ -94,13 +127,15 @@ leadForm.addEventListener('submit', async (event) => {
   }
 });
 
+choicesBox.addEventListener('change', updateSelectedCount);
+
 fetch('/questions').then((response) => response.json()).then((list) => {
   list.forEach((item) => {
     const label = element('label', 'choice');
     const input = element('input');
     input.type = 'checkbox';
     input.value = item.number;
-    label.append(input, element('span', '', item.question));
+    label.append(input, element('span', 'choice-text', item.question));
     choicesBox.append(label);
   });
   submitButton.disabled = false;
