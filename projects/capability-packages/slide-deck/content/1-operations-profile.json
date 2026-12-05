@@ -1,15 +1,15 @@
 {
-  "name": "1-ai-brain",
-  "title": "Hồ sơ công ty cho AI · quy trình bảy bước",
-  "short_name": "Hồ sơ công ty cho AI",
+  "name": "1-operations-profile",
+  "title": "Hồ sơ vận hành số · quy trình bảy bước",
+  "short_name": "Hồ sơ vận hành số",
   "steps": ["Viết bài kiểm", "Tạo năm tệp", "Phỏng vấn", "Chủ duyệt", "Nạp hồ sơ", "Kiểm bằng AI mới", "Sửa và giữ mới"],
   "cover_icons": ["brain", "file", "chat", "check", "shield"],
   "slides": [
     {
       "kind": "cover",
       "kicker": "Năng lực 1 · Quy trình bảy bước",
-      "title": "Hồ sơ công ty<br>cho AI",
-      "subtitle": "Hai giờ viết năm tệp chữ, mọi AI và mọi nhân viên trả lời đúng một chuẩn của công ty.",
+      "title": "Hồ sơ<br>vận hành số",
+      "subtitle": "Hai giờ viết năm tệp chữ, mọi nhân viên và mọi phần mềm của công ty trả lời đúng một chuẩn.",
       "notes": "Giới thiệu năng lực 1. Người xem sẽ biết cách làm năm tệp hồ sơ, cách kiểm và cách giữ hồ sơ luôn mới. Video này đi theo đúng thứ tự slide."
     },
     {

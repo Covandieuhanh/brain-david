@@ -1,8 +1,8 @@
 ---
-description: "Quy trình chi tiết phạm trù Tài chính của năng lực Bộ não cho AI: thêm tệp 05-finance.md (bảng giá, điều khoản thanh toán, hạn mức giảm giá, mẫu báo giá), tách số liệu nội bộ ra ngoài hồ sơ khách thấy, câu kiểm và việc mẫu soạn báo giá; giữ nguyên bảy bước của quy trình chung."
+description: "Quy trình chi tiết phạm trù Tài chính của năng lực Hồ sơ vận hành số: thêm tệp 05-finance.md (bảng giá, điều khoản thanh toán, hạn mức giảm giá, mẫu báo giá), tách số liệu nội bộ ra ngoài hồ sơ khách thấy, câu kiểm và việc mẫu soạn báo giá; giữ nguyên bảy bước của quy trình chung."
 ---
 
-# Hồ sơ công ty cho AI: chi tiết phạm trù Tài chính
+# Hồ sơ vận hành số: chi tiết phạm trù Tài chính
 
 **Phạm trù này trả lời câu hỏi của chủ doanh nghiệp:** tiền vào, tiền ra thế nào, và AI được nói gì về tiền với ai.
 

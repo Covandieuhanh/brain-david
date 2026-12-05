@@ -1,8 +1,8 @@
 ---
-description: "Quy trình chi tiết phạm trù Thị trường của năng lực Thư ký AI cho tin nhắn: thêm bảng khách vào bảng tổng hợp (khách đang chờ, thời gian chờ, hỏi lần mấy, khách hỏi chưa chốt và lịch hỏi lại), câu trả lời soạn sẵn đúng giọng có bước tiếp theo, không sót khách nào; giữ nguyên bảy bước của quy trình chung."
+description: "Quy trình chi tiết phạm trù Thị trường của năng lực Thư ký tin nhắn: thêm bảng khách vào bảng tổng hợp (khách đang chờ, thời gian chờ, hỏi lần mấy, khách hỏi chưa chốt và lịch hỏi lại), câu trả lời soạn sẵn đúng giọng có bước tiếp theo, không sót khách nào; giữ nguyên bảy bước của quy trình chung."
 ---
 
-# Thư ký AI cho tin nhắn: chi tiết phạm trù Thị trường
+# Thư ký tin nhắn: chi tiết phạm trù Thị trường
 
 **Phạm trù này trả lời câu hỏi của chủ doanh nghiệp:** hôm nay khách nào đang chờ mình, khách nào hỏi rồi chưa mua, và mình trả lời khách có đúng chất công ty không.
 

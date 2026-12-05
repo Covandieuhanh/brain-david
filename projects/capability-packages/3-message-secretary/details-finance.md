@@ -1,8 +1,8 @@
 ---
-description: "Quy trình chi tiết phạm trù Tài chính của năng lực Thư ký AI cho tin nhắn: thêm bảng tiền vào bảng tổng hợp (khách báo đã chuyển, khách hẹn trả, nhà cung cấp nhắc nợ, xin thông tin chuyển khoản, chênh lệch két), người giữ tiền tự đối chiếu, không đưa số tài khoản vào AI, việc tiền không bao giờ bị coi là đã hoàn thành chỉ vì im lặng; giữ nguyên bảy bước của quy trình chung."
+description: "Quy trình chi tiết phạm trù Tài chính của năng lực Thư ký tin nhắn: thêm bảng tiền vào bảng tổng hợp (khách báo đã chuyển, khách hẹn trả, nhà cung cấp nhắc nợ, xin thông tin chuyển khoản, chênh lệch két), người giữ tiền tự đối chiếu, không đưa số tài khoản vào AI, việc tiền không bao giờ bị coi là đã hoàn thành chỉ vì im lặng; giữ nguyên bảy bước của quy trình chung."
 ---
 
-# Thư ký AI cho tin nhắn: chi tiết phạm trù Tài chính
+# Thư ký tin nhắn: chi tiết phạm trù Tài chính
 
 **Phạm trù này trả lời câu hỏi của chủ doanh nghiệp:** hôm nay tiền nào đã vào, tiền nào khách hẹn mà chưa vào, tiền nào mình phải trả và hạn khi nào.
 

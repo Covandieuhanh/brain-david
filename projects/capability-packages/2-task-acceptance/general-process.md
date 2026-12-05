@@ -26,7 +26,7 @@ Một lần trả lại là một phiếu trả lại liệt kê **mọi** tiêu
 
 - **Người:** người giao (chủ hoặc quản lý), người nhận (nhân viên hoặc AI), người nghiệm thu (thường là người giao; việc quan trọng thì là một người khác người làm).
 - **Thời gian:** khoảng 15 phút viết và thử phiếu; khoảng 5 phút nghiệm thu mỗi lần nộp.
-- **Tài liệu có sẵn (có gì dùng nấy):** lời kể của người giao về việc (ghi âm, tin nhắn, ghi chép), đơn hàng hay tin nhắn khách liên quan, bảng giá và chính sách, hồ sơ công ty cho AI nếu có, một kết quả mẫu đã đạt nếu có.
+- **Tài liệu có sẵn (có gì dùng nấy):** lời kể của người giao về việc (ghi âm, tin nhắn, ghi chép), đơn hàng hay tin nhắn khách liên quan, bảng giá và chính sách, hồ sơ vận hành số nếu có, một kết quả mẫu đã đạt nếu có.
 - **Công cụ:** hai cuộc trò chuyện AI bản miễn phí (ChatGPT, Gemini, Claude hoặc AI tương tự): một để viết phiếu, một mới hoàn toàn để thử phiếu; Google Docs hoặc Google Sheets để lưu phiếu và bảng kiểm; Zalo để người giao tự gửi phiếu cho nhân viên.
 
 ## 4. Phiếu giao việc gồm bảy phần

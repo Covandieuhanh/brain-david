@@ -1123,3 +1123,4 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | lo-profile | libreoffice-profile | thư mục hồ sơ LibreOffice chạy ngầm của app Mở Tài Liệu |
 | lo-sua | libreoffice-edit | thư mục tạm khi LibreOffice chuyển tệp để sửa trong app Mở Tài Liệu |
 | launchd.err | launchd-error.log | nhật ký lỗi launchd của bot Sổ nhớ |
+| 1-ai-brain | 1-operations-profile | thư mục năng lực 1 Hồ sơ vận hành số trong gói quy trình năm năng lực (David 05/12/2026: công việc ghi là giải pháp công nghệ, không đặt chữ AI trong tên) |

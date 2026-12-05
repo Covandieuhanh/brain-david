@@ -1,8 +1,8 @@
 ---
-description: "Quy trình chi tiết phạm trù Con người của năng lực Thư ký AI cho tin nhắn: thêm bảng việc nội bộ vào bảng tổng hợp (việc gom từ nhóm nhân viên, nghỉ và đổi ca, lời hứa của nhân viên, mỗi việc đúng một người, một hạn, một kết quả), câu nhắc hạn soạn sẵn cho người quản lý tự gửi, không ghi đời tư hay đánh giá cá nhân; giữ nguyên bảy bước của quy trình chung."
+description: "Quy trình chi tiết phạm trù Con người của năng lực Thư ký tin nhắn: thêm bảng việc nội bộ vào bảng tổng hợp (việc gom từ nhóm nhân viên, nghỉ và đổi ca, lời hứa của nhân viên, mỗi việc đúng một người, một hạn, một kết quả), câu nhắc hạn soạn sẵn cho người quản lý tự gửi, không ghi đời tư hay đánh giá cá nhân; giữ nguyên bảy bước của quy trình chung."
 ---
 
-# Thư ký AI cho tin nhắn: chi tiết phạm trù Con người
+# Thư ký tin nhắn: chi tiết phạm trù Con người
 
 **Phạm trù này trả lời câu hỏi của chủ doanh nghiệp:** trong nhóm nhân viên hôm nay ai nhận việc gì, hạn khi nào, ai đang chờ ai quyết, và việc nào đang trôi.
 

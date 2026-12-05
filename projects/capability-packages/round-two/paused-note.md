@@ -8,5 +8,5 @@ David nói "dừng lại làm tiếp sau", rồi "tiếp tục cho xong". Việc
 - Năm bộ slide giảng có sơ đồ, xuất PDF đủ nội dung mỗi trang, ở `slide-deck/<tên năng lực>/`.
 
 ## Còn chờ David
-- Tên bộ slide năng lực 1 "Hồ sơ công ty cho AI" có chữ "AI" (đó là tên quà tặng phễu): David quyết giữ hay đổi.
+- Tên bộ slide năng lực 1 "Hồ sơ vận hành số" có chữ "AI" (đó là tên quà tặng phễu): David quyết giữ hay đổi.
 - Câu hỏi mở của năng lực 2 (lịch theo dõi, bẫy lương ảo, luật thưởng, lời hứa thời gian chưa đo) và năng lực 3 (khoảng đệm 90 phút, thứ tự hạng, ngưỡng gấp).

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Dựng lại một bộ slide giảng quy trình, kiểm chữ tràn khung, xuất PDF, chụp từng slide và ghép tờ xem nhanh.
-# Chạy: bash render-slide-deck.sh <tên gói>   (ví dụ 1-ai-brain; cần Google Chrome hoặc Chromium; tờ xem nhanh cần ffmpeg)
+# Chạy: bash render-slide-deck.sh <tên gói>   (ví dụ 1-operations-profile; cần Google Chrome hoặc Chromium; tờ xem nhanh cần ffmpeg)
 # Kết quả trong thư mục <tên gói>/: index.html, <tên gói>-slides.pdf, contact-sheet.jpg, screenshot/slide-XX.png (không đưa lên GitHub)
 set -euo pipefail
 cd "$(dirname "$0")"
-NAME="${1:?Ghi tên gói, ví dụ 1-ai-brain}"
+NAME="${1:?Ghi tên gói, ví dụ 1-operations-profile}"
 python3 -I build-slide-deck.py "content/$NAME.json"
 
 CHROME="${CHROME:-}"

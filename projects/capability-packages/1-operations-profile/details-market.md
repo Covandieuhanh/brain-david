@@ -1,8 +1,8 @@
 ---
-description: "Quy trình chi tiết phạm trù Thị trường của năng lực Bộ não cho AI: thêm tệp 05-market.md (nhóm khách, nhu cầu, câu khách hay hỏi kèm câu trả lời chuẩn, kênh, điểm khác biệt), câu kiểm và việc mẫu trả lời ba tin nhắn khách; giữ nguyên bảy bước của quy trình chung."
+description: "Quy trình chi tiết phạm trù Thị trường của năng lực Hồ sơ vận hành số: thêm tệp 05-market.md (nhóm khách, nhu cầu, câu khách hay hỏi kèm câu trả lời chuẩn, kênh, điểm khác biệt), câu kiểm và việc mẫu trả lời ba tin nhắn khách; giữ nguyên bảy bước của quy trình chung."
 ---
 
-# Hồ sơ công ty cho AI: chi tiết phạm trù Thị trường
+# Hồ sơ vận hành số: chi tiết phạm trù Thị trường
 
 **Phạm trù này trả lời câu hỏi của chủ doanh nghiệp:** khách là ai, cần gì, tìm thấy mình ở đâu, và trả lời khách thế nào cho đúng chất công ty.
 

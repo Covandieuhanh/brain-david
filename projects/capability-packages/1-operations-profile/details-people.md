@@ -1,8 +1,8 @@
 ---
-description: "Quy trình chi tiết phạm trù Con người của năng lực Bộ não cho AI: thêm tệp 05-people.md (vai trò, ai quyết gì, giao ca, lộ trình nhân viên mới, luật nội bộ), câu kiểm và việc mẫu trả lời câu hỏi của nhân viên mới; không lưu thông tin cá nhân nhân viên; giữ nguyên bảy bước của quy trình chung."
+description: "Quy trình chi tiết phạm trù Con người của năng lực Hồ sơ vận hành số: thêm tệp 05-people.md (vai trò, ai quyết gì, giao ca, lộ trình nhân viên mới, luật nội bộ), câu kiểm và việc mẫu trả lời câu hỏi của nhân viên mới; không lưu thông tin cá nhân nhân viên; giữ nguyên bảy bước của quy trình chung."
 ---
 
-# Hồ sơ công ty cho AI: chi tiết phạm trù Con người
+# Hồ sơ vận hành số: chi tiết phạm trù Con người
 
 **Phạm trù này trả lời câu hỏi của chủ doanh nghiệp:** ai làm gì, làm tới đâu thì xong, ai quyết việc gì, và người mới học việc thế nào.
 

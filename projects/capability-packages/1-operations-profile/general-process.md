@@ -1,14 +1,14 @@
 ---
-description: "Quy trình chung năng lực Bộ não cho AI: chủ doanh nghiệp dựng hồ sơ công ty bằng năm tệp chữ để bất kỳ AI nào đọc là hiểu công ty và làm việc đúng cách; bảy bước, mẫu điền, câu lệnh, bài kiểm bằng AI mới, công cụ miễn phí trước."
+description: "Quy trình chung năng lực Hồ sơ vận hành số: chủ doanh nghiệp dựng hồ sơ công ty bằng năm tệp chữ để bất kỳ AI nào đọc là hiểu công ty và làm việc đúng cách; bảy bước, mẫu điền, câu lệnh, bài kiểm bằng AI mới, công cụ miễn phí trước."
 ---
 
-# Hồ sơ công ty cho AI: quy trình chung
+# Hồ sơ vận hành số: quy trình chung
 
 Tệp này tự đủ: người đọc không cần tài liệu nào khác. Người làm theo có thể là chủ doanh nghiệp, nhân viên được giao, hoặc một AI được giao giúp chủ doanh nghiệp.
 
 ## 1. Lời hứa
 
-Sau khoảng 2 giờ, doanh nghiệp có một **hồ sơ công ty cho AI** gồm năm tệp chữ. Mở một AI mới hoàn toàn, đưa năm tệp này vào, AI:
+Sau khoảng 2 giờ, doanh nghiệp có một **hồ sơ vận hành số** gồm năm tệp chữ. Mở một AI mới hoàn toàn, đưa năm tệp này vào, AI:
 - trả lời đúng **ít nhất 9 trên 10 câu hỏi** về công ty (câu hỏi do chủ doanh nghiệp viết trước, đáp án giữ riêng);
 - làm được **một việc mẫu** (ví dụ soạn câu trả lời cho khách hỏi giá) mà chủ doanh nghiệp dùng được sau khi sửa **nhiều nhất một chỗ**.
 
@@ -163,7 +163,7 @@ Ai quyết: … · Hoàn thành khi: …
 
 **Câu lệnh 1, phỏng vấn để điền hồ sơ:**
 ```
-Bạn là trợ lý dựng hồ sơ công ty cho AI. Tôi đã tải năm tệp mẫu (00-read-first.md, 01-company.md, 02-voice.md, 03-processes.md, 04-status.md) và tài liệu có sẵn của công ty.
+Bạn là trợ lý dựng hồ sơ vận hành số. Tôi đã tải năm tệp mẫu (00-read-first.md, 01-company.md, 02-voice.md, 03-processes.md, 04-status.md) và tài liệu có sẵn của công ty.
 1. Đọc tài liệu có sẵn, điền trước những gì đã có vào đúng tệp.
 2. Hỏi tôi phần còn thiếu, mỗi lượt tối đa 3 câu, theo thứ tự: công ty và sản phẩm, giá và chính sách, khách hàng, cách nói chuyện (xin tôi ba câu trả lời khách thật mà tôi ưng), các việc lặp lại, trạng thái hiện tại.
 3. Không tự nghĩ ra sự thật. Điều tôi chưa trả lời thì ghi "chưa có".

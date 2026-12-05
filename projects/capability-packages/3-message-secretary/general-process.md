@@ -1,8 +1,8 @@
 ---
-description: "Quy trình chung năng lực Thư ký AI cho tin nhắn: mỗi ngày người trực chép tin nhắn trong ngày (đã che số điện thoại, số tài khoản) đưa cho AI; AI lập bảng tổng hợp tách việc cần làm khỏi tin chỉ để biết, không sót khách chưa được trả lời, soạn sẵn câu trả lời theo giọng công ty, nhắc việc im lặng quá 3 ngày; AI không bao giờ tự gửi tin; bảy bước cộng một lần kiểm tin giữa ngày, mẫu điền, câu lệnh, công cụ miễn phí trước."
+description: "Quy trình chung năng lực Thư ký tin nhắn: mỗi ngày người trực chép tin nhắn trong ngày (đã che số điện thoại, số tài khoản) đưa cho AI; AI lập bảng tổng hợp tách việc cần làm khỏi tin chỉ để biết, không sót khách chưa được trả lời, soạn sẵn câu trả lời theo giọng công ty, nhắc việc im lặng quá 3 ngày; AI không bao giờ tự gửi tin; bảy bước cộng một lần kiểm tin giữa ngày, mẫu điền, câu lệnh, công cụ miễn phí trước."
 ---
 
-# Thư ký AI cho tin nhắn: quy trình chung
+# Thư ký tin nhắn: quy trình chung
 
 Tệp này tự đủ: người đọc không cần tài liệu nào khác. Người làm theo có thể là chủ doanh nghiệp, người trực tin nhắn, hoặc một AI được giao giúp họ.
 
@@ -27,7 +27,7 @@ Lần chuẩn bị đầu tiên mất khoảng 45 phút và chỉ làm một l�
 ## 3. Đầu vào
 
 - **Người:** một người trực tin nhắn (chủ hoặc nhân viên được giao), mỗi ngày hai lần vào giờ cố định theo ca: kiểm giữa ngày và tổng hợp cuối ngày (mục 5b "Kiểm tin giữa ngày").
-- **Tài liệu có sẵn:** bảng giá, chính sách, vài câu trả lời khách mà chủ ưng (hoặc hồ sơ công ty cho AI nếu đã có); danh sách người và việc mỗi người phụ trách.
+- **Tài liệu có sẵn:** bảng giá, chính sách, vài câu trả lời khách mà chủ ưng (hoặc hồ sơ vận hành số nếu đã có); danh sách người và việc mỗi người phụ trách.
 - **Công cụ:** một AI trò chuyện bản miễn phí (ChatGPT, Gemini, Claude hoặc AI tương tự); Zalo bản máy tính hoặc Zalo trên web, Messenger trên máy tính để chép tin; Google Sheets hoặc Google Docs để giữ sổ việc mở.
 
 ## 4. Ba tệp của thư ký
@@ -41,7 +41,7 @@ Lần chuẩn bị đầu tiên mất khoảng 45 phút và chỉ làm một l�
 ## 5. Bảy bước
 
 ### Bước 1. Chuẩn bị một lần: tệp thư ký và sổ việc mở
-- **Làm gì:** điền `secretary-setup.md` theo mẫu ở mục 6 "Mẫu điền". Phần giá và giọng: có hồ sơ công ty cho AI thì ghi "xem hồ sơ công ty" và đưa kèm; chưa có thì dán bảng giá, chính sách và ba câu trả lời khách mà chủ ưng. Phần người phụ trách: mỗi loại tin (khách hỏi giá, đặt hàng, phàn nàn, đơn lớn, tin tiền, gửi thông tin chuyển khoản, nhà cung cấp, nghỉ và đổi ca, chênh lệch két hay thiếu tiền, việc nội bộ) ghi đúng **một** người hoặc một vai có tên. Loại tin có nhiều người theo ca thì ghi quy tắc chọn một người (ví dụ: tin còn tồn sau 14 giờ thuộc người ca chiều). Cột người quyết chỉ ghi người chịu trách nhiệm quyết; chủ nói "báo tôi" thì chủ là người phụ trách. Lời chủ trong đầu vào đứng trên mặc định của mẫu; hồ sơ công ty và lời chủ mâu thuẫn nhau thì ghi cả hai, hỏi chủ, tạm theo lời chủ. Tên người phụ trách chỉ lấy từ lời chủ hoặc hồ sơ công ty, không tự đề xuất tên. Việc trong sổ mà người phụ trách đã hết ca tại giờ tổng hợp thì giữ tên người đó ở cột người phụ trách và ghi thêm "người nhận thay: <người trực ca kế tiếp>" khi tệp thư ký đã có quy tắc bàn giao ca; chưa có quy tắc thì thêm một dòng "hỏi chủ" ai nhận thay. Tạo sổ việc mở theo mẫu; công ty đã có sổ việc đang mở thì chép các dòng đó vào mẫu thay vì để trống.
+- **Làm gì:** điền `secretary-setup.md` theo mẫu ở mục 6 "Mẫu điền". Phần giá và giọng: có hồ sơ vận hành số thì ghi "xem hồ sơ công ty" và đưa kèm; chưa có thì dán bảng giá, chính sách và ba câu trả lời khách mà chủ ưng. Phần người phụ trách: mỗi loại tin (khách hỏi giá, đặt hàng, phàn nàn, đơn lớn, tin tiền, gửi thông tin chuyển khoản, nhà cung cấp, nghỉ và đổi ca, chênh lệch két hay thiếu tiền, việc nội bộ) ghi đúng **một** người hoặc một vai có tên. Loại tin có nhiều người theo ca thì ghi quy tắc chọn một người (ví dụ: tin còn tồn sau 14 giờ thuộc người ca chiều). Cột người quyết chỉ ghi người chịu trách nhiệm quyết; chủ nói "báo tôi" thì chủ là người phụ trách. Lời chủ trong đầu vào đứng trên mặc định của mẫu; hồ sơ công ty và lời chủ mâu thuẫn nhau thì ghi cả hai, hỏi chủ, tạm theo lời chủ. Tên người phụ trách chỉ lấy từ lời chủ hoặc hồ sơ công ty, không tự đề xuất tên. Việc trong sổ mà người phụ trách đã hết ca tại giờ tổng hợp thì giữ tên người đó ở cột người phụ trách và ghi thêm "người nhận thay: <người trực ca kế tiếp>" khi tệp thư ký đã có quy tắc bàn giao ca; chưa có quy tắc thì thêm một dòng "hỏi chủ" ai nhận thay. Tạo sổ việc mở theo mẫu; công ty đã có sổ việc đang mở thì chép các dòng đó vào mẫu thay vì để trống.
 - **Vì sao:** AI chỉ giao việc đúng người và trả lời đúng giá khi đã được nói trước; thiếu bảng này, AI ghi "cả nhóm" hoặc tự đoán giá.
 - **Câu lệnh hoặc mẫu:** mẫu `secretary-setup.md` và mẫu sổ việc mở ở mục 6 "Mẫu điền".
 - **Hoàn thành khi:** mọi loại tin trong bảng có một người tên cụ thể; có giờ kiểm giữa ngày và giờ tổng hợp cuối ngày cố định theo ca (mục 5b "Kiểm tin giữa ngày"); sổ việc mở đã có tiêu đề cột và đã chép các việc đang mở của công ty (nếu có).
