@@ -52,3 +52,7 @@ Chạy `python3 -I tests/test_full_cycle.py` và `python3 -I tests/capture_scree
 - Vòng lặp tạo ô nhập dùng điều kiện tự tăng, làm treo trang.
 - Kiểm quyền theo tên chặng thay cho theo dữ liệu: một việc quay về chặng cũ (bị trả lại, mở vòng mới) vẫn mang dữ liệu của chặng sau, nên điều kiện "đang ở chặng đầu" mở ra đường vòng bỏ qua duyệt và nghiệm thu. Điều kiện phải hỏi thẳng dữ liệu (đã có kế hoạch chưa, vòng thứ mấy).
 - Phần mềm có hai vai chuyển tay nhau: bài thử phải có điểm kiểm cho từng vai cố làm phần của vai kia ở từng chặng, và cho việc đổi người giữa chừng.
+- Nhiều người cùng sửa một bản ghi: đặt một số phiên bản tăng sau mọi thay đổi (dùng trigger của cơ sở dữ liệu) và bắt mọi biểu mẫu của bản ghi đó mang số phiên bản ngay từ bản đầu. Dấu băm theo từng trường luôn sót ca (trùng dấu, nội dung quay về như cũ).
+- Danh sách con sửa được (các bước của một việc): ghép theo mã của từng dòng, không ghép theo tên hay theo vị trí; hai dòng trùng tên hoặc đổi thứ tự sẽ nhận nhầm tiến độ của nhau.
+- Máy chủ gửi phản hồi trước khi ghi xong cơ sở dữ liệu: giữ phản hồi lại và chỉ gửi sau khi giao dịch ghi hoàn tất; lấy khoá ghi trước rồi mới đọc phiên và quyền.
+- Soát chéo nhiều lượt bằng hai AI: ghi các quy ước đã chốt và giới hạn của bản chạy trên máy vào mục "Điểm đã biết" của tệp yêu cầu soát. Thiếu mục này thì các lượt soát đề xuất hai hướng ngược nhau cho cùng một điểm và vòng sửa không dừng.
