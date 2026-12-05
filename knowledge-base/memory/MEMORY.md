@@ -35,7 +35,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 - [Thêm việc không phá việc cũ](rule-new-work-keeps-old-work.md) — việc mới không làm hỏng việc cũ, chỉ sửa phần cũ khi kế hoạch ghi rõ; sửa xong tự thử lại việc cũ; mọi thứ tự động (19/11)
 - [Học từ hình mẫu đã thành công](rule-learn-from-role-models.md) — làm gì cũng tra và nghiên cứu hình mẫu trước (ít nhất 5, việc lớn 10), sao chép rồi cải tiến; bản đồ `knowledge-base/role-models/` theo cây từ mục lớn xuống mục nhỏ; giao kết quả kèm đối chiếu (23/11); sản phẩm cho khán giả thì tiêu chí lấy từ khán giả của hình mẫu cùng thể loại (03/12)
 - [Báo cáo theo ba phạm trù](rule-report-by-three-categories.md) — kết quả gọn, vấn đề chi tiết kèm giải pháp; Tài chính nhập xuất tồn, Thị trường việc cần làm, Con người cần làm việc với ai và chăm sóc ai; mọi việc luôn xếp theo khung gốc (05/12)
-- [Luật chia ba](rule-of-three.md) — khi phân loại hay đưa lựa chọn, mục nhỏ hơn phạm trù chia làm ba: ba hạng mục, ba cấp độ ưu tiên, ba phương án đề xuất đứng đầu; chuỗi bước giữ nguyên; là lớp thêm bên trong gốc Kết quả hoặc Vấn đề, đụng nhau thì gốc thắng, trang tổng chỉ hiện Vấn đề và Kết quả (05/12)
+- [Luật chia ba](rule-of-three.md) — khi phân loại hay đưa lựa chọn, mục nhỏ hơn phạm trù chia làm ba: ba hạng mục, ba cấp độ ưu tiên, ba phương án đề xuất đứng đầu; chuỗi bước giữ nguyên; là lớp thêm bên trong vòng gốc Vấn đề, Giải pháp, Kết quả, đụng nhau thì gốc thắng; trang tổng hiện Vấn đề kèm ba giải pháp gợi ý và Kết quả kèm giải pháp đã thực thi (05/12)
 - [Tự hỏi khi mơ hồ](rule-ask-yourself-when-unclear.md) — 6 tín hiệu phải tự dừng để hỏi, kể cả giữa chừng (05/11)
 
 ## Bộ não và GitHub

@@ -102,6 +102,13 @@
   .problems h3 { border-bottom: 2px solid var(--copper); padding-bottom: 6px; margin-bottom: 0; }
   .result h3 { color: var(--ink); border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 0; }
   .result p { margin: 10px 0 0; font-size: 19px; color: var(--ink); }
+  .result > .part { font: 600 15px/1.3 var(--body); color: var(--ink-soft); margin: 18px 0 4px; }
+  .done { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .done-top { display: flex; justify-content: space-between; gap: 12px; }
+  .done-title { font-weight: 600; color: var(--ink); }
+  .done-day { color: var(--ink-soft); white-space: nowrap; }
+  .done-row { margin-top: 4px; }
+  .done-label { color: var(--ink-soft); }
   details.more h3 { margin-top: 18px; }
 
   details.more { margin-top: 22px; border-top: 1px solid var(--line); }
@@ -282,7 +289,8 @@ function heading(text, count) {
 }
 
 /* Gốc của trang là vòng Kết quả hoặc Vấn đề (knowledge-base/root-thinking.md mục 2). Mỗi phạm trù chỉ hiện hai khối gốc:
-   khối Vấn đề (vấn đề máy phát hiện, việc quá hạn và việc làm ngay, kèm phương án) và khối Kết quả một dòng.
+   khối Vấn đề (vấn đề máy phát hiện, việc quá hạn và việc làm ngay, kèm ba giải pháp gợi ý) và khối Kết quả
+   (một dòng tổng hợp và việc hoàn thành trong bảy ngày gần nhất, mỗi việc gồm vấn đề, giải pháp đã thực thi và kết quả).
    Phần thêm (việc lên lịch, việc theo dõi, sổ chi tiết) gập trong một mục "Xem thêm" ở cuối, để không đá vào phần gốc.
    Hạng mục của luật chia ba chỉ để thư ký phân loại trong sổ, trang không hiện thẻ con theo hạng mục. */
 
@@ -309,7 +317,7 @@ function taskItem(category, task) {
 }
 
 /* Hai khối gốc: Vấn đề rồi Kết quả. Trả về số vấn đề để ghi lên thanh thẻ */
-function rootBlocks(panel, id, category, verdict, tasks, resultText) {
+function rootBlocks(panel, id, category, verdict, tasks, resultText, results) {
   const problems = systemProblems(verdict), now = nowTasks(tasks);
   const count = problems.length + now.length;
   setTabState(id, count);
@@ -326,7 +334,34 @@ function rootBlocks(panel, id, category, verdict, tasks, resultText) {
   const result = element("section", "result");
   result.append(heading("Kết quả"));
   result.append(element("p", "", resultText));
+  result.append(element("div", "part", "Việc đã hoàn thành trong bảy ngày gần nhất (" + results.length + ")"));
+  if (!results.length) result.append(element("div", "empty", "Chưa có việc nào hoàn thành trong bảy ngày gần nhất."));
+  for (const done of results) result.append(resultItem(done));
   panel.replaceChildren(block, result);
+}
+
+/* Một việc đã hoàn thành theo vòng gốc: vấn đề, giải pháp đã thực thi, kết quả; hiện sẵn, không cần bấm mở.
+   Thư ký chưa ghi ô nào thì nói rõ, vì tóm tắt sáng của thư ký sẽ hỏi anh một câu để ghi bổ sung */
+function resultItem(done) {
+  const card = element("div", "done");
+  const top = element("div", "done-top");
+  top.append(element("span", "done-title", done.title), element("span", "done-day", "xong " + shortDay(done.finished_day)));
+  card.append(top);
+  const executed = done.executed ? done.executed + (done.executed_written ? "" : " (theo phương án anh đã chọn, thư ký chưa ghi cách làm)")
+    : "Thư ký chưa ghi; thư ký sẽ hỏi anh một câu để ghi bổ sung.";
+  const outcome = done.outcome ? done.outcome + (done.outcome_written ? "" : " (ghi chú lúc đánh dấu xong)")
+    : "Thư ký chưa ghi; thư ký sẽ hỏi anh một câu để ghi bổ sung.";
+  for (const [label, text] of [["Giải pháp đã thực thi", executed], ["Kết quả", outcome]]) {
+    const row = element("div", "done-row");
+    row.append(element("span", "done-label", label + ": "), text);
+    card.append(row);
+  }
+  const button = element("button", "source", "Xem dòng sổ gốc");
+  /* Khoá của nút là tệp, tên việc và ngày xong, để tự cập nhật trang thì tiêu điểm trở về đúng nút này */
+  button.dataset.key = "result-" + done.source.file + "|" + done.title + "|" + done.finished_day;
+  button.onclick = () => openDrawer(done.source, button);
+  card.append(button);
+  return card;
 }
 
 /* Phần thêm: một mục gập ở cuối, gồm việc lên lịch, việc theo dõi và sổ chi tiết của phạm trù */
@@ -356,7 +391,7 @@ function renderFinance(report) {
   const panel = document.getElementById("finance");
   const balanceText = balance ? "Tồn " + formatMoney(balance.estimated) : "Tồn chưa rõ (sổ chưa có mốc số dư thật)";
   rootBlocks(panel, "finance", "Tài chính", finance.verdict, finance.tasks,
-    balanceText + " · " + totals.month_label + " nhập " + formatMoney(totals.month_income) + ", xuất " + formatMoney(totals.month_expense) + ".");
+    balanceText + " · " + totals.month_label + " nhập " + formatMoney(totals.month_income) + ", xuất " + formatMoney(totals.month_expense) + ".", finance.results);
   const more = moreBlock("finance-more", "Xem thêm · " + laterCount(finance.tasks) + " việc sau, " + finance.debts.length + " khoản nợ, dòng tiền gần nhất");
   laterTasks(more, "Tài chính", finance.tasks);
   more.append(heading("Khoản nợ đang mở", finance.debts.length));
@@ -370,7 +405,7 @@ function renderFinance(report) {
 function renderMarket(report) {
   const market = report.market;
   const panel = document.getElementById("market");
-  rootBlocks(panel, "market", "Thị trường", market.verdict, market.tasks, market.verdict.evidence + ".");
+  rootBlocks(panel, "market", "Thị trường", market.verdict, market.tasks, market.verdict.evidence + ".", market.results);
   const more = moreBlock("market-more", "Xem thêm · " + laterCount(market.tasks) + " việc sau, " + market.appointments.length + " lịch hẹn, việc tự chạy hôm nay");
   laterTasks(more, "Thị trường", market.tasks);
   more.append(heading("Lịch hẹn 14 ngày tới", market.appointments.length));
@@ -386,7 +421,7 @@ function renderMarket(report) {
 function renderPeople(report) {
   const people = report.people;
   const panel = document.getElementById("people");
-  rootBlocks(panel, "people", "Con người", people.verdict, people.tasks, people.verdict.evidence + ".");
+  rootBlocks(panel, "people", "Con người", people.verdict, people.tasks, people.verdict.evidence + ".", people.results);
   const more = moreBlock("people-more", "Xem thêm · " + laterCount(people.tasks) + " việc sau, " + people.work_with.length + " người cần làm việc cùng, "
     + people.care.length + " người cần chăm sóc, " + people.news.length + " tin mới");
   laterTasks(more, "Con người", people.tasks);
@@ -480,6 +515,10 @@ async function load() {
       const focusKey = focusedItem ? focusedItem.dataset.key : null;
       const focusedSource = focused && focused.classList.contains("source");
       const focusedPanel = focused && focused.closest(".panel");
+      /* Nút xem dòng sổ của việc đã hoàn thành nằm ngoài mục gập, nên nhớ riêng theo khoá của nút; khoá trùng thì không đoán */
+      const resultKeys = () => [...document.querySelectorAll(".done button.source")].map(node => node.dataset.key);
+      const focusedResult = focused && focused.matches(".done button.source") ? focused.dataset.key : null;
+      const oldResultCount = resultKeys().filter(key => key === focusedResult).length;
       renderFinance(report); renderMarket(report); renderPeople(report);
       const keyCount = new Map();
       for (const node of document.querySelectorAll("details")) keyCount.set(node.dataset.key, (keyCount.get(node.dataset.key) || 0) + 1);
@@ -488,7 +527,11 @@ async function load() {
       for (const node of document.querySelectorAll("details")) if (openKeys.has(node.dataset.key) && unique(node.dataset.key)) {
         for (let group = node; group; group = group.parentElement && group.parentElement.closest("details")) group.open = true;
       }
-      if (focusKey !== null) {
+      if (focusedResult !== null) {
+        const matches = [...document.querySelectorAll(".done button.source")].filter(node => node.dataset.key === focusedResult);
+        if (matches.length === 1 && oldResultCount === 1) matches[0].focus();
+        if (document.activeElement !== matches[0] && focusedPanel) focusedPanel.focus();
+      } else if (focusKey !== null) {
         const matches = [...document.querySelectorAll(".panel details")].filter(node => node.dataset.key === focusKey);
         const again = matches.length === 1 && unique(focusKey) ? matches[0] : null;  /* trùng khoá thì không đoán, trả tiêu điểm về thẻ */
         const target = again && (focusedSource ? again.querySelector("button.source") : again.querySelector("summary"));

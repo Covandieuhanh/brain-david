@@ -11,6 +11,8 @@ Claude viết đủ từ, đủ nghĩa; không viết tắt từ ngữ thông th
 
 21/11/2026 David chốt cách viết ký hiệu "→": "Giữ trong bảng, câu viết chữ"; nghĩa là giữ ký hiệu trong bảng và chuỗi bước, còn trong câu văn thì viết bằng chữ ("thì", "thành").
 
+05/12/2026 David nhắc lại khi Claude trình câu luật có số mục rút gọn, mã dòng sổ trong dấu nháy và khẩu ngữ: "trả lời và tương tác hay làm việc với tôi là luôn phải sử dụng chuẩn các từ ngữ đầy đủ trong kinh doanh". Nghĩa là câu trả lời gửi David không chèn mã máy đọc (dòng sổ, ký hiệu đánh dấu, ô trống chờ điền), không gọi phần tài liệu bằng số mục, không dùng khẩu ngữ ("số mấy"); gọi đủ tên tài liệu và tên phần, diễn đạt bằng thuật ngữ kinh doanh chuẩn. Mã máy đọc chỉ nằm trong tệp, không nằm trong lời trình David. Cùng ngày David nói thêm: "bot thư ký hay claude code này thì cũng chỉ là khác không gian làm việc thôi còn bất kì chỗ nào cũng phải chuẩn theo quy tắc và luật đặt ra", nên luật này áp dụng như nhau cho bot Thư ký (đã ghi trong luật thư ký).
+
 **How to apply:** nguồn của luật: `AGENTS.md` luật ngôn ngữ chuẩn (tóm tắt ở `knowledge-base/global-instructions.md`), trục `knowledge-base/knowledge-axis.md` mục 0. Công cụ đo chồng chéo đếm chữ viết tắt (`viet_tat`). Câu kiểm: `knowledge-base/quiz` câu c06. Liên quan [[rule-knowledge-axis]], [[knowledge-base-naming-convention]].
 
 Gốc: khối 3 (Học và thay đổi) của root-thinking.md — viết bằng lời đủ và đơn giản để người đọc mới nào cũng hiểu là cách kiểm mình đã hiểu và là luật viết của bộ não.
