@@ -138,3 +138,12 @@ Bản theo hướng: bản trọn video ngang, 3 phút 58 giây, kèm clip ngắ
 | Chia kinh doanh thành ba phần: tài chính, thị trường, con người | "Một là tài chính, hai là thị trường và ba là con người" | 120.0–129.4 | không biết bắt đầu từ đâu | khung bóc tách | ý then chốt, clip ngắn |
 | Ví dụ của David: tiền muốn kiếm, sản phẩm là giải pháp công nghệ và AI, con người là trainer | "bản thân mình là một trainer trong lĩnh vực công nghệ và AI" | 129.9–204.6 | cần ví dụ thật | giải pháp công nghệ và AI may đo | nhân hiệu |
 | Bóc tách trước để khi nói chuyện với David hay ai cũng chia sẻ được vấn đề | "Tôi có thể bóc tách vấn đề của tôi" | 214.1–226.7 | buổi tư vấn không hiệu quả | buổi bóc tách vấn đề | lời mời nhắn "gỡ" |
+
+## 05/12/2026 · img-3635/2026-12-05-real-estate-price-map · David tự quay khi đi bộ ở khu văn phòng môi giới bất động sản Hưng Yên, giới thiệu bản đồ giá của đội Veltrix
+Bản theo hướng: video dọc khoảng 1 phút cho TikTok · Trạng thái: đang dựng
+| Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
+|---|---|---|---|---|---|
+| Người môi giới loay hoay tìm giá, không biết giá thực tế nằm ở đâu | "không biết được là cái giá thực tế nó nằm ở đâu" | 0.0–13.3 | thiếu căn cứ giá | giải pháp bản đồ giá | câu mở video |
+| Giải pháp làm theo khu vực, hiện chỉ Hưng Yên quanh Vinhomes Ocean Park 2 và 3 | "Bọn mình đang làm ở khu vực của Hưng Yên thôi" | 17.1–26.2 | cần dữ liệu đúng khu vực | giải pháp may đo theo khu vực | nói rõ phạm vi khi tư vấn |
+| Giá cả khu vực hiện trên bản đồ theo mức giá tốt, cao, báo động | "Từ giá tốt này, giá cao này hay là giá gọi là báo động này" | 26.2–41.4 | so giá mất thời gian | bản đồ giá | trình diễn sản phẩm |
+| Mở ra là nắm được ngay để chia sẻ cho khách | "ngay lập tức mở cái giải pháp công nghệ này ra thì là nắm bắt được ngay" | 41.4–58.2 | chia sẻ cho khách chậm | bản đồ giá cho sàn môi giới | lợi ích khi bán |

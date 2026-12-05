@@ -32,7 +32,7 @@ SAFE_LEFT, SAFE_RIGHT, SAFE_TOP, SAFE_BOTTOM = 70, 180, 210, FRAME_HEIGHT - 500 
 # Lớp phủ không lên trên dấu góc ● DAVID (khung dọc 228–292 px, brand-identity.js brand) — lỗi 27/11/2026: chữ động đè dấu góc
 OVERLAY_MIN_TOP = 228 + 64 + 16
 layout_text = read_source("layout.js")
-OVERLAY_SCALE = float(re.search(r"OV_SCALE = ([\d.]+)", layout_text).group(1))
+OVERLAY_SCALE = float(re.search(r"OVERLAY_SCALE = ([\d.]+)", layout_text).group(1))
 FULLSCREEN_TYPES = set(re.findall(r"'(\w+)'", re.search(r"export const FULL = .*", layout_text).group(0)))   # cả nhánh điều kiện ('card' = thẻ toàn cảnh)
 if re.search(r"podcast: true", projects_text): FULLSCREEN_TYPES.discard('card'); FULLSCREEN_TYPES.discard('callToAction')
 HAS_HIGHLIGHT_BAR = os.path.exists(os.path.join(project_dir, "motion/src/highlights.js")) and not re.search(r"export default null", read_source("highlights.js")) \
