@@ -433,6 +433,13 @@ Anh mở Chrome, bấm biểu tượng Claude trên thanh tiện ích là máy t
       elif [ "$ATTEMPT" -lt 2 ] && [ "$(catch_up_deadline "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME")" -gt "$NOW_EPOCH" ]; then
         bash "$SCRIPT_DIRECTORY/../schedule/run-schedule.sh" "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME" >/dev/null 2>>"$LOG" && { log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): chưa đạt, chạy lại"; echo "$NOW_EPOCH|$CHECK_JOB_ID|0" >> "$STATUS_DIRECTORY/open-schedule"; }
         echo "$NOW_EPOCH|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$(( ATTEMPT + 1 ))" >> "$STATUS_DIRECTORY/check-schedule.temporary"
+      elif [ -f "$RESULT_FILE" ] && [ "$(stat -f %m "$RESULT_FILE")" -ge "$CHECK_OPENED_AT" ] && grep -q "^UNREADABLE: " "$RESULT_FILE"; then
+        # Bản kết quả đã có nhưng còn nền tảng không đọc được (thường do trang đòi đăng nhập lại, gặp 05/12/2026 với Zalo Web):
+        # báo đúng nền tảng cần đăng nhập và nói rõ phần còn lại đã xong, không gửi tin chung chung bảo David vào phiên xem.
+        UNREADABLE_PLATFORMS=$(grep "^UNREADABLE: " "$RESULT_FILE" | sed 's/^UNREADABLE: //' | sort -u | paste -sd ',' - | sed 's/,/, /g')
+        need_david "fail-$CHECK_JOB_ID" 0 "Việc $(task_name "$CHECK_JOB_ID") lúc ${CHECK_ORIGINAL_TIME:11:5} ${CHECK_ORIGINAL_TIME:8:2}/${CHECK_ORIGINAL_TIME:5:2} đã xong phần khác, riêng $UNREADABLE_PLATFORMS chưa đọc được vì trang đòi đăng nhập lại.
+Anh mở $UNREADABLE_PLATFORMS trên Chrome và đăng nhập lại (Zalo thì quét mã QR ở chat.zalo.me)." \
+          && log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): thiếu $UNREADABLE_PLATFORMS, báo David đăng nhập" || echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.temporary"
       else
         need_david "fail-$CHECK_JOB_ID" 0 "Việc $(task_name "$CHECK_JOB_ID") lúc ${CHECK_ORIGINAL_TIME:11:5} ${CHECK_ORIGINAL_TIME:8:2}/${CHECK_ORIGINAL_TIME:5:2} chạy $ATTEMPT lần vẫn chưa ra kết quả.
 Anh mở app Claude, vào phiên \"Lịch · $CHECK_JOB_ID\" xem giúp (thường do Chrome chưa nối hoặc trang đòi đăng nhập)." \
