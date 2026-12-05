@@ -64,7 +64,7 @@ Người dựng đọc bản chép lời và số đo rồi chọn loại ở `v
 | **Video chia sẻ kiến thức, thông tin** (lời có lý do, liệt kê, khái niệm) mà người **chiếm < khoảng 50 % khung (ngưỡng riêng cho người)** (ngồi xa máy quay, hai bên là tường / phòng trống) | **khung chủ thể quanh người** và phần còn lại cho **bảng thông tin** (`NOTES`) và cảnh, ảnh cạnh người | `subject-frame.py` (vùng là người, gồm cả tay khi người nói cử động tay) |
 | Chủ thể là **màn hình** (điện thoại, laptop, máy tính bảng), **vật**, **bảng** — chiếm < khoảng 60 % khung (ngưỡng riêng cho màn hình, vật, bảng; khác ngưỡng của người ở hàng trên), hoặc quanh có chi tiết thừa | **khung chủ thể**: tách chủ thể thành khung bo góc trên nền kênh; phần còn lại cho bảng ghi chú, phụ đề, cảnh | `subject-frame.py grid` → đọc toạ độ → `checks/frames.json` → `apply` (khối 04) |
 | Người nhỏ trong khung rộng, nền có chi tiết thừa, nhưng cần thấy người | khung chủ thể quanh người (ô dọc hoặc ngang) | như trên, vùng là người |
-| Gốc dọc, xuất ngang | pillar (`set-output.py pillar`) + `SIDES` | khối khung hình (khối 04) |
+| Gốc dọc, xuất ngang | Claude tự phối theo nội dung (`set-output.py pillar` + `SIDES` kiểu nền mờ hoặc nền kênh, `sideClip`, `wideClip`); hình ghép chồng đặt trong khung bo tròn góc | khối khung hình (khối 04) |
 | Gốc ngang, xuất dọc (chỉ khi David nói rõ) | reframe bám người nói | khối khung hình (khối 04) |
 | Chỉ có tiếng | sân khấu podcast | `edit-podcast` |
 

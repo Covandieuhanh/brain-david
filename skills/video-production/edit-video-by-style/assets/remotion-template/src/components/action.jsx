@@ -31,7 +31,8 @@ const Tick = ({progress, size}) => (
 );
 
 import PROFILE from '../profile.json';
-import {SHORT_VERTICAL} from '../progress-bar.js';   // video dọc ngắn → màn chốt trên hình (10/11/2026)
+import {SHORT_VERTICAL} from '../progress-bar.js';
+import {PILLAR} from '../layout.js';   // khung ngang từ gốc dọc: cột không có thanh nút của nền tảng, thẻ chốt hạ sát đáy để không đè mặt (05/12/2026)   // video dọc ngắn → màn chốt trên hình (10/11/2026)
 // 2 trạng thái: không câu trích dài — chỉ biểu tượng + tick + nhãn ngắn `label` (≤ 4 chữ, cụm việc gọn, trọn ý, đúng lời); phụ đề vẫn chạy
 export const Action = ({start, icon = 'checks', quote: quoteText, quoteAt, doneAt, eyebrow, label}) => {
   // 2 trạng thái: nhãn = `label`, không có thì lấy cụm **nhấn** trong câu (cụm việc đúng lời), tối đa 5 chữ
@@ -116,7 +117,7 @@ export const CallToAction = ({start, text, kind}) => {
   if (SHORT_VERTICAL && !project.podcast) {
     return <AbsoluteFill style={{opacity: ease(frame, 0, 8)}}>
       <AbsoluteFill style={{background: 'linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0) 45%)'}} />
-      <CallToActionBox text={text} kind={kind} top={SAFE.bottom - 330} frame={frame} tickFrame={secondsToFrames(start + CALL_TO_ACTION_TICK) - secondsToFrames(start)} />
+      <CallToActionBox text={text} kind={kind} top={PILLAR ? project.height - 380 : SAFE.bottom - 330} frame={frame} tickFrame={secondsToFrames(start + CALL_TO_ACTION_TICK) - secondsToFrames(start)} />
     </AbsoluteFill>;
   }
   if (project.podcast) {

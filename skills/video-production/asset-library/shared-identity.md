@@ -29,7 +29,7 @@ màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ
 - **Từ nhấn:** cùng font `HEAD`, đậm 800, màu nhấn, gạch chân màu nhấn (`emphasisStyle` trong `word-reveal.jsx`); mỗi cụm chữ tối đa một chỗ nhấn.
   Không dùng chữ có chân nghiêng để nhấn.
 - **Nét:** nét mảnh, đường nối và biểu tượng vẽ một màu theo chữ hoặc màu nhấn; khung người trong ô viền trắng dày khoảng 5 px ở khung 1080.
-- **Bo góc:** thẻ bo mềm vừa phải, chip và viên thuốc bo tròn; không dùng góc vuông sắc lẫn bo tròn quá mức trong cùng một cảnh.
+- **Bo góc:** thẻ bo mềm vừa phải, chip và viên thuốc bo tròn; không dùng góc vuông sắc lẫn bo tròn quá mức trong cùng một cảnh. Hình hoặc video trích ra để ghép chồng lên nhau luôn đặt trong khung bo tròn góc, có bóng nhẹ (David 05/12/2026).
 - **Bóng:** bóng mềm, không viền cứng; bộ tối bóng đen đậm vừa, hai bộ sáng bóng nâu rất nhẹ (độ đậm ở khoá `shadowOpacity`).
 - **Nghĩa màu:** xanh lục là "nên", đỏ là "tránh", dùng cho dấu tích và dấu gạch; hai màu này nằm ở khoá màu "nên" và khoá màu "tránh" trong `design-tokens.js`.
 - **Màu nhấn khoá cứng:** Sang Huỳnh đổi màu nhấn theo từng video; kho khoá một màu nhấn duy nhất là màu cam của logo Claude #D97757 cho cả ba biến thể, màu nhấn đậm #B85F42 (David xác nhận hai lần ngày 05/12/2026), không đổi màu nhấn theo video.

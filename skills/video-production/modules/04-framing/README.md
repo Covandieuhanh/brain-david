@@ -36,14 +36,14 @@ python3 -I $SKILL/scripts/reframe-plan.py "$P" apply  # → source-video.mp4 d�
 ```
 Từ đây dự án là một dự án dọc bình thường (vùng an toàn Reels/TikTok, lớp phủ đặt dưới mặt). Video ngang 1080p chỉ còn khoảng 608 px chiều ngang sau khi cắt nên hình kém nét hơn; Claude báo người dùng (quay 4K sẽ nét).
 
-*Dọc sang ngang*:
+*Dọc sang ngang* — Video dọc đổi sang khung ngang 1920×1080: Claude tự phối bố cục, hiệu ứng và chuyển động theo nội dung sao cho đẹp, chọn trong kho đã duyệt, theo bộ nhận diện chung, không che mặt; hình hoặc video ghép chồng lên nhau đặt trong khung bo tròn góc. Video dọc ở cột giữa với chữ hai bên chỉ còn là một lựa chọn, không bắt buộc. (David xác nhận hai lần ngày 05/12/2026.)
 ```bash
 python3 -I $SKILL/scripts/set-output.py "$P" pillar   # ghi motion/src/output.js
 ```
 Thiết kế cảnh vẫn làm trên khung dọc như mọi khi (component không đổi); `layout.js` tự đặt cảnh vào khung ngang.
-Thêm `SIDES` vào scenes.js ở bước 5.
+Vị trí cột video dọc chọn bằng khoá `column` trong `motion/src/output.js`: `'center'` (mặc định, chữ hai bên), `'left'` hoặc `'right'` (cột sát một bên, phần còn lại thành một vùng liền rộng khoảng 1.100 điểm ảnh: thẻ từ khoá to, tiến trình các ý, danh sách ý, thẻ tư liệu ghép to gần gấp đôi). Bố cục, lệnh ghép cột (`column-background.py`) và lệnh kiểm che mặt dùng chung công thức nên chỉ cần đổi một khoá (David 05/12/2026: "có thể đưa video dọc về 2 bên để có nhiều không gian làm motion và hiệu ứng hơn"). Thêm `SIDES` vào scenes.js ở bước 5 và tự chọn kiểu nền theo nội dung: `style: 'backdrop'` (nền mờ lấy từ chính video có quầng màu nhấn trôi chậm; bên trái là thẻ "Đang nói về" luôn hiện, đổi từ khoá bằng chuyển động trượt, có vạch tiến trình và dòng các ý đã qua, đang nói, sắp tới; bên phải là danh sách ý tích dần theo lời, ý mới bật vào; hợp video quay ngoài trời) hoặc bỏ trống (nền kênh, chữ hai bên tích luỹ dần, hợp video dày ý). Cột giữa có lề và bo góc. Khoảng trống hai bên không được để trống lâu: đoạn nào không có tư liệu ghép thì hai bên luôn có hiệu ứng và chuyển động chạy theo lời (David 05/12/2026). Tư liệu ngang hoặc vuông thì đặt trong thẻ bo góc cạnh cột (`sideClip`, khoá `video`, `from`, `label`) hoặc phủ kín khung (`wideClip`); phụ đề vẫn chạy khi hai loại cảnh này hiện.
 
-**Nâng khung** — áp cho khung dọc 1080×1920 (gốc dọc, hoặc sau khi đổi ngang sang dọc), luôn chạy:
+**Nâng khung** — áp cho bản xuất khung dọc 1080×1920 (gốc dọc, hoặc sau khi đổi ngang sang dọc), luôn chạy; bản xuất khung ngang từ gốc dọc thì không nâng (lệnh tự bỏ qua khi `output.js` là khung ngang, vì không có thanh nút của nền tảng che):
 ```bash
 python3 -I $SKILL/scripts/lift-frame.py "$P"           # chỉ in kế hoạch → checks/faces/lift.md (mức nâng theo từng cửa sổ 4 s)
 python3 -I $SKILL/scripts/lift-frame.py "$P" apply     # nung vào source-video.mp4 (bản trước giữ là source-video-before-lift.mp4)

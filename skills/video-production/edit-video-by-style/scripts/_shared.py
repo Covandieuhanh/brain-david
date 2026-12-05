@@ -42,8 +42,8 @@ def load(project):
     """project = khung video gốc (khung thiết kế); output_frame = khung xuất {width, height, base, layout} (= video gốc nếu không đổi khung)."""
     data = node_eval(project, "{project: projectsModule.default, scenes: scenesModule.SCENES, output: outputModule.default || null}")
     output_module, project = data["output"], data["project"]
-    data["output_frame"] = dict(width=output_module["width"], height=output_module["height"], base=output_module["base"], layout=output_module["layout"]) if output_module else \
-        dict(width=project["width"], height=project["height"], base=project["source"], layout=None)
+    data["output_frame"] = dict(width=output_module["width"], height=output_module["height"], base=output_module["base"], layout=output_module["layout"], column=output_module.get("column") or "center") if output_module else \
+        dict(width=project["width"], height=project["height"], base=project["source"], layout=None, column="center")
     return data
 
 def count_frames(path):

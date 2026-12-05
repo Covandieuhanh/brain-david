@@ -23,6 +23,13 @@ if scene_review and scene_review.returncode:
     print(scene_review.stdout[-2500:]); sys.exit("⛔ soát cảnh chưa đạt (checks/scene-review.md): sửa kế hoạch và cảnh rồi xuất lại")
 missing_layers = [scene["id"] for scene in scenes if not os.path.exists(os.path.join(media_dir, scene["id"] + ".mov"))]
 if missing_layers: sys.exit("thiếu lớp chưa render: " + ", ".join(missing_layers))
+# Khung pillar: nền ngang ghép từ lớp hai bên và video gốc dọc. Nền chưa có hoặc cũ hơn lớp hai bên thì lệnh xuất tự dựng lại nền,
+# để bước render của phiếu dựng chỉ cần render-layers.mjs rồi export-final.py (lần dựng 05/12/2026 dừng vì thiếu nền).
+if output and output.get("base") == "background-horizontal.mp4":
+    background_path, sides_path = os.path.join(media_dir, output["base"]), os.path.join(media_dir, "two-sides.mp4")
+    if not os.path.exists(sides_path): sys.exit("⛔ khung pillar thiếu lớp hai bên: chạy node render-layers.mjs two-sides trong thư mục motion")
+    if not os.path.exists(background_path) or os.path.getmtime(background_path) < os.path.getmtime(sides_path):
+        subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "column-background.py"), project_dir], check=True)
 FPS = f'{project["fpsNumerator"]}/{project["fpsDenominator"]}'
 to_frame = lambda seconds: round(seconds * project["fpsNumerator"] / project["fpsDenominator"])
 credits_path = os.path.join(media_dir, "image-credits.png")

@@ -2,14 +2,16 @@ import React, {useEffect, useState} from 'react';
 import {Composition, continueRender, delayRender} from 'remotion';
 import {FONT_CHECKS} from './fonts';
 import project from './projects.js';
-import {COVER, FPS, SCENES, secondsToFrames} from './scenes';
+import {COVER, FPS, SCENES, SIDES, secondsToFrames} from './scenes';
 import {applyTheme, themeFor} from './theme';
 import {FULL, OUT, PILLAR, Place} from './layout';
 import {Card, Hook, Kinetic, ListItem, LowerThird} from './components/overlay';
 import {CardFull} from './components/full-screen-card';
 import {Action, CallToAction} from './components/action';
 import {Build, Converge, Generations, Master, Montage, Recap} from './components/full-screen';
-import {Sides} from './components/two-sides';
+import {Sides as ColumnSides} from './components/two-sides';
+import {BackdropSides} from './components/backdrop-sides';
+import {SideClip} from './components/side-clip';
 import {Stage} from './components/stage';
 import {Cover} from './components/cover-image';
 import {EndCard} from './components/end-screen';
@@ -17,6 +19,7 @@ import HIGHLIGHTS from './highlights.js';
 import {BuildHorizontal, GenerationsHorizontal, MontageHorizontal} from './components/full-screen-horizontal';
 import {IS_LANDSCAPE, IS_PODCAST} from './podcast-frame';
 import {Captions} from './components/captions';
+import {WideClip} from './components/wide-clip';   // hình ngang phủ kín khung xuất (đoạn quay màn hình minh hoạ)
 import {Emphasis} from './components/emphasis';
 import {Layout} from './components/layout';   // lớp trình bày: người vào ô / thẻ cạnh mặt / màn chương (2026-11-07)   // điểm nhấn trên người (2026-11-07)
 import CAPTIONS from './captions.js';
@@ -39,7 +42,8 @@ const TYPES = {illustration: Illustration, diagram: Diagram, hook: Hook, lower: 
   ...(IS_PODCAST && IS_LANDSCAPE ? {montage: MontageHorizontal, generations: GenerationsHorizontal, build: BuildHorizontal} : {}),   // podcast ngang: bản thiết kế toàn khung 16:9
   drawing: ({drawing, ...drawingProps}) => { const DrawingComponent = DRAWINGS[drawing]; if (!DrawingComponent) throw new Error(`cảnh tự vẽ '${drawing}' chưa đăng ký trong custom/entry.js`); return <DrawingComponent {...drawingProps} />; },
   action: Action, callToAction: CallToAction, emphasis: Emphasis, layout: Layout,   // màn hành động (toàn cảnh) · màn chốt bình luận cuối video
-  sides: Sides, captions: Captions, stage: Stage, cover: Cover, endCard: EndCard};
+  sides: SIDES?.style === 'backdrop' ? BackdropSides : ColumnSides,   // khung ngang: phông mờ (backdrop) hoặc cột chữ hai bên
+  sideClip: SideClip, captions: Captions, stage: Stage, cover: Cover, endCard: EndCard, wideClip: WideClip};
 
 // Chờ font tải xong rồi mới chụp khung, tránh chữ bị font dự phòng. Props phải là dữ liệu thuần (không truyền hàm/component).
 const WithFonts = ({type, id, place, ...props}) => {

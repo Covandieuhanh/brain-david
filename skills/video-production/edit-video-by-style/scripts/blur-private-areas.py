@@ -11,6 +11,9 @@ regions.json:
    "samples": [{"time": 17.2, "regions": [{"name": "list", "points": [[165,640],[525,640],[535,1079],[110,1079]]}]}, …]}
   time = giây của khung mẫu (trong video vào); points = 4 góc (điểm ảnh) của vùng cần che trên khung mẫu đó.
   Cùng "name" ở nhiều khung mẫu là cùng một vùng: mỗi khung hình lấy khung mẫu khớp tốt nhất. Màn hình cuộn thì thêm khung mẫu mới.
+  "track" (tuỳ chọn, trong từng khung mẫu): danh sách đa giác 4 góc chỉ chỗ giao diện ĐỨNG YÊN trên màn hình (thanh trình duyệt,
+  thanh bên, nút cố định). Khi nội dung màn hình di chuyển (kéo bản đồ, cuộn trang) thì phải khai báo: lệnh chỉ lấy đặc trưng trong
+  các đa giác này, nên bám theo khung màn hình chứ không bám theo nội dung đang trôi.
 Ghi thêm <video ra>.log.json (mỗi khung bám được vùng nào). Làm xong PHẢI xem ảnh rải mỗi giây và phóng to chỗ khó.
 """
 import json, subprocess, sys
@@ -33,7 +36,14 @@ def features(image):
     keypoints, descriptors = sift.detectAndCompute(gray, None)
     return (np.float32([keypoint.pt for keypoint in keypoints]) * 2 if keypoints else np.zeros((0, 2), np.float32)), descriptors
 
-SAMPLES = [(features(frame_at(sample['time'])), sample['regions']) for sample in config['samples']]
+def tracked_features(sample):
+    points, descriptors = features(frame_at(sample['time']))
+    if not sample.get('track') or descriptors is None: return points, descriptors
+    polygons = [np.float32(polygon).reshape(-1, 1, 2) for polygon in sample['track']]
+    keep = np.array([any(cv2.pointPolygonTest(polygon, (float(x), float(y)), False) >= 0 for polygon in polygons) for x, y in points], bool)
+    return points[keep], (descriptors[keep] if keep.any() else None)
+
+SAMPLES = [(tracked_features(sample), sample['regions']) for sample in config['samples']]
 REGION_NAMES = {region['name'] for sample in config['samples'] for region in sample['regions']}
 matcher = cv2.BFMatcher()
 def homography(source, target):

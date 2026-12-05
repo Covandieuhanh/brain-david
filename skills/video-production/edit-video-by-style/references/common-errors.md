@@ -67,7 +67,8 @@ description: "Lỗi thường gặp khi dựng video (ffmpeg, Remotion, Whisper�
 
 ## Đổi khung (dọc ↔ ngang)
 - Component luôn vẽ trên toạ độ khung dọc 1080×1920; khung ngang chỉ do `layout.js` (Place) thu/đặt lại nên không sửa toạ độ trong component cho khung ngang. Loại cảnh toàn màn hình mới phải thêm vào `FULL` trong layout.js.
-- Pillar: `Scrim` tự tắt (nền hai bên đã tối); `two-sides` render H.264 đặc (không alpha) khoảng 1,3× thời lượng video.
+- Khung ngang từ gốc dọc: `Scrim` tự tắt (nền hai bên đã tối); `two-sides` render H.264 đặc (không alpha) khoảng 1,3× thời lượng video.
+- Khung ngang từ gốc dọc mà đã nâng khung thì đáy cột lộ dải làm mờ; `lift-frame.py` nay tự bỏ qua khi `output.js` là khung ngang. Tư liệu quay màn hình đặt vào thẻ thì soát lại vùng riêng tư ở đúng khung cắt của thẻ (ô toạ độ bản đồ lộ ở mép trên, 05/12/2026).
 - Dò mặt: Vision (`face-recognition.swift`) — biên dịch lần đầu khoảng 2 phút, lưu ở `~/.cache/edit-video-by-style/faces`.
 - Khung cắt dọc đổi vị trí bằng `sendcmd` + `crop@rf x` (crop nhận lệnh x); đường dẫn file lệnh không được có dấu `:`.
 - Người nói được đoán theo độ cử động miệng (độ lệch chuẩn của độ mở môi trong câu) — hai người cùng cười/nói chen nhau dễ sai, nên cảnh quay đánh dấu `?` trong plan.md phải đọc câu nói để quyết.

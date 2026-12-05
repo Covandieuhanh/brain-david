@@ -147,3 +147,10 @@ Bản theo hướng: video dọc khoảng 1 phút cho TikTok · Trạng thái: �
 | Giải pháp làm theo khu vực, hiện chỉ Hưng Yên quanh Vinhomes Ocean Park 2 và 3 | "Bọn mình đang làm ở khu vực của Hưng Yên thôi" | 17.1–26.2 | cần dữ liệu đúng khu vực | giải pháp may đo theo khu vực | nói rõ phạm vi khi tư vấn |
 | Giá cả khu vực hiện trên bản đồ theo mức giá tốt, cao, báo động | "Từ giá tốt này, giá cao này hay là giá gọi là báo động này" | 26.2–41.4 | so giá mất thời gian | bản đồ giá | trình diễn sản phẩm |
 | Mở ra là nắm được ngay để chia sẻ cho khách | "ngay lập tức mở cái giải pháp công nghệ này ra thì là nắm bắt được ngay" | 41.4–58.2 | chia sẻ cho khách chậm | bản đồ giá cho sàn môi giới | lợi ích khi bán |
+
+## 05/12/2026 · img-3635/2026-12-05-real-estate-price-map-horizontal · bản khung ngang từ ba video gốc (IMG_3635 David nói ngoài phố, IMG_3632 bản đồ, IMG_3631 trình diễn ở văn phòng)
+Bản theo hướng: video ngang 1:27 cho YouTube và trang Facebook · Trạng thái: xong 05/12, chờ David tự đăng
+| Ý | Lời gốc | Mốc | Nỗi đau / mục tiêu | Bán được gì | Dùng cho việc |
+|---|---|---|---|---|---|
+| Người môi giới loay hoay tìm giá | "không biết được là cái giá thực tế nó nằm ở đâu" | 0:00–0:13 | thiếu căn cứ giá | giải pháp bản đồ giá | câu mở video |
+| Bấm vào lô thấy giá cụ thể, tiện ích, đường đi (trình diễn ở văn phòng) | "Không phải là trung bình giá mà là cụ thể luôn" | 0:40–1:05 | khách hỏi giá và đường đi | bản đồ giá cho sàn môi giới | trình diễn sản phẩm |

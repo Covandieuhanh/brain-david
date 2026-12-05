@@ -38,8 +38,8 @@ export const Sides = () => {
   return (
     <AbsoluteFill style={{background: COLORS.background}}>
       <AbsoluteFill style={{background: `radial-gradient(circle at 18% 30%, ${COLORS.accentSoft}, transparent 45%)`}} />
-      <div style={{position: 'absolute', left: CENTER.x, width: CENTER.width, top: 0, bottom: 0, background: '#000'}} />
-      <div style={{position: 'absolute', left: CENTER.x - 6, width: 6, top: 0, bottom: 0, background: COLORS.accent}} />
+      <div style={{position: 'absolute', left: CENTER.x, width: CENTER.width, top: CENTER.y, height: CENTER.height, borderRadius: CENTER.radius, background: '#000', boxShadow: '0 18px 50px rgba(0,0,0,0.45)'}} />
+      <div style={{position: 'absolute', left: CENTER.x - 14, width: 6, top: CENTER.y + CENTER.radius, height: CENTER.height - 2 * CENTER.radius, borderRadius: 3, background: COLORS.accent}} />
 
       <div style={{position: 'absolute', left: LEFT.x, width: LEFT.width, top: TOP}}>
         <Eyebrow>{eyebrow}</Eyebrow>

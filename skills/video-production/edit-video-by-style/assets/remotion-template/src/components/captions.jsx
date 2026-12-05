@@ -22,9 +22,9 @@ import FRAME from '../frames.js';   // khung chủ thể (subject-frame.py) → 
 import {NotesPanel, notesPanelBox} from './notes-panel';
 // MỖI LÚC MỘT CHỖ CHỮ (David chốt 2026-11-08, thay luật 02/11 chỉ ẩn khi thẻ có quote): cảnh motion graphic nào đang hiện (chữ to,
 // thẻ, nhãn, sơ đồ, màn hành động…) thì phụ đề nhường — chữ trên hình nói đúng lời của đúng lúc đó. Phần còn lại của dòng hiện
-// tiếp đúng cụm đang nói. Cảnh không có chữ: props.keepCaptions = true để giữ phụ đề. Áp cho mọi khung (dọc, ngang, podcast).
+// tiếp đúng cụm đang nói. Cảnh không có chữ: props.keepCaptions = true để giữ phụ đề; cảnh wideClip (hình ngang phủ kín) và sideClip (thẻ hình bên phải) không có chữ nên luôn giữ phụ đề. Áp cho mọi khung (dọc, ngang, podcast).
 const firstCallToAction = SCENES.find((scene) => scene.type === 'callToAction');
-const HELD_SCENES = holdEnds(SCENES, firstCallToAction ? firstCallToAction.start : project.duration, PROFILE).filter((scene) => !scene.props?.keepCaptions && scene.type !== 'endCard' && scene.type !== 'cover');
+const HELD_SCENES = holdEnds(SCENES, firstCallToAction ? firstCallToAction.start : project.duration, PROFILE).filter((scene) => !scene.props?.keepCaptions && scene.type !== 'endCard' && scene.type !== 'cover' && scene.type !== 'wideClip' && scene.type !== 'sideClip');
 
 // Video ngắn (David chốt 2026-11-08, thay 1–3 chữ ngày 04/11): phụ đề cụm 5–8 chữ, cỡ bằng chữ thẻ (caption-styles.js ShortLine). Tự bật: highlight, podcast dọc (mọi độ dài, 08/11), hoặc video dọc ≤ 90 s
 // (video ngang / video dọc dài không phải podcast giữ hộp tối). Ép tay: project.short = true | false.

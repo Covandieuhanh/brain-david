@@ -272,5 +272,15 @@ def report(rows):
     print(markdown_path.read_text())
 
 
+def horizontal_output():
+    """Bản xuất là khung ngang (output.js layout 'pillar'): video dọc nằm trong cột bo góc, không có phụ đề hay thanh nút của nền tảng che,
+    nên không nâng khung; nâng sẽ lộ dải đáy làm mờ trong cột (lỗi bản đồ giá bất động sản 05/12/2026)."""
+    output_file = PROJECT_DIR / 'motion/src/output.js'
+    return output_file.exists() and re.search(r"layout\s*:\s*['\"]pillar['\"]", output_file.read_text(encoding='utf-8')) is not None
+
+
 if __name__ == '__main__':
+    if horizontal_output():
+        print('Bản xuất là khung ngang: không nâng khung (video dọc nằm trọn trong cột, không có thanh nút của nền tảng che).')
+        sys.exit(0)
     (montage if (PROJECT_DIR / 'motion/src/cut-list.js').exists() else single)()

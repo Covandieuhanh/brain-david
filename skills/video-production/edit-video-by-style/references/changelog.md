@@ -5,6 +5,23 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
 
+## 05/12/2026: cột video dọc đặt được sang trái hoặc phải
+
+- Lời David: "hình như bị luật giới hạn là chỉ được để video dọc ở giữa à? có thể đưa video dọc về 2 bên để có nhiều không gian làm motion và hiệu ứng hơn mà."
+- Lý do: quy trình đã xác nhận không bắt cột ở giữa, nhưng mã ghi cố định toạ độ giữa ở `layout.js`, `column-background.py` và `check-face-coverage.py`.
+- Đã sửa: khoá `column` trong `output.js` ('center', 'left', 'right') dùng chung cho cả ba; cột sát một bên thì có vùng liền `AREA`, `LEFT` và `RIGHT` thành hai nửa của vùng đó nên thành phần cũ vẫn chạy; `backdrop-sides.jsx` có cách bày riêng cho vùng liền; `side-clip.jsx` cho thẻ tư liệu chiếm cả vùng liền.
+
+## 05/12/2026: hai bên cột video dọc luôn có hiệu ứng chạy theo lời
+
+- Lời David: "đang còn rất nhiều khoảng trống làm giảm thẩm mỹ, trong khi mình có rất nhiều hiệu ứng và motion có thể triển khai được, nếu không ghép các đoạn video thì cho vào các khoảng trống vẫn rất là hợp lý."
+- Lý do: kiểu nền phông mờ cũ chỉ hiện từ khoá khoảng 4,5 giây và ý đang nói khoảng 3,5 giây rồi tắt, nên hai bên trống phần lớn thời lượng.
+- Đã sửa `backdrop-sides.jsx`: thẻ "Đang nói về" luôn hiện và đổi từ khoá bằng chuyển động trượt, có vạch tiến trình và dòng các ý; bên phải là danh sách ý tích dần (tối đa năm ý), nhường chỗ khi cảnh `sideClip` chạy; quầng màu nhấn trôi chậm trên nền.
+
+## 05/12/2026: bỏ khung pillar bắt buộc khi đổi video dọc sang ngang; ghép chồng thì bo tròn góc
+- David: "trích xuất hình ảnh hay video để ghép chồng lên nhau thì nên cho vào khung có bo tròn các góc thì trông sẽ thẩm mỹ hơn nhiều nhé"; "trước đây có luật dành cho việc chuyển từ video dọc sang ngang nhỉ, bỏ cái luật đó đi nhé. phối lại các hiệu ứng và motion thế nào cho đẹp là tuỳ ý vào claude làm nhé"; xác nhận hai lần ("Đổi quy trình", "Xác nhận").
+- Quyết định: Claude tự phối bố cục, hiệu ứng và chuyển động theo nội dung, chọn trong kho đã duyệt, theo bộ nhận diện chung, không che mặt; hình hoặc video ghép chồng đặt trong khung bo tròn góc; video dọc ở cột giữa với chữ hai bên chỉ còn là một lựa chọn.
+- Sửa: cột giữa có lề và bo góc (`layout.js`, `two-sides.jsx`, `column-background.py`, `check-face-coverage.py`); thêm nền mờ từ chính video (`backdrop-sides.jsx`, `SIDES.style: 'backdrop'`), thẻ video cạnh cột (`side-clip.jsx`, cảnh `sideClip`), video ngang phủ kín khung (`wide-clip.jsx`, cảnh `wideClip`); `export-final.py` tự dựng lại nền ngang khi lớp hai bên mới hơn; `lift-frame.py` tự bỏ qua bước nâng khung khi bản xuất là khung ngang (nâng khung làm lộ dải mờ ở đáy cột); luật ở `SKILL.md`, khối khung hình (khối 04), khối cảnh minh hoạ (khối 07), khối dựng và kiểm tra (khối 17), `layout-design/selection-guide.md`, `asset-library/shared-identity.md`.
+
 ## 05/12/2026: một màu nhấn duy nhất là màu cam của logo Claude
 - David: "tôi muốn màu cam đất tươi hơn, giống với màu của logo claude nhé. lưu lại màu sắc để áp dụng cho video sau"; chọn "Mọi nơi"; xác nhận lần hai: "đồng ý, màu sắc cũng giống như mọi thứ mà tôi đang làm và trao đổi, luôn học từ các hình mẫu thành công mà áp dụng".
 - Quyết định: màu nhấn `#D97757` (đo trên logo ngôi sao ở claude.com) dùng chung cho nền tối và nền sáng; màu nhấn đậm `#B85F42`; bỏ `#E79377`, `#C9694C`, `#B5604A`.
