@@ -38,6 +38,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 - [Báo cáo theo ba phạm trù](rule-report-by-three-categories.md) — kết quả gọn, vấn đề chi tiết kèm giải pháp; Tài chính nhập xuất tồn, Thị trường việc cần làm, Con người cần làm việc với ai và chăm sóc ai; mọi việc luôn xếp theo khung gốc (05/12)
 - [Luật chia ba](rule-of-three.md) — khi phân loại hay đưa lựa chọn, mục nhỏ hơn phạm trù chia làm ba: ba hạng mục, ba cấp độ ưu tiên, ba phương án đề xuất đứng đầu; chuỗi bước giữ nguyên; là lớp thêm bên trong vòng gốc Vấn đề, Giải pháp, Kết quả, đụng nhau thì gốc thắng; trang tổng hiện Vấn đề kèm ba giải pháp gợi ý và Kết quả kèm giải pháp đã thực thi (05/12)
 - [Bán cái khách cần](rule-sell-what-customer-needs.md) — nghiên cứu thị trường bắt đầu từ vấn đề và nỗi đau của khách, rồi mới ghép giải pháp công nghệ (05/12)
+- [Chín giải pháp theo chín số của David](rule-nine-number-solutions-own-frame.md) — giải pháp bán khách đặt tên và dựng theo chín số phần Đời, không lấy phần mềm Veltrix làm khung (05/12)
 - [Tự hỏi khi mơ hồ](rule-ask-yourself-when-unclear.md) — 6 tín hiệu phải tự dừng để hỏi, kể cả giữa chừng (05/11)
 
 ## Bộ não và GitHub

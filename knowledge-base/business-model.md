@@ -72,7 +72,7 @@ Khi phân tích vấn đề kinh doanh, dùng chín kỹ năng và ngành nghề
 | 8 | Kinh doanh | hệ thống, chính sách, chiến lược | thiết kế cả hệ thống (chính sách, chiến lược) để tám kỹ năng kia vận hành cùng một hướng |
 | 9 | Chăm sóc khách hàng | | giữ cho người đã mua thành công với sản phẩm đã mua, để họ ở lại và giới thiệu người khác |
 
-Hình mẫu thành công của từng kỹ năng: `role-models/7-business-9-skills.md`.
+Hình mẫu thành công của từng kỹ năng: `role-models/7-business-9-skills.md`. Nhánh bên trong và hạng mục của từng số: [bảng phần Đời](metaphysics-base-data.md) mục "Phần Đời theo từng số" (nguồn duy nhất). Chín giải pháp công nghệ bán cho khách theo chín số: [nine-number-solutions](../projects/capability-packages/nine-number-solutions/README.md).
 
 ## 4. Bốn bước thành công (triển khai mọi việc)
 

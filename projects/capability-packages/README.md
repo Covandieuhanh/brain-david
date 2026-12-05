@@ -15,6 +15,8 @@ description: "Gói quy trình năng lực công nghệ của David: mỗi năng 
 - Không lưu mật khẩu, mã xác thực, số tài khoản, giấy tờ tuỳ thân, lương hay thông tin liên lạc cá nhân trong bất kỳ mẫu nào.
 - Công cụ miễn phí đứng trước; công cụ trả phí chỉ là lựa chọn thêm.
 
+**Khung trên cùng:** chín giải pháp công nghệ theo chín số ([nine-number-solutions/README.md](nine-number-solutions/README.md)); năm năng lực dưới đây gắn vào giải pháp gần nhất.
+
 ## Năm năng lực
 
 | Thứ tự | Năng lực | Thư mục | Trạng thái |

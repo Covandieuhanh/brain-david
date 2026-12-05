@@ -11,6 +11,10 @@ Gốc: [bản đồ bộ não](README.md). Định hướng: [career-strategy.md
 - [personal-facebook-image.md](../projects/personal-facebook-image.md) — Facebook cá nhân: trainer hai lĩnh vực (con người · công nghệ AI, bản cũ), 4 trụ cột, 5 kiểu bài nền, luật ảnh; nơi phễu hướng 3 chạy.
 - [posting-schedule.md](../projects/posting-schedule.md) — Facebook cá nhân không còn lịch đăng (từ 04/12/2026); nhật ký hệ thống lịch cũ.
 
+## Chín giải pháp công nghệ theo chín số
+- [nine-number-solutions/README.md](../projects/capability-packages/nine-number-solutions/README.md) — khung chín giải pháp bán cho khách, đặt tên theo chín số phần Đời; mỗi giải pháp ba nhánh, chức năng, tính năng, công năng; áp dụng cho mọi ngành nghề.
+- [capability-packages/README.md](../projects/capability-packages/README.md) — gói quy trình năm năng lực đã đóng, sẽ gắn vào chín giải pháp.
+
 ## Gói 1: dựng video bằng AI trên máy tính
 - [README](../projects/training-package-ai-video-editing/README.md) — tổng quan gói.
 - [1-process](../projects/training-package-ai-video-editing/1-process.md) · [2-roadmap](../projects/training-package-ai-video-editing/2-roadmap.md) · [3-curriculum](../projects/training-package-ai-video-editing/3-curriculum.md) · [4-survey-and-acceptance-form](../projects/training-package-ai-video-editing/4-survey-and-acceptance-form.md)
