@@ -86,3 +86,12 @@ Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số 
 - Việc: gói quy trình cho từng năng lực công nghệ của David (`projects/capability-packages/`).
 - Mẫu: 10 (Gawande và danh sách kiểm phẫu thuật, Training Within Industry, E-Myth, McDonald's, EOS, Agent Skills, Projects và GPT tuỳ chỉnh, thư viện mẫu Notion, Work the System, ISO 9001).
 - Kết luận áp dụng: quy trình chung 5–8 bước kiểm được, người lạ làm theo ra kết quả; quy trình chi tiết là mẫu điền có ví dụ theo ba phạm trù; chạy thử trước khi giao.
+
+## 05/12/2026 — 4.7 Slide giảng quy trình cho video
+- Hình mẫu: cách làm slide khẳng định và bằng chứng của Michael Alley (có thí nghiệm đối chứng), các nguyên tắc học đa phương tiện của Richard Mayer, bảng tách bước Training Within Industry, bộ slide hội thảo Veltrix tháng 12/2026.
+- Dùng cho năm bộ slide năng lực ở `projects/capability-packages/`.
+
+## 05/12/2026 — 7.4 Bán hàng: phễu từ nội dung tới hợp đồng giải pháp
+- Việc: kế hoạch sửa điểm yếu và phễu ra tiền của trang Facebook, YouTube "4 phút mỗi ngày" và TikTok (`projects/channel-sales-funnel-plan.md`).
+- Mẫu: 10 (Liam Ottley, Dan Martell, Alex Hormozi, Russell Brunson, MISA AMIS, Sapo, KiotViet, Nhật Anh AI, Jeff Su, số liệu hội thảo trực tuyến B2B của ON24).
+- Kết luận áp dụng: nội dung có bằng chứng thật dẫn vào một quà miễn phí, quà dẫn vào buổi Zoom có tương tác, buổi Zoom dẫn vào buổi chẩn đoán một kèm một, giá chỉ nói trong buổi chẩn đoán; khách chưa sẵn sàng giải pháp lớn thì có gói đóng sẵn dùng thử.

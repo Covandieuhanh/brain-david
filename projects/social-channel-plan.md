@@ -4,7 +4,7 @@ description: "Kế hoạch các kênh mạng xã hội theo hình ảnh công kh
 
 # Kế hoạch các kênh mạng xã hội — một hướng công khai là giải pháp công nghệ
 
-Trạng thái: **bản đề xuất, chờ David chốt** (03/12/2026). Căn cứ: hình ảnh công khai trong `knowledge-base/career-strategy.md` mục 4.1, hồ sơ kênh `skills/video-production/brand-profiles/channel.json`. Số liệu thô của kênh TikTok cũ: `~/Documents/1-career/tiktok-channel-research/data/` (không đưa lên repo).
+Trạng thái: **bản đề xuất, chờ David chốt** (03/12/2026). Bản đi tiếp có việc sửa điểm yếu, ba hướng ra tiền và phễu Zoom: [kế hoạch sửa điểm yếu và phễu ra tiền](channel-sales-funnel-plan.md) (05/12/2026). Căn cứ: hình ảnh công khai trong `knowledge-base/career-strategy.md` mục 4.1, hồ sơ kênh `skills/video-production/brand-profiles/channel.json`. Số liệu thô của kênh TikTok cũ: `~/Documents/1-career/tiktok-channel-research/data/` (không đưa lên repo).
 
 ## 1. Hiện trạng các kênh (đo ngày 03/12/2026)
 
@@ -129,7 +129,7 @@ Trả lời câu hỏi của David: **không đăng y nguyên một tệp lên b
 ## 8. Lộ trình
 
 1. **Tuần 1 (từ 04/12/2026):** David chốt câu định vị, tên kênh và phương án TikTok; AI soạn bộ hồ sơ cho bốn nơi (tên, giới thiệu, ảnh đại diện, ảnh bìa); David tự đổi.
-2. **Tuần 2–5:** chạy nhịp ở mục "Sức làm việc của David mỗi tuần"; việc thật đầu tiên nên quay là hội thảo ngày 06/12/2026; trong tuần dùng ngay hai video đã có (livestream nhân vật AI, ứng dụng web may đo).
+2. **Tuần 2–5:** chạy nhịp ở mục "Sức làm việc của David mỗi tuần"; việc thật đầu tiên nên quay là hội thảo ngày 13/12/2026 (dời từ 06/12); trong tuần dùng ngay hai video đã có (livestream nhân vật AI, ứng dụng web may đo).
 3. **Ngày 30:** nhìn lại bằng số liệu ở mục 7.
 
 ## 9. Điều sẽ đổi trong quy trình khi David chốt
