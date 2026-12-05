@@ -9,7 +9,10 @@
      bấm vào xem chi tiết và giải pháp. Con người: làm việc với ai, chăm sóc ai, tin mới. Việc David nói luôn được xếp vào
      đúng phạm trù của bộ khung gốc, nên mỗi thẻ có việc cần làm của chính phạm trù đó.
      Ba thẻ riêng (David 05/12/2026: "phân thành 3 tab riêng… trên cùng 1 màn hình bị nhiều thông tin quá"): thanh thẻ luôn
-     hiện trạng thái Kết quả hoặc Vấn đề của cả ba phạm trù; thẻ đang xem giữ qua lần đọc lại và qua địa chỉ #tai-chinh, #thi-truong, #con-nguoi. -->
+     hiện trạng thái Kết quả hoặc Vấn đề của cả ba phạm trù; thẻ đang xem giữ qua lần đọc lại và qua địa chỉ #tai-chinh, #thi-truong, #con-nguoi.
+     Luật chia ba (knowledge-base/business-model.md mục 1c, David xác nhận hai lần 05/12/2026): mỗi phạm trù ba hạng mục (Thị trường có
+     ba thẻ con khách hàng, kênh và nội dung, giải pháp), việc chia ba cấp độ ưu tiên (làm ngay, lên lịch, theo dõi), mỗi việc ba phương án
+     với phương án đề xuất đứng đầu. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
@@ -90,6 +93,30 @@
   .source { background: none; border: 0; padding: 0; margin-top: 10px; font-size: 12.5px; color: var(--ink-soft); text-decoration: underline; cursor: pointer; }
   .source:hover { color: var(--ink); }
 
+  /* Ba phương án: phương án đề xuất đứng đầu, nền đồng nhạt */
+  ol.options { margin: 4px 0 0; padding: 0; list-style: none; }
+  ol.options li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 2px 8px; padding: 7px 10px; border-top: 1px solid var(--line); color: var(--text-soft); overflow-wrap: anywhere; }
+  ol.options li::before { content: attr(data-number); font: 700 17px/1.3 var(--display); color: var(--ink-soft); grid-row: span 2; }
+  ol.options li.recommended { background: var(--copper-wash); border-left: 3px solid var(--copper); border-top-color: transparent; color: var(--ink); }
+  ol.options li.recommended::before { color: var(--copper-dark); }
+  ol.options .tag { font: 600 12px/1.4 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--copper-dark); }
+  ol.options .why { grid-column: 2; font-size: 13px; color: var(--text-soft); }
+  .note { font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+
+  /* Ba cấp độ ưu tiên */
+  h3.priority { color: var(--ink); border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 0; }
+  h3.priority.now { color: var(--copper-dark); border-color: var(--copper); }
+
+  /* Thẻ con của Thị trường: ba hạng mục */
+  .subtabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; border-bottom: 1px solid var(--ink); }
+  .subtab { background: none; border: 0; border-right: 1px solid var(--line); padding: 10px 12px; cursor: pointer; text-align: left;
+            font: 600 17px/1.15 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
+  .subtab:last-child { border-right: 0; }
+  .subtab span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .subtab:hover { color: var(--ink); }
+  .subtab[aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -4px 0 var(--copper); }
+  .subtab:focus-visible { outline: 3px solid var(--copper); outline-offset: -3px; }
+
   /* Vấn đề: tiêu đề màu đồng */
   .problems h3 { color: var(--copper-dark); }
   .problems details.item > summary .title { font-weight: 500; }
@@ -131,6 +158,7 @@
     .money div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
     .money .value { font-size: 26px; margin-top: 0; text-align: right; white-space: normal; overflow-wrap: anywhere; }
     .money .sub { grid-column: 1 / -1; margin-top: 0; }
+    .subtab { font-size: 14px; padding: 9px 8px; flex-direction: column; }
   }
 </style>
 </head>
@@ -229,7 +257,10 @@ function item(key, titleContent, metaText, badgeText, badgeLate, parts, source) 
   details.append(summary);
   const opened = element("div", "opened");
   for (const part of parts) {
-    if (part.solution !== undefined) {
+    if (part.options !== undefined) {
+      opened.append(element("div", "part", part.label));
+      optionsInto(opened, part);
+    } else if (part.solution !== undefined) {
       if (!part.solution) continue;
       opened.append(element("div", "part", part.label));
       opened.append(element("div", "solution", part.solution));
@@ -243,6 +274,32 @@ function item(key, titleContent, metaText, badgeText, badgeLate, parts, source) 
   if (source) { const button = element("button", "source", "Xem dòng sổ gốc"); button.onclick = () => openDrawer(source, button); opened.append(button); }
   details.append(opened);
   return details;
+}
+
+/* Ba phương án của một việc, mỗi phương án giữ đúng số trong sổ: phương án 1 là đề xuất của thư ký, kèm lý do; thiếu thì nói rõ thư ký chưa ghi */
+function optionsInto(container, part) {
+  if (!part.options.length) {
+    container.append(element("div", "solution", "Thư ký chưa ghi phương án cho việc này; thư ký sẽ bổ sung ba phương án ở tóm tắt sáng, hoặc anh nhắn thư ký ngay."));
+    return;
+  }
+  const list = element("ol", "options");
+  part.options.forEach(option => {
+    const recommended = option.number === 1;
+    const row = element("li", recommended ? "recommended" : "");
+    row.dataset.number = String(option.number);
+    const body = element("div");
+    if (recommended) body.append(element("span", "tag", "Đề xuất · "));
+    if (part.chosen === option.number) body.append(element("span", "tag", "Anh đã chọn · "));
+    body.append(option.text);
+    row.append(body);
+    if (recommended && part.reason) row.append(element("div", "why", "Vì sao: " + part.reason));
+    list.append(row);
+  });
+  container.append(list);
+  if (!part.options.some(option => option.number === 1) && part.reason)
+    container.append(element("div", "note", "Thư ký chưa ghi phương án 1 (phương án đề xuất); lý do đề xuất thư ký đã ghi: " + part.reason));
+  if (part.options.length < 3 && !part.options[0].text.startsWith("chờ anh"))
+    container.append(element("div", "note", "Thư ký mới ghi " + part.options.length + " trong ba phương án; phần còn lại thư ký bổ sung ở tóm tắt sáng."));
 }
 
 function heading(text, count) {
@@ -279,29 +336,38 @@ function problemsBlock(category, verdict) {
   return block;
 }
 
-/* Việc David nói, đã xếp vào phạm trù này: cần làm trong 7 ngày, bấm mở ra tiến độ và giải pháp */
-function tasksBlock(category, tasks, emptyText) {
+/* Một việc: bấm mở ra tiến độ, ba phương án, hạng mục và phạm trù */
+function taskItem(category, task) {
+  const where = (task.item_group ? "Hạng mục " + task.item_group + (task.item_group_from_notebook ? " (thư ký ghi)" : " (máy xếp theo nội dung việc)") + " · " : "")
+    + "Phạm trù " + category + (task.category_from_notebook ? " (thư ký ghi)" : " (máy xếp theo nội dung việc; sai thì nhắn thư ký đổi)");
+  /* Khoá của việc là tệp, tên việc và ngày ghi, không phải nguyên dòng sổ: thư ký thêm tiến độ, phương án hay ô chọn phương án thì việc vẫn mở và giữ tiêu điểm.
+     Hai việc trùng cả khoá thì lúc vẽ lại trang không mở và không đưa tiêu điểm vào việc nào, để không trỏ nhầm việc */
+  return item(category + "-task-" + task.source.file + "|" + task.title + "|" + (task.written_day || ""), task.title, "hạn " + task.due_text, task.reason, task.due_in_days !== null && task.due_in_days < 0,
+    [{ label: "Tiến độ đã ghi", lines: task.detail.slice(-4) },
+     { label: "Ba phương án" + (task.options.length ? " (thư ký ghi)" : ""), options: task.options, reason: task.option_reason, chosen: task.chosen_option },
+     { label: "Xếp loại", lines: [where] }],
+    task.source);
+}
+/* Việc của phạm trù chia ba cấp độ ưu tiên; Theo dõi gập lại cho đỡ rối. only: chỉ lấy việc của một hạng mục */
+function tasksBlock(category, tasks, only) {
   const block = element("div");
-  block.append(heading("Việc cần làm trong 7 ngày", tasks.todo.length));
-  if (!tasks.todo.length) block.append(element("div", "empty", emptyText));
-  for (const task of tasks.todo) {
-    block.append(item(category + "-todo-" + sourceKey(task.source), task.title, "hạn " + task.due_text, task.reason, task.due_in_days < 0,
-      [{ label: "Tiến độ đã ghi", lines: task.detail.slice(-4) },
-       task.solution_from_notebook ? { label: "Giải pháp (thư ký ghi)", solution: task.solution }
-         : { label: "Giải pháp: thư ký chưa ghi cho việc này", lines: ["Gợi ý chung của máy: " + task.solution, "Nhắn thư ký tiến độ hoặc cách gỡ, thư ký sẽ ghi giải pháp riêng."] },
-       { label: "Phạm trù", lines: [task.category_from_notebook ? category + " (thư ký ghi)" : category + " (máy xếp theo nội dung việc; sai thì nhắn thư ký đổi)"] }],
-      task.source));
+  const notes = { "Làm ngay": "quá hạn hoặc tới hạn trong 3 ngày", "Lên lịch": "tới hạn trong 4 tới 14 ngày", "Theo dõi": "hạn xa hơn hoặc chưa có hạn" };
+  for (const group of tasks.groups) {
+    const list = only ? group.tasks.filter(task => task.item_group === only) : group.tasks;
+    const target = group.name === "Theo dõi" ? moreBlock(category + "-watch-" + (only || ""), "Theo dõi · " + list.length + " việc") : block;
+    if (group.name !== "Theo dõi") {
+      const title = heading(group.name + " · " + notes[group.name], list.length);
+      title.classList.add("priority");
+      if (group.name === "Làm ngay") title.classList.add("now");
+      block.append(title);
+      if (!list.length) block.append(element("div", "empty", "Không có việc."));
+    } else {
+      target.append(element("div", "note", notes[group.name]));
+      block.append(target);
+    }
+    for (const task of list) target.append(taskItem(category, task));
   }
   return block;
-}
-function laterRows(container, tasks) {
-  container.append(heading("Việc hạn xa hơn hoặc chưa có hạn", tasks.later.length));
-  for (const task of tasks.later) {
-    const row = element("div", "plain");
-    row.append(element("span", "", cut(task.title, 110)));
-    row.append(element("span", "num", task.due_day ? shortDay(task.due_day) : "chưa hạn"));
-    container.append(row);
-  }
 }
 function moreBlock(key, label) {
   const more = element("details", "more");
@@ -331,8 +397,7 @@ function renderFinance(report) {
   panel.append(problemsBlock("finance", finance.verdict));
   const parts = layout();
   panel.append(parts.columns);
-  parts.main.append(tasksBlock("Tài chính", finance.tasks, "Không có việc tài chính tới hạn trong 7 ngày."));
-  laterRows(parts.main, finance.tasks);
+  parts.main.append(tasksBlock("Tài chính", finance.tasks));
 
   const more = moreBlock("finance-more", "Khoản nợ và dòng tiền");
   more.append(heading("Khoản nợ đang mở", finance.debts.length));
@@ -357,17 +422,52 @@ function renderMarket(report) {
   const panel = document.getElementById("market");
   setTabState("market", market.verdict);
   panel.replaceChildren(problemsBlock("market", market.verdict));
+  /* Ba thẻ con theo ba hạng mục; số trên thẻ con là số việc Làm ngay và Lên lịch */
+  const names = market.tasks.item_groups;
+  if (!names.includes(marketItem)) marketItem = names[0];
+  const bar = element("div", "subtabs");
+  bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", "Ba hạng mục của Thị trường");
+  const buttons = names.map((name, index) => {
+    const active = market.tasks.groups.slice(0, 2).reduce((sum, group) => sum + group.tasks.filter(task => task.item_group === name).length, 0);
+    const button = element("button", "subtab");
+    button.setAttribute("role", "tab"); button.dataset.item = name;
+    button.id = "market-item-tab-" + index; button.setAttribute("aria-controls", "market-item-panel");
+    button.setAttribute("aria-selected", String(name === marketItem)); button.tabIndex = name === marketItem ? 0 : -1;
+    button.append(element("span", "", name), element("span", "count", String(active)));
+    button.onclick = () => {
+      marketItem = name;
+      try { localStorage.setItem("three-category-market-item", name); } catch (error) { /* bỏ qua */ }
+      /* Đổi hạng mục chỉ đổi danh sách việc: mục đang mở (lịch hẹn, việc tự chạy, việc) vẫn mở sau khi vẽ lại */
+      const openKeys = new Set([...panel.querySelectorAll("details[open]")].map(node => node.dataset.key));
+      renderMarket(report);
+      const keyCount = new Map();
+      for (const node of panel.querySelectorAll("details")) keyCount.set(node.dataset.key, (keyCount.get(node.dataset.key) || 0) + 1);
+      for (const node of panel.querySelectorAll("details")) if (openKeys.has(node.dataset.key) && keyCount.get(node.dataset.key) === 1) node.open = true;
+      panel.querySelector('.subtab[aria-selected="true"]').focus();
+    };
+    button.onkeydown = event => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      buttons[(index + (event.key === "ArrowRight" ? 1 : names.length - 1)) % names.length].click();
+    };
+    return button;
+  });
+  bar.append(...buttons);
+  panel.append(bar);
   const parts = layout();
   panel.append(parts.columns);
-  parts.main.append(tasksBlock("Thị trường", market.tasks, "Không có việc thị trường tới hạn trong 7 ngày."));
+  const itemPanel = element("div");
+  itemPanel.id = "market-item-panel"; itemPanel.setAttribute("role", "tabpanel");
+  itemPanel.setAttribute("aria-labelledby", "market-item-tab-" + names.indexOf(marketItem));
+  itemPanel.append(tasksBlock("Thị trường", market.tasks, marketItem));
+  parts.main.append(itemPanel);
   parts.side.append(heading("Lịch hẹn 14 ngày tới", market.appointments.length));
   if (!market.appointments.length) parts.side.append(element("div", "empty", "Không có lịch hẹn trong 14 ngày tới."));
   for (const meeting of market.appointments) {
     parts.side.append(item("meeting-" + sourceKey(meeting.source), meeting.what, meeting.with, meeting.in_days === 0 ? "hôm nay" : "còn " + meeting.in_days + " ngày", false,
       [{ label: "Thời gian", lines: [meeting.when] }], meeting.source));
   }
-  const more = moreBlock("market-more", "Việc hạn xa hơn và việc tự chạy hôm nay");
-  laterRows(more, market.tasks);
+  const more = moreBlock("market-more", "Việc tự chạy hôm nay");
   more.append(heading("Việc tự chạy hôm nay", market.schedule.length));
   for (const run of market.schedule) {
     const row = element("div", "plain");
@@ -414,10 +514,7 @@ function renderPeople(report) {
     column.append(item("news-" + sourceKey(news.source), personName(news.name), cut(text, 90), shortDay(news.day), false,
       [{ label: "Nội dung", lines: [text] }], news.source));
   }
-  parts.main.append(tasksBlock("Con người", people.tasks, "Không có việc con người tới hạn trong 7 ngày."));
-  const more = moreBlock("people-more", "Việc hạn xa hơn");
-  laterRows(more, people.tasks);
-  parts.main.append(more);
+  parts.main.append(tasksBlock("Con người", people.tasks));
 }
 
 /* Chọn thẻ: bấm, phím mũi tên trái phải, hoặc địa chỉ #tai-chinh, #thi-truong, #con-nguoi; nhớ thẻ đang xem */
@@ -449,6 +546,8 @@ function tabFromAddress() {
 window.addEventListener("hashchange", () => showTab(tabFromAddress(), false));
 showTab(tabFromAddress(), false);
 
+let marketItem = "";
+try { marketItem = localStorage.getItem("three-category-market-item") || ""; } catch (error) { marketItem = ""; }
 let lastContent = "";
 let reloadWaiting = false;
 let requestNumber = 0;
@@ -481,12 +580,21 @@ async function load() {
       const focusKey = focusedItem ? focusedItem.dataset.key : null;
       const focusedSource = focused && focused.classList.contains("source");
       const focusedPanel = focused && focused.closest(".panel");
+      const focusedSubtab = focused && focused.classList.contains("subtab");
       renderFinance(report); renderMarket(report); renderPeople(report);
-      for (const node of document.querySelectorAll("details")) if (openKeys.has(node.dataset.key)) node.open = true;
-      if (focusKey !== null) {
-        const again = [...document.querySelectorAll(".panel details")].find(node => node.dataset.key === focusKey);
+      if (focusedSubtab) { const again = document.querySelector('.subtab[aria-selected="true"]'); if (again) again.focus(); }
+      const keyCount = new Map();
+      for (const node of document.querySelectorAll("details")) keyCount.set(node.dataset.key, (keyCount.get(node.dataset.key) || 0) + 1);
+      for (const node of document.querySelectorAll("details")) if (openKeys.has(node.dataset.key) && keyCount.get(node.dataset.key) === 1) node.open = true;
+      if (focusedSubtab) { /* đã trả tiêu điểm về thẻ con */ }
+      else if (focusKey !== null) {
+        const matches = [...document.querySelectorAll(".panel details")].filter(node => node.dataset.key === focusKey);
+        const again = matches.length === 1 ? matches[0] : null;  /* trùng khoá thì không đoán, trả tiêu điểm về thẻ */
         const target = again && (focusedSource ? again.querySelector("button.source") : again.querySelector("summary"));
-        if (target) target.focus(); else if (focusedPanel) focusedPanel.focus();
+        /* Việc vừa chuyển vào nhóm đang gập (ví dụ nhóm Theo dõi) thì mở nhóm đó để tiêu điểm vẫn ở đúng việc */
+        if (target) for (let group = again.parentElement && again.parentElement.closest("details"); group; group = group.parentElement && group.parentElement.closest("details")) group.open = true;
+        if (target) target.focus();
+        if (!target || document.activeElement !== target) { if (focusedPanel) focusedPanel.focus(); }
       } else if (focusedPanel && !focusedPanel.contains(document.activeElement)) focusedPanel.focus();
     }
     document.getElementById("read").textContent = "Đọc sổ lúc " + report.read_at.slice(0, 5) + " · tự cập nhật khi sổ đổi";

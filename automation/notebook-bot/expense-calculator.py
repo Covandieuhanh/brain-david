@@ -114,6 +114,8 @@ def main():
         income = sum(entry[2] for entry in after if entry[1] == "NHẬP" and not entry[3])
         expense = sum(entry[2] for entry in after if entry[1] == "XUẤT" and not entry[3])
         print(f"Mốc TỒN {match[0]}: {format_money(match[2])} · sau mốc NHẬP {format_money(income)}, XUẤT {format_money(expense)} · tồn theo sổ {format_money(match[2] + income - expense)}")
+        if match[2] + income - expense < 0:  # tiền thật không thể âm: xuất lớn hơn nhập cộng mốc là sổ thiếu khoản nhận hoặc ghi trùng khoản xuất
+            print("CẢNH BÁO: tồn theo sổ âm, thực tế không thể xuất nhiều hơn tiền đang có. Thư ký rà lại tin Telegram trong hộp thư từ mốc TỒN này tới nay: tìm khoản nhận chưa ghi, khoản xuất ghi trùng, khoản ghi nhầm [ngoài-tồn]; báo David từng chỗ lệch trước khi đưa con số tồn.")
     for line in UNREADABLE_LINES:
         print(f"CẢNH BÁO: dòng sổ sai dạng, máy chưa cộng, số trên có thể sai: {line[:110]}")
     outside_balance = [entry for entry in entries if entry[3]]

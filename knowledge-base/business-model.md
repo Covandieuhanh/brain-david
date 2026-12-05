@@ -32,6 +32,21 @@ Cách phân loại khi một ý liên quan tới nhiều phạm trù: Claude h�
 **Hiển thị ra xã hội chỉ một phạm trù (David xác nhận hai lần ngày 03/12/2026):** ba phạm trù vẫn là cách phân loại bên trong, nhưng công khai chỉ có phạm trù Thị trường (giải pháp công nghệ). Tài chính và Con người là hướng ẩn, đi qua đối tác; David nhận phí môi giới, hoa hồng (`career-strategy.md` mục 4.1).
 Khớp với các file tư duy: ba phạm trù ở đây cũng là phép bóc tách khối 1 của `root-thinking.md`.
 
+### 1c. Luật chia ba (David xác nhận hai lần ngày 05/12/2026)
+
+David 05/12/2026: "mọi thứ luôn phải phân ra làm 3, 3 phạm trù, 3 hạng mục, 3 cấp độ ưu tiên, 3 giải pháp"; "chia 3 là những mục nhỏ hơn thôi".
+
+Khi phân loại hoặc đưa lựa chọn, mọi mục nhỏ hơn phạm trù đều chia làm ba:
+
+| Lớp | Ba phần |
+|---|---|
+| **Ba phạm trù** | Tài chính · Thị trường · Con người (mục 1) |
+| **Ba hạng mục trong mỗi phạm trù** | Tài chính: nhập · xuất · tồn. Thị trường: khách hàng · kênh và nội dung · giải pháp. Con người: người cần làm việc cùng · người cần chăm sóc · tin mới |
+| **Ba cấp độ ưu tiên của mỗi việc** | Làm ngay: quá hạn hoặc tới hạn trong 3 ngày · Lên lịch: tới hạn trong 4 tới 14 ngày · Theo dõi: xa hơn hoặc chưa có hạn |
+| **Ba phương án giải pháp cho mỗi việc** | phương án đề xuất đứng đầu, kèm lý do; David chọn một phương án và chỉ cần thực thi |
+
+Chuỗi bước nối nhau giữ nguyên số bước của mình, không ép về ba: bốn bước làm việc (Mục tiêu, Kế hoạch, Quy trình, Thực thi), bốn khối của cách nghĩ gốc (`root-thinking.md`). Ba hướng thiết kế để chọn ở `skills/working-standards.md` mục 3 cũng là một trường hợp của luật chia ba. Nơi áp dụng: sổ việc của bot Thư ký (`automation/notebook-bot/bot-rules.md`, dòng `task-list.md`) và trang tổng ba phạm trù (`automation/three-category-viewer/`).
+
 ## 2. Ba phần của doanh nghiệp
 
 **Vận hành** (tạo và giao giá trị) · **Đối tác** (kết nối, hợp tác, nguồn lực bên ngoài) · **Marketing** (hiểu thị trường, tiếp cận, bán, chăm sóc). Mỗi phần đều được xét bằng ba phạm trù.

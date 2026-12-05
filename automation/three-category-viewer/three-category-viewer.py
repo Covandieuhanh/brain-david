@@ -282,8 +282,9 @@ def finance_report(today):
             problems.append(issue("có dòng TỒN mới hơn nhưng sai dạng, tồn đang tính từ mốc cũ",
                                   "Thư ký sửa dòng TỒN đó theo mẫu \"· tổng <số>đ\" (thư ký tự sửa trong tóm tắt sáng).", anchor_detail))
         if balance["estimated"] < 0:
-            problems.append(issue(f"tồn theo sổ âm {money(-balance['estimated'])}: còn khoản nhận chưa ghi",
-                                  ask_balance, anchor_detail + ["Tiền không thể âm, nên có khoản tiền vào chưa được ghi vào sổ."]))
+            problems.append(issue(f"tồn theo sổ âm {money(-balance['estimated'])}: sổ đang sai, thực tế không thể xuất nhiều hơn tiền đang có",
+                                  "Thư ký rà lại tin Telegram từ mốc số dư thật tới nay (khoản nhận chưa ghi, khoản xuất ghi trùng, khoản ghi nhầm ngoài tồn), sửa sổ rồi báo anh từng chỗ lệch; anh nhắn số dư thật thì trang tính lại từ mốc mới.",
+                                  anchor_detail + ["Tiền không thể âm: hoặc có khoản tiền vào chưa ghi, hoặc có khoản tiền ra bị ghi trùng hay ghi nhầm."]))
         elif balance["days_since_anchor"] > 7:
             problems.append(issue(f"mốc số dư thật đã {balance['days_since_anchor']} ngày, sổ dễ lệch", ask_balance, anchor_detail))
     problems += missing_problem("finance.md")
@@ -348,6 +349,54 @@ PEOPLE_WORDS = re.compile(r"trợ lý|tuyển|ứng viên|nhân sự|cố vấn|
 FINANCE_WORDS = re.compile(r"(?<!\w)(trả(?! lời)|nợ|vay|lãi|hụi|tiền mặt|ngân hàng|giao dịch hàng ho[áa]|tiết kiệm|chuyển khoản|đóng tiền|thu chi)(?!\w)", re.IGNORECASE)  # không lấy "tiền", "tài khoản" đứng riêng vì hay nằm trong việc thị trường ("ra tiền", "tài khoản chạy thử")
 
 
+# Luật chia ba (knowledge-base/business-model.md mục 1c; David xác nhận hai lần 05/12/2026): mỗi phạm trù ba hạng mục,
+# mỗi việc ba cấp độ ưu tiên và ba phương án giải pháp, phương án đề xuất đứng đầu.
+ITEM_GROUPS = {"Tài chính": ("nhập", "xuất", "tồn"),
+               "Thị trường": ("khách hàng", "kênh và nội dung", "giải pháp"),
+               "Con người": ("người cần làm việc cùng", "người cần chăm sóc", "tin mới")}
+PRIORITIES = ("Làm ngay", "Lên lịch", "Theo dõi")
+CONTENT_WORDS = re.compile(r"video|kênh|bài đăng|bài trang|nội dung|trang Facebook|fanpage|TikTok|YouTube|quay|ấn phẩm|slide|màu nhận diện|truyền thông|thumbnail|ảnh bìa", re.IGNORECASE)
+CUSTOMER_WORDS = re.compile(r"khách|hội thảo|Zoom|mời|phễu|chẩn đoán|ra tiền|đối tác|nhà tài trợ", re.IGNORECASE)
+
+
+def task_item_group(category, title, fields):
+    """Hạng mục của việc trong phạm trù: thư ký ghi ô "hạng mục <tên>"; chưa ghi thì máy xếp theo từ khoá (chỉ cho Thị trường)."""
+    written = next((field[8:].strip().lower() for field in reversed(fields) if field.startswith("hạng mục ")), "")
+    for name in ITEM_GROUPS[category]:
+        if written.startswith(name):
+            return name, True
+    if category != "Thị trường":
+        return "", False
+    if CONTENT_WORDS.search(title):
+        return "kênh và nội dung", False
+    if CUSTOMER_WORDS.search(title):
+        return "khách hàng", False
+    return "giải pháp", False
+
+
+def task_priority(due_in_days):
+    """Làm ngay: quá hạn hoặc tới hạn trong 3 ngày; Lên lịch: 4 tới 14 ngày; Theo dõi: xa hơn hoặc chưa có hạn."""
+    if due_in_days is None or due_in_days > 14:
+        return "Theo dõi"
+    return "Làm ngay" if due_in_days <= 3 else "Lên lịch"
+
+
+def task_options(fields):
+    """Ba phương án, mỗi phương án giữ số gốc trong sổ: ô "phương án 1/2/3 <câu>" và "lý do đề xuất <câu>"; dòng cũ chỉ có ô "giải pháp" thì đó là phương án 1."""
+    options = {}
+    for field in fields:
+        match = re.match(r"phương án ([123]) (.+)", field)
+        if match:
+            options[int(match.group(1))] = match.group(2).strip()
+    if not options:
+        old = next((field[10:].strip() for field in reversed(fields) if field.startswith("giải pháp ")), "")
+        if old:
+            options[1] = old
+    reason = next((field[14:].strip() for field in reversed(fields) if field.startswith("lý do đề xuất ")), "")
+    chosen = next((int(match.group(1)) for field in reversed(fields) for match in [re.match(r"chọn phương án ([123])", field)] if match), None)
+    return [{"number": number, "text": options[number]} for number in sorted(options)], reason, chosen
+
+
 def task_category(title, fields):
     written = next((field[9:].strip() for field in reversed(fields) if field.startswith("phạm trù ")), "")
     for category in CATEGORIES:
@@ -360,31 +409,26 @@ def task_category(title, fields):
     return "Thị trường", False
 
 
-def todo_item(task, reason):
-    default = ("Chọn một trong ba: làm xong hôm nay, dời hạn mới, hoặc bỏ; nhắn thư ký để ghi lại." if task["due_in_days"] < 0
-               else "Làm trong hôm nay; xong thì nhắn thư ký \"xong\" kèm tên việc." if task["due_in_days"] == 0
-               else "Xếp vào lịch trước ngày hạn; cần người khác thì nhắn họ sớm.")
-    return {"title": task["title"], "due_text": task["due_text"], "due_in_days": task["due_in_days"], "reason": reason,
-            "detail": task["detail"], "solution": task["solution"] or default, "solution_from_notebook": bool(task["solution"]),
-            "category": task["category"], "category_from_notebook": task["category_from_notebook"], "source": task["source"]}
+def task_view(task):
+    days = task["due_in_days"]
+    reason = ("chưa có hạn" if days is None else f"quá hạn {-days} ngày" if days < 0 else "tới hạn hôm nay" if days == 0 else f"còn {days} ngày")
+    return {key: task[key] for key in ("title", "due_text", "due_day", "due_in_days", "detail", "options", "option_reason", "chosen_option",
+                                       "category", "category_from_notebook", "item_group", "item_group_from_notebook", "priority", "written_day", "source")} | {"reason": reason}
 
 
 def category_tasks(market, category):
-    """Việc của một phạm trù: cần làm trong 7 ngày (quá hạn đứng đầu) và việc xa hơn; kèm vấn đề quá hạn."""
+    """Việc của một phạm trù chia ba cấp độ ưu tiên (làm ngay, lên lịch, theo dõi), trong mỗi cấp việc gần hạn đứng đầu; kèm vấn đề quá hạn."""
     def mine(tasks):
         return [task for task in tasks if task["category"] == category]
     overdue = mine(market["overdue"])
-    todo = ([todo_item(task, f"quá hạn {-task['due_in_days']} ngày") for task in overdue]
-            + [todo_item(task, "tới hạn hôm nay") for task in mine(market["due_today"])]
-            + [todo_item(task, f"còn {task['due_in_days']} ngày") for task in mine(market["this_week"])])
-    later = [{"title": task["title"], "due_day": task["due_day"], "category_from_notebook": task["category_from_notebook"],
-              "source": task["source"]} for task in mine(market["later"]) + mine(market["no_date"])]
+    ordered = overdue + mine(market["due_today"]) + mine(market["this_week"]) + mine(market["later"]) + mine(market["no_date"])
+    groups = [{"name": name, "tasks": [task_view(task) for task in ordered if task["priority"] == name]} for name in PRIORITIES]
     problems = []
     if overdue:
         problems.append(issue(f"{len(overdue)} việc quá hạn, lâu nhất {-overdue[0]['due_in_days']} ngày",
                               "Với từng việc, chọn một trong ba: làm xong hôm nay, dời hạn mới, hoặc bỏ; nhắn thư ký để ghi lại.",
                               [f"{shorten(task['title'], 80)} (quá {-task['due_in_days']} ngày)" for task in overdue]))
-    return {"todo": todo, "later": later}, problems
+    return {"groups": groups, "item_groups": list(ITEM_GROUPS[category])}, problems
 
 
 # ---------- Thị trường ----------
@@ -402,17 +446,20 @@ def tasks_from_notebook(today):
         due_field = next((field for field in fields[1:] if DUE_FIELD.match(field)), "")  # ô đầu là tiêu đề, không đọc hạn ở đó
         due_day = parse_due(due_field[4:], written_day or today, today) if due_field else None
         progress = [field for field in fields[1:] if re.match(r"^\d{1,2}/\d{1,2}", field)]
-        solution_field = next((field for field in reversed(fields[1:]) if field.startswith("giải pháp ")), "")
+        options, option_reason, chosen_option = task_options(fields[1:])
         category, category_from_notebook = task_category(fields[0], fields[1:])
-        # chi tiết: mọi ô sau tiêu đề trừ ô máy đọc (hạn, ghi, xong, bỏ, giải pháp, phạm trù), giữ thứ tự thời gian
-        detail = [field for field in fields[1:] if field and not re.match(r"^(hạn|ghi|xong|bỏ|giải pháp|phạm trù) ", field)]
+        item_group, item_group_from_notebook = task_item_group(category, fields[0], fields[1:])
+        # chi tiết: mọi ô sau tiêu đề trừ ô máy đọc (hạn, ghi, xong, bỏ, giải pháp, phương án, lý do đề xuất, phạm trù, hạng mục), giữ thứ tự thời gian
+        detail = [field for field in fields[1:] if field and not re.match(r"^(hạn|ghi|xong|bỏ|giải pháp|phương án [123]|chọn phương án [123]|lý do đề xuất|phạm trù|hạng mục)( |$)", field)]
         tasks.append({"state": {" ": "open", "x": "done", "-": "dropped"}[state], "title": fields[0],
                       "due_text": due_field[4:] if due_field else "chưa có",
                       "due_day": due_day.isoformat() if due_day else None,
                       "due_in_days": (due_day - today).days if due_day else None,
                       "latest_progress": progress[-1] if progress else "",
-                      "detail": detail, "solution": solution_field[10:],
+                      "detail": detail, "options": options, "option_reason": option_reason, "chosen_option": chosen_option,
                       "category": category, "category_from_notebook": category_from_notebook,
+                      "item_group": item_group, "item_group_from_notebook": item_group_from_notebook,
+                      "priority": task_priority((due_day - today).days if due_day else None),
                       "written_day": written_day.isoformat() if written_day else None,
                       "source": source("task-list.md", index, raw_line.strip())})
     return tasks
@@ -550,8 +597,11 @@ def market_report(today):
         problems.append(issue(f"{len(wrong_lines)} dòng việc hoặc lịch hẹn có ngày sai dạng",
                               "Thư ký tự sửa ngày theo mẫu YYYY-MM-DD khi gửi tóm tắt sáng; anh không cần làm gì.", wrong_lines))
 
+    def market_only(items):
+        """Số đếm trên phiếu chấm Thị trường chỉ tính việc thuộc phạm trù Thị trường; việc Tài chính, Con người đếm ở phiếu của phạm trù đó."""
+        return [task for task in items if task["category"] == "Thị trường"]
     verdict = {"category": "Thị trường", "verdict": "Vấn đề" if problems else "Kết quả",
-               "evidence": f"{len(open_tasks)} việc đang mở · {len(due_today)} tới hạn hôm nay · {len(this_week)} trong 7 ngày · xong {len(done_this_week)} việc tuần này",
+               "evidence": f"{len(market_only(open_tasks))} việc đang mở · {len(market_only(due_today))} tới hạn hôm nay · {len(market_only(this_week))} trong 7 ngày · xong {len(market_only(done_this_week))} việc tuần này",
                "problems": problems}
     return {"verdict": verdict, "overdue": overdue, "due_today": due_today, "this_week": this_week, "later": later,
             "no_date": no_date, "done_this_week": done_this_week, "appointments": upcoming, "schedule": schedule,
@@ -819,6 +869,14 @@ if __name__ == "__main__":
         for item in report["verdicts"]:
             for problem in item["problems"]:
                 print(f"- {item['category']}: {problem['text']} → {problem['solution']}")
+        for part in (report["finance"], report["market"], report["people"]):
+            for group in part["tasks"]["groups"]:
+                for task in group["tasks"]:
+                    missing = [name for name, ok in (("phạm trù", task["category_from_notebook"]), ("hạng mục", task["item_group_from_notebook"]),
+                                                     ("ba phương án", len(task["options"]) >= 3 or task["options"][:1] and task["options"][0]["text"].startswith("chờ anh")),
+                                                     ("lý do đề xuất", bool(task["option_reason"]) or task["options"][:1] and task["options"][0]["text"].startswith("chờ anh"))) if not ok]
+                    if missing:
+                        print(f"- Việc thiếu {', '.join(missing)} (task-list.md dòng {task['source']['line']}): {task['title'][:80]}")
         for item in report["finance"]["unreadable"]:
             print(f"- Dòng tiền cần sửa dạng (finance.md dòng {item['line']}): {item['text'][:120]}")
         for item in report["people"]["duplicates"]:
