@@ -1,55 +1,55 @@
 {
  "leaf": "ROOT",
- "opened_at": 1796485955.352923,
- "commit": "29934f42",
+ "opened_at": 1796486526.8331132,
+ "commit": "85a02f0e",
  "steps": {
   "goals": {
    "status": "passed",
-   "timestamp": 1796486039.130476,
+   "timestamp": 1796486601.343426,
    "fingerprints": {},
-   "note": "Mục tiêu: ghi vào bộ não khung chín giải pháp công nghệ theo chín số phần Đời, áp dụng cho mọi ngành nghề · Tiêu chí: đủ chín giải pháp, mỗi giải pháp ba nhánh có chức năng và tính năng, công năng lấy từ hạng mục; không có ngành nghề cụ thể; không lấy phần mềm của đơn vị nào làm khung; nối vào bản đồ và mô hình kinh doanh · Quy trình: chưa có quy trình riêng, dùng quy trình gốc"
+   "note": "Mục tiêu: thêm cột đối chiếu tên gọi ngoài thị trường cho chín giải pháp để David nói chuyện với khách dễ hiểu · Tiêu chí: mỗi nhánh của chín giải pháp có cột gồm thuật ngữ quản trị kinh doanh, loại ứng dụng phổ biến, cách nói buôn bán, cách nói mạng xã hội; bảng tóm tắt có cột đối chiếu và cột phạm trù; vẫn không có ngành nghề cụ thể · Quy trình: chưa có quy trình riêng, dùng quy trình gốc"
   },
   "assign-roles": {
    "status": "passed",
-   "timestamp": 1796486039.204629,
+   "timestamp": 1796486601.416049,
    "fingerprints": {},
-   "note": "Soạn khung chín giải pháp: tự làm vì David đã góp ý ba vòng trong phiên này và bộ não có đủ dữ liệu phần Đời · Rà soát chữ và liên kết: tự làm vì công cụ kiểm của repo đã có sẵn"
+   "note": "Viết cột đối chiếu: tự làm vì thuật ngữ quản trị và ứng dụng phổ biến là kiến thức chung, bộ não đã có khung · Rà soát chữ và liên kết: tự làm vì công cụ kiểm của repo có sẵn"
   },
   "study-role-models": {
    "status": "passed",
-   "timestamp": 1796486039.277698,
+   "timestamp": 1796486601.488686,
    "fingerprints": {},
-   "note": "Đã đọc trọn working-standards.md, role-models/README.md · hình mẫu tham chiếu: role-models/5-ai-technology-solutions.md mục 5.4 gói quy trình năng lực hai mức; mục lớn 7 chín kỹ năng còn chưa nghiên cứu"
+   "note": "Đã đọc trọn working-standards.md, role-models/README.md trong phiên này · hình mẫu tham chiếu: bảng thuật ngữ quản trị kinh doanh quốc tế và ứng dụng đang có khách đông ở Việt Nam ghi ở role-models/7-business-9-skills.md mục bán hàng (MISA, Sapo, KiotViet)"
   },
   "approval": {
    "status": "passed",
-   "timestamp": 1796486039.320245,
+   "timestamp": 1796486601.530418,
    "fingerprints": {},
-   "note": "David đã duyệt: \"hợp lý rồi đấy, nhưng cần chỉnh lại là 9 giải pháp này có thể áp dụng cho mọi ngành nghề nên là không đưa một nghề cụ thể nào vào cả nhé\" (phạm vi: ghi khung; đóng quy trình chín giải pháp chờ duyệt riêng)"
+   "note": "David đã duyệt: \"thêm 1 cột so sánh và đối chiếu cụ thể với các app hoặc với các ngôn ngữ của quản trị kinh doanh hoặc buôn bán kinh doanh thông thường hoặc với các ngôn ngữ bán hàng thông dụng trên mạng xã hội\""
   },
   "execute": {
    "status": "passed",
-   "timestamp": 1796486039.3666282,
+   "timestamp": 1796486601.570133,
    "fingerprints": {},
-   "note": "Đã ghi khung ở projects/capability-packages/nine-number-solutions/README.md, bỏ ngành cụ thể ở số 5 và số 7; nối business-model.md mục 3, capability-packages/README.md, maps/products-and-training.md"
+   "note": "Thêm cột Ngoài thị trường gọi là vào 27 nhánh và bảng tóm tắt, thêm cột phạm trù, thêm luật khung cố định tên gọi linh hoạt"
   },
   "self-review": {
    "status": "passed",
-   "timestamp": 1796486118.2267861,
+   "timestamp": 1796486618.213063,
    "fingerprints": {},
-   "note": "Đủ chín giải pháp, mỗi giải pháp ba nhánh có chức năng, tính năng, công năng: đạt · không có ngành nghề cụ thể (tìm chữ bất động sản, quán, cà phê, Veltrix: không còn): đạt · không lấy phần mềm của đơn vị nào làm khung: đạt · nối business-model.md, capability-packages/README.md, maps/products-and-training.md, post-task-review đạt: đạt · phiên mới chỉ đọc GitHub làm lại được vì khung nằm trọn trong một tệp có liên kết tới nguồn phần Đời"
+   "note": "Mỗi nhánh của chín giải pháp có cột đối chiếu bốn cách gọi: đạt · bảng tóm tắt có cột đối chiếu và cột phạm trù: đạt · không có ngành nghề cụ thể (tìm chữ không còn): đạt · post-task-review đạt · phiên mới chỉ đọc GitHub làm lại được vì khung nằm trọn trong một tệp"
   },
   "deliver": {
    "status": "passed",
-   "timestamp": 1796486131.1840582,
+   "timestamp": 1796486618.280428,
    "fingerprints": {},
-   "note": "Đã làm: ghi khung chín giải pháp vào bộ não · đã kiểm: post-task-review đạt, tìm chữ ngành cụ thể không còn · chưa kiểm: khách thật · cần David xác nhận: đóng quy trình cho chín giải pháp · Tài chính: Kết quả – mỗi giải pháp có công năng đo được từ hạng mục · Thị trường: Kết quả – chín giải pháp áp dụng mọi ngành, ba bậc bán · Con người: Vấn đề – tám số chưa có ba nhánh do David đặt, đang dùng tên tạm theo mẫu số 1"
+   "note": "Đã làm: thêm cột đối chiếu tên gọi ngoài thị trường cho 27 nhánh và bảng tóm tắt · đã kiểm: post-task-review đạt, tìm chữ ngành cụ thể không còn · chưa kiểm: thử nói với khách thật · cần David xác nhận: bắt đầu đóng quy trình chín giải pháp · Tài chính: Kết quả – mỗi nhánh tài chính có tên gọi chi phí, dòng tiền, hoa hồng khách quen dùng · Thị trường: Kết quả – mỗi giải pháp có tên ứng dụng và lời mạng xã hội để khách nhận ra ngay · Con người: Kết quả – David có sẵn câu gọi tên để nói chuyện với khách, tên đổi theo từng khách"
   },
   "write-back": {
    "status": "passed",
-   "timestamp": 1796486156.510753,
+   "timestamp": 1796486618.321193,
    "fingerprints": {},
-   "note": "Đã ghi: nine-number-solutions/README.md, business-model.md mục \"Chín kỹ năng và ngành nghề\", capability-packages/README.md, maps/products-and-training.md, ghi nhớ rule-nine-number-solutions-own-frame · sổ việc phát sinh projects/new-task-log.md thêm dòng nháp lần một · không có phối hợp đội AI mới · đã đẩy GitHub bằng sync.sh --push"
+   "note": "Đã ghi: nine-number-solutions/README.md · sổ việc phát sinh projects/new-task-log.md đã có dòng nháp lần một của việc này · không có phối hợp đội AI mới · đã đẩy GitHub bằng sync.sh --push"
   }
  }
 }
