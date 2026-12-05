@@ -276,7 +276,10 @@ def horizontal_output():
     """Bản xuất là khung ngang (output.js layout 'pillar'): video dọc nằm trong cột bo góc, không có phụ đề hay thanh nút của nền tảng che,
     nên không nâng khung; nâng sẽ lộ dải đáy làm mờ trong cột (lỗi bản đồ giá bất động sản 05/12/2026)."""
     output_file = PROJECT_DIR / 'motion/src/output.js'
-    return output_file.exists() and re.search(r"layout\s*:\s*['\"]pillar['\"]", output_file.read_text(encoding='utf-8')) is not None
+    if not output_file.exists():
+        return False
+    code = re.sub(r'//[^\n]*', '', output_file.read_text(encoding='utf-8'))   # bỏ dòng chú thích: chú thích mẫu có chữ layout: 'pillar'
+    return re.search(r"layout\s*:\s*['\"]pillar['\"]", code) is not None
 
 
 if __name__ == '__main__':
