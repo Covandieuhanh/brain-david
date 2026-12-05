@@ -9,6 +9,6 @@ Quy trình: `process-tree.md` · mở lúc 05/12/2026 22:52 · bộ não 29934f4
 | 3 | study-role-models · Đọc trọn file quy trình của quy trình, tra hình mẫu | ✓  | Đã đọc trọn working-standards.md, role-models/README.md · hình mẫu tham chiếu: role-models/5-ai-technology-solutions.md  |
 | 4 | approval · Điểm duyệt kế hoạch bốn phần (chỉ việc chưa có quy trình): trình bốn phần, chờ "duyệt" | ✓  | David đã duyệt: "hợp lý rồi đấy, nhưng cần chỉnh lại là 9 giải pháp này có thể áp dụng cho mọi ngành nghề nên là không đ |
 | 5 | execute · Làm đúng từng bước của quy trình theo thứ tự, không thêm, không bớt | ✓  | Đã ghi khung ở projects/capability-packages/nine-number-solutions/README.md, bỏ ngành cụ thể ở số 5 và số 7; nối busines |
-| 6 | self-review · Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm | ·  |  |
+| 6 | self-review · Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm | ✓  | Đủ chín giải pháp, mỗi giải pháp ba nhánh có chức năng, tính năng, công năng: đạt · không có ngành nghề cụ thể (tìm chữ  |
 | 7 | deliver · Giao kết quả kèm báo cáo ngắn | ·  |  |
 | 8 | write-back · Ghi lại: việc chưa có quy trình thì ghi nháp hoặc tự thành quy trình, ghi cách phối hợp đội AI tốt, đẩy GitHub | ·  |  |
