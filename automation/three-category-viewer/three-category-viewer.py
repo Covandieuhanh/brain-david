@@ -10,6 +10,11 @@ automation/notebook-bot/bot-rules.md; dòng sai dạng thì trang báo ở mục
 Phán định Kết quả hoặc Vấn đề của từng phạm trù theo phiếu chấm ba phạm trù (knowledge-base/business-model.md, mục
 "Phiếu chấm ba phạm trù cho mọi đầu ra giao David"): mỗi phán định kèm bằng chứng và dòng sổ gốc.
 
+Bố cục trả lời ba câu hỏi của David (05/12/2026: "kết quả thì cần gọn, vấn đề thì cần chi tiết"): Tài chính cho biết nhập,
+xuất, tồn bao nhiêu; Thị trường cho biết đang cần làm gì, mở ra thấy chi tiết và giải pháp; Con người cho biết cần làm việc
+với ai, cần chăm sóc ai, tin mới. Mỗi việc trong sổ được xếp vào một phạm trù theo khung gốc: ô "phạm trù <tên>" thư ký
+ghi thì theo ô đó, chưa có thì máy xếp theo nội dung; việc nằm ở đúng cột phạm trù của nó.
+
 Chạy:  python3 -I automation/three-category-viewer/three-category-viewer.py   → http://127.0.0.1:8780
 Bản gọn cho bot Thư ký: thêm --summary (phiếu chấm và dòng sổ cần sửa); bản đầy đủ dạng JSON: --print
 Chỉ mở ở 127.0.0.1 (máy này), không mở ra mạng. Tự bật khi mở máy: bash automation/three-category-viewer/install-three-category-viewer.sh
@@ -60,8 +65,14 @@ def read_lines(relative_path):
         return []
 
 
+def issue(text, solution, detail=None):
+    """Một vấn đề trên trang: câu ngắn để thấy ngay, chi tiết (danh sách dòng) và giải pháp để bấm vào xem."""
+    return {"text": text, "solution": solution, "detail": detail or []}
+
+
 def missing_problem(relative_path):
-    return [f"không đọc được tệp {relative_path} trong sổ nhớ, chưa đủ dữ liệu để chấm"] if relative_path in MISSING_FILES else []
+    return [issue(f"không đọc được tệp {relative_path} trong sổ nhớ, chưa đủ dữ liệu để chấm",
+                  "Mở lại máy chủ trang tổng; tệp vẫn thiếu thì nhắn thư ký kiểm tra sổ nhớ.")] if relative_path in MISSING_FILES else []
 
 
 def file_time(relative_path):
@@ -187,6 +198,14 @@ def finance_report(today):
                       "expense": sum(entry["value"] for entry in selected if entry["kind"] == "XUẤT"),
                       "current": week_index == 0})
 
+    month_start = today.replace(day=1).isoformat()
+    def total(kind, start):
+        return sum(entry["value"] for entry in entries if entry["kind"] == kind and not entry["outside"]
+                   and start <= entry["time"][:10] <= today.isoformat())
+    week_start = (today - datetime.timedelta(days=today.weekday())).isoformat()
+    totals = {"month_label": f"tháng {today.month}", "month_income": total("NHẬP", month_start), "month_expense": total("XUẤT", month_start),
+              "week_income": total("NHẬP", week_start), "week_expense": total("XUẤT", week_start)}
+
     debts, reserves, paid = [], [], []
     for index, raw_line in enumerate(lines, start=1):
         match = DEBT_PATTERN.match(raw_line.strip())
@@ -202,37 +221,92 @@ def finance_report(today):
         record["due_day"] = parse_due(record["due_text"], today, today, need_year=True, recurring_skips_passed=True)
         record["due_in_days"] = (record["due_day"] - today).days if record["due_day"] else None
         (debts if kind == "NỢ" else reserves if kind == "ĐỂ-RIÊNG" else paid).append(record)
+    # khoản trả hằng tháng giữ dòng NỢ; kỳ đã trả thư ký ghi thêm dòng
+    # "ĐÃ-TRẢ · <chủ nợ> · <số>đ · kỳ tháng <tháng> · trả <YYYY-MM-DD>". Một dòng trả chỉ xác nhận một kỳ của một khoản:
+    # cùng chủ nợ, cùng số tiền, kỳ tháng trùng tháng của hạn kỳ này, ngày trả cách hạn không quá 45 ngày.
+    def creditor(record):
+        return record["who"].split(",")[0].strip().casefold()
+    payments = []
+    for record in paid:
+        fields = [field.strip() for field in record["source"]["text"].split(" · ")]
+        period = next((int(found.group(1)) for field in fields for found in [re.fullmatch(r"kỳ tháng (\d{1,2})", field)] if found), None)
+        paid_day = None
+        for field in fields:
+            found = re.fullmatch(r"trả (\d{4}-\d{2}-\d{2})", field)
+            if found:
+                try:
+                    paid_day = datetime.date.fromisoformat(found.group(1))
+                except ValueError:
+                    pass
+        if period and paid_day:
+            payments.append({"creditor": creditor(record), "amount": record["amount"], "period": period, "day": paid_day})
+    # ghép khoản định kỳ với dòng trả bằng phép ghép cặp tối đa (đường tăng cường), nên kết quả không phụ thuộc thứ tự dòng;
+    # chỉ khoản có ô hạn bắt đầu bằng "ngày N hằng tháng" mới là khoản định kỳ
+    # dòng trả khớp nhiều khoản (cùng chủ nợ, cùng số tiền) thì không phân biệt được khoản nào đã trả: khoản hạn xa nhất
+    # nhận trước, để khoản hạn gần vẫn được nhắc (nhắc thừa an toàn hơn bỏ sót)
+    recurring = [record for record in sorted(debts, key=lambda record: -record["due_day"].toordinal() if record["due_day"] else 0)
+                 if record["due_day"] and re.match(r"\s*ngày \d{1,2} hằng tháng(?=[\s(,.;]|$)", record["due_text"])]
+    def fits(record, payment):
+        return (payment["creditor"] == creditor(record) and payment["period"] == record["due_day"].month
+                and (record["amount"] is None or payment["amount"] == record["amount"])
+                and abs((record["due_day"] - payment["day"]).days) <= 45)
+    payment_owner = {}  # chỉ số dòng trả → chỉ số khoản đang giữ dòng đó
+    def assign(record_index, visited):
+        for payment_index, payment in enumerate(payments):
+            if payment_index in visited or not fits(recurring[record_index], payment):
+                continue
+            visited.add(payment_index)
+            if payment_index not in payment_owner or assign(payment_owner[payment_index], visited):
+                payment_owner[payment_index] = record_index
+                return True
+        return False
+    try:
+        for record_index in range(len(recurring)):
+            assign(record_index, set())
+    except RecursionError:  # sổ có hàng trăm khoản định kỳ (không thực tế): bỏ ghép, mọi khoản vẫn được nhắc, trang không sập
+        payment_owner.clear()
+    for record_index in payment_owner.values():
+        recurring[record_index]["paid_this_period"] = True
+        recurring[record_index]["due_in_days"] = None  # kỳ này đã trả: không vào nhóm quá hạn hay tới hạn
     debts.sort(key=lambda record: (record["due_in_days"] is None, record["due_in_days"] or 0))
 
     recent = [entry for entry in entries if entry["kind"] != "TỒN"][-12:][::-1]
     problems = []
+    ask_balance = "Nhắn thư ký số dư thật, ví dụ \"tồn: tiền mặt 500.000đ, tài khoản 1.200.000đ\"; thư ký ghi dòng TỒN mới và trang tự tính lại."
     if balance is None:
-        problems.append("sổ chưa có dòng TỒN để làm mốc")
+        problems.append(issue("sổ chưa có dòng TỒN để làm mốc", ask_balance))
     else:
+        anchor_detail = [f"Mốc số dư thật ngày {balance['anchor_time'][:10]}: {money(balance['anchor_value'])}",
+                         f"Sau mốc: nhập {money(balance['income_after'])}, xuất {money(balance['expense_after'])}"]
         if balance["newer_wrong_anchor"]:
-            problems.append("có dòng TỒN mới hơn nhưng sai dạng, tồn theo sổ đang tính từ mốc cũ nên chưa đúng: thư ký cần sửa dòng đó")
+            problems.append(issue("có dòng TỒN mới hơn nhưng sai dạng, tồn đang tính từ mốc cũ",
+                                  "Thư ký sửa dòng TỒN đó theo mẫu \"· tổng <số>đ\" (thư ký tự sửa trong tóm tắt sáng).", anchor_detail))
         if balance["estimated"] < 0:
-            problems.append(f"sổ tính ra tồn âm {money(-balance['estimated'])}: còn khoản nhận chưa ghi, cần David báo số dư thật để thư ký ghi dòng TỒN mới")
-        if balance["days_since_anchor"] > 7:
-            problems.append(f"mốc số dư thật đã {balance['days_since_anchor']} ngày, sổ dễ lệch")
+            problems.append(issue(f"tồn theo sổ âm {money(-balance['estimated'])}: còn khoản nhận chưa ghi",
+                                  ask_balance, anchor_detail + ["Tiền không thể âm, nên có khoản tiền vào chưa được ghi vào sổ."]))
+        elif balance["days_since_anchor"] > 7:
+            problems.append(issue(f"mốc số dư thật đã {balance['days_since_anchor']} ngày, sổ dễ lệch", ask_balance, anchor_detail))
     problems += missing_problem("finance.md")
+    def debt_line(record):
+        return f"{record['who']} · {record['amount_text']} · hạn {record['due_text']}"
     overdue_debts = [record for record in debts if record["due_in_days"] is not None and record["due_in_days"] < 0]
     if overdue_debts:
-        problems.append("khoản nợ quá hạn: " + "; ".join(f"{record['who']} ({record['due_day'].strftime('%d/%m')})" for record in overdue_debts))
-    wrong_due = [record for record in debts if record["due_day"] is None and re.search(r"\d", record["due_text"])]
-    if wrong_due:
-        problems.append("khoản nợ có hạn sai dạng, thư ký cần sửa: " + "; ".join(record["who"] for record in wrong_due))
+        problems.append(issue(f"{len(overdue_debts)} khoản nợ quá hạn",
+                              "Trả hoặc hẹn lại hạn với chủ nợ; xong thì nhắn thư ký ghi đã trả hoặc hạn mới.",
+                              [debt_line(record) for record in overdue_debts]))
     due_soon = [record for record in debts if record["due_in_days"] is not None and 0 <= record["due_in_days"] <= 7]
     if due_soon:
-        problems.append("khoản tới hạn trong 7 ngày: " + "; ".join(f"{record['who']} ({record['due_day'].strftime('%d/%m')})" for record in due_soon))
+        problems.append(issue(f"{len(due_soon)} khoản tới hạn trong 7 ngày",
+                              "Chuẩn bị đủ tiền trước ngày hạn; đã trả kỳ này thì nhắn thư ký ghi để trang thôi nhắc.",
+                              [f"{debt_line(record)} (còn {record['due_in_days']} ngày)" for record in due_soon]))
+    wrong_due = [record for record in debts if record["due_day"] is None and re.search(r"\d", record["due_text"])]
     wrong_amount = [record for record in debts if record["amount"] is None and not (record["amount_text"].startswith("chưa rõ")
                                                                    and not re.search(r"\d", record["amount_text"]))]
-    if wrong_amount:
-        problems.append("khoản nợ có số tiền sai dạng, thư ký cần sửa: " + "; ".join(record["who"] for record in wrong_amount))
-    if unreadable:
-        problems.append(f"{len(unreadable)} dòng tiền thiếu số tiền đúng dạng, máy chưa cộng được")
-    if not any(DEBT_PATTERN.match(line.strip()) for line in lines):
-        problems.append("sổ chưa có mục khoản nợ đúng dạng")
+    wrong_lines = [record["source"]["text"] for record in wrong_due + wrong_amount] + [item["text"] for item in unreadable]
+    if wrong_lines:
+        problems.append(issue(f"{len(wrong_lines)} dòng sổ tiền sai dạng, máy chưa cộng được",
+                              "Thư ký tự sửa các dòng này theo mẫu trong luật thư ký khi gửi tóm tắt sáng; anh không cần làm gì.",
+                              [shorten(line, 120) for line in wrong_lines]))
     evidence = (f"tồn theo sổ {money(balance['estimated'])} (mốc {balance['anchor_time'][:10]})" if balance else "chưa có mốc tồn")
     open_total = sum(record["amount"] for record in debts if record["amount"])
     verdict = {"category": "Tài chính", "verdict": "Vấn đề" if problems else "Kết quả",
@@ -240,7 +314,7 @@ def finance_report(today):
                "problems": problems}
     for record in debts + reserves + paid:
         record["due_day"] = record["due_day"].isoformat() if record["due_day"] else None
-    return {"verdict": verdict, "balance": balance, "weeks": weeks, "debts": debts, "reserves": reserves,
+    return {"verdict": verdict, "balance": balance, "totals": totals, "weeks": weeks, "debts": debts, "reserves": reserves,
             "paid": paid, "recent": recent, "unreadable": unreadable, "updated": file_time("finance.md")}
 
 
@@ -264,6 +338,55 @@ def next_due_day(due_text, today, skip_passed=True):
     return None
 
 
+# ---------- Phạm trù của từng việc ----------
+CATEGORIES = ("Tài chính", "Thị trường", "Con người")
+# Xếp việc theo bộ khung gốc (knowledge-base/business-model.md mục 1 và 1b; David 05/12/2026: "việc tôi nói ... lúc nào
+# cũng vẫn phải xem phân theo bộ khung gốc của tư duy"). Thư ký ghi ô "phạm trù <tên>" khi ghi việc; dòng chưa có ô đó
+# thì máy xếp theo từ khoá: chủ thể (người, năng lực, trợ lý, thói quen, hệ 135) là Con người; giá trị (tiền, nợ, lãi,
+# giao dịch hàng hoá) là Tài chính; còn lại (khách, kênh, nội dung, hội thảo, giải pháp) là Thị trường.
+PEOPLE_WORDS = re.compile(r"trợ lý|tuyển|ứng viên|nhân sự|cố vấn|trưởng phòng|thói quen|sức khoẻ|hệ 135|từ trường|đào tạo|phát triển bản thân|học thạc sĩ", re.IGNORECASE)
+FINANCE_WORDS = re.compile(r"(?<!\w)(trả(?! lời)|nợ|vay|lãi|hụi|tiền mặt|ngân hàng|giao dịch hàng ho[áa]|tiết kiệm|chuyển khoản|đóng tiền|thu chi)(?!\w)", re.IGNORECASE)  # không lấy "tiền", "tài khoản" đứng riêng vì hay nằm trong việc thị trường ("ra tiền", "tài khoản chạy thử")
+
+
+def task_category(title, fields):
+    written = next((field[9:].strip() for field in reversed(fields) if field.startswith("phạm trù ")), "")
+    for category in CATEGORIES:
+        if written.lower().startswith(category.lower()):
+            return category, True
+    if PEOPLE_WORDS.search(title):
+        return "Con người", False
+    if FINANCE_WORDS.search(title):
+        return "Tài chính", False
+    return "Thị trường", False
+
+
+def todo_item(task, reason):
+    default = ("Chọn một trong ba: làm xong hôm nay, dời hạn mới, hoặc bỏ; nhắn thư ký để ghi lại." if task["due_in_days"] < 0
+               else "Làm trong hôm nay; xong thì nhắn thư ký \"xong\" kèm tên việc." if task["due_in_days"] == 0
+               else "Xếp vào lịch trước ngày hạn; cần người khác thì nhắn họ sớm.")
+    return {"title": task["title"], "due_text": task["due_text"], "due_in_days": task["due_in_days"], "reason": reason,
+            "detail": task["detail"], "solution": task["solution"] or default, "solution_from_notebook": bool(task["solution"]),
+            "category": task["category"], "category_from_notebook": task["category_from_notebook"], "source": task["source"]}
+
+
+def category_tasks(market, category):
+    """Việc của một phạm trù: cần làm trong 7 ngày (quá hạn đứng đầu) và việc xa hơn; kèm vấn đề quá hạn."""
+    def mine(tasks):
+        return [task for task in tasks if task["category"] == category]
+    overdue = mine(market["overdue"])
+    todo = ([todo_item(task, f"quá hạn {-task['due_in_days']} ngày") for task in overdue]
+            + [todo_item(task, "tới hạn hôm nay") for task in mine(market["due_today"])]
+            + [todo_item(task, f"còn {task['due_in_days']} ngày") for task in mine(market["this_week"])])
+    later = [{"title": task["title"], "due_day": task["due_day"], "category_from_notebook": task["category_from_notebook"],
+              "source": task["source"]} for task in mine(market["later"]) + mine(market["no_date"])]
+    problems = []
+    if overdue:
+        problems.append(issue(f"{len(overdue)} việc quá hạn, lâu nhất {-overdue[0]['due_in_days']} ngày",
+                              "Với từng việc, chọn một trong ba: làm xong hôm nay, dời hạn mới, hoặc bỏ; nhắn thư ký để ghi lại.",
+                              [f"{shorten(task['title'], 80)} (quá {-task['due_in_days']} ngày)" for task in overdue]))
+    return {"todo": todo, "later": later}, problems
+
+
 # ---------- Thị trường ----------
 def tasks_from_notebook(today):
     lines = read_lines("task-list.md")
@@ -279,11 +402,17 @@ def tasks_from_notebook(today):
         due_field = next((field for field in fields[1:] if DUE_FIELD.match(field)), "")  # ô đầu là tiêu đề, không đọc hạn ở đó
         due_day = parse_due(due_field[4:], written_day or today, today) if due_field else None
         progress = [field for field in fields[1:] if re.match(r"^\d{1,2}/\d{1,2}", field)]
+        solution_field = next((field for field in reversed(fields[1:]) if field.startswith("giải pháp ")), "")
+        category, category_from_notebook = task_category(fields[0], fields[1:])
+        # chi tiết: mọi ô sau tiêu đề trừ ô máy đọc (hạn, ghi, xong, bỏ, giải pháp, phạm trù), giữ thứ tự thời gian
+        detail = [field for field in fields[1:] if field and not re.match(r"^(hạn|ghi|xong|bỏ|giải pháp|phạm trù) ", field)]
         tasks.append({"state": {" ": "open", "x": "done", "-": "dropped"}[state], "title": fields[0],
                       "due_text": due_field[4:] if due_field else "chưa có",
                       "due_day": due_day.isoformat() if due_day else None,
                       "due_in_days": (due_day - today).days if due_day else None,
                       "latest_progress": progress[-1] if progress else "",
+                      "detail": detail, "solution": solution_field[10:],
+                      "category": category, "category_from_notebook": category_from_notebook,
                       "written_day": written_day.isoformat() if written_day else None,
                       "source": source("task-list.md", index, raw_line.strip())})
     return tasks
@@ -311,8 +440,8 @@ def appointments_from_notebook(today):
     return result
 
 
-def schedule_today(today):
-    """Việc tự chạy hôm nay: đọc lịch trong bộ não và sổ đã chạy của máy canh."""
+def schedule_today(today, now=None):
+    """Việc tự chạy của một ngày: đọc lịch trong bộ não và sổ đã chạy của máy canh, chấm theo thời điểm now."""
     table_path = os.path.join(REPOSITORY, "automation/schedule/run-schedule-table.md")
     weekday_names = ["thứ 2", "thứ 3", "thứ 4", "thứ 5", "thứ 6", "thứ 7", "chủ nhật"]
     planned = []
@@ -338,15 +467,14 @@ def schedule_today(today):
         parts = [part.strip() for part in line.split("|")]
         if len(parts) == 2 and parts[0].startswith(today.isoformat()):
             done_today.add((parts[0][11:16], parts[1]))
-    now = datetime.datetime.now()
-    if now.date() != today:  # lần đọc đi qua nửa đêm: chấm ngày đã chốt như lúc cuối ngày đó
-        now = datetime.datetime.combine(today, datetime.time(23, 59))
-    now_text = now.strftime("%H:%M")
+    now = now or datetime.datetime.now()  # so bằng ngày giờ đầy đủ nên lần đọc đi qua nửa đêm vẫn chấm đúng
     # máy canh mở phiên trong vòng một phút, có thể chờ Chrome tới 10 phút: 20 phút sau giờ hẹn mới tính là quá giờ
-    grace_text = (now - datetime.timedelta(minutes=20)).strftime("%H:%M") if now.hour or now.minute >= 20 else ""
+    grace = now - datetime.timedelta(minutes=20)
     for item in planned:
-        item["state"] = ("đã chạy" if (item["time"], item["name"]) in done_today else "chưa tới giờ" if item["time"] > now_text
-                         else "đang mở phiên" if item["time"] > grace_text
+        hour, minute = (int(part) for part in item["time"].split(":"))
+        planned_at = datetime.datetime.combine(today, datetime.time(hour, minute))
+        item["state"] = ("đã chạy" if (item["time"], item["name"]) in done_today else "chưa tới giờ" if planned_at > now
+                         else "đang mở phiên" if planned_at > grace
                          else "chưa chạy" if runs_readable else "chưa rõ")
     return sorted(planned, key=lambda item: item["time"])
 
@@ -398,21 +526,30 @@ def market_report(today):
     schedule = schedule_today(today)
     missed = [item for item in schedule if item["state"] == "chưa chạy"]
     unknown = [item for item in schedule if item["state"] == "chưa rõ"]
+    now = datetime.datetime.now()
+    if now.hour == 0 and now.date() == today:  # giờ đầu ngày mới (cùng ngày đã chốt của lần đọc): lượt cuối ngày hôm qua chỉ đủ 20 phút chờ sau nửa đêm, vẫn phải bị nhận ra
+        yesterday = today - datetime.timedelta(days=1)
+        late_yesterday = [dict(item, name=f"{item['name']} (hôm qua)") for item in schedule_today(yesterday, now)
+                          if item["time"] >= "23:00"]
+        missed += [item for item in late_yesterday if item["state"] == "chưa chạy"]
+        unknown += [item for item in late_yesterday if item["state"] == "chưa rõ"]
     problems = missing_problem("task-list.md") + missing_problem("appointments.md")
     if "automation/schedule/run-schedule-table.md" in MISSING_FILES:
-        problems.append("không đọc được bảng lịch tự chạy, chưa kiểm được việc tự chạy hôm nay")
-    if wrong_appointments:
-        problems.append(f"{len(wrong_appointments)} dòng lịch hẹn có ngày sai dạng hoặc thiếu năm, thư ký cần sửa: "
-                        + "; ".join(shorten(item["source"]["text"], 50) for item in wrong_appointments[:3]))
-    wrong_due = [task for task in no_date if re.search(r"\d", task["due_text"])]
-    if wrong_due:
-        problems.append(f"{len(wrong_due)} việc có hạn sai dạng, thư ký cần sửa: " + "; ".join(shorten(task["title"], 50) for task in wrong_due[:3]))
-    if overdue:
-        problems.append(f"{len(overdue)} việc quá hạn, lâu nhất {-overdue[0]['due_in_days']} ngày: {shorten(overdue[0]['title'])}")
+        problems.append(issue("không đọc được bảng lịch tự chạy, chưa kiểm được việc tự chạy hôm nay",
+                              "Mở phiên Claude kiểm tệp automation/schedule/run-schedule-table.md."))
     if missed:
-        problems.append("việc tự chạy quá giờ chưa chạy: " + ", ".join(item["name"] for item in missed))
+        problems.append(issue("việc tự chạy quá giờ chưa chạy: " + ", ".join(item["name"] for item in missed),
+                              "Mở app Claude xem phiên của việc đó; máy chưa bật thì việc sẽ chạy bù ở lần canh kế tiếp.",
+                              [f"{item['time']} · {item['name']}" for item in missed]))
     if unknown:
-        problems.append("không đọc được sổ lịch đã chạy, chưa xác nhận được: " + ", ".join(item["name"] for item in unknown))
+        problems.append(issue("không đọc được sổ lịch đã chạy, chưa xác nhận được việc tự chạy",
+                              "Mở phiên Claude kiểm máy canh lịch tự chạy.", [item["name"] for item in unknown]))
+    wrong_due = [task for task in no_date if re.search(r"\d", task["due_text"])]
+    wrong_lines = [shorten(task["source"]["text"], 120) for task in wrong_due] + [shorten(item["source"]["text"], 120) for item in wrong_appointments]
+    if wrong_lines:
+        problems.append(issue(f"{len(wrong_lines)} dòng việc hoặc lịch hẹn có ngày sai dạng",
+                              "Thư ký tự sửa ngày theo mẫu YYYY-MM-DD khi gửi tóm tắt sáng; anh không cần làm gì.", wrong_lines))
+
     verdict = {"category": "Thị trường", "verdict": "Vấn đề" if problems else "Kết quả",
                "evidence": f"{len(open_tasks)} việc đang mở · {len(due_today)} tới hạn hôm nay · {len(this_week)} trong 7 ngày · xong {len(done_this_week)} việc tuần này",
                "problems": problems}
@@ -429,7 +566,7 @@ def short_name(heading):
     return name
 
 
-def people_report(today, open_tasks):
+def people_report(today, open_tasks, appointments=(), debts=()):
     lines = read_lines("contacts.md")
     people, order, current = {}, [], None
     for index, raw_line in enumerate(lines, start=1):
@@ -446,8 +583,19 @@ def people_report(today, open_tasks):
             day = parse_day(line[:14], today, today)
             current["notes"].append({"day": day.isoformat() if day else None, "text": line[2:],
                                      "source": source("contacts.md", index, line)})
+    honorifics = {"Anh", "Chị", "Em", "Cô", "Chú", "Bác", "Mẹ", "Bố", "Ông", "Bà", "Với", "Gặp", "Hỏi", "Nhắn", "Nhờ", "Cùng"}
     def mentions(keyword, title):
-        return len(keyword) >= 3 and re.search(r"(?<!\w)" + re.escape(keyword) + r"(?!\w)", title)
+        """Tên đứng riêng, không dính vào một tên riêng dài hơn: "Duy" trong "Khuất Duy Tiến" không phải anh Duy."""
+        if len(keyword) < 3:
+            return False
+        for match in re.finditer(r"(?<!\w)" + re.escape(keyword) + r"(?!\w)", title):
+            before = re.search(r"(\w+)\s+$", title[:match.start()])
+            after = re.match(r"\s+(\w+)", title[match.end():])
+            joined_before = before and before.group(1)[0].isupper() and before.group(1) not in honorifics
+            joined_after = after and after.group(1)[0].isupper()
+            if not joined_before and not joined_after:
+                return True
+        return False
     all_short = {people[heading]["short"] for heading in order}
     result, duplicates = [], []
     for heading in order:
@@ -479,15 +627,53 @@ def people_report(today, open_tasks):
     result.sort(key=lambda person: (-(len(person["open_tasks"]) > 0), person["days_since"] if person["days_since"] is not None else 9999))
     waiting_quiet = [person for person in result if person["open_tasks"] and (person["days_since"] is None or person["days_since"] > 7)]
     active_week = [person for person in result if person["days_since"] is not None and person["days_since"] <= 7]
-    problems = missing_problem("contacts.md") + missing_problem("task-list.md")
+
+    short_of = {heading: people[heading]["short"] for heading in order}
+    def belongs(heading, text):
+        keyword = short_of[heading]
+        return mentions(keyword, text) and not any(other != keyword and keyword in other and mentions(other, text) for other in all_short)
+    work_with, care = [], []
+    for person in result:
+        heading = person["name"]
+        meetings = [f"{item['when']} · {item['what']}" for item in appointments
+                    if 0 <= item["in_days"] <= 14 and not item["moved"] and belongs(heading, item["source"]["text"])]
+        if person["open_tasks"] or meetings:
+            work_with.append({"name": heading, "tasks": [task["title"] for task in person["open_tasks"]], "meetings": meetings,
+                              "last_note": person["last_note"], "last_day": person["last_day"]})
+        reasons = []
+        if person["open_tasks"] and (person["days_since"] is None or person["days_since"] > 7):
+            quiet = f"{person['days_since']} ngày" if person["days_since"] is not None else "lâu"
+            reasons.append({"why": f"có việc chung đang mở mà {quiet} chưa có tin",
+                            "solution": f"Hỏi thăm và cập nhật việc: {shorten(person['open_tasks'][0]['title'], 70)}"})
+        owed = [record for record in debts if belongs(heading, record["who"].split(",")[0])]  # chỉ tên chủ nợ, bỏ phần ghi chú sau dấu phẩy
+        for record in owed:
+            reasons.append({"why": f"anh đang nợ {record['amount_text']} (hạn {record['due_text']})",
+                            "solution": "Giữ liên lạc đều, báo trước kế hoạch trả để giữ uy tín."})
+        if person["note_count"] >= 8 and person["days_since"] is not None and 15 <= person["days_since"] <= 60:
+            reasons.append({"why": f"quan hệ gần ({person['note_count']} ghi chép) mà {person['days_since']} ngày chưa có tin",
+                            "solution": "Nhắn một câu hỏi thăm, không cần lý do công việc."})
+        if reasons:
+            care.append({"name": heading, "reasons": reasons, "last_note": person["last_note"], "last_day": person["last_day"]})
+    news = sorted(({"name": heading, "day": note["day"], "text": note["text"], "source": note["source"]}
+                   for heading in order for note in people[heading]["notes"]
+                   if note["day"] and 0 <= (today - datetime.date.fromisoformat(note["day"])).days <= 7),
+                  key=lambda item: item["day"], reverse=True)[:20]
+
+    # cần làm việc với ai, cần chăm sóc ai còn dựa vào lịch hẹn và khoản nợ: thiếu tệp nào thì chưa đủ căn cứ báo Kết quả
+    problems = [problem for name in ("contacts.md", "task-list.md", "appointments.md", "finance.md")
+                for problem in missing_problem(name)]
     if waiting_quiet:
-        problems.append(f"{len(waiting_quiet)} người đang có việc mở mà hơn 7 ngày chưa có cập nhật: " + ", ".join(person["name"] for person in waiting_quiet[:4]))
+        problems.append(issue(f"{len(waiting_quiet)} người có việc chung đang mở mà hơn 7 ngày chưa có tin",
+                              "Nhắn hỏi tiến độ việc chung; việc không còn cần thì báo thư ký đánh dấu bỏ.",
+                              [f"{person['name']}: {shorten(person['open_tasks'][0]['title'], 70)}" for person in waiting_quiet]))
     if duplicates:
-        problems.append(f"{len(duplicates)} người bị ghi trùng mục trong danh bạ, thư ký cần gộp: " + ", ".join(item["name"] for item in duplicates[:3]))
+        problems.append(issue(f"{len(duplicates)} người bị ghi trùng mục trong danh bạ",
+                              "Thư ký tự gộp các mục trùng khi gửi tóm tắt sáng; anh không cần làm gì.",
+                              [item["name"] for item in duplicates]))
     verdict = {"category": "Con người", "verdict": "Vấn đề" if problems else "Kết quả",
                "evidence": f"{len(result)} người trong danh bạ · {len(active_week)} người có cập nhật trong 7 ngày · {sum(1 for person in result if person['open_tasks'])} người đang có việc mở",
                "problems": problems}
-    return {"verdict": verdict, "people": result, "duplicates": duplicates, "updated": file_time("contacts.md")}
+    return {"verdict": verdict, "work_with": work_with, "care": care, "news": news, "people": result, "duplicates": duplicates, "updated": file_time("contacts.md")}
 
 
 # ---------- Hôm nay ----------
@@ -521,7 +707,13 @@ def build_report_unlocked():
     finance = finance_report(today)
     market = market_report(today)
     open_tasks = market["overdue"] + market["due_today"] + market["this_week"] + market["later"] + market["no_date"]
-    people = people_report(today, open_tasks)
+    people = people_report(today, open_tasks, market["appointments"], finance["debts"])
+    for category, part in (("Tài chính", finance), ("Thị trường", market), ("Con người", people)):
+        part["tasks"], overdue_problems = category_tasks(market, category)
+        if category == "Tài chính":  # thiếu sổ việc thì chưa kiểm được việc tài chính quá hạn, không được báo Kết quả
+            overdue_problems = missing_problem("task-list.md") + overdue_problems
+        part["verdict"]["problems"] = overdue_problems + part["verdict"]["problems"]
+        part["verdict"]["verdict"] = "Vấn đề" if part["verdict"]["problems"] else "Kết quả"
     appointments_today = [item for item in market["appointments"] if item["in_days"] in (0, 1)]
     debts_soon = [record for record in finance["debts"] if record["due_in_days"] is not None and 0 <= record["due_in_days"] <= 7]
     return {
@@ -579,7 +771,7 @@ if __name__ == "__main__":
         print(" · ".join(f"{item['category']}: {item['verdict']} – {item['evidence']}" for item in report["verdicts"]))
         for item in report["verdicts"]:
             for problem in item["problems"]:
-                print(f"- {item['category']}: {problem}")
+                print(f"- {item['category']}: {problem['text']} → {problem['solution']}")
         for item in report["finance"]["unreadable"]:
             print(f"- Dòng tiền cần sửa dạng (finance.md dòng {item['line']}): {item['text'][:120]}")
         for item in report["people"]["duplicates"]:

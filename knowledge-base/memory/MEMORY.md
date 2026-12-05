@@ -34,6 +34,7 @@ David · `knowledge-base-` bộ não và GitHub · `video-` dựng và đăng vi
 - [david.md chỉ ghi điều cố định](rule-david-md-fixed-facts-only.md) — ý tưởng, dự định chưa khẳng định (sang Đức) không tính vào việc đang làm, ghi ở projects/idea-list.md (12/11, 17/11)
 - [Thêm việc không phá việc cũ](rule-new-work-keeps-old-work.md) — việc mới không làm hỏng việc cũ, chỉ sửa phần cũ khi kế hoạch ghi rõ; sửa xong tự thử lại việc cũ; mọi thứ tự động (19/11)
 - [Học từ hình mẫu đã thành công](rule-learn-from-role-models.md) — làm gì cũng tra và nghiên cứu hình mẫu trước (ít nhất 5, việc lớn 10), sao chép rồi cải tiến; bản đồ `knowledge-base/role-models/` theo cây từ mục lớn xuống mục nhỏ; giao kết quả kèm đối chiếu (23/11); sản phẩm cho khán giả thì tiêu chí lấy từ khán giả của hình mẫu cùng thể loại (03/12)
+- [Báo cáo theo ba phạm trù](rule-report-by-three-categories.md) — kết quả gọn, vấn đề chi tiết kèm giải pháp; Tài chính nhập xuất tồn, Thị trường việc cần làm, Con người cần làm việc với ai và chăm sóc ai; mọi việc luôn xếp theo khung gốc (05/12)
 - [Tự hỏi khi mơ hồ](rule-ask-yourself-when-unclear.md) — 6 tín hiệu phải tự dừng để hỏi, kể cả giữa chừng (05/11)
 
 ## Bộ não và GitHub
