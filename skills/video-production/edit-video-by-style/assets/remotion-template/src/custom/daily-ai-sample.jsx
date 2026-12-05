@@ -40,9 +40,10 @@ export const HubNodes = ({start, hub = {}, nodes: allNodes = []}) => {
   const frame = useCurrentFrame();
   const {durationInFrames: duration, width: frameWidth, height: frameHeight} = useVideoConfig();
   const isVertical = frameHeight > frameWidth;
-  const unit = Math.min(frameWidth, frameHeight) * 0.045;
-  const centerX = frameWidth / 2, centerY = frameHeight * (isVertical ? 0.4 : 0.47);
-  const radius = Math.min(frameWidth, frameHeight) * (isVertical ? 0.34 : 0.36);
+  // khung ngang: nút và chữ to hơn, bán kính nhỏ hơn để nút trên cùng không sát mép và nút dưới chừa chỗ phụ đề (ảnh thử 05/12/2026)
+  const unit = Math.min(frameWidth, frameHeight) * (isVertical ? 0.045 : 0.056);
+  const centerX = frameWidth / 2, centerY = frameHeight * (isVertical ? 0.4 : 0.48);
+  const radius = Math.min(frameWidth, frameHeight) * (isVertical ? 0.34 : 0.28);
   const angles = NODE_ANGLES[Math.min(6, Math.max(1, nodes.length))];
   const nodePosition = (i) => { const angle = (angles[i] * Math.PI) / 180; return [centerX + Math.cos(angle) * radius * (isVertical ? 1 : 1.35), centerY + Math.sin(angle) * radius]; };
   const hubProgress = easeRange(framesSince(frame, hub.at, start), 0, 14, EASE_BACK);
@@ -117,8 +118,8 @@ export const StampNumber = ({start, prefix = '', number = 0, suffix = '', at, la
   const frame = useCurrentFrame();
   const {durationInFrames: duration, width: frameWidth, height: frameHeight} = useVideoConfig();
   const isVertical = frameHeight > frameWidth;
-  const unit = Math.min(frameWidth, frameHeight) * 0.04;
-  const centerY = frameHeight * (isVertical ? 0.38 : 0.44);
+  const unit = Math.min(frameWidth, frameHeight) * (isVertical ? 0.04 : 0.055);   // khung ngang: số và con dấu đủ to để đọc chữ trong dấu (ảnh thử 05/12/2026)
+  const centerY = frameHeight * (isVertical ? 0.38 : 0.42);
   const count = easeRange(framesSince(frame, at, start), 0, 18, Easing.out(Easing.quad));
   const speed = 1 - easeRange(framesSince(frame, at, start), 6, 18);   // nhoè chuyển động giảm dần khi số chậm lại
   const ring = easeRange(framesSince(frame, at, start), 4, 26, Easing.out(Easing.quad));
@@ -132,7 +133,7 @@ export const StampNumber = ({start, prefix = '', number = 0, suffix = '', at, la
         filter: `blur(${speed * unit * 0.12}px)`, transform: `translateY(-50%) skewX(${-speed * 8}deg)`}}>
         {prefix}{Math.round(number * count)}{suffix}
         {stamp && <span style={{position: 'relative', display: 'inline-block', width: 0}}>
-          <Stamp text={stamp.text} progress={stampProgress(frame, stamp.at, start)} size={unit * 3} style={{left: unit * 0.3, top: -unit * 3.9}} /></span>}
+          <Stamp text={stamp.text} progress={stampProgress(frame, stamp.at, start)} size={unit * (isVertical ? 3 : 3.6)} style={{left: unit * 0.3, top: -unit * (isVertical ? 3.9 : 4.2)}} /></span>}
       </div>
       {label && <div style={{position: 'absolute', left: 0, right: 0, top: centerY + unit * 3.1, textAlign: 'center', fontFamily: BODY, fontWeight: 700, fontSize: unit * 0.9,
         color: PAPER.text, opacity: labelProgress, transform: `translateY(${(1 - labelProgress) * unit * 0.5}px)`}}>{label}</div>}

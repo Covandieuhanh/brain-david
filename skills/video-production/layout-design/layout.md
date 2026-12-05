@@ -198,7 +198,7 @@ Cột "Code": **có** = viết được ngay trong `scenes.js` · **chưa** = m�
 
 | Kiểu | Hợp khi | Ngang / dọc | Code |
 |---|---|---|---|
-| **Sơ đồ toả nút** (`HubNodes`): ô tâm màu nhấn, nút toả theo đường cong, mỗi nút hiện từ nhoè sang rõ đúng lúc được nhắc | một ý gốc có 2–6 trường hợp, nguồn hay lựa chọn | cả hai | có, đã duyệt (phiếu `reference-sources/daily-ai-facebook-2026-12-05.md`) |
+| **Sơ đồ toả nút** (`HubNodes`): ô tâm màu nhấn, nút toả theo đường cong, mỗi nút hiện từ nhoè sang rõ đúng lúc được nhắc | một ý gốc có 2–6 trường hợp, nguồn hay lựa chọn | cả hai (khung ngang dùng nút to hơn, bán kính nhỏ hơn để nút trên không sát mép và nút dưới chừa chỗ phụ đề) | có, đã duyệt (phiếu `reference-sources/daily-ai-facebook-2026-12-05.md`) |
 | **Thẻ đo tiến độ** (`MeterCard`): thẻ trắng, số đếm lên, thanh đo chạy theo số, chip cảnh báo, con dấu góc | thời lượng, tiến độ, tỉ lệ, mức đầy | cả hai | có, đã duyệt |
-| **Số lớn kèm con dấu** (`StampNumber`): số đếm nhanh có nhoè, vòng loang, nhãn, con dấu nghiêng đập xuống cạnh số | một con số then chốt và một cụm chốt ngắn | cả hai | có, đã duyệt |
+| **Số lớn kèm con dấu** (`StampNumber`): số đếm nhanh có nhoè, vòng loang, nhãn, con dấu nghiêng đập xuống cạnh số | một con số then chốt và một cụm chốt ngắn | cả hai (khung ngang dùng số và con dấu to hơn để đọc được chữ trong dấu) | có, đã duyệt |
 

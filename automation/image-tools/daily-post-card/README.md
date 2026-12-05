@@ -31,6 +31,12 @@ Sổ chủ đề `daily-posts/topic-catalog.json` (705 mục của 26 ngành, l�
 
 **Hướng đang dùng: vấn đề và giải pháp trong cùng một bài** (David xác nhận hai lần 04/12/2026: "để người xem dễ hiểu"). Ảnh hai khung: khung trên nhãn "Vấn đề" là cảnh thực tế đang mất khách hay mất tiền, khung dưới nhãn "Có công nghệ" là cùng cảnh đó khi đã có giải pháp, cho thấy công nghệ làm gì cụ thể. Người xem chỉ nhìn hai khung là hiểu cả vấn đề lẫn giải pháp; mỗi nhãn tối đa ba dòng ngắn; câu kết luận ở dải dưới cùng nói kết quả cho chủ doanh nghiệp. Lời nhờ ChatGPT vẽ dùng chung đầu và cuối (chừa 13% trên cho tiêu đề, góc trên bên trái mỗi khung cho nhãn, nét mực trên giấy trắng ngà, màu cam chỉ tô một vật), chỉ thay cảnh của hai khung. Hướng trước đó, tranh tưởng và thực tế (khung trên "Chủ spa nghĩ", khung dưới "Thực tế", David chọn 03/12/2026), chỉ còn là hướng đã thử.
 
+**Luật tiêu đề ảnh hai khung** (David góp ý 05/12/2026: tiêu đề đọc riêng chưa hiểu, chưa kích thích; chữ có dấu dòng trên dính dòng dưới):
+- Tiêu đề là một câu trọn ý, đọc riêng vẫn hiểu: tình huống chủ doanh nghiệp đang gặp, rồi cái giá phải trả (mất khách, mất tiền, mất thời gian). Phần cái giá tô màu cam bằng [ngoặc vuông]. Ví dụ: "Spa xếp trùng giường, [khách chờ lâu rồi không quay lại]".
+- Không dùng dạng "Câu hỏi? Cụm giải pháp" và không lặp nhãn "Vấn đề": bài dạng đó của trang Haravan có 0 lượt bày tỏ cảm xúc (`knowledge-base/role-models/3-social-media-posts.md` mục 3.6).
+- Tối đa hai dòng. Khoảng cách dòng 1.22 để dấu tiếng Việt dòng dưới không chạm chữ dòng trên. Cỡ chữ mặc định 48, đứng cách mép trên 36 điểm ảnh.
+- Lệnh dựng tự đo viền khung tranh trên của ảnh nền: chữ tiêu đề phải cách viền ít nhất 10 điểm ảnh, chạm thì tự thu nhỏ chữ rồi dựng lại; thu tới cỡ 36 vẫn chạm thì lệnh dừng và báo cần rút ngắn tiêu đề.
+
 Ba hướng đã thử, học từ bài thật của hình mẫu (`knowledge-base/role-models/3-social-media-posts.md` mục "Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ"), mẫu bài 01 nằm ở `daily-posts/direction-samples/`:
 
 | Hướng | Hình mẫu | Nền ChatGPT vẽ | Chữ ghép |

@@ -98,7 +98,8 @@ for (const raw of list) {
       || (scene.type === 'layout' && ['chapter', 'progress'].includes(scene.variant))
       || (scene.type === 'drawing' && scene.originalFrame === false);
   if (KEEP_ORIGINAL_FRAME && isFullFrameGraphic && !String(scene.fullFrameData || '').trim())
-    addFinding('P0', scene.start, scene.id, 'đồ họa che hết hình gốc', 'dùng layout beside-person hoặc person-box; nếu phải trình bày số liệu khó, ghi số liệu và lý do ở props.fullFrameData');
+    // Cảnh toàn khung thay hẳn hình người nên không vướng luật tránh người (David 05/12/2026); chỉ cần ghi vì sao ý cần toàn khung.
+    addFinding('P0', scene.start, scene.id, 'đồ họa che hết hình gốc mà chưa ghi lý do', 'ghi ở props.fullFrameData vì sao ý cần nhìn toàn khung (sơ đồ, đối chiếu, mức đo, chuyển phần); ý ngắn nói kèm người thì dùng layout beside-person hoặc person-box');
   // Các kiểu có thể thay đổi hình gốc cần xem thử, vì tên kiểu không chứng minh mặt bị che.
   if (HAS_PERSON && !scene.noPerson && (FULL.has(scene.type) || scene.backgroundStyle === 'blurred-person' ||
       (scene.type === 'layout' && ['person-box', 'chapter', 'contents', 'top-bottom', 'circle-box'].includes(scene.variant))))
