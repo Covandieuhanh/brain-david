@@ -21,11 +21,12 @@ Trang hiện liên kết: mã trang 1395765480287688 (tên cũ "David Trần Off
 
 ## Đăng bài
 
-1. Bài nằm trong một thư mục: `post.md` (chữ đăng nguyên văn trong gói đăng), có thể có `image.png` hoặc `image.jpg`. Bài video: `video.mp4` (liên kết cứng tới bản cuối trong `ready-to-post/`, không chép thêm bản), `thumbnail.jpg` (thumbnail trong gói đăng), `title.txt` khi gói đăng có tiêu đề riêng cho trang; thư mục bài video đặt ở `~/Documents/1-career/facebook-page-management/video-posts/<ngày>-<tên>/`.
+1. Bài nằm trong một thư mục: `post.md` (chữ đăng nguyên văn trong gói đăng), có thể có `image.png` hoặc `image.jpg`. Bài video: `video.mp4` (liên kết cứng tới bản cuối trong `ready-to-post/`, không chép thêm bản), `thumbnail.jpg` (ảnh bìa dọc 1080×1920 `cover-vertical-N.jpg` trong gói đăng, kể cả khi video khung ngang, vì ảnh bìa video trên Facebook luôn hiện khung dọc; David nói ngày 05/12/2026), `title.txt` khi gói đăng có tiêu đề riêng cho trang; thư mục bài video đặt ở `~/Documents/1-career/facebook-page-management/video-posts/<ngày>-<tên>/`.
 2. Chỉ đăng khi thư mục có `approved.txt`. Tệp này chỉ được tạo khi David nói duyệt đúng bài đó (trong phiên Claude hoặc nhắn bot), ghi ngày giờ và nguyên lời David vào tệp.
 3. Chạy thử trước: `python3 -I automation/facebook-page/facebook-page.py post <thư mục> [--schedule "YYYY-MM-DD HH:MM"] --dry-run`, rồi chạy thật không có `--dry-run`. Hẹn giờ do Facebook giữ (cách bây giờ từ 10 phút tới 30 ngày), Mac không cần bật lúc bài lên.
 4. Đăng xong công cụ ghi `posted.json` vào thư mục bài (chặn đăng trùng) và một dòng nhật ký. Video được tải từng phần qua máy chủ video của Graph API (tải một lần tệp lớn bị máy chủ ngắt); Facebook xử lý video vài phút rồi mới công khai.
 5. Video đã công khai thì đăng bình luận ghim của gói đăng bằng `facebook-page.py comment <mã video> "<câu>"`. Graph API không ghim được bình luận: David tự bấm ghim trên trang.
+6. Đổi ảnh bìa cho video đã đăng: `facebook-page.py thumbnail <mã video> <ảnh bìa dọc>` (đặt làm ảnh bìa ưu tiên).
 
 ## Phân loại bình luận
 

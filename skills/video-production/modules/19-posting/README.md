@@ -61,6 +61,13 @@ Shorts: video dọc tối đa 3 phút, theo cùng quy trình trên; tiêu đề 
 2. **Mô tả** (caption + hashtag) · **Ảnh bìa** (tải ảnh bìa dọc `cover-vertical-1.jpg` lên; ứng dụng không cho tải ảnh thì chọn khung theo giây đề xuất) · Ai có thể xem: Mọi người · cho phép bình luận.
 3. **Thời điểm đăng → Lên lịch** (TikTok cho hẹn ít nhất 15 phút, tối đa 10 ngày) → ngày giờ → **Lên lịch** (cú bấm cuối).
 4. Lưu ý: TikTok chặn tự động hoá khá nghiêm ngặt; nếu hiện kiểm tra bot hoặc hạn chế thì Claude dừng, nhờ David bấm.
+5. **Giao diện thật (lần đăng đầu, kênh @giaiphapchodoanhnhan, 05/12/2026), làm bằng Claude in Chrome trên Chrome David đã đăng nhập:**
+   - Kiểm đúng tài khoản trước: `fetch('https://www.tiktok.com/api/user/detail/self/?aid=1988')` trong trang, đọc `uniqueId`.
+   - Tệp video lớn hơn 10 MB: trang chặn tải từ máy chủ cục bộ, nên cắt tệp bằng `split -b 9000000`, tạo các ô chọn tệp ẩn trong trang, đưa từng phần bằng `file_upload` (mỗi lần gọi một phần, không gộp trong một lô), ghép lại bằng `new Blob(...)`, so mã băm SHA-256 với tệp gốc, rồi gán vào ô `input[type=file]` của TikTok bằng `DataTransfer` và phát sự kiện `change`.
+   - Hộp thoại "Bật kiểm tra nội dung tự động?" là cài đặt kênh: bấm Huỷ. Hai công tắc ở mục Kiểm tra cuối trang chỉ áp dụng cho bài đó: bật cả hai, chờ "Kiểm tra nội dung nhanh" xong (khoảng 10 phút) rồi mới bấm Đăng.
+   - Mô tả: chọn hết, xoá tên tệp, gõ chú thích; thẻ chủ đề gõ từng thẻ, chờ hai giây rồi gõ dấu cách để chốt.
+   - Ảnh bìa: "Sửa ảnh bìa" → ô ẩn "Tải ảnh bìa lên" → `file_upload` ảnh `cover-vertical-1.jpg` → Lưu.
+   - Vị trí: không chọn ô gợi ý nào. Tiết lộ nội dung có tên "Khai báo nội dung bài đăng" trong "Hiển thị thêm" → bật → tích "Thương hiệu của bạn". "Nội dung do AI tạo" để tắt khi hình và giọng đều thật.
 
 ## Facebook cá nhân
 Claude không đăng tự động. Sau khi bài trên trang đã lên, Claude gửi David câu chia sẻ (1–2 câu, giọng văn gần gũi) kèm link bài trang để David bấm "Chia sẻ".

@@ -311,6 +311,19 @@ def command_comment(arguments):
     return 0
 
 
+def command_thumbnail(arguments):
+    """Đặt ảnh bìa ưu tiên cho video đã đăng. Ảnh bìa video trên Facebook hiện khung dọc, nên dùng ảnh bìa dọc 1080×1920."""
+    if len(arguments) < 2:
+        sys.exit("Cần mã video và đường dẫn ảnh bìa.")
+    video_id, image = arguments[0], pathlib.Path(arguments[1]).expanduser()
+    if not image.is_file():
+        sys.exit(f"Không thấy ảnh: {image}")
+    result = call_graph("POST", f"{video_id}/thumbnails", {"is_preferred": "true"}, files={"source": image})
+    write_log("thumbnail", video_id=video_id, image=image.name)
+    print(f"Đã đặt ảnh bìa ưu tiên cho video {video_id}: {result}")
+    return 0
+
+
 def command_forward(arguments):
     """Đánh dấu bình luận đã chuyển David quyết, để lần quét sau không chuyển lại."""
     if not arguments:
@@ -373,7 +386,7 @@ def command_evening_report(arguments):
 
 COMMANDS = {
     "check": command_check, "post": command_post, "test-post": command_test_post, "comments": command_comments,
-    "reply": command_reply, "comment": command_comment, "forward": command_forward, "delete": command_delete,
+    "reply": command_reply, "comment": command_comment, "thumbnail": command_thumbnail, "forward": command_forward, "delete": command_delete,
     "stats": command_stats, "evening-report": command_evening_report, "schedule-due": command_schedule_due,
 }
 
