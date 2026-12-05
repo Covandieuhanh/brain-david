@@ -416,20 +416,42 @@ Anh mở app Claude, vào phiên \"Lịch · $SCHEDULE_JOB_ID\" và trả lời 
     : > "$STATUS_DIRECTORY/check-schedule.temporary"
     while IFS='|' read -r CHECK_OPENED_AT CHECK_JOB_ID CHECK_ORIGINAL_TIME ATTEMPT; do
       [ -z "$CHECK_JOB_ID" ] && continue
-      if [ $(( NOW_EPOCH - CHECK_OPENED_AT )) -lt 5400 ]; then echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.temporary"; continue; fi
+      # Trường cuối có thể là "<số lần chạy>|login": dấu đã báo David đăng nhập cho lượt này, lưu cùng bản ghi để giờ hẹn và dấu luôn đi cùng nhau.
+      ATTEMPT_FIELD=$ATTEMPT; LOGIN_NOTIFIED=0; [ "${ATTEMPT#*|}" = "login" ] && LOGIN_NOTIFIED=1; ATTEMPT=${ATTEMPT%%|*}  # bản ghi chép lại nguyên trạng thì dùng ATTEMPT_FIELD để giữ dấu
+      if [ $(( NOW_EPOCH - CHECK_OPENED_AT )) -lt 5400 ]; then echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT_FIELD" >> "$STATUS_DIRECTORY/check-schedule.temporary"; continue; fi
       CHECK_ASSIGNMENT_PROMPT="$SCRIPT_DIRECTORY/../schedule/assignment-prompts/$CHECK_JOB_ID.md"; RESULT_FILE="$(result_file_of "$CHECK_ASSIGNMENT_PROMPT" "$CHECK_ORIGINAL_TIME")"
       if [ -f "$RESULT_FILE" ] && [ "$(stat -f %m "$RESULT_FILE")" -ge "$CHECK_OPENED_AT" ] && ! grep -q "UNREADABLE" "$RESULT_FILE"; then
         log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): đạt"
       elif [ "$(front_matter "$CHECK_ASSIGNMENT_PROMPT" chrome)" = "required" ] && ! chrome_connected && [ "$(catch_up_deadline "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME")" -gt "$NOW_EPOCH" ]; then
-        wake_chrome; echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.temporary"  # chờ Chrome nối rồi mới chạy lại
+        wake_chrome; echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT_FIELD" >> "$STATUS_DIRECTORY/check-schedule.temporary"  # chờ Chrome nối rồi mới chạy lại
         need_david "chrome-$CHECK_JOB_ID" 21600 "Việc $(task_name "$CHECK_JOB_ID") chưa đọc được tin vì Chrome chưa nối.
 Anh mở Chrome, bấm biểu tượng Claude trên thanh tiện ích là máy tự chạy lại."
       elif usage_limit_hit "$CHECK_JOB_ID" && [ "$(catch_up_deadline "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME")" -gt "$NOW_EPOCH" ]; then
         # Hết hạn mức Claude (gặp 25–27/11 hết hạn mức tuần, 29/11 hết hạn mức 5 giờ: hai lần chạy đều chết ngay, mất bản tổng hợp):
         # không tính là một lần chạy hỏng; 60 phút mở lại một phiên mới cho tới khi hạn mức mở lại, trong hạn chạy bù.
         bash "$SCRIPT_DIRECTORY/../schedule/run-schedule.sh" "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME" >/dev/null 2>>"$LOG" && { log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): hết hạn mức Claude, mở lại sau"; echo "$NOW_EPOCH|$CHECK_JOB_ID|0" >> "$STATUS_DIRECTORY/open-schedule"; }
-        echo "$(( NOW_EPOCH - 1800 ))|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.temporary"
+        echo "$(( NOW_EPOCH - 1800 ))|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT_FIELD" >> "$STATUS_DIRECTORY/check-schedule.temporary"
         machine_note "limit-$CHECK_JOB_ID" "việc $(task_name "$CHECK_JOB_ID") chờ hạn mức Claude, máy tự chạy lại mỗi giờ"
+      elif [ "$ATTEMPT" -lt 2 ] && [ "$LOGIN_NOTIFIED" = 0 ] \
+        && [ -f "$RESULT_FILE" ] && [ "$(stat -f %m "$RESULT_FILE")" -ge "$CHECK_OPENED_AT" ] && grep -q "^UNREADABLE: " "$RESULT_FILE"; then
+        # Giải pháp chuẩn bị sẵn cho "trang tin nhắn đòi đăng nhập lại" (bảng giải pháp trong automation/schedule/run-schedule-table.md):
+        # chạy lại ngay là vô ích vì David chưa đăng nhập, nên báo đúng nền tảng ngay lần kiểm đầu.
+        # Còn hơn một giờ hạn chạy bù thì hẹn kiểm lại sau 60 phút, khi đó nhánh chạy lại bên dưới tự chạy lại một lần (số lần chạy giữ nguyên vì chưa chạy thêm);
+        # không còn đủ một giờ (cộng 10 phút dự phòng cho nhịp kiểm mỗi phút) thì chỉ báo, không chạy lại.
+        # Mỗi lượt lịch chỉ đi nhánh này một lần (dấu "|login" trong bản ghi hàng chờ); gửi lỗi thì phút sau thử lại.
+        UNREADABLE_PLATFORMS=$(grep "^UNREADABLE: " "$RESULT_FILE" | sed 's/^UNREADABLE: //' | sort -u | paste -sd ',' - | sed 's/,/, /g')
+        if [ "$(catch_up_deadline "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME")" -gt $(( NOW_EPOCH + 4200 )) ]; then
+          RERUN_ALLOWED=1; RERUN_SENTENCE="Một giờ sau máy tự chạy lại để lấy phần còn thiếu."
+        else
+          RERUN_ALLOWED=0; RERUN_SENTENCE="Lượt này đã gần hết hạn chạy bù nên máy không chạy lại; lần chạy sau sẽ đọc đủ."
+        fi
+        if need_david "login-$CHECK_JOB_ID" 0 "Việc $(task_name "$CHECK_JOB_ID") lúc ${CHECK_ORIGINAL_TIME:11:5} ${CHECK_ORIGINAL_TIME:8:2}/${CHECK_ORIGINAL_TIME:5:2} đã xong phần khác, riêng $UNREADABLE_PLATFORMS chưa đọc được vì trang đòi đăng nhập lại.
+Anh mở $UNREADABLE_PLATFORMS trên Chrome và đăng nhập lại (Zalo thì quét mã QR ở chat.zalo.me). $RERUN_SENTENCE"; then
+          log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): thiếu $UNREADABLE_PLATFORMS, báo David đăng nhập, chạy lại sau một giờ: $RERUN_ALLOWED"
+          [ "$RERUN_ALLOWED" = 1 ] && echo "$(( NOW_EPOCH - 1800 ))|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT|login" >> "$STATUS_DIRECTORY/check-schedule.temporary"
+        else
+          echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT_FIELD" >> "$STATUS_DIRECTORY/check-schedule.temporary"
+        fi
       elif [ "$ATTEMPT" -lt 2 ] && [ "$(catch_up_deadline "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME")" -gt "$NOW_EPOCH" ]; then
         bash "$SCRIPT_DIRECTORY/../schedule/run-schedule.sh" "$CHECK_JOB_ID" "$CHECK_ORIGINAL_TIME" >/dev/null 2>>"$LOG" && { log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): chưa đạt, chạy lại"; echo "$NOW_EPOCH|$CHECK_JOB_ID|0" >> "$STATUS_DIRECTORY/open-schedule"; }
         echo "$NOW_EPOCH|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$(( ATTEMPT + 1 ))" >> "$STATUS_DIRECTORY/check-schedule.temporary"
@@ -439,11 +461,11 @@ Anh mở Chrome, bấm biểu tượng Claude trên thanh tiện ích là máy t
         UNREADABLE_PLATFORMS=$(grep "^UNREADABLE: " "$RESULT_FILE" | sed 's/^UNREADABLE: //' | sort -u | paste -sd ',' - | sed 's/,/, /g')
         need_david "fail-$CHECK_JOB_ID" 0 "Việc $(task_name "$CHECK_JOB_ID") lúc ${CHECK_ORIGINAL_TIME:11:5} ${CHECK_ORIGINAL_TIME:8:2}/${CHECK_ORIGINAL_TIME:5:2} đã xong phần khác, riêng $UNREADABLE_PLATFORMS chưa đọc được vì trang đòi đăng nhập lại.
 Anh mở $UNREADABLE_PLATFORMS trên Chrome và đăng nhập lại (Zalo thì quét mã QR ở chat.zalo.me)." \
-          && log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): thiếu $UNREADABLE_PLATFORMS, báo David đăng nhập" || echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.temporary"
+          && log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): thiếu $UNREADABLE_PLATFORMS, báo David đăng nhập" || echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT_FIELD" >> "$STATUS_DIRECTORY/check-schedule.temporary"
       else
         need_david "fail-$CHECK_JOB_ID" 0 "Việc $(task_name "$CHECK_JOB_ID") lúc ${CHECK_ORIGINAL_TIME:11:5} ${CHECK_ORIGINAL_TIME:8:2}/${CHECK_ORIGINAL_TIME:5:2} chạy $ATTEMPT lần vẫn chưa ra kết quả.
 Anh mở app Claude, vào phiên \"Lịch · $CHECK_JOB_ID\" xem giúp (thường do Chrome chưa nối hoặc trang đòi đăng nhập)." \
-          && log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): thất bại, báo David" || echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT" >> "$STATUS_DIRECTORY/check-schedule.temporary"
+          && log_line "kiểm lịch $CHECK_JOB_ID ($CHECK_ORIGINAL_TIME): thất bại, báo David" || echo "$CHECK_OPENED_AT|$CHECK_JOB_ID|$CHECK_ORIGINAL_TIME|$ATTEMPT_FIELD" >> "$STATUS_DIRECTORY/check-schedule.temporary"
       fi
     done < "$STATUS_DIRECTORY/check-schedule"
     mv "$STATUS_DIRECTORY/check-schedule.temporary" "$STATUS_DIRECTORY/check-schedule"

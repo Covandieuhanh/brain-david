@@ -65,7 +65,7 @@ Khi có mục tiêu: chọn kỹ năng (trong chín) → bóc tách bằng Tài 
 ### Cách ghép ba bộ khung tư duy
 
 - **Tài chính, Thị trường và Con người** giúp bóc tách bất kỳ điều gì, từ toàn cảnh đến từng phần nhỏ.
-- **Mục tiêu, Kế hoạch, Quy trình và Thực thi** giúp tổ chức bất kỳ hành động nào. Sau thực thi, đối chiếu với mục tiêu để xác định Kết quả hoặc Vấn đề.
+- **Mục tiêu, Kế hoạch, Quy trình và Thực thi** giúp tổ chức bất kỳ hành động nào. Sau thực thi, đối chiếu với mục tiêu để xác định Kết quả hoặc Vấn đề. Kế hoạch gồm cả các vấn đề có thể xảy ra và giải pháp chuẩn bị sẵn, để vấn đề không ảnh hưởng tới kết quả hằng ngày.
 - **Chín kỹ năng và ngành nghề** giúp gọi tên dữ liệu và thông tin theo chức năng kinh doanh.
 
 Chọn và ghép các phần phù hợp với tình huống. Một tình huống có thể nối nhiều số khi có nhiều chức năng kinh doanh cùng tham gia. Ví dụ, chia sẻ để thống nhất cách chia doanh thu thuộc Đàm phán (số 2). Trong cuộc trao đổi đó, tỷ lệ chia là góc Tài chính, nhóm khách được tính là góc Thị trường, người chịu trách nhiệm đối soát là góc Con người. Có thể dùng bốn bước để tổ chức cuộc đàm phán. Nếu sau khi thống nhất mà việc đối soát liên tục chậm, có thể xét phần việc đó ở Điều hành (số 6), nhánh Quy trình, rồi bóc tách tiếp bằng ba phạm trù.
@@ -120,6 +120,7 @@ David duyệt 30/11/2026 ("ok làm đi"; "duyệt, thông tin đúng đó"): m�
 
 **Chung cho cả hai cách chấm:**
 - Phiếu việc kiểm phiếu chấm bằng `automation/work-ticket/check-three-categories.py`: ghi chú của bước giao thiếu một phạm trù, chấm một phạm trù hai lần, phạm trù không có đúng một phán định của cách chấm đang dùng, hoặc phán định không kèm bằng chứng, thì bước đó chưa đạt. Cách chấm thứ hai bật bằng cờ `--content` ở các quy trình video, hoặc bằng chữ "Nội dung:" ở đầu ghi chú khi bài đăng lẻ đi qua quy trình gốc; lệnh `work-ticket.py check` kiểm lại cả phiếu đã đánh dấu từ trước.
+- Báo cáo giao ghi thêm một dòng Vấn đề đã đoán trước: vấn đề nào đã xảy ra và được xử lý bằng giải pháp chuẩn bị sẵn, vấn đề nào phát sinh ngoài dự kiến và đã được thêm vào phần giải pháp chuẩn bị sẵn.
 
 Ví dụ chấm thật theo cách chấm thứ nhất (chính việc thêm phiếu chấm này, 30/11/2026): `Tài chính: Kết quả – khoảng một giờ làm, hai lượt Codex soát, không chi tiền · Thị trường: Vấn đề – người dùng cuối là David, chưa dùng phiếu chấm qua một lần giao thật · Con người: Kết quả – phiếu việc tự chặn báo cáo thiếu phiếu chấm, David chỉ cần đọc một dòng`.
 

@@ -60,13 +60,13 @@ Trong kinh doanh, có thể bóc tách tiếp theo chín kỹ năng. Cách ba ph
 | Bước | Ý nghĩa |
 |---|---|
 | Mục tiêu | Điều cần đạt và cách xác nhận đã đạt. |
-| Kế hoạch | Hướng làm, ưu tiên và nguồn lực để đạt mục tiêu. |
+| Kế hoạch | Hướng làm, ưu tiên, nguồn lực để đạt mục tiêu, và các vấn đề có thể xảy ra kèm giải pháp chuẩn bị sẵn. Với mỗi vấn đề, kế hoạch ghi bốn điều: dấu hiệu nhận ra, máy hoặc người làm tự xử lý thế nào, khi nào mới cần David, và David cần làm đúng một việc gì. |
 | Quy trình | Các bước theo thứ tự, điều kiện và điểm kiểm để triển khai kế hoạch. |
 | Thực thi | Thực hiện từng hành động và ghi nhận đầu ra để kiểm tra. |
 
 Bốn bước áp dụng ở từng cấp. Một hành động trong Thực thi của việc lớn có thể trở thành Mục tiêu của việc nhỏ. Ví dụ, “lập danh mục tệp” là một hành động của việc chuẩn hóa bộ não. Khi được giao riêng, đó là mục tiêu có tiêu chí nghiệm thu riêng và phục vụ mục tiêu của việc lớn.
 
-Sau bước Thực thi có hai trạng thái: **Kết quả** hoặc **Vấn đề**. **Giải pháp** là cách xử lý Vấn đề. Vấn đề xử lý được ngay thì áp dụng giải pháp, rồi kiểm đầu ra theo mục tiêu. Vấn đề không xử lý được thì **quay lại Kế hoạch**: đổi kế hoạch thì đồng thời đổi quy trình và cách thực thi, rồi thực thi lại. Người làm không hạ mục tiêu để coi như đạt. Nguồn của vòng: `business-model.md` mục 5.
+Sau bước Thực thi có hai trạng thái: **Kết quả** hoặc **Vấn đề**. **Giải pháp** là cách xử lý Vấn đề. Vấn đề xử lý được ngay thì áp dụng giải pháp, rồi kiểm đầu ra theo mục tiêu. Vấn đề không xử lý được thì **quay lại Kế hoạch**: đổi kế hoạch thì đồng thời đổi quy trình và cách thực thi, rồi thực thi lại. Vấn đề đã có trong phần giải pháp chuẩn bị sẵn của Kế hoạch thì người làm áp dụng ngay giải pháp đó, không chờ hỏi. Vấn đề phát sinh ngoài dự kiến thì sau khi xử lý xong được ghi thêm vào phần giải pháp chuẩn bị sẵn, để lần sau đã có cách xử lý. Người làm không hạ mục tiêu để coi như đạt. Nguồn của vòng: `business-model.md` mục 5.
 
 **Nguyên lý (bổ sung từ thế giới):**
 - **Hiểu đúng bài toán trước khi lập kế hoạch** (Pólya): điều chưa biết là gì, đang có gì, điều kiện là gì. Mục tiêu viết sao cho người đọc mới hiểu đúng một nghĩa.

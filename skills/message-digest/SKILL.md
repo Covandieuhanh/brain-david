@@ -10,7 +10,7 @@ description: Tổng hợp tin nhắn hằng ngày của David từ Zalo, Messeng
 ## Luật cứng
 
 - **Thư ký chỉ đọc tin, không bao giờ gửi tin cho người khác. Việc cần trả lời người khác thì thư ký ghi phương án và câu soạn sẵn để David tự gửi.** Việc chỉ liên quan tới David trong sổ nhớ thì thư ký làm luôn (ghi lịch hẹn, bỏ lời mời đã qua ngày, chuẩn bị tài liệu người ta hỏi). Thư ký không gõ vào ô soạn tin, không bấm gửi, không thả cảm xúc, không gọi, không xoá, không rời nhóm.
-- Không đăng nhập thay David. Trang đòi đăng nhập → ghi "⚠️ <nền tảng> cần David đăng nhập lại" vào tin gửi bot rồi làm tiếp nền tảng khác.
+- Không đăng nhập thay David. Trang đòi đăng nhập → ghi "⚠️ <nền tảng> cần David đăng nhập lại" ở dòng đầu tiên của tin gửi bot rồi làm tiếp nền tảng khác (bảng giải pháp chuẩn bị sẵn trong `automation/schedule/run-schedule-table.md`).
 - Không chép số điện thoại, số tài khoản, địa chỉ nhà, mã OTP vào file hay tin Telegram.
 - File chỉ ở `~/Documents/2-personal/notebook-bot/messages/` (gọi tắt `TN/`) và `~/Documents/2-personal/notebook-bot/contacts.md` (gọi tắt `DB`); cả hai là sổ nhớ, không lên GitHub, sao lưu Drive. Không đưa nội dung tin vào bộ não, ghi nhớ hay GitHub.
 - Mở cuộc trò chuyện làm tin hiện "đã xem" → chỉ mở cuộc **có hoạt động mới kể từ lần trước và có thể có việc**; còn lại đọc dòng xem trước trong danh sách là đủ.
@@ -23,7 +23,7 @@ description: Tổng hợp tin nhắn hằng ngày của David từ Zalo, Messeng
 | Messenger | **Claude in Chrome** (David đăng nhập trong Chrome 14/11) | www.messenger.com |
 | Telegram | **Claude in Chrome** | web.telegram.org/a/ |
 
-Cả ba qua Claude in Chrome (lịch mở phiên bằng `claude --chrome`, không cần trình duyệt riêng của app): `tabs_context_mcp`, dùng tab của trang đó nếu có, không có thì tạo tab mới. Zalo báo "đang mở ở tab khác" → bấm đúng nút "Kích hoạt" (không phải gửi tin). Chrome chưa kết nối → chờ 60 giây gọi lại `tabs_context_mcp`, tối đa 5 lần; vẫn chưa thì ghi cảnh báo và dòng `UNREADABLE`. Máy canh bot đã chờ Chrome nối trước khi mở phiên lịch, và tự chạy lại khi bản đủ còn dòng đó. Cuối việc đóng các tab mình mở.
+Cả ba qua Claude in Chrome (lịch mở phiên bằng `claude --chrome`, không cần trình duyệt riêng của app): `tabs_context_mcp`, dùng tab của trang đó nếu có, không có thì tạo tab mới. Zalo báo "đang mở ở tab khác" → bấm đúng nút "Kích hoạt" (không phải gửi tin). Chrome chưa kết nối → chờ 60 giây gọi lại `tabs_context_mcp`, tối đa 5 lần; vẫn chưa thì ghi cảnh báo và dòng `UNREADABLE-CHROME: <nền tảng>` (khác dòng `UNREADABLE: <nền tảng>` chỉ dành cho trang đòi đăng nhập, để máy canh không bảo David đăng nhập khi lỗi là Chrome). Máy canh bot đã chờ Chrome nối trước khi mở phiên lịch, và tự chạy lại khi bản đủ còn dòng đó. Cuối việc đóng các tab mình mở.
 
 **Zalo** — `get_page_text` ra danh sách (tên · thời gian · dòng cuối). Mở cuộc: chụp màn hình nhỏ (`scale 0.5`) rồi `computer left_click` theo **toạ độ** dòng trong danh sách (bấm theo `ref` của `find` có lúc trúng chữ, không mở cuộc; cuộn danh sách bằng `scroll` khi cần) → đọc bằng `javascript_tool`:
 `await new Promise(r=>setTimeout(r,2000)); (document.querySelector('article')?.innerText||'NO').replace(/\/-strong\n\/-heart\n:>\n:o\n:-\(\(\n:-h\n/g,'').slice(-1500)` (bỏ hàng nút cảm xúc; kết quả dài bị cắt thì giảm số). Cuộc dài: tìm `lastIndexOf('Hôm qua')` rồi cắt từ đó. Trong khung có trích dẫn, tên đứng trên khối trích là **người bị trích**, lời ngay dưới là của người kia. Zalo Web không phân biệt tin của David trong chữ: đoán theo ngữ cảnh, dòng xem trước có "Bạn:" là của David.
@@ -112,7 +112,8 @@ Nguồn · mốc từ … tới … · chỉ đọc.
 ### Trùng với điều David đã ghi (không ghi lại)
 - <Người>: <điều> — đã có dòng dd/mm
 ## Cảnh báo (đăng nhập hết hạn, không đọc được…)
-UNREADABLE: <nền tảng>   ← chỉ khi có nền tảng không đọc được; máy canh bot thấy dòng này thì tự chạy lại một lần
+UNREADABLE: <nền tảng>   ← chỉ khi trang đòi đăng nhập lại; máy canh bot thấy dòng này thì báo David đăng nhập lại ngay, một giờ sau tự chạy lại một lần
+UNREADABLE-CHROME: <nền tảng>   ← chỉ khi Chrome chưa kết nối sau 5 lần thử; máy canh bot tự chạy lại một lần, không bảo David đăng nhập
 ```
 
 Xếp "Gấp": có hạn chót gần hoặc người nhắn lại nhiều lần = Cao · đang chờ David trả lời = Vừa · David đang chờ người khác = Chờ.
