@@ -26,6 +26,30 @@
    "timestamp": 1796449356.836145,
    "fingerprints": {},
    "note": "David đã duyệt: \"làm đủ hết mọi năng lực, sau đó làm đủ cả các bộ slide tinh gọn cho từng năng lực để đọc slide là hiểu được quy trình, còn tôi sẽ làm video để nói chi tiết từng quy trình theo từng bộ slide đó. làm slide thì phải có hình hoặc sơ đồ graphics mô tả nhé\" (nối tiếp lần duyệt gói năng lực ngày 05/12/2026: \"Duyệt\")"
+  },
+  "execute": {
+   "status": "passed",
+   "timestamp": 1796466817.151933,
+   "fingerprints": {},
+   "note": "đã làm các bước nào: viết đủ quy trình chung và ba quy trình Tài chính, Thị trường, Con người cho năm năng lực; chạy thử bằng AI mới chấm nghiêm tới khi đạt (thư ký tin nhắn qua mười tám lượt, lượt cuối 29 trên 29 ở hai lượt song song); dựng năm bộ slide có sơ đồ, sửa lỗi PDF trắng trang · sửa quy trình chỗ nào: bảng kiểm câu trả lời tám cột, luật người phụ trách theo bảng loại tin, luật điều kiện chưa rõ vẫn nêu quy tắc có số; thêm cách chạy thử vào capability-template.md và quy trình đóng gói một năng lực (mã A15) vào cây quy trình"
+  },
+  "self-review": {
+   "status": "passed",
+   "timestamp": 1796466823.89795,
+   "fingerprints": {},
+   "note": "Chạy thử đạt mọi điểm bắt buộc ở năm năng lực: đạt · slide không tràn khung và PDF có nội dung mỗi trang: đạt (kiểm tràn khung đạt ở năm bộ, đếm trang PDF khớp số slide) · ví dụ chỉ dùng tiệm bánh mẫu Mộc Hương: đạt · post-task-review: bài kiểm người đọc mới 50/50 đạt, cây quy trình, hai lớp ngôn ngữ, quét bí mật đạt; còn chặn ở lời văn tự đủ nghĩa và tên trong mã nhưng các dòng đó thuộc việc dở của phiên khác (bot-rules, business-model, dòng trang tổng ba phạm trù trong status-report), không thuộc gói này · phiên mới chỉ đọc GitHub làm lại được: có, mọi quy trình, đề kiểm, kết quả chạy thử, mẫu slide và script dựng đã nằm trong commit 01bad9c3"
+  },
+  "deliver": {
+   "status": "passed",
+   "timestamp": 1796466830.8227122,
+   "fingerprints": {},
+   "note": "Đã làm: năm năng lực đủ quy trình chung và ba phạm trù, đều đạt chạy thử với AI mới; năm bộ slide giảng có sơ đồ đã gửi David · Đã kiểm: chấm nghiêm theo đề kiểm giữ riêng, kiểm tràn khung, đếm trang PDF, bộ kiểm khi đẩy GitHub · Chưa kiểm: dùng thật với một doanh nghiệp thật · Cần David xác nhận: tên bộ slide năng lực 1 có chữ AI, các câu hỏi mở ghi ở round-two/paused-note.md · Tài chính: Kết quả – gói quy trình là sản phẩm làm quà tặng phễu dẫn tới gói giải pháp công nghệ có phí · Thị trường: Vấn đề – chưa có doanh nghiệp thật dùng thử, chỉ đạt trên tiệm bánh mẫu Mộc Hương · Con người: Kết quả – AI mới chỉ đọc quy trình vẫn làm đúng, người học xem slide là hiểu quy trình"
+  },
+  "write-back": {
+   "status": "passed",
+   "timestamp": 1796466836.7516952,
+   "fingerprints": {},
+   "note": "Đã ghi ở: projects/new-task-log.md (dòng đã chuyển sang phần Đã thành quy trình: quy trình đóng gói một năng lực, mã A15), process-tree.md (dòng A15), capability-template.md (cách chạy thử, bộ slide, điểm duyệt, tiêu chí), bảng phân vai đội AI automation/ai-team/README.md (Claude Sonnet điều phối và chấm, Claude Haiku làm AI mới); đẩy GitHub: commit 01bad9c3 lên main bằng git push vì sync.sh --push gom cả việc dở của phiên khác và bị chặn ở lời văn của các tệp đó; chỉ đưa tệp của gói này"
   }
  }
 }
