@@ -9,7 +9,8 @@ Luật không tự động vào mạng xã hội và quyền riêng tư của Da
 Cách dùng:
   facebook-page.py check                                   kiểm mã: tên trang, loại mã, hạn, quyền
   facebook-page.py post <thư mục bài> [--schedule "YYYY-MM-DD HH:MM"] [--dry-run]
-                                                           đăng hoặc hẹn giờ bài; thư mục có post.md (chữ đăng), có thể có image.png|jpg, bắt buộc có approved.txt
+                                                           đăng hoặc hẹn giờ bài; thư mục có post.md (chữ đăng), có thể có image.png|jpg
+                                                           hoặc video.mp4 (kèm thumbnail.jpg, title.txt nếu có), bắt buộc có approved.txt
   facebook-page.py schedule-due                            hẹn giờ các bài đã duyệt trong daily-posts khi giờ đăng ở card.json vào trong giới hạn 28 ngày của Facebook
   facebook-page.py test-post [--schedule "YYYY-MM-DD HH:MM"] tạo bài thử ẩn (không lên dòng thời gian) để kiểm quyền đăng
   facebook-page.py comments                                liệt kê bình luận mới chưa được trang trả lời (dạng JSON), ghi hàng chờ
@@ -38,6 +39,9 @@ STATE_FILE = DATA_DIRECTORY / "state.json"
 PENDING_COMMENTS_FILE = DATA_DIRECTORY / "pending-comments.json"
 REPOSITORY = pathlib.Path(__file__).resolve().parents[2]
 GRAPH_ADDRESS = "https://graph.facebook.com/"
+# Video tải lên qua máy chủ video riêng của Graph API (tài liệu chính thức của Meta: graph-video.facebook.com/<trang>/videos).
+GRAPH_VIDEO_ADDRESS = "https://graph-video.facebook.com/"
+CONTENT_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".mp4": "video/mp4"}
 SCHEDULE_LIMIT_DAYS = 28
 DAILY_POSTS_DIRECTORY = pathlib.Path.home() / "Documents/1-career/facebook-page-management/daily-posts"
 
@@ -48,12 +52,12 @@ def read_token():
     return TOKEN_FILE.read_text().strip()
 
 
-def call_graph(method, resource, parameters=None, files=None):
+def call_graph(method, resource, parameters=None, files=None, base_address=GRAPH_ADDRESS, timeout=60):
     """Gọi Graph API; mã truy cập đi trong phần đầu yêu cầu, lỗi trả về không chứa mã."""
     token = read_token()
     parameters = dict(parameters or {})
     headers = {"Authorization": "Bearer " + token}
-    address = GRAPH_ADDRESS + resource
+    address = base_address + resource
     body = None
     if method == "GET" or method == "DELETE":
         if parameters:
@@ -64,9 +68,12 @@ def call_graph(method, resource, parameters=None, files=None):
         for key, value in parameters.items():
             parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n{value}\r\n'.encode())
         for key, path in files.items():
-            path = pathlib.Path(path)
-            content_type = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
-            parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"; filename="{path.name}"\r\nContent-Type: {content_type}\r\n\r\n'.encode() + path.read_bytes() + b"\r\n")
+            if isinstance(path, tuple):   # (tên tệp, dữ liệu) cho một phần của video khi tải từng phần
+                name, data = path
+            else:
+                path = pathlib.Path(path); name, data = path.name, path.read_bytes()
+            content_type = CONTENT_TYPES.get(pathlib.Path(name).suffix.lower(), "application/octet-stream")
+            parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"; filename="{name}"\r\nContent-Type: {content_type}\r\n\r\n'.encode() + data + b"\r\n")
         parts.append(f"--{boundary}--\r\n".encode())
         body = b"".join(parts)
         headers["Content-Type"] = "multipart/form-data; boundary=" + boundary
@@ -74,7 +81,7 @@ def call_graph(method, resource, parameters=None, files=None):
         body = urllib.parse.urlencode(parameters).encode()
     request = urllib.request.Request(address, data=body, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(request, timeout=60) as response:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             return json.load(response)
     except urllib.error.HTTPError as error:
         try:
@@ -158,6 +165,36 @@ def find_image(folder):
     return None
 
 
+def upload_video(video, parameters, thumbnail):
+    """Tải video từng phần (upload_phase start, transfer, finish của Graph API): tải một lần tệp lớn bị máy chủ ngắt (đo 05/12/2026, tệp 128 MB)."""
+    size = video.stat().st_size
+    session = call_graph("POST", "me/videos", {"upload_phase": "start", "file_size": str(size)}, base_address=GRAPH_VIDEO_ADDRESS)
+    session_id, video_id = session["upload_session_id"], session["video_id"]
+    start, end = int(session["start_offset"]), int(session["end_offset"])
+    with video.open("rb") as file:
+        while start < end:
+            file.seek(start)
+            chunk = file.read(end - start)
+            for attempt in range(3):
+                try:
+                    answer = call_graph("POST", "me/videos", {"upload_phase": "transfer", "upload_session_id": session_id, "start_offset": str(start)},
+                                        files={"video_file_chunk": ("chunk.mp4", chunk)}, base_address=GRAPH_VIDEO_ADDRESS, timeout=300)
+                    break
+                except (OSError, urllib.error.URLError):
+                    if attempt == 2:
+                        raise
+            start, end = int(answer["start_offset"]), int(answer["end_offset"])
+            print(f"  đã tải {start * 100 // size}%", flush=True)
+    call_graph("POST", "me/videos", {"upload_phase": "finish", "upload_session_id": session_id, **parameters}, base_address=GRAPH_VIDEO_ADDRESS, timeout=300)
+    if thumbnail:
+        call_graph("POST", f"{video_id}/thumbnails", {"is_preferred": "true"}, files={"source": thumbnail})
+    return video_id
+
+
+def find_video(folder):
+    return folder / "video.mp4" if (folder / "video.mp4").exists() else None
+
+
 def command_post(arguments):
     if not arguments:
         sys.exit("Thiếu thư mục bài.")
@@ -172,14 +209,24 @@ def command_post(arguments):
     if (folder / "posted.json").exists():
         sys.exit("Bài này đã đăng hoặc hẹn giờ rồi (có posted.json).")
     message = text_file.read_text().strip()
-    image = find_image(folder)
-    parameters = {"message": message} if not image else {"caption": message}
+    video = find_video(folder)
+    image = None if video else find_image(folder)
+    if video:
+        # bài video: chữ đăng là phần mô tả; thumbnail.jpg và title.txt có thì gửi kèm
+        parameters = {"description": message}
+        if (folder / "title.txt").exists():
+            parameters["title"] = (folder / "title.txt").read_text().strip()
+        thumbnail = folder / "thumbnail.jpg" if (folder / "thumbnail.jpg").exists() else None
+    else:
+        parameters = {"message": message} if not image else {"caption": message}
     if schedule:
         parameters.update(published="false", scheduled_publish_time=str(schedule_timestamp(schedule)))
     if dry_run:
-        print(f"Chạy thử: sẽ {'hẹn giờ ' + schedule if schedule else 'đăng ngay'} bài {folder.name}, {len(message)} ký tự, ảnh: {image.name if image else 'không'}.")
+        print(f"Chạy thử: sẽ {'hẹn giờ ' + schedule if schedule else 'đăng ngay'} bài {folder.name}, {len(message)} ký tự, ảnh: {image.name if image else 'không'}, video: {f"{video.name} dung lượng {video.stat().st_size // 1_000_000} triệu byte, thumbnail {'có' if thumbnail else 'không'}" if video else 'không'}.")
         return 0
-    if image:
+    if video:
+        post_id = upload_video(video, parameters, thumbnail)
+    elif image:
         result = call_graph("POST", "me/photos", parameters, files={"source": image})
         post_id = result.get("post_id") or result.get("id")
     else:
@@ -187,7 +234,7 @@ def command_post(arguments):
         post_id = result.get("id")
     record = {"post_id": post_id, "folder": str(folder), "scheduled": schedule, "time": datetime.datetime.now().replace(microsecond=0).isoformat()}
     (folder / "posted.json").write_text(json.dumps(record, ensure_ascii=False, indent=2))
-    write_log("post", post_id=post_id, folder=str(folder), scheduled=schedule, image=bool(image))
+    write_log("post", post_id=post_id, folder=str(folder), scheduled=schedule, image=bool(image), video=bool(video))
     print(f"{'Đã hẹn giờ ' + schedule if schedule else 'Đã đăng'}: mã bài {post_id}")
     return 0
 
