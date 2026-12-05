@@ -32,17 +32,19 @@ Rút gọn từ tập Ngày 1 (04/12/2026). Đây là cách áp quy trình dựn
    - Dòng đầu mô tả nói đúng video là gì, rồi tóm ý bằng lời David, chương, câu mời "Vấn đề" / "Kết quả", hashtag `#4phutmoingay #phattrienbanthan #thauhieubanthan`.
    - Ba thumbnail ngang và ba ảnh bìa dọc bằng `thumbnail.sh` (thêm `THUMBNAIL_FRAME=vertical` cho bản dọc); hộp chữ đặt phía không có mặt; chữ chính tối đa 5 chữ.
    - ChatGPT đọc thử một lượt như người xem lạ (bảng phân vai đội AI).
-7. Giao qua `ready-to-post.sh send`, cập nhật sổ danh mục, đẩy GitHub.
+7. Giao qua `ready-to-post.sh send`, cập nhật sổ danh mục, đẩy GitHub. Tin giao mời David xem bản cuối và trả lời đồng ý để hẹn giờ đăng.
+8. Sau khi David xem bản cuối và nói đồng ý cho đúng video đó ("oke", "đồng ý", "đăng" hay lời cùng nghĩa): tải lên và hẹn giờ trên YouTube Studio theo [khối đăng bài (khối 19)](../../modules/19-posting/README.md), mục YouTube; dùng tiêu đề và thumbnail đề xuất trong gói đăng, trừ khi David chọn khác; chụp màn hình xác nhận, ghi "đã hẹn giờ <ngày giờ>" vào sổ danh mục.
 
 ## Điểm duyệt
 - Không có điểm duyệt kế hoạch bốn phần: đã có quy trình nên Claude tự dựng trọn theo bảng lựa chọn cố định, ghi "đã chọn X vì Y" trong tin giao.
-- Claude không đăng: David tự đăng lên YouTube; góp ý của David sau khi giao thì Claude sửa và render lại toàn bộ.
+- Điểm chặn đăng: Claude chỉ tải lên và hẹn giờ sau khi David xem bản cuối và nói đồng ý cho đúng video đó (`AGENTS.md`, luật không tự động vào mạng xã hội, ngoại lệ kênh YouTube "4 phút mỗi ngày cùng David Cường", David xác nhận hai lần ngày 05/12/2026). Góp ý của David sau khi giao thì Claude sửa, render lại toàn bộ và chờ lời đồng ý mới.
 - Chữ nghe không chắc trong phụ đề thì Claude giữ đúng âm nghe được và hỏi David trong tin giao.
 
 ## Tiêu chí nghiệm thu
 - Bản cuối 1920×1080 (hoặc khung gốc), trọn video không cắt, có khung ba phần và 20 giây màn kết YouTube, khoảng −14 LUFS.
 - Máy kiểm đè đầu người (`check-face-coverage.py <dự án> check`) báo 0 lỗi; soát bảng khung mỗi 2 giây trên chính bản cuối không thấy chữ hay hình chạm đầu, tóc, trán.
 - Phiếu việc của quy trình dựng video tự quay (mã B6) đạt; video và gói đăng (ba tiêu đề có "| Ngày N", mô tả có chương, ba thumbnail, ba ảnh bìa dọc) đã giao qua `ready-to-post.sh send`, Drive khớp bản trên máy.
+- Sau lời đồng ý của David: video đã hẹn giờ trên kênh, ảnh chụp màn hình xác nhận nằm trong `checks/posting/` của dự án, sổ danh mục ghi ngày giờ đăng.
 
 ## Thêm khung ba phần vào dự án đã có
 

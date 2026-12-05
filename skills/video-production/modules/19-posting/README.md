@@ -1,20 +1,22 @@
 ---
-description: "Khối 19 (tạm ngưng): cách đăng, hẹn giờ lên YouTube, trang Facebook, TikTok qua trình duyệt; Claude không đăng, David tự đăng, gói đăng ở khối phát hành (khối 15)."
+description: "Khối đăng bài (khối 19): cách tải lên và hẹn giờ trên YouTube Studio (đang dùng cho kênh 4 phút mỗi ngày cùng David Cường sau khi David đồng ý bản cuối); phần trang Facebook, TikTok qua trình duyệt vẫn tạm ngưng, gói đăng ở khối phát hành (khối 15)."
 ---
 
 # Khối 19-posting: Đăng / hẹn giờ lên YouTube, trang Facebook, TikTok qua trình duyệt
 
-> **Tạm ngưng:** Claude không đăng bài (`AGENTS.md` luật không tự động vào mạng xã hội và quyền riêng tư). Claude chỉ chuẩn bị gói đăng (khối 15), David tự đăng. Các bước dưới giữ để tham khảo khi David muốn bật lại. Riêng trang Facebook, việc đăng sẽ đi qua cổng lập trình chính thức của Meta (Graph API), không qua trình duyệt như các bước dưới; quy trình đó chưa dựng.
+> **Đang dùng cho kênh YouTube "4 phút mỗi ngày cùng David Cường"** (David xác nhận hai lần ngày 05/12/2026): Claude tải lên và hẹn giờ theo mục YouTube bên dưới, chỉ sau khi David xem bản cuối và nói đồng ý cho đúng video đó ("oke", "đồng ý", "đăng" hay lời cùng nghĩa); dùng Claude in Chrome trên Chrome thật mà David đã đăng nhập, hoặc Playwright với hồ sơ Chrome riêng khi tệp quá lớn. Lần đăng thật đầu tiên Claude làm chậm, chụp từng bước và sửa mục YouTube theo giao diện thật.
+>
+> **Các kênh khác tạm ngưng:** Claude không đăng bài (`AGENTS.md` luật không tự động vào mạng xã hội và quyền riêng tư). Claude chỉ chuẩn bị gói đăng (khối 15), David tự đăng. Các bước dưới giữ để tham khảo khi David muốn bật lại. Riêng trang Facebook, việc đăng sẽ đi qua cổng lập trình chính thức của Meta (Graph API), không qua trình duyệt như các bước dưới; quy trình đó chưa dựng.
 
 **Dùng trong:** skill `multichannel-distribution` bước 7 · **Đầu vào:** bản cuối + bài đăng trên trang xem kết quả, David đã nói "đăng" · `brand-profiles/channel.json` · `brand-profiles/david-brand-voice.md`
 **Đầu ra:** bài đã hẹn giờ (hoặc đăng) + ảnh chụp xác nhận · dòng "chờ đăng / đã đăng" trong sổ danh mục
 **Trạng thái:** các bước dưới lấy từ giao diện thật lúc đọc trang, chưa được kiểm bằng một lần bấm đăng thật. Ở lần đăng thật đầu tiên trên mỗi nền tảng, Claude làm chậm, chụp từng bước và sửa README này theo giao diện thật.
 
 ## Luật an toàn (không ngoại lệ)
-- **Chỉ đăng khi David nói "đăng"**, đúng bản trên trang xem kết quả (video, chữ, kênh, giờ). Nếu đổi bất cứ điều gì sau khi duyệt thì Claude hỏi lại.
+- **Chỉ đăng khi David xem bản cuối và nói đồng ý** ("đăng", "oke", "đồng ý" hay lời cùng nghĩa), đúng bản trên trang xem kết quả (video, chữ, kênh, giờ). Nếu đổi bất cứ điều gì sau khi duyệt thì Claude hỏi lại.
   Chữ "đăng" nói trước khi có bản cuối (ví dụ "xong thì đăng") chưa được tính: Claude bàn giao bản cuối kèm gói đăng, không hỏi; chờ David nói "đăng" (`process-tree.md` mục 1 "Điểm duyệt, chế độ tự chạy, không lệch quy trình", điểm chặn gửi tin, tài khoản và xoá).
 - **Không bao giờ nhập mật khẩu**, không đổi cài đặt tài khoản (tên, ảnh, bio, quyền) khi David chưa duyệt riêng việc đó.
-- **Ưu tiên hẹn giờ** (thứ Ba / thứ Sáu 20:00 giờ Việt Nam) bằng chức năng có sẵn của nền tảng để David huỷ được trước giờ bài lên; thiết bị không cần bật lúc bài lên.
+- **Ưu tiên hẹn giờ** (theo giờ đăng trong gói đăng; gói không ghi thì thứ Ba / thứ Sáu 20:00 giờ Việt Nam) bằng chức năng có sẵn của nền tảng để David huỷ được trước giờ bài lên; thiết bị không cần bật lúc bài lên.
 - **Facebook cá nhân:** Claude soạn câu, **David tự bấm chia sẻ** (tự động hoá tài khoản cá nhân dễ bị khoá).
 - Trước lần bấm cuối ("Lên lịch" / "Đăng" / "Chia sẻ"): chụp màn hình phần xem trước, đối chiếu với bản đã duyệt; sau đó chụp màn hình xác nhận.
 - Khi gặp mã xác minh, CAPTCHA, yêu cầu đăng nhập lại, cảnh báo bảo mật, Claude **dừng, gọi David** (không tự vượt qua).
