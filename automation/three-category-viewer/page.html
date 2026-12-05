@@ -150,7 +150,7 @@
   <section class="panel" id="finance" role="tabpanel" tabindex="-1" aria-labelledby="tab-finance"></section>
   <section class="panel" id="market" role="tabpanel" tabindex="-1" aria-labelledby="tab-market" hidden></section>
   <section class="panel" id="people" role="tabpanel" tabindex="-1" aria-labelledby="tab-people" hidden></section>
-  <footer>Trang chỉ đọc sổ của thư ký và tự đọc lại mỗi phút. Sổ sai dạng thì thư ký tự sửa; anh chỉ cần xem. <span id="sources"></span></footer>
+  <footer>Trang chỉ đọc sổ của thư ký và tự cập nhật ngay khi thư ký ghi sổ (kiểm mỗi 2 giây). Sổ sai dạng thì thư ký tự sửa; anh chỉ cần xem. <span id="sources"></span></footer>
 </main>
 
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Dòng sổ gốc" inert>
@@ -451,17 +451,25 @@ showTab(tabFromAddress(), false);
 let lastContent = "";
 let reloadWaiting = false;
 let requestNumber = 0;
+let lastVersion = "";
+let loadsInFlight = 0;
+let loadAgain = false;
 async function load() {
   const errorBox = document.getElementById("error");
   /* Mỗi lần đọc có số thứ tự; lần đọc cũ trả về muộn thì bỏ, không ghi đè báo cáo mới */
+  /* Mỗi lúc chỉ một lượt đọc: đang đọc dở thì ghi "cần đọc lại", lượt đang chạy xong sẽ đọc thêm đúng một lần */
+  if (loadsInFlight) { loadAgain = true; return; }
   const request = ++requestNumber;
+  loadsInFlight++;
   try {
-    const response = await fetch("/api/report", { cache: "no-store" });
+    /* Đọc quá 20 giây thì dừng và báo lỗi, để một lượt treo không chặn mọi lượt cập nhật sau */
+    const response = await fetch("/api/report", { cache: "no-store", signal: AbortSignal.timeout(20000) });
     const report = await response.json();
     if (request !== requestNumber) return;
+    if (response.ok) lastVersion = report.version;  /* mốc là dấu của chính báo cáo vừa đọc, nên lần ghi sổ ngay lúc mở trang vẫn được nhận ra */
     if (!response.ok) throw new Error(report.error || response.status);
     /* Sổ không đổi thì không vẽ lại, để không mất chỗ đang đọc; có đổi thì giữ mục đang mở và giữ tiêu điểm bàn phím */
-    const content = JSON.stringify({ ...report, read_at: "" });
+    const content = JSON.stringify({ ...report, read_at: "", version: "" });
     /* Ngăn dòng sổ gốc đang mở thì chờ đóng rồi mới vẽ lại, để tiêu điểm trả về đúng nút đã mở */
     if (content !== lastContent && !document.getElementById("drawer").inert) reloadWaiting = true;
     else if (content !== lastContent) {
@@ -480,17 +488,43 @@ async function load() {
         if (target) target.focus(); else if (focusedPanel) focusedPanel.focus();
       } else if (focusedPanel && !focusedPanel.contains(document.activeElement)) focusedPanel.focus();
     }
-    document.getElementById("read").textContent = "Đọc sổ lúc " + report.read_at.slice(0, 5) + " · tự đọc lại mỗi phút";
+    document.getElementById("read").textContent = "Đọc sổ lúc " + report.read_at.slice(0, 5) + " · tự cập nhật khi sổ đổi";
     document.getElementById("sources").textContent = "Sổ cập nhật: " + Object.entries(report.sources).map(([name, time]) => name + " " + time).join(" · ");
     errorBox.style.display = "none";
   } catch (error) {
     if (request !== requestNumber) return;
-    errorBox.textContent = "Chưa đọc được sổ: " + error.message + ". Trang thử lại sau một phút.";
+    const reason = error.name === "TimeoutError" ? "đọc sổ quá 20 giây" : error.message;
+    errorBox.textContent = "Chưa đọc được sổ: " + reason + ". Trang vẫn hiện số liệu lần đọc trước và tự thử lại.";
+    lastVersion = "";  /* lần hỏi dấu kế tiếp sẽ đọc lại */
     errorBox.style.display = "block";
+  } finally {
+    loadsInFlight--;
+    if (loadAgain) { loadAgain = false; load(); }
   }
 }
+/* Cập nhật ngay: mỗi 2 giây hỏi máy chủ dấu thay đổi của sổ (rất nhẹ); thư ký vừa ghi sổ thì đọc lại liền.
+   Vẫn đọc lại trọn mỗi phút để việc tới hạn theo giờ luôn đúng. */
+let watchInFlight = false;
+let staleShown = false;
+async function watch() {
+  if (watchInFlight) return;  /* lượt hỏi trước chưa xong thì bỏ lượt này */
+  watchInFlight = true;
+  try {
+    const response = await fetch("/api/version", { cache: "no-store", signal: AbortSignal.timeout(5000) });
+    if (response.ok) {
+      const { version, stale } = await response.json();
+      const errorBox = document.getElementById("error");
+      if (stale) { staleShown = true; errorBox.textContent = "Máy chủ chưa kiểm được sổ hơn 10 giây; số liệu có thể chưa mới. Trang tự thử lại."; errorBox.style.display = "block"; }
+      else if (version !== lastVersion || staleShown) { staleShown = false; load(); }  /* hết kẹt thì đọc lại để xoá dòng báo */
+    }
+  } catch (error) { /* máy chủ đang khởi động lại thì lượt sau hỏi tiếp */ }
+  finally { watchInFlight = false; }
+}
 load();
+watch();
+setInterval(watch, 2000);
 setInterval(load, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 </script>
 </body>
 </html>

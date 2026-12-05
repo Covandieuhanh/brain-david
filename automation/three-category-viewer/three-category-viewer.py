@@ -19,7 +19,7 @@ Chạy:  python3 -I automation/three-category-viewer/three-category-viewer.py   
 Bản gọn cho bot Thư ký: thêm --summary (phiếu chấm và dòng sổ cần sửa); bản đầy đủ dạng JSON: --print
 Chỉ mở ở 127.0.0.1 (máy này), không mở ra mạng. Tự bật khi mở máy: bash automation/three-category-viewer/install-three-category-viewer.sh
 """
-import calendar, datetime, html, http.server, importlib.util, json, os, re, socketserver, sys, threading
+import calendar, datetime, html, http.server, importlib.util, json, os, re, socketserver, sys, threading, time
 
 HOME_DIRECTORY = os.path.expanduser("~")
 NOTEBOOK = os.environ.get("NOTEBOOK_DIRECTORY") or os.path.join(HOME_DIRECTORY, "Documents/2-personal/notebook-bot")
@@ -696,13 +696,22 @@ def alerts(today):
     return result
 
 
-def build_report():
-    with REPORT_LOCK:
+class ReportBusy(Exception):
+    """Lượt lập báo cáo trước chưa xong sau 10 giây: trả lỗi ngay thay vì xếp thêm luồng chờ."""
+
+
+def build_report(wait_seconds=None):
+    if not REPORT_LOCK.acquire(timeout=-1 if wait_seconds is None else wait_seconds):
+        raise ReportBusy("lượt đọc sổ trước chưa xong")
+    try:
         MISSING_FILES.clear()
         return build_report_unlocked()
+    finally:
+        REPORT_LOCK.release()
 
 
 def build_report_unlocked():
+    version = change_signature()  # lấy dấu trước khi đọc: thư ký ghi giữa chừng thì dấu mới khác dấu này, trang sẽ đọc lại
     today = datetime.date.today()
     finance = finance_report(today)
     market = market_report(today)
@@ -717,6 +726,7 @@ def build_report_unlocked():
     appointments_today = [item for item in market["appointments"] if item["in_days"] in (0, 1)]
     debts_soon = [record for record in finance["debts"] if record["due_in_days"] is not None and 0 <= record["due_in_days"] <= 7]
     return {
+        "version": version,
         "read_at": datetime.datetime.now().strftime("%H:%M:%S %d/%m/%Y"),
         "today": today.isoformat(),
         "verdicts": [finance["verdict"], market["verdict"], people["verdict"]],
@@ -725,6 +735,38 @@ def build_report_unlocked():
         "finance": finance, "market": market, "people": people,
         "sources": {name: file_time(name) for name in ("finance.md", "task-list.md", "appointments.md", "contacts.md")},
     }
+
+
+def change_signature():
+    """Dấu thay đổi của mọi tệp trang đọc: chỉ lấy thời điểm sửa và cỡ tệp, rất nhẹ, để trang hỏi mỗi 2 giây
+    và đọc lại ngay khi thư ký vừa ghi sổ, không phải chờ lượt đọc lại mỗi phút."""
+    # tệp trong sổ đi qua notebook_path: liên kết trỏ ra ngoài sổ thì không lấy dấu của đích
+    paths = [notebook_path(name) for name in ("finance.md", "task-list.md", "appointments.md", "contacts.md", "messages", ".status/schedule-runs-done")]
+    paths += [os.path.join(REPOSITORY, "status-report.md"), os.path.join(REPOSITORY, "automation/schedule/run-schedule-table.md")]
+    parts = []
+    for path in paths:
+        if path is None:
+            parts.append("outside")
+            continue
+        try:
+            status = os.stat(path)
+            parts.append(f"{status.st_mtime_ns}:{status.st_size}")
+        except OSError:
+            parts.append("missing")
+    parts.append(datetime.date.today().isoformat())  # sang ngày mới thì việc quá hạn đổi, trang cũng đọc lại
+    return "|".join(parts)
+
+
+LATEST_SIGNATURE = {"version": "", "checked": 0.0}
+
+
+def watch_signature():
+    """Một luồng duy nhất lấy dấu thay đổi mỗi giây; yêu cầu /api/version chỉ trả giá trị đã lưu,
+    nên hệ thống tệp có treo thì cũng chỉ kẹt một luồng này, không dồn luồng theo từng yêu cầu."""
+    while True:
+        LATEST_SIGNATURE["version"] = change_signature()
+        LATEST_SIGNATURE["checked"] = time.time()
+        time.sleep(1)
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -747,9 +789,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if self.headers.get("Host", "").split(":")[0] not in ("127.0.0.1", "localhost"):
             return self.send(403, "Chỉ mở trên máy này.", "text/plain; charset=utf-8")
         path = self.path.split("?")[0]
+        if path == "/api/version":
+            age = time.time() - LATEST_SIGNATURE["checked"]
+            return self.send(200, json.dumps({"version": LATEST_SIGNATURE["version"], "stale": age > 10}), "application/json; charset=utf-8")
         if path == "/api/report":
             try:
-                return self.send(200, json.dumps(build_report(), ensure_ascii=False), "application/json; charset=utf-8")
+                return self.send(200, json.dumps(build_report(wait_seconds=10), ensure_ascii=False), "application/json; charset=utf-8")
+            except ReportBusy as error:  # khâu đọc sổ đang kẹt: báo ngay, trang hiện lỗi và tự thử lại, không dồn luồng chờ
+                return self.send(503, json.dumps({"error": str(error)}, ensure_ascii=False), "application/json; charset=utf-8")
             except Exception as error:  # trang vẫn mở được và báo lỗi đọc sổ thay vì trắng trang
                 return self.send(500, json.dumps({"error": f"{type(error).__name__}: {error}"}, ensure_ascii=False), "application/json; charset=utf-8")
         if path in ("/", "/index.html"):
@@ -780,4 +827,5 @@ if __name__ == "__main__":
     if "--print" in sys.argv:
         print(json.dumps(build_report(), ensure_ascii=False, indent=1)[:6000]); sys.exit(0)
     print(f"Trang tổng ba phạm trù: http://127.0.0.1:{PORT}")
+    threading.Thread(target=watch_signature, daemon=True).start()
     Server(("127.0.0.1", PORT), Handler).serve_forever()
