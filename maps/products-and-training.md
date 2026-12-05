@@ -12,7 +12,7 @@ Gốc: [bản đồ bộ não](README.md). Định hướng: [career-strategy.md
 - [posting-schedule.md](../projects/posting-schedule.md) — Facebook cá nhân không còn lịch đăng (từ 04/12/2026); nhật ký hệ thống lịch cũ.
 
 ## Chín giải pháp công nghệ theo chín số
-- [nine-number-solutions/README.md](../projects/capability-packages/nine-number-solutions/README.md) — khung chín giải pháp bán cho khách, đặt tên theo chín số phần Đời; mỗi giải pháp ba nhánh, chức năng, tính năng, công năng; áp dụng cho mọi ngành nghề.
+- [nine-number-solutions/README.md](../projects/capability-packages/nine-number-solutions/README.md) — khung chín giải pháp bán cho khách, đặt tên theo chín số phần Đời; mỗi giải pháp ba nhánh, chức năng, tính năng, công năng; áp dụng cho mọi ngành nghề; mỗi giải pháp có một quy trình chung đã chạy thử đạt (bảng liên kết ở mục "Quy trình chung của chín giải pháp" trong tệp đó).
 - [capability-packages/README.md](../projects/capability-packages/README.md) — gói quy trình năm năng lực đã đóng, sẽ gắn vào chín giải pháp.
 
 ## Gói 1: dựng video bằng AI trên máy tính

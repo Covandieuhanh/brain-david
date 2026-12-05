@@ -127,6 +127,22 @@ David duyệt khung ngày 05/12/2026 ("hợp lý rồi đấy, nhưng cần ch�
 
 **Công năng:** kéo người. Đo bằng số khách ở lại và số người mới được khách giới thiệu.
 
-## Bước tiếp theo (chờ David duyệt)
+## Quy trình chung của chín giải pháp
 
-Đóng quy trình cho từng giải pháp theo [khung mẫu năng lực](../capability-template.md): mỗi giải pháp một quy trình chung và ba quy trình chi tiết theo ba nhánh, chạy thử bằng AI mới trên công ty mẫu. Năm năng lực đã đóng gói gắn vào giải pháp gần nhất: Thư ký tin nhắn vào số 1 Kết nối, Nội dung và kênh tự vận hành vào số 3 Marketing, Hồ sơ vận hành số và Giao việc có nghiệm thu vào số 6 Điều hành, Đóng gói kinh nghiệm thành sản phẩm vào số 9 Chăm sóc khách hàng.
+David duyệt ngày 05/12/2026: "duyệt, đóng quy trình chung thôi, quy trình chung là có thể áp dụng cho bất kì ai, còn khách hàng nào mua thì tôi mới làm chi tiết cho họ". Mỗi giải pháp có một quy trình chung theo [khung mẫu năng lực](../capability-template.md), dùng được cho mọi ngành; quy trình chi tiết chỉ làm riêng cho khách đã mua. Mỗi quy trình đã chạy thử bằng một AI mới mô hình nhẹ trên một công ty mẫu tự đặt ở một ngành khác nhau, đạt đủ điểm bắt buộc của bài kiểm giữ riêng (bảng chấm trong thư mục `trial-run/` của từng giải pháp).
+
+| Số | Quy trình chung | Đầu ra chính | Công ty mẫu khi chạy thử | Lượt đạt |
+|---|---|---|---|---|
+| 1 | [Kết nối](1-connection/general-process.md) | bảng kết nối tuần: khách mới đang chờ, khoản phải thu, cơ hội ra tiền trong 30 ngày, lịch hỏi thăm quan hệ | trung tâm tiếng Anh cho trẻ em | lượt 4 |
+| 2 | [Đàm phán](2-negotiation/general-process.md) | sổ đàm phán, phiếu chuẩn bị ba mức, mô phỏng chia lợi ích, báo giá kèm điều kiện, biên bản thống nhất, sổ cam kết | xưởng may gia công | lượt 2 |
+| 3 | [Marketing](3-marketing/general-process.md) | bảng chi phí từng kênh, chân dung khách và bộ câu chữ, bộ bài và lịch đăng 7 ngày, giọng chuẩn và kho câu trả lời | phòng khám nha khoa | lượt 2 |
+| 4 | [Bán hàng](4-sales/general-process.md) | sổ khách theo giai đoạn phễu, sổ cọc và tiền phải thu, câu chốt đơn, dự báo doanh thu, chỉ tiêu từng người, bài đào tạo nhân viên mới | cửa hàng vật liệu xây dựng | lượt 4 |
+| 5 | [Nghiên cứu và phát triển](5-research-and-development/general-process.md) | bảng lãi gộp từng sản phẩm, thử nghiệm giá, tổng hợp khảo sát khách, bảng đối thủ, sổ ý tưởng, bảng quyết định ba việc cải tiến | tiệm sửa xe máy | lượt 1 |
+| 6 | [Điều hành](6-operations/general-process.md) | ngân sách từng bộ phận, luồng duyệt chi, quy trình chuẩn và bảng kiểm, phiếu giao việc có nghiệm thu, sổ tay văn hoá, bảng điều hành tuần | công ty vệ sinh công nghiệp | lượt 2 |
+| 7 | [Tài chính](7-finance/general-process.md) | sổ tài sản và nợ, dự báo dòng tiền 12 tháng hai kịch bản, bảng cơ hội dài hạn có nguồn, sổ người góp vốn, trang việc chủ cần quyết | hộ kinh doanh nông sản | lượt 2 |
+| 8 | [Kinh doanh](8-business/general-process.md) | bảng điều khiển chín chỉ số, mục tiêu quý, danh mục sản phẩm và định vị, sổ chính sách và sơ đồ tổ chức, trợ lý hỏi đáp nội bộ | công ty du lịch lữ hành | lượt 3 |
+| 9 | [Chăm sóc khách hàng](9-customer-care/general-process.md) | bảng khách theo hạn dùng, chương trình giới thiệu, lộ trình sau mua, kho câu hỏi thường gặp, lịch nhắc, bài học và nội quy cộng đồng | phòng tập thể hình | lượt 2 |
+
+Năm năng lực đã đóng gói trước được dùng lại bên trong giải pháp gần nhất: Thư ký tin nhắn trong số 1 Kết nối, Nội dung và kênh tự vận hành trong số 3 Marketing, Hồ sơ vận hành số và Giao việc có nghiệm thu trong số 6 Điều hành, Đóng gói kinh nghiệm thành sản phẩm trong số 9 Chăm sóc khách hàng.
+
+**Khi có khách mua:** làm quy trình chi tiết cho riêng khách đó, giữ nguyên số bước và tên bước của quy trình chung, thêm mẫu điền, ví dụ và thước đo của khách.

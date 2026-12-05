@@ -1,55 +1,49 @@
 {
  "leaf": "ROOT",
- "opened_at": 1796486526.8331132,
- "commit": "85a02f0e",
+ "opened_at": 1796487457.513489,
+ "commit": "29de0456",
  "steps": {
   "goals": {
    "status": "passed",
-   "timestamp": 1796486601.343426,
+   "timestamp": 1796487471.232736,
    "fingerprints": {},
-   "note": "Mục tiêu: thêm cột đối chiếu tên gọi ngoài thị trường cho chín giải pháp để David nói chuyện với khách dễ hiểu · Tiêu chí: mỗi nhánh của chín giải pháp có cột gồm thuật ngữ quản trị kinh doanh, loại ứng dụng phổ biến, cách nói buôn bán, cách nói mạng xã hội; bảng tóm tắt có cột đối chiếu và cột phạm trù; vẫn không có ngành nghề cụ thể · Quy trình: chưa có quy trình riêng, dùng quy trình gốc"
+   "note": "Mục tiêu: chín quy trình chung, mỗi giải pháp theo chín số một quy trình, áp dụng được cho bất kỳ ai và bất kỳ ngành nào. Tiêu chí nghiệm thu: mỗi quy trình chung đủ tám mục của khung mẫu năng lực, bao phủ đủ ba nhánh của số; không có ngành cụ thể, chỗ riêng ghi dạng chỗ trống; một AI mới mô hình nhẹ chạy thử trên công ty mẫu tự đặt đạt đủ điểm bắt buộc của bài kiểm giữ riêng. Quy trình khớp: quy trình đóng năng lực thành gói (mã A15), chỉ làm phần quy trình chung; quy trình chi tiết làm riêng khi có khách mua."
   },
   "assign-roles": {
    "status": "passed",
-   "timestamp": 1796486601.416049,
+   "timestamp": 1796487476.819008,
    "fingerprints": {},
-   "note": "Viết cột đối chiếu: tự làm vì thuật ngữ quản trị và ứng dụng phổ biến là kiến thức chung, bộ não đã có khung · Rà soát chữ và liên kết: tự làm vì công cụ kiểm của repo có sẵn"
+   "note": "Viết chín quy trình chung, dữ liệu mẫu và bài kiểm giữ riêng: tự làm vì Claude điều phối chín tác tử phụ đọc cùng khung chín số và khung mẫu năng lực trong bộ não · Chạy thử quy trình chung: tự làm vì khung mẫu năng lực định người chạy thử là tác tử phụ mô hình nhẹ mới, chỉ đọc quy trình và dữ liệu mẫu · Chấm theo bài kiểm giữ riêng và sửa câu chữ: tự làm vì người chấm phải giữ bài kiểm giữ riêng, người chạy thử không được thấy"
   },
   "study-role-models": {
    "status": "passed",
-   "timestamp": 1796486601.488686,
+   "timestamp": 1796487488.244694,
    "fingerprints": {},
-   "note": "Đã đọc trọn working-standards.md, role-models/README.md trong phiên này · hình mẫu tham chiếu: bảng thuật ngữ quản trị kinh doanh quốc tế và ứng dụng đang có khách đông ở Việt Nam ghi ở role-models/7-business-9-skills.md mục bán hàng (MISA, Sapo, KiotViet)"
+   "note": "Đã đọc trọn: projects/capability-packages/capability-template.md, skills/working-standards.md, knowledge-base/role-models/README.md, khung chín giải pháp README.md · Hình mẫu tham chiếu: knowledge-base/role-models/5-ai-technology-solutions.md mục 5.4 (Atul Gawande danh sách kiểm, Training Within Industry, E-Myth, McDonald's, EOS, Agent Skills của Anthropic, Work the System, ISO 9001): quy trình ngắn, mỗi bước kiểm được, người lạ làm theo vẫn ra kết quả, chạy thử thật rồi mới giao"
   },
   "approval": {
    "status": "passed",
-   "timestamp": 1796486601.530418,
+   "timestamp": 1796487493.006579,
    "fingerprints": {},
-   "note": "David đã duyệt: \"thêm 1 cột so sánh và đối chiếu cụ thể với các app hoặc với các ngôn ngữ của quản trị kinh doanh hoặc buôn bán kinh doanh thông thường hoặc với các ngôn ngữ bán hàng thông dụng trên mạng xã hội\""
+   "note": "David đã duyệt: duyệt, đóng quy trình chung thôi, quy trình chung là có thể áp dụng cho bất kì ai, còn khách hàng nào mua thì tôi mới làm chi tiết cho họ"
   },
   "execute": {
    "status": "passed",
-   "timestamp": 1796486601.570133,
+   "timestamp": 1796489532.316702,
    "fingerprints": {},
-   "note": "Thêm cột Ngoài thị trường gọi là vào 27 nhánh và bảng tóm tắt, thêm cột phạm trù, thêm luật khung cố định tên gọi linh hoạt"
+   "note": "Đã làm: chín tác tử viết chín quy trình chung, dữ liệu công ty mẫu và bài kiểm giữ riêng; mỗi quy trình chạy thử bằng tác tử mô hình nhẹ mới tới khi đạt (số 5 đạt lượt 1; số 2, 3, 6, 7, 9 đạt lượt 2; số 8 lượt 3; số 1 và số 4 lượt 4); Claude tự soát lại: giải pháp Marketing tách mục Luật an toàn đứng cuối đúng khung mẫu, giải pháp Nghiên cứu và phát triển bỏ chữ biển số xe của ngành cụ thể; cập nhật khung chín giải pháp, bản đồ sản phẩm, báo cáo trạng thái, thêm năm từ máy đọc. Không sửa quy trình đóng năng lực thành gói (mã A15)."
   },
   "self-review": {
    "status": "passed",
-   "timestamp": 1796486618.213063,
+   "timestamp": 1796489561.908586,
    "fingerprints": {},
-   "note": "Mỗi nhánh của chín giải pháp có cột đối chiếu bốn cách gọi: đạt · bảng tóm tắt có cột đối chiếu và cột phạm trù: đạt · không có ngành nghề cụ thể (tìm chữ không còn): đạt · post-task-review đạt · phiên mới chỉ đọc GitHub làm lại được vì khung nằm trọn trong một tệp"
+   "note": "Mỗi quy trình chung đủ tám mục của khung mẫu năng lực theo đúng thứ tự: đạt (Claude đếm tiêu đề của chín tệp, giải pháp Marketing đã tách Luật an toàn đứng cuối) · Bao phủ đủ ba nhánh của số, mỗi nhánh có ít nhất một bước: đạt (theo báo cáo của chín người viết và bảng bước trong tệp) · Không có ngành nghề cụ thể trong quy trình chung: đạt (Claude dò từ ngành của chín công ty mẫu, đã bỏ chữ biển số xe) · Một AI mới mô hình nhẹ chạy thử đạt đủ điểm bắt buộc: đạt ở cả chín giải pháp, bảng chấm trong trial-run · Phiên mới chỉ đọc GitHub làm lại được: được, vì quy trình, dữ liệu mẫu, bài kiểm giữ riêng và bảng chấm đều nằm trong repo; các bước kiểm do chính phiên chạy thử tự chấm (bước kiểm bằng AI thứ hai) thì chưa kiểm độc lập"
   },
   "deliver": {
    "status": "passed",
-   "timestamp": 1796486618.280428,
+   "timestamp": 1796489568.4658601,
    "fingerprints": {},
-   "note": "Đã làm: thêm cột đối chiếu tên gọi ngoài thị trường cho 27 nhánh và bảng tóm tắt · đã kiểm: post-task-review đạt, tìm chữ ngành cụ thể không còn · chưa kiểm: thử nói với khách thật · cần David xác nhận: bắt đầu đóng quy trình chín giải pháp · Tài chính: Kết quả – mỗi nhánh tài chính có tên gọi chi phí, dòng tiền, hoa hồng khách quen dùng · Thị trường: Kết quả – mỗi giải pháp có tên ứng dụng và lời mạng xã hội để khách nhận ra ngay · Con người: Kết quả – David có sẵn câu gọi tên để nói chuyện với khách, tên đổi theo từng khách"
-  },
-  "write-back": {
-   "status": "passed",
-   "timestamp": 1796486618.321193,
-   "fingerprints": {},
-   "note": "Đã ghi: nine-number-solutions/README.md · sổ việc phát sinh projects/new-task-log.md đã có dòng nháp lần một của việc này · không có phối hợp đội AI mới · đã đẩy GitHub bằng sync.sh --push"
+   "note": "Đã làm: chín quy trình chung cho chín giải pháp theo chín số, mỗi quy trình kèm dữ liệu công ty mẫu, bài kiểm giữ riêng và bảng chấm · đã kiểm: chín lượt chạy thử bằng AI mới đều đạt đủ điểm bắt buộc, bộ kiểm lời văn và hai lớp ngôn ngữ đạt · chưa kiểm: các bước nhờ AI thứ hai soát chưa được kiểm độc lập · cần David xác nhận: đọc chín quy trình chung · Tài chính: Kết quả – nhóm giải pháp số 1, 4, 7 có quy trình đo được tiền ngắn hạn, dòng tiền và tài sản dài hạn để bán cho khách · Thị trường: Kết quả – nhóm giải pháp số 3, 5, 8 có quy trình chung dùng cho mọi ngành, chạy thử trên chín ngành khác nhau · Con người: Vấn đề – quy trình chi tiết theo từng khách chưa làm, giải pháp là làm khi có khách mua"
   }
  }
 }
