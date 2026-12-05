@@ -14,6 +14,10 @@ Không can thiệp vào bot Sổ nhớ, canh bot, phiên David tự mở.
 - phiên việc Telegram: trạng thái trong assigned-tasks.md là xong / đã đóng và rảnh ít nhất 20 phút;
 - mọi phiên trên: rảnh quá 12 giờ (kể cả phiên David đã nhắn vào hay đang chờ anh trả lời).
 
+Đóng đàng hoàng (David 05/12/2026: "làm xong là đóng phiên trên claude code luôn, tránh để nhiều"): chỉ đóng khi có mạng,
+gửi tín hiệu tắt để Claude tự dọn và Remote Control báo app gỡ dòng phiên, chờ tối đa 20 giây rồi mới tắt hẳn screen.
+Lỗi cũ (02/12/2026): tắt screen lúc mất mạng thì app không nhận được tin, dòng "Lịch · …" nằm lại trong app.
+
 Dùng: close-session.py [--dry-run]   (--dry-run: chỉ in việc sẽ làm, không đóng)
 In mỗi phiên đã đóng một dòng: <screen><TAB><lý do>
 """
@@ -95,9 +99,30 @@ def schedule_still_waiting(task_name):
         return False
 
 
+def network_ready():
+    """Có mạng tới máy chủ Claude thì app mới nhận được tin phiên đã đóng."""
+    return subprocess.run(["curl", "-s", "-m", "5", "-o", "/dev/null", "https://api.anthropic.com"]).returncode == 0
+
+
+def close_gracefully(screen_id, claude_pid):
+    """Gửi tín hiệu tắt (SIGTERM) để Claude tự dọn và báo app gỡ phiên; chờ tối đa 20 giây, còn sống thì tắt screen.
+    Gõ /exit hay Ctrl+C qua screen không tới được Claude khi screen không có ai xem (thử 05/12/2026)."""
+    try:
+        os.kill(int(claude_pid), 15)
+    except (TypeError, ValueError, OSError):
+        pass
+    for _ in range(20):
+        time.sleep(1)
+        if screen_id not in run("screen", "-ls"):
+            return
+    run("screen", "-S", screen_id, "-X", "quit")
+
+
 def main():
     dry_run = "--dry-run" in sys.argv
     now = time.time()
+    if not dry_run and not network_ready():
+        return  # mất mạng: chờ vòng sau, tránh để lại dòng phiên trong app
     sessions = claude_sessions()
     for screen_pid, screen_name in screen_sessions().items():
         record = sessions.get(screen_pid)
@@ -117,7 +142,7 @@ def main():
         if not reason:
             continue
         if not dry_run:
-            run("screen", "-S", f"{screen_pid}.{screen_name}", "-X", "quit")
+            close_gracefully(f"{screen_pid}.{screen_name}", record.get("pid"))
         print(f"{screen_pid}.{screen_name}\t{reason}")
 
 
