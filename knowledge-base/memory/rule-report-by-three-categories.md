@@ -13,3 +13,5 @@ Báo cáo, trang tổng, tóm tắt gửi David: kết quả thì gọn, vấn �
 **Why:** 05/12/2026 bản đầu trang tổng ba phạm trù liệt kê nhiều số liệu chung, David nói "nhìn vào trang báo cáo này tôi không hiểu gì cả", "lúc nào cũng vẫn phải xem phân theo bộ khung gốc của tư duy đấy nhé"; David cũng nhắc "tôi bảo lấy thẩm mỹ thôi chứ liên quan gì đến trang từ trường số đâu".
 
 **How to apply:** trước khi giao một báo cáo, tự hỏi với từng phạm trù: nhìn một lần David có trả lời được câu hỏi gốc không; mỗi vấn đề đã có chi tiết và giải pháp chưa; việc nào chưa gắn phạm trù. Mẫu đã làm: `automation/three-category-viewer/`.
+
+Gốc: khối 1 (Bóc tách) của root-thinking.md — mọi việc được tách theo ba phạm trù Tài chính, Thị trường, Con người, nên báo cáo cũng xếp theo đúng ba phạm trù đó để David nhìn một lần là trả lời được câu hỏi gốc của từng phạm trù.
