@@ -41,6 +41,7 @@ Quy trình video đã có skill đủ bước, nên Claude tự dựng. Chỉ gi
 | Tạo ảnh minh hoạ | ChatGPT (trình duyệt tách biệt) | Chỉ khi kho ảnh của kênh không có ảnh hợp; làm theo mục "Tạo ảnh" bên dưới |
 | Vẽ ảnh nền cho thiệp mời, poster, banner, backdrop, ảnh bài đăng có chữ | ChatGPT (trình duyệt tách biệt) vẽ, Claude ghép chữ | ChatGPT vẽ ảnh không chữ; Claude ghép chữ bằng font thật qua HTML; làm theo mục "Tạo ảnh" bên dưới |
 | Soát mã cảnh | Codex (`codex-review.sh`) | Chỉ khi cảnh đồ hoạ chuyển động phức tạp |
+| Chạy thử một quy trình viết cho người ngoài (gói năng lực) | Codex (`codex-review.sh`, chỉ đọc) đóng vai người mới dựng đầu ra chỉ từ quy trình; một tác tử phụ Claude Haiku không có bộ não trả lời bài kiểm giữ riêng | Hai mô hình khác nhau nên lỗi câu chữ của quy trình lộ ra; đã đạt ở năng lực Bộ não cho AI ngày 05/12/2026 |
 
 ### Tạo ảnh
 

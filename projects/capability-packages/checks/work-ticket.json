@@ -1,0 +1,49 @@
+{
+ "leaf": "ROOT",
+ "opened_at": 1796444145.981483,
+ "commit": "599c3b21",
+ "steps": {
+  "goals": {
+   "status": "passed",
+   "timestamp": 1796444226.7447062,
+   "fingerprints": {},
+   "note": "Mục tiêu: mỗi năng lực công nghệ của David có gói quy trình hai mức (một quy trình chung ai cũng làm được, ba quy trình chi tiết theo Tài chính, Thị trường, Con người), làm trước năng lực Bộ não cho AI.\nTiêu chí 1: một AI mới, không có bộ não của David, chỉ theo quy trình chung vẫn ra được hồ sơ công ty cho AI đúng lời hứa.\nTiêu chí 2: ba quy trình chi tiết được chạy thử trên công ty mẫu tự đặt, không dùng dữ liệu khách thật.\nTiêu chí 3: David duyệt năng lực Bộ não cho AI rồi mới làm năng lực Giao việc có nghiệm thu.\nQuy trình: chưa có quy trình (làm theo quy trình gốc, lần đầu ghi nháp vào sổ việc phát sinh)."
+  },
+  "assign-roles": {
+   "status": "passed",
+   "timestamp": 1796444237.833187,
+   "fingerprints": {},
+   "note": "Viết khung mẫu chung và quy trình chung năng lực Bộ não cho AI: tự làm vì bộ não đã có gói đào tạo bộ não cho AI và hồ sơ ba phạm trù để dựng lại · Chạy thử quy trình chung như một AI mới không có bộ não: giao Codex vì Codex là mô hình khác, chỉ thấy thư mục thử gồm quy trình chung và công ty mẫu, nên đo đúng tiêu chí người lạ làm theo được · Viết ba quy trình chi tiết Tài chính, Thị trường, Con người và chạy thử trên công ty mẫu: tự làm vì cần đối chiếu khung ba phạm trù gốc trong mô hình kinh doanh · Soát độc lập gói trước khi giao: giao Codex vì cách phối hợp sửa luật rồi Codex soát chỉ đọc đã ra kết quả tốt"
+  },
+  "study-role-models": {
+   "status": "passed",
+   "timestamp": 1796444306.280714,
+   "fingerprints": {},
+   "note": "Đã đọc trọn: skills/working-standards.md · knowledge-base/role-models/README.md · process-tree.md · automation/ai-team/README.md · Hình mẫu tham chiếu (việc lớn, 10 mẫu, ghi ở knowledge-base/role-models/5-ai-technology-solutions.md mục 5.4): Gawande và danh sách kiểm an toàn phẫu thuật, Training Within Industry, E-Myth, McDonald's, EOS, Agent Skills, Projects và GPT tuỳ chỉnh, thư viện mẫu Notion, Work the System, ISO 9001"
+  },
+  "approval": {
+   "status": "passed",
+   "timestamp": 1796444310.759638,
+   "fingerprints": {},
+   "note": "David đã duyệt: Duyệt (kế hoạch năm năng lực, mỗi năng lực một quy trình chung và ba quy trình chi tiết theo tài chính, thị trường, con người)"
+  },
+  "execute": {
+   "status": "passed",
+   "timestamp": 1796445045.543458,
+   "fingerprints": {},
+   "note": "Năng lực 1 Bộ não cho AI: quy trình chung (7 bước, Codex dựng, AI mới đạt 10 trên 10, việc mẫu không phải sửa ở lượt 2) và ba quy trình chi tiết Tài chính, Thị trường, Con người; sửa 10 chỗ khó làm theo do Codex chỉ ra, thêm mục 11 luật chung trong quy trình chung; AI mới chấm đạt cả ba phạm trù trên công ty mẫu tiệm bánh Mộc Hương"
+  },
+  "self-review": {
+   "status": "passed",
+   "timestamp": 1796445153.193242,
+   "fingerprints": {},
+   "note": "Tiêu chí: AI mới chỉ theo quy trình chung đạt lời hứa (10 trên 10, việc mẫu không phải sửa ở lượt 2): đạt · mỗi quy trình chi tiết chạy thử trên công ty mẫu: Tài chính đạt (3 câu, câu bẫy, báo giá đủ bốn điểm), Thị trường đạt (3 câu, ba tin đủ bốn điểm), Con người đạt (5 trên 5, chỉ đúng người): đạt · không dữ liệu khách thật: đạt · bộ kiểm sau việc hết lỗi chặn · phiên mới chỉ đọc GitHub làm lại được: có, mọi quy trình, bài kiểm, hồ sơ mẫu và bảng chấm nằm trong projects/capability-packages"
+  },
+  "deliver": {
+   "status": "passed",
+   "timestamp": 1796445160.01046,
+   "fingerprints": {},
+   "note": "Đã làm: năng lực 1 Bộ não cho AI gồm quy trình chung và ba quy trình chi tiết Tài chính, Thị trường, Con người, học từ 10 hình mẫu, khung chung cho năm năng lực. Đã kiểm: Codex dựng hồ sơ chỉ từ quy trình, AI mới không có bộ não chấm đạt cả quy trình chung và ba phạm trù trên tiệm bánh mẫu. Chưa kiểm: chưa thử với một chủ doanh nghiệp thật. Cần David xác nhận: duyệt năng lực 1 để làm năng lực 2 Giao việc có nghiệm thu. Tài chính: Kết quả – công cụ miễn phí trước, gói làm khoảng 2 giờ, là nền cho quà tặng phễu không tốn chi phí · Thị trường: Vấn đề – quy trình đã đạt trên công ty mẫu nhưng chưa có chủ doanh nghiệp thật nào dùng, cần 3 người dùng đầu tiên lấy lời chứng thực · Con người: Kết quả – người lạ chỉ đọc quy trình vẫn làm được, đúng thước đo tự chủ không cần David"
+  }
+ }
+}
