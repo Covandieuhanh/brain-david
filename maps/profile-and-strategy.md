@@ -12,7 +12,7 @@ Gốc: [bản đồ bộ não](README.md). AI sửa các file hồ sơ phải h�
 - [metaphysics-base-data.md](../knowledge-base/metaphysics-base-data.md) — dữ liệu gốc Từ trường số cho kinh doanh cá nhân, gồm Đời, Đạo, Mệnh, Vận, quan hệ hình và bóng, và lưu ý về phúc báo và duyên lành.
 
 ## Nghề và kinh doanh
-- [career-strategy.md](../knowledge-base/career-strategy.md) — ba hướng nghề, bảng giá, lằn ranh nghề: mở khi việc liên quan tới khách, giá, sản phẩm.
+- [career-strategy.md](../knowledge-base/career-strategy.md) — ba hướng nghề, hoa hồng phần trăm từ mạng lưới đối tác, bảng giá, lằn ranh nghề: mở khi việc liên quan tới khách, giá, sản phẩm.
 - [role-models/README.md](../knowledge-base/role-models/README.md) — bản đồ hình mẫu: cây từ mục lớn xuống mục nhỏ rồi tới hình mẫu đã thành công; tra trước mọi việc, nhật ký nghiên cứu.
 - [business-model.md](../knowledge-base/business-model.md) — ba bộ khung tư duy và cách ghép, lưu ý khi áp dụng (quy tắc đi trước nhân tình; hợp tác xem phương án, vấn đề xem kết quả), bóc tách nhiều cấp, chín kỹ năng và ngành nghề để phân tích vấn đề kinh doanh, vòng giải quyết vấn đề, đào tạo · áp dụng · thay đổi; xương sống của [root-thinking.md](../knowledge-base/root-thinking.md).
 - [content-strategy.md](../knowledge-base/content-strategy.md) — kênh video và bộ lọc nội dung; chi tiết sản xuất ở [Sản xuất video](video-production.md).

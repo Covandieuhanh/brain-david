@@ -1,5 +1,5 @@
 ---
-description: "Chiến lược nghề nghiệp (david.md mục 4): ba hướng nghề tài chính, trainer con người, giải pháp công nghệ; hình ảnh công khai một hướng giải pháp công nghệ cho doanh nghiệp (AI chỉ là lựa chọn thêm), hai hướng ẩn qua đối tác; ba tầng làm chủ, các giai đoạn, bảng giá, quy trình một trường hợp, hệ 135, lằn ranh nghề."
+description: "Chiến lược nghề nghiệp (david.md mục 4): ba hướng nghề tài chính, trainer con người, giải pháp công nghệ; hình ảnh công khai một hướng giải pháp công nghệ cho doanh nghiệp (AI chỉ là lựa chọn thêm), hai hướng ẩn qua đối tác; David nhận hoa hồng phần trăm từ mạng lưới đối tác, giới thiệu đối tác qua giải pháp công nghệ công khai; ba tầng làm chủ, các giai đoạn, bảng giá, quy trình một trường hợp, hệ 135, lằn ranh nghề."
 ---
 
 # Chiến lược nghề nghiệp của David
@@ -14,6 +14,12 @@ Mục tiêu chung: **tạo doanh thu**. Mọi nội dung được lọc để x�
 **Ba hướng = ba phạm trù gốc Tài chính · Thị trường · Con người** (chốt 25/11/2026): nguồn duy nhất `business-model.md` mục 1b.
 
 **Hình ảnh công khai: một hướng duy nhất là giải pháp công nghệ cho doanh nghiệp** (David xác nhận hai lần ngày 03/12/2026, sau buổi nói chuyện với doanh nghiệp). AI chỉ là một lựa chọn thêm bên trong giải pháp: không đứng trong tên, chức danh, tiêu đề, khẩu hiệu hay dấu nhận diện, chỉ nhắc khi giải pháp cụ thể có dùng. Đây là nghề David công khai với xã hội, vì xã hội cần thấy một chỗ đứng rõ ràng; mảng này đã có sẵn sản phẩm và người vận hành phía sau. Tài chính (giao dịch hàng hoá, giao dịch ngoại hối) và con người (trainer, hệ 135) là **hướng ẩn**: không công bố, chỉ được nhắc như kinh nghiệm thêm. Ai muốn làm ngành nào thì David điều phối tới đúng đối tác đang làm ngành đó, và nhận phí môi giới, hoa hồng từ vị trí ẩn ở giữa. Nội dung công khai phải có **nét riêng** của David, không làm nội dung AI tràn lan như số đông.
+
+**David nhận hoa hồng phần trăm từ mạng lưới đối tác và giới thiệu đối tác qua giải pháp công nghệ công khai** (David chốt 05/12/2026, sau buổi bàn với anh Phúc): David hợp tác với các bên ở nhiều lĩnh vực theo vai đối tác, và nhận hoa hồng theo tỉ lệ phần trăm do David và từng đối tác thoả thuận. David giới thiệu đối tác theo hai cách:
+- **Giải pháp làm cho đối tác thành nội dung công khai:** đội Veltrix làm giải pháp công nghệ cho đối tác, nội dung công khai kể việc số hoá đó và nhắc tên, lĩnh vực của đối tác khi đối tác đồng ý. Người xem cần lĩnh vực đó có thể tìm tới đối tác; chủ doanh nghiệp khác thấy giải pháp thì đi vào phễu bán giải pháp công nghệ.
+- **Giới thiệu đối tác cho khách của giải pháp công nghệ:** khi truyền thông và làm giải pháp công nghệ cho khách, David giới thiệu luôn cho khách những đối tác thuộc lĩnh vực khách đang cần.
+
+Kết quả mong muốn: mạng lưới đối tác của David rộng thêm, và giải pháp công nghệ có thêm câu chuyện thật để truyền thông. Lằn ranh: nội dung công khai vẫn chỉ đứng ở hướng giải pháp công nghệ, còn tài chính và con người vẫn là hướng ẩn của David; David không tư vấn đầu tư, không hứa lợi nhuận; sản phẩm của đối tác do đối tác tự nói; tỉ lệ hoa hồng không hiện trên nội dung, chỉ ghi trong thoả thuận riêng với từng đối tác; chỉ hợp tác với đối tác hoạt động hợp pháp và có giấy phép khi ngành đó cần (ví dụ giao dịch hàng hoá qua thành viên Sở Giao dịch Hàng hoá Việt Nam).
 
 **Kênh "4 phút mỗi ngày cùng David Cường" là ngoại lệ duy nhất:** đây là không gian thể hiện con người David trên YouTube. Mỗi ngày một video 4 phút như một mẹo sống. Kênh không bán, không nói tiền trong thời gian đầu. David được nói bất kỳ điều gì, kể cả giới thiệu nghề, đối tác, lĩnh vực mình đang làm, nên kênh gián tiếp dẫn người xem tới các hướng ẩn. Dự án kênh: `~/Documents/1-career/youtube-channel-four-minutes-daily/`.
 
