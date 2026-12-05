@@ -4,7 +4,7 @@ description: "Khối đăng bài (khối 19): cách tải lên và hẹn giờ t
 
 # Khối 19-posting: Đăng / hẹn giờ lên YouTube, trang Facebook, TikTok qua trình duyệt
 
-> **Đang dùng cho kênh YouTube "4 phút mỗi ngày cùng David Cường"** (David xác nhận hai lần ngày 05/12/2026): Claude tải lên và hẹn giờ theo mục YouTube bên dưới, chỉ sau khi David xem bản cuối và nói đồng ý cho đúng video đó ("oke", "đồng ý", "đăng" hay lời cùng nghĩa); dùng Claude in Chrome trên Chrome thật mà David đã đăng nhập, hoặc Playwright với hồ sơ Chrome riêng khi tệp quá lớn. Lần đăng thật đầu tiên Claude làm chậm, chụp từng bước và sửa mục YouTube theo giao diện thật.
+> **Đang dùng cho kênh YouTube "4 phút mỗi ngày cùng David Cường"** (David xác nhận hai lần ngày 05/12/2026): Claude tải lên và hẹn giờ theo mục YouTube bên dưới, chỉ sau khi David xem bản cuối và nói đồng ý cho đúng video đó ("oke", "đồng ý", "đăng" hay lời cùng nghĩa); dùng Claude in Chrome trên Chrome thật mà David đã đăng nhập, hoặc Playwright với hồ sơ Chrome riêng khi tệp quá lớn. Mục YouTube đã sửa theo giao diện thật ở lần đăng đầu tiên (Ngày 1, 05/12/2026).
 >
 > **Các kênh khác tạm ngưng:** Claude không đăng bài (`AGENTS.md` luật không tự động vào mạng xã hội và quyền riêng tư). Claude chỉ chuẩn bị gói đăng (khối 15), David tự đăng. Các bước dưới giữ để tham khảo khi David muốn bật lại. Riêng trang Facebook, việc đăng sẽ đi qua cổng lập trình chính thức của Meta (Graph API), không qua trình duyệt như các bước dưới; quy trình đó chưa dựng.
 
@@ -36,16 +36,17 @@ description: "Khối đăng bài (khối 19): cách tải lên và hẹn giờ t
   playwright-cli -s=mxh snapshot            # lấy ref của ô chọn file / nút
   playwright-cli -s=mxh upload "<đường dẫn final-video.mp4>"
   ```
-  David đã đăng nhập cả 3 nền tảng trong hồ sơ này (`~/.cache/david-mxh-chrome`). Khi hết phiên đăng nhập, Claude nhờ David đăng nhập lại, không tự nhập.
+  Hồ sơ này (`~/.cache/david-mxh-chrome`): David đăng nhập YouTube kênh 4 phút mỗi ngày ngày 05/12/2026. Khi hết phiên đăng nhập, Claude nhờ David đăng nhập lại, không tự nhập.
 
 ## YouTube (Studio) — bản dài + Shorts
-**Ảnh bìa tuỳ chỉnh cần kênh đã xác minh số điện thoại** (chưa xác minh thì Studio hiện hộp thoại "Xác minh"). David tự xác minh, Claude không làm thay.
-1. `https://studio.youtube.com/channel/<id>/videos/upload?d=ud` → ô chọn file → `upload` video.
-2. **Chi tiết:** Tiêu đề (tối đa 100 ký tự, theo publishing.md) · Mô tả (tóm ý + "Vấn đề"/"Kết quả" + chương + link nhắn tin trang nếu bài Mời) ·
-   Hình thu nhỏ (thumbnail-1.jpg; chỉ video ngang) · "Không, nội dung này không dành cho trẻ em" · Thẻ / ngôn ngữ: Tiếng Việt.
-3. **Thành phần video:** màn hình kết thúc (nếu có `youtubeEndSeconds`: 2 video + nút đăng ký) · thẻ.
-4. **Chế độ hiển thị → Lên lịch** → ngày + giờ (múi giờ Việt Nam, 20:00) → **Lên lịch** (cú bấm cuối).
-5. Sau khi hẹn: ghim bình luận "Vấn đề / Kết quả" (Studio thì Bình luận) khi video đã lên, hoặc Claude nhắc David làm.
+**Ảnh bìa tuỳ chỉnh cần kênh đã xác minh số điện thoại** (chưa xác minh thì Studio hiện hộp thoại "Xác minh"; bấm "Hủy" để làm tiếp với ảnh YouTube tự chọn). David tự xác minh, Claude không làm thay; xác minh xong thì Claude thay ảnh bìa đề xuất cho video đã hẹn trước giờ công khai.
+Giao diện thật đã kiểm khi đăng Ngày 1 kênh "4 phút mỗi ngày cùng David Cường" (05/12/2026). Thao tác bằng `playwright-cli -s=mxh run-code "<hàm async page>"` với bộ định vị theo vai trò (`getByRole`), vì bản chụp `snapshot` không thấy được hộp thoại tải lên.
+1. `https://studio.youtube.com/channel/<id>/videos/upload?d=ud` → bấm nút "Chọn tệp" → `playwright-cli -s=mxh upload "<final-video.mp4>"`. Hộp thoại có bốn bước: Chi tiết → Các thành phần của video → Kiểm tra → Chế độ hiển thị; video được lưu ở chế độ riêng tư ngay khi tải lên.
+2. **Chi tiết:** ô tiêu đề có tên "Thêm tiêu đề để mô tả video…" (xoá chữ "final video" rồi gõ tiêu đề theo publishing.md, tối đa 100 ký tự); ô mô tả có tên "Giới thiệu về video…" (dán nguyên mục Mô tả của publishing.md, có chương); Hình thu nhỏ: nút "Tải tệp lên" mở bằng `page.waitForEvent('filechooser')` (chỉ video ngang); chọn ô "Không, nội dung này không dành cho trẻ em".
+3. **Các thành phần của video:** màn hình kết thúc và thẻ. Kênh mới chưa có video khác thì David tự gắn màn kết sau; Claude bấm "Tiếp".
+4. **Chế độ hiển thị:** bấm chữ "Lên lịch" để mở phần hẹn → bấm ô ngày (`#datepicker-trigger`), chọn hết chữ trong ô ngày và gõ "5 thg 12, 2026", nhấn Enter → bấm ô giờ, chọn đúng giờ trong danh sách thả xuống (ví dụ "20:00"; gõ tay vào ô giờ bị báo lỗi). Múi giờ theo máy (kiểm `Intl.DateTimeFormat().resolvedOptions().timeZone` là Asia/Saigon). Chụp màn hình → bấm **Lên lịch** (cú bấm cuối) → hộp "Đã lên lịch cho video" hiện giờ công khai và đường liên kết, chụp màn hình lần hai. Hai ảnh lưu ở `checks/posting/` của dự án.
+   - **Không nhấn phím Escape** trong hộp thoại tải lên: Escape đóng cả hộp thoại (video thành bản nháp; mở lại bằng nút "Chỉnh sửa bản nháp", tiêu đề và mô tả vẫn giữ).
+5. Sau khi hẹn: ghim bình luận "Vấn đề / Kết quả" khi video đã công khai, hoặc Claude nhắc David làm.
 Shorts: video dọc tối đa 3 phút, theo cùng quy trình trên; tiêu đề ngắn + #Shorts không bắt buộc.
 
 ## Trang Facebook (Meta Business Suite) — Reels + bài viết
