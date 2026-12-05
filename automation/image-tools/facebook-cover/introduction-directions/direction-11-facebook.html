@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
+<!-- Phương án 2 nền ngà biên tập (05/12/2026). Nền sáng, tiêu đề chữ thường đậm Be Vietnam Pro, ba bước xếp dọc mỗi bước một dòng; mặt trống đồng Ngọc Lũ thật màu đồng sẫm ở mép phải từ x 1045, cờ bay nhỏ cạnh tên. Chỉ tính giao diện máy tính. Nguồn mặt trống: Ebaychatter0, CC BY-SA 3.0. -->
+<style>
+  html,body{margin:0;padding:0}
+  .cover{position:relative;width:1640px;height:624px;overflow:hidden;font-family:"Be Vietnam Pro",sans-serif}
+  .kicker{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;letter-spacing:3px;text-transform:uppercase;line-height:1.4}
+  .title{margin:0;font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.22;letter-spacing:1.5px;text-transform:uppercase}
+  .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT}}}
+  .result{margin:0;font-size:22px;line-height:1.5}
+  .result b{color:{{BRAND_COLORS_ACCENT}};font-weight:700;margin-right:8px}
+  .steps{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .step{display:flex;gap:10px;align-items:flex-start}
+  .number{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:28px;line-height:1.1;color:{{BRAND_COLORS_ACCENT}}}
+  .label{font-size:21px;font-weight:500;line-height:1.5;white-space:nowrap}
+  .partner{display:flex;align-items:center;gap:16px}
+  .partner .kicker{font-size:21px;letter-spacing:2.5px}
+  .partner img{height:30px;display:block}
+  .cover{background:{{BRAND_COLORS_PAPER}};color:{{BRAND_COLORS_INK}}}
+  .drum{position:absolute;left:1045px;top:-108px;width:840px;height:840px;opacity:.42}
+  .content{position:absolute;left:90px;top:44px;width:900px}
+  .name-row{display:flex;align-items:center;gap:16px}
+  .name-row img{width:80px;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
+  .name{color:{{BRAND_COLORS_ACCENT_DEEP}}}
+  .title{margin-top:12px;font-family:"Be Vietnam Pro",sans-serif;font-weight:700;font-size:50px;line-height:1.28;letter-spacing:0;text-transform:none}
+  .title em{color:{{BRAND_COLORS_ACCENT_DEEP}}}
+  .result{margin-top:16px;color:#3A3430}
+  .result b{color:{{BRAND_COLORS_ACCENT_DEEP}}}
+  .list{margin-top:20px;padding-left:18px;border-left:3px solid {{BRAND_COLORS_ACCENT}}}
+  .list .step{gap:14px;align-items:baseline}
+  .list .number{font-size:24px;color:{{BRAND_COLORS_ACCENT_DEEP}};min-width:30px}
+  .list .label{color:#2A2522;line-height:1.55}
+  .partner{position:absolute;left:90px;top:552px}
+  .partner .kicker{color:#5A524C}
+</style></head><body>
+<div class="cover">
+  <img class="background drum" src="drum-dark-bronze.svg" alt="">
+  <div class="content">
+    <div class="name-row"><img class="background" src="flag.png" alt=""><span class="kicker name">David Cường</span></div>
+    <h1 class="title">Cố vấn định hướng và điều hành<br>doanh nghiệp<br><em>với giải pháp công nghệ</em></h1>
+    <p class="result"><b>Kết quả</b>Doanh nghiệp chuẩn hoá quy trình, tinh gọn bộ máy<br>và có khả năng tự vận hành.</p>
+    <div class="list">
+      <div class="step"><span class="number">01</span><span class="label">Doanh nghiệp trình bày vấn đề vận hành</span></div>
+      <div class="step"><span class="number">02</span><span class="label">David Cường phân tích và đề xuất giải pháp</span></div>
+      <div class="step"><span class="number">03</span><span class="label">Đội ngũ Veltrix triển khai và vận hành giải pháp</span></div>
+    </div>
+  </div>
+  <div class="partner"><span class="kicker">Đối tác đồng hành</span><img src="veltrix-logo-dark.png" alt="Veltrix"></div>
+</div></body></html>

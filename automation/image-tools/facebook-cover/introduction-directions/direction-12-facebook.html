@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<link href="{{BRAND_FONTS_GOOGLE_FONTS_LINK}}" rel="stylesheet">
+<!-- Phương án 3 đỏ đồng, cờ dẫn (05/12/2026). Nền đỏ nâu sẫm, cờ có cán bay lớn bên trái (x 105, y 55, rộng 280), mặt trống đồng Ngọc Lũ thật sau chân cờ ở góc dưới trái; khối chữ căn trái từ x 660, ba bước dạng cột có số lớn và vạch cam phía trên. Chỉ tính giao diện máy tính. Nguồn mặt trống: Ebaychatter0, CC BY-SA 3.0. -->
+<style>
+  html,body{margin:0;padding:0}
+  .cover{position:relative;width:1640px;height:624px;overflow:hidden;font-family:"Be Vietnam Pro",sans-serif}
+  .kicker{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;letter-spacing:3px;text-transform:uppercase;line-height:1.4}
+  .title{margin:0;font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.22;letter-spacing:1.5px;text-transform:uppercase}
+  .title em{font-style:normal;color:{{BRAND_COLORS_ACCENT}}}
+  .result{margin:0;font-size:22px;line-height:1.5}
+  .result b{color:{{BRAND_COLORS_ACCENT}};font-weight:700;margin-right:8px}
+  .steps{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .step{display:flex;gap:10px;align-items:flex-start}
+  .number{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:28px;line-height:1.1;color:{{BRAND_COLORS_ACCENT}}}
+  .label{font-size:21px;font-weight:500;line-height:1.5;white-space:nowrap}
+  .partner{display:flex;align-items:center;gap:16px}
+  .partner .kicker{font-size:21px;letter-spacing:2.5px}
+  .partner img{height:30px;display:block}
+  .cover{background:linear-gradient(115deg,#3B1511 0,#2A0F0C 45%,#1C0B09 100%);color:{{BRAND_COLORS_LIGHT_TEXT}}}
+  .drum{position:absolute;left:-90px;top:230px;width:640px;height:640px;opacity:.42}
+  .flag{position:absolute;left:105px;top:55px;width:280px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+  .content{position:absolute;left:660px;top:44px;width:900px}
+  .name{color:#E8B48C}
+  .title{margin-top:6px;font-size:56px}
+  .title em{color:#F2A27E}
+  .result{margin-top:14px;color:#EADBD2}
+  .result b{color:#F2A27E}
+  .columns{margin-top:20px;width:900px}
+  .columns .step{flex-direction:column;gap:6px;border-top:3px solid {{BRAND_COLORS_ACCENT}};padding-top:10px}
+  .columns .number{font-size:30px;color:#F2A27E}
+  .columns .label{color:#F1E6DF}
+  .partner{position:absolute;left:660px;top:550px}
+  .partner .kicker{color:#D9C6BA}
+</style></head><body>
+<div class="cover">
+  <img class="background drum" src="drum-bronze.svg" alt="">
+  <img class="background flag" src="flag.png" alt="">
+  <div class="content">
+    <div class="kicker name">David Cường</div>
+    <h1 class="title">Cố vấn định hướng và<br>điều hành doanh nghiệp<br><em>với giải pháp công nghệ</em></h1>
+    <p class="result"><b>Kết quả</b>Doanh nghiệp chuẩn hoá quy trình, tinh gọn bộ máy<br>và có khả năng tự vận hành.</p>
+    <div class="steps columns">
+  <div class="step"><span class="number">01</span><span class="label">Doanh nghiệp trình bày<br>vấn đề vận hành</span></div>
+  <div class="step"><span class="number">02</span><span class="label">David Cường phân tích<br>và đề xuất giải pháp</span></div>
+  <div class="step"><span class="number">03</span><span class="label">Đội ngũ Veltrix triển khai<br>và vận hành giải pháp</span></div>
+</div>
+  </div>
+  <div class="partner"><span class="kicker">Đối tác đồng hành</span><img src="veltrix-logo.png" alt="Veltrix"></div>
+</div></body></html>

@@ -33,38 +33,7 @@ def recolor_drum(source_folder, color, output_path):
     text = re.sub(r"(fill|stroke):#[0-9a-fA-F]{6}", lambda match: f"{match.group(1)}:{color}", text)
     text = re.sub(r'(fill|stroke)="#[0-9a-fA-F]{3,6}"', lambda match: f'{match.group(1)}="{color}"', text)
     text = text.replace("opacity:0.38829597", "opacity:0.9")  # ngôi sao giữa mặt trống hiện rõ như trên trống thật
-    closing = text.rstrip().rfind("</svg>")
-    text = text[:closing] + geometric_bands(color) + "\n</svg>\n"
     pathlib.Path(output_path).write_text(text, encoding="utf-8")
-
-
-def geometric_bands(color, center_x=498.9, center_y=498.4):
-    """Bản vẽ nguồn chỉ có các vành hình người, nhà sàn, hươu và chim Lạc; mặt trống Ngọc Lũ thật còn các vành
-    hoa văn hình học: vạch răng lược và vòng tròn có chấm giữa nối tiếp nhau. Hàm này vẽ các vành đó vào hai
-    khoảng trống của bản vẽ nguồn (bán kính 140–200 quanh ngôi sao và 420–490 ngoài vành chim), không đè lên nét gốc."""
-    parts = [f'<g fill="none" stroke="{color}" stroke-width="1.2">']
-
-    def ring(radius):
-        parts.append(f'<circle cx="{center_x}" cy="{center_y}" r="{radius}"/>')
-
-    def comb(inner_radius, outer_radius, count):
-        for index in range(count):
-            angle = 2 * math.pi * index / count
-            parts.append(f'<line x1="{center_x + inner_radius * math.cos(angle):.1f}" y1="{center_y + inner_radius * math.sin(angle):.1f}" '
-                         f'x2="{center_x + outer_radius * math.cos(angle):.1f}" y2="{center_y + outer_radius * math.sin(angle):.1f}"/>')
-
-    def circle_chain(radius, small_radius):
-        count = int(2 * math.pi * radius / (2 * small_radius + 2))
-        for index in range(count):
-            angle = 2 * math.pi * index / count
-            x, y = center_x + radius * math.cos(angle), center_y + radius * math.sin(angle)
-            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{small_radius}"/>'
-                         f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2" fill="{color}" stroke="none"/>')
-
-    ring(141); comb(141, 157, 180); ring(158); circle_chain(173, 8.5); ring(189); comb(189, 199, 150)
-    ring(422); comb(422, 438, 240); ring(440); circle_chain(453, 9.5); ring(467); comb(467, 482, 260); ring(484)
-    parts.append('</g>')
-    return "\n".join(parts)
 
 
 def star_polygon(center_x, center_y, outer_radius):
