@@ -30,3 +30,9 @@ Dạng dòng giống `task-reminder.md`: `- mỗi ngày HH:MM · <tên>` · `- m
 - mỗi thứ 6 06:30 · weekly-packaging · bù 48h
 - mỗi thứ 6 07:00 · weekly-self-learning · bù 36h
 - chỉ ngày 2026-11-15 06:30 · weekly-packaging
+- chỉ ngày 2026-12-07 07:40 · funnel-setup-materials · bù 24h
+- mỗi chủ nhật 20:00 · funnel-weekly-shot-list · bù 12h
+- mỗi ngày 11:30 · funnel-reply-draft · bù 2h
+- mỗi thứ 6 08:00 · funnel-weekly-metrics · bù 12h
+- chỉ ngày 2026-12-16 07:40 · funnel-session-plan · bù 24h
+- chỉ ngày 2026-12-30 07:40 · funnel-session-plan · bù 24h

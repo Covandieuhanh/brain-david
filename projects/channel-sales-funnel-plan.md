@@ -63,7 +63,9 @@ TikTok, Reels, bài trang Facebook (nỗi đau + bằng chứng thật)
 | Tiền mỗi khách | cao nhất | thấp, cộng dồn theo tháng | thấp |
 | Điều kiện còn thiếu | cách David nhận phí trên hợp đồng Veltrix; người Veltrix phụ trách báo giá, ký hợp đồng, thu tiền | bảng giá gói đóng sẵn, gói nào được phép dùng thử, người Veltrix kèm khách trong 7 ngày | gói chưa thử trên máy sạch; mức 199.000 đồng lấy từ bảng giá chương trình cá nhân, chưa có căn cứ cho lớp công nghệ: bán thử 1–3 khách trước rồi David mới chốt giá |
 
-**Đề xuất:** chọn hướng A làm đường chính vì hợp thế mạnh con người của David và tiền mỗi khách cao nhất; dùng hướng B làm lựa chọn rẻ trong buổi chẩn đoán cho khách chưa sẵn sàng giải pháp lớn; để hướng C sau ngày 05/01/2027, khi TikTok cho thấy có nhiều người nhắn là cá nhân.
+**David chọn hướng A ngày 05/12/2026** ("làm hướng a chuẩn đấy"). Quy trình vận hành và lịch chạy từng bước: [quy trình vận hành phễu hướng A](channel-sales-funnel-process.md).
+
+**Đề xuất ban đầu:** chọn hướng A làm đường chính vì hợp thế mạnh con người của David và tiền mỗi khách cao nhất; dùng hướng B làm lựa chọn rẻ trong buổi chẩn đoán cho khách chưa sẵn sàng giải pháp lớn; để hướng C sau ngày 05/01/2027, khi TikTok cho thấy có nhiều người nhắn là cá nhân.
 
 ## 5. Lịch 30 ngày
 

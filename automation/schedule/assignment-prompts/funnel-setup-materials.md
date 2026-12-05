@@ -1,0 +1,9 @@
+---
+name: funnel-setup-materials
+description: Phễu hướng A, giai đoạn chuẩn bị bước 2 — soạn bộ tài liệu phễu một lần (hồ sơ TikTok, phiếu tự chẩn đoán, câu trả lời mẫu, phiếu 5 câu hỏi hội thảo, mẫu bài trang Facebook có lời mời số hoá, bảng chỉ số).
+check: /Users/moon/Documents/1-career/channel-funnel/funnel-metrics.md
+---
+
+Làm việc trong thư mục /Users/moon/Documents/brain-david. Đây là quy trình David đã duyệt ngày 05/12/2026 (quy trình vận hành phễu hướng A, tệp projects/channel-sales-funnel-process.md): không trình bốn phần, không hỏi lại. Đọc trọn projects/channel-sales-funnel-process.md và projects/channel-sales-funnel-plan.md trước khi làm. Thư mục làm việc: ~/Documents/1-career/channel-funnel/ (ngoài repo, không đưa dữ liệu khách lên GitHub). Không nhắn tin, không mời, không trả lời, không gửi báo giá cho người khác: chỉ soạn sẵn câu để David tự gửi. Không tự đặt giá giải pháp.
+
+Làm bước "Chuẩn bị 2" của quy trình: mở phiếu việc bằng python3 -I automation/work-ticket/work-ticket.py open ROOT ~/Documents/1-career/channel-funnel/materials rồi làm theo lệnh next (bước duyệt ghi "có quy trình vận hành phễu hướng A, tự chạy"). Soạn đủ sáu tệp trong materials/ và bảng funnel-metrics.md trống. Đọc thêm: gói năm năng lực công nghệ ở projects/capability-packages/, danh mục giải pháp trong ~/Documents/1-career/facebook-page-management/daily-posts/topic-catalog.json, slide hội thảo trong ~/Documents/brain-veltrix/projects/workshop-2026-12-06/, giọng David ở skills/video-production/brand-profiles/david-brand-voice.md. Sổ việc ~/Documents/2-personal/notebook-bot/task-list.md chưa ghi David chọn 3 ngành thì dùng 3 ngành đề xuất và ghi "đang dùng đề xuất". Giao Codex soát chỉ đọc bằng bash automation/ai-team/codex-review.sh. Cuối việc gửi David một tin bằng bash automation/notebook-bot/report.sh "…" theo khung Kết quả hoặc Vấn đề, ghi đường dẫn từng tệp và việc David cần duyệt ngày 10/12. Trả lời tiếng Việt, ngắn.
