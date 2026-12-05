@@ -16,7 +16,7 @@
       "kicker": "Vấn đề",
       "title": "Kênh của doanh nghiệp nhỏ im lặng vì chủ không có thời gian viết bài mỗi ngày",
       "visual": {"type": "compare",
-        "left": {"title": "Hôm nay", "icon": "warning", "items": ["Cả tuần không có bài, rồi một ngày đăng dồn ba bài", "Bài nhân viên hay AI tự viết nghe chung chung, không giống chủ", "Không ai biết kênh nào thật sự mang khách về"]},
+        "left": {"title": "Hôm nay", "icon": "warning", "items": ["Cả tuần không có bài, rồi một ngày đăng dồn ba bài", "Bài nhân viên hay trợ lý số tự viết nghe chung chung, không giống chủ", "Không ai biết kênh nào thật sự mang khách về"]},
         "right": {"title": "Sau quy trình", "icon": "check", "items": ["Lịch đăng đủ bảy ngày trên ít nhất hai kênh", "Mỗi bài viết từ đúng lời chủ đã nói", "Cuối tuần biết kênh nào mang đơn"]}},
       "notes": "Bốn dấu hiệu cần quy trình này: đăng lúc có lúc không, bài nghe chung chung, muốn nhiều kênh mà không có người viết, không biết kênh nào mang khách."
     },
@@ -42,8 +42,8 @@
         {"name": "Viết bài, lịch", "hint": "mỗi kênh một cách", "icon": "calendar"},
         {"name": "Kiểm, duyệt, đăng", "hint": "người khác kiểm", "icon": "shield"},
         {"name": "Đọc số liệu", "hint": "giữ cái hiệu quả", "icon": "chart"}]},
-      "caption": "Bước tô cam là phần **con người làm**: chủ nói, chủ duyệt, người phụ trách tự đăng. AI lo lọc và viết lại; người kiểm đúng lời là người khác hoặc AI mới.",
-      "notes": "Sau bước 7 quay lại bước 1 cho tuần sau. AI không đăng, không trả lời bình luận hay tin nhắn thay người; mục Bàn giao cuối lịch ghi rõ điều này."
+      "caption": "Bước tô cam là phần **con người làm**: chủ nói, chủ duyệt, người phụ trách tự đăng. Trợ lý số lo lọc và viết lại; người kiểm đúng lời là người khác hoặc trợ lý số mới.",
+      "notes": "Sau bước 7 quay lại bước 1 cho tuần sau. Trợ lý số không đăng, không trả lời bình luận hay tin nhắn thay người; mục Bàn giao cuối lịch ghi rõ điều này."
     },
     {
       "kicker": "Bước 1 và bước 2",
@@ -53,18 +53,18 @@
         {"name": "Thẻ tuần nội dung", "icon": "list", "items": [{"text": "Nói với nhóm khách nào, họ lo gì"}, {"text": "Muốn khách làm gì: nhắn, đặt, ghé"}, {"text": "Kênh nào, mỗi kênh mấy bài"}, {"text": "Ai duyệt, ai đăng, ai thay"}, {"text": "Điều không được nói", "tone": "hot"}]},
         {"name": "Ba câu gợi ý trước khi ghi", "icon": "mic", "items": [{"text": "Một chuyện thật tuần này với khách"}, {"text": "Điều khách hay lo và cách mình làm"}, {"text": "Lời mời cho tuần này"}, {"text": "Nói 5 tới 15 phút, lặp, lạc đề vẫn được", "tone": "hot"}]}]},
       "caption": "Không đọc kịch bản: lời nói thật có chi tiết và cách nói riêng mà bài viết sẵn không có.",
-      "notes": "Chọn khách trước thì lọc ý mới có tiêu chí. Viết điều không được nói trước thì AI không lỡ đưa ra ngoài. Quay video dọc nếu muốn dùng cho video ngắn."
+      "notes": "Chọn khách trước thì lọc ý mới có tiêu chí. Viết điều không được nói trước thì trợ lý số không lỡ đưa ra ngoài. Quay video dọc nếu muốn dùng cho video ngắn."
     },
     {
       "kicker": "Bước 3 và bước 4",
       "step": 4,
-      "title": "Câu nhạy cảm phải được gạch tay trước khi đưa AI, rồi mới lọc ý theo khách",
+      "title": "Câu nhạy cảm phải được gạch tay trước khi đưa trợ lý số, rồi mới lọc ý theo khách",
       "visual": {"type": "funnel", "levels": [
         {"name": "Bản chép lời thô, đánh số đoạn", "hint": "sửa tên riêng, con số chép sai"},
-        {"name": "Người lo kênh tự gạch tay câu cấm", "hint": "doanh thu, lương, tên khách, kế hoạch chưa chốt; làm trước khi dán vào AI"},
-        {"name": "AI soát lần hai, rồi lọc ý theo nhóm khách", "hint": "bắt chỗ sót, bỏ ý lạc đề"},
+        {"name": "Người lo kênh tự gạch tay câu cấm", "hint": "doanh thu, lương, tên khách, kế hoạch chưa chốt; làm trước khi dán vào trợ lý số"},
+        {"name": "Trợ lý số soát lần hai, rồi lọc ý theo nhóm khách", "hint": "bắt chỗ sót, bỏ ý lạc đề"},
         {"name": "Bảng ý: ít nhất 5 ý dùng được", "hint": "mỗi ý có trích nguyên văn và số đoạn"}]},
-      "notes": "Công cụ chép lời hay sai tên riêng và con số; một con số sai sẽ đi vào mọi bài. Chủ kể tự nhiên thường nói cả chuyện nội bộ; nếu để AI đọc rồi mới cắt thì nội dung nhạy cảm đã ra khỏi máy người lo kênh, nên phải gạch tay trước."
+      "notes": "Công cụ chép lời hay sai tên riêng và con số; một con số sai sẽ đi vào mọi bài. Chủ kể tự nhiên thường nói cả chuyện nội bộ; nếu để trợ lý số đọc rồi mới cắt thì nội dung nhạy cảm đã ra khỏi máy người lo kênh, nên phải gạch tay trước."
     },
     {
       "kicker": "Bước 5",
@@ -81,13 +81,13 @@
     {
       "kicker": "Bước 6",
       "step": 6,
-      "title": "Người viết không tự kiểm: người khác hoặc AI mới kiểm đúng lời trước khi chủ duyệt",
+      "title": "Người viết không tự kiểm: người khác hoặc trợ lý số mới kiểm đúng lời trước khi chủ duyệt",
       "visual": {"type": "groups", "arrows": true, "groups": [
-        {"name": "Người khác hoặc AI mới kiểm", "icon": "search", "items": [{"text": "Ý không có nguồn"}, {"text": "Con số lệch"}, {"text": "Lời hứa vượt chính sách"}, {"text": "Thông tin cấm", "tone": "hot"}]},
+        {"name": "Người khác hoặc trợ lý số mới kiểm", "icon": "search", "items": [{"text": "Ý không có nguồn"}, {"text": "Con số lệch"}, {"text": "Lời hứa vượt chính sách"}, {"text": "Thông tin cấm", "tone": "hot"}]},
         {"name": "Chủ duyệt", "icon": "pen", "items": [{"text": "Đăng"}, {"text": "Sửa: ghi đúng chỗ sửa"}, {"text": "Bỏ"}]},
-        {"name": "Người phụ trách đăng", "icon": "hand", "items": [{"text": "Tự đăng bằng tay theo lịch"}, {"text": "AI không đăng, không trả lời thay; ghi ở mục Bàn giao", "tone": "hot"}]}]},
-      "caption": "Hoàn thành khi: AI kiểm báo **0 ý không có nguồn** và mỗi bài có nhiều nhất **một chỗ sửa**.",
-      "notes": "AI vừa viết thường tin bài của chính nó, nên người hoặc AI đã viết bộ bài không tự kiểm; phải mở cuộc trò chuyện mới hoặc dùng AI khác. Chủ là người duy nhất chịu trách nhiệm điều nói ra với khách."
+        {"name": "Người phụ trách đăng", "icon": "hand", "items": [{"text": "Tự đăng bằng tay theo lịch"}, {"text": "Trợ lý số không đăng, không trả lời thay; ghi ở mục Bàn giao", "tone": "hot"}]}]},
+      "caption": "Hoàn thành khi: trợ lý số kiểm báo **0 ý không có nguồn** và mỗi bài có nhiều nhất **một chỗ sửa**.",
+      "notes": "Trợ lý số vừa viết thường tin bài của chính nó, nên người hoặc trợ lý số đã viết bộ bài không tự kiểm; phải mở cuộc trò chuyện mới hoặc dùng trợ lý số khác. Chủ là người duy nhất chịu trách nhiệm điều nói ra với khách."
     },
     {
       "kicker": "Bước 7",
@@ -99,7 +99,7 @@
         {"name": "Giữ, đổi hay giảm", "hint": "chủ quyết", "icon": "target"},
         {"name": "Ghi vào thẻ tuần sau", "hint": "quay lại bước 1", "icon": "list"}]},
       "caption": "Chỉ kết luận khi có ít nhất **hai tuần** số liệu, vì một tuần dễ bị may rủi.",
-      "notes": "Bảng số liệu tuần: số bài, giờ công, tiền quảng cáo, lượt xem, tin nhắn hỏi, đơn, bài tốt nhất. Câu lệnh 5 để AI đọc số liệu, chủ ra quyết định."
+      "notes": "Bảng số liệu tuần: số bài, giờ công, tiền quảng cáo, lượt xem, tin nhắn hỏi, đơn, bài tốt nhất. Câu lệnh 5 để trợ lý số đọc số liệu, chủ ra quyết định."
     },
     {
       "kicker": "Ba phạm trù chi tiết",
@@ -132,14 +132,14 @@
     },
     {
       "kicker": "Lỗi hay gặp",
-      "title": "Lỗi đắt nhất là để AI thêm điều chủ không nói hoặc để lộ chuyện nội bộ",
+      "title": "Lỗi đắt nhất là để trợ lý số thêm điều chủ không nói hoặc để lộ chuyện nội bộ",
       "visual": {"type": "pairs", "items": [
-        {"wrong": "Bài có \"ngon nhất\", \"hơn 1.000 khách\"", "right": "Người khác hoặc AI mới kiểm nguồn, ý không có nguồn thì xoá"},
-        {"wrong": "Bài nhắc doanh thu, lương, chi nhánh chưa chốt", "right": "Người lo kênh gạch tay trước khi dán vào AI"},
+        {"wrong": "Bài có \"ngon nhất\", \"hơn 1.000 khách\"", "right": "Người khác hoặc trợ lý số mới kiểm nguồn, ý không có nguồn thì xoá"},
+        {"wrong": "Bài nhắc doanh thu, lương, chi nhánh chưa chốt", "right": "Người lo kênh gạch tay trước khi dán vào trợ lý số"},
         {"wrong": "Một bài chép y hệt cho mọi kênh", "right": "Viết lại theo luật từng kênh, giữ nguyên ý"},
         {"wrong": "Không có hoặc có ba lời kêu gọi", "right": "Mỗi bài đúng một hành động, một nơi liên hệ"},
         {"wrong": "Bỏ kênh sau một tuần", "right": "Chỉ quyết khi có ít nhất hai tuần số liệu"}]},
-      "notes": "Thêm hai lỗi nói miệng: chủ nói theo kịch bản AI viết sẵn nên bài không giống chủ; không hỏi khách biết tiệm qua đâu nên không biết kênh nào mang đơn."
+      "notes": "Thêm hai lỗi nói miệng: chủ nói theo kịch bản trợ lý số viết sẵn nên bài không giống chủ; không hỏi khách biết tiệm qua đâu nên không biết kênh nào mang đơn."
     },
     {
       "kicker": "Bắt đầu hôm nay",

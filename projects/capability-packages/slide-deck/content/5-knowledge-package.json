@@ -63,11 +63,11 @@
       "step": 2,
       "title": "Câu nào người giỏi nghề trả lời \"để chủ quyết\" hoặc \"không biết\" thì thành đúng một câu hỏi còn mở",
       "visual": {"type": "groups", "arrows": true, "groups": [
-        {"name": "AI hỏi từng câu, năm nhóm", "icon": "mic", "items": [{"text": "Dòng thời gian"}, {"text": "Chỗ phải quyết định"}, {"text": "Dấu hiệu đạt"}, {"text": "Lỗi và mẹo"}, {"text": "An toàn và báo ai"}]},
+        {"name": "Trợ lý số hỏi từng câu, năm nhóm", "icon": "mic", "items": [{"text": "Dòng thời gian"}, {"text": "Chỗ phải quyết định"}, {"text": "Dấu hiệu đạt"}, {"text": "Lỗi và mẹo"}, {"text": "An toàn và báo ai"}]},
         {"name": "Câu trả lời chưa có", "icon": "chat", "items": [{"text": "\"Để chủ quyết\""}, {"text": "\"Chưa đặt thành lệ\""}, {"text": "\"Chưa bao giờ làm\""}, {"text": "\"Không biết\"", "tone": "hot"}]},
         {"name": "Một dòng câu hỏi mở", "icon": "list", "items": [{"text": "Câu hỏi"}, {"text": "Tên người quyết"}, {"text": "Hạn trả lời", "tone": "hot"}]}]},
-      "caption": "Hoàn thành khi: mỗi câu AI hỏi có trả lời hoặc có **một dòng** trong tệp câu hỏi mở.",
-      "notes": "Người đóng gói gạch từng câu trả lời loại này trong bản hỏi đáp; câu nào chưa có dòng thì thêm dòng. AI không tự trả lời thay người giỏi nghề. Luôn có câu về quy định an toàn, vệ sinh hoặc pháp lý bằng văn bản của doanh nghiệp. Dùng bản hỏi đáp có sẵn thì ghi rõ là lời kể gián tiếp và đánh dấu nháp chưa duyệt."
+      "caption": "Hoàn thành khi: mỗi câu trợ lý số hỏi có trả lời hoặc có **một dòng** trong tệp câu hỏi mở.",
+      "notes": "Người đóng gói gạch từng câu trả lời loại này trong bản hỏi đáp; câu nào chưa có dòng thì thêm dòng. Trợ lý số không tự trả lời thay người giỏi nghề. Luôn có câu về quy định an toàn, vệ sinh hoặc pháp lý bằng văn bản của doanh nghiệp. Dùng bản hỏi đáp có sẵn thì ghi rõ là lời kể gián tiếp và đánh dấu nháp chưa duyệt."
     },
     {
       "kicker": "Bước 3",
@@ -84,9 +84,9 @@
     {
       "kicker": "Bước 4",
       "step": 4,
-      "title": "AI không được tự điền thông số an toàn: điều chưa đo thì ghi \"chưa có\" và giao người chịu trách nhiệm",
+      "title": "Trợ lý số không được tự điền thông số an toàn: điều chưa đo thì ghi \"chưa có\" và giao người chịu trách nhiệm",
       "visual": {"type": "compare",
-        "left": {"title": "AI tự điền", "icon": "warning", "items": ["\"Tủ mát 4 độ, để được 48 giờ\"", "Thông số nghe hợp lý nhưng không ai nói", "Xoá luôn lời dặn không có con số"]},
+        "left": {"title": "Trợ lý số tự điền", "icon": "warning", "items": ["\"Tủ mát 4 độ, để được 48 giờ\"", "Thông số nghe hợp lý nhưng không ai nói", "Xoá luôn lời dặn không có con số"]},
         "right": {"title": "Đúng nguồn", "icon": "check", "items": ["\"Tủ mát: chưa có, chủ tiệm đo và xác nhận\"", "Con số theo kinh nghiệm: giữ, kèm nhãn \"cần xác nhận\"", "Lời dặn khách \"chưa ăn ngay thì cho vào tủ mát\" giữ nguyên"]}},
       "caption": "Hoàn thành khi: người giỏi nghề xác nhận **từng bước**.",
       "notes": "Nhiệt độ, thời gian bảo quản, dị ứng chỉ lấy từ người thật hoặc quy định. Điều người giỏi nghề gọi là thói quen về vệ sinh hay an toàn chưa phải quy định: đưa vào câu hỏi còn mở. Đây là chỗ sai đắt nhất vì liên quan sức khoẻ khách."
@@ -200,7 +200,7 @@
         {"name": "Kế hoạch thị trường chỉ có", "icon": "market", "items": [{"text": "Con số giá và ba căn cứ"}, {"text": "Dòng \"tính toán ở tệp nội bộ của chủ\""}, {"text": "Kênh, ai đăng, ai trả lời"}]},
         {"name": "Không bao giờ có", "icon": "lock", "items": [{"text": "Chi phí cố định", "tone": "off"}, {"text": "Tiền công", "tone": "off"}, {"text": "Lợi nhuận, số chỉ chủ biết", "tone": "off"}]}]},
       "caption": "Đạt khi ít nhất **bốn trên năm** vai nói lại đúng đối tượng, lời hứa và giá.",
-      "notes": "Năm cuộc trò chuyện AI mới đóng vai khách cũng được nếu ghi rõ là đóng vai. Năm bản trả lời giống hệt nhau là dấu hiệu chưa kiểm thật, cần chạy lại với vai khác nhau. Tệp kế hoạch có thể chuyển cho người ngoài nên không được chứa số nội bộ."
+      "notes": "Năm cuộc trò chuyện mới với trợ lý số đóng vai khách cũng được nếu ghi rõ là đóng vai. Năm bản trả lời giống hệt nhau là dấu hiệu chưa kiểm thật, cần chạy lại với vai khác nhau. Tệp kế hoạch có thể chuyển cho người ngoài nên không được chứa số nội bộ."
     },
     {
       "kicker": "Con người · lộ trình học",
@@ -227,7 +227,7 @@
       "kicker": "Lỗi hay gặp",
       "title": "Quy trình chỉ hoàn thành khi lượt hai đạt đủ tiêu chí cũ và mọi thông số an toàn có nguồn",
       "visual": {"type": "pairs", "items": [
-        {"wrong": "AI tự điền nhiệt độ, thời gian bảo quản", "right": "Ghi \"chưa có\", giao chủ tiệm xác nhận"},
+        {"wrong": "Trợ lý số tự điền nhiệt độ, thời gian bảo quản", "right": "Ghi \"chưa có\", giao chủ tiệm xác nhận"},
         {"wrong": "Câu \"để chủ quyết\" bị bỏ qua", "right": "Mỗi câu một dòng câu hỏi mở, có người quyết và hạn"},
         {"wrong": "Người giỏi nghề đứng nhắc khi thử", "right": "Người lạ chỉ cầm quy trình"},
         {"wrong": "Sửa tiêu chí cho dễ đạt", "right": "Giữ tiêu chí, sửa câu chữ quy trình"},
@@ -237,7 +237,7 @@
     {
       "kicker": "Bắt đầu hôm nay",
       "title": "Hôm nay chọn một việc, viết năm tiêu chí và ghi âm người giỏi nghề kể một lần làm gần nhất",
-      "visual": {"type": "action", "minutes": "30", "steps": ["Chọn một việc chỉ một người làm được", "Viết năm tiêu chí, mỗi tiêu chí có cách kiểm", "Ghi âm 15 phút lời kể"], "result": "Ngày mai: dán lời kể vào AI bằng câu lệnh phỏng vấn"},
+      "visual": {"type": "action", "minutes": "30", "steps": ["Chọn một việc chỉ một người làm được", "Viết năm tiêu chí, mỗi tiêu chí có cách kiểm", "Ghi âm 15 phút lời kể"], "result": "Ngày mai: dán lời kể vào trợ lý số bằng câu lệnh phỏng vấn"},
       "notes": "Hành động nhỏ nhất: phiếu chọn việc và một bản ghi âm."
     }
   ]

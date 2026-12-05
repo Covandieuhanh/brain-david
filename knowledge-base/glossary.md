@@ -189,6 +189,7 @@ Mọi từ trong luật, quy trình, hồ sơ đi từ **thuật ngữ kinh doan
 | Upgrade vs. Root change | nâng cấp (không đổi nghĩa) / đổi gốc (đổi nghĩa) | — |
 | Manual (override / edit) | thủ công (sửa thủ công, chỉ định thủ công) | sửa tay, ép tay, bằng tay |
 | Checker / Validator / Metric tool | công cụ kiểm tra / công cụ chấm / công cụ đo | máy kiểm, máy chấm, máy đo |
+| AI assistant (in public material) | trợ lý số (công cụ bên trong giải pháp công nghệ; tài liệu công khai không đặt chữ AI ở tên, tiêu đề, khẩu hiệu, David 05/12/2026) | AI đứng trong tên hay tiêu đề |
 | Active rule | luật hiện hành | luật đang sống |
 | Key statement | câu then chốt | câu đắt |
 | Blocker | trở ngại cần xử lý để tiếp tục | chỗ kẹt, kẹt |
