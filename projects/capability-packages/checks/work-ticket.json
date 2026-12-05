@@ -44,6 +44,12 @@
    "timestamp": 1796445160.01046,
    "fingerprints": {},
    "note": "Đã làm: năng lực 1 Bộ não cho AI gồm quy trình chung và ba quy trình chi tiết Tài chính, Thị trường, Con người, học từ 10 hình mẫu, khung chung cho năm năng lực. Đã kiểm: Codex dựng hồ sơ chỉ từ quy trình, AI mới không có bộ não chấm đạt cả quy trình chung và ba phạm trù trên tiệm bánh mẫu. Chưa kiểm: chưa thử với một chủ doanh nghiệp thật. Cần David xác nhận: duyệt năng lực 1 để làm năng lực 2 Giao việc có nghiệm thu. Tài chính: Kết quả – công cụ miễn phí trước, gói làm khoảng 2 giờ, là nền cho quà tặng phễu không tốn chi phí · Thị trường: Vấn đề – quy trình đã đạt trên công ty mẫu nhưng chưa có chủ doanh nghiệp thật nào dùng, cần 3 người dùng đầu tiên lấy lời chứng thực · Con người: Kết quả – người lạ chỉ đọc quy trình vẫn làm được, đúng thước đo tự chủ không cần David"
+  },
+  "write-back": {
+   "status": "passed",
+   "timestamp": 1796445206.415601,
+   "fingerprints": {},
+   "note": "Đã ghi: quy trình và bảng chấm ở projects/capability-packages/1-ai-brain, dòng sổ việc phát sinh projects/new-task-log.md (lần 1, phiếu chấm đạt; lần thứ hai cùng loại là năng lực 2 thì viết thành quy trình), cách phối hợp Codex dựng và Haiku kiểm ghi vào bảng phân vai automation/ai-team/README.md, status-report.md có dòng gói năm năng lực; đã đẩy GitHub brain-david"
   }
  }
 }
