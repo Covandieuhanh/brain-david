@@ -13,7 +13,7 @@ Phán định Kết quả hoặc Vấn đề của từng phạm trù theo phi�
 Bố cục trả lời ba câu hỏi của David (05/12/2026: "kết quả thì cần gọn, vấn đề thì cần chi tiết"): Tài chính cho biết nhập,
 xuất, tồn bao nhiêu; Thị trường cho biết đang cần làm gì, mở ra thấy chi tiết và giải pháp; Con người cho biết cần làm việc
 với ai, cần chăm sóc ai, tin mới. Mỗi việc trong sổ được xếp vào một phạm trù theo khung gốc: ô "phạm trù <tên>" thư ký
-ghi thì theo ô đó, chưa có thì máy xếp theo nội dung; việc nằm ở đúng cột phạm trù của nó.
+ghi thì theo ô đó, chưa có thì máy xếp theo nội dung; việc nằm ở đúng thẻ phạm trù của nó.
 
 Chạy:  python3 -I automation/three-category-viewer/three-category-viewer.py   → http://127.0.0.1:8780
 Bản gọn cho bot Thư ký: thêm --summary (phiếu chấm và dòng sổ cần sửa); bản đầy đủ dạng JSON: --print

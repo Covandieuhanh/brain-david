@@ -7,14 +7,16 @@
 <!-- Trang tổng ba phạm trù: chỉ đọc. Mọi chữ lấy từ /api/report và được gán bằng textContent, không chèn mã HTML từ sổ.
      Cách đọc (David 05/12/2026): kết quả thì gọn, vấn đề thì chi tiết. Tài chính: nhập, xuất, tồn. Thị trường: việc cần làm,
      bấm vào xem chi tiết và giải pháp. Con người: làm việc với ai, chăm sóc ai, tin mới. Việc David nói luôn được xếp vào
-     đúng phạm trù của bộ khung gốc, nên mỗi cột có việc cần làm của chính phạm trù đó. -->
+     đúng phạm trù của bộ khung gốc, nên mỗi thẻ có việc cần làm của chính phạm trù đó.
+     Ba thẻ riêng (David 05/12/2026: "phân thành 3 tab riêng… trên cùng 1 màn hình bị nhiều thông tin quá"): thanh thẻ luôn
+     hiện trạng thái Kết quả hoặc Vấn đề của cả ba phạm trù; thẻ đang xem giữ qua lần đọc lại và qua địa chỉ #tai-chinh, #thi-truong, #con-nguoi. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* Thẩm mỹ lấy từ trang Từ trường số David tự viết: nền giấy, tiêu đề Barlow Condensed in hoa, chữ thường Be Vietnam Pro,
      điểm nhấn màu đồng, đường kẻ mảnh, số lớn, không bo góc, không đổ bóng. */
-  :root { --paper: #F2EEE6; --ink: #111111; --ink-soft: #7A716A; --copper: #D97757; --copper-dark: #B85F42;
+  :root { --paper: #F2EEE6; --ink: #111111; --ink-soft: #6B635C; --copper: #D97757; --copper-dark: #9A4A30;
           --line: #D9D2C5; --card: #FBF9F5; --text-soft: #3a3530; --copper-wash: #F6E4DA;
           --display: "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Be Vietnam Pro", system-ui, sans-serif; }
   * { box-sizing: border-box; }
@@ -30,15 +32,25 @@
   .read { color: var(--ink-soft); font-size: 13.5px; margin-left: auto; }
   .error { color: #a3321c; border-top: 2px solid #a3321c; padding: 10px 0; margin-top: 16px; display: none; }
 
-  /* Ba cột ba phạm trù */
-  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; border-top: 2px solid var(--ink); }
-  .panel { padding: 20px 24px 8px; border-right: 1px solid var(--line); min-width: 0; }
-  .panel:first-child { padding-left: 0; }
-  .panel:last-child { border-right: 0; padding-right: 0; }
-  .panel > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-  .panel h2 { font: 700 34px/1 var(--display); text-transform: uppercase; margin: 0; letter-spacing: .01em; }
-  .state { font: 700 15px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; border: 2px solid var(--ink); white-space: nowrap; }
-  .state.problem { border-color: var(--copper); background: var(--copper); color: #fff; }
+  /* Ba thẻ ba phạm trù: thanh thẻ luôn cho thấy trạng thái cả ba, nội dung chỉ hiện một phạm trù */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; border-bottom: 2px solid var(--ink); }
+  .tab { background: none; border: 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); padding: 14px 18px 12px; cursor: pointer;
+         display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; text-align: left; min-width: 0; }
+  .tab:last-child { border-right: 0; }
+  .tab .name { font: 700 28px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; color: var(--ink-soft); white-space: nowrap; }
+  .tab:hover .name { color: var(--ink); }
+  .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); }
+  .tab[aria-selected="true"] .name { color: var(--paper); }
+  .tab:focus-visible { outline: 3px solid var(--copper); outline-offset: -3px; }
+  .state { font: 700 14px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; padding: 6px 9px; border: 2px solid var(--ink); white-space: nowrap; }
+  .tab[aria-selected="true"] .state { border-color: var(--paper); color: var(--paper); }
+  .state.problem, .tab[aria-selected="true"] .state.problem { border-color: var(--copper); background: var(--copper); color: var(--ink); } /* chữ mực trên nền đồng: tương phản khoảng 6:1, giữ nguyên màu đồng */
+
+  .panel { padding-top: 6px; }
+  .panel:focus { outline: none; }
+  .panel[hidden] { display: none; }
+  .columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 56px; }
+  .columns > div { min-width: 0; }
 
   h3 { font: 600 14px/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin: 26px 0 8px;
        display: flex; justify-content: space-between; gap: 10px; }
@@ -50,8 +62,8 @@
   .money div { padding: 4px 0 14px; min-width: 0; }
   .money div + div { padding-left: 14px; border-left: 1px solid var(--line); }
   .money .label { font: 600 13px/1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
-  .money .value { display: block; font: 700 clamp(20px, 1.7vw, 34px)/1.05 var(--display); font-variant-numeric: tabular-nums; margin-top: 8px; white-space: nowrap; }
-  .money .value.negative { color: var(--copper); }
+  .money .value { display: block; font: 700 clamp(26px, 3.2vw, 44px)/1.05 var(--display); font-variant-numeric: tabular-nums; margin-top: 8px; white-space: nowrap; }
+  .money .value.negative { color: var(--copper-dark); }
   .money .sub { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; }
   .weekline { font-size: 13.5px; color: var(--text-soft); padding: 10px 0 0; }
 
@@ -105,17 +117,20 @@
 
   @media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
   @media (max-width: 1080px) {
-    .board { grid-template-columns: 1fr; }
-    .panel, .panel:first-child, .panel:last-child { padding: 20px 0 12px; border-right: 0; border-bottom: 2px solid var(--ink); }
-    .panel:last-child { border-bottom: 0; }
-    .money .value { font-size: 32px; }
+    .columns { grid-template-columns: 1fr; }
   }
   @media (max-width: 600px) {
     .wrap { padding: 0 16px 40px; }
     .read { margin-left: 0; width: 100%; }
-    .panel h2 { font-size: 30px; }
-    .money .value { font-size: 21px; }
-    .money div + div { padding-left: 10px; }
+    .tab { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 10px 10px; }
+    .tab .name { font-size: 21px; white-space: normal; overflow-wrap: anywhere; }
+    .state { font-size: 12px; padding: 4px 6px; white-space: normal; max-width: 100%; }
+    .tab > * { max-width: 100%; }
+    .money { grid-template-columns: 1fr; }
+    .money div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 2px 12px; padding: 10px 0; }
+    .money div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .money .value { font-size: 26px; margin-top: 0; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+    .money .sub { grid-column: 1 / -1; margin-top: 0; }
   }
 </style>
 </head>
@@ -127,15 +142,18 @@
 
 <main class="wrap">
   <div class="error" id="error"></div>
-  <div class="board">
-    <section class="panel" id="finance"></section>
-    <section class="panel" id="market"></section>
-    <section class="panel" id="people"></section>
-  </div>
+  <nav class="tabs" role="tablist" aria-label="Ba phạm trù">
+    <button class="tab" role="tab" id="tab-finance" aria-controls="finance" data-hash="tai-chinh"><span class="name">Tài chính</span><span class="state">…</span></button>
+    <button class="tab" role="tab" id="tab-market" aria-controls="market" data-hash="thi-truong"><span class="name">Thị trường</span><span class="state">…</span></button>
+    <button class="tab" role="tab" id="tab-people" aria-controls="people" data-hash="con-nguoi"><span class="name">Con người</span><span class="state">…</span></button>
+  </nav>
+  <section class="panel" id="finance" role="tabpanel" tabindex="-1" aria-labelledby="tab-finance"></section>
+  <section class="panel" id="market" role="tabpanel" tabindex="-1" aria-labelledby="tab-market" hidden></section>
+  <section class="panel" id="people" role="tabpanel" tabindex="-1" aria-labelledby="tab-people" hidden></section>
   <footer>Trang chỉ đọc sổ của thư ký và tự đọc lại mỗi phút. Sổ sai dạng thì thư ký tự sửa; anh chỉ cần xem. <span id="sources"></span></footer>
 </main>
 
-<aside class="drawer" id="drawer" aria-hidden="true">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Dòng sổ gốc" inert>
   <button class="close" id="close">Đóng</button>
   <h4>Dòng sổ gốc</h4>
   <div id="drawer-file"></div>
@@ -163,14 +181,37 @@ function personName(heading) {
   return node;
 }
 
-function openDrawer(source) {
+/* Khoá của một dòng lấy theo tệp và nguyên văn dòng sổ, không theo số dòng, để thư ký chèn dòng mới phía trên thì mục đang mở vẫn đúng */
+function sourceKey(source) { return source.file + "|" + source.text; }
+
+/* Ngăn dòng sổ gốc: đóng thì trơ (inert) để phím Tab không rơi vào nút ẩn; mở thì đưa tiêu điểm vào nút Đóng, đóng thì trả về chỗ cũ */
+let drawerOpener = null;
+/* Ngăn mở thì phần phía sau trơ, phím Tab chỉ đi trong ngăn */
+function setBackgroundInert(value) { for (const node of document.querySelectorAll("body > header, body > main")) node.inert = value; }
+function openDrawer(source, opener) {
   document.getElementById("drawer-file").textContent = source.file + " · dòng " + source.line;
   document.getElementById("drawer-text").textContent = source.text;
   const drawer = document.getElementById("drawer");
+  drawerOpener = opener || document.activeElement;
+  drawer.inert = false;
+  setBackgroundInert(true);
   drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
+  document.getElementById("close").focus();
 }
-document.getElementById("close").onclick = () => { const drawer = document.getElementById("drawer"); drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); };
-document.addEventListener("keydown", event => { if (event.key === "Escape") document.getElementById("close").click(); });
+document.getElementById("close").onclick = () => {
+  const drawer = document.getElementById("drawer");
+  if (drawer.inert) return;
+  drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); drawer.inert = true;
+  setBackgroundInert(false);
+  if (drawerOpener && drawerOpener.isConnected) drawerOpener.focus();
+  drawerOpener = null;
+  if (reloadWaiting) { reloadWaiting = false; load(); }
+};
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") document.getElementById("close").click();
+  /* Ngăn đang mở: nút Đóng là điểm dừng duy nhất, phím Tab và Shift+Tab giữ tiêu điểm tại đó */
+  if (event.key === "Tab" && !document.getElementById("drawer").inert) { event.preventDefault(); document.getElementById("close").focus(); }
+});
 
 /* Một dòng mở được. key giữ trạng thái mở qua lần đọc lại mỗi phút.
    parts: { label, lines: [...] } là danh sách; { label, solution: "..." } là khung giải pháp. */
@@ -199,7 +240,7 @@ function item(key, titleContent, metaText, badgeText, badgeLate, parts, source) 
       opened.append(list);
     }
   }
-  if (source) { const button = element("button", "source", "Xem dòng sổ gốc"); button.onclick = () => openDrawer(source); opened.append(button); }
+  if (source) { const button = element("button", "source", "Xem dòng sổ gốc"); button.onclick = () => openDrawer(source, button); opened.append(button); }
   details.append(opened);
   return details;
 }
@@ -210,12 +251,19 @@ function heading(text, count) {
   return node;
 }
 
-function panelHeader(name, verdict) {
-  const header = element("header");
-  header.append(element("h2", "", name));
+/* Trạng thái của phạm trù hiện trên thanh thẻ, nên đang xem thẻ nào vẫn thấy cả ba */
+function setTabState(id, verdict) {
   const count = verdict.problems.length;
-  header.append(element("span", "state" + (count ? " problem" : ""), count ? "Vấn đề " + count : "Kết quả"));
-  return header;
+  const state = document.querySelector("#tab-" + id + " .state");
+  state.className = "state" + (count ? " problem" : "");
+  state.textContent = count ? "Vấn đề " + count : "Kết quả";
+}
+/* Bố cục một thẻ: phần tóm tắt và vấn đề trải ngang, dưới là hai cột (chính bên trái, phụ bên phải) */
+function layout() {
+  const columns = element("div", "columns");
+  const main = element("div"), side = element("div");
+  columns.append(main, side);
+  return { columns, main, side };
 }
 
 /* Vấn đề: câu ngắn, bấm mở ra chi tiết và giải pháp */
@@ -237,7 +285,7 @@ function tasksBlock(category, tasks, emptyText) {
   block.append(heading("Việc cần làm trong 7 ngày", tasks.todo.length));
   if (!tasks.todo.length) block.append(element("div", "empty", emptyText));
   for (const task of tasks.todo) {
-    block.append(item(category + "-todo-" + task.source.line, task.title, "hạn " + task.due_text, task.reason, task.due_in_days < 0,
+    block.append(item(category + "-todo-" + sourceKey(task.source), task.title, "hạn " + task.due_text, task.reason, task.due_in_days < 0,
       [{ label: "Tiến độ đã ghi", lines: task.detail.slice(-4) },
        { label: task.solution_from_notebook ? "Giải pháp (thư ký ghi)" : "Giải pháp", solution: task.solution },
        { label: "Phạm trù", lines: [task.category_from_notebook ? category + " (thư ký ghi)" : category + " (máy xếp theo nội dung việc; sai thì nhắn thư ký đổi)"] }],
@@ -264,7 +312,8 @@ function moreBlock(key, label) {
 function renderFinance(report) {
   const finance = report.finance, totals = finance.totals, balance = finance.balance;
   const panel = document.getElementById("finance");
-  panel.replaceChildren(panelHeader("Tài chính", finance.verdict));
+  setTabState("finance", finance.verdict);
+  panel.replaceChildren();
   const money = element("div", "money");
   function cell(label, value, sub, negative) {
     const node = element("div");
@@ -279,9 +328,12 @@ function renderFinance(report) {
   panel.append(money);
   panel.append(element("div", "weekline", "Tuần này: nhập " + formatMoney(totals.week_income) + " · xuất " + formatMoney(totals.week_expense)));
   panel.append(problemsBlock("finance", finance.verdict));
-  panel.append(tasksBlock("Tài chính", finance.tasks, "Không có việc tài chính tới hạn trong 7 ngày."));
+  const parts = layout();
+  panel.append(parts.columns);
+  parts.main.append(tasksBlock("Tài chính", finance.tasks, "Không có việc tài chính tới hạn trong 7 ngày."));
+  laterRows(parts.main, finance.tasks);
 
-  const more = moreBlock("finance-more", "Khoản nợ, dòng tiền, việc xa hơn");
+  const more = moreBlock("finance-more", "Khoản nợ và dòng tiền");
   more.append(heading("Khoản nợ đang mở", finance.debts.length));
   for (const debt of finance.debts) {
     const row = element("div", "plain");
@@ -296,24 +348,24 @@ function renderFinance(report) {
     row.append(element("span", "num", (entry.kind === "XUẤT" ? "−" : "+") + formatMoney(entry.value)));
     more.append(row);
   }
-  laterRows(more, finance.tasks);
-  panel.append(more);
+  parts.side.append(more);
 }
 
 function renderMarket(report) {
   const market = report.market;
   const panel = document.getElementById("market");
-  panel.replaceChildren(panelHeader("Thị trường", market.verdict));
-  panel.append(tasksBlock("Thị trường", market.tasks, "Không có việc thị trường tới hạn trong 7 ngày."));
-  if (market.appointments.length) {
-    panel.append(heading("Lịch hẹn 14 ngày tới", market.appointments.length));
-    for (const meeting of market.appointments) {
-      panel.append(item("meeting-" + meeting.source.line, meeting.what, meeting.with, meeting.in_days === 0 ? "hôm nay" : "còn " + meeting.in_days + " ngày", false,
-        [{ label: "Thời gian", lines: [meeting.when] }], meeting.source));
-    }
+  setTabState("market", market.verdict);
+  panel.replaceChildren(problemsBlock("market", market.verdict));
+  const parts = layout();
+  panel.append(parts.columns);
+  parts.main.append(tasksBlock("Thị trường", market.tasks, "Không có việc thị trường tới hạn trong 7 ngày."));
+  parts.side.append(heading("Lịch hẹn 14 ngày tới", market.appointments.length));
+  if (!market.appointments.length) parts.side.append(element("div", "empty", "Không có lịch hẹn trong 14 ngày tới."));
+  for (const meeting of market.appointments) {
+    parts.side.append(item("meeting-" + sourceKey(meeting.source), meeting.what, meeting.with, meeting.in_days === 0 ? "hôm nay" : "còn " + meeting.in_days + " ngày", false,
+      [{ label: "Thời gian", lines: [meeting.when] }], meeting.source));
   }
-  panel.append(problemsBlock("market", market.verdict));
-  const more = moreBlock("market-more", "Việc xa hơn và việc tự chạy hôm nay");
+  const more = moreBlock("market-more", "Việc hạn xa hơn và việc tự chạy hôm nay");
   laterRows(more, market.tasks);
   more.append(heading("Việc tự chạy hôm nay", market.schedule.length));
   for (const run of market.schedule) {
@@ -322,60 +374,117 @@ function renderMarket(report) {
     row.append(element("span", "num", run.state));
     more.append(row);
   }
-  panel.append(more);
+  parts.side.append(more);
 }
 
 function renderPeople(report) {
   const people = report.people;
   const panel = document.getElementById("people");
-  panel.replaceChildren(panelHeader("Con người", people.verdict));
+  setTabState("people", people.verdict);
+  panel.replaceChildren(problemsBlock("people", people.verdict));
+  const parts = layout();
+  panel.append(parts.columns);
+  let column = parts.main;
 
-  panel.append(heading("Cần làm việc với", people.work_with.length));
-  if (!people.work_with.length) panel.append(element("div", "empty", "Không có việc chung đang mở."));
+  column.append(heading("Cần làm việc với", people.work_with.length));
+  if (!people.work_with.length) column.append(element("div", "empty", "Không có việc chung đang mở."));
   for (const person of people.work_with) {
     const first = person.meetings[0] || person.tasks[0] || "";
     const count = person.tasks.length + person.meetings.length;
-    panel.append(item("work-" + person.name, personName(person.name), cut(first, 90), count > 1 ? count + " việc" : "", false,
+    column.append(item("work-" + person.name, personName(person.name), cut(first, 90), count > 1 ? count + " việc" : "", false,
       [{ label: "Việc chung đang mở", lines: person.tasks }, { label: "Lịch hẹn", lines: person.meetings },
        { label: "Tin gần nhất" + (person.last_day ? " (" + shortDay(person.last_day) + ")" : ""), lines: person.last_note ? [person.last_note] : [] }]));
   }
 
-  panel.append(heading("Cần chăm sóc", people.care.length));
-  if (!people.care.length) panel.append(element("div", "empty", "Không có ai cần chăm sóc thêm."));
+  column.append(heading("Cần chăm sóc", people.care.length));
+  if (!people.care.length) column.append(element("div", "empty", "Không có ai cần chăm sóc thêm."));
   for (const person of people.care) {
-    panel.append(item("care-" + person.name, personName(person.name), person.reasons[0].why, "", false,
+    column.append(item("care-" + person.name, personName(person.name), person.reasons[0].why, "", false,
       [{ label: "Lý do", lines: person.reasons.map(reason => reason.why) },
        { label: "Gợi ý", solution: [...new Set(person.reasons.map(reason => reason.solution))].join(" ") },
        { label: "Tin gần nhất" + (person.last_day ? " (" + shortDay(person.last_day) + ")" : ""), lines: person.last_note ? [person.last_note] : [] }]));
   }
 
-  panel.append(heading("Tin mới 7 ngày", people.news.length));
-  if (!people.news.length) panel.append(element("div", "empty", "Bảy ngày qua chưa có tin mới."));
+  column = parts.side;
+  column.append(heading("Tin mới 7 ngày", people.news.length));
+  if (!people.news.length) column.append(element("div", "empty", "Bảy ngày qua chưa có tin mới."));
   for (const news of people.news) {
     const text = news.text.replace(/^\d{4}-\d{2}-\d{2}\s*·\s*/, "");
-    panel.append(item("news-" + news.source.line, personName(news.name), cut(text, 90), shortDay(news.day), false,
+    column.append(item("news-" + sourceKey(news.source), personName(news.name), cut(text, 90), shortDay(news.day), false,
       [{ label: "Nội dung", lines: [text] }], news.source));
   }
-  panel.append(problemsBlock("people", people.verdict));
-  panel.append(tasksBlock("Con người", people.tasks, "Không có việc con người tới hạn trong 7 ngày."));
-  const more = moreBlock("people-more", "Việc xa hơn");
+  parts.main.append(tasksBlock("Con người", people.tasks, "Không có việc con người tới hạn trong 7 ngày."));
+  const more = moreBlock("people-more", "Việc hạn xa hơn");
   laterRows(more, people.tasks);
-  panel.append(more);
+  parts.main.append(more);
 }
 
+/* Chọn thẻ: bấm, phím mũi tên trái phải, hoặc địa chỉ #tai-chinh, #thi-truong, #con-nguoi; nhớ thẻ đang xem */
+const tabs = [...document.querySelectorAll(".tab")];
+function showTab(tab, focus) {
+  for (const other of tabs) {
+    const selected = other === tab;
+    other.setAttribute("aria-selected", String(selected));
+    other.tabIndex = selected ? 0 : -1;
+    document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
+  }
+  if (focus) tab.focus();
+  history.replaceState(null, "", "#" + tab.dataset.hash);
+  try { localStorage.setItem("three-category-tab", tab.dataset.hash); } catch (error) { /* trình duyệt chặn lưu thì bỏ qua */ }
+}
+tabs.forEach((tab, index) => {
+  tab.onclick = () => showTab(tab, false);
+  tab.onkeydown = event => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    showTab(tabs[(index + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+  };
+});
+function tabFromAddress() {
+  let wanted = location.hash.slice(1);
+  if (!wanted) { try { wanted = localStorage.getItem("three-category-tab") || ""; } catch (error) { wanted = ""; } }
+  return tabs.find(tab => tab.dataset.hash === wanted) || tabs[0];
+}
+window.addEventListener("hashchange", () => showTab(tabFromAddress(), false));
+showTab(tabFromAddress(), false);
+
+let lastContent = "";
+let reloadWaiting = false;
+let requestNumber = 0;
 async function load() {
   const errorBox = document.getElementById("error");
+  /* Mỗi lần đọc có số thứ tự; lần đọc cũ trả về muộn thì bỏ, không ghi đè báo cáo mới */
+  const request = ++requestNumber;
   try {
     const response = await fetch("/api/report", { cache: "no-store" });
     const report = await response.json();
+    if (request !== requestNumber) return;
     if (!response.ok) throw new Error(report.error || response.status);
-    const openKeys = new Set([...document.querySelectorAll("details[open]")].map(node => node.dataset.key));
-    renderFinance(report); renderMarket(report); renderPeople(report);
-    for (const node of document.querySelectorAll("details")) if (openKeys.has(node.dataset.key)) node.open = true;
+    /* Sổ không đổi thì không vẽ lại, để không mất chỗ đang đọc; có đổi thì giữ mục đang mở và giữ tiêu điểm bàn phím */
+    const content = JSON.stringify({ ...report, read_at: "" });
+    /* Ngăn dòng sổ gốc đang mở thì chờ đóng rồi mới vẽ lại, để tiêu điểm trả về đúng nút đã mở */
+    if (content !== lastContent && !document.getElementById("drawer").inert) reloadWaiting = true;
+    else if (content !== lastContent) {
+      lastContent = content;
+      const openKeys = new Set([...document.querySelectorAll("details[open]")].map(node => node.dataset.key));
+      const focused = document.activeElement;
+      const focusedItem = focused && focused.closest(".panel details");
+      const focusKey = focusedItem ? focusedItem.dataset.key : null;
+      const focusedSource = focused && focused.classList.contains("source");
+      const focusedPanel = focused && focused.closest(".panel");
+      renderFinance(report); renderMarket(report); renderPeople(report);
+      for (const node of document.querySelectorAll("details")) if (openKeys.has(node.dataset.key)) node.open = true;
+      if (focusKey !== null) {
+        const again = [...document.querySelectorAll(".panel details")].find(node => node.dataset.key === focusKey);
+        const target = again && (focusedSource ? again.querySelector("button.source") : again.querySelector("summary"));
+        if (target) target.focus(); else if (focusedPanel) focusedPanel.focus();
+      } else if (focusedPanel && !focusedPanel.contains(document.activeElement)) focusedPanel.focus();
+    }
     document.getElementById("read").textContent = "Đọc sổ lúc " + report.read_at.slice(0, 5) + " · tự đọc lại mỗi phút";
     document.getElementById("sources").textContent = "Sổ cập nhật: " + Object.entries(report.sources).map(([name, time]) => name + " " + time).join(" · ");
     errorBox.style.display = "none";
   } catch (error) {
+    if (request !== requestNumber) return;
     errorBox.textContent = "Chưa đọc được sổ: " + error.message + ". Trang thử lại sau một phút.";
     errorBox.style.display = "block";
   }
