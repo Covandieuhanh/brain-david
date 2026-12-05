@@ -10,8 +10,10 @@
      - Thị trường quản trị theo vòng gốc Vấn đề, Giải pháp, Kết quả (knowledge-base/root-thinking.md mục 2): khối Vấn đề gồm vấn đề
        máy phát hiện, việc quá hạn và việc làm ngay, kèm ba giải pháp gợi ý, đề xuất đứng đầu; khối Kết quả gồm việc hoàn thành trong
        bảy ngày, mỗi việc ghi vấn đề, giải pháp đã thực thi và kết quả. Mọi việc trong sổ (cả việc Tài chính, Con người) nằm ở thẻ này.
-     - Đối tác (cách gọi phạm trù Con người trên trang) chỉ lời nhắc chăm sóc do thư ký chuẩn bị: sinh nhật, dịp đặc biệt, mối quan hệ
-       quá 30 ngày chưa liên lạc; mỗi lời nhắc kèm ba giải pháp chăm sóc, đề xuất đứng đầu.
+     - Đối tác (cách gọi phạm trù Con người trên trang; mọi người trong sổ người quen đều là đối tác) có hai phần: phần trên là lời
+       nhắc chăm sóc do thư ký chuẩn bị (sinh nhật, dịp đặc biệt, quá 30 ngày chưa liên lạc), mỗi lời nhắc kèm ba giải pháp, đề xuất
+       đứng đầu; phần dưới là danh sách mọi đối tác, liên lạc gần nhất đứng đầu, có ô tìm theo tên, mỗi người mở ra thấy toàn bộ
+       thông tin và các lần làm việc, mới nhất đứng trước.
      Ba thẻ riêng (David 05/12/2026: "phân thành 3 tab riêng… trên cùng 1 màn hình bị nhiều thông tin quá"); thẻ đang xem giữ qua lần
      đọc lại và qua địa chỉ #tai-chinh, #thi-truong, #doi-tac. Phần thêm gập trong mục "Xem thêm".
      Chữ (David 05/12/2026): Be Vietnam Pro cỡ 18, dòng thưa 1,7, nhãn chữ thường cho dịu mắt khi đọc lâu. -->
@@ -95,6 +97,10 @@
   ol.options .why { grid-column: 2; font-size: 16px; color: var(--text-soft); }
   .note { font-size: 15px; color: var(--ink-soft); margin-top: 6px; }
   .note.warn { color: var(--copper-dark); }
+  [hidden] { display: none !important; }
+  .partner-search { display: block; width: 100%; box-sizing: border-box; margin: 4px 0 12px; padding: 10px 12px; font: inherit; font-size: 16px;
+    color: var(--ink); background: transparent; border: 1px solid var(--ink-soft); border-radius: 0; }
+  .partner-search:focus { outline: 2px solid var(--copper); outline-offset: 1px; }
   .result p.big { font: 700 44px/1.1 var(--display); margin-top: 12px; }
 
 
@@ -470,7 +476,58 @@ function renderPeople(report) {
     for (const reminder of reconnect.slice(10)) more.append(reminderItem(reminder));
     blocks.push(more);
   }
-  panel.replaceChildren(...blocks);
+  /* Ô tìm nằm ngoài phần được vẽ lại, để lần cập nhật tự động không làm mất chữ anh đang gõ hay tiêu điểm */
+  if (!partnerSearch) {
+    partnerSearch = element("input", "partner-search");
+    partnerSearch.type = "search";
+    partnerSearch.placeholder = "Tìm đối tác theo tên";
+    partnerSearch.setAttribute("aria-label", "Tìm đối tác theo tên");
+    partnerSearch.addEventListener("input", filterPartners);
+    partnerSearchBlock = element("section", "result");
+    partnerList = element("div");
+    partnerSearchHeading = element("div");
+    partnerSearchBlock.append(partnerSearchHeading, partnerSearch, partnerList);
+    partnerTop = element("div");
+  }
+  partnerSearchHeading.replaceChildren(heading("Mọi đối tác · liên lạc gần nhất đứng đầu", people.people.length));
+  partnerList.replaceChildren(...people.people.map(partnerItem));
+  if (!people.people.length) partnerList.append(element("div", "empty", "Sổ người quen chưa có ai."));
+  partnerList.append(element("div", "empty partner-none", "Không có đối tác nào khớp tên đang tìm."));
+  filterPartners();
+  /* Chỉ vẽ lại phần lời nhắc; khối tìm gắn vào trang một lần, không gỡ ra gắn lại */
+  partnerTop.replaceChildren(...blocks);
+  if (partnerSearchBlock.parentNode !== panel) panel.replaceChildren(partnerTop, partnerSearchBlock);
+}
+
+/* Danh sách mọi đối tác (David xác nhận hai lần 05/12/2026: "tab đối tác thì phải đủ hết về đối tác để còn biết mà làm việc và chăm sóc"):
+   mỗi người một dòng gọn, mở ra thấy việc đang mở, thông tin đã ghi và các lần làm việc, mới nhất đứng trước */
+let partnerSearch = null, partnerSearchBlock = null, partnerList = null, partnerSearchHeading = null, partnerTop = null;
+function plainText(text) { return text.normalize("NFD").replace(/\p{Mark}/gu, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase(); }
+function filterPartners() {
+  const wanted = plainText(partnerSearch.value.trim());
+  let shown = 0;
+  for (const row of partnerList.querySelectorAll("details.partner")) {
+    row.hidden = Boolean(wanted) && !row.dataset.search.includes(wanted);
+    if (!row.hidden) shown++;
+  }
+  partnerList.querySelector(".partner-none").hidden = !wanted || shown > 0;
+}
+function partnerItem(person) {
+  const contact = person.last_day ? "liên lạc gần nhất " + shortDay(person.last_day) + " (" + (person.days_since === 0 ? "hôm nay" : person.days_since + " ngày trước") + ")" : "chưa có lần liên lạc nào được ghi";
+  const meta = [contact, person.note_count + " ghi chép", person.open_tasks.length + " việc đang mở"].filter(Boolean).join(" · ");
+  const dayLabel = day => day ? day.slice(8, 10) + "/" + day.slice(5, 7) + "/" + day.slice(0, 4) + " · " : "";
+  const info = person.notes.filter(note => note.kind === "thông tin").map(note => dayLabel(note.day) + note.text);
+  /* mới nhất đứng trước: ngày sau trước, cùng ngày thì dòng ghi sau trước */
+  const work = person.notes.map((note, index) => ({ note, index })).filter(entry => entry.note.kind === "làm việc")
+    .sort((first, second) => second.note.day.localeCompare(first.note.day) || second.index - first.index)
+    .map(entry => dayLabel(entry.note.day) + entry.note.text);
+  const row = item("partner-person-" + person.name, personName(person.name), meta, person.open_tasks.length ? person.open_tasks.length + " việc" : "", false,
+    [{ label: "Việc đang mở", lines: person.open_tasks.map(task => task.title + (task.due_text ? " · hạn " + task.due_text : "")) },
+     { label: "Thông tin", lines: info },
+     { label: "Các lần làm việc · mới nhất đứng trước", lines: work }], person.heading_source);
+  row.classList.add("partner");
+  row.dataset.search = plainText(person.name.replace(/\s*\(.*$/, ""));  /* chỉ tìm theo tên, không theo nhóm trong ngoặc */
+  return row;
 }
 
 /* Chọn thẻ: bấm, phím mũi tên trái phải, hoặc địa chỉ #tai-chinh, #thi-truong, #doi-tac (địa chỉ cũ #con-nguoi mở thẻ Đối tác); nhớ thẻ đang xem */

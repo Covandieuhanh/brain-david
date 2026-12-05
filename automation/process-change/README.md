@@ -45,4 +45,5 @@ Viết thành quy trình ngày 05/12/2026 sau hai lần làm cùng loại việc
 
 - Không đưa sẵn trường hợp sát biên vào sổ giả ở lượt đầu thì Codex cần nhiều lượt (lần đổi trang tổng ngày 05/12/2026 cần sáu lượt cho phần thẻ Đối tác: dòng ghi thông tin bị tính là lần liên lạc, ngày sinh cũ không bị thay, tên dịp chứa chữ sinh nhật).
 - Trang đọc dữ liệu tự do nên phải quy định dạng dòng trong luật của bot và chỉ đọc dòng đúng trọn dạng; câu tự do sai dạng thì bỏ qua, không đoán.
+- Gán dữ liệu cho người qua tên viết tự do (tên ngắn như "An", hai người cùng tên khác nhóm, tên nằm trong ngoặc) làm Codex cần nhiều lượt (lần thêm danh sách mọi đối tác ngày 05/12/2026 cần mười một lượt): đưa sẵn các dạng này vào sổ giả ở lượt đầu, và so kết quả trên dữ liệu thật trước và sau mỗi lần sửa để không làm hỏng trường hợp đang đúng.
 - Đặt lệnh vào biến của zsh rồi gọi biến sẽ lỗi "no such file or directory": viết đủ lệnh.

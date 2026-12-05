@@ -12,8 +12,9 @@ Phán định Kết quả hoặc Vấn đề của từng phạm trù theo phi�
 
 Ba thẻ, mỗi thẻ đúng việc của phạm trù đó (David xác nhận hai lần 05/12/2026): Tài chính chỉ nhập, xuất, tồn; Thị trường
 quản trị theo vòng gốc Vấn đề, Giải pháp, Kết quả và giữ mọi việc trong sổ (việc nào cũng ghi phạm trù của nó theo khung gốc:
-ô "phạm trù <tên>" thư ký ghi, chưa có thì máy xếp theo nội dung); Đối tác (cách gọi phạm trù Con người trên trang) chỉ lời
-nhắc chăm sóc do thư ký chuẩn bị: sinh nhật, dịp đặc biệt, quá 30 ngày chưa liên lạc, mỗi lời nhắc kèm ba giải pháp.
+ô "phạm trù <tên>" thư ký ghi, chưa có thì máy xếp theo nội dung); Đối tác (cách gọi phạm trù Con người trên trang) có lời
+nhắc chăm sóc do thư ký chuẩn bị (sinh nhật, dịp đặc biệt, quá 30 ngày chưa liên lạc, mỗi lời nhắc kèm ba giải pháp) và danh sách
+mọi đối tác trong sổ người quen, mỗi người mở ra thấy toàn bộ thông tin và các lần làm việc.
 
 Chạy:  python3 -I automation/three-category-viewer/three-category-viewer.py   → http://127.0.0.1:8780
 Bản gọn cho bot Thư ký: thêm --summary (phiếu chấm và dòng sổ cần sửa); bản đầy đủ dạng JSON: --print
@@ -670,20 +671,30 @@ def people_report(today, open_tasks):
             day = parse_day(line[:14], today, today)
             current["notes"].append({"day": day.isoformat() if day else None, "text": line[2:],
                                      "source": source("contacts.md", index, line)})
-    honorifics = {"Anh", "Chị", "Em", "Cô", "Chú", "Bác", "Mẹ", "Bố", "Ông", "Bà", "Với", "Gặp", "Hỏi", "Nhắn", "Nhờ", "Cùng"}
+    honorifics = {"Anh", "Chị", "Em", "Cô", "Chú", "Bác", "Mẹ", "Bố", "Ông", "Bà", "Với", "Gặp", "Hỏi", "Nhắn", "Nhờ", "Cùng", "Gọi", "Mời", "Hẹn", "Báo", "Chúc", "Thăm"}
     def mentions(keyword, title):
-        """Tên đứng riêng, không dính vào một tên riêng dài hơn: "Duy" trong "Khuất Duy Tiến" không phải anh Duy."""
-        if len(keyword) < 3:
+        """Tên đứng riêng, không dính vào một tên riêng dài hơn: "Duy" trong "Khuất Duy Tiến" không phải anh Duy.
+        Tên ngắn dưới ba chữ cái ("An", "Vy") chỉ khớp khi đứng ngay sau từ xưng hô hay động từ gọi tên ("Nhắn An", "chị Vy"),
+        để "An toàn" không bị tính là việc của An."""
+        if not keyword:
             return False
         for match in re.finditer(r"(?<!\w)" + re.escape(keyword) + r"(?!\w)", title):
             before = re.search(r"(\w+)\s+$", title[:match.start()])
             after = re.match(r"\s+(\w+)", title[match.end():])
-            joined_before = before and before.group(1)[0].isupper() and before.group(1) not in honorifics
+            joined_before = before and before.group(1)[0].isupper() and before.group(1).capitalize() not in honorifics
             joined_after = after and after.group(1)[0].isupper()
+            # tên ngắn: cần từ xưng hô hay động từ gọi tên đứng ngay trước ("Báo" là danh từ nên không tính),
+            # và chữ sau không ghép với tên thành từ thường ("An toàn", "An ninh", "An tâm")
+            if len(keyword) < 3 and (not (before and before.group(1).capitalize() in honorifics - {"Báo"})
+                                     or (after and (keyword + " " + after.group(1)).lower() in SHORT_NAME_COMPOUNDS)):
+                continue
             if not joined_before and not joined_after:
                 return True
         return False
     all_short = {people[heading]["short"] for heading in order}
+    group_patterns = [re.compile(r"(?<!\w)(" + re.escape(people[heading]["short"]) + r"\s*)(\(\s*" + re.escape(group.group(1).strip()) + r"\s*\))",
+                                 re.IGNORECASE)
+                      for heading in order for group in [re.search(r"\(([^)]*)\)", heading)] if group and group.group(1).strip()]
     result, duplicates = [], []
     for heading in order:
         person = people[heading]
@@ -697,14 +708,52 @@ def people_report(today, open_tasks):
         keyword = person["short"]
         # phân biệt chữ hoa: tên người viết hoa, "Minh" không khớp "minh bạch";
         # tên dài hơn có chứa tên này cũng khớp (ví dụ "Vũ Linh" chứa "Linh") thì việc thuộc người tên dài hơn
-        linked = [task for task in open_tasks if mentions(keyword, task["title"])
-                  and not any(other != keyword and keyword in other and mentions(other, task["title"]) for other in all_short)]
+        longer = sorted((other for other in all_short if other != keyword and keyword in other), key=len, reverse=True)
+        def without_longer(title):
+            """Che chỗ tên dài hơn đứng: "Gọi Minh (Khách) và nhắn Nguyễn Minh" vẫn còn một chữ Minh đứng riêng.
+            Che cả nhóm trong ngoặc đứng sau tên của một mục có đúng nhóm đó: "Lan (Minh)" là nhóm của Lan, không phải người
+            tên Minh; ngoặc ghi biệt danh như "Ngọc Anh (Rex)" vẫn được đọc."""
+            def mask(found):
+                # tên phải đứng riêng: "Nguyễn Lan (Minh)" là người khác, ngoặc đó không phải nhóm của mục Lan
+                before = re.search(r"(\w+)\s+$", found.string[:found.start()])
+                if before and before.group(1)[0].isupper() and before.group(1).capitalize() not in honorifics:
+                    return found.group(0)
+                return found.group(1) + "·" * len(found.group(2))
+            for pattern in group_patterns:
+                title = pattern.sub(mask, title)
+            for other in longer:
+                title = re.sub(r"(?<!\w)" + re.escape(other) + r"(?!\w)", lambda found: "·" * len(found.group(0)), title)
+            return title
+        linked = [task for task in open_tasks if mentions(keyword, without_longer(task["title"]))]
         group_match = re.search(r"\(([^)]*)\)", heading)
+        # nhiều mục cùng tên khác nhóm: việc ghi rõ nhóm của mục nào ("Nhắn Minh (Khách hàng)") thì chỉ thuộc mục đó
+        namesakes = [people[other] for other in order if other != heading and people[other]["short"] == keyword]
+        if namesakes:
+            def groups_after_name(title):
+                """Nhóm trong ngoặc ngay sau tên này khi tên đứng riêng: "Nguyễn Minh (Khách)" là người khác, không phải Minh."""
+                for match in re.finditer(r"(?<!\w)" + re.escape(keyword) + r"\s*\(([^)]*)\)", title):
+                    before = re.search(r"(\w+)\s+$", title[:match.start()])
+                    if not (before and before.group(1)[0].isupper() and before.group(1).capitalize() not in honorifics):
+                        yield match.group(1)
+            def names_group(other_heading, title):
+                """Việc ghi đúng trọn nhóm trong ngoặc ngay sau tên: "(Khách)" không khớp "(Khách hàng)",
+                và ngoặc của người khác ("hồ sơ của Lan (Khách)") không tính cho Minh."""
+                group = re.search(r"\(([^)]*)\)", other_heading)
+                wanted = group and " ".join(group.group(1).lower().split())
+                return bool(wanted) and any(" ".join(found.lower().split()) == wanted for found in groups_after_name(title))
+            linked = [task for task in linked if names_group(heading, task["title"])
+                      or not any(names_group(other["name"], task["title"]) for other in namesakes)]
         result.append({"name": heading, "group": group_match.group(1) if group_match else "",
                        "note_count": len(person["notes"]), "last_day": last_day,
                        "days_since": (today - datetime.date.fromisoformat(last_day)).days if last_day else None,
                        "last_note": last_note["text"] if last_note else "", "last_source": last_note["source"] if last_note else None,
-                       "open_tasks": [{"title": task["title"], "due_text": task["due_text"], "source": task["source"]} for task in linked]})
+                       "open_tasks": [{"title": task["title"], "due_text": task["due_text"], "source": task["source"]} for task in linked],
+                       # toàn bộ ghi chép của đối tác (David xác nhận hai lần 05/12/2026: thẻ Đối tác phải đủ hết về đối tác):
+                       # dòng chỉ ghi thông tin (sinh nhật, dịp, phương án chăm sóc) và dòng chưa có ngày là "thông tin"; còn lại là lần làm việc
+                       "notes": [{"day": note["day"], "text": re.sub(r"^\d{4}-\d{2}-\d{2}\s*·\s*", "", note["text"]),
+                                  "kind": "thông tin" if not note["day"] or RECORD_ONLY_PATTERN.match(note["text"]) else "làm việc",
+                                  "source": note["source"]} for note in person["notes"]],
+                       "heading_source": source("contacts.md", person["heading_lines"][0], "## " + heading)})
     by_short_name = {}
     for heading in order:
         by_short_name.setdefault(re.sub(r"\s*\(.*$", "", heading).strip().lower(), []).append(heading)
@@ -713,7 +762,8 @@ def people_report(today, open_tasks):
         same_person = any(not description or description.startswith("bổ sung") for description in descriptions)
         if len(headings) > 1 and same_person:
             duplicates.append({"name": " và ".join(headings), "lines": [people[heading]["heading_lines"][0] for heading in headings]})
-    result.sort(key=lambda person: (-(len(person["open_tasks"]) > 0), person["days_since"] if person["days_since"] is not None else 9999))
+    # danh sách mọi đối tác: người liên lạc gần nhất đứng đầu, người chưa có lần liên lạc nào đứng cuối
+    result.sort(key=lambda person: (person["days_since"] if person["days_since"] is not None else 99999, person["name"].lower()))
 
     reminders = partner_reminders(today, order, people, result)
     problems = missing_problem("contacts.md")
@@ -744,9 +794,16 @@ BIRTHDAY_PATTERN = re.compile(r"(?:sinh nhật|ngày sinh)\s+(\d{1,2})/(\d{1,2})
 # tên dịp lấy tới ngày cuối cùng trong cùng một ô (không vượt dấu "·"): "dịp tổng kết 12/12 đội cũ 2026-12-18" là ngày 2026-12-18
 OCCASION_PATTERN = re.compile(r"(?<!\w)dịp\s+([^·,]+)\s+(?:(\d{4})-(\d{2})-(\d{2})|(\d{1,2})/(\d{1,2}))(?![\d/])", re.IGNORECASE)
 # dòng chỉ để ghi thông tin (sinh nhật, dịp đặc biệt, phương án chăm sóc), không tính là ngày liên lạc
-# chỉ khi cả dòng đúng dạng ghi thông tin; "sinh nhật của Bình, David đã gọi chúc mừng" là lần liên lạc
+# chỉ khi cả dòng đúng dạng ghi thông tin; "sinh nhật của Bình, David đã gọi chúc mừng" là lần liên lạc;
+# dòng hồ sơ bắt đầu bằng "số điện thoại", "địa chỉ", "email", "ảnh chân dung" cũng chỉ là thông tin
 RECORD_ONLY_PATTERN = re.compile(r"^[-*]?\s*\d{4}-\d{2}-\d{2}\s*·\s*(?:(?:sinh nhật|ngày sinh)\s+\d{1,2}/\d{1,2}(?:/\d{4})?\s*$"
-                                 r"|dịp\s+[^·,]+\s+(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2})\s*$|chăm sóc\s*·)", re.IGNORECASE)
+                                 r"|dịp\s+[^·,]+\s+(?:\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2})\s*$|chăm sóc\s*·"
+                                 r"|(?:số điện thoại|địa chỉ|email|ảnh chân dung)\b)", re.IGNORECASE)
+# chữ ghép với tên ngắn thành từ thường: "An toàn" không phải việc của An
+# chỉ giữ từ ghép không đứng đầu một từ ghép khác hay gặp ("bình luận", "vui vẻ", "sinh nhật" làm "An bình luận" mơ hồ)
+SHORT_NAME_COMPOUNDS = {"an toàn", "an ninh", "an khang", "an nhàn", "an cư", "an ủi", "an phận", "an dưỡng", "an táng"}
+# dòng hồ sơ chỉ là thông tin liên hệ: không đọc ngày sinh hay dịp đặc biệt từ dòng này
+PROFILE_LINE_PATTERN = re.compile(r"^[-*]?\s*\d{4}-\d{2}-\d{2}\s*·\s*(?:số điện thoại|địa chỉ|email|ảnh chân dung)\b", re.IGNORECASE)
 
 
 def is_care_line(text):
@@ -802,7 +859,8 @@ def record_texts(heading, notes):
     """Nơi đọc ngày sinh và dịp: tên mục và dòng đúng trọn dạng thư ký ghi; câu kể chuyện có ngày ("đã gọi nhắc sinh nhật 01/12
     của bạn cùng nhóm") và câu trong phương án chăm sóc không phải ngày của đối tác."""
     return [(heading, None)] + [(note["text"], note) for note in notes
-                                if RECORD_ONLY_PATTERN.match(note["text"]) and not is_care_line(note["text"])]
+                                if RECORD_ONLY_PATTERN.match(note["text"]) and not is_care_line(note["text"])
+                                and not PROFILE_LINE_PATTERN.match(note["text"])]
 
 
 def birthday_matches(text, note):
@@ -933,7 +991,7 @@ def build_report_unlocked():
     market["verdict"]["verdict"] = "Vấn đề" if market["verdict"]["problem_count"] else "Kết quả"
     market["verdict"]["evidence"] = (f"{len(open_tasks)} việc đang mở · {len(market['due_today'])} tới hạn hôm nay · {len(market['this_week'])} trong 7 ngày"
                                      f" · xong {len(market['recent_results'])} việc trong 7 ngày gần nhất")
-    # Thẻ Tài chính chỉ nhập, xuất, tồn; thẻ Đối tác chỉ lời nhắc chăm sóc: phiếu chấm hai phạm trù này chỉ để thư ký sửa sổ
+    # Thẻ Tài chính chỉ nhập, xuất, tồn; thẻ Đối tác là lời nhắc chăm sóc và danh sách đối tác: phiếu chấm hai phạm trù này chỉ để thư ký sửa sổ
     for part in (finance, people):
         part["verdict"]["problem_count"] = len(part["verdict"]["problems"])
     appointments_today = [item for item in market["appointments"] if item["in_days"] in (0, 1)]
