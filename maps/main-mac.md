@@ -28,5 +28,6 @@ Mọi tệp dưới đây nằm trong repo công khai brain-david như các ph�
 
 - [document-viewer](../automation/document-viewer/README.md) — App Mở Tài Liệu trên macOS: xem docx, xlsx, pptx, pdf… không cần Office.
 - `automation/results-viewer.py` — trang xem kết quả localhost:8765; `automation/install-viewer-page.sh` cài lịch chạy.
+- `automation/three-category-viewer/three-category-viewer.py` — trang tổng ba phạm trù Tài chính, Thị trường, Con người ở 127.0.0.1:8780: chỉ đọc sổ nhớ của bot Thư ký, phán định Kết quả hoặc Vấn đề cho từng phạm trù; `install-three-category-viewer.sh` cài tự bật khi mở máy.
 - `automation/check-mac-videos.py` — kiểm video trên Mac, chỉ đọc. `automation/check-accounts.sh` — kiểm tài khoản Claude và plugin của bot. `automation/find-session.py` — tìm phiên Claude cũ.
 - `automation/data-collection/collect.py` — gom nguồn mới mỗi đêm cho productize, không tốn token.

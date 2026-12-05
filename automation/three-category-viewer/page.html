@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ba phạm trù của David</title>
+<!-- Trang tổng ba phạm trù: chỉ đọc. Mọi chữ lấy từ /api/report và được gán bằng textContent, không chèn mã HTML từ sổ. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Hiện dần chỉ ở lần đọc đầu, lần đọc lại mỗi phút không nháy. Thẩm mỹ lấy từ trang Từ trường số David tự viết: nền giấy, tiêu đề Barlow Condensed in hoa, chữ thường Be Vietnam Pro,
+     điểm nhấn màu đồng, đường kẻ mảnh, ô số lớn, không bo góc, không đổ bóng. */
+  :root { --paper: #F2EEE6; --ink: #111111; --ink-soft: #7A716A; --copper: #D97757; --copper-dark: #B85F42;
+          --line: #D9D2C5; --card: #FBF9F5; --text-soft: #3a3530;
+          --display: "Barlow Condensed", "Arial Narrow", sans-serif; --body: "Be Vietnam Pro", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 var(--body); }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px 72px; }
+
+  /* Đầu trang: tên trang, các mục, ô tìm */
+  header.top { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 28px; padding-top: 16px; padding-bottom: 14px; }
+  .brand { white-space: nowrap; font: 600 22px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+  .brand span { color: var(--copper); }
+  nav.side { display: flex; gap: 22px; }
+  nav.side a { color: var(--ink); text-decoration: none; font: 600 15px/1 var(--display); letter-spacing: .12em; text-transform: uppercase;
+               display: flex; align-items: baseline; gap: 6px; padding: 6px 0; border-bottom: 2px solid transparent; }
+  nav.side a:hover, nav.side a.active { border-bottom-color: var(--ink); }
+  nav.side a .mark { font: 500 13px/1 var(--body); letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+  nav.side a .mark.problem { color: var(--copper-dark); }
+  .search { margin-left: auto; flex: 0 1 300px; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--ink); padding: 2px 2px 4px; }
+  .search:focus-within { border-color: var(--copper); }
+  .search input { border: 0; outline: 0; background: transparent; font: inherit; width: 100%; color: var(--ink); }
+  .search input::placeholder { color: #b3aaa0; }
+  .search kbd { font: 12px var(--body); color: var(--ink-soft); border: 1px solid var(--line); padding: 0 6px; }
+
+  /* Phần mở đầu: lời chào và giờ đọc sổ */
+  .hero { padding: 48px 0 30px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+  .eyebrow { font: 600 14px/1.5 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--copper); margin: 0 0 14px; }
+  h1 { font: 700 clamp(40px, 6vw, 72px)/.95 var(--display); margin: 0; text-transform: uppercase; letter-spacing: .01em; }
+  .hero .read { color: var(--text-soft); font-size: 15px; max-width: 30em; margin: 0; }
+  .hero .read small { display: block; color: var(--ink-soft); font-size: 13px; margin-top: 4px; }
+  .error { color: #a3321c; border-top: 2px solid #a3321c; padding: 10px 0; margin-bottom: 12px; display: none; }
+
+  /* Phiếu chấm ba phạm trù: ba ô số lớn như năm con số của trang Từ trường số */
+  .scorecard { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .verdict { padding: 22px 22px 22px 0; border-right: 1px solid var(--line); min-width: 0; }
+  .verdict + .verdict { padding-left: 22px; }
+  .verdict:last-child { border-right: 0; }
+  .verdict .name { font: 600 14px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .verdict .state { display: block; font: 700 56px/1 var(--display); text-transform: uppercase; margin: 12px 0 8px; }
+  .verdict.problem .state { color: var(--copper); }
+  .verdict .evidence { font-size: 14px; color: var(--text-soft); margin: 0; }
+  .verdict ul { margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .verdict li { padding: 8px 0 0 14px; margin-top: 8px; border-top: 1px solid var(--line); position: relative; }
+  .verdict li::before { content: ""; position: absolute; left: 0; top: 17px; width: 6px; height: 6px; background: var(--copper); }
+  .scoreline { font-size: 13px; color: var(--ink-soft); margin: 12px 0 0; }
+
+  section { padding-top: 56px; scroll-margin-top: 80px; }
+  section > h2 { font: 700 34px/1.05 var(--display); text-transform: uppercase; margin: 0 0 18px; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+  section > h2 .updated { font: 400 13px/1.4 var(--body); text-transform: none; color: var(--ink-soft); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); padding: 22px 24px; min-width: 0; }
+  .card h3 { font: 600 15px/1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 12px;
+             display: flex; justify-content: space-between; gap: 10px; }
+  .card h3 .count { font: 700 22px/1 var(--display); color: var(--ink); letter-spacing: 0; }
+  .row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .row .body { flex: 1; min-width: 0; }
+  .row .title { overflow-wrap: anywhere; }
+  .row .meta { font-size: 13px; color: var(--ink-soft); margin-top: 2px; overflow-wrap: anywhere; }
+  .row .late { color: var(--copper-dark); font-weight: 600; }
+  .empty { color: var(--ink-soft); font-size: 14px; padding: 4px 0; }
+  .big { font: 700 64px/1 var(--display); letter-spacing: 0; font-variant-numeric: tabular-nums; margin: 4px 0 8px; }
+  .big.negative { color: var(--copper); }
+  .note { font-size: 13.5px; color: var(--text-soft); margin-top: 6px; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Dấu nguồn: mọi dòng đều mở được dòng sổ gốc */
+  .chip { flex: none; font: 600 12px/1.4 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft);
+          background: transparent; border: 1px solid var(--line); padding: 2px 8px; cursor: pointer; margin-top: 1px;
+          max-width: 9.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip:hover, .chip:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); outline: 0; }
+
+  /* Biểu đồ tuần: hai cột nhập và chi mỗi tuần */
+  .weeks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: end; height: 150px; margin-top: 6px; border-bottom: 1px solid var(--ink); }
+  .week { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .bars { display: flex; gap: 3px; align-items: flex-end; height: 110px; }
+  .bar { width: 11px; background: #C9C1B6; }
+  .bar.out { background: var(--copper); }
+  .week .label { font: 500 12px/1.4 var(--display); letter-spacing: .06em; color: var(--ink-soft); white-space: nowrap; }
+  .week.current .label { color: var(--ink); font-weight: 700; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; background: #C9C1B6; margin-right: 6px; vertical-align: -1px; }
+  .legend i.out { background: var(--copper); }
+
+  .person .who { font-weight: 600; overflow-wrap: anywhere; }
+  .person .group { font-weight: 400; color: var(--ink-soft); }
+  .tag { display: inline-block; font: 600 12px/1.5 var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 0 7px;
+         border: 1px solid var(--line); color: var(--ink-soft); margin-left: 6px; }
+  .tag.problem { border-color: var(--copper); color: var(--copper-dark); }
+
+  /* Ngăn dòng sổ gốc */
+  .drawer { position: fixed; right: 0; top: 0; height: 100vh; width: min(460px, 100vw); background: var(--card); border-left: 2px solid var(--ink);
+            z-index: 20; padding: 26px 28px; transform: translateX(100%); transition: transform .22s ease; overflow-y: auto; }
+  .drawer.open { transform: translateX(0); }
+  .drawer h4 { margin: 0 0 4px; font: 600 14px/1.4 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+  .drawer pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: var(--paper);
+                border-top: 2px solid var(--ink); padding: 14px; margin: 14px 0; }
+  .drawer .close { float: right; font: 600 14px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; background: var(--ink);
+                   color: var(--paper); border: 0; padding: 10px 18px; cursor: pointer; }
+  .drawer .close:hover { background: var(--copper); }
+  .drawer p { font-size: 13.5px; color: var(--ink-soft); }
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
+  footer #sources { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .hidden { display: none !important; }
+
+  @media (prefers-reduced-motion: no-preference) { body:not(.loaded) .card, body:not(.loaded) .verdict { animation: rise .35s ease both; } @keyframes rise { from { opacity: 0; transform: translateY(8px); } } }
+  @media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
+
+  @media (max-width: 980px) {
+    nav.side { gap: 16px; }
+    .scorecard { grid-template-columns: 1fr; }
+    .verdict, .verdict + .verdict { padding: 20px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    .verdict:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 820px) {
+    body { padding-bottom: 64px; }
+    .wrap { padding: 0 16px 48px; }
+    header.top { position: static; }
+    header.top .wrap { flex-wrap: wrap; gap: 10px 16px; }
+    .search { flex: 1 1 100%; margin-left: 0; }
+    nav.side { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; z-index: 10; background: var(--paper); border-top: 2px solid var(--ink);
+               justify-content: space-around; gap: 0; padding: 0 6px; }
+    nav.side a { flex-direction: column; align-items: center; gap: 4px; font-size: 13px; letter-spacing: .08em; padding: 10px 6px; border-bottom: 0; }
+    nav.side a.active { color: var(--copper-dark); }
+    .hero { padding: 28px 0 22px; }
+    .verdict .state { font-size: 48px; }
+    section { padding-top: 40px; }
+    section > h2 { font-size: 28px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .row { flex-wrap: wrap; gap: 6px; }
+    .row .body { flex: 1 1 100%; }
+    .big { font-size: 52px; }
+    .weeks { gap: 4px; }
+    .bar { width: 8px; }
+    .week .label { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Ba phạm <span>trù</span></div>
+    <nav class="side" aria-label="Các mục">
+      <a href="#today" data-section="today"><span>Hôm nay</span><span class="mark" id="mark-today">…</span></a>
+      <a href="#finance" data-section="finance"><span>Tài chính</span><span class="mark" id="mark-finance">…</span></a>
+      <a href="#market" data-section="market"><span>Thị trường</span><span class="mark" id="mark-market">…</span></a>
+      <a href="#people" data-section="people"><span>Con người</span><span class="mark" id="mark-people">…</span></a>
+    </nav>
+    <label class="search"><input id="search" type="search" placeholder="Tìm việc, người, khoản tiền" aria-label="Tìm trong ba phạm trù"><kbd>/</kbd></label>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Tài chính · Thị trường · Con người</p>
+      <h1 id="greeting">Chào anh</h1>
+    </div>
+    <p class="read"><span id="read-at">Đang đọc sổ…</span><small>Trang chỉ đọc. Muốn sửa thì nhắn bot Thư ký.</small></p>
+  </div>
+  <div class="error" id="error"></div>
+
+  <div class="scorecard" id="scorecard"></div>
+  <p class="scoreline" id="scoreline"></p>
+
+  <section id="today">
+    <h2>Hôm nay anh cần làm</h2>
+    <div class="grid" id="today-grid"></div>
+  </section>
+
+  <section id="finance">
+    <h2>Tài chính <span class="updated" id="finance-updated"></span></h2>
+    <div class="grid" id="finance-grid"></div>
+  </section>
+
+  <section id="market">
+    <h2>Thị trường <span class="updated" id="market-updated"></span></h2>
+    <div class="grid" id="market-grid"></div>
+  </section>
+
+  <section id="people">
+    <h2>Con người <span class="updated" id="people-updated"></span></h2>
+    <div class="grid" id="people-grid"></div>
+  </section>
+
+  <footer>
+    Nguồn: sổ nhớ của bot Thư ký, đọc lại mỗi phút. Phiếu chấm theo khung ba phạm trù: mỗi phạm trù là Kết quả hoặc Vấn đề, kèm bằng chứng.
+    <div id="sources"></div>
+  </footer>
+</main>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <button class="close" id="drawer-close" type="button">Đóng</button>
+  <h4 id="drawer-file"></h4>
+  <pre id="drawer-text"></pre>
+  <p>Dòng này là nguyên văn trong sổ. Muốn sửa thì nhắn bot Thư ký, trang chỉ đọc.</p>
+</aside>
+
+<script>
+"use strict";
+const NOTEBOOK_LABEL = "~/Documents/2-personal/notebook-bot/";
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function sourceChip(source) {
+  if (!source) return null;
+  const chip = element("button", "chip", `${source.file.split("/").pop().replace(/\.md$/, "")} · ${source.line}`);
+  chip.type = "button";
+  chip.title = "Xem dòng sổ gốc";
+  chip.addEventListener("click", () => openDrawer(source));
+  return chip;
+}
+
+function openDrawer(source) {
+  document.getElementById("drawer-file").textContent = (source.file === "status-report.md" ? "bộ não: " : NOTEBOOK_LABEL) + source.file + " · dòng " + source.line;
+  document.getElementById("drawer-text").textContent = source.text;
+  const drawer = document.getElementById("drawer");
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+}
+function closeDrawer() {
+  const drawer = document.getElementById("drawer");
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+}
+
+function row(title, meta, source, options = {}) {
+  const node = element("div", "row");
+  node.dataset.search = [title, meta, source ? source.text : ""].join(" ").toLowerCase();
+  const body = element("div", "body");
+  const titleNode = element("div", "title", title);
+  body.appendChild(titleNode);
+  if (meta) {
+    const metaNode = element("div", "meta");
+    if (options.late) metaNode.appendChild(element("span", "late", options.late + " · "));
+    metaNode.appendChild(document.createTextNode(meta));
+    body.appendChild(metaNode);
+  }
+  node.appendChild(body);
+  const chip = sourceChip(source);
+  if (chip) node.appendChild(chip);
+  return node;
+}
+
+function card(title, rows, emptyText, count) {
+  const node = element("div", "card");
+  const heading = element("h3", null, title);
+  if (count !== undefined) heading.appendChild(element("span", "count", count));
+  node.appendChild(heading);
+  if (!rows.length) node.appendChild(element("div", "empty", emptyText || "Không có."));
+  rows.forEach(item => node.appendChild(item));
+  return node;
+}
+
+function formatMoney(number) {
+  if (number === null || number === undefined) return "chưa rõ";
+  return (number < 0 ? "−" : "") + Math.abs(number).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "đ";
+}
+function shortDay(isoDay) {
+  if (!isoDay) return "";
+  const [year, month, day] = isoDay.split("-");
+  return `${day}/${month}`;
+}
+function dueWords(days) {
+  if (days === null || days === undefined) return "chưa có hạn";
+  if (days < 0) return `quá hạn ${-days} ngày`;
+  if (days === 0) return "hạn hôm nay";
+  if (days === 1) return "hạn ngày mai";
+  return `còn ${days} ngày`;
+}
+function taskRow(task) {
+  const late = task.due_in_days !== null && task.due_in_days < 0 ? dueWords(task.due_in_days) : null;
+  const when = task.due_day ? `(${shortDay(task.due_day)})` : null;
+  const meta = [late ? when : [dueWords(task.due_in_days), when].filter(Boolean).join(" "), task.latest_progress].filter(Boolean).join(" · ");
+  return row(task.title, meta, task.source, { late });
+}
+
+function replace(id, nodes) {
+  const target = document.getElementById(id);
+  target.replaceChildren(...nodes);
+}
+
+function renderScorecard(report) {
+  const nodes = report.verdicts.map(verdict => {
+    const node = element("div", "verdict" + (verdict.verdict === "Vấn đề" ? " problem" : ""));
+    node.appendChild(element("span", "name", verdict.category));
+    node.appendChild(element("span", "state", verdict.verdict));
+    node.appendChild(element("p", "evidence", verdict.evidence));
+    if (verdict.problems.length) {
+      const list = element("ul");
+      verdict.problems.forEach(problem => list.appendChild(element("li", null, problem)));
+      node.appendChild(list);
+    }
+    return node;
+  });
+  replace("scorecard", nodes);
+  document.getElementById("scoreline").textContent = report.verdicts
+    .map(verdict => `${verdict.category}: ${verdict.verdict}`).join(" · ") +
+    ". Vấn đề thì xử lý ngay theo dòng trên, hoặc quay lại bước Kế hoạch.";
+  const marks = { finance: report.verdicts[0], market: report.verdicts[1], people: report.verdicts[2] };
+  Object.entries(marks).forEach(([key, verdict]) => {
+    const mark = document.getElementById("mark-" + key);
+    mark.textContent = verdict.verdict;
+    mark.className = "mark" + (verdict.verdict === "Vấn đề" ? " problem" : "");
+  });
+}
+
+function renderToday(report) {
+  const panel = report.today_panel;
+  const total = panel.overdue.length + panel.due_today.length + panel.appointments.length + panel.debts_soon.length + panel.alerts.length;
+  const mark = document.getElementById("mark-today");
+  mark.textContent = total;
+  mark.className = "mark" + (panel.overdue.length || panel.alerts.length ? " problem" : "");
+  replace("today-grid", [
+    card("Quá hạn", panel.overdue.map(taskRow), "Không có việc quá hạn.", panel.overdue.length),
+    card("Tới hạn hôm nay", panel.due_today.map(taskRow), "Không có việc tới hạn hôm nay.", panel.due_today.length),
+    card("Lịch hẹn hôm nay và ngày mai",
+         panel.appointments.map(item => row(item.what, [item.when, item.with].filter(Boolean).join(" · "), item.source)),
+         "Không có hẹn.", panel.appointments.length),
+    card("Cảnh báo cần anh làm",
+         panel.alerts.map(item => row(item.text, "", item.source))
+           .concat(panel.debts_soon.map(debt => row(`${debt.who}: ${debt.amount_text}`, dueWords(debt.due_in_days) + " · " + debt.note, debt.source))),
+         "Không có cảnh báo.", panel.alerts.length + panel.debts_soon.length),
+  ]);
+}
+
+function renderFinance(report) {
+  const finance = report.finance;
+  document.getElementById("finance-updated").textContent = "sổ tiền sửa lần cuối " + finance.updated;
+  const balanceCard = element("div", "card");
+  balanceCard.appendChild(element("h3", null, "Tồn theo sổ"));
+  if (finance.balance) {
+    const balance = finance.balance;
+    const big = element("div", "big" + (balance.estimated < 0 ? " negative" : ""), formatMoney(balance.estimated));
+    balanceCard.appendChild(big);
+    balanceCard.appendChild(element("div", "note",
+      `Mốc số dư thật ${shortDay(balance.anchor_time.slice(0, 10))} (${balance.days_since_anchor} ngày trước): ${formatMoney(balance.anchor_value)} · sau mốc nhập ${formatMoney(balance.income_after)}, chi ${formatMoney(balance.expense_after)}`));
+    const chipRow = row("Dòng mốc số dư", "", balance.source);
+    balanceCard.appendChild(chipRow);
+  } else {
+    balanceCard.appendChild(element("div", "empty", "Sổ chưa có dòng TỒN."));
+  }
+  finance.unreadable.forEach(item => balanceCard.appendChild(row("Dòng chưa cộng được: thiếu giờ hoặc số tiền", "", item)));
+
+  const weeksCard = element("div", "card");
+  weeksCard.appendChild(element("h3", null, "Nhập và chi 8 tuần"));
+  const maximum = Math.max(1, ...finance.weeks.map(week => Math.max(week.income, week.expense)));
+  const weeks = element("div", "weeks");
+  finance.weeks.forEach(week => {
+    const column = element("div", "week" + (week.current ? " current" : ""));
+    column.title = `${week.label}: nhập ${formatMoney(week.income)}, chi ${formatMoney(week.expense)}`;
+    const bars = element("div", "bars");
+    const income = element("div", "bar"); income.style.height = Math.max(2, 110 * week.income / maximum) + "px";
+    const expense = element("div", "bar out"); expense.style.height = Math.max(2, 110 * week.expense / maximum) + "px";
+    bars.append(income, expense);
+    column.append(bars, element("div", "label", week.label.split("–")[0]));
+    weeks.appendChild(column);
+  });
+  weeksCard.appendChild(weeks);
+  const legend = element("div", "legend");
+  const incomeLegend = element("span"); incomeLegend.append(element("i"), "nhập");
+  const expenseLegend = element("span"); expenseLegend.append(element("i", "out"), "chi");
+  const thisWeek = finance.weeks[finance.weeks.length - 1];
+  legend.append(incomeLegend, expenseLegend, element("span", "num", `tuần này: nhập ${formatMoney(thisWeek.income)}, chi ${formatMoney(thisWeek.expense)}`));
+  weeksCard.appendChild(legend);
+  weeksCard.appendChild(element("div", "note", "Không tính các dòng ghi [ngoài-tồn] như tiền mượn đưa mẹ Yến, tiền gửi tiết kiệm."));
+
+  const debtRows = finance.debts.map(debt => row(`${debt.who}: ${debt.amount_text}`,
+    [debt.due_day ? `${dueWords(debt.due_in_days)} (${shortDay(debt.due_day)})` : "hạn " + debt.due_text, debt.note].filter(Boolean).join(" · "), debt.source));
+  const reserveRows = finance.reserves.map(item => row(`${item.who}: ${item.amount_text}`, item.note, item.source));
+  const recentRows = finance.recent.map(entry => row(`${entry.kind === "NHẬP" ? "+" : "−"}${formatMoney(entry.value)} · ${entry.description}`,
+    entry.time + (entry.outside ? " · ngoài tồn" : ""), entry.source));
+  replace("finance-grid", [
+    balanceCard, weeksCard,
+    card("Khoản nợ đang mở", debtRows, "Sổ chưa có mục khoản nợ đúng dạng.", finance.debts.length),
+    card("Tiền để riêng", reserveRows, "Không có khoản để riêng.", finance.reserves.length),
+    card("Dòng tiền gần nhất", recentRows, "Chưa có dòng nào."),
+  ]);
+}
+
+function renderMarket(report) {
+  const market = report.market;
+  document.getElementById("market-updated").textContent = "sổ việc sửa lần cuối " + market.updated;
+  replace("market-grid", [
+    card("Trong 7 ngày tới", market.this_week.map(taskRow), "Không có việc nào.", market.this_week.length),
+    card("Sau 7 ngày", market.later.map(taskRow), "Không có việc nào.", market.later.length),
+    card("Chưa có hạn", market.no_date.map(taskRow), "Mọi việc đều có hạn.", market.no_date.length),
+    card("Lịch hẹn 14 ngày tới", market.appointments.map(item => row(item.what, [shortDay(item.day), item.when, item.with].filter(Boolean).join(" · "), item.source)), "Không có hẹn.", market.appointments.length),
+    card("Việc tự chạy hôm nay", market.schedule.map(item => row(item.name, `${item.time} · ${item.state}`, null)), "Hôm nay không có lịch.", market.schedule.length),
+    card("Xong tuần này", market.done_this_week.map(task => row(task.title, "", task.source)), "Chưa có việc xong tuần này.", market.done_this_week.length),
+    card("AI đang làm dở (bộ não)", market.brain_work.map(item => row(item.title, item.next, item.source)), "Không có việc dở.", market.brain_work.length),
+  ]);
+}
+
+function renderPeople(report) {
+  const people = report.people;
+  document.getElementById("people-updated").textContent = "danh bạ sửa lần cuối " + people.updated;
+  const duplicateRows = people.duplicates.map(item => row(item.name, "dòng " + item.lines.join(", ") + " · thư ký cần gộp làm một mục", null));
+  const withTasks = people.people.filter(person => person.open_tasks.length);
+  const recent = people.people.filter(person => !person.open_tasks.length && person.days_since !== null && person.days_since <= 14);
+  function personRow(person) {
+    const node = element("div", "row person");
+    node.dataset.search = [person.name, person.last_note, person.open_tasks.map(task => task.title).join(" ")].join(" ").toLowerCase();
+    const body = element("div", "body");
+    const who = element("div", "who", person.name.replace(/\s*\(.*$/, ""));
+    if (person.group) who.appendChild(element("span", "group", " · " + person.group));
+    if (person.open_tasks.length) who.appendChild(element("span", "tag", person.open_tasks.length + " việc mở"));
+    if (person.open_tasks.length && (person.days_since === null || person.days_since > 7)) who.appendChild(element("span", "tag problem", "lâu chưa cập nhật"));
+    body.appendChild(who);
+    body.appendChild(element("div", "meta", (person.days_since === null ? "chưa có ngày" : person.days_since === 0 ? "cập nhật hôm nay" : `cập nhật ${person.days_since} ngày trước`) + " · " + person.last_note));
+    person.open_tasks.forEach(task => body.appendChild(element("div", "meta", "Việc: " + task.title + " · hạn " + task.due_text)));
+    node.appendChild(body);
+    const chip = sourceChip(person.last_source);
+    if (chip) node.appendChild(chip);
+    return node;
+  }
+  replace("people-grid", [
+    card("Người đang có việc mở", withTasks.map(personRow), "Không ai có việc mở.", withTasks.length),
+    card("Mới trao đổi trong 14 ngày", recent.map(personRow), "Không có.", recent.length),
+    card("Ghi trùng trong danh bạ", duplicateRows, "Không có mục trùng.", people.duplicates.length),
+  ]);
+}
+
+function applySearch() {
+  const query = document.getElementById("search").value.trim().toLowerCase();
+  document.querySelectorAll("[data-search]").forEach(node => {
+    node.classList.toggle("hidden", Boolean(query) && !node.dataset.search.includes(query));
+  });
+}
+
+function greeting() {
+  const hour = new Date().getHours();
+  return hour < 11 ? "Chào buổi sáng anh" : hour < 14 ? "Chào buổi trưa anh" : hour < 18 ? "Chào buổi chiều anh" : "Chào buổi tối anh";
+}
+
+async function load() {
+  const errorBox = document.getElementById("error");
+  try {
+    const response = await fetch("/api/report", { cache: "no-store" });
+    const report = await response.json();
+    if (!response.ok) throw new Error(report.error || response.status);
+    errorBox.style.display = "none";
+    document.getElementById("greeting").textContent = greeting();
+    document.getElementById("read-at").textContent = "Đọc sổ lúc " + report.read_at;
+    renderScorecard(report);
+    renderToday(report);
+    renderFinance(report);
+    renderMarket(report);
+    renderPeople(report);
+    replace("sources", Object.entries(report.sources).map(([name, time]) => element("div", null, `${name}: ${time}`)));
+    applySearch();
+    setTimeout(() => document.body.classList.add("loaded"), 600);
+  } catch (error) {
+    errorBox.textContent = "Chưa đọc được sổ: " + error.message + ". Trang thử lại sau một phút.";
+    errorBox.style.display = "block";
+  }
+}
+
+document.getElementById("search").addEventListener("input", applySearch);
+document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeDrawer();
+  if (event.key === "/" && document.activeElement.tagName !== "INPUT") { event.preventDefault(); document.getElementById("search").focus(); }
+});
+const sectionLinks = document.querySelectorAll("nav.side a");
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) sectionLinks.forEach(link => link.classList.toggle("active", link.dataset.section === entry.target.id));
+  });
+}, { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("main section").forEach(section => observer.observe(section));
+
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>

@@ -15,6 +15,7 @@
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/expense-calculator.py:*)",
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/measure-bot.py:*)",
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/expense-calculator.py)",
+      "Bash(python3 -I /Users/moon/Documents/brain-david/automation/three-category-viewer/three-category-viewer.py --summary)",
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/measure-bot.py)",
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/weekly-work-report.py)",
       "Bash(python3 -I /Users/moon/Documents/brain-david/automation/notebook-bot/weekly-work-report.py:*)",

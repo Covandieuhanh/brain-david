@@ -17,3 +17,4 @@ skills/productize/
 automation/facebook-page/
 skills/facebook-page/
 automation/number-field-website/
+automation/three-category-viewer/
