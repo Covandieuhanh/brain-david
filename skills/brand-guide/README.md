@@ -79,10 +79,10 @@ Khuôn ảnh bìa trang ngành: [automation/image-tools/industry-page/](../../au
 | Trang Facebook chính | ảnh chân dung, viền hoặc nền màu cam | một trong ba hướng ảnh bìa David chọn | Giải pháp công nghệ cho doanh nhân | chức danh đầy đủ và câu về đội ngũ |
 | Facebook cá nhân | cùng ảnh đại diện với trang chính | cùng ảnh bìa với trang chính | tên tài khoản do David tự đổi | bản 5 giây |
 | YouTube (kênh công khai hướng giải pháp công nghệ, tên hiện tại "David Trần - Trainer định hướng" giữ tới khi David tự đổi) | cùng ảnh đại diện | ảnh bìa khổ kênh, cùng hướng với Facebook | tên đích: David Cường - Cố vấn công nghệ | chỉnh sau khi David chọn hướng ảnh bìa |
-| TikTok | cùng ảnh đại diện | không có | David Cường | bản 5 giây |
+| TikTok `@giaiphapchodoanhnhan` (tài khoản mới, thay tài khoản cũ @davidsuckhoe) | ảnh chân dung cười nền nâu đồng David chọn ngày 05/12/2026 | không có | David Cường · Cố vấn công nghệ (TikTok chỉ cho đổi tên hiện 7 ngày một lần) | "Doanh nghiệp đưa công nghệ vào việc thật" xuống dòng "Bình luận số hoá nhận phiếu chẩn đoán" |
 | Đoạn mở đầu video | không có | không có | DAVID CƯỜNG | không có |
 
-AI chỉ chuẩn bị ảnh và chữ; David tự đổi tên, ảnh và phần giới thiệu trên tài khoản (luật không tự động vào mạng xã hội và quyền riêng tư của David).
+AI chỉ chuẩn bị ảnh và chữ; David tự đổi tên, ảnh và phần giới thiệu trên tài khoản (luật không tự động vào mạng xã hội và quyền riêng tư của David). Riêng hồ sơ TikTok ngày 05/12/2026, David yêu cầu và đồng ý cho AI cài tên, ảnh và tiểu sử trên Chrome cho lần đó; lần sau vẫn hỏi David trước.
 
 ## 8. Khuôn đọc từ tệp giá trị
 
