@@ -1,116 +1,125 @@
-"""Sinh hoạ tiết mặt trống đồng Đông Sơn và cờ Việt Nam bay, dạng SVG nội tuyến cho ảnh bìa.
+"""Hoạ tiết bản sắc Việt cho ảnh bìa: mặt trống đồng Ngọc Lũ thật đổi màu đồng, và cờ Việt Nam bay uốn lượn.
 
-Cách dùng: python3 drum-and-flag.py drum  (in phần thân SVG mặt trống, khung 600x624)
-           python3 drum-and-flag.py flag  (in phần thân SVG cờ, khung 200x200)
-Mặt trống vẽ bằng nét currentColor, nên màu và độ mờ đặt ở thẻ <svg> bên ngoài.
-Thẻ <svg> chứa hoạ tiết phải có lớp "background" để công cụ đo chữ bỏ qua.
+Mặt trống không tự vẽ phỏng (David 05/12/2026: "đã sử dụng hoạ tiết thì phải lấy chính xác hoạ tiết trống đồng").
+Nguồn: bản vẽ vector mặt trống Ngọc Lũ trên Wikimedia Commons, tác giả Ebaychatter0, giấy phép CC BY-SA 3.0
+(https://commons.wikimedia.org/wiki/File:Trong_Dong_Ngoc_Lu.svg). Khi đăng ảnh bìa có mặt trống, ghi nguồn này trong mô tả ảnh.
+Tệp nguồn không đưa lên repo; lệnh drum tự tải về khi chưa có (David đã cho phép tải ngày 05/12/2026).
+
+Cách dùng:
+  python3 drum-and-flag.py drum <thư mục nguồn> <màu, ví dụ #C8925E> <tệp ra .svg>
+  python3 drum-and-flag.py flag <tệp ra .png> [chiều rộng vải] [biên độ sóng] [số sóng] [pole|no-pole]
+Thẻ chứa hoạ tiết trong mẫu ảnh bìa phải có lớp "background" để công cụ đo chữ bỏ qua.
 """
 import math
+import pathlib
+import re
 import sys
+import urllib.request
+
+DRUM_SOURCE_URL = "https://commons.wikimedia.org/wiki/Special:FilePath/Trong_Dong_Ngoc_Lu.svg"
+DRUM_SOURCE_NAME = "ngoc-lu-drum.svg"
 
 
-def star_points(center_x, center_y, count, outer_radius, inner_radius, rotation=-90):
-    points = []
-    for index in range(2 * count):
-        radius = outer_radius if index % 2 == 0 else inner_radius
-        angle = math.radians(rotation + index * 180 / count)
-        points.append(f"{center_x + radius * math.cos(angle):.1f},{center_y + radius * math.sin(angle):.1f}")
-    return " ".join(points)
+def recolor_drum(source_folder, color, output_path):
+    """Đổi mọi màu nét và màu tô của mặt trống sang một màu đồng duy nhất, giữ nguyên hình nét gốc."""
+    source_path = pathlib.Path(source_folder) / DRUM_SOURCE_NAME
+    if not source_path.exists():
+        source_path.parent.mkdir(parents=True, exist_ok=True)
+        request = urllib.request.Request(DRUM_SOURCE_URL, headers={"User-Agent": "cover-design-script/1.0"})
+        source_path.write_bytes(urllib.request.urlopen(request, timeout=60).read())
+    text = source_path.read_text(encoding="utf-8")
+    if "<script" in text or "onload" in text:
+        raise SystemExit("Tệp nguồn mặt trống có mã chạy, dừng lại để kiểm tra.")
+    text = re.sub(r"(fill|stroke):#[0-9a-fA-F]{6}", lambda match: f"{match.group(1)}:{color}", text)
+    text = re.sub(r'(fill|stroke)="#[0-9a-fA-F]{3,6}"', lambda match: f'{match.group(1)}="{color}"', text)
+    text = text.replace("opacity:0.38829597", "opacity:0.9")  # ngôi sao giữa mặt trống hiện rõ như trên trống thật
+    closing = text.rstrip().rfind("</svg>")
+    text = text[:closing] + geometric_bands(color) + "\n</svg>\n"
+    pathlib.Path(output_path).write_text(text, encoding="utf-8")
 
 
-def ring(center_x, center_y, radius, stroke_width=1.4):
-    return f'<circle cx="{center_x}" cy="{center_y}" r="{radius}" fill="none" stroke-width="{stroke_width}"/>'
+def geometric_bands(color, center_x=498.9, center_y=498.4):
+    """Bản vẽ nguồn chỉ có các vành hình người, nhà sàn, hươu và chim Lạc; mặt trống Ngọc Lũ thật còn các vành
+    hoa văn hình học: vạch răng lược và vòng tròn có chấm giữa nối tiếp nhau. Hàm này vẽ các vành đó vào hai
+    khoảng trống của bản vẽ nguồn (bán kính 140–200 quanh ngôi sao và 420–490 ngoài vành chim), không đè lên nét gốc."""
+    parts = [f'<g fill="none" stroke="{color}" stroke-width="1.2">']
 
+    def ring(radius):
+        parts.append(f'<circle cx="{center_x}" cy="{center_y}" r="{radius}"/>')
 
-def radial_ticks(center_x, center_y, inner_radius, outer_radius, count):
-    parts = []
-    for index in range(count):
-        angle = 2 * math.pi * index / count
-        parts.append(
-            f'<line x1="{center_x + inner_radius * math.cos(angle):.1f}" y1="{center_y + inner_radius * math.sin(angle):.1f}" '
-            f'x2="{center_x + outer_radius * math.cos(angle):.1f}" y2="{center_y + outer_radius * math.sin(angle):.1f}" stroke-width="1"/>')
-    return parts
+    def comb(inner_radius, outer_radius, count):
+        for index in range(count):
+            angle = 2 * math.pi * index / count
+            parts.append(f'<line x1="{center_x + inner_radius * math.cos(angle):.1f}" y1="{center_y + inner_radius * math.sin(angle):.1f}" '
+                         f'x2="{center_x + outer_radius * math.cos(angle):.1f}" y2="{center_y + outer_radius * math.sin(angle):.1f}"/>')
 
+    def circle_chain(radius, small_radius):
+        count = int(2 * math.pi * radius / (2 * small_radius + 2))
+        for index in range(count):
+            angle = 2 * math.pi * index / count
+            x, y = center_x + radius * math.cos(angle), center_y + radius * math.sin(angle)
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{small_radius}"/>'
+                         f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2" fill="{color}" stroke="none"/>')
 
-# Chim Lạc: đầu tròn tách khỏi thân, mỏ dài, mào ngả sau, một cánh cong vút lên, đuôi xoè; lưng hướng ra ngoài vành.
-BIRD = ('<g transform="translate({x:.1f},{y:.1f}) rotate({rotation:.1f}) scale(1.15)">'
-        '<path d="M-22,2 C-10,-6 6,-8 14,-4 C18,-2 18,2 14,3 C4,8 -10,8 -22,2 Z" fill="currentColor" stroke="none"/>'
-        '<circle cx="15" cy="-6" r="6" fill="currentColor" stroke="none"/>'
-        '<path d="M19,-8 L48,-5 L19,-3.5 Z" fill="currentColor" stroke="none"/>'
-        '<path d="M10,-6 C4,-15 -6,-19 -16,-19 C-7,-13 -1,-9 5,-5 Z" fill="currentColor" stroke="none" opacity=".8"/>'
-        '<path d="M3,-5 C-1,-19 -12,-30 -28,-34 C-21,-23 -16,-12 -11,-3 Z" fill="currentColor" stroke="none"/>'
-        '<path d="M-22,2 C-30,-2 -36,-6 -42,-12 M-22,2 C-31,2 -38,1 -46,0 M-22,2 C-30,6 -36,10 -41,15" stroke-width="2" fill="none"/>'
-        '</g>')
-
-
-def drum(center_x=300, center_y=312):
-    parts = [f'<polygon points="{star_points(center_x, center_y, 14, 74, 24)}" fill="currentColor" stroke="none" opacity=".75"/>']
-    # Vạch lông công giữa các cánh sao.
-    for index in range(14):
-        angle = math.radians(-90 + (index + .5) * 360 / 14)
-        parts.append(
-            f'<line x1="{center_x + 30 * math.cos(angle):.1f}" y1="{center_y + 30 * math.sin(angle):.1f}" '
-            f'x2="{center_x + 66 * math.cos(angle):.1f}" y2="{center_y + 66 * math.sin(angle):.1f}" stroke-width="1.2" stroke-dasharray="3 4"/>')
-    parts += [ring(center_x, center_y, radius) for radius in (80, 86)]
-    # Chuỗi vòng tròn tiếp tuyến có chấm giữa.
-    for index in range(30):
-        angle = 2 * math.pi * index / 30
-        x, y = center_x + 97 * math.cos(angle), center_y + 97 * math.sin(angle)
-        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="none" stroke-width="1.2"/>'
-                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2" fill="currentColor" stroke="none"/>')
-    parts += [ring(center_x, center_y, radius) for radius in (108, 114)]
-    parts += radial_ticks(center_x, center_y, 114, 128, 120)
-    parts += [ring(center_x, center_y, radius) for radius in (128, 134)]
-    for index in range(10):
-        angle = 2 * math.pi * index / 10
-        parts.append(BIRD.format(x=center_x + 170 * math.cos(angle), y=center_y + 170 * math.sin(angle),
-                                 rotation=math.degrees(angle) + 90))
-    parts += [ring(center_x, center_y, radius) for radius in (206, 212)]
-    # Dải răng cưa.
-    zigzag = []
-    for index in range(145):
-        angle = 2 * math.pi * index / 144
-        radius = 214 if index % 2 == 0 else 228
-        zigzag.append(f"{center_x + radius * math.cos(angle):.1f},{center_y + radius * math.sin(angle):.1f}")
-    parts.append(f'<polyline points="{" ".join(zigzag)}" fill="none" stroke-width="1.2"/>')
-    parts += [ring(center_x, center_y, radius) for radius in (230, 236)]
-    # Chuỗi vòng tròn đồng tâm nhỏ.
-    for index in range(64):
-        angle = 2 * math.pi * index / 64
-        x, y = center_x + 248 * math.cos(angle), center_y + 248 * math.sin(angle)
-        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" fill="none" stroke-width="1.1"/>'
-                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="none" stroke-width="1"/>')
-    parts += [ring(center_x, center_y, radius) for radius in (260, 266)]
-    parts += radial_ticks(center_x, center_y, 266, 280, 160)
-    parts += [ring(center_x, center_y, radius, 1.6) for radius in (280, 290)]
+    ring(141); comb(141, 157, 180); ring(158); circle_chain(173, 8.5); ring(189); comb(189, 199, 150)
+    ring(422); comb(422, 438, 240); ring(440); circle_chain(453, 9.5); ring(467); comb(467, 482, 260); ring(484)
+    parts.append('</g>')
     return "\n".join(parts)
 
 
-def flag(width=180, height=120, amplitude=5):
-    """Cờ đỏ sao vàng gợn sóng, cán cờ bên trái; màu đúng chuẩn đỏ #DA251D, vàng #FFFF00."""
-    steps = 40
+def star_polygon(center_x, center_y, outer_radius):
+    points = []
+    for index in range(10):
+        radius = outer_radius if index % 2 == 0 else outer_radius * 0.382
+        angle = math.radians(-90 + index * 36)
+        points.append((center_x + radius * math.cos(angle), center_y + radius * math.sin(angle)))
+    return points
 
-    def wave_offset(x):
-        return amplitude * math.sin(2 * math.pi * x / width * 1.15 + .3) * (x / width * 0.8 + .2)
 
-    top_edge = [(x, 14 + wave_offset(x)) for x in (width * index / steps for index in range(steps + 1))]
-    bottom_edge = [(x, 14 + height + wave_offset(x) * 1.1) for x in (width * index / steps for index in reversed(range(steps + 1)))]
-    path_data = "M" + " L".join(f"{x + 8:.1f},{y:.1f}" for x, y in top_edge + bottom_edge) + " Z"
-    star_x, star_y = width / 2 + 8, 14 + height / 2 + wave_offset(width / 2)
-    stops = []
-    for index in range(11):
-        offset = index / 10
-        shade = math.sin(2 * math.pi * offset * 1.15 + .3 + math.pi / 2)
-        color = "#000" if shade < 0 else "#fff"
-        stops.append(f'<stop offset="{offset:.2f}" stop-color="{color}" stop-opacity="{abs(shade) * 0.10:.2f}"/>')
-    return f'''<defs><linearGradient id="flag-shade" x1="0" x2="1" y1="0" y2="0">{"".join(stops)}</linearGradient>
-<clipPath id="flag-shape"><path d="{path_data}"/></clipPath></defs>
-<rect x="2" y="2" width="4" height="{height + 70}" rx="2" fill="#9C7A55"/>
-<circle cx="4" cy="3" r="5" fill="#C9A16E"/>
-<g clip-path="url(#flag-shape)"><rect x="0" y="0" width="{width + 20}" height="{height + 40}" fill="#DA251D"/>
-<polygon points="{star_points(star_x, star_y, 5, height * 0.30, height * 0.30 * 0.382)}" fill="#FFFF00"/>
-<rect x="8" y="0" width="{width}" height="{height + 40}" fill="url(#flag-shade)"/></g>'''
+def waving_flag(output_path, width=600, amplitude=34, waves=1.7, with_pole=True):
+    """Cờ đỏ sao vàng tỉ lệ 3:2, màu chuẩn đỏ #DA251D và vàng #FFFF00, xuất PNG nền trong suốt.
+    Vẽ lá cờ phẳng gấp ba lần cỡ ra, rồi dịch từng cột điểm ảnh theo sóng: ngôi sao uốn theo vải,
+    biên độ tăng dần về phía mép bay, mỗi cột được làm sáng hoặc tối theo độ dốc sóng để thành nếp vải."""
+    from PIL import Image, ImageDraw
+    scale = 3
+    flag_width = int(width * scale)
+    flag_height = int(flag_width * 2 / 3)
+    flat = Image.new("RGB", (flag_width, flag_height), "#DA251D")
+    ImageDraw.Draw(flat).polygon(star_polygon(flag_width / 2, flag_height / 2, flag_height * 0.30), fill="#FFFF00")
+    pole_space = int((28 if with_pole else 0) * scale)
+    margin = int(amplitude * scale * 1.3 + 8 * scale)
+    canvas_height = flag_height + 2 * margin + (int(120 * scale) if with_pole else 0)
+    canvas = Image.new("RGBA", (flag_width + pole_space + 4 * scale, canvas_height), (0, 0, 0, 0))
+    white = Image.new("RGB", (1, flag_height), "#FFFFFF")
+    black = Image.new("RGB", (1, flag_height), "#000000")
+    for x in range(flag_width):
+        progress = x / flag_width
+        phase = 2 * math.pi * waves * progress
+        envelope = 0.15 + 0.85 * progress
+        offset = amplitude * scale * envelope * math.sin(phase)
+        slope = math.cos(phase) * envelope
+        squeeze = 1 - 0.06 * envelope * abs(math.sin(phase + 0.6))
+        column = flat.crop((x, 0, x + 1, flag_height))
+        column = Image.blend(column, white if slope > 0 else black, min(0.32, abs(slope) * 0.28))
+        column_height = max(1, int(flag_height * squeeze))
+        column = column.resize((1, column_height))
+        top = int(margin + offset + (flag_height - column_height) / 2)
+        canvas.paste(column, (pole_space + x, top))
+    if with_pole:
+        draw = ImageDraw.Draw(canvas)
+        draw.rounded_rectangle((8 * scale, 6 * scale, 15 * scale, canvas_height - 6 * scale), radius=4 * scale, fill="#B08A5E")
+        draw.ellipse((4 * scale, 0, 19 * scale, 15 * scale), fill="#D8B27A")
+    canvas = canvas.resize((canvas.width // scale, canvas.height // scale), Image.LANCZOS)
+    canvas.save(output_path)
 
 
 if __name__ == "__main__":
-    print(drum() if sys.argv[1] == "drum" else flag())
+    command = sys.argv[1]
+    if command == "drum":
+        recolor_drum(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif command == "flag":
+        arguments = sys.argv[3:] + [None] * 4
+        waving_flag(sys.argv[2], width=int(arguments[0] or 600), amplitude=float(arguments[1] or 34),
+                    waves=float(arguments[2] or 1.7), with_pole=(arguments[3] or "pole") == "pole")
+    else:
+        raise SystemExit("Lệnh phải là drum hoặc flag.")
