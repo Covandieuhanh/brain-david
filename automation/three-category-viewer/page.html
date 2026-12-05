@@ -287,7 +287,8 @@ function tasksBlock(category, tasks, emptyText) {
   for (const task of tasks.todo) {
     block.append(item(category + "-todo-" + sourceKey(task.source), task.title, "hạn " + task.due_text, task.reason, task.due_in_days < 0,
       [{ label: "Tiến độ đã ghi", lines: task.detail.slice(-4) },
-       { label: task.solution_from_notebook ? "Giải pháp (thư ký ghi)" : "Giải pháp", solution: task.solution },
+       task.solution_from_notebook ? { label: "Giải pháp (thư ký ghi)", solution: task.solution }
+         : { label: "Giải pháp: thư ký chưa ghi cho việc này", lines: ["Gợi ý chung của máy: " + task.solution, "Nhắn thư ký tiến độ hoặc cách gỡ, thư ký sẽ ghi giải pháp riêng."] },
        { label: "Phạm trù", lines: [task.category_from_notebook ? category + " (thư ký ghi)" : category + " (máy xếp theo nội dung việc; sai thì nhắn thư ký đổi)"] }],
       task.source));
   }
