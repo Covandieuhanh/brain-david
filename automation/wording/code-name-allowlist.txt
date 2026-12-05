@@ -2,7 +2,7 @@
 # Mỗi dòng một hoặc nhiều tên, ngăn bằng dấu cách. Chỉ thêm tên do bên ngoài quy định, không thêm tên tự đặt.
 aac abspath api argparse args argv astype async auth autocorrelation autojunk autoresizing awk basename bitrate boolean bootout br busiest callout cd 
 chdir checksum chmod cli cmake codec com concat const contextmanager coordinator cp crf cropped crossfade crypto csv cuda cv cwd cx cy darwin 
-dasharray dashoffset datetime def defaultdict descriptors dest devnull diarization dict difflib dirname doctype dotall download dpkg dropped earlier 
+dasharray dashoffset datetime def defaultdict descriptor descriptors dest devnull diarization dict difflib dirname doctype dotall download dpkg dropped earlier 
 editable elif email encoder encoding endswith enqueue enum eof esac esbuild etree euo eval exe exec expanduser expo fcntl ffmpeg ffprobe fft filename 
 fileno findall finditer fnmatch fps frombuffer fromisoformat fromkeys fromtimestamp fsync fullmatch fullscreen func getmtime getsize ggml gh glob 
 goto gpt greatest grep gt gtimeout hardcopy hashlib heard held hexdigest homebrew howto href http https ignorecase importlib info init inline int 
@@ -42,3 +42,4 @@ getchannel putalpha lanczos
 getpixel
 dns ipaddress deque maxlen popleft popitem ip rfile
 dataset onkeydown commonpath casefold toordinal monthrange paid planned
+wronly

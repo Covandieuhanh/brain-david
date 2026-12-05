@@ -1,0 +1,218 @@
+{
+ "description": "Mười hai yêu cầu mẫu ở mười hai ngành, viết trước bảng luật, kèm đáp án giải pháp ưu tiên một (số của giải pháp trong chín giải pháp theo chín số). Sai thì sửa bảng luật, không sửa đáp án. Ngành chỉ nằm ở đây để kiểm, không đứng trên trang.",
+ "samples": [
+  {
+   "industry": "chăm sóc sắc đẹp",
+   "text": "Khách làm xong liệu trình là mất hút, không quay lại, cũng chẳng ai giới thiệu thêm người mới. Tôi muốn giữ khách cũ.",
+   "choices": [],
+   "expected": 9
+  },
+  {
+   "industry": "nhà hàng",
+   "text": "Tiền quảng cáo facebook mỗi tháng 20 triệu mà không biết kênh nào ra khách, bài đăng thì nhạt, ít người biết tới quán.",
+   "choices": [],
+   "expected": 3
+  },
+  {
+   "industry": "bán quần áo trên mạng",
+   "text": "Inbox từ facebook, zalo, tiktok đổ về lung tung, nhân viên trả lời sót khách, nhiều người hỏi xong không ai rep.",
+   "choices": [],
+   "expected": 1
+  },
+  {
+   "industry": "nội thất",
+   "text": "Khách hỏi giá xong im luôn, báo giá rồi không ai theo, không biết tháng này doanh thu được bao nhiêu, tiền cọc ghi lung tung.",
+   "choices": [],
+   "expected": 4
+  },
+  {
+   "industry": "nha khoa",
+   "text": "Nhân viên mỗi người làm một kiểu, việc giao xong bị trôi, tôi phải có mặt thì phòng khám mới chạy đúng.",
+   "choices": [],
+   "expected": 6
+  },
+  {
+   "industry": "trung tâm ngoại ngữ",
+   "text": "Muốn mở thêm khoá học mới và đổi học phí nhưng không biết khoá nào có lãi thật, đối thủ gần đó vừa giảm giá.",
+   "choices": [],
+   "expected": 5
+  },
+  {
+   "industry": "môi giới bất động sản",
+   "text": "Cộng tác viên đòi chia hoa hồng cao hơn, mỗi lần thoả thuận một kiểu, không có hợp đồng rõ ràng, hai bên nhớ khác nhau.",
+   "choices": [],
+   "expected": 2
+  },
+  {
+   "industry": "xưởng may",
+   "text": "toi khong biet minh dang co bao nhieu tai san, no bao nhieu, so lieu ghi nhieu cho, lo thang sau hut tien tra luong",
+   "choices": [],
+   "expected": 7
+  },
+  {
+   "industry": "nông sản",
+   "text": "Công ty 20 người mà mỗi người hiểu hướng đi một kiểu, nhân viên báo một giá quản lý báo giá khác, chính sách không có văn bản, muốn có một trang nhìn số tổng.",
+   "choices": [],
+   "expected": 8
+  },
+  {
+   "industry": "vận tải",
+   "text": "Khách nợ cước nhiều, hẹn trả rồi quên, tôi muốn biết tháng này khoản nào sẽ thu về được và nhắc thu tiền cho đều.",
+   "choices": [],
+   "expected": 1
+  },
+  {
+   "industry": "lưu trú du lịch",
+   "text": "Có người rủ góp vốn mở thêm cơ sở thứ hai, tôi không biết có nên đầu tư không, cần so sánh cơ hội và tính dòng tiền dài hạn.",
+   "choices": [],
+   "expected": 7
+  },
+  {
+   "industry": "dịch vụ thiết kế",
+   "text": "Mới mở dịch vụ, chưa ai biết tới, không biết nói gì với khách cho hay, muốn xây kênh và làm thương hiệu.",
+   "choices": [],
+   "expected": 3
+  }
+ ],
+ "vague_samples": [
+  {
+   "text": "tôi muốn phát triển công ty",
+   "choices": []
+  },
+  {
+   "text": "tư vấn giúp",
+   "choices": []
+  },
+  {
+   "text": "Dạo này kinh doanh khó quá, ko biết làm sao.",
+   "choices": []
+  },
+  {
+   "text": "Muốn làm ăn tốt hơn.",
+   "choices": []
+  }
+ ],
+ "regression_samples": [
+  {
+   "industry": "sửa xe",
+   "text": "khach nhan tin hoi gia nhieu ma toi tra loi sot, muon tim them khach moi",
+   "choices": [],
+   "expected": 1
+  },
+  {
+   "industry": "cà phê",
+   "text": "Ba bạn pha chế mỗi người làm một kiểu, ly lúc ngon lúc dở, tôi cần quy trình chuẩn.",
+   "choices": [],
+   "expected": 6
+  },
+  {
+   "industry": "phần mềm",
+   "text": "Khách ép giá, báo giá xong lại đòi bớt, làm hợp đồng mất cả tuần.",
+   "choices": [],
+   "expected": 2
+  },
+  {
+   "industry": "vật liệu xây dựng",
+   "text": "khach mua chiu hen tra ma quen, toi phai di nhac hoai",
+   "choices": [],
+   "expected": 1
+  },
+  {
+   "industry": "phòng tập",
+   "text": "Hội viên tháng đầu hăng, tháng thứ ba bỏ gần hết, muốn họ quay lại và rủ bạn",
+   "choices": [],
+   "expected": 9
+  },
+  {
+   "industry": "mẹ và bé",
+   "text": "thử bán sữa giá khác xem bán chạy hơn ko, xem shop bên cạnh giá nào",
+   "choices": [],
+   "expected": 5
+  },
+  {
+   "industry": "du lịch",
+   "text": "Khách hỏi tour nhiều mà chốt ít, muốn biết tuần sau chốt được bao nhiêu, thu cọc",
+   "choices": [],
+   "expected": 4
+  },
+  {
+   "industry": "xưởng in",
+   "text": "chay quang cao facebook va xay dung thuong hieu",
+   "choices": [],
+   "expected": 3
+  },
+  {
+   "industry": "trang trại",
+   "text": "Lo dòng tiền, nợ ngân hàng nhiều, không biết có nên đầu tư thêm đất không.",
+   "choices": [],
+   "expected": 7
+  },
+  {
+   "industry": "kế toán",
+   "text": "Cần chốt hướng đi cả năm, chính sách giá, và một trang xem số tổng.",
+   "choices": [],
+   "expected": 8
+  },
+  {
+   "industry": "tiệm tóc",
+   "text": "Khách nhắn tin hỏi giá trên Zalo với Facebook nhiều quá, mình trả lời ko kịp nên sót khách hoài. Tiệm tóc có 2 thợ thôi.",
+   "choices": [],
+   "expected": 1
+  },
+  {
+   "industry": "điện máy",
+   "text": "Khách vô hỏi mua tủ lạnh, máy giặt xong cứ để đó, nhân viên ko theo tới chốt đơn, mình cũng ko biết tháng sau bán dc bao nhiêu tiền.",
+   "choices": [],
+   "expected": 4
+  },
+  {
+   "industry": "xuất khẩu",
+   "text": "Cong ty xuat khau ca phe cua em dang bi doi tac nuoc ngoai ep gia, can thuong luong gia va soan hop dong cho chat che.",
+   "choices": [],
+   "expected": 2
+  },
+  {
+   "industry": "tiệm bánh",
+   "text": "Tiệm bánh mình muốn đăng bài lên fanpage và chạy quảng cáo để nhiều người biết tên tiệm hơn.",
+   "choices": [],
+   "expected": 3
+  },
+  {
+   "industry": "mầm non tư",
+   "text": "Trường mầm non của mình có 60 nhân viên, cô nào làm cũng một kiểu, chưa có quy trình chuẩn, tôi muốn giao việc cho rõ ràng.",
+   "choices": [],
+   "expected": 6
+  },
+  {
+   "industry": "nhà thuốc",
+   "text": "Nhà thuốc muốn thử tăng giá vài mặt hàng xem khách còn mua ko, với coi nhà thuốc bên cạnh bán giá bao nhiêu.",
+   "choices": [],
+   "expected": 5
+  },
+  {
+   "industry": "đại lý bảo hiểm",
+   "text": "Khách cũ mua bảo hiểm xong là biến mất luôn, tôi muốn họ gia hạn với giới thiệu bạn bè cho mình.",
+   "choices": [],
+   "expected": 9
+  },
+  {
+   "industry": "sự kiện",
+   "text": "Cty sự kiện 30 ng, tiền khách trả chậm, nợ nhà cung cấp nữa, ko biết tháng sau dòng tiền còn bao nhiêu.",
+   "choices": [],
+   "expected": 7
+  },
+  {
+   "industry": "hoa",
+   "text": "Shop hoa nhỏ của mình, mình muốn có một trang xem tổng doanh thu cả tuần để quyết định hướng đi cho cả năm.",
+   "choices": [],
+   "expected": 8
+  },
+  {
+   "industry": "garage ô tô",
+   "text": "Garage mình khách hẹn trả tiền sau mà quên hoài, thu tiền khó quá, muốn có cách nhắc khách trả dc ko.",
+   "choices": [],
+   "expected": 1
+  }
+ ],
+ "regression_description": "Hai mươi câu từ báo cáo của hai AI đóng vai khách (lượt một và lượt hai, 06/12/2026), giữ để kiểm lỗi quay lại; không tính vào tiêu chí mười hai mẫu."
+}

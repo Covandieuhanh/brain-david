@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiết kế giải pháp cho doanh nghiệp</title>
+<meta name="description" content="Kể vấn đề doanh nghiệp đang gặp, nhận ngay ba giải pháp nên làm trước, kèm việc làm trong 7 ngày.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2EEE6;--ink:#111111;--ink-soft:#7A716A;--copper:#D97757;--line:#D9D2C5;--card:#FBF9F5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 72px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{white-space:nowrap;font:600 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.brand span{color:var(--copper)}
+.header-note{color:var(--ink-soft);font-size:13px;text-align:right}
+.hero{padding:48px 0 28px}
+.eyebrow{font:600 14px/1.5 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);margin:0 0 14px}
+h1{font:700 clamp(38px,7vw,68px)/.98 "Barlow Condensed",sans-serif;margin:0 0 18px;text-transform:uppercase}
+.lead{font-size:18px;color:#3a3530;max-width:34em;margin:0}
+.step{margin:30px 0 0}
+.step-title{font:700 22px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+.step-title span{color:var(--copper)}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;outline:none}
+textarea{min-height:120px;resize:vertical}
+textarea:focus,input[type=text]:focus{border-color:var(--copper)}
+.choices{display:grid;gap:8px}
+.choice{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer}
+.choice input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--copper)}
+.choice:has(input:checked){border-color:var(--copper)}
+button{font:600 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:17px 30px;cursor:pointer;margin-top:24px;width:100%}
+button:hover{background:var(--copper)}
+button:disabled{opacity:.5;cursor:wait}
+.error{color:#a3321c;font-size:15px;min-height:1.6em;margin:10px 0 0}
+.notice{background:var(--card);border-left:4px solid var(--copper);padding:14px 16px;margin-top:28px}
+.results{margin-top:40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 22px 18px}
+.card.first{border:2px solid var(--copper)}
+.priority{font:600 14px/1.4 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin:0 0 6px}
+.card h2{font:700 28px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px;text-transform:uppercase}
+.plain-name{margin:0 0 12px;color:#3a3530;font-weight:500}
+.label{font:600 13px/1.6 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:12px 0 2px}
+.card p{margin:0}
+.card ol{margin:4px 0 0;padding-left:20px}
+.contact{margin-top:40px;background:var(--ink);color:var(--paper);border-radius:8px;padding:26px 22px}
+.contact h2{font:700 30px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 8px}
+.contact p{margin:0 0 14px;color:#d8d0c4}
+.contact label{display:block;margin:12px 0 4px;font-size:15px}
+.contact .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#d8d0c4}
+.contact .check input{width:18px;height:18px;margin-top:3px;accent-color:var(--copper)}
+.contact button{background:var(--copper);color:var(--ink)}
+.contact button:hover{background:var(--paper)}
+.contact .error{color:#ffb39a}
+.saved{font-size:18px;color:var(--paper)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
+@media (min-width:720px){button{width:auto}.choices{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:no-preference){.card{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Thiết kế <span>giải pháp</span></div>
+    <div class="header-note">Miễn phí · khoảng 2 phút</div>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">Cho chủ doanh nghiệp mọi quy mô</p>
+    <h1>Doanh nghiệp của bạn đang vướng ở đâu?</h1>
+    <p class="lead">Kể vài dòng hoặc tích vào câu đúng với bạn. Trang gợi ý ba giải pháp nên làm trước, kèm việc làm được ngay trong 7 ngày.</p>
+  </div>
+
+  <form id="form" novalidate>
+    <div class="step">
+      <p class="step-title"><span>1.</span> Kể bằng lời của bạn</p>
+      <textarea id="text" maxlength="1500" placeholder="Ví dụ: khách hỏi giá xong im luôn, không ai theo, tôi không biết tháng này bán được bao nhiêu."></textarea>
+    </div>
+    <div class="step">
+      <p class="step-title"><span>2.</span> Tích những câu đúng với bạn</p>
+      <div class="choices" id="choices"></div>
+    </div>
+    <button type="submit" id="submit" disabled>Xem giải pháp phù hợp</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+
+  <div class="notice" id="notice" hidden></div>
+  <div class="results" id="results" hidden></div>
+
+  <section class="contact" id="contact" hidden>
+    <h2>Muốn được hướng dẫn làm?</h2>
+    <p>Để lại tên và cách liên hệ, chúng tôi sẽ chủ động liên hệ bạn để làm cùng giải pháp ưu tiên một.</p>
+    <form id="lead-form" novalidate>
+      <label for="name">Tên của bạn</label>
+      <input type="text" id="name" maxlength="80" autocomplete="name">
+      <label for="contact-info">Số điện thoại, Zalo hoặc email</label>
+      <input type="text" id="contact-info" maxlength="80" autocomplete="tel">
+      <label for="need">Nhu cầu thêm (không bắt buộc)</label>
+      <textarea id="need" maxlength="1500"></textarea>
+      <label class="check"><input type="checkbox" id="consent"> <span>Tôi đồng ý lưu tên, cách liên hệ và nhu cầu trên để được liên hệ tư vấn. Thông tin không chia sẻ cho bên khác.</span></label>
+      <button type="submit" id="lead-submit">Gửi thông tin</button>
+      <p class="error" id="lead-error" role="alert"></p>
+    </form>
+  </section>
+
+  <footer>
+    Gợi ý dựa trên luật cố định: cùng một mô tả luôn ra cùng một kết quả. Phần mô tả và câu chọn không được lưu; chỉ khi bạn tự gửi thông tin liên hệ thì thông tin đó mới được lưu.
+  </footer>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>
