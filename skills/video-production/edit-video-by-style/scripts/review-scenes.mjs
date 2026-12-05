@@ -356,23 +356,36 @@ for (let index = 1; index < sequence.length; index++) {
     collect(list);
     for (const photo of photos) if (!fs.existsSync(path.join(projectDirectory, 'motion/public/images', photo))) addFinding('P0', 0, 'ảnh', `"${photo}" không có trong motion/public/images`, 'chép ảnh (added-images/) vào public/images hoặc sửa tên');
   }
-  // Đối chiếu lịch sử khi phiên dựng có yêu cầu. Không lấy độ mới làm tiêu chí chọn cảnh.
-  // TẬN DỤNG KHO, ĐỔI HIỆU ỨNG (David 22/11/2026: "học nhiều mà không thấy ứng dụng được thì phí quá" — rồi: không cần luật cố định,
-  // dùng tự do, đa dạng mà gọn): nhắc (P1, không chặn) khi video gần như lặp lại các kiểu của 3 tập gần nhất trong ~/Movies.
-  if (process.env.SCENE_COMPARISON_DIRECTORY) {
-    const visualGroup = visualGroupOf;
-    const currentGroups = new Set(list.map(flat).filter((scene) => !FIXED_TYPES.has(scene.type)).map(visualGroup));
-    const rootDirectory = process.env.SCENE_COMPARISON_DIRECTORY, recentScenes = [];
-    const scan = (directory, depth) => { try { for (const name of fs.readdirSync(directory)) {
-      const scenesPath = path.join(directory, name, ...depth, 'motion/src/scenes.js');
-      if (fs.existsSync(scenesPath) && path.resolve(path.join(directory, name, ...depth)) !== projectDirectory && !/^episode-thu-/.test(name)) recentScenes.push([fs.statSync(scenesPath).mtimeMs, scenesPath]); } } catch {} };
-    scan(rootDirectory, ['2-full-version']); scan(path.join(rootDirectory, 'vlog'), []);
-    const topThree = recentScenes.sort((first, second) => second[0] - first[0]).slice(0, 3), used = new Set();
-    for (const [, scenesPath] of topThree) try { for (const scene of ((await import(pathToFileURL(scenesPath).href)).SCENES || []).map(flat)) if (!FIXED_TYPES.has(scene.type)) used.add(visualGroup(scene)); } catch {}
-    const newKinds = [...currentGroups].filter((group) => !used.has(group));
-    if (topThree.length && currentGroups.size && !newKinds.length)
-      addFinding('P2', 0, 'cả video', `chỉ ${newKinds.length} kiểu khác ${topThree.length} tập gần nhất (${newKinds.join(', ') || 'không có'}) — video sẽ trông giống các tập trước`,
-        'đổi hiệu ứng / chuyển cảnh bằng kiểu khác trong kho (layout-design/layout.md, custom/ của khuôn) hoặc tự viết, giữ gọn');
+  // ĐỘ ĐA DẠNG THEO NỘI DUNG (David 05/12/2026: "học nhiều thì cần áp dụng được cho các nội dung … hiệu ứng và motion cần đa dạng"):
+  // mỗi lần soát đều so với tập gần nhất trong ~/Movies/videos (hoặc SCENE_COMPARISON_DIRECTORY). Đa dạng đến từ nội dung, không từ chỉ tiêu:
+  // lặp tập trước chỉ bị chặn khi lời có tín hiệu của kiểu đã duyệt mà kịch bản bỏ qua (khối tín hiệu bên dưới ghi vào UNUSED_SIGNALS).
+  globalThis.VARIETY_REPEAT = null;
+  {
+    const rootDirectory = process.env.SCENE_COMPARISON_DIRECTORY || path.join(process.env.HOME || '', 'Movies/videos'), recentScenes = [];
+    const scan = (directory, depth) => { if (depth > 3) return; let names = []; try { names = fs.readdirSync(directory); } catch { return; }
+      for (const name of names) { if (name.startsWith('.') || /^episode-thu-|node_modules|^source$|^media$|^3-highlights$/.test(name)) continue;
+        const candidate = path.join(directory, name); const scenesPath = path.join(candidate, 'motion/src/scenes.js');
+        if (fs.existsSync(scenesPath)) { if (path.resolve(candidate) !== projectDirectory) recentScenes.push([fs.statSync(scenesPath).mtimeMs, scenesPath, candidate]); }
+        else { try { if (fs.statSync(candidate).isDirectory()) scan(candidate, depth + 1); } catch {} } } };
+    scan(rootDirectory, 0);
+    const recentThree = recentScenes.sort((first, second) => second[0] - first[0]).slice(0, 3);
+    const kindOf = (scene) => scene.type === 'layout' && scene.variant === 'side-card' ? 'layout:side-card' : usageOf(scene);
+    const NOT_COUNTED = new Set([...FIXED_TYPES, 'captions', 'lower', 'endCard', 'cover', 'stage', 'sides', 'emphasis', 'pow']);
+    const current = new Set(visualContentScenes.filter((scene) => !NOT_COUNTED.has(scene.type)).map(kindOf));
+    // so với từng tập trong ba tập gần nhất, lấy tập trùng nhiều nhất
+    if (current.size >= 3) for (const previous of recentThree) {
+      let previousKinds = new Set();
+      try { previousKinds = new Set(((await import(pathToFileURL(previous[1]).href)).SCENES || []).map(flat).filter((scene) => !NOT_COUNTED.has(scene.type)).map(kindOf)); } catch {}
+      const shared = [...current].filter((kind) => previousKinds.has(kind)), fresh = [...current].filter((kind) => !previousKinds.has(kind));
+      const ratio = shared.length / current.size;
+      if (previousKinds.size && ratio >= 0.7 && ratio > (globalThis.VARIETY_REPEAT?.ratio ?? 0))
+        globalThis.VARIETY_REPEAT = {previous: path.relative(rootDirectory, previous[2]), shared, fresh, ratio};
+    }
+    // một nhóm hình chiếm quá nhiều cảnh nội dung
+    const counted = visualContentScenes.filter((scene) => !NOT_COUNTED.has(scene.type)), byKind = new Map();
+    for (const scene of counted) byKind.set(kindOf(scene), [...(byKind.get(kindOf(scene)) || []), scene]);
+    for (const [kind, scenes] of byKind) if (counted.length >= 6 && scenes.length / counted.length > 0.34)
+      addFinding('P1', scenes[0].start, 'cả video', `${kind} chiếm ${scenes.length}/${counted.length} cảnh nội dung`, 'xem lại từng ý theo bảng 4c của selection-guide.md: ý nào có dạng khớp kiểu khác trong kho thì kể bằng kiểu đó');
   }
 }
 // KHO ĐÃ HỌC CÓ TÍN HIỆU MÀ KHÔNG DÙNG (khuôn dựng duy nhất, David duyệt 30/11/2026): lời có dạng khớp một kiểu đã học mà kịch bản
@@ -382,6 +395,9 @@ for (let index = 1; index < sequence.length; index++) {
   try { captions = ((await importSource('captions.js')).default || []).map((caption) => ({at: caption.start, text: String(caption.text || '')})); } catch {}
   if (!captions.length) try { captions = ((await importSource('cut-list.js')).SUBTITLES || []).map((caption) => ({at: caption.start, text: String(caption.text || '')})); } catch {}
   const flatScenes = list.map(flat), anyScene = (predicate) => flatScenes.some(predicate);
+  // ranh giới chữ theo Unicode: \b của JavaScript chỉ hiểu chữ không dấu, nên bỏ sót chữ như "nhỏ"
+  const word = (source) => new RegExp(`(?<!\\p{L})(?:${source})(?!\\p{L})`, 'iu');
+  const hasDrawing = (...names) => anyScene((scene) => scene.type === 'drawing' && names.includes(scene.drawing));
   const hasVariant = (variant) => anyScene((scene) => scene.type === 'layout' && (scene.variant || 'person-box') === variant);
   const count = (pattern) => captions.filter((caption) => pattern.test(caption.text));
   const SIGNALS = [
@@ -389,9 +405,27 @@ for (let index = 1; index < sequence.length; index++) {
     [count(/\b(đừng|thay vì|sai|không nên)\b/i), 2, hasVariant('right-or-wrong') || anyScene((scene) => scene.type === 'illustration' && scene.mode === 'versus'), 'layout right-or-wrong · illus vs'],
     [count(/\b(đầu tiên|tiếp theo|sau đó|cuối cùng|thứ nhất|thứ hai|bước)\b/i), 3, anyScene((scene) => (scene.type === 'diagram' && scene.mode === 'chain') || ['side-card', 'progress', 'contents'].includes(scene.variant) || (scene.type === 'illustration' && ['list', 'flow'].includes(scene.mode))), 'diagram chain · layout side-card / progress'],
     [count(/\b(không phải|mà là|trước đây|bây giờ|thành)\b/i), 3, anyScene((scene) => (scene.type === 'diagram' && scene.mode === 'from-to') || (scene.type === 'illustration' && scene.mode === 'versus') || scene.variant === 'side-card'), 'diagram from-to · side-card gạch chữ'],
+    // các cảnh vẽ đã duyệt (selection-guide.md bảng 4c): một tín hiệu đủ nhắc, vì mỗi kiểu chỉ cần một ý khớp
+    ...[[count(word('khi|lúc|có khi')), 4, hasDrawing('HubNodes', 'BranchOut'), 'drawing HubNodes · BranchOut (một gốc, nhiều trường hợp hoặc nhiều hướng)'],
+      [count(word('\\d+\\s*(?:phút|giờ|tiếng|ngày|tuần|tháng|năm|phần trăm)|\\d+\\s*%|mỗi ngày|hằng ngày|mỗi tuần')), 1, hasDrawing('MeterCard', 'BigNumber'), 'drawing MeterCard · BigNumber (con số có đơn vị, mức đo)'],
+      [count(word('(?:hành vi|thói quen|việc|bước|thay đổi)\\s+nhỏ(?:\\s+nhất)?')), 1, hasDrawing('StampNumber', 'BigNumber'), 'drawing StampNumber (một con số hoặc một điều nhỏ được đóng dấu)'],
+      [count(word('ngày trước|ngày xưa|trước kia|ngày hôm nay|bây giờ|hiện tại')), 2, hasDrawing('TwoCards') || hasVariant('top-bottom'), 'drawing TwoCards · layout top-bottom (hai thời kỳ, hai cách)'],
+      [count(word('giống như|giống|ví như')), 2, hasDrawing('TwoCards') || anyScene((scene) => scene.type === 'diagram' && scene.mode === 'from-to') || anyScene((scene) => scene.type === 'illustration'), 'drawing TwoCards · diagram from-to · illustration (so sánh ví von)']],
   ];
-  for (const [matches, minimum, used, hint] of SIGNALS) if (matches.length >= minimum && !used)
-    addFinding('P1', matches[0].at, 'kho đã học', `lời có ${matches.length} câu khớp tín hiệu mà kịch bản không dùng ${hint}`, 'xem selection-guide.md bảng tín hiệu; không chọn thì ghi "Ứng viên khác" và lý do trong scene-plan.md');
+  const UNUSED_SIGNALS = [];
+  for (const [matches, minimum, used, hint] of SIGNALS) if (matches.length >= minimum && !used) {
+    UNUSED_SIGNALS.push(hint);
+    addFinding('P1', matches[0].at, 'kho đã học', `lời có ${matches.length} câu khớp tín hiệu mà kịch bản không dùng ${hint}`, 'xem selection-guide.md bảng 4c; không chọn thì ghi "Ứng viên khác" và lý do trong scene-plan.md');
+  }
+  // lặp tập trước + bỏ qua kiểu khớp nội dung → chặn khi xuất chính thức; lặp có chủ đích thì ghi dòng "Lặp có chủ đích:" trong scene-plan.md
+  const repeat = globalThis.VARIETY_REPEAT;
+  if (repeat) {
+    let plan = ''; try { plan = fs.readFileSync(path.join(projectDirectory, 'scene-plan.md'), 'utf8'); } catch {}
+    const intended = /^\s*Lặp có chủ đích:\s*\S/m.test(plan);
+    const level = OFFICIAL && UNUSED_SIGNALS.length && !intended ? 'P0' : 'P1';
+    addFinding(level, 0, 'cả video', `${Math.round(repeat.ratio * 100)}% kiểu cảnh trùng tập "${repeat.previous}" (mới: ${repeat.fresh.join(', ') || 'không có'})${UNUSED_SIGNALS.length ? `; lời còn khớp ${UNUSED_SIGNALS.length} kiểu chưa dùng` : ''}`,
+      'chọn lại theo bảng 4c cho các ý có tín hiệu; nếu nội dung thật sự cần đúng cách cũ thì ghi "Lặp có chủ đích: <vì sao>" trong scene-plan.md');
+  }
   const contentScenes = flatScenes.filter((scene) => !['captions', 'callToAction', 'endCard', 'cover', 'stage', 'lower', 'hook', 'title'].includes(scene.type));
   const stickerScenes = contentScenes.filter((scene) => scene.type === 'pow');
   if (contentScenes.length >= 3 && stickerScenes.length * 2 > contentScenes.length)

@@ -1,10 +1,10 @@
 ---
-description: "Phiếu học trang Facebook Mỗi ngày một AI (05/12/2026): sơ đồ toả nút từ tâm, thẻ đo tiến độ, số lớn kèm con dấu; ba hiệu ứng đã có mã theo màu cam mới, chờ David duyệt ảnh thử."
+description: "Phiếu học trang Facebook Mỗi ngày một AI (05/12/2026): sơ đồ toả nút từ tâm, thẻ đo tiến độ, số lớn kèm con dấu; ba hiệu ứng đã có mã theo màu cam mới, David duyệt 05/12/2026."
 ---
 
 # Phiếu học video mẫu — trang Facebook "Mỗi ngày một AI" (05/12/2026)
 
-> Claude điền theo quy trình học video mẫu. Ba hiệu ứng mới đã có mã và ảnh thử khung ngang, khung dọc; **chờ David duyệt ảnh thử** rồi mới được dùng vào video (luật học khác dùng: học xong chỉ có ảnh thử, chưa đưa vào video nào cho tới khi David duyệt).
+> Claude điền theo quy trình học video mẫu. Ba hiệu ứng mới đã có mã và ảnh thử khung ngang, khung dọc; **David duyệt 05/12/2026 ("khá đẹp đấy", "học nhiều thì cần áp dụng được")**, nên đã vào kho đã duyệt và được chọn theo bảng 4c của `selection-guide.md`.
 
 ## 1. Nguồn
 - Trang: "Mỗi ngày một AI" trên Facebook (David gửi liên kết chia sẻ ngày 05/12/2026). Loại: video dọc giải thích công cụ AI, người dẫn là nhân vật hoạt hình, khung 720×1280, mỗi video khoảng 50 giây.

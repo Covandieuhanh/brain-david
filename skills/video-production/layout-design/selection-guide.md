@@ -15,7 +15,9 @@ Hướng dẫn này áp dụng cho mọi skill dựng (`edit-video-by-style`, `e
 - **Chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh** (luật bộ nhận diện chung ở `../asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho"):
   mọi hiệu ứng trong kho có bố cục và chuyển động học từ hình mẫu, vẽ theo một bộ nhận diện lấy từ hình mẫu Sang Huỳnh (màu, font, nét, bo góc, bóng, nền). Hiệu ứng tự chế nằm ở `archived-effects.json`, không chọn.
   Giá trị của người dựng là phân tích nội dung rồi chọn hiệu ứng hợp nhất trong kho (lập luận ở `viewer-needs.md`, ghi lý do); nội dung không có hiệu ứng mẫu hợp thì giữ người và phụ đề. Bảng chọn nhanh theo dạng nội dung:
-  danh sách ý → thẻ cạnh mặt hiện từng dòng (đoạn dài: người vào ô + thẻ chữ) · ý cũ đổi thành ý mới → thẻ cạnh mặt gạch chữ · một con số → số vang · hai vế đối chiếu có hình → hai thẻ lần lượt tiết lộ · liệt kê có đánh số hoặc "trong video này" → mục lục tích luỹ · các ý theo thứ tự → thanh tiến trình · câu trích đắt → câu then chốt hộp trắng · tự giới thiệu tên → thẻ tên · lời chào cuối → thẻ chào.
+  danh sách ý → thẻ cạnh mặt hiện từng dòng (đoạn dài: người vào ô + thẻ chữ) · ý cũ đổi thành ý mới → thẻ cạnh mặt gạch chữ · một con số → số vang · hai vế đối chiếu có hình → hai thẻ lần lượt tiết lộ · liệt kê có đánh số hoặc "trong video này" → mục lục tích luỹ · các ý theo thứ tự → thanh tiến trình · câu trích đắt → câu then chốt hộp trắng · tự giới thiệu tên → thẻ tên · lời chào cuối → thẻ chào · một gốc với nhiều trường hợp ("khi buồn… khi vui… khi không làm gì") → sơ đồ trục và nút (`HubNodes`) · một điểm xuất phát rồi chọn một hướng → toả nhánh (`BranchOut`) · con số có đơn vị hoặc mức đo ("4 phút mỗi ngày") → thẻ đo (`MeterCard`) · một điều nhỏ hoặc một con số nhỏ cần nhớ ("một hành vi nhỏ") → con dấu số (`StampNumber`) · hai thời kỳ hoặc ví von hai vế ("bộ não giống cơ bắp") → hai thẻ (`TwoCards`) hoặc trên dưới (`top-bottom`) · hai đầu vào thành một kết quả → hội tụ (`GatherIn`) · ba mục cùng cấp có hình → hàng thẻ (`CardRow`) · các bước nối nhau → chuỗi (`diagram chain`). Bảng 4c là bảng đầy đủ.
+- **Đa dạng theo nội dung, không theo chỉ tiêu** (David 05/12/2026: "học nhiều thì cần áp dụng được cho các nội dung … hiệu ứng và motion cần đa dạng"): mỗi ý đi qua bảng 4c để tìm kiểu khớp dạng câu nhất. Kiểu đã duyệt có tín hiệu trong lời mà không dùng thì phải ghi lý do; không thêm cảnh chỉ để đủ số kiểu. Video cũng là mẫu để David bán giải pháp dựng video, nên kho đã học phải được dùng ở mọi ý hợp.
+- **Tránh người chỉ áp dụng cho hình hiện cùng người:** thẻ, nhãn, sơ đồ đặt cạnh người phải tránh mặt và thân. Cảnh toàn màn hình thay hẳn hình người trong vài giây nên không vướng luật tránh người; chọn toàn màn hình khi ý cần nhìn rõ (sơ đồ nhiều nút, hai vế đối chiếu, mức đo). Không lấy "giữ mặt" làm lý do bỏ một kiểu khớp nội dung; chỉ cần người xuất hiện xen giữa các cảnh toàn màn hình, vì đây là kênh giọng thật của David.
 - **Công cụ chặn trước render** (`review-scenes.mjs`, chạy tự động trong `render-layers.mjs`), chi tiết ở bước 5.
 - **Một khuôn dựng duy nhất** (`remotion-template`, `shared-rules.md` mục 8 "Quy trình chung"): mọi video (bản dài, clip nổi bật, vlog ghép, podcast) dùng chung một quy trình dựng và đủ kho hiệu ứng; chỉ khác tham số:
 
@@ -26,7 +28,7 @@ Hướng dẫn này áp dụng cho mọi skill dựng (`edit-video-by-style`, `e
 | số đoạn ghép nhiều hay ít | `create-video.sh <tên ngắn> <danh sách đoạn .tsv>` nối các đoạn thành một nguồn |
 | nguồn có hình người nói hay chỉ có tiếng | nguồn chỉ có tiếng thì `create-video.sh` mở sân khấu podcast |
 
-Kho đã duyệt (chọn được cho video mới): `layout` (side-card, beside-person, person-box, chapter, contents, progress, top-bottom, circle-box, right-or-wrong), `diagram`, `illustration`, `card`, `NOTES`, `CHAPTERS`, cảnh tự vẽ `drawing` (`StitchLine` chỉ còn thẻ tên `nameTag` và câu then chốt `quote`; ToaNhanh, HoiTu, SoVang, SoiSang, GoLenh, HangThe, HaiThe, TheChao, NguoiTrongThe, TheDocToi). Kiểu tự chế chưa có mẫu nằm ở `archived-effects.json`, `check-effects-have-models.py` chặn.
+Kho đã duyệt (chọn được cho video mới): `layout` (side-card, beside-person, person-box, chapter, contents, progress, top-bottom, circle-box, right-or-wrong), `diagram`, `illustration`, `card`, `NOTES`, `CHAPTERS`, cảnh tự vẽ `drawing` (`StitchLine` chỉ còn thẻ tên `nameTag` và câu then chốt `quote`; `BranchOut`, `GatherIn`, `BigNumber`, `Spotlight`, `TypedPrompt`, `CardRow`, `TwoCards`, `GreetingCard`, `PersonCards`, `DarkColumn`, `HubNodes`, `MeterCard`, `StampNumber`). Kiểu tự chế chưa có mẫu nằm ở `archived-effects.json`, `check-effects-have-models.py` chặn.
 
 ## Bước 0b — Yêu cầu của người dùng (`request.md`, `added-images/`)
 
@@ -88,7 +90,7 @@ Mỗi cảnh nội dung đã chọn cần một dòng trong mục Chẩn đoán:
 - quy-trinh-ba-buoc · Lựa chọn: diagram:chain · Ứng viên khác: layout:progress · Vì sao chọn: ba bước nối nhau, mỗi bước hiện đúng khi được nhắc
 ```
 
-`Lựa chọn` là mã thực tế trong phần **Cách thể hiện trong mã** của `checks/scene-review.md` (ví dụ `StitchLine:nameTag`, `layout:side-card`, `diagram:chain`). Khi đổi cảnh phải cập nhật lý do và nguồn. Bộ soát đối chiếu mã khi kế hoạch đã ghi lựa chọn cụ thể. Xem bản thử ở tỷ lệ phát hành để xác nhận các lựa chọn có thật trên hình, đúng lời, có một điểm nhìn và không che chủ thể. Chỉ đánh giá lịch sử các tập trước khi người dùng yêu cầu đối chiếu.
+`Lựa chọn` là mã thực tế trong phần **Cách thể hiện trong mã** của `checks/scene-review.md` (ví dụ `StitchLine:nameTag`, `layout:side-card`, `diagram:chain`). Khi đổi cảnh phải cập nhật lý do và nguồn. Bộ soát đối chiếu mã khi kế hoạch đã ghi lựa chọn cụ thể. Xem bản thử ở tỷ lệ phát hành để xác nhận các lựa chọn có thật trên hình, đúng lời, có một điểm nhìn và không che chủ thể. Bộ soát tự so kiểu cảnh với ba tập gần nhất (bước 5); người dựng không mở tập cũ làm điểm xuất phát.
 
 Tiếng nhẹ (`props.soundEffects`: `ting` lúc thẻ / chữ lớn hiện, `rewind` lúc nối cảnh) chỉ ở chỗ hình thật sự đổi. Người dựng ghi ở Chẩn đoán dòng `Nguồn kho: <cảnh> ← <nguồn, mã ca>; …` và thêm nguồn vào chú thích từng cảnh trong `scenes.js`.
 Trước khi xuất, xem liên tiếp các đoạn nhấn ở kích thước phát hành. Nhãn chữ, nhãn biểu tượng và thẻ cạnh người có cùng bố cục phải được xem như cùng một nhóm. Nếu một nhóm chiếm phần lớn cảnh nhấn, tìm một ý có thể kể bằng cách khác trong kho và thử trên đúng khung gốc. Không đổi cảnh chỉ để đủ số. Cách đã học mà kho chưa có code thì người dựng viết thêm vào `custom/` (mẫu dùng lại), không thay bằng kiểu quen thuộc.
@@ -127,6 +129,9 @@ Trước khi xuất, xem liên tiếp các đoạn nhấn ở kích thước ph�
 | Chia đoạn | 3 mục cùng cấp, mỗi mục có hình thật | `drawing` `CardRow` (toàn màn hình) · `drawing` `DarkColumn` (giữ người) | toàn màn hình / cạnh người |
 | Gần chỗ | hai cách / hai thời kỳ cùng một việc ("ngày trước… ngày hôm nay…") | `drawing` `TwoCards` | toàn màn hình |
 | Giọng trò chuyện | câu chào, câu hẹn gặp lại cuối video | `drawing` `GreetingCard` | cạnh người |
+| Lời kèm hình · Chia đoạn | một gốc với 3–6 trường hợp hoặc thành phần nói liền nhau ("khi gặp vấn đề… khi buồn… khi vui… khi không làm gì") | `drawing` `HubNodes` (trục giữa, nút hiện theo lời, mẫu "Mỗi ngày một AI") | toàn màn hình |
+| Báo hiệu | con số có đơn vị, mức đo, thời lượng ("4 phút mỗi ngày", "tăng 30 %") | `drawing` `MeterCard` (thẻ đo có thanh chạy, chip cảnh báo tuỳ chọn, mẫu "Mỗi ngày một AI") | toàn màn hình hoặc cạnh người |
+| Báo hiệu | một điều nhỏ hoặc một con số nhỏ cần nhớ ("một hành vi nhỏ", "chỉ một bước") | `drawing` `StampNumber` (con số đóng dấu kèm nhãn, mẫu "Mỗi ngày một AI") | toàn màn hình hoặc cạnh người |
 | Chia đoạn | ít nhất 3 mục cùng loại được xếp nhóm hoặc chấm điểm ("cuốn này bỏ qua, cuốn này nên đọc") | bảng cộng dồn: `NOTES` hoặc `layout progress` (mẫu Ali Abdaal, Mrwhosetheboss) | dọc: bảng ở phần trên, người dưới |
 | Báo hiệu | tên riêng hoặc con số người xem cần nhớ, người nói vẫn trên hình | `side-card` chữ ngắn, thẻ sau chồng thẻ trước (mẫu Humphrey Yang) | cạnh đầu, trên phụ đề |
 | Tin | dẫn lời một người hoặc tổ chức có thật | `drawing` `StitchLine` câu then chốt (mẫu The Diary Of A CEO, Matt Wolfe) | giữa khung |
@@ -134,7 +139,7 @@ Trước khi xuất, xem liên tiếp các đoạn nhấn ở kích thước ph�
 | Lời kèm hình | ít nhất 2 con số nối bằng phép tính · so đếm được (12/12) · 2–4 số cùng đơn vị · gom ba thành một · hai chặng · số đổi theo thời gian | đã có mẫu (Humphrey Yang, Jeff Su, Mark Tilbury) nhưng `card`, `diagram` chưa viết lại theo số đo: công cụ kiểm tra chặn; video này dùng `drawing BigNumber` cho một con số, `drawing GatherIn` cho hai đầu vào, hoặc người và phụ đề | — |
 | bất kỳ | ý riêng không kiểu nào khớp | cảnh tự vẽ `drawing` theo đúng nguyên lý (khối 07 mục 1) | tuỳ |
 
-**Có khung chủ thể và bảng ghi chú:** người dựng ưu tiên cảnh **cạnh chủ thể** (thay chỗ bảng trong vài giây) để chủ thể luôn được thấy; toàn màn hình chỉ cho đỉnh và ý cần nhìn rõ. **Lời có dạng rõ mà không kiểu nào khớp** thì xem `layout.md` cột "chưa code"; hợp thì ghi vào `can-code.md` (hàng đợi làm code), video này dùng `drawing` hoặc kiểu gần nhất. Ảnh từng kiểu: `layout.md` mục "Ảnh mẫu".
+**Có khung chủ thể và bảng ghi chú:** cảnh **cạnh chủ thể** (thay chỗ bảng trong vài giây) hợp ý ngắn nói kèm người; cảnh toàn màn hình hợp ý cần nhìn rõ (sơ đồ nhiều nút, đối chiếu, mức đo). Chọn theo dạng ý, không theo việc giữ mặt. **Lời có dạng rõ mà không kiểu nào khớp** thì xem `layout.md` cột "chưa code"; hợp thì ghi vào `can-code.md` (hàng đợi làm code), video này dùng `drawing` hoặc kiểu gần nhất. Ảnh từng kiểu: `layout.md` mục "Ảnh mẫu".
 
 ### Gắn chuyển động với lời và hình
 
@@ -151,7 +156,8 @@ Dự án không có bản làm sạch (giữ trọn video, có mở đầu đạ
 - **Hiệu ứng có mẫu:** `python3 -I scripts/check-effects-have-models.py <scenes.js>` phải báo 0 hiệu ứng tự chế không có mẫu và 0 `theme` ngoài ba biến thể `channel`, `sang-huynh-light`, `sang-huynh-card`.
 
 - **P0:** lỗi triển khai như phần tử nằm ngoài cảnh, ảnh được gọi bị thiếu, kiểu đã biết lỗi ở khung đang xuất, hoặc mã cảnh lệch lựa chọn đã ghi.
-- **P1/P2:** gợi ý rà soát bản thử, gồm khả năng đọc và cảnh tác động lên hình gốc. Số kiểu, mật độ hiệu ứng và số phương án thẩm mỹ do người dựng quyết định theo nội dung.
+- **Đa dạng theo nội dung:** bộ soát so kiểu cảnh với ba tập gần nhất trong `~/Movies/videos` (đổi nơi bằng biến `SCENE_COMPARISON_DIRECTORY`). Khi ít nhất 70 % kiểu trùng một tập cũ mà lời còn khớp tín hiệu của kiểu đã duyệt chưa dùng, lệnh xuất chính thức bị chặn (P0). Nội dung thật sự cần đúng cách cũ thì ghi dòng `Lặp có chủ đích: <vì sao>` trong `scene-plan.md`. Một kiểu chiếm hơn một phần ba cảnh nội dung (từ 6 cảnh trở lên) thì nhắc P1.
+- **P1/P2:** gợi ý rà soát bản thử, gồm khả năng đọc và cảnh tác động lên hình gốc. Mật độ hiệu ứng và số phương án thẩm mỹ do người dựng quyết định theo nội dung.
 
 Gặp P0 thì người dựng sửa kế hoạch hoặc đổi kiểu theo bước 4, không thử render.
 

@@ -3,7 +3,7 @@
 // Từ mẫu chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp; màu, chữ, bo góc, viền, bóng lấy từ bộ nhận diện chung
 // (library/design-tokens.js, biến thể giấy sáng `sang-huynh-light`, màu nhấn cam #D97757). Không gõ mã màu riêng.
 // Mọi mốc `at` là GIÂY TUYỆT ĐỐI trong video gốc của dự án; chữ gọn, trọn ý, chỉ nói điều người nói đã nói ở đúng đoạn đó.
-// Trạng thái: CHỜ DAVID DUYỆT ảnh thử — chưa được chọn khi dựng video thật.
+// Trạng thái: đã duyệt, chọn được khi dựng video thật — David duyệt 05/12/2026 ("khá đẹp đấy", "học nhiều thì cần áp dụng được").
 //   HubNodes     ô trung tâm, từng đường cong mọc ra rồi nút mới hiện ở đầu đường (từ mờ nhoè sang rõ) đúng lúc lời gọi tên (mẫu 203 nghìn lượt, giây 30–40)
 //   MeterCard    thẻ giao diện có thanh đo chạy tới mức phần trăm, chip cảnh báo trượt ra, con dấu đóng (mẫu 465 nghìn lượt, giây 2–4 và 22–26)
 //   StampNumber  số lớn đếm nhanh có nhoè chuyển động, vòng sóng loang ra, con dấu nghiêng đóng cạnh số (mẫu 465 nghìn lượt, giây 31–33; mẫu 203 nghìn lượt, giây 6–8)

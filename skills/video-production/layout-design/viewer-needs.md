@@ -51,7 +51,7 @@ Tên tiếng Anh giữ đúng nguồn, mỗi tên **một** bản dịch (dùng 
 - **Cái khó:** người xem không biết chỗ nào quan trọng, đang ở phần nào.
 - **Làm:** một điểm sáng (mục đang nói màu nhấn, mục cũ mờ); từ nhấn `*từ*`, từ khoá to `^`; màn chương, thanh tiến trình, số thứ tự to; thẻ câu hỏi ở phỏng vấn.
 - **Phản tác dụng khi:** báo hiệu mọi thứ — nhiều điểm sáng cùng lúc thì không điểm nào nổi bật.
-- **Đã học:** Ali (tiến trình, mục lục); Cường Mê AI (một điểm sáng); MagentX (số to, từ khoá to, thẻ câu hỏi, mẫu đừng/hãy lặp); Mỗi ngày một AI (số lớn kèm con dấu, thẻ đo tiến độ — 05/12/2026, chờ duyệt).
+- **Đã học:** Ali (tiến trình, mục lục); Cường Mê AI (một điểm sáng); MagentX (số to, từ khoá to, thẻ câu hỏi, mẫu đừng/hãy lặp); Mỗi ngày một AI (số lớn kèm con dấu, thẻ đo tiến độ — 05/12/2026, đã duyệt).
 
 ### Không trùng kênh — Redundancy Principle
 - **Cái khó:** vừa nghe lời vừa phải đọc nguyên câu đó trên hình thì mắt và tai tranh nhau xử lý.
@@ -68,7 +68,7 @@ Tên tiếng Anh giữ đúng nguồn, mỗi tên **một** bản dịch (dùng 
 - **Cái khó:** hình hiện trước hoặc sau lời thì người xem không liên kết được hình với lời.
 - **Làm:** Mục tiêu cao nhất của chuyển động là người xem dễ hiểu. Chữ và hình hiện ngay khi người nói bắt đầu câu chứa ý đó, được sớm hơn lời tới 1 giây, không bao giờ hiện sau khi đã nói được một lúc (công cụ kiểm chặn chữ hiện trễ hơn lời quá 0,2 giây hoặc sớm hơn lời quá 1 giây). Nói xong, chữ và hình ở lại thêm 1–2 giây (mặc định 1,5 giây) nếu không đè lên nội dung khác hoặc cảnh kế tiếp, không ẩn ngay. (David xác nhận hai lần 01/12/2026) Không hiện cả danh sách một lần: mỗi đối tượng hiện theo câu nói tới nó.
 - **Phản tác dụng khi:** hiện quá sát khiến chữ chưa kịp đọc đã tắt (công cụ kiểm tra đo thời gian đọc).
-- **Đã học:** Cường Mê AI (hình theo nhịp lời); Sang Huỳnh (chữ xây theo lời; toả nhánh, hội tụ, số vang, soi sáng, gõ lệnh — đo 27/11/2026); Mỗi ngày một AI (sơ đồ toả nút, mỗi nút hiện đúng lúc được nhắc — 05/12/2026, chờ duyệt).
+- **Đã học:** Cường Mê AI (hình theo nhịp lời); Sang Huỳnh (chữ xây theo lời; toả nhánh, hội tụ, số vang, soi sáng, gõ lệnh — đo 27/11/2026); Mỗi ngày một AI (sơ đồ toả nút, mỗi nút hiện đúng lúc được nhắc — 05/12/2026, đã duyệt).
 
 ### Chia đoạn — Segmenting Principle
 - **Cái khó:** nội dung dài liền một mạch thì người xem mệt và mất mạch.
