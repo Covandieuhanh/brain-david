@@ -10,6 +10,7 @@ Cách dùng:
   facebook-page.py check                                   kiểm mã: tên trang, loại mã, hạn, quyền
   facebook-page.py post <thư mục bài> [--schedule "YYYY-MM-DD HH:MM"] [--dry-run]
                                                            đăng hoặc hẹn giờ bài; thư mục có post.md (chữ đăng), có thể có image.png|jpg, bắt buộc có approved.txt
+  facebook-page.py schedule-due                            hẹn giờ các bài đã duyệt trong daily-posts khi giờ đăng ở card.json vào trong giới hạn 28 ngày của Facebook
   facebook-page.py test-post [--schedule "YYYY-MM-DD HH:MM"] tạo bài thử ẩn (không lên dòng thời gian) để kiểm quyền đăng
   facebook-page.py comments                                liệt kê bình luận mới chưa được trang trả lời (dạng JSON), ghi hàng chờ
   facebook-page.py reply <mã bình luận> "<câu trả lời>" [--dry-run]
@@ -37,6 +38,8 @@ STATE_FILE = DATA_DIRECTORY / "state.json"
 PENDING_COMMENTS_FILE = DATA_DIRECTORY / "pending-comments.json"
 REPOSITORY = pathlib.Path(__file__).resolve().parents[2]
 GRAPH_ADDRESS = "https://graph.facebook.com/"
+SCHEDULE_LIMIT_DAYS = 28
+DAILY_POSTS_DIRECTORY = pathlib.Path.home() / "Documents/1-career/facebook-page-management/daily-posts"
 
 
 def read_token():
@@ -111,9 +114,29 @@ def page_identity():
 def schedule_timestamp(text):
     moment = datetime.datetime.strptime(text, "%Y-%m-%d %H:%M")
     seconds_ahead = (moment - datetime.datetime.now()).total_seconds()
-    if not 10 * 60 < seconds_ahead < 30 * 24 * 3600:
-        sys.exit("Giờ hẹn phải cách bây giờ từ 10 phút tới 30 ngày (giới hạn của Facebook).")
+    # Facebook nhận giờ hẹn từ 10 phút tới khoảng 29 ngày (đo 05/12/2026: 28 ngày 20 giờ được, 29 ngày 1 giờ bị từ chối); lấy 28 ngày cho chắc.
+    if not 10 * 60 < seconds_ahead < SCHEDULE_LIMIT_DAYS * 24 * 3600:
+        sys.exit(f"Giờ hẹn phải cách bây giờ từ 10 phút tới {SCHEDULE_LIMIT_DAYS} ngày (giới hạn của Facebook).")
     return int(moment.timestamp())
+
+
+def command_schedule_due(arguments):
+    """Hẹn giờ những bài đã duyệt (có approved.txt), chưa đăng (chưa có posted.json), có giờ đăng trong card.json đã vào trong giới hạn hẹn giờ của Facebook."""
+    now = datetime.datetime.now()
+    scheduled = 0
+    for card_file in sorted(DAILY_POSTS_DIRECTORY.glob("week-*/*/card.json")):
+        folder = card_file.parent
+        if not (folder / "approved.txt").exists() or (folder / "posted.json").exists():
+            continue
+        schedule = json.loads(card_file.read_text()).get("schedule")
+        if not schedule:
+            continue
+        seconds_ahead = (datetime.datetime.strptime(schedule, "%Y-%m-%d %H:%M") - now).total_seconds()
+        if 15 * 60 < seconds_ahead < (SCHEDULE_LIMIT_DAYS * 24 - 1) * 3600:
+            command_post([str(folder), "--schedule", schedule])
+            scheduled += 1
+    print(f"Hẹn giờ thêm {scheduled} bài đã duyệt.")
+    return 0
 
 
 def command_check(arguments):
@@ -304,7 +327,7 @@ def command_evening_report(arguments):
 COMMANDS = {
     "check": command_check, "post": command_post, "test-post": command_test_post, "comments": command_comments,
     "reply": command_reply, "comment": command_comment, "forward": command_forward, "delete": command_delete,
-    "stats": command_stats, "evening-report": command_evening_report,
+    "stats": command_stats, "evening-report": command_evening_report, "schedule-due": command_schedule_due,
 }
 
 if __name__ == "__main__":

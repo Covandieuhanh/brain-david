@@ -2,7 +2,8 @@
 # Máy canh trang Facebook của David: máy canh bot (automation/notebook-bot/bot-watchdog.sh) gọi 30 phút một lần, khi Mac thức và có mạng.
 # 1. Quét bình luận mới bằng Graph API (không tốn Claude). Có bình luận chờ thì mở một phiên Claude theo lịch
 #    (automation/schedule/run-schedule.sh facebook-page-comments) để trả lời theo giọng David hoặc chuyển David quyết.
-# 2. Từ 21:00, mỗi ngày một lần: gửi David bản báo cuối ngày qua bot Telegram.
+# 2. Hẹn giờ các bài David đã duyệt mà trước đây quá xa (Facebook chỉ nhận hẹn trong khoảng 28 ngày).
+# 3. Từ 21:00, mỗi ngày một lần: gửi David bản báo cuối ngày qua bot Telegram.
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 REPOSITORY="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -20,6 +21,8 @@ except Exception: print(0)')
     bash "$REPOSITORY/automation/schedule/run-schedule.sh" facebook-page-comments >> "$DATA/watch.log" 2>&1
   fi
 fi
+
+$TOOL schedule-due >> "$DATA/watch.log" 2>&1
 
 TODAY=$(date +%F)
 REPORTED=$(python3 -c "import json;print(json.load(open('$DATA/state.json')).get('evening_report_date',''))" 2>/dev/null)
