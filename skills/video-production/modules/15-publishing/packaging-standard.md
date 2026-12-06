@@ -18,7 +18,7 @@ description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đ
 2. **Câu hỏi và cảm xúc:** viết ra người xem đang có **nỗi đau hoặc nhu cầu** gì, sẽ **tự hỏi gì** và **cảm thấy gì** khi lướt qua; chọn hình và chữ sau, mỗi yếu tố phục vụ một trong hai. Khi cần lượt nhấp, câu hỏi và cảm xúc thắng sự liên quan.
 3. **Khoảng cách tò mò:** chọn một kiểu: khoảnh khắc ngay trước phản ứng · câu chuyện có căng thẳng · kết quả hay sự biến đổi · cái mới lạ. Đóng gói mở khoảng cách, video lấp khoảng cách.
 4. **Hình tham khảo:** xem nhanh năm đến mười thumbnail từ video nổi trội của chính kênh, của kênh cùng ngách, kênh cùng định dạng khác chủ đề và nguồn ngoài YouTube (áp phích phim, bìa sách); với mỗi hình ghi nó gợi câu hỏi gì, cảm xúc gì, bằng cách nào; chỉ mượn cơ chế, không chép.
-5. **Nhân vật chính của ảnh:** thứ đại diện nhất cho lời hứa (thường là mặt David có cảm xúc; có thể là cảnh thật nếu cảnh đó mới là điều video nói). Một nhân vật, mọi thứ khác chỉ hỗ trợ.
+5. **Nhân vật chính của ảnh:** thứ đại diện nhất cho lời hứa, chọn theo nội dung: có thể là mặt David có cảm xúc, cảnh thật, màn hình sản phẩm (ví dụ bản đồ giá) hay cảnh làm việc. Mặt David không bắt buộc (David chỉ ra ngày 06/12/2026). Một nhân vật, mọi thứ khác chỉ hỗ trợ.
 6. **Chữ trên thumbnail**, rồi **tiêu đề**, rồi **mô tả**: ba lớp bổ sung nhau, không lớp nào lặp chữ của lớp khác.
 7. Kiểm bằng bảng ở mục 6 "Bảng kiểm trước khi giao" trước khi giao.
 
@@ -61,6 +61,8 @@ Trước khi làm, Claude ghi cho từng phương án năm dòng: **nỗi đau h
 1. **Chọn khung thật:** xem `frame-sheet.jpg` hoặc `half_XX.jpg`, chọn khung sắc nét (không nhoè vì chuyển động), mặt rõ, mắt mở, biểu cảm hợp cảm xúc của phương án. Cắt khung ở độ phân giải gốc thành ảnh PNG: `ffmpeg -ss <giây> -i media/source-video.mp4 -frames:v 1 publishing/frame-N.png`. Khi dùng khung thật, khung chỉ được cắt và phóng to hoặc thu nhỏ đều.
 2. **Chọn cách dựng nền:**
    - **Chỉ dùng khung thật** (mặc định khi ý tưởng không cần cảnh mới): khung gốc làm nền luôn.
+   - **Thẻ ảnh thật trên nền tối:** cắt một vùng sắc nét của khung gốc (người, cảnh hay màn hình sản phẩm), đặt thành thẻ bo góc có viền mảnh trên nền tối của bộ nhận diện, hộp chữ phía trên hoặc phía dưới thẻ. Dùng khi khung gốc có chữ, phụ đề in sẵn hay vật thừa ở rìa, hoặc khi người tách nền không sạch.
+   - **Người tách nền phải sạch và trọn vẹn:** chỉ tách nền khi được người sắc nét, mép gọn, trọn thân trên. Không làm mờ dần người, không cắt cụt một phần người rồi để lẫn vào nền, vì người nửa mờ nửa lẫn nền làm ảnh xấu (David chỉ ra ngày 06/12/2026). Khung không cho người tách nền sạch thì dùng khung thật hoặc thẻ ảnh thật.
    - **Cần cảnh nền hoặc biểu tượng mới:** ChatGPT vẽ cảnh nền hoặc biểu tượng **không có người, không có chữ**, chừa sẵn vùng cho người và chữ (cách giao và lấy ảnh về theo bảng phân vai đội AI `automation/ai-team/README.md`, mục "Tạo ảnh"). Claude tách nền người thật từ khung gốc bằng `swift automation/image-tools/remove-background.swift publishing/frame-N.png publishing/person-N.png`, rồi đặt lớp người lên trên cảnh nền trong trang HTML ghép chữ. Muốn AI vẽ lại hoặc làm đẹp người thì chỉ gửi khung có mặt rõ và gần chính diện; mặt nghiêng hoặc mờ thì giữ người thật từ khung gốc.
 3. **Ghép hộp chữ và chữ bằng phông thật hỗ trợ tiếng Việt**, theo một trong hai cách:
    - `thumbnail.sh` (khối thumbnail, khối 14): kiểu hộp tối của Sang Huỳnh, nguồn là giây trong video, khung gốc hoặc ảnh nền đã ghép người; thêm `THUMBNAIL_FRAME=vertical` thì ra ảnh bìa dọc.
@@ -81,8 +83,9 @@ Trước khi làm, Claude ghi cho từng phương án năm dòng: **nỗi đau h
 | Đúng người | đặt cạnh khung gốc, nhìn vào nhận ra ngay đúng người trong video (bước "Soát đúng người" ở mục 5 "Cách làm thumbnail và ảnh bìa: giữ đúng người trong video") |
 | Chữ | đúng từng chữ, đúng dấu tiếng Việt; chỉ hứa điều video thật sự giải quyết; không phải nhãn chủ đề |
 | Chữ gây khao khát | chữ đánh vào nỗi đau hoặc nhu cầu của người xem; không phải câu trích nguyên từ lời video, kể cả dòng dẫn nhỏ |
-| Hai giây | bản @160 đọc được dòng chính, nhận ra mặt |
+| Hai giây | bản @160 đọc được dòng chính, nhận ra nhân vật chính (mặt, cảnh hay màn hình sản phẩm) |
 | Nửa trên | che nửa dưới vẫn thấy chữ và hiểu video nói gì (thumbnail ngang) |
+| Người sạch | không có người nửa mờ, cắt cụt hay lẫn vào nền; người tách nền thì sắc nét, mép gọn |
 | Vùng an toàn dọc | ảnh bìa dọc: chữ và mặt không lọt vào khoảng 15 phần trăm phía trên và khoảng 25 phần trăm phía dưới |
 | Khoảng cách hai dòng chữ | dòng dẫn và dòng chính tách rõ, dấu tiếng Việt trên chữ in hoa (Ả, Ố, Ọ) không chạm dòng dẫn |
 | Tự gây hứng thú | bỏ tiêu đề đi, chỉ nhìn thumbnail vẫn gợi một câu hỏi hoặc một cảm xúc |
