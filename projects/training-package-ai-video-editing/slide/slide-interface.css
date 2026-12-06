@@ -5,8 +5,8 @@ section.center { justify-content:center; }
 .eyebrow { font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#B04A12; }
 section.dark .eyebrow { color:#F2A26B; }
 section.accent .eyebrow { color:#15202B; }
-h1 { font-size:104px; font-weight:800; line-height:1.05; letter-spacing:-2px; }
-h2 { font-size:56px; font-weight:700; line-height:1.12; }
+h1 { font-size:104px; font-weight:800; line-height:1.2; letter-spacing:-2px; }
+h2 { font-size:56px; font-weight:700; line-height:1.2; }
 h3 { font-size:36px; font-weight:700; line-height:1.2; }
 .lead { font-size:38px; line-height:1.4; color:#4A5560; }
 section.dark .lead { color:#C9D3DC; }
