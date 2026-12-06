@@ -37,6 +37,28 @@ David duyệt khung ngày 05/12/2026 ("hợp lý rồi đấy, nhưng cần ch�
 
 **Ba nhóm theo phạm trù của phần Đời:** nhóm Tài chính gồm số 1, 4, 7 (tiền ngắn hạn, dòng tiền, đầu tư dài hạn); nhóm Thị trường gồm số 3, 5, 8 (dịch vụ, sản phẩm dịch vụ, sản phẩm); nhóm Con người gồm số 2, 6, 9 (giữ người, chăm người, kéo người).
 
+## Phiếu tư vấn thiết kế giải pháp
+
+Phiếu tư vấn thiết kế giải pháp là cửa vào của chín giải pháp (David chốt 06/12/2026: "tôi muốn trở thành 1 phiếu tư vấn thiết kế giải pháp, sau này có thể lấy phí tư vấn cho một buổi"):
+
+- Khách chưa gọi tên được vấn đề, hoặc nghe "số hoá" mà chưa hình dung việc cụ thể, bắt đầu từ phiếu này, không bắt đầu từ một giải pháp.
+- Bản chạy trên máy là [trang thiết kế giải pháp](../../../automation/solution-designer/README.md): khách chia sẻ vấn đề từ góc nhìn của mình, nhận ba giải pháp ưu tiên trong chín giải pháp kèm kế hoạch 7 ngày.
+- Phiếu không phải giải pháp thứ mười. Phiếu dẫn tới buổi tư vấn thiết kế giải pháp; sau này buổi tư vấn đó có thể thu phí theo buổi.
+- Không ghi phiếu hay buổi tư vấn là miễn phí ở bất kỳ đâu.
+
+## Cặp hình và bóng: giải pháp đi kèm
+
+Theo bảng "Hình và bóng" ở [metaphysics-base-data.md](../../../knowledge-base/metaphysics-base-data.md), hai số trong một cặp bù trừ cho nhau theo cả hai chiều (David chốt đưa vào khung ngày 06/12/2026). Khi khách chọn một giải pháp, giải pháp cùng cặp là gợi ý đi kèm để bù phần còn thiếu.
+
+| Bước làm việc | Hình | Bóng |
+|---|---|---|
+| Mục tiêu | Kết nối (số 1) | Điều hành (số 6) |
+| Kế hoạch | Đàm phán (số 2) | Tài chính (số 7) |
+| Quy trình | Marketing (số 3) | Kinh doanh (số 8) |
+| Thực thi | Bán hàng (số 4) | Chăm sóc khách hàng (số 9) |
+
+Ví dụ: khách chọn giải pháp Bán hàng thì gợi ý thêm giải pháp Chăm sóc khách hàng, vì đơn đã chốt cần khách quay lại và giới thiệu thêm khách.
+
 ## 1. Giải pháp Kết nối
 
 | Nhánh | Chức năng | Tính năng | Ngoài thị trường gọi là |
