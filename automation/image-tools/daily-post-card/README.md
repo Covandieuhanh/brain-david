@@ -28,7 +28,7 @@ Sổ chủ đề `daily-posts/topic-catalog.json` (705 mục của 26 ngành, l�
 
 **Luật tương phản cho mọi ảnh:** chữ cam chỉ trên nền tối đặc; trên khối cam chỉ chữ đen than; ảnh không có chuyển sắc, lớp phủ mờ dần hay làm mờ nền.
 
-Ảnh thật là khung hình của chính David trong video, hoặc ảnh chụp thật cảnh làm việc tại Việt Nam. Ảnh thật của chính David không cần nhãn nội dung tạo bằng AI. Căn cứ: sáu trên sáu bài tiếng Việt nêu nỗi đau có kết quả cao đã đo dùng ảnh thật; tranh cảnh văn phòng đều có kết quả thấp (`knowledge-base/role-models/3-social-media-posts.md` mục "Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ").
+Ảnh thật là khung hình của chính David trong video, hoặc ảnh chụp thật cảnh làm việc tại Việt Nam. Ảnh thật của chính David không cần nhãn nội dung tạo bằng AI. Căn cứ: ba trên ba bài tiếng Việt nêu nỗi đau có kết quả cao đã đo dùng ảnh thật; tranh cảnh văn phòng đều có kết quả thấp (`knowledge-base/role-models/3-social-media-posts.md` mục "Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ").
 
 1. Chọn ảnh thật hợp nỗi đau của bài, đặt trong thư mục bài (khung video thì cắt bằng `ffmpeg -ss <giây> -i <video> -frames:v 1 <thư mục bài>/photo.png`).
 2. Dựng ảnh bằng lệnh khuôn nhận diện:

@@ -181,8 +181,9 @@ class WorkTicketTest(unittest.TestCase):
         self.assertEqual(run_checker('hình mẫu ảnh bài đăng: Simon Sinek'), 1)                            # làm ảnh mà không có ảnh chụp mẫu
         samples = Path(self.project) / 'samples'; samples.mkdir(parents=True, exist_ok=True)
         for index in range(5): (samples / f'{index}.jpg').write_bytes(b'x')
-        self.assertEqual(run_checker('hình mẫu ảnh bài đăng · mẫu chụp: samples'), 0)
-        self.assertEqual(run_checker('hình mẫu ảnh bài đăng, việc lớn · mẫu chụp: samples'), 1)          # việc lớn cần ít nhất 10 ảnh
+        self.assertEqual(run_checker('hình mẫu ảnh bài đăng · mẫu chụp: samples'), 1)                    # thiếu bằng chứng kết quả của chính sản phẩm
+        self.assertEqual(run_checker('hình mẫu ảnh bài đăng · mẫu chụp: samples · bằng chứng: 2,7 nghìn lượt bày tỏ cảm xúc'), 0)
+        self.assertEqual(run_checker('hình mẫu ảnh bài đăng, việc lớn · mẫu chụp: samples · bằng chứng: 2,7 nghìn lượt'), 1)  # việc lớn cần ít nhất 10 ảnh
 
     def test_inserted_step_keeps_passed_ticket(self):
         self.run_ticket('open', 'TEST', self.project)
