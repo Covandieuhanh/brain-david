@@ -6,7 +6,7 @@ Chạy: python3 -I server.py [--host 127.0.0.1] [--port 8794]
 - GET /app.js      mã JavaScript của trang (tách riêng để chính sách bảo mật nội dung chặn mọi mã nội tuyến)
 - GET /questions   chín câu chọn nhanh
 - POST /recommend  nhận JSON {"text", "choices"}, trả ba giải pháp hoặc câu hỏi thêm; không lưu gì
-- POST /lead       nhận JSON {"name", "contact", "need", "solutions", "consent"}, lưu một dòng vào tệp dữ liệu khách ngoài repo
+- POST /lead       nhận JSON {"name", "contact", "problem", "need", "solutions", "consent"}, lưu một dòng vào tệp dữ liệu khách ngoài repo
 - GET /health      trả "ok" để kiểm máy chủ còn chạy
 Bảo vệ giống trang Từ trường số: thời hạn mỗi kết nối, trần số kết nối, giới hạn số yêu cầu mỗi phút theo địa chỉ, giới hạn kích thước phần thân, kiểm kiểu từng trường.
 Không ghi nội dung khách nhập vào nhật ký. Dữ liệu khách để lại chỉ nằm ở tệp ngoài repo (mặc định ~/Documents/1-career/solution-designer/data/leads.jsonl), quyền đọc chỉ chủ máy.
@@ -42,7 +42,7 @@ ALLOWED_HOSTS = {'127.0.0.1:8794', 'localhost:8794'}
 lead_day_counter = {'day': '', 'count': 0}
 LEADS_FILE_MAXIMUM_BYTES = 5_000_000
 leads_lock = threading.Lock()
-MAXIMUM_BODY_BYTES = 8192
+MAXIMUM_BODY_BYTES = 12288  # đủ cho vấn đề 1500 ký tự và nhu cầu bổ sung 500 ký tự tiếng Việt có dấu
 MAXIMUM_CONNECTIONS = 32
 READ_TIMEOUT_SECONDS = 10
 CONNECTION_DEADLINE_SECONDS = 20
@@ -146,15 +146,16 @@ lead_limiter = RateLimiter(LEADS_PER_MINUTE, TRACKED_ADDRESSES)
 def save_lead(data):
     """Kiểm từng trường rồi nối một dòng JSON vào tệp dữ liệu khách; tệp chỉ chủ máy đọc được."""
     if data.get('consent') is not True:
-        raise InputError('Vui lòng đồng ý để chúng tôi lưu tên và cách liên hệ của bạn.')
+        raise InputError('Vui lòng xác nhận đồng ý lưu thông tin theo nội dung bên trên để gửi yêu cầu tư vấn.')
     name = clean_text(data.get('name'), 80, 'Vui lòng nhập họ tên (tối đa 80 ký tự).')
     contact = clean_text(data.get('contact'), 80, 'Vui lòng nhập số điện thoại, Zalo hoặc email (tối đa 80 ký tự).')
-    need = clean_text(data.get('need', ''), 1500, 'Nhu cầu dài quá 1500 ký tự.', required=False)
+    problem = clean_text(data.get('problem', ''), 1500, 'Vấn đề đã chia sẻ dài quá 1500 ký tự.', required=False)
+    need = clean_text(data.get('need', ''), 500, 'Nhu cầu bổ sung dài quá 500 ký tự.', required=False)
     solutions = data.get('solutions', [])
     if (not isinstance(solutions, list) or len(solutions) > 3
             or any(isinstance(item, bool) or not isinstance(item, int) or not 1 <= item <= 9 for item in solutions)):
         raise InputError('Yêu cầu không hợp lệ.')
-    record = {'time': time.strftime('%Y-%m-%d %H:%M:%S'), 'name': name, 'contact': contact, 'need': need, 'solutions': solutions}
+    record = {'time': time.strftime('%Y-%m-%d %H:%M:%S'), 'name': name, 'contact': contact, 'problem': problem, 'need': need, 'solutions': solutions}
     with leads_lock:
         today = time.strftime('%Y-%m-%d')
         if lead_day_counter['day'] != today:

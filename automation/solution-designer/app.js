@@ -79,13 +79,13 @@ function buildCard(result, index) {
 function showNeedMore(data) {
   resultsArea.hidden = true;
   contactBox.hidden = true;
+  // Vùng thông báo luôn có trong cây trợ năng, chỉ đổi nội dung, để trình đọc màn hình đọc được.
   noticeBox.textContent = data.message;
-  noticeBox.hidden = false;
   noticeBox.scrollIntoView({behavior: 'smooth', block: 'center'});
 }
 
 function showResults(data) {
-  noticeBox.hidden = true;
+  noticeBox.textContent = '';
   resultsBox.replaceChildren(...data.results.map(buildCard));
   resultsArea.hidden = false;
   contactBox.hidden = false;
@@ -116,7 +116,8 @@ leadForm.addEventListener('submit', async (event) => {
     await postJson('/lead', {
       name: document.getElementById('name').value,
       contact: document.getElementById('contact-info').value,
-      need: [textBox.value, document.getElementById('need').value].filter(Boolean).join(' | ').slice(0, 1500),
+      problem: textBox.value,
+      need: document.getElementById('need').value,
       solutions: lastSolutions,
       consent: document.getElementById('consent').checked,
     });
