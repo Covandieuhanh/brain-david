@@ -1,0 +1,10 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+/* Ảnh bài hằng ngày kiểu phụ 1080×1350: thẻ một câu trên khối nền màu trầm đặc, ảnh thật ở khối riêng với ranh giới cứng; chỉ dùng khi câu đủ mạnh. */
+.canvas{width:1080px;height:1350px}
+.frame{position:absolute;left:0;right:0;top:640px;bottom:0;overflow:hidden}
+.frame .photo{height:{{PHOTO_HEIGHT}}px;left:{{PHOTO_LEFT}}px;top:{{PHOTO_TOP}}px}
+.quote{position:absolute;left:90px;right:90px;top:120px;font-weight:800;font-size:76px;line-height:1.24;color:var(--light-text)}
+.mark{position:absolute;left:90px;top:540px;font-size:30px;color:var(--light-text)}
+</style></head><body><div class="canvas"><div class="frame"><img class="photo" src="{{PHOTO}}"></div>
+<div class="quote">{{TEXT}}</div>
+<div class="mark">{{BRAND_SIGNATURE}}</div></div></body></html>

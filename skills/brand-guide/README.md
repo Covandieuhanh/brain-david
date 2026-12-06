@@ -36,12 +36,15 @@ Màu nhấn duy nhất là màu cam của logo Claude `#D97757`, dùng chung tr�
 | Vai trò | Mã màu | Luật dùng |
 |---|---|---|
 | Màu nhấn (cam của logo Claude) | `#D97757` | khoảng 10% diện tích, dùng chung trên nền sáng và nền tối: từ khoá trong tiêu đề, một đường kẻ, nhãn "Thực tế" |
-| Màu nhấn đậm | `#B85F42` | chỉ dùng cho dải chuyển màu đi cùng màu nhấn |
+| Màu nhấn đậm | `#B85F42` | chỉ dùng cho dải chuyển màu đi cùng màu nhấn trong video; không dùng trên thumbnail, ảnh bìa, ảnh bài vì ảnh không có chuyển sắc |
 | Mực | `#111111` | chữ chính trên nền sáng |
 | Mực nhạt | `#7A716A` | nhãn phụ, chữ cấp 3 |
-| Giấy | `#F2EEE6` | nền sáng mặc định (khuôn ảnh bài lấy màu giấy thật của ảnh nền) |
+| Giấy | `#F2EEE6` | nền sáng mặc định |
 | Nền tối | `#141414` | ảnh bìa, thumbnail tông tối |
 | Chữ sáng | `#F4F2EE` | chữ chính trên nền tối |
+| Đen than | `#1C1B1A` | chữ đặt trên khối cam của thumbnail, ảnh bìa, ảnh bài |
+
+**Luật tương phản cho mọi ảnh** (David xác nhận hai lần ngày 06/12/2026): chữ cam chỉ trên nền tối đặc; trên khối cam chỉ chữ đen than; ảnh không có chuyển sắc, lớp phủ mờ dần hay làm mờ nền. Khuôn ảnh: tiêu chuẩn đóng gói `../video-production/modules/15-publishing/packaging-standard.md` mục 5 "Cách làm thumbnail và ảnh bìa", đoạn "Khuôn ảnh"; lệnh dựng `automation/image-tools/identity-template/render-identity-image.py`.
 
 Luật chia màu 60-30-10 theo [chuẩn thiết kế ảnh](../image-design-standard.md) mục 3 "Luật cụ thể": một màu nhấn duy nhất là màu cam `#D97757`; không thêm màu nhấn thứ hai trên cùng một ảnh, trừ nhãn ngành nhỏ ở mục 6.
 
@@ -90,7 +93,8 @@ AI chỉ chuẩn bị ảnh và chữ; David tự đổi tên, ảnh và phần 
 
 | Khuôn | Tệp | Đọc gì |
 |---|---|---|
-| Ảnh bài hai khung | `automation/image-tools/daily-post-card/build-two-panel-post.py` | dấu nhận diện, màu cam, phông |
+| Khuôn ảnh nhận diện: thumbnail kiểu A, ảnh bìa dọc D1 và D2, ảnh bài hằng ngày kiểu chính và kiểu phụ | `automation/image-tools/identity-template/render-identity-image.py` | dấu nhận diện; màu cam, đen than, mực, chữ sáng |
+| Ảnh bài hai khung (chỉ để sửa lô 90 bài đã hẹn giờ) | `automation/image-tools/daily-post-card/build-two-panel-post.py` | dấu nhận diện, màu cam, phông |
 | Ảnh bìa Facebook và Zalo | `automation/image-tools/facebook-cover/` | câu về đội ngũ, phông (câu nói về việc David làm ghi tên "David Cường" thay cho "tôi", theo luật tự gọi David Cường trong hồ sơ giọng văn `skills/video-production/brand-profiles/david-brand-voice.md`) |
 | Ảnh bìa trang ngành | `automation/image-tools/industry-page/` | toàn bộ khoá `industry_pages` |
 | Đoạn mở đầu thương hiệu (quy trình dựng đoạn mở đầu thương hiệu, mã B14) | `skills/video-production/edit-video-by-style/assets/intro-template/src/intro.jsx` | tên in hoa DAVID CƯỜNG ghi thẳng trong mã, vì khuôn được chép sang thư mục dự án video nên không đọc được tệp giá trị; đổi tên thì sửa cả tệp này |

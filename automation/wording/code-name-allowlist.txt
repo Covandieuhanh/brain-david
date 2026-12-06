@@ -48,3 +48,5 @@ hypot
 # Tên ngoài trong skills/interface-design và automation/post-task-review.sh: hàm có sẵn của Python (frozenset), cờ của lệnh sort (-z -u viết liền là zu).
 frozenset zu
 plutil xxxxxx
+# Tên ngoài trong automation/image-tools/identity-template/base.css: tên miền tải phông của Google (fonts.googleapis.com).
+googleapis

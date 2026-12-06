@@ -1,0 +1,8 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+/* Ảnh bìa dọc D1 1080×1920: khung thật, mặt ở nửa trên, một hộp cam một câu, tâm hộp ở 60–68% chiều cao, chữ đen than var(--charcoal) trên cam. */
+.canvas{width:1080px;height:1920px}
+.photo{height:{{PHOTO_HEIGHT}}px;left:{{PHOTO_LEFT}}px;top:{{PHOTO_TOP}}px}
+.box{position:absolute;left:90px;right:90px;top:{{BOX_TOP}}px;background:var(--accent);color:var(--charcoal);padding:34px 44px 38px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:100px;line-height:1.4;text-transform:uppercase;text-align:center}
+.box .accent{color:var(--charcoal)}
+</style></head><body><div class="canvas"><img class="photo" src="{{PHOTO}}">
+<div class="box">{{TEXT}}</div></div></body></html>

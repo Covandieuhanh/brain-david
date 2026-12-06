@@ -1,0 +1,11 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+/* Ảnh bài hằng ngày kiểu chính 1080×1350: ảnh thật, câu hỏi nỗi đau tối đa khoảng 14 chữ, chữ đen than trên dải cam ở một phần ba dưới; phần dưới dải là nền tối đặc. */
+.canvas{width:1080px;height:1350px}
+.photo{height:{{PHOTO_HEIGHT}}px;left:{{PHOTO_LEFT}}px;top:{{PHOTO_TOP}}px}
+.base{position:absolute;left:0;right:0;top:930px;bottom:0;background:var(--ink)}
+.question{position:absolute;left:0;right:0;top:930px;background:var(--accent);color:var(--charcoal);padding:36px 70px 40px;font-weight:800;font-size:56px;line-height:1.28}
+.question .accent{color:var(--charcoal)}
+.mark{position:absolute;left:70px;bottom:64px;font-size:30px;color:var(--light-text)}
+</style></head><body><div class="canvas"><img class="photo" src="{{PHOTO}}"><div class="base"></div>
+<div class="question">{{TEXT}}</div>
+<div class="mark">{{BRAND_SIGNATURE}}</div></div></body></html>

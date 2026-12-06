@@ -1,0 +1,13 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+/* Ảnh bìa dọc D2 1080×1920: hộp cam phía trên (mép trên hộp ở 15–30% chiều cao), ảnh quay ngay dưới hộp với ranh giới cứng, dải minh hoạ nền đặc kết thúc trước mốc 75%. */
+.canvas{width:1080px;height:1920px}
+.frame{position:absolute;left:0;right:0;top:{{FRAME_TOP}}px;bottom:0;overflow:hidden}
+.frame .photo{height:{{PHOTO_HEIGHT}}px;left:{{PHOTO_LEFT}}px;top:{{PHOTO_TOP}}px}
+.box{position:absolute;left:90px;right:90px;top:300px;background:var(--accent);color:var(--charcoal);padding:30px 40px 34px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:100px;line-height:1.4;text-transform:uppercase;text-align:center}
+.box .accent{color:var(--charcoal)}
+.strip{position:absolute;left:0;right:0;top:{{STRIP_TOP}}px;height:250px;background:var(--ink);display:flex;justify-content:space-around;align-items:center}
+.label{text-align:center;font-weight:800;font-size:54px;color:var(--light-text)}
+.label b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:120px;color:var(--accent);line-height:1.2;margin:-12px 0}
+</style></head><body><div class="canvas"><div class="frame"><img class="photo" src="{{PHOTO}}"></div>
+<div class="box">{{TEXT}}</div>
+<div class="strip">{{STRIP_LABELS}}</div></div></body></html>

@@ -17,7 +17,8 @@
     "ink_muted": "#7A716A",
     "paper": "#F2EEE6",
     "dark": "#141414",
-    "light_text": "#F4F2EE"
+    "light_text": "#F4F2EE",
+    "charcoal": "#1C1B1A"
   },
   "fonts": {
     "display": "Barlow Condensed",
