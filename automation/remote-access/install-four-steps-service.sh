@@ -36,7 +36,10 @@ sleep 1
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 for attempt in 1 2 3 4 5; do
   launchctl bootstrap "gui/$(id -u)" "$PLIST" 2>/dev/null && break
+  [ "$attempt" = 5 ] && { echo "Chưa nạp được dịch vụ $LABEL." >&2; exit 1; }
   sleep 2
 done
 sleep 2
-curl -s -o /dev/null -w "Quản trị 4 bước trả mã %{http_code} ở http://127.0.0.1:$PORT/login\n" "http://127.0.0.1:$PORT/login"
+CODE="$(curl -s -o /dev/null -m 10 -w "%{http_code}" "http://127.0.0.1:$PORT/login")" || CODE="lỗi kết nối"
+echo "Quản trị 4 bước trả mã $CODE ở http://127.0.0.1:$PORT/login"
+[ "$CODE" = "200" ] || { echo "Trang chưa sẵn sàng (cần mã 200), xem nhật ký $LOG." >&2; exit 1; }

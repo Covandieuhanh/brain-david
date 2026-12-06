@@ -34,4 +34,6 @@ pkill -f "solution-designer/server.py" 2>/dev/null || true; sleep 1
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
 sleep 2
-curl -s -o /dev/null -w "Trang thiết kế giải pháp: http://127.0.0.1:$PORT → %{http_code}\n" "http://127.0.0.1:$PORT/"
+CODE="$(curl -s -o /dev/null -m 10 -w "%{http_code}" "http://127.0.0.1:$PORT/")" || CODE="lỗi kết nối"
+echo "Trang thiết kế giải pháp: http://127.0.0.1:$PORT → $CODE"
+[ "$CODE" = "200" ] || { echo "Trang chưa sẵn sàng (cần mã 200), xem nhật ký $LOG." >&2; exit 1; }
