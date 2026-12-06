@@ -50,7 +50,8 @@ export const Illustration = ({mode = 'single', items = [], label = '', counter =
   const exitOpacity = leave(frame, lengthFrames, 5);   // vào bằng cắt cảnh, ra trong 5 khung (nhanh hơn vào)
   const count = Math.max(1, items.length);
   // khung ngang (podcast 1920×1080): hình nhỏ hơn để cả dấu ✓/✗ + nhãn nằm gọn trong vùng vẽ (2026-11-05: bản cũ bị cắt mép trên)
-  const iconSize = compact ? shortSide * 0.36 : mode === 'count' ? shortSide * (isLandscape ? 0.22 : 0.5) : mode === 'single' ? shortSide * (isLandscape ? 0.34 : 0.5) : count === 2 ? shortSide * (isLandscape ? 0.26 : 0.36) : shortSide * (isLandscape ? 0.2 : 0.24);
+  // khung ngang: nhóm hình chiếm khoảng 55–65 % bề ngang như hình mẫu đo được, không để hình nhỏ trôi giữa khoảng trống
+  const iconSize = compact ? shortSide * 0.36 : mode === 'count' ? shortSide * (isLandscape ? 0.3 : 0.5) : mode === 'single' ? shortSide * (isLandscape ? 0.44 : 0.5) : count === 2 ? shortSide * (isLandscape ? 0.36 : 0.36) : shortSide * (isLandscape ? 0.28 : 0.26);
   const icon = (item, i) => {
     // hình vào trước từ khoá LEAD_FRAMES khung để rõ hẳn đúng lúc từ được nói; nhãn theo sau 3 khung
     const startFrame = relativeFrame(item.at) - LEAD_FRAMES, motion = enter(mode, i, frame, startFrame, shortSide);
@@ -109,7 +110,7 @@ export const Illustration = ({mode = 'single', items = [], label = '', counter =
         {label && <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: shortSide * 0.018}}>
           {/* nét gạch vẽ trước, chữ nhãn hiện sau (luật nét trước, số sau) */}
           <div style={{width: shortSide * 0.12 * ease(frame, first + 6, first + 16), height: 6, borderRadius: 3, background: COLORS.accent}} />
-          <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: shortSide * (isLandscape ? 0.07 : 0.085), lineHeight: 1.1, paddingTop: '0.1em', color: COLORS.text,
+          <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: shortSide * (isLandscape ? 0.08 : 0.085), lineHeight: 1.1, paddingTop: '0.1em', color: COLORS.text,
             textTransform: COLORS.headingCase, textAlign: 'center', ...reveal(frame, first + 14, {distance: shortSide * 0.025})}}>{label}</div>
         </div>}
       </div>

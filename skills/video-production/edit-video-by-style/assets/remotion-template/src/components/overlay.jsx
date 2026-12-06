@@ -300,10 +300,10 @@ export const Card = ({start, ...props}) => {
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 26, padding: '16px 0',
               borderBottom: i < props.steps.length - 1 && frame >= toSceneFrame(props.steps[i + 1].at) - 3 ? `2px solid ${COLORS.line}` : 'none',
               ...reveal(frame, startFrame, {distance: 28, direction: 'right'})}}>
-              <div style={{width: 68, height: 68, borderRadius: 34, flexShrink: 0, display: 'flex', alignItems: 'center', ...reveal(frame, startFrame + 2, {kind: 'pop'}),
+              <div style={{width: 84, height: 84, borderRadius: 42, flexShrink: 0, display: 'flex', alignItems: 'center', ...reveal(frame, startFrame + 2, {kind: 'pop'}),
                 justifyContent: 'center', background: check > 0.5 ? COLORS.accent : 'transparent', border: `3px solid ${COLORS.accent}`,
-                fontFamily: HEAD, fontWeight: 800, fontSize: String(step.number ?? i + 1).length > 1 ? 32 : 42, color: check > 0.5 ? COLORS.background : COLORS.muted}}>{step.number ?? i + 1}</div>
-              <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 42, color: COLORS.text}}>{step.text}</div>
+                fontFamily: HEAD, fontWeight: 800, fontSize: String(step.number ?? i + 1).length > 1 ? 38 : 50, color: check > 0.5 ? COLORS.background : COLORS.muted}}>{step.number ?? i + 1}</div>
+              <div style={{fontFamily: BODY, fontWeight: 700, fontSize: 60, lineHeight: 1.15, color: COLORS.text}}>{step.text}</div>
             </div>
           );
         })}
@@ -320,11 +320,11 @@ export const Card = ({start, ...props}) => {
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 24, padding: '16px 0',
               borderBottom: i < props.rows.length - 1 && frame >= toSceneFrame(props.rows[i + 1].at) - 3 ? `2px solid ${COLORS.line}` : 'none',
               ...reveal(frame, startFrame, {distance: 28, direction: 'right'})}}>
-              <div style={{width: 190, flexShrink: 0, fontFamily: BODY, fontWeight: 700, fontSize: 28, letterSpacing: 2,
+              <div style={{width: 190, flexShrink: 0, fontFamily: BODY, fontWeight: 700, fontSize: 34, letterSpacing: 2,
                 color: row.highlighted ? COLORS.accent : COLORS.muted}}>{row.tag}</div>
               <div>
                 <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 72, lineHeight: 1, color: COLORS.text}}>{row.title}</div>
-                {!isMinimal && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 36, marginTop: 6, color: row.highlighted ? COLORS.accent : COLORS.muted}}>{row.note}</div>}
+                {!isMinimal && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 44, marginTop: 8, color: row.highlighted ? COLORS.accent : COLORS.muted}}>{row.note}</div>}
               </div>
             </div>
           );
