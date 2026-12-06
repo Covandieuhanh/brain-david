@@ -1,4 +1,4 @@
-# Trang tra Từ trường số (tutruongso.nhanviec.vn)
+# Trang tra Từ trường số (tutruongso.ahasage.vn)
 
 Trang web công khai tính năm con số của bộ môn Từ trường số (Mệnh, Vận, Trở ngại, Đỉnh thành công, Nhân bản) từ họ tên và ngày sinh, chạy trên Mac chính và ra Internet qua Cloudflare Tunnel. Chỉ chạy trên Mac chính (có trong `automation/mac-only-list.txt`).
 
@@ -29,8 +29,8 @@ Trang web công khai tính năm con số của bộ môn Từ trường số (M�
    1. Tạo tài khoản Cloudflare miễn phí, thêm tên miền `nhanviec.vn`.
    2. Ở trang quản lý tên miền Mắt Bão, đổi máy chủ tên miền từ `ns1.matbao.vn`, `ns2.matbao.vn` sang hai máy chủ Cloudflare đưa; chờ Cloudflare báo "Active".
    3. Chạy `cloudflared tunnel login` trong Terminal và chọn `nhanviec.vn` trên trang Cloudflare mở ra.
-3. Cài đường hầm: `bash automation/number-field-website/install-tunnel.sh` (phải in `https://tutruongso.nhanviec.vn → 200`).
-4. David bật trong Cloudflare: "Always Use HTTPS"; HSTS sau khi HTTPS chạy ổn; một quy tắc giới hạn tần suất cho `tutruongso.nhanviec.vn` (ví dụ 100 yêu cầu mỗi phút mỗi địa chỉ); không bật Pseudo IPv4 kiểu ghi đè tiêu đề.
+3. Cài đường hầm: `bash automation/number-field-website/install-tunnel.sh` (phải in `https://tutruongso.ahasage.vn → 200`).
+4. David bật trong Cloudflare: "Always Use HTTPS"; HSTS sau khi HTTPS chạy ổn; một quy tắc giới hạn tần suất cho `tutruongso.ahasage.vn` (ví dụ 100 yêu cầu mỗi phút mỗi địa chỉ); không bật Pseudo IPv4 kiểu ghi đè tiêu đề.
 5. Giữ máy thức khi cắm sạc (David tự chạy vì cần mật khẩu máy): `sudo pmset -c sleep 0`.
 
 ## Điểm duyệt
@@ -41,7 +41,7 @@ Trang web công khai tính năm con số của bộ môn Từ trường số (M�
 
 ## Tiêu chí nghiệm thu
 
-- `https://tutruongso.nhanviec.vn` mở được từ mạng ngoài, có HTTPS.
+- `https://tutruongso.ahasage.vn` mở được từ mạng ngoài, có HTTPS.
 - Bản tính mẫu tên "Trần Đức Cường", sinh ngày 5 tháng 9 năm 1995, phải ra: Mệnh bằng 11 rút gọn thành 2; Vận bằng 6; Trở ngại bằng 4; Đỉnh thành công bằng 8; Nhân bản bằng 12.
 - Khởi động lại máy, trang tự chạy lại không cần thao tác.
 - Không lưu dữ liệu người dùng nhập: nhật ký chỉ có thời gian, phương thức, tên tuyến cố định, mã trả về.
@@ -49,7 +49,7 @@ Trang web công khai tính năm con số của bộ môn Từ trường số (M�
 
 ## Kiểm gì
 
-- `curl -s http://127.0.0.1:8770/health` trả `ok`; `curl -s https://tutruongso.nhanviec.vn/health` trả `ok`.
+- `curl -s http://127.0.0.1:8770/health` trả `ok`; `curl -s https://tutruongso.ahasage.vn/health` trả `ok`.
 - `launchctl list | grep number-field` thấy hai lịch.
 - Nhật ký: `~/Library/Logs/number-field-website.log`, `~/Library/Logs/number-field-tunnel.log`.
 - Bảo vệ trong `server.py`: thời hạn đọc 10 giây và thời hạn tuyệt đối 20 giây mỗi kết nối, trần 32 kết nối cùng lúc, 120 yêu cầu mỗi phút mỗi địa chỉ cho mọi tuyến, trần tổng 1200 yêu cầu mỗi phút, 30 lần tính mỗi phút mỗi địa chỉ, phần thân tối đa 2048 byte, kiểm kiểu từng trường, tiêu đề bảo mật trên mọi phản hồi. Codex soát sáu lượt, lượt sáu kết luận "Đạt" (04/12/2026).
@@ -62,7 +62,7 @@ Trang web công khai tính năm con số của bộ môn Từ trường số (M�
 
 ## Bản mã nguồn đầy đủ hiện hành (04/12/2026)
 
-Bản đang chạy thật tại `tutruongso.nhanviec.vn` (máy Windows, máy chủ Python thư viện chuẩn, Caddy lo HTTPS) nằm trong tệp nén `website-source-2026-12-04.zip` cùng thư mục này. Tệp nén gồm toàn bộ mã nguồn, ảnh, font tự lưu (giấy phép OFL), thư viện mã QR và các tập lệnh chạy; không có cơ sở dữ liệu tài khoản, mật khẩu quản trị, thông tin ngân hàng hay tài liệu pháp lý nội bộ. Các tệp lẻ bên cạnh (`server.py`, `app.js`, `index.html`, `calculation.py`) là bản đầu tiên chạy trên Mac, giữ lại để tham khảo.
+Bản đang chạy thật tại `tutruongso.ahasage.vn` (máy Windows, máy chủ Python thư viện chuẩn, Caddy lo HTTPS) nằm trong tệp nén `website-source-2026-12-04.zip` cùng thư mục này. Tệp nén gồm toàn bộ mã nguồn, ảnh, font tự lưu (giấy phép OFL), thư viện mã QR và các tập lệnh chạy; không có cơ sở dữ liệu tài khoản, mật khẩu quản trị, thông tin ngân hàng hay tài liệu pháp lý nội bộ. Các tệp lẻ bên cạnh (`server.py`, `app.js`, `index.html`, `calculation.py`) là bản đầu tiên chạy trên Mac, giữ lại để tham khảo.
 
 Lý do đóng gói: mã của bản mới đặt tên tiếng Việt không dấu (ví dụ `tra_cuu`, `thanh_toan.py`) để người vận hành đọc nhanh, trái quy ước tên tiếng Anh đủ chữ của kho này, nên để từng tệp rời sẽ làm các bộ kiểm tra trước khi đẩy chặn mọi lần đồng bộ sau.
 

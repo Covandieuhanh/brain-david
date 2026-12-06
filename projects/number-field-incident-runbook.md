@@ -1,6 +1,6 @@
 # Sổ xử lý sự cố: Từ trường số
 
-Mục tiêu: web luôn mở được ở https://tutruongso.nhanviec.vn. Mỗi sự cố có: dấu hiệu, máy tự xử lý, khi nào cần David, việc duy nhất David làm.
+Mục tiêu: web luôn mở được ở https://tutruongso.ahasage.vn. Mỗi sự cố có: dấu hiệu, máy tự xử lý, khi nào cần David, việc duy nhất David làm.
 Nhật ký tự động: `D:\caddy\canh-chung.log`. Trạng thái hiện tại (mỗi giờ): `D:\caddy\trang-thai.txt`. <!-- keep-old-name: tên tệp thật trên máy chủ Windows -->
 
 | # | Sự cố | Dấu hiệu | Máy tự xử lý | Cần David khi | Việc David làm |
@@ -9,7 +9,7 @@ Nhật ký tự động: `D:\caddy\canh-chung.log`. Trạng thái hiện tại (
 | 2 | Caddy chết hoặc lỗi HTTPS | Trình duyệt báo lỗi bảo mật/không vào được | Canh chừng khởi động lại Caddy | Hai lần liền vẫn lỗi | Gửi `D:\caddy\caddy.err.log` cho Claude |
 | 3 | Mất điện / khởi động lại máy | Web tắt | Tác vụ chạy khi đăng nhập Windows | Máy khởi động mà chưa đăng nhập | **Đăng nhập Windows (hoặc bật tự đăng nhập, xem mục 4)** |
 | 4 | Máy khởi động lại mà không ai đăng nhập (Windows Update, mất điện lúc vắng) | Web tắt cho tới khi có người đăng nhập | Chưa tự xử lý được: cần quyền quản trị | Luôn | Mở PowerShell **quyền quản trị**, chạy `netplwiz`, bỏ tích "Users must enter a user name and password", nhập mật khẩu một lần. Hoặc nhờ Claude đổi tác vụ sang chạy khi khởi động (cần quyền quản trị) |
-| 5 | IP công cộng đổi (nhà mạng cấp IP khác) | Web tắt dù máy chạy; log: CANH BAO IP | Chỉ phát hiện và ghi log mỗi giờ | Luôn khi lệch | Vào nơi quản lý tên miền nhanviec.vn, sửa bản ghi A của `tutruongso` thành IP in trong log. Lâu dài: xin nhà mạng IP tĩnh hoặc dùng DNS động |
+| 5 | IP công cộng đổi (nhà mạng cấp IP khác) | Web tắt dù máy chạy; log: CANH BAO IP | Chỉ phát hiện và ghi log mỗi giờ | Luôn khi lệch | Vào nơi quản lý tên miền ahasage.vn, sửa bản ghi A của `tutruongso` thành IP in trong log. Lâu dài: xin nhà mạng IP tĩnh hoặc dùng DNS động |
 | 6 | Router mất chuyển tiếp cổng 80/443 | Từ ngoài không vào, trong máy vẫn vào | Không | Luôn | Vào router, chuyển cổng 80 và 443 tới 192.168.1.11 |
 | 7 | Chứng chỉ HTTPS sắp hết | Log: CANH BAO CHUNG CHI (còn dưới 14 ngày) | Caddy tự gia hạn khi còn 30 ngày (cần cổng 80/443 mở) | Còn dưới 14 ngày mà chưa gia hạn | Kiểm tra mục 5 và 6, rồi gửi `caddy.err.log` cho Claude |
 | 8 | Đĩa D đầy | Log: CANH BAO DIA (dưới 5 GB) | Nhật ký quá 50 MB tự cắt ngắn; sao lưu cũ quá 30 ngày tự xoá; bản trả về cũ chỉ giữ 10 | Còn dưới 5 GB | Dọn tệp không cần trên D |
