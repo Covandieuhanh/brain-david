@@ -8,6 +8,8 @@ description: "Bộ nhận diện chung của mọi loại video: vị trí, thà
 
 ## 0. Một bộ nhận diện cho cả kho — lấy từ hình mẫu Sang Huỳnh
 
+**Căn cứ (chấm lại 06/12/2026 theo kết quả của chính sản phẩm):** video của kênh Sang Huỳnh có kết quả thấp (video ngắn trung vị khoảng 390 lượt xem, video dài khoảng 2,95 nghìn), nên hình mẫu này không còn là căn cứ từ người xem (`knowledge-base/role-models/2-video-content.md`, mục thumbnail và tiêu đề). Bộ nhận diện vẫn giữ nguyên vì là màu chủ đạo và chữ ký nhận diện David đã duyệt; đổi chỉ khi David quyết.
+
 > "Về thẩm mỹ thì tôi chỉ cần duy nhất 1 thứ là người xem có thể nhận diện được dù xem video nào cũng là của cùng 1 người làm." — David
 
 **Luật (nguồn duy nhất, các tệp khác chỉ trỏ về đây):** Mọi hiệu ứng trong kho dùng chung một bộ nhận diện lấy từ hình mẫu Sang Huỳnh:

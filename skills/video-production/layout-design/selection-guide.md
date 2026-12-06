@@ -132,9 +132,9 @@ Trước khi xuất, xem liên tiếp các đoạn nhấn ở kích thước ph�
 | Lời kèm hình · Chia đoạn | một gốc với 3–6 trường hợp hoặc thành phần nói liền nhau ("khi gặp vấn đề… khi buồn… khi vui… khi không làm gì") | `drawing` `HubNodes` (trục giữa, nút hiện theo lời, mẫu "Mỗi ngày một AI") | toàn màn hình |
 | Báo hiệu | con số có đơn vị, mức đo, thời lượng ("4 phút mỗi ngày", "tăng 30 %") | `drawing` `MeterCard` (thẻ đo có thanh chạy, chip cảnh báo tuỳ chọn, mẫu "Mỗi ngày một AI") | toàn màn hình hoặc cạnh người |
 | Báo hiệu | một điều nhỏ hoặc một con số nhỏ cần nhớ ("một hành vi nhỏ", "chỉ một bước") | `drawing` `StampNumber` (con số đóng dấu kèm nhãn, mẫu "Mỗi ngày một AI") | toàn màn hình hoặc cạnh người |
-| Chia đoạn | ít nhất 3 mục cùng loại được xếp nhóm hoặc chấm điểm ("cuốn này bỏ qua, cuốn này nên đọc") | bảng cộng dồn: `NOTES` hoặc `layout progress` (mẫu Ali Abdaal, Mrwhosetheboss) | dọc: bảng ở phần trên, người dưới |
+| Chia đoạn | ít nhất 3 mục cùng loại được xếp nhóm hoặc chấm điểm ("cuốn này bỏ qua, cuốn này nên đọc") | bảng cộng dồn: `NOTES` hoặc `layout progress` (mẫu Mrwhosetheboss) | dọc: bảng ở phần trên, người dưới |
 | Báo hiệu | tên riêng hoặc con số người xem cần nhớ, người nói vẫn trên hình | `side-card` chữ ngắn, thẻ sau chồng thẻ trước (mẫu Humphrey Yang) | cạnh đầu, trên phụ đề |
-| Tin | dẫn lời một người hoặc tổ chức có thật | `drawing` `StitchLine` câu then chốt (mẫu The Diary Of A CEO, Matt Wolfe) | giữa khung |
+| Tin | dẫn lời một người hoặc tổ chức có thật | `drawing` `StitchLine` câu then chốt (mẫu The Diary Of A CEO) | giữa khung |
 | Tin · Đúng lúc | quay màn hình qua nhiều bước, nói đúng chữ đang hiện | `drawing` `Spotlight` khung đúng chỗ + nhãn bước ở trên (mẫu Duy Thẩm) | trên hình màn hình |
 | Lời kèm hình | ít nhất 2 con số nối bằng phép tính · so đếm được (12/12) · 2–4 số cùng đơn vị · gom ba thành một · hai chặng · số đổi theo thời gian | đã có mẫu (Humphrey Yang, Jeff Su, Mark Tilbury) nhưng `card`, `diagram` chưa viết lại theo số đo: công cụ kiểm tra chặn; video này dùng `drawing BigNumber` cho một con số, `drawing GatherIn` cho hai đầu vào, hoặc người và phụ đề | — |
 | bất kỳ | ý riêng không kiểu nào khớp | cảnh tự vẽ `drawing` theo đúng nguyên lý (khối 07 mục 1) | tuỳ |
@@ -181,3 +181,5 @@ Bảng ý và cảnh tương ứng (mốc · câu nguyên văn · dạng câu ·
 ## Học thêm thì thêm ở đây
 
 Việc học thêm làm theo `README.md` mục 4: mỗi cách mới thêm một dòng vào bảng 4c dưới đúng nguyên lý. Cách không có dòng ở bảng 4c thì không bao giờ được chọn.
+
+Chấm lại hình mẫu ngày 06/12/2026 theo kết quả của chính sản phẩm (`knowledge-base/role-models/README.md` điểm 8): video ngắn của Ali Abdaal, Alex Hormozi, Matt Wolfe, Cường Mê AI, Sang Huỳnh có lượt xem thấp hơn một nửa trung vị nhóm nên không còn là căn cứ. Các kiểu trong kho học từ các kênh đó vẫn giữ vì David đã duyệt; mỗi kiểu chỉ được ghi là có căn cứ khi tìm thấy một video có kết quả cao dùng kiểu đó (danh sách giữ lại ở `knowledge-base/role-models/2-video-content.md`, mục minh hoạ video dọc).

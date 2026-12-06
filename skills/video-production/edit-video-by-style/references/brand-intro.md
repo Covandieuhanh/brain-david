@@ -4,6 +4,8 @@ description: "Quy trình dựng đoạn mở đầu thương hiệu (mã B14): d
 
 # Intro thương hiệu DAVID CƯỜNG (cây quy trình lá B14)
 
+**Căn cứ (chấm lại 06/12/2026 theo kết quả của chính sản phẩm):** bốn đoạn giới thiệu diễn giả từng làm mẫu (John Sanei, Jacob Brown, Tony Robbins Australia, Trần Hồng Hải) chỉ có 171 tới 9.618 lượt xem nên không còn là căn cứ. Các tập có lượt xem cao đã đo đặt thẻ thương hiệu dài 0–5 giây sau đoạn mở đầu thu hút, hoặc không có thẻ (`knowledge-base/role-models/1-personal-image.md`, mục intro thương hiệu). Intro 12,7 giây hiện hành dài hơn mọi hình mẫu giữ lại; giữ tới khi David quyết vì là chữ ký nhận diện.
+
 **Khi nào dùng:** David muốn một đoạn intro thương hiệu đứng riêng (giới thiệu kênh, hồ sơ diễn giả, đăng riêng), hoặc David gửi thêm cảnh mới để thay.
 
 **Không còn chèn vào video** (David xác nhận hai lần 30/11/2026): mỗi video dùng intro riêng 3–6 giây làm từ cảnh của chính video, chỉ có chữ "TRAINER DAVID CƯỜNG" (khối 06, `../../modules/06-opening/README.md`).

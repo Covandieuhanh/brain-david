@@ -6,6 +6,12 @@ description: "Nhật ký hình mẫu: mỗi lần nghiên cứu một mục — 
 
 Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số mẫu · kết luận · áp dụng. Luật: [README](README.md).
 
+## 06/12/2026 — chấm lại hình mẫu hình tượng cá nhân và nội dung video theo kết quả của chính sản phẩm
+- Câu hỏi: hình mẫu nào có bằng chứng là kết quả của chính sản phẩm (lượt xem, lượt thích, bình luận của từng video; trung vị lượt xem 12 video gần nhất của kênh), không phải số người theo dõi; tìm thêm hình mẫu cho định vị, intro thương hiệu, thumbnail, nhạc nền.
+- Mẫu: đo khoảng 75 dòng trên trang kênh và trang video YouTube; bỏ 20 dòng (bốn đoạn giới thiệu diễn giả, Tony Robbins Podcast, Vietcetera "10.000 hours", Daily Stoic, Nguyễn Hữu Trí ở bộ nhận diện kênh, Huy Luong, video ngắn của Ali Abdaal, Alex Hormozi, Matt Wolfe, Cường Mê AI, Sang Huỳnh, Audio Library, Epidemic Pop, ba kênh định vị Việt Nam); thêm 21 dòng mới.
+- Kết luận: thẻ thương hiệu của tập lượt cao dài 0–5 giây hoặc không có; ảnh bìa lượt cao mang một ý, mặt người thật, 0–5 chữ; định vị nằm trong lời hứa kết quả cụ thể và trường hợp thật; nhạc nền nghe nhiều nhất là nhạc không lời, chậm đều. Hình mẫu Sang Huỳnh của bộ nhận diện chung và thumbnail bị bỏ vì chính sản phẩm có kết quả thấp. Thiệp và ấn phẩm in chưa đo được.
+- Áp dụng: `1-personal-image.md`, `2-video-content.md`; ghi căn cứ mới vào bộ nhận diện chung, khối thumbnail, intro thương hiệu, hướng dẫn chọn bố cục, các trường hợp đã giải. Bộ nhận diện, kiểu thumbnail và intro 12,7 giây giữ nguyên tới khi David quyết vì là màu chủ đạo và chữ ký nhận diện.
+
 ## 03/12/2026 — 1.8 bộ nhận diện kênh YouTube chia sẻ phát triển bản thân
 - Câu hỏi: khán giả của các kênh chia sẻ phát triển bản thân thành công thích ảnh đại diện, ảnh bìa, mô tả, tên, tiêu đề thế nào.
 - Mẫu: 12 kênh (7 Việt Nam, 5 quốc tế), đo số người theo dõi, trung vị lượt xem và độ dài 15 video mới nhất bằng `yt-dlp`.

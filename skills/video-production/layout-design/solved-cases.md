@@ -15,7 +15,7 @@ David hướng tới. Mỗi trường hợp ghi: lời đang nói (diễn ý, kh
 | JEFF | Jeff Su (quốc tế) | 1,95 triệu · 260 nghìn / 45,5 nghìn | học phần lớn việc dùng ChatGPT trong 20 phút (596 nghìn) | `screen-tutorial` |
 | DOAC | The Diary Of A CEO (quốc tế) | 22,1 triệu · 7,3 triệu / 248 nghìn | phỏng vấn chuyên gia chiến lược (10 triệu) | `conversations` |
 | TRI | Nguyễn Hữu Trí (Việt Nam) | 1,05 triệu · 54 nghìn / 3,7 nghìn | quản lý cấp trung và "AI slop" của cấp dưới (192 nghìn) | `opinion-sharing` |
-| HUY | Huy Luong (Việt Nam) | 68,7 nghìn · 21,5 nghìn / 2 nghìn | 6 điều khi thu nhập 20–50 triệu (59 nghìn) | `skill-teaching` (tài chính) |
+| HUY | Huy Luong (Việt Nam; chấm lại 06/12/2026: không còn là căn cứ vì trung vị kênh 19,5 nghìn lượt xem, căn cứ dạy tài chính bằng con số cụ thể chuyển sang Mark Tilbury và Humphrey Yang) | 68,7 nghìn · 21,5 nghìn / 2 nghìn | 6 điều khi thu nhập 20–50 triệu (59 nghìn) | `skill-teaching` (tài chính) |
 | NA | Nhật Anh AI (Việt Nam) | 15,2 nghìn · 80 nghìn / 1,6 nghìn | 16 bài học sau 1000 giờ dùng Claude (285 nghìn) | `skill-teaching` (AI) |
 | GIANG | Giang Ơi (Việt Nam) | 1,67 triệu · 109,5 nghìn / 12,5 nghìn | làm mẹ — trải nghiệm khó nhất (185 nghìn) | `storytelling` |
 | VY | Khánh Vy (Việt Nam) | 2,22 triệu · 181 nghìn / 97 nghìn | Shorts: một cú lướt có thể đổi đời (99 nghìn) | `quick-tip` |

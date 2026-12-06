@@ -8,6 +8,8 @@ description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang và ảnh b�
 **Đầu vào:** quay hình: khung của CHÍNH video này / ảnh David gửi riêng cho video này (cảnh nền, biểu tượng do AI vẽ; khung có mặt rõ và gần chính diện mới được gửi AI làm đẹp người) · podcast không mặt: tiêu đề + tên hình
 **Đầu ra:** publishing/thumbnail-N.jpg (video ngang) · publishing/cover-vertical-N.jpg (video dọc) · kèm bản @160
 **Tham số hồ sơ:** chung: thumbnail.*
+
+**Căn cứ (chấm lại 06/12/2026 theo kết quả của chính sản phẩm):** ảnh bìa kiểu một hộp tối, dòng dẫn nhỏ và dòng chính màu nhấn học từ kênh Sang Huỳnh, mà các video đó có kết quả thấp. Ảnh bìa của video lượt cao đã đo có điểm chung: một ý duy nhất (câu hỏi, trước và sau, hoặc một con số kết quả), mặt người thật, 0–5 chữ, không lặp tiêu đề (`knowledge-base/role-models/2-video-content.md`, mục thumbnail và tiêu đề). Kiểu đang dùng giữ tới khi David quyết vì gắn với bộ nhận diện.
 **Sửa khối này thì chạy lại:** —
 
 **File thật (code, một bản duy nhất):**
