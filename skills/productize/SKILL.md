@@ -40,10 +40,10 @@ Lời David gõ trong mọi phiên Claude (bỏ phiên bot Sổ nhớ vì bot đ
    - **hướng:** `1 tài chính` · `2 trainer` · `3 công nghệ` · `nền` (về bộ não, cách làm việc với Claude: chỉ giữ khi là bài học cho gói 3).
    - **tầng / phạm trù:** hướng 2 ghi tầng (bản thân / công việc / quan hệ); mọi hướng ghi phạm trù chính (Tiền / Thị trường / Con người, `knowledge-base/business-model.md`).
    - **nỗi đau hay mục tiêu:** viết bằng lời của người có nỗi đau, ngắn ("làm cả ngày mà không ra kết quả").
-   - **bán được gì:** gói đang có (`projects/technology-package-sales-funnel.md`, `knowledge-base/david.md` 4.4) hoặc `chưa có gói`.
+   - **bán được gì:** hướng 3 công nghệ ghi tên một trong chín giải pháp (`projects/capability-packages/nine-number-solutions/README.md`), hoặc "phiếu tư vấn thiết kế giải pháp" khi khách chưa gọi tên được vấn đề; hướng khác ghi gói đang có hoặc `chưa có gói`.
    - **dạng:** bài phễu · bài học gói · lỗi thường gặp · câu hỏi thường gặp · ý video mới · lời chứng · quà tặng (PDF, checklist).
    - Lời David sửa Claude khi dựng video, làm slide… là **lỗi thường gặp khi dùng AI** → nguyên liệu bài học cho gói 3.
-4. Cộng `KG/pain-points.md`: bảng `| nỗi đau | hướng | số người | ai (ẩn danh) | nguồn gần nhất | gói khớp | trạng thái |`. Cùng nghĩa thì gộp một dòng,
+4. Cộng `KG/pain-points.md`: bảng `| nỗi đau | hướng | số người | ai (ẩn danh) | nguồn gần nhất | gói khớp | trạng thái |`; cột gói khớp ghi theo cùng luật của cột bán được gì ở bước 3. Cùng nghĩa thì gộp một dòng,
    **số người** = số người khác nhau gặp nỗi đau đó (một người nói nhiều lần, nhiều ngày vẫn tính một; David tự gặp tính một và ghi "David tự gặp", đó là bằng chứng gói chạy thật trên chính David). Trạng thái: `theo dõi` · `≥5 chờ đề xuất` · `đã đề xuất` · `có gói`.
 5. Không báo Telegram mỗi đêm. Chỉ báo khi một nỗi đau vừa chạm 5 người: `bash automation/notebook-bot/report.sh "🔔 Nỗi đau 5 người gặp: … · sẽ đề xuất gói ở phiếu sáng thứ 6"`.
 
