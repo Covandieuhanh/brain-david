@@ -73,7 +73,7 @@ button:disabled{cursor:wait}
 .results{display:grid;gap:var(--s5)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s7)}
 .card-head{display:flex;gap:var(--s5);align-items:flex-start}
-.rank{/* vietnamese-line-height: ignore (chỉ chữ số) */font:700 48px/1.1 "Be Vietnam Pro",system-ui,sans-serif;color:var(--accent);min-width:36px;font-variant-numeric:tabular-nums}
+.rank{font:700 48px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:var(--accent);min-width:36px;font-variant-numeric:tabular-nums}
 .titles{min-width:0;overflow-wrap:anywhere}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin:0 0 var(--s1)}
 .meta .priority{margin:0}
@@ -96,7 +96,7 @@ button:disabled{cursor:wait}
 .card.first :focus-visible{outline-color:var(--light)}
 .contact{position:relative;overflow:hidden;background:var(--dark);color:var(--light);padding:var(--s10) 0}
 .contact-grid{position:relative;display:grid;gap:var(--s7)}
-.contact h2{font:700 clamp(28px,3.6vw,40px)/1.25 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 var(--s3)}
+.contact h2{font:700 clamp(28px,3.6vw,40px)/1.25 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.015em;text-wrap:balance;margin:0 0 var(--s3)}
 .contact p{color:#DDD5CC;margin:0}
 .contact label{display:block;margin:var(--s4) 0 var(--s1);font-size:15px;font-weight:500}
 .contact input[type=text],.contact textarea{background:var(--dark-surface);border-color:#8A7F76;color:var(--light)}
@@ -163,7 +163,7 @@ footer .credit{font-size:13px;line-height:1.6}
 .top-bar{padding-bottom:var(--s9)}
 .brand b{color:inherit;text-decoration:underline .12em;text-underline-offset:.24em}
 .facts{color:var(--accent-ink)}
-h1 em{text-decoration:underline var(--light) .09em;text-underline-offset:.2em;text-decoration-skip-ink:none}
+h1 em{text-decoration:underline var(--accent-ink) .09em;text-underline-offset:.2em;text-decoration-skip-ink:none}
 .lead{color:var(--accent-ink)}
 .hero :focus-visible{outline-color:var(--accent-ink)}
 .panel{margin:var(--s7) 0 0;border:1px solid var(--line)}
@@ -171,10 +171,12 @@ h1 em{text-decoration:underline var(--light) .09em;text-underline-offset:.2em;te
 .choices{grid-template-columns:1fr 1fr}
 @media (min-width:1000px){
   .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
-  .hero{position:sticky;top:0;min-height:100vh;padding:var(--s7) 0 0}
+  .hero{position:sticky;top:0;height:100vh;padding:clamp(24px,4vh,32px) 0 0}
+  .hero-inner{padding-bottom:var(--s6)}
+  .hero-drum{position:relative;flex:none;width:clamp(440px,92vh,800px);margin:auto 0 calc(clamp(440px,92vh,800px) * -0.56) -22%}
   .hero .wrap{padding:0 var(--s8)}
-  .top-bar{flex-direction:column;align-items:flex-start;gap:var(--s3);padding-bottom:var(--s9)}
-  h1{font-size:clamp(36px,3.4vw,50px)}
+  .top-bar{flex-direction:column;align-items:flex-start;gap:var(--s3);padding-bottom:clamp(24px,6vh,56px)}
+  h1{font-size:clamp(32px,min(3.4vw,5.8vh),50px)}
   .lead{font-size:17px}
   main.wrap{max-width:820px;margin:0;padding:0 var(--s8);width:100%}
   .panel{margin-top:var(--s9)}
@@ -183,8 +185,11 @@ h1 em{text-decoration:underline var(--light) .09em;text-underline-offset:.2em;te
   .card-body{grid-template-columns:1fr 1fr}
   .card-body .block:last-child{grid-column:1 / -1}
 }
-@media (max-width:999px){.hero{padding-bottom:0}.hero-drum{width:min(130%,620px);margin:var(--s7) auto calc(min(130%,620px) * -0.62);align-self:center}.top-bar{padding-bottom:var(--s9)}}
-@media (max-width:700px){.hero{padding:var(--s5) 0 0}.brand{font-size:17px}.choices{grid-template-columns:1fr}.panel{margin-top:var(--s5)}}
+@media (max-width:999px){.hero{padding-bottom:0}.hero-drum{width:min(130%,620px);margin:var(--s6) auto calc(min(130%,620px) * -0.72);align-self:center}.top-bar{padding-bottom:var(--s9)}}
+/* Điện thoại: mặt trống thu vào góc trên bên phải của mảng đất nung, để ô nhập vấn đề và thanh nút "Nhận giải pháp" nằm trong màn hình đầu (khung 390 × 664). */
+@media (max-width:700px){.hero{padding:var(--s5) 0 var(--s6)}.hero-drum{position:absolute;width:320px;margin:0;top:-150px;right:-150px}h1{font-size:clamp(28px,8vw,32px)}.top-bar{padding-bottom:var(--s7)}.brand{font-size:17px}.lead{line-height:1.6}.choices{grid-template-columns:1fr}.panel{margin-top:var(--s5)}}
+/* Thanh nút "Nhận giải pháp" bám đáy bảng nhập ở mọi khung từ máy tính bảng trở lên (điện thoại đã có ở phần chung), để nút bấm đầu tiên luôn nằm trong màn hình đầu. */
+@media (min-width:701px){.actions{position:sticky;bottom:0;z-index:2;background:var(--surface);margin:var(--s7) calc(-1 * var(--s8)) calc(-1 * var(--s8));padding:var(--s4) var(--s8);border-radius:0 0 var(--radius) var(--radius);box-shadow:0 -8px 16px -12px rgba(20,16,12,.4)}.actions .error{margin:0;min-height:0;flex-basis:100%}.actions .error:empty,.actions .count:empty{display:none}}
 
 </style>
 </head>
