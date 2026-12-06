@@ -1,0 +1,153 @@
+{
+ "code": "A15",
+ "name": "Đóng năng lực thành gói quy trình: quy trình chung, ba quy trình chi tiết Tài chính, Thị trường, Con người, chạy thử bằng AI mới và bộ slide giảng",
+ "process": "projects/capability-packages/capability-template.md",
+ "skill": "projects/capability-packages",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần; David duyệt cả gói khi giao, và chỉ sau lời duyệt đó mới làm năng lực tiếp theo. Ví dụ chỉ dùng công ty mẫu tự đặt, nên không có điểm chặn gửi tin; không đưa dữ liệu khách thật hay chi tiết riêng của David vào gói. Bài kiểm giữ riêng viết trước khi chạy thử, AI chạy thử không được thấy tệp đó. Đạt chỉ khi một lượt chấm chặt đủ mọi điểm bắt buộc. Tên bộ slide không có chữ \"AI\".",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/projects/capability-packages/capability-template.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · năng lực sẽ đóng (số thứ tự và tên thư mục <số>-<tên năng lực>) · lời hứa dự kiến của năng lực, đo được"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "read-process",
+   "name": "Đọc trọn khung mẫu của một năng lực, mục lục gói quy trình năng lực, hình mẫu quy trình ngắn và cách viết nội dung bộ slide",
+   "read": [
+    "{REPO}/projects/capability-packages/capability-template.md",
+    "{REPO}/projects/capability-packages/README.md",
+    "{REPO}/knowledge-base/role-models/5-ai-technology-solutions.md",
+    "{REPO}/projects/capability-packages/slide-deck/content/README.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "đã đọc trọn các tệp nào · năng lực đã có trong gói dùng làm mẫu đối chiếu · công ty mẫu tự đặt dùng cho ví dụ và chạy thử"
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "read-process"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-general-process",
+   "name": "Viết quy trình chung general-process.md tự đủ, đủ tám mục theo thứ tự: lời hứa đo được, khi nào dùng, đầu vào, các bước, công cụ, tiêu chí nghiệm thu, lỗi hay gặp, luật an toàn",
+   "note": "lời hứa (kết quả đo được, trong bao lâu) · số bước (từ 5 tới 8), mỗi bước đủ bốn ý: làm gì, vì sao, câu lệnh hay mẫu chép được ngay, hoàn thành khi (kiểm được bằng mắt) · công cụ miễn phí đứng trước, không có công cụ chỉ một thiết bị có · mẫu điền và câu lệnh nằm ngay trong tệp · phần AI tự chọn: cách diễn đạt và ví dụ, chấm theo việc người lạ làm theo vẫn ra kết quả"
+  },
+  {
+   "id": "write-category-details",
+   "name": "Viết ba quy trình chi tiết details-finance.md, details-market.md, details-people.md: giữ nguyên số bước và tên bước của quy trình chung, chỉ ghi phần thêm",
+   "note": "mỗi tệp: dòng đầu ghi phạm trù trả lời câu hỏi gì của chủ doanh nghiệp · đủ bốn phần thêm: mẫu điền, ví dụ đã điền trên công ty mẫu, câu lệnh riêng, thước đo riêng · số bước và tên bước khớp quy trình chung · không chép lại phần chung"
+  },
+  {
+   "id": "write-hidden-tests",
+   "name": "Viết bài kiểm giữ riêng trial-run/hidden-tests.md trước khi chạy thử: từng điểm chấm và điểm bắt buộc",
+   "note": "số điểm chấm và số điểm bắt buộc cho quy trình chung và cho từng quy trình chi tiết · điểm bắt buộc bám lời hứa và thước đo riêng của phạm trù · AI chạy thử không được đọc tệp này"
+  },
+  {
+   "id": "trial-run-general",
+   "name": "Chạy thử quy trình chung bằng AI mới không có bộ não của David: AI mới chỉ đọc thư mục đầu vào (quy trình chung và ghi chép thô của công ty mẫu), người điều phối chấm chặt theo bài kiểm giữ riêng; sai thì sửa câu chữ quy trình rồi chạy lại",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "người điều phối và chấm (ví dụ Claude Sonnet), AI chạy thử (ví dụ Claude Haiku, mỗi vai một AI mới riêng), người sửa (sửa lần lượt khi cùng tệp) · số lượt đã chạy, mỗi lượt nối mục \"Lượt <số>\" vào tệp kết quả trong trial-run/ · chỗ AI hiểu sai và câu đã sửa · lỗi dịch chuyển giữa các lượt thì đã gom luật của bước đó thành bảng kiểm điền trước, không thêm luật rời · lượt đạt: lượt <số> đủ mọi điểm bắt buộc"
+  },
+  {
+   "id": "trial-run-details",
+   "name": "Chạy thử từng quy trình chi tiết Tài chính, Thị trường, Con người trên công ty mẫu, đạt thước đo riêng của phạm trù",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "với từng phạm trù: số lượt đã chạy · lượt đạt đủ mọi điểm bắt buộc · câu đã sửa · sửa câu chữ nhỏ sau lượt đạt thì đã tăng phiên bản và ghi một dòng, không chạy lại"
+  },
+  {
+   "id": "scoring-table",
+   "name": "Ghi bảng chấm vào trial-run/: tiêu chí, kết quả, bằng chứng, đã sửa gì",
+   "note": "tệp bảng chấm trong trial-run/ · quy trình chung và ba quy trình chi tiết đều có một lượt đạt mọi điểm bắt buộc, kèm bằng chứng"
+  },
+  {
+   "id": "build-slide-deck",
+   "name": "Viết nội dung bộ slide giảng slide-deck/content/<số>-<tên năng lực>.json theo đúng thứ tự slide của khung mẫu, rồi dựng bộ slide",
+   "command": "bash {REPO}/projects/capability-packages/slide-deck/render-slide-deck.sh <số>-<tên năng lực>",
+   "note": "thứ tự slide: bìa, lời hứa, khi nào dùng, đầu vào, mỗi bước một slide có sơ đồ, ba phạm trù, lỗi hay gặp, tiêu chí nghiệm thu, việc làm ngay hôm nay · tên bộ slide không có chữ \"AI\" · kết quả kiểm tràn khung của lệnh dựng",
+   "visual_review": "lệnh dựng in \"Kiểm tràn khung: đạt\"; mở tệp PDF thấy mọi trang có nội dung; mở tờ xem nhanh contact-sheet.jpg thấy không có slide trắng"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm (quy trình chung và ba quy trình chi tiết có một lượt chạy thử bằng AI mới đạt mọi điểm bắt buộc, ghi trong trial-run/; bộ slide không tràn khung, PDF có nội dung ở mọi trang, tờ xem nhanh không có slide trắng) · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: lượt chạy thử chấm chặt bằng AI mới (hoặc lượt soát của AI khác) trên bản sẽ giao; chỉ giao khi lượt mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "đường dẫn thư mục năng lực, bảng chấm trong trial-run/, tệp PDF bộ slide · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  },
+  {
+   "id": "package-approval",
+   "name": "Điểm duyệt cả gói: David duyệt năng lực vừa giao rồi mới làm năng lực tiếp theo; phiếu chỉ đạt khi có lời duyệt, việc đẩy GitHub ở bước ghi lại không phải chờ",
+   "note": "\"David đã duyệt: <nguyên văn lời duyệt cả gói>\" · David chưa duyệt thì không mở năng lực tiếp theo",
+   "blocks_new_steps": true
+  }
+ ]
+}

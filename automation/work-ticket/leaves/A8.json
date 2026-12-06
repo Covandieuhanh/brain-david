@@ -1,0 +1,135 @@
+{
+ "code": "A8",
+ "name": "Nghiên cứu hình mẫu: nghiên cứu hình mẫu thành công cho một mục nhỏ trước khi làm, bóc tách yếu tố tạo nên thành công, ghi bản đồ hình mẫu và nhật ký, đối chiếu khi giao",
+ "process": "knowledge-base/role-models/research-process.md",
+ "skill": "knowledge-base/role-models",
+ "reminder": "Phần nghiên cứu và ghi bản đồ hình mẫu là phần chuẩn bị nên không có điểm duyệt kế hoạch bốn phần; đưa kết luận vào skill hay luật thì tự sửa theo quy trình tự học và cải tiến skill, báo sau; kết luận đụng tới thông tin về David thì qua điểm duyệt thông tin về David. Bằng chứng thành công là kết quả của chính sản phẩm được học (lượt xem, bình luận, chia sẻ của chính video hay bài), không phải số người theo dõi hay danh tiếng của kênh. Yếu tố chuyển động đo trên video đang chạy, không đo trên ảnh tĩnh; thẩm mỹ học trọn từ một đến hai bản tốt nhất, không lấy từ phép đếm điểm chung. Không sao chép nội dung, nhận diện, logo của người khác. Trang chặn công cụ tải tự động thì không vượt qua, dùng nguồn khác hoặc nhờ David. Học xong thì xoá tệp tải về.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/knowledge-base/role-models/research-process.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · việc chính cần nghiên cứu hình mẫu cho mục nhỏ nào trong bản đồ hình mẫu · việc thường hay việc lớn"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "choose-question",
+   "name": "Xác định mục nhỏ, một câu hỏi cần trả lời và yếu tố cần học; ghi yếu tố đó là loại tĩnh (màu, phông chữ, vị trí) hay loại chuyển động (hiệu ứng, chuyển cảnh, nhịp, hình vẽ diễn tả ý)",
+   "read": [
+    "{REPO}/knowledge-base/role-models/research-process.md",
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "mục nhỏ trong bản đồ hình mẫu (chưa có thì đã thêm) · một câu hỏi duy nhất của lần nghiên cứu này · yếu tố cần học và loại yếu tố: tĩnh hay chuyển động"
+  },
+  {
+   "id": "find-models",
+   "name": "Tìm nhiều mẫu tới khi hình mẫu mới không còn thêm điểm chung mới, không ít hơn 5 mẫu (việc lớn 10), trộn quốc tế và Việt Nam, mỗi mẫu có bằng chứng là kết quả của chính sản phẩm được học",
+   "read": [
+    "{REPO}/knowledge-base/role-models/research-process.md",
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "command": "yt-dlp --flat-playlist -I 1:10 --print \"%(id)s|%(duration)s|%(view_count)s|%(title)s\" \"<kênh>/videos\" · yt-dlp --skip-download --print \"%(id)s|%(view_count)s|%(like_count)s|%(comment_count)s|%(title)s\" <đường dẫn video> · tìm theo chủ đề: yt-dlp --flat-playlist --print … \"ytsearch10:<từ khoá>\"",
+   "note": "số mẫu đã chọn và lý do dừng (hình mẫu mới không còn thêm điểm chung mới) · mỗi mẫu: tên, đường dẫn, bằng chứng là kết quả của chính sản phẩm kèm ngày đo và cách đo · mẫu không lấy kèm lý do (kết quả thấp dù kênh lớn, hoặc kết quả cao không do yếu tố cần học tạo ra)"
+  },
+  {
+   "id": "watch-samples",
+   "name": "Xem đúng phần cần, tốn ít tài nguyên: chỉ tải đoạn cần ở 480p, xem bằng lưới khung hình; yếu tố chuyển động đo trên đoạn video đang chạy theo năm thứ",
+   "read": [
+    "{REPO}/knowledge-base/role-models/research-process.md"
+   ],
+   "command": "yt-dlp --download-sections \"*0-100\" -f \"bv*[height<=480]+ba/b[height<=480]\" <đường dẫn video> · ffmpeg -i <file> -vf \"fps=1,scale=192:-2,tile=10x10\" -frames:v 1 <ra>.jpg · đếm cắt cảnh khi cần nhịp: select='gt(scene,0.3)' · yếu tố chuyển động: mkdir -p <thư mục> && ffmpeg -ss <giây bắt đầu> -t <độ dài> -i <file> -vf fps=30 <thư mục>/%04d.png",
+   "note": "đoạn đã xem của từng mẫu · yếu tố tĩnh: đã đo màu, phông chữ, vị trí trên ảnh tĩnh · yếu tố chuyển động: đã đo trên đoạn video đang chạy đủ năm thứ (độ bo góc, đường cong chuyển động, thời gian hình hiện ra và tắt đi, độ lệch so với lời nói theo bản chép lời có mốc thời gian, loại hình vẽ cho từng dạng ý) · thư mục chứa tệp tải về để xoá ở bước sau",
+   "skippable_when": "các mẫu không phải video (bài đăng, sản phẩm, gói, chương trình) nên không có đoạn video cần xem"
+  },
+  {
+   "id": "analyze-models",
+   "name": "Bóc tách: mỗi mẫu ghi yếu tố tạo nên thành công, tìm điểm chung để loại cái sai; thẩm mỹ và cách làm thì chọn một đến hai bản tốt nhất, sao chép trọn rồi mới cải tiến",
+   "read": [
+    "{REPO}/knowledge-base/role-models/research-process.md",
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "yếu tố tạo nên thành công của từng mẫu (không phải hiệu ứng rời chỉ để trang trí) · điểm chung của nhiều mẫu · một đến hai bản tốt nhất được chọn để học thẩm mỹ và cách làm, kèm lý do · điểm riêng phù hợp với David thành điều cải tiến · mẫu kém hoặc rối ghi vào \"không lấy\" kèm lý do"
+  },
+  {
+   "id": "record-map",
+   "name": "Ghi lại: mỗi mẫu một dòng ở bảng mục nhỏ trong tệp mục lớn, đổi trạng thái mục nhỏ trong bản đồ hình mẫu, thêm một mục nhật ký nghiên cứu hình mẫu; xoá tệp đã tải về",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md",
+    "{REPO}/knowledge-base/role-models/work-log.md"
+   ],
+   "note": "tệp mục lớn và số dòng đã thêm, mỗi dòng đủ bốn cột, có ngày đo, cột \"Bằng chứng\" ghi kết quả của chính sản phẩm được học · trạng thái mục nhỏ mới trong bản đồ hình mẫu · mục nhật ký (ngày, câu hỏi, số mẫu, kết luận, áp dụng vào đâu) · phiếu học dài đặt ở tệp nghiên cứu của skill liên quan nào (nếu có) · tệp tải về đã xoá"
+  },
+  {
+   "id": "decision-review",
+   "name": "Tìm quyết định đang dựa vào hình mẫu vừa chấm lại: hình mẫu chấm lại có kết quả dưới trung vị của chính kênh thì lập danh sách quyết định đang dựa vào nó và đưa từng quyết định cho David chọn giữ hay đổi trong cùng lượt trả lời",
+   "read": [
+    "{REPO}/knowledge-base/role-models/research-process.md"
+   ],
+   "note": "hình mẫu đã chấm lại và kết quả so với trung vị của chính kênh · các tệp nhắc tới hình mẫu đó (tìm theo tên kênh và tên tệp số đo) · từng quyết định đang dựa vào hình mẫu: bằng chứng, đề xuất, đã đưa David chọn giữ hay đổi · quyết định còn chờ đã ghi vào mục việc chờ David quyết của báo cáo trạng thái",
+   "skippable_when": "lần nghiên cứu này không chấm lại hình mẫu nào cho kết quả dưới trung vị kết quả của chính kênh đó"
+  },
+  {
+   "id": "david-profile-approval",
+   "name": "Điểm duyệt thông tin về David: kết luận đưa vào thông tin về David, màu chủ đạo, chữ ký nhận diện thì chờ David duyệt trước khi sửa",
+   "note": "\"David đã duyệt: <nguyên văn lời David>\"",
+   "skippable_when": "kết luận không đụng tới thông tin về David, màu chủ đạo, chữ ký nhận diện",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "apply",
+   "name": "Áp dụng: đưa kết luận vào kế hoạch hoặc kết quả của việc chính; đưa vào skill hay luật thì tự sửa theo quy trình tự học và cải tiến skill, báo sau",
+   "read": [
+    "{REPO}/skills/continuous-learning/SKILL.md"
+   ],
+   "note": "kết luận đã vào kế hoạch hay kết quả của việc nào · skill hay luật đã sửa (tệp, dòng nhật ký thay đổi) hoặc \"không sửa skill, luật\""
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu của quy trình nghiên cứu hình mẫu: đạt, chưa đạt, chưa kiểm (đủ hình mẫu, đủ bốn cột, có ngày đo; nhật ký có mục mới; tệp tải về đã xoá; kết luận đã vào kế hoạch hoặc kết quả; quyết định dựa vào hình mẫu dưới trung vị đã đưa David chọn) · sản phẩm nhìn thấy được thì một dòng so bằng mắt: bản mới đặt cạnh hình mẫu tốt nhất và cạnh bản cũ cùng nội dung, bản mới đẹp hơn và dễ hiểu hơn cho người xem hay chưa · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "hai tới ba dòng \"so với hình mẫu\": giống ở đâu, khác ở đâu, nên chỉnh gì tiếp · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

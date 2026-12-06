@@ -1,0 +1,169 @@
+{
+ "code": "C5",
+ "name": "Xây ứng dụng web chạy trên máy theo đúng lõi David yêu cầu: chốt lõi trước, bốn lớp mã, bài chạy thử trọn vòng, ảnh hai khung, soát độc lập tới \"Đạt\"",
+ "process": "automation/app-build/README.md",
+ "skill": "automation/app-build",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần. Mục đích là mang đi bán thì làm quy trình đóng gói sản phẩm bán (mã A18) trước. Chỉ xây đúng lõi David nói: điều bộ não có mà David không nhắc trong yêu cầu này ghi vào mục \"có thể thêm sau\", không xây; màn hình ngoài lõi chỉ được có đăng nhập, đăng ký, danh sách người, đổi mật khẩu. Đưa ứng dụng lên máy chủ, mua tên miền, tạo tài khoản dịch vụ thuộc điểm chặn gửi tin, tài khoản và xoá: hỏi David trước. Tên sản phẩm và màu nhận diện của sản phẩm do David chốt. Mật khẩu mẫu ghi vào tệp trong thư mục dữ liệu của dự án, không ghi vào khung trò chuyện; mã sản phẩm, dữ liệu và mật khẩu mẫu không đưa lên GitHub của bộ não.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/automation/app-build/README.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · câu David mô tả lõi của ứng dụng (nguyên văn) · thư mục dự án của sản phẩm"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "scope-rules",
+   "name": "Chốt lõi bằng lời David: viết lại lõi thành danh sách luật đánh số, mỗi luật một câu, chỉ gồm điều David đã nói",
+   "depends_on": [
+    "goals"
+   ],
+   "note": "nơi lưu danh sách luật của lõi · số luật · mục \"có thể thêm sau\" gồm những gì (điều bộ não có mà David không nhắc trong yêu cầu này) · màn hình ngoài lõi chỉ gồm đăng nhập, đăng ký, danh sách người, đổi mật khẩu"
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "scope-rules"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "brand-approval",
+   "name": "Điểm duyệt tên sản phẩm và màu nhận diện của sản phẩm: David chốt",
+   "note": "\"David đã chốt: <nguyên văn lời David về tên sản phẩm và màu nhận diện>\"",
+   "blocks_new_steps": true,
+   "skippable_when": "việc không chọn mới hay đổi tên sản phẩm hoặc màu nhận diện (dùng đúng giá trị David đã chốt, ghi giá trị đó)"
+  },
+  {
+   "id": "progress-viewer",
+   "name": "Mở trang theo dõi tiến độ chạy trên máy để David xem trong lúc làm",
+   "note": "địa chỉ trang theo dõi tiến độ · dùng progress-viewer.py của dự án mẫu (~/Documents/1-career/four-steps-work hoặc ~/Documents/1-career/operations-system)"
+  },
+  {
+   "id": "study-role-models",
+   "name": "Chụp sản phẩm thật của hình mẫu cùng loại và ghi điều học được về bố cục",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "hình mẫu cùng loại đã chụp · điều học được về bố cục · ghi \"mẫu chụp: <thư mục ảnh chụp sản phẩm thật của hình mẫu>\" vì ứng dụng có giao diện",
+   "depends_on": [
+    "goals"
+   ],
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-model-samples.py \"{PROJECT}\" \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796267190
+  },
+  {
+   "id": "build-layers",
+   "name": "Viết mã thành bốn lớp dữ liệu, luật, máy chủ, giao diện: mọi thay đổi dữ liệu đi qua lớp luật, lớp luật kiểm quyền và trạng thái rồi mới ghi; Python thư viện chuẩn và SQLite; mọi bảng có cột công ty, mọi truy vấn lọc theo công ty của người đang đăng nhập",
+   "note": "tệp của từng lớp · không cài thêm gói · mỗi luật của lõi nằm ở hàm luật nào · điều kiện quyền hỏi thẳng dữ liệu, không theo tên chặng"
+  },
+  {
+   "id": "safety-baseline",
+   "name": "Bảo mật nền: mật khẩu băm có muối riêng, phiên trong cookie HttpOnly và SameSite=Lax, mọi biểu mẫu có mã chống giả mạo yêu cầu, mọi chữ người dùng nhập được thoát ký tự, chỉ yêu cầu ghi mới mở giao dịch",
+   "note": "từng điểm trong năm điểm bảo mật nền: đã làm ở tệp nào"
+  },
+  {
+   "id": "build-interface",
+   "name": "Giao diện theo skill thiết kế giao diện web: xếp loại trang, phiếu ý đồ sáu dòng, dựng thử ba hướng thẩm mỹ khi ứng dụng mới hoặc làm lại toàn bộ rồi tự chọn hướng đề xuất, hệ thống theo luật có số đo, tiếng Việt đủ dấu, bố cục riêng cho điện thoại",
+   "read": [
+    "{REPO}/skills/interface-design/SKILL.md"
+   ],
+   "note": "loại trang của từng màn hình · phiếu ý đồ sáu dòng (trang cuộn có hiệu ứng thì phiếu ý đồ theo skill làm trang cuộn) · ảnh ba bản thử và hướng đã chọn kèm lý do, hoặc \"hướng đã được chốt: <hướng>\" · phần tự soát đủ của skill làm ở bước chụp ảnh hai khung và bước soát độc lập"
+  },
+  {
+   "id": "sample-data",
+   "name": "Nạp công ty mẫu bằng chính các hàm luật, mỗi trạng thái chính có một ví dụ; mật khẩu mẫu sinh ngẫu nhiên, ghi vào tệp trong thư mục dữ liệu của dự án",
+   "note": "các trạng thái chính đã có ví dụ · đường dẫn tệp mật khẩu mẫu (không ghi mật khẩu vào khung trò chuyện)"
+  },
+  {
+   "id": "full-cycle-test",
+   "name": "Bài chạy thử trọn vòng đóng vai từng người qua giao diện web thật trên cơ sở dữ liệu tạm và cổng trống",
+   "command": "python3 -I tests/test_full_cycle.py (chạy trong thư mục dự án)",
+   "note": "số điểm kiểm và kết quả · mỗi luật của lõi có một điểm kiểm đường đúng và một điểm kiểm đường bị từ chối · có điểm kiểm cho làm lại sau khi bị trả về, bấm lặp nút, công ty khác, người không có quyền · phần mềm có hai vai chuyển tay nhau: có điểm kiểm cho từng vai cố làm phần của vai kia và cho việc đổi người giữa chừng"
+  },
+  {
+   "id": "screenshot-frames",
+   "name": "Chụp ảnh khung máy tính và khung điện thoại (khung điện thoại chụp qua khung lồng rộng 390 vì Chrome không giao diện rộng tối thiểu 500 điểm ảnh), kiểm bằng trình duyệt thật rằng trang không tràn ngang ở bề rộng 375",
+   "command": "python3 -I tests/capture_screens.py (chạy trong thư mục dự án)",
+   "note": "thư mục ảnh · số màn hình và trạng thái đã chụp ở mỗi khung · kết quả kiểm tràn ngang ở bề rộng 375",
+   "visual_review": "mở ảnh từng màn hình ở khung máy tính và khung điện thoại, thấy tiếng Việt đủ dấu, không tràn ngang, không màn hình nào ngoài lõi (trừ đăng nhập, đăng ký, danh sách người, đổi mật khẩu)"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm (mỗi luật của lõi có điểm kiểm và bài chạy thử đạt hết; không có màn hình hay chức năng nào ngoài lõi trừ đăng nhập, đăng ký, danh sách người, đổi mật khẩu; có ảnh hai khung và không tràn ngang ở bề rộng 375; mã sản phẩm, dữ liệu và mật khẩu mẫu không đưa lên GitHub của bộ não) · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Soát độc lập bằng Codex (Codex hết hạn mức thì một tác tử Claude độc lập cùng tệp yêu cầu): tệp yêu cầu có định nghĩa lỗi nghiêm trọng, mục \"điểm đã biết\", câu hỏi \"có chức năng nào nằm ngoài lõi không\"; sửa rồi soát lại tới khi lượt sau lần sửa cuối trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\" · đường dẫn tệp yêu cầu soát (có định nghĩa lỗi nghiêm trọng, mục điểm đã biết, câu hỏi chức năng ngoài lõi); lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "account-delete-block",
+   "name": "Điểm chặn gửi tin, tài khoản và xoá: đưa ứng dụng lên máy chủ, mua tên miền, tạo tài khoản dịch vụ chỉ làm sau khi David đồng ý cho đúng việc đó",
+   "note": "\"David đồng ý: <nguyên văn lời David cho đúng việc này>\" · thao tác được phép: <danh sách> · đòi thẻ thanh toán, mật khẩu hay mã xác thực thì dừng, David tự làm",
+   "blocks_new_steps": true,
+   "skippable_when": "ứng dụng chỉ chạy trên máy, không đưa lên máy chủ, không mua tên miền, không tạo tài khoản dịch vụ"
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "địa chỉ chạy trên máy · lệnh xem tài khoản mẫu · ảnh chụp hai khung và ảnh ba bản thử giao diện (nếu có) · danh sách điều chưa có và mục \"có thể thêm sau\" · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "mã sản phẩm, dữ liệu và mật khẩu mẫu không nằm trong bộ não · đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

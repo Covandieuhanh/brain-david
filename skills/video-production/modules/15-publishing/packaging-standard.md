@@ -108,6 +108,7 @@ Trước khi làm, Claude ghi cho từng phương án năm dòng: **nỗi đau h
 | Phương án | ba phương án mỗi khung, khác ý tưởng |
 | Hình | người chỉ lấy từ khung của chính video; cảnh nền và biểu tượng do AI vẽ được dùng nhưng không có người; không logo của bên khác ngoài điều có sẵn trong khung |
 | Chính sách nền tảng | `publishing.md` có mục "Rà soát chính sách nền tảng" đủ mười dòng của bảng kiểm trong [tiêu chuẩn nội dung trên nền tảng của người khác](../../../platform-policy-standard.md) mục 6; bình luận ghim mời nhắn tin riêng, không mời bình luận một chữ để nhận quà |
+| Người khác xuất hiện | `publishing.md` có mục "Ghi chú đăng": ai ngoài David xuất hiện trong video (đối tác, khách, khách của công ty Veltrix) và lằn ranh cần lưu ý để David biết; không có ai thì ghi "không có người khác xuất hiện" (cây quy trình mục 1, điểm chặn gửi tin, tài khoản và xoá) |
 
 ## 7. Sau khi đăng
 

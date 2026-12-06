@@ -10,7 +10,7 @@ Mục tiêu: ứng dụng chạy đúng quy trình bốn bước của David (D�
 
 ## Các bước
 
-1. Mở phiếu việc quy trình gốc (mã ROOT) trong thư mục dự án; ghi ở bước duyệt rằng việc đã có quy trình (mã C4) nên tự chạy.
+1. Mở phiếu việc của quy trình góp ý ứng dụng web (mã C4) trong thư mục dự án: `python3 -I automation/work-ticket/work-ticket.py open C4 <thư mục>`.
 2. Đọc quy ước đã chốt và bản góp ý trước (nếu có) để biết chuẩn đối chiếu.
 3. (Thử chéo hai tài khoản: xem mục biến thể bên dưới.) Dùng trình duyệt đã đăng nhập (quy trình điều khiển trình duyệt, mã C2), đi hết mọi trang ở khung máy tính 1440 điểm ảnh và khung điện thoại 375 điểm ảnh; chụp ảnh sau khi trang tải xong 2 đến 3 giây. Không gửi biểu mẫu, không sửa dữ liệu thật. Lấy đường dẫn liên kết bằng đọc cây trang rồi mở trực tiếp, không bấm theo toạ độ đoán.
 4. Kiểm lỗi kỹ thuật: ảnh và tệp đính kèm có tải được không (đọc đường dẫn ảnh, kích thước ảnh thật), số liệu cùng một chỉ tiêu ở các trang có khớp nhau không, ai thấy nút duyệt của khoản do chính mình tạo.

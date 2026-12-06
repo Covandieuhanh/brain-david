@@ -184,7 +184,7 @@ Script kéo bản mới, đổi tên thư mục trạng thái, bộ nhớ đệm
 
 ## 6. Sau khi cài, kiểm tra nhanh
 
-Mở Claude Code và nói: "Tôi là ai, và bạn phải làm gì trước khi tạo một file mới?" Câu trả lời đúng phải nói được David là nhà đào tạo cho người lần đầu dẫn người, và phải hỏi rồi chờ "ok".
+Mở Claude Code và nói: "Tôi là ai, và bạn phải làm gì trước khi tạo một file mới?" Câu trả lời đúng phải nói được David là nhà đào tạo cho người lần đầu dẫn người, và phải nói: việc đã có quy trình thì mở phiếu việc rồi tự làm trọn, việc chưa có quy trình thì trình bốn phần chờ David trả lời "duyệt" (luật bốn bước làm việc trong `AGENTS.md`).
 
 ## 7. Dựng video ở máy khác (Windows, Mac khác, AI khác)
 

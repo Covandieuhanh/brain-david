@@ -1,0 +1,127 @@
+{
+ "code": "A17",
+ "name": "Tổng hợp nỗi đau khách hàng từ nhiều nguồn và nhiều AI, đối chiếu với tài liệu sản phẩm đang bán",
+ "process": "automation/customer-pain-research/README.md",
+ "skill": "automation/customer-pain-research",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần. AI không nhắn hỏi khách thay David: câu hỏi xác nhận chỉ soạn sẵn để David tự hỏi. Đổi tài liệu bán, giá, tên gói theo đề xuất do David quyết. Nỗi đau của khách công ty Veltrix ghi vào bộ não Veltrix, nỗi đau của khách cá nhân David ghi vào bộ não này; dữ liệu khách (tên người, số điện thoại, lời nhắn thô) không đưa vào repo công khai. Lời khách thật là nguồn mạnh nhất; câu của vai giả lập và suy luận của AI luôn ghi là giả thuyết; số liệu không mở được bài gốc thì bỏ.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/automation/customer-pain-research/README.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · giải pháp, gói hay hội thảo cần tổng hợp nỗi đau · thư mục dự án và tệp tổng hợp nằm ở bộ não nào (khách công ty Veltrix thì bộ não Veltrix, khách cá nhân David thì bộ não này) · dữ liệu khách không vào repo công khai"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "read-process",
+   "name": "Đọc trọn quy trình tổng hợp nỗi đau khách hàng và luật bán cái khách cần, gom đầu vào: lời khách thật, tài liệu sản phẩm đang bán, nhật ký công việc của đội",
+   "read": [
+    "{REPO}/automation/customer-pain-research/README.md",
+    "{REPO}/knowledge-base/memory/rule-sell-what-customer-needs.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "nguồn lời khách thật đã có (trao đổi, ghi âm, sổ nỗi đau, danh sách đầu mối đã gặp) · tài liệu sản phẩm sẽ đối chiếu (catalog, bảng giá, trang giới thiệu) · nhật ký công việc có câu khách hỏi lặp lại hay không"
+  },
+  {
+   "id": "message-block",
+   "name": "Điểm chặn gửi tin, tài khoản và xoá: AI không nhắn hỏi khách thay David; câu hỏi xác nhận chỉ soạn sẵn để David tự hỏi",
+   "note": "\"không nhắn khách nào; câu hỏi xác nhận soạn sẵn ở <tệp hoặc mục>\" · David muốn hỏi khách thì David tự gửi",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "collect-customer-words",
+   "name": "Gom lời khách thật trước: chép nguyên văn từng câu khách nói vào bảng bốn cột lời khách · nỗi đau thật · điều họ cần mua · câu trả lời nên có sẵn",
+   "note": "số câu khách thật đã chép, mỗi câu kèm nguồn · bảng bốn cột nằm ở tệp nào, đúng bộ não"
+  },
+  {
+   "id": "market-data-research",
+   "name": "Giao Gemini tìm số liệu thị trường có nguồn; Claude mở bài gốc kiểm lại từng số trước khi dùng, số không mở được bài gốc thì bỏ",
+   "command": "Gemini trên Chrome, hoặc bash {REPO}/automation/ai-team/gemini-research.sh khi có khoá",
+   "note": "số số liệu Gemini đưa · số số liệu Claude đã mở bài gốc và khớp · số số liệu đã bỏ vì không mở được bài gốc"
+  },
+  {
+   "id": "simulate-customer-role",
+   "name": "Giao ChatGPT đóng vai một chủ doanh nghiệp cùng ngành với khách thật (trang ChatGPT trong trình duyệt tách biệt, cuộc trò chuyện mới): hỏi lần gần nhất gặp vấn đề, nỗi sợ khi mua, lý do chưa mua",
+   "read": [
+    "{REPO}/knowledge-base/memory/rule-image-ai-desktop-app.md"
+   ],
+   "note": "vai đã cho (ngành, quy mô) · số câu trả lời đã ghi · mọi câu của vai giả lập ghi là giả thuyết kèm chữ \"vai giả lập\" · không dùng được ChatGPT trong trình duyệt tách biệt thì dừng và báo David"
+  },
+  {
+   "id": "write-summary",
+   "name": "Claude viết bản tổng hợp: kết luận chính, nỗi đau theo nhóm, nỗi đau có số liệu, điều khách thật sự muốn mua, lý do chưa mua, bảng đối chiếu tài liệu sản phẩm với nỗi đau, câu hỏi chẩn đoán cho buổi đầu, đề xuất đổi tài liệu và cách bán",
+   "note": "tệp tổng hợp ở bộ não nào · bảng đối chiếu theo câu hỏi của khách (tôi tốt hơn thế nào, tốn bao nhiêu, ai lo), không theo danh sách tính năng: mục nào trả lời được, mục nào còn thiếu giá, ví dụ khách, con số kết quả · câu hỏi chẩn đoán hỏi về việc đã xảy ra, không hỏi ý kiến · phần AI tự chọn: cách nhóm nỗi đau và kết luận, chấm theo Tiêu chí nghiệm thu"
+  },
+  {
+   "id": "real-leads-table",
+   "name": "Cân đối với khách thật David đã gặp: mỗi đầu mối một dòng gồm giả thuyết nỗi đau theo ngành, năng lực có sẵn, việc thử nhỏ đầu tiên, một chỉ số chính, câu hỏi để xác nhận",
+   "note": "số đầu mối thật đã cân đối, mỗi đầu mối có câu hỏi xác nhận · điểm nào đã chắc, điểm nào còn là giả thuyết · khách mẫu và vai giả lập khác ngành khách thật thì đã ghi rõ"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm (mỗi số liệu có đường dẫn bài gốc Claude đã mở kiểm; mọi câu của vai giả lập hoặc suy luận của AI ghi là giả thuyết, lời khách thật nguyên văn kèm nguồn; có bảng đối chiếu tài liệu sản phẩm và bảng cân đối với từng đầu mối thật; bản tổng hợp đúng bộ não, không có dữ liệu khách trong repo công khai) · đã chạy grep -n \"vai giả lập\\|giả thuyết\" <tệp tổng hợp> thấy nhãn ở mọi đoạn lấy từ ChatGPT · đã mở ngẫu nhiên ba đường dẫn số liệu, số trong bài gốc khớp · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Giao Codex soát chỉ đọc (hoặc tác tử Claude độc lập khi Codex hết hạn mức): chỉ ra nhận định thiếu căn cứ, số liệu không có nguồn, câu của vai giả lập bị viết như lời khách thật; Claude kiểm từng phát hiện, sửa, lặp tới khi lượt mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "command": "bash {REPO}/automation/ai-team/codex-review.sh (chỉ đọc; Codex hết hạn mức thì giao một tác tử Claude độc lập)",
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "david-decision-list",
+   "name": "Ghi mục \"Việc chờ David quyết\" ở cuối bản tổng hợp: đổi tài liệu bán, đổi giá, chọn khách thử",
+   "note": "danh sách việc chờ David quyết · AI không tự đổi tài liệu bán, giá hay tên gói"
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "đường dẫn bản tổng hợp (đúng bộ não) · danh sách việc chờ David quyết · câu hỏi xác nhận soạn sẵn để David tự hỏi khách · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

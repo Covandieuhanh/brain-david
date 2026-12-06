@@ -1,0 +1,193 @@
+{
+ "code": "A4",
+ "name": "Nâng cấp bộ não: đo trước, chưng cất luật lẻ thành nguyên lý, cắt giảm phần không mang lại kết quả, dọn trùng và rối bằng skill dọn luật, đo sau, chỉ ra bản mới khi bằng hoặc tốt hơn",
+ "process": "skills/continuous-learning/SKILL.md",
+ "skill": "skills/continuous-learning",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần: đo, chưng cất, cắt giảm (chuyển vào lưu trữ archive/, không xoá), dọn, đưa lên tầng nguyên lý và cập nhật dần tầng trục đều tự chạy theo luật thăng cấp của trục tri thức, báo số đo trước và sau khi sửa. Chỉ chờ David duyệt khi sửa thông tin về David, màu chủ đạo, chữ ký nhận diện. Dọn luôn là cả bộ não một đợt, không dọn lẻ một bộ. Trong lúc dọn không đổi luật, không thêm luật mới, chỉ viết lại; không tự bỏ luật David đã chốt mà không có luật mới hơn thay. Dọn chỉ viết lại chữ, không đổi mã dựng video. Bản mới chỉ được ra khi bằng hoặc tốt hơn ở mọi dòng thước đo; kém hơn ở một dòng thì sửa chỗ gây ra hoặc quay lại mốc trước khi nâng cấp.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/skills/continuous-learning/SKILL.md",
+    "{REPO}/skills/restructure/SKILL.md",
+    "{REPO}/knowledge-base/knowledge-axis.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · lý do mở đợt nâng cấp: công cụ đo chồng chéo báo \"NÊN NÂNG CẤP\", đã có ít nhất 10 video có số liệu 7 ngày từ lần nâng cấp trước, hoặc David nói \"nâng cấp\", \"tái bản\" · số thứ tự đợt <n> · tệp theo dõi projects/upgrades-<n>.md"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "measure-before",
+   "name": "Mốc và đo trước: đẩy GitHub, gắn mốc trước khi nâng cấp, ghi bảng năm thước đo \"trước\" vào tệp theo dõi",
+   "read": [
+    "{REPO}/skills/continuous-learning/SKILL.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "command": "bash {REPO}/automation/sync.sh --push · git -C {REPO} tag upgrades-<n>-before · python3 -I {REPO}/skills/restructure/measure-overlap.py · python3 -I {REPO}/skills/video-production/standard-samples/check-sample.py",
+   "note": "mốc đã gắn · bảng năm thước đo \"trước\" trong projects/upgrades-<n>.md: người xem thật (trung vị 10 video gần nhất từ metrics.md), suy luận (bài kiểm ở skills/video-production/layout-design/quiz/ chấm bằng grade.py), hình (check-sample.py), số lần David phải sửa (trường david_sua trong signals.jsonl), trùng và rối (measure-overlap.py) · thước đo nào chưa có dữ liệu thì ghi \"chưa đo\" kèm lý do, không đoán"
+  },
+  {
+   "id": "group-principles",
+   "name": "Chưng cất: nhóm các luật lẻ cùng một gốc thành một nguyên lý kèm một tới ba trường hợp mẫu ở nguồn chung; luật lẻ trở thành ví dụ của nguyên lý",
+   "read": [
+    "{REPO}/skills/continuous-learning/SKILL.md",
+    "{REPO}/knowledge-base/knowledge-axis.md"
+   ],
+   "note": "đã đọc phiếu tuần, sổ quyết định, ghi nhớ từ lần nâng cấp trước · mỗi nguyên lý mới: tên, nguồn chung đặt ở đâu, các luật lẻ đã gộp vào · giữ đúng nghĩa luật David đã chốt, không thêm luật mới · phần chạm thông tin về David chỉ ghi thành đề xuất, chờ điểm duyệt thông tin về David"
+  },
+  {
+   "id": "trim",
+   "name": "Cắt giảm: luật, kiểu cảnh, skill không được dùng từ lần trước hoặc số liệu cho thấy không mang lại kết quả thì gộp, bỏ hoặc chuyển vào lưu trữ archive/, không xoá",
+   "read": [
+    "{REPO}/skills/continuous-learning/SKILL.md"
+   ],
+   "command": "python3 -I {REPO}/automation/continuous-learning/count-skills.py <số ngày từ lần nâng cấp trước>",
+   "note": "từng mục cắt giảm: tên, bằng chứng không được dùng (count-skills.py, kiểu không xuất hiện trong scene-plan.md các dự án) hoặc số liệu không mang lại kết quả, cách xử lý (gộp, bỏ hay chuyển vào archive/) · hoặc \"không có mục cắt giảm\""
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "depends_on": [
+    "trim"
+   ]
+  },
+  {
+   "id": "david-profile-approval",
+   "name": "Điểm duyệt thông tin về David: phần sửa đụng tới knowledge-base/david.md, hồ sơ David, ghi nhớ David đã chốt, màu chủ đạo hay chữ ký nhận diện thì chờ David duyệt trước khi sửa",
+   "note": "\"David đã duyệt: <nguyên văn lời David>\"",
+   "skippable_when": "đợt nâng cấp không sửa thông tin về David, màu chủ đạo, chữ ký nhận diện",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "split-sessions",
+   "name": "Chia phiên dọn khi việc lớn: một phiên con cho mỗi bộ luật (video, requirements-gathering, brain) và một phiên dọn ghi nhớ, chạy cùng lúc; phiên con không commit, không chạy sync.sh, phiên điều phối đẩy một lần",
+   "read": [
+    "{REPO}/skills/restructure/SKILL.md",
+    "{REPO}/skills/restructure/rule-sets.json"
+   ],
+   "note": "các phiên con đã giao và tệp projects/upgrades-<n>-<bộ>.md của từng phiên · mỗi phiên chỉ sửa tệp của bộ mình",
+   "skippable_when": "việc nhỏ (vài cặp trùng) nên làm trong một phiên"
+  },
+  {
+   "id": "rules-table",
+   "name": "Bảng luật hiện hành của từng bộ: mỗi luật một dòng gồm luật, nguồn nên ở, nguồn hiện tại, ngày chốt gần nhất, trạng thái sống, trùng, ngược hay cũ; bắt đầu từ các cặp dòng gần trùng của công cụ đo",
+   "read": [
+    "{REPO}/skills/restructure/SKILL.md",
+    "{REPO}/skills/working-standards.md"
+   ],
+   "command": "python3 -I {REPO}/skills/restructure/measure-overlap.py --details",
+   "note": "bảng luật hiện hành của mọi bộ đã lập (tệp nào), kể cả bộ vừa sạch · luật ngược nhau đã xử lý theo working-standards.md mục 0 \"Khi hai điều ngược nhau\" · chỗ vẫn không rõ đã gom lại hỏi David một lần kèm đề xuất: \"David trả lời: <nguyên văn>\" hoặc \"không có chỗ cần hỏi\" · mục \"Chéo bộ\" và nguồn duy nhất đã chốt"
+  },
+  {
+   "id": "rewrite",
+   "name": "Viết lại trọn từ bảng, không sửa lẻ từng chỗ: mỗi luật một nguồn duy nhất, nơi khác một dòng trỏ; không ngày, không \"thay luật cũ\"; giữ đúng nghĩa, không thêm luật mới; dọn ghi nhớ cùng đợt",
+   "read": [
+    "{REPO}/skills/restructure/SKILL.md"
+   ],
+   "note": "các tệp đã viết lại · luật dùng chung đặt ở working-standards.md hay shared-rules.md · chi tiết nơi cũ có đã chuyển vào nguồn duy nhất mới · mã đi kèm (tên khoá, lệnh) vẫn khớp · bảng \"Tiêu chí nghiệm thu\" của mỗi skill giữ nguyên ý · ghi nhớ đã gộp bản trùng, bỏ ghi nhớ lỗi thời, cập nhật MEMORY.md"
+  },
+  {
+   "id": "close-decision-log",
+   "name": "Đóng sổ: mỗi sổ quyết định có sửa trong đợt thêm một mục đầu \"Nâng cấp <n> — <ngày>\" ghi ngày và lời David vừa gỡ khỏi bản luật; sổ quá 400 dòng thì chuyển phần cũ vào archive/ cạnh sổ",
+   "read": [
+    "{REPO}/skills/restructure/SKILL.md"
+   ],
+   "note": "các sổ quyết định đã thêm mục đầu · sổ đã chuyển phần cũ vào archive/ (nếu có)"
+  },
+  {
+   "id": "cleanup-check",
+   "name": "Kiểm dọn: đủ luật, công cụ đo mọi bộ báo dưới ngưỡng, không có liên kết gãy, hình của mẫu chuẩn không đổi",
+   "read": [
+    "{REPO}/skills/restructure/SKILL.md"
+   ],
+   "command": "python3 -I {REPO}/skills/video-production/standard-samples/check-sample.py",
+   "checks": [
+    "python3 -I {REPO}/skills/restructure/measure-overlap.py",
+    "python3 -I {REPO}/automation/links/check-links.py"
+   ],
+   "recheck": true,
+   "note": "đi từng dòng bảng: luật \"sống\" nào cũng có nguồn duy nhất trong bản mới · dấu ngày và câu ghi đè gần 0, câu trùng 0, dòng gần trùng còn lại chỉ là loại đúng thiết kế · kết quả check-sample.py (hình khác nghĩa là có chỗ sai) hoặc \"chưa đo vì dự án mẫu chưa có trên máy\""
+  },
+  {
+   "id": "measure-after",
+   "name": "Đo sau và ra bản: chạy lại bảng năm thước đo; đạt mọi dòng thì gắn mốc upgrades-<n>, ghi một dòng lịch sử, chỉnh ngưỡng rule-sets.json nếu lệch; kém ở một dòng thì sửa chỗ gây ra hoặc quay lại mốc trước khi nâng cấp",
+   "read": [
+    "{REPO}/skills/continuous-learning/SKILL.md",
+    "{REPO}/skills/restructure/history.md"
+   ],
+   "command": "git -C {REPO} tag upgrades-<n>",
+   "checks": [
+    "python3 -I {REPO}/skills/restructure/measure-overlap.py"
+   ],
+   "recheck": true,
+   "note": "bảng năm thước đo \"sau\" cạnh bảng \"trước\" trong projects/upgrades-<n>.md · thước đo người xem thật chưa đo lại được thì ghi giả thuyết \"kỳ vọng Y tăng, đo lại sau N video\" · mốc upgrades-<n> đã gắn · dòng đã ghi ở skills/restructure/history.md · ngưỡng rule-sets.json đã chỉnh hay giữ · dòng nào kém hơn và đã xử lý thế nào (bài học ghi vào tệp theo dõi)"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm (thước đo sau bằng hoặc tốt hơn trước ở thước đo suy luận, hình, số lần David phải sửa, trùng và rối; measure-overlap.py dưới ngưỡng ở mọi bộ; bản luật không còn câu trùng hay ngược nhau; có mốc upgrades-<n>) · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "chưng cất gì · cắt giảm gì · thước đo trước và sau · chưa đo gì · mỗi thay đổi một dòng kèm lý do có số liệu · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

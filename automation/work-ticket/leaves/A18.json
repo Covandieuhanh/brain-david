@@ -1,0 +1,167 @@
+{
+ "code": "A18",
+ "name": "Đóng một cách làm việc đang vận hành thành sản phẩm bán cho chủ doanh nghiệp: kiểm thị trường trước khi viết phần mềm",
+ "process": "automation/sales-package/README.md",
+ "skill": "automation/sales-package",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần khi David đã giao việc đóng gói. Giá báo khách, tên sản phẩm, công cụ chạy bản thử do David chốt; AI chỉ đưa công thức và phương án, giá chưa chốt ghi \"chưa định giá\". AI không liên hệ hay phỏng vấn khách, chỉ soạn câu; David tự hỏi. Không viết phần mềm trước khi có khách đồng ý giờ giữ chỗ, trừ khi David nói rõ dựng phần mềm luôn. Sản phẩm của công ty ghi vào bộ não Veltrix, sản phẩm cá nhân của David ghi vào bộ não này. Viết quy tắc đo duy nhất trước khi viết thước đo.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/automation/sales-package/README.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · cách làm việc gốc sẽ đóng gói và nơi nó đã chạy thật · khách đích (ngành, quy mô) · thư mục dự án nằm ở bộ não nào (sản phẩm công ty thì bộ não Veltrix, sản phẩm cá nhân David thì bộ não này)"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "read-process",
+   "name": "Đọc trọn quy trình đóng gói sản phẩm bán, các quy trình liên quan, cách làm việc gốc, bước bán và bảng giá hiện hành của công ty",
+   "read": [
+    "{REPO}/automation/sales-package/README.md",
+    "{REPO}/knowledge-base/role-models/research-process.md",
+    "{REPO}/automation/customer-pain-research/README.md",
+    "{REPO}/automation/app-build/README.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "cách làm việc gốc đã đọc (quy trình, bảng, công cụ) · bước bán hiện hành và bảng giá đã đọc (ví dụ bộ não Veltrix finance/price-list.md) · đã có lời khách để dùng quy trình tổng hợp nỗi đau khách hàng (mã A17) hay chưa"
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "read-process"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "market-test-direction",
+   "name": "Chốt hướng kiểm thị trường trước: bản thử chạy trên công cụ có sẵn, bán thử cho 1–3 khách, đo 4 tuần, rồi mới quyết có viết phần mềm riêng không",
+   "note": "công cụ có sẵn đề xuất cho bản thử (David chốt) · số khách bán thử dự kiến · không viết phần mềm ở bước này"
+  },
+  {
+   "id": "write-general-process",
+   "name": "Viết lõi sản phẩm: quy trình chung bỏ hết chi tiết riêng của David và tên người, ghi nguồn gốc của từng phần và ba thước đo của bản thử",
+   "note": "tệp lõi · đã chạy grep -n \"David\" <tệp lõi> không còn tên riêng ngoài dòng nguồn gốc · ba thước đo của bản thử"
+  },
+  {
+   "id": "measure-rule",
+   "name": "Viết một quy tắc đo duy nhất trước khi viết thước đo: mốc chốt của mỗi phiếu, đơn vị đếm, bảng phân loại hành động, thời điểm khoá số liệu, cách tính mốc thời gian (ngày nhận phí → tuần ghi mốc → các tuần của gói)",
+   "note": "đủ năm phần của quy tắc đo · quy tắc đo nằm ở tệp nào · mọi thước đo dẫn về đúng quy tắc này"
+  },
+  {
+   "id": "study-role-models",
+   "name": "Nghiên cứu hình mẫu theo quy trình nghiên cứu hình mẫu (mã A8): tới khi sản phẩm mới không còn thêm điểm chung mới, việc lớn không ít hơn 10 sản phẩm; mỗi dòng có giá, lời phàn nàn của khách, điều học được, nguồn",
+   "read": [
+    "{REPO}/knowledge-base/role-models/research-process.md",
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "số sản phẩm hình mẫu, việc lớn · mỗi dòng có nguồn, dòng chưa mở được nguồn gốc ghi \"chưa xác minh\" · kết luận chỉ ghi là giả thuyết · đã chạy grep -n \"chưa xác minh\\|giả thuyết\" <tệp hình mẫu> thấy nhãn ở mọi dòng chưa mở được nguồn",
+   "depends_on": [
+    "measure-rule"
+   ],
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-model-samples.py \"{PROJECT}\" \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796267190
+  },
+  {
+   "id": "message-block",
+   "name": "Điểm chặn gửi tin, tài khoản và xoá: AI không liên hệ hay phỏng vấn khách, chỉ soạn câu; David tự hỏi",
+   "note": "\"không liên hệ khách nào; bộ câu phỏng vấn soạn sẵn ở <tệp>\" · David muốn phỏng vấn thì David tự hỏi",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "write-owner-interviews",
+   "name": "Viết bộ câu phỏng vấn chủ doanh nghiệp để kiểm nỗi đau trước khi bán: hỏi chuyện đã xảy ra, câu chốt là giờ giữ chỗ cho buổi chẩn đoán miễn phí, kèm phiếu ghi sau mỗi buổi và điều kiện đi tiếp đo được",
+   "note": "số câu hỏi, mọi câu hỏi về chuyện đã xảy ra, không hỏi ý kiến · câu chốt giờ giữ chỗ · điều kiện đi tiếp (ví dụ ít nhất 3 người cùng kể một nỗi đau, ít nhất 1 người đồng ý giờ giữ chỗ) · đã dùng quy trình tổng hợp nỗi đau khách hàng (mã A17) hay chưa có lời khách"
+  },
+  {
+   "id": "write-sales-page",
+   "name": "Viết trang bán và bảng giá theo bước bán của công ty: buổi chẩn đoán, bản minh hoạ cho đúng nỗi đau của khách, buổi thứ hai mới báo giá; giá chưa chốt ghi \"chưa định giá\" kèm công thức giờ công",
+   "note": "trang bán không báo giá trước buổi thứ hai · bảng giá ghi \"chưa định giá\" kèm công thức giờ công tới khi David chốt"
+  },
+  {
+   "id": "progress-page",
+   "name": "Trang theo dõi chạy trên máy, chỉ nghe 127.0.0.1, theo quy trình xây ứng dụng web theo đúng lõi David yêu cầu (mã C5)",
+   "read": [
+    "{REPO}/automation/app-build/README.md"
+   ],
+   "note": "trang theo dõi đã làm theo quy trình xây ứng dụng web (mã C5) · địa chỉ chỉ nghe 127.0.0.1",
+   "skippable_when": "việc không cần trang theo dõi"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm (lõi không còn chi tiết riêng của David hay tên người, có ba thước đo và một quy tắc đo duy nhất; hình mẫu đủ số lượng, mỗi dòng có nguồn, kết luận ghi là giả thuyết; bộ câu phỏng vấn hỏi chuyện đã xảy ra, có câu chốt giờ giữ chỗ và điều kiện đi tiếp đo được; trang bán và bảng giá đúng bước bán, giá chưa chốt ghi \"chưa định giá\") · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Soát độc lập: giao Codex chỉ đọc (hoặc tác tử Claude độc lập khi Codex hết hạn mức); yêu cầu soát từ lượt đầu đã ghi định nghĩa lỗi nghiêm trọng và danh sách điểm chờ David quyết; sửa và lặp tới khi lượt mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "command": "bash {REPO}/automation/ai-team/codex-review.sh (chỉ đọc; Codex hết hạn mức thì giao một tác tử Claude độc lập)",
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "write-project-readme",
+   "name": "Ghi README.md của dự án: bảng tệp, việc tiếp theo theo thứ tự, việc của David (chốt công cụ, đơn giá, tự phỏng vấn khách)",
+   "note": "đường dẫn README.md của dự án · việc của David: chốt công cụ chạy bản thử, đơn giá, tên sản phẩm, tự phỏng vấn khách"
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "đường dẫn thư mục dự án và README.md · điểm chờ David chốt: giá báo khách, tên sản phẩm, công cụ chạy bản thử · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

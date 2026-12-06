@@ -1,0 +1,142 @@
+{
+ "code": "A2",
+ "name": "Cài bộ não lên thiết bị mới (Mac chính, Mac chỉ dựng video, Windows qua WSL2, Linux) hoặc chuyển sang tài khoản Claude khác trên cùng máy",
+ "process": "setup-guide.md",
+ "skill": "automation/other-devices",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần. Mật khẩu thiết bị, mật khẩu Ubuntu, đăng nhập GitHub, đăng nhập Claude, token Hugging Face và token bot do David tự gõ; AI không chạm vào mật khẩu, mã xác thực, token hay cookie. Thiết bị khác chỉ dựng video: bot Telegram, lịch tự chạy, trang xem kết quả và đăng bài chỉ cài trên Mac chính. Máy Windows chỉ dựng bằng bản repo trong Ubuntu, không dựng bằng bản clone phía Windows. Chưa có check-device.sh ra \"MÁY NÀY DỰNG GIỐNG MAC CHÍNH\" thì chưa tính là cài xong; thiết bị mới chưa đạt bài kiểm suy luận dựng video ít nhất 8/10 thì chưa dựng video thật.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/setup-guide.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · loại thiết bị: Mac chính, Mac chỉ dựng video, Windows qua WSL2, Linux, hay chỉ đổi tài khoản Claude trên cùng máy (setup-guide.md mục 1) · AI đang cài: Claude Code hay Codex"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "read-process",
+   "name": "Đọc trọn hướng dẫn cài đặt và quy trình thiết bị khác dựng video giống Mac chính, chọn đúng mục theo loại thiết bị",
+   "read": [
+    "{REPO}/setup-guide.md",
+    "{REPO}/automation/other-devices/README.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "mục áp dụng của setup-guide.md (mục 1 tài khoản khác cùng máy, mục 2 Mac, mục 3 Windows, mục 5 phần repo không mang theo, mục 7 dựng video ở máy khác) · các phần David phải tự làm trên thiết bị này"
+  },
+  {
+   "id": "account-block",
+   "name": "Điểm chặn tài khoản: mật khẩu thiết bị, mật khẩu Ubuntu và lệnh sudo, đăng nhập GitHub (gh auth login), đăng nhập Claude, token Hugging Face, token bot do David tự gõ; AI chỉ chạy lệnh và chờ",
+   "note": "danh sách bước David tự làm trên thiết bị này · \"David đã làm: <nguyên văn lời David báo đã xong>\" · AI không đọc, không in, không chép mật khẩu, mã xác thực hay token",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "download-repository",
+   "name": "Lấy repo brain-david về thiết bị: Mac cài gh rồi clone; Windows bật WSL2 Ubuntu 24.04 và Google Drive cho máy tính (David tự làm), trong Ubuntu cài git và gh, đặt tên và email git, rồi clone vào ~/Documents/brain-david",
+   "command": "gh repo clone Covandieuhanh/brain-david ~/Documents/brain-david",
+   "note": "loại thiết bị · các lệnh đã chạy theo setup-guide.md mục 2 hoặc mục 3 · Windows: không gắn ổ Drive vào Ubuntu, không dựng bằng bản clone phía Windows",
+   "skippable_when": "chỉ đổi tài khoản Claude trên cùng máy đã có repo (setup-guide.md mục 1: không cần cài gì)"
+  },
+  {
+   "id": "install-brain",
+   "name": "Chạy bộ cài bộ não: lối tắt hồ sơ, luật, skill, bộ nhớ trỏ vào repo, hook đồng bộ hai chiều; Mac không phải Mac chính thêm --video-only; cài cho Codex thì thêm --codex",
+   "command": "bash {REPO}/automation/install-brain.sh {REPO}",
+   "note": "lệnh đã chạy kèm cờ (--video-only, --codex hoặc không cờ) · thư mục mở Claude Code · kết quả bộ cài · đã mở phiên ở một thư mục bất kỳ hỏi \"bạn thấy những file hướng dẫn nào\" và thấy luật chung được nạp",
+   "skippable_when": "chỉ đổi tài khoản Claude trên cùng máy đã cài bộ não (setup-guide.md mục 1: không cần cài gì)"
+  },
+  {
+   "id": "install-video-tools",
+   "name": "Cài công cụ dựng video đúng phiên bản Mac chính (ffmpeg, whisper.cpp kèm mô hình, Node, pyannote, phát hiện khuôn mặt); Windows cài thêm Claude Code trong Ubuntu",
+   "command": "bash {REPO}/automation/other-devices/install-video-tools.sh · Windows thêm: curl -fsSL https://claude.ai/install.sh | bash",
+   "note": "kết quả bộ cài · mô hình Whisper đã kiểm mã checksum · token Hugging Face cho phần tách người nói podcast: David đã tự làm hay chưa · máy có card NVIDIA: Whisper dựng kèm CUDA hay chạy bằng CPU",
+   "skippable_when": "chỉ đổi tài khoản Claude trên cùng máy đã cài công cụ (setup-guide.md mục 1: không cần cài gì)"
+  },
+  {
+   "id": "main-mac-install",
+   "name": "Chỉ Mac chính: cài bot Sổ nhớ, lịch tự chạy, trang xem kết quả và các phần repo không mang theo theo setup-guide.md mục 5, đi qua quy trình vận hành bot, lịch tự chạy và trang xem kết quả (mã E3)",
+   "note": "từng dòng của bảng setup-guide.md mục 5 đã làm, David tự làm, hay không áp dụng · phiếu quy trình vận hành bot, lịch tự chạy và trang xem kết quả (mã E3) đã mở ở thư mục nào",
+   "skippable_when": "thiết bị không phải Mac chính (Mac chỉ dựng video, Windows, Linux), hoặc chỉ đổi tài khoản Claude trên Mac chính đã cài bot và lịch"
+  },
+  {
+   "id": "accounts-check",
+   "name": "Đổi tài khoản Claude trên Mac chính: David đăng nhập Claude trong Terminal, bật lại Claude in Chrome và kết nối trong ứng dụng, kiểm tài khoản và đội AI",
+   "command": "bash {REPO}/automation/check-accounts.sh",
+   "note": "kết quả check-accounts.sh · Claude in Chrome đã đăng nhập đúng tài khoản mới · dòng kiểm Codex · trang Artifact, Claude Docs và lịch trên đám mây của tài khoản cũ cần giữ: David đã tải về hay không có",
+   "skippable_when": "không đổi tài khoản Claude trên Mac chính"
+  },
+  {
+   "id": "check-device",
+   "name": "Thiết bị tự kiểm: so công cụ với bản khoá, dựng thử 20 giây bằng đúng script của skill, so với bản chuẩn của Mac chính",
+   "command": "zsh {REPO}/automation/other-devices/check-device.sh (Windows và Linux: MACHINE_TEST_SET=<thư mục bộ thử tải từ Drive> zsh {REPO}/automation/other-devices/check-device.sh)",
+   "note": "dòng kết quả cuối phải là \"MÁY NÀY DỰNG GIỐNG MAC CHÍNH\" · chép lời, mặt, khung hình SSIM đo được · chưa đạt thì chưa tính là cài xong, ghi phần lệch"
+  },
+  {
+   "id": "session-check",
+   "name": "Kiểm nhanh sau khi cài: mở phiên Claude Code mới, hỏi AI là ai với David và phải làm gì trước khi tạo một file mới",
+   "note": "câu trả lời của AI tóm tắt một dòng · đúng hay sai so với hồ sơ David và luật bốn bước làm việc hiện hành"
+  },
+  {
+   "id": "quiz",
+   "name": "Thiết bị mới: làm bài kiểm suy luận dựng video không mở đáp án, ghi answer-sheet.json trong thư mục dự án, chấm bằng grade.py; đạt ít nhất 8/10 mới dựng video thật",
+   "read": [
+    "{REPO}/skills/video-production/layout-design/quiz/README.md",
+    "{REPO}/skills/video-production/layout-design/viewer-needs.md",
+    "{REPO}/skills/video-production/layout-design/selection-guide.md",
+    "{REPO}/skills/video-production/layout-design/solved-cases.md"
+   ],
+   "evidence": [
+    "answer-sheet.json"
+   ],
+   "checks": [
+    "python3 -I {REPO}/skills/video-production/layout-design/quiz/grade.py \"{PROJECT}/answer-sheet.json\""
+   ],
+   "note": "điểm đạt được trên 10 · lần làm thứ mấy · chưa đạt sau lần làm lại thì các đoạn sai kèm dòng lý do đã gửi David",
+   "skippable_when": "chỉ đổi tài khoản Claude trên cùng máy đã dựng video (setup-guide.md mục 1: không cần cài gì)"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "loại thiết bị và các phần đã cài · kết quả check-device.sh · điểm bài kiểm suy luận · phần David còn phải tự làm · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

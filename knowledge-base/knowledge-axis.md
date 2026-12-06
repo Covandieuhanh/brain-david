@@ -22,7 +22,7 @@ Mọi quyết định lưu gì, lưu ở đâu, viết thế nào đều trả l
 | **Tinh chỉnh bằng ví dụ tốt** (Fine-tuning on Demonstrations) | học từ bản mẫu đã được người duyệt | sản phẩm David đã duyệt: trường hợp mẫu, mẫu chuẩn, kịch bản thật |
 | **Học từ phản hồi** (Feedback Learning) | nhận xét của người chấm làm thay đổi cách làm | lời David sửa (`signals.jsonl` trường `david_sua`), số liệu người xem |
 | **Bộ đánh giá** (Evals) | bài kiểm cố định, chạy trước khi ra bản, **lỗi nào cũng thành một câu kiểm** | bài kiểm từng bộ, mẫu chuẩn, phép thử người đọc mới |
-| **Ra bản có số hiệu** (Versioned Release) | chỉ ra bản khi bản mới bằng hoặc tốt hơn; kém hơn thì quay lại bản trước | mốc `upgrades-<n>`, quay về `upgrades-<n>-truoc` |
+| **Ra bản có số hiệu** (Versioned Release) | chỉ ra bản khi bản mới bằng hoặc tốt hơn; kém hơn thì quay lại bản trước | mốc `upgrades-<n>`, quay về `upgrades-<n>-before` |
 | **Cửa sổ ngữ cảnh + truy xuất** (Context Window, Retrieval) | khi làm việc chỉ nạp phần cốt lõi, phần còn lại tra cứu khi cần | luôn đọc tầng 0 (trục) + skill đúng việc; tra tầng 3 (dữ liệu) qua `index-catalog.md` |
 | **Quên có chọn lọc** (Pruning) | bỏ phần không hữu ích để phần hữu ích rõ hơn | cắt giảm: phần lâu không dùng / số liệu cho thấy vô ích → lưu trữ vào thư mục `archive/` cạnh tệp đó (`knowledge-base/archive/`, `knowledge-base/memory/archive/`) |
 

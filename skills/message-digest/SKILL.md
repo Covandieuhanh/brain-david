@@ -1,6 +1,6 @@
 ---
 name: message-digest
-description: Tổng hợp tin nhắn hằng ngày của David từ Zalo, Messenger, Telegram — đọc tin, không tự gửi tin; tách việc cần làm (vấn đề có kết quả xác nhận được) khỏi cập nhật trao đổi; việc im lặng quá 3 ngày chuyển sang "Có lẽ đã xong" để nhìn lại tuần hỏi lại; tự xử lý việc trong sổ nhớ, soạn sẵn câu trả lời để David tự gửi, không bao giờ gửi tin cho người khác; lưu trong sổ nhớ (~/Documents/2-personal/notebook-bot/messages/, không lên GitHub), tự đánh dấu xong việc cũ khi tin cho thấy rõ đã làm (cả trong task-list.md), tự ghi vào appointments.md hẹn David đã nhận lời trong tin (dời, huỷ cũng tự sửa), tự ghi điều mới của từng người / đối tác vào contacts.md (trùng điều David đã ghi thì chỉ đánh dấu trùng) và gửi bản gọn về bot Telegram Sổ nhớ; David trả lời bot để gộp người, đánh dấu xong, bỏ qua. Dùng khi lịch hằng ngày chạy, khi David nói "tổng hợp tin", "tổng hợp tin nhắn", "hôm nay ai nhắn gì", "/message-digest".
+description: Tổng hợp tin nhắn hằng ngày của David từ Zalo, Messenger, Telegram — đọc tin, không tự gửi tin; tách việc cần làm (vấn đề có kết quả xác nhận được) khỏi cập nhật trao đổi; việc im lặng quá 3 ngày chuyển sang "Có lẽ đã xong" để nhìn lại tuần hỏi lại; tự xử lý việc trong sổ nhớ, soạn sẵn câu trả lời để David tự gửi, không bao giờ gửi tin cho người khác; lưu trong sổ nhớ (~/Documents/2-personal/notebook-bot/messages/, không lên GitHub), tự đánh dấu xong việc cũ khi tin cho thấy rõ đã làm (cả trong task-list.md), tự ghi vào appointments.md hẹn David đã nhận lời trong tin (dời, huỷ cũng tự sửa), tự ghi điều mới của từng người / đối tác vào contacts.md (trùng điều David đã ghi thì chỉ đánh dấu trùng) và để tin sáng của bot Telegram Sổ nhớ đọc (không gửi tin riêng, trừ tin gấp); David trả lời bot để gộp người, đánh dấu xong, bỏ qua. Dùng khi lịch hằng ngày chạy, khi David nói "tổng hợp tin", "tổng hợp tin nhắn", "hôm nay ai nhắn gì", "/message-digest".
 ---
 
 # Tổng hợp tin nhắn
@@ -118,7 +118,9 @@ UNREADABLE-CHROME: <nền tảng>   ← chỉ khi Chrome chưa kết nối sau 5
 
 Xếp "Gấp": có hạn chót gần hoặc người nhắn lại nhiều lần = Cao · đang chờ David trả lời = Vừa · David đang chờ người khác = Chờ.
 
-## Mẫu tin Telegram
+## Mẫu phần tóm tắt trong bản tổng hợp
+
+Phần này đứng đầu bản tổng hợp; tin sáng của thư ký đọc phần này rồi gửi David theo luật báo cáo kết quả hoặc vấn đề (bước "Không gửi tin riêng" ở trên), thư ký không gửi riêng.
 
 ```
 📬 Tin nhắn dd/mm (Zalo · Messenger · Telegram)
@@ -145,4 +147,4 @@ Trả lời bot: "1 xong" · "2, 4, 9 xong" · "3 chưa xong" · "A và B là m�
 
 Số thứ tự đánh liên tục trong cả tin (Cần làm 1–n, Đang chờ tiếp n+1…, rồi ✅ và ❓) để David trả lời theo số.
 
-Không có gì mới → gửi một dòng "📬 dd/mm: không có tin mới cần xử lý."
+Không có gì mới → bản tổng hợp ghi một dòng "📬 dd/mm: không có tin mới cần xử lý."

@@ -14,7 +14,20 @@ Mọi việc cần đầu ra, với mọi AI. Câu hỏi nhanh, tra cứu, trao 
 
 ## Đầu vào
 
-Quy trình của việc (tra ở [cây quy trình](../../process-tree.md)) và thư mục dự án. Quy trình đã có danh sách bước: `B1`, `B6`, `B7`, `B8`, `B16`, `B17`, `A5`, `A11`, `A16`, `C3`, `C6`, `C7`, `E4`, `E5`, `MONTAGE` (quy trình ghép nhiều video, chỉ để dựng lại dự án cũ tạo bằng khuôn ghép; dự án mới đi qua khuôn dựng duy nhất và mã B6), `ROOT` (quy trình gốc bảy bước cho mọi việc chưa có danh sách bước riêng, kể cả việc chưa có quy trình). Danh sách bước nằm ở `leaves/<mã quy trình>.json`.
+Quy trình của việc (tra ở [cây quy trình](../../process-tree.md)) và thư mục dự án. Quy trình đã có danh sách bước: xem bảng "Quy trình nào có danh sách bước riêng" ngay dưới, cùng `MONTAGE` (quy trình ghép nhiều video, chỉ để dựng lại dự án cũ tạo bằng khuôn ghép; dự án mới đi qua khuôn dựng duy nhất và mã B6), `ROOT` (quy trình gốc bảy bước cho mọi việc chưa có danh sách bước riêng, kể cả việc chưa có quy trình). Danh sách bước nằm ở `leaves/<mã quy trình>.json`.
+
+## Quy trình nào có danh sách bước riêng
+
+Xếp theo hai không gian làm việc ([cách nghĩ gốc](../../knowledge-base/root-thinking.md#hai-không-gian-làm-việc)): quy trình thuộc không gian quy trình (cùng đầu vào phải ra cùng kết quả, hoặc sai thì gây hại) có danh sách bước riêng hay có script chặn; quy trình thuộc không gian thế mạnh của AI đi qua phiếu quy trình gốc (`ROOT`), phần sáng tạo viết bằng mục đích, tiêu chí và ví dụ trong tệp quy trình.
+
+| Nhóm | Quy trình | Cách giữ đúng |
+|---|---|---|
+| Không gian quy trình, có danh sách bước riêng | cài bộ não lên thiết bị mới (mã A2), nâng cấp bộ não (mã A4), học và lưu vào bộ não (mã A5), nghiên cứu hình mẫu (mã A8), đặt tên và đổi tên (mã A11), dùng bộ não trên thiết bị hay AI khác (mã A12), đóng năng lực thành gói (mã A15), đổi quy trình (mã A16), tổng hợp nỗi đau khách hàng (mã A17), đóng gói sản phẩm bán (mã A18), xử lý tài nguyên mới (mã B1), dựng video (mã B6), dựng podcast thành video đồ hoạ (mã B7), cắt đoạn nổi bật (mã B8), học từ video mẫu (mã B9), sắp xếp thư mục video (mã B16), kênh "4 phút mỗi ngày cùng David Cường" (mã B17), thiết lập kênh YouTube (mã B18), tạo ảnh (mã C3), góp ý ứng dụng web (mã C4), xây ứng dụng web (mã C5), thiết kế giao diện (mã C6), dữ liệu trên ứng dụng giao việc (mã C7), trang thiết kế giải pháp (mã C8), tổng hợp tin nhắn (mã E1), bot Sổ nhớ và lịch tự chạy (mã E3), trang Facebook (mã E4), truy cập từ xa (mã E5), ghép nhiều video cũ (`MONTAGE`) | `leaves/<mã quy trình>.json` |
+| Không gian quy trình, script chặn thay cho phiếu | quy trình đồng bộ GitHub (mã A1), quy trình kiểm lời văn tự đủ nghĩa (mã A13), quy trình phiếu việc (mã A10, chính là công cụ này) | `automation/sync.sh`, `work-ticket.py` và các lệnh kiểm lời văn chạy trước mỗi lần đẩy GitHub; đẩy không qua được thì việc chưa xong |
+| Nằm trong danh sách bước của quy trình khác | quy trình giao kết quả (mã A6), quy trình nhận tài nguyên (mã B2), quy trình lọc nội dung (mã B3), quy trình chuẩn bị gói đăng (mã B10), quy trình sửa video theo góp ý (mã B13) | giao kết quả là bước `deliver` của mọi phiếu; nhận tài nguyên và lọc nội dung là bước của quy trình xử lý tài nguyên mới (mã B1); gói đăng là bước đăng của quy trình dựng video; sửa theo góp ý làm trong chính phiếu dựng video |
+| Không gian thế mạnh của AI hoặc việc hiếm | tự học và nhìn lại tuần (mã A3), hỏi lại và trình bốn phần (mã A7), lập bảng giao việc (mã A9), dùng đội AI (mã A14), tách video theo hướng công việc (mã B4), render đoạn thử (mã B5), ghi nhận video đã đăng (mã B11), đọc số liệu và hộp thư (mã B12), intro thương hiệu (mã B14), xem kho hiệu ứng (mã B15), trang cuộn (mã C1), điều khiển trình duyệt (mã C2), gom và đóng gói (mã E2) | phiếu quy trình gốc (`ROOT`): mục tiêu, phân vai, soát phần định giữ nguyên, soát độc lập, phiếu chấm ba phạm trù |
+
+Quy trình mới thêm vào cây quy trình thì xếp vào một dòng của bảng này: thuộc không gian quy trình thì viết danh sách bước ngay khi quy trình đạt phiếu chấm lần đầu.
 
 ## Các bước
 

@@ -1130,3 +1130,4 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | partners | people | địa chỉ thẻ Con người trên trang tổng ba phạm trù (thẻ Đối tác đổi tên thành Con người ngày 06/12/2026) |
 | tutruongso-website | number-field-website | thư mục dự án dựng trang web Từ trường số trong ~/Documents/1-career |
 | visual_coverage_target | visual_coverage_reference | khoá số đo tham khảo của tổng thời lượng phủ hình trong hồ sơ podcast (bỏ chỉ tiêu ngày 06/12/2026) |
+| upgrades-<n>-truoc | upgrades-<n>-before | mốc git trước một đợt nâng cấp bộ não (mốc cũ đã tạo giữ nguyên tên, chỉ mốc mới dùng tên mới) |

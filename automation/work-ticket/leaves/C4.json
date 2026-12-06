@@ -1,0 +1,142 @@
+{
+ "code": "C4",
+ "name": "Góp ý ứng dụng web theo quy trình bốn bước của David: khảo sát mọi trang ở hai khung, bảng lỗi có cách tái hiện, đề xuất tinh gọn, hướng dẫn dùng theo vai, Codex soát, xuất PDF khổ giấy 210 × 297 milimét",
+ "process": "automation/app-review/README.md",
+ "skill": "automation/app-review",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần. Ứng dụng của công ty Veltrix thì thư mục dự án và kết quả nằm trong bộ não công ty, không ghi vào bộ não này. AI không gửi biểu mẫu thật, không sửa dữ liệu thật, không sửa mã nguồn của ứng dụng; biến thể thử chéo hai tài khoản chỉ được tạo dữ liệu thử có tên bắt đầu bằng chữ \"Thử\" trên luồng Công việc, các tính năng phụ chỉ mở và đọc. David tự đăng nhập, AI không gõ mật khẩu; cấp quyền cho tài khoản là thao tác tài khoản, phải hỏi David. AI không gửi đối tác: AI gửi PDF cho David, David tự chuyển cho đối tác phát triển và đội. Ảnh và PDF có tên thành viên không lên GitHub.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/automation/app-review/README.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · ứng dụng cần góp ý và địa chỉ · lượt đầu hay lượt khảo sát lại sau bản cập nhật · biến thể thường hay biến thể thử chéo hai tài khoản (chỉ khi David muốn kiểm luồng làm việc thật giữa cấp trên và cấp dưới) · thư mục dự án nằm ở bộ não nào"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "read-conventions",
+   "name": "Đọc quy ước đã chốt và bản góp ý trước (nếu có) để biết chuẩn đối chiếu",
+   "depends_on": [
+    "goals"
+   ],
+   "note": "quy ước đã chốt đã đọc ở đâu · bản góp ý trước đã đọc ở đâu, hoặc \"chưa có bản góp ý trước\" · dự án mẫu và bài học chi tiết ở bộ não công ty: brain-veltrix/projects/work-app-review/README.md"
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "read-conventions"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "account-delete-block",
+   "name": "Điểm chặn gửi tin, tài khoản và xoá: không gửi biểu mẫu thật, không sửa hay xoá dữ liệu thật, không cấp quyền cho tài khoản khi David chưa đồng ý, David tự đăng nhập",
+   "note": "phạm vi được làm trong lượt này: chỉ mở trang và đọc, hoặc (biến thể thử chéo hai tài khoản) tạo dữ liệu thử có tên bắt đầu bằng chữ \"Thử\" và bấm gửi, duyệt, nghiệm thu giữa hai tài khoản trên luồng Công việc · tài khoản đã được David tự đăng nhập ở trình duyệt nào · cấp quyền cho tài khoản: \"David đồng ý: <nguyên văn lời David>\" hoặc \"không cấp quyền\"",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "survey-pages",
+   "name": "Đi hết mọi trang ở khung máy tính 1440 điểm ảnh và khung điện thoại 375 điểm ảnh bằng trình duyệt đã đăng nhập, chụp ảnh sau khi trang tải xong 2 đến 3 giây",
+   "read": [
+    "{REPO}/skills/browser-control/SKILL.md"
+   ],
+   "note": "số trang đã đi ở mỗi khung · thư mục ảnh khảo sát · đường dẫn liên kết lấy bằng đọc cây trang rồi mở trực tiếp, không bấm theo toạ độ đoán · không gửi biểu mẫu, không sửa dữ liệu thật",
+   "visual_review": "mở ảnh của từng trang ở cả khung 1440 và khung 375, thấy trang đã tải xong (không còn vòng chờ, ảnh đã hiện) và ảnh đủ cho mỗi kết luận quan trọng"
+  },
+  {
+   "id": "cross-account-test",
+   "name": "Biến thể thử chéo hai tài khoản: chạy bốn luồng Công việc giữa cấp trên và cấp dưới, xem luồng của các tính năng phụ, ghi từng luồng vào checks/test-log.md",
+   "note": "bốn luồng đã chạy: cấp trên giao việc, nhân viên tự tạo việc lẻ, cấp trên tự giao cho mình, nghiệm thu dự án · tính năng phụ chỉ mở từng màn hình, đọc nút và luồng, không bấm gửi, không nhập dữ liệu · danh sách dữ liệu thử đã tạo · mỗi luồng trong checks/test-log.md ghi ai bấm gì, trạng thái trước và sau, ảnh minh chứng",
+   "skippable_when": "David không yêu cầu kiểm luồng làm việc thật giữa cấp trên và cấp dưới (biến thể thường, chỉ xem giao diện)"
+  },
+  {
+   "id": "technical-check",
+   "name": "Kiểm lỗi kỹ thuật: ảnh và tệp đính kèm tải được không, số liệu cùng một chỉ tiêu ở các trang có khớp nhau không, ai thấy nút duyệt của khoản do chính mình tạo",
+   "note": "ảnh và tệp đính kèm: đã đọc đường dẫn ảnh và kích thước ảnh thật, kết quả · số liệu cùng chỉ tiêu ở các trang: khớp hoặc lệch ở đâu · nút duyệt khoản do chính mình tạo: ai thấy"
+  },
+  {
+   "id": "write-report",
+   "name": "Viết báo cáo HTML sáu phần: bảng đề xuất cũ và hiện trạng, bảng đối chiếu bốn bước, bảng lỗi theo mức Nặng, Vừa, Nhẹ, đề xuất tinh gọn, hướng dẫn dùng ngắn theo vai, ảnh khảo sát; ẩn tên thành viên trong chữ",
+   "note": "đường dẫn báo cáo HTML · bảng đề xuất cũ: số dòng đã sửa, sửa một phần, chưa sửa, con số tóm tắt khớp số dòng · số lỗi mỗi mức, mỗi lỗi có cách tái hiện và cách sửa · đề xuất tinh gọn tách phần sửa cho đúng quy ước đã chốt và phần ghi \"Đề xuất mới, David chốt\" · hướng dẫn chỉ dùng nút ứng dụng đang có · biến thể thử chéo: có thêm mục danh sách dữ liệu thử và mục điểm nhờ lãnh đạo kiểm bằng tài khoản khác"
+  },
+  {
+   "id": "short-versions",
+   "name": "Biến thể thử chéo hai tài khoản: làm hai bản rút gọn mỗi bản khoảng hai trang giấy in trong thư mục short-versions/: bản góp ý gửi cấp trên viết thành thẻ, bản hướng dẫn nhân viên",
+   "note": "bản góp ý gửi cấp trên: số thẻ, mỗi thẻ ghi bước trong quy trình bốn bước, hiện trạng, sửa ở đâu, sửa thành, cách kiểm, hình chụp đúng chỗ; quy tắc mới ghi \"Đề xuất thêm\"; điểm cần tài khoản khác nằm ở mục \"Nhờ anh kiểm thêm\" · bản hướng dẫn nhân viên chỉ dùng nút đã thấy trong lượt thử, có bảng giải nghĩa nhãn dễ hiểu nhầm · bản in cho thẻ ngắt giữa trang (break-inside:auto), chỉ giữ liền từng mục và hình",
+   "skippable_when": "biến thể thường, không thử chéo hai tài khoản"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm (đi đủ mọi trang ở hai khung và có ảnh cho mỗi kết luận quan trọng; mỗi lỗi có cách tái hiện, con số tóm tắt khớp số dòng của bảng; không câu nào mâu thuẫn quy ước đã chốt, đề xuất mới có nhãn chờ David chốt) · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Codex soát chỉ đọc báo cáo (và hai bản rút gọn nếu có), đối chiếu quy ước đã chốt và bản góp ý cũ; kiểm từng phát hiện, sửa, lặp tới khi lượt soát sau lần sửa cuối trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473,
+   "command": "bash {REPO}/automation/ai-team/codex-review.sh"
+  },
+  {
+   "id": "export-pdf",
+   "name": "Xuất PDF khổ giấy 210 × 297 milimét bằng Chrome chạy ngầm với --print-to-pdf; luật giao diện hẹp viết @media screen and (max-width:…); kiểm số trang và chụp tài liệu ở khung rộng",
+   "note": "đường dẫn PDF (báo cáo đầy đủ, và hai bản rút gọn nếu có) · số trang mỗi tệp · luật giao diện hẹp đã viết dạng @media screen",
+   "visual_review": "mở từng trang PDF, thấy đủ ảnh, không trang trắng, không ảnh phóng sai cỡ, số trang không tăng gấp đôi"
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "gửi PDF cho David kèm câu soạn sẵn để David tự chuyển cho đối tác phát triển và đội (AI không gửi đối tác, không sửa mã nguồn của ứng dụng) · biến thể thử chéo: hỏi David giữ hay xoá dữ liệu thử, chưa có lời David thì giữ nguyên · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "git check-ignore -v <mọi ảnh và PDF mới> · bash {REPO}/automation/sync.sh --push (ứng dụng của công ty Veltrix: bash ~/Documents/brain-veltrix/sync.sh)",
+   "note": "ghi dòng vào README dự án và báo cáo trạng thái · đã chạy git check-ignore -v cho mọi ảnh và PDF mới kể cả trong thư mục con (mẫu bỏ qua **/*.pdf và **/screenshots/), không ảnh hay PDF nào có tên thành viên lên GitHub · ứng dụng của công ty Veltrix thì ghi và đẩy ở bộ não công ty · đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

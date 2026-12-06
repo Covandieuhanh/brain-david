@@ -52,7 +52,7 @@ Nguồn: tài liệu, link, thư mục, hoặc "quy trình vừa làm trong phi�
 3. Thử một lần trên việc thật hoặc đoạn ngắn (`rule-test-with-short-segment`), rồi báo David một dòng.
 
 ## Việc 4 — Nâng cấp (định kỳ, cả bộ não một đợt)
-**Khi:** công cụ đo báo "NÊN NÂNG CẤP" (trùng / rối vượt ngưỡng), hoặc từ lần nâng cấp trước đã có **ít nhất 10 video có số liệu 7 ngày**, hoặc David nói "nâng cấp" hoặc "tái bản". Nhắc David một dòng; David quyết định. Mỗi đợt có một mốc chung `upgrades-<n>` và một file theo dõi `projects/upgrades-<n>.md`.
+**Khi:** công cụ đo báo "NÊN NÂNG CẤP" (trùng / rối vượt ngưỡng), hoặc từ lần nâng cấp trước đã có **ít nhất 10 video có số liệu 7 ngày**, hoặc David nói "nâng cấp" hoặc "tái bản". Claude mở đợt theo quy trình này và báo David một dòng (việc đã có quy trình thì tự làm trọn, luật bốn bước làm việc trong `AGENTS.md`). Mỗi đợt có một mốc chung `upgrades-<n>` và một file theo dõi `projects/upgrades-<n>.md`.
 
 **Thước đo** (cùng một bảng, đo trước và sau; bản mới chỉ được ra khi **bằng hoặc tốt hơn ở mọi dòng**):
 | # | Thước đo | Cách đo | Đạt |
@@ -65,12 +65,12 @@ Nguồn: tài liệu, link, thư mục, hoặc "quy trình vừa làm trong phi�
 Thước đo nào chưa có dữ liệu (chưa đủ video có số liệu, dự án mẫu chưa tải về) thì ghi "chưa đo" và lý do, không đoán.
 
 **Năm bước:**
-1. **Mốc và đo trước** *(bước nhẹ)*: `bash automation/sync.sh --push`, `git tag upgrades-<n>-truoc`, ghi bảng thước đo "trước" vào file theo dõi.
+1. **Mốc và đo trước** *(bước nhẹ)*: `bash automation/sync.sh --push`, `git tag upgrades-<n>-before`, ghi bảng thước đo "trước" vào file theo dõi.
 2. **Chưng cất:** đọc phiếu tuần, sổ quyết định, ghi nhớ từ lần nâng cấp trước. Nhóm các luật lẻ **cùng một gốc** (cùng một khó khăn của người xem, cùng lý do) thành **một nguyên lý kèm 1–3 trường hợp mẫu** ở nguồn chung; luật lẻ trở thành ví dụ của nguyên lý (theo cách tầng `viewer-needs.md` và `solved-cases.md` đã làm). Giữ đúng nghĩa luật David đã chốt; không thêm luật mới.
 3. **Cắt giảm:** luật, kiểu cảnh, skill không được dùng từ lần trước (`count-skills.py`, kiểu không xuất hiện trong `scene-plan.md` các dự án)
-   hoặc số liệu cho thấy không mang lại kết quả thì đề xuất gộp, bỏ hoặc chuyển vào `archive/`. Không tự ý bỏ.
+   hoặc số liệu cho thấy không mang lại kết quả thì gộp hoặc chuyển vào `archive/`, không xoá, và ghi lý do trong file theo dõi.
 4. **Dọn:** skill `restructure` (bảng luật hiện hành, mỗi luật một nguồn duy nhất, chuyển các mốc ngày về sổ, dọn ghi nhớ).
-5. **Đo sau và ra bản:** chạy lại bảng thước đo. Đạt thì `git tag upgrades-<n>`, ghi một dòng ở `skills/restructure/history.md`, chỉnh ngưỡng `rule-sets.json` nếu lệch, push lên GitHub, báo David: chưng cất gì, cắt giảm gì, thước đo trước và sau, chưa đo gì. Kém hơn ở một dòng thì sửa chỗ gây ra, hoặc quay lại mốc `upgrades-<n>-truoc`, ghi bài học rút ra vào file theo dõi.
+5. **Đo sau và ra bản:** chạy lại bảng thước đo. Đạt thì `git tag upgrades-<n>`, ghi một dòng ở `skills/restructure/history.md`, chỉnh ngưỡng `rule-sets.json` nếu lệch, push lên GitHub, báo David: chưng cất gì, cắt giảm gì, thước đo trước và sau, chưa đo gì. Kém hơn ở một dòng thì sửa chỗ gây ra, hoặc quay lại mốc `upgrades-<n>-before`, ghi bài học rút ra vào file theo dõi.
 
 Bước 2–3 là phần sửa: Claude tự làm theo quy trình này (mục "Tự sửa theo quy trình"), báo số đo trước và sau khi sửa; cắt giảm thì chuyển vào `archive/`, không xoá. Thước đo 1 (người xem) thường chỉ đo lại được sau vài video: ra bản khi thước đo 2–5 đạt, ghi giả thuyết cho thước đo 1 và đo ở lần nhìn lại tuần sau khi đủ video.
 

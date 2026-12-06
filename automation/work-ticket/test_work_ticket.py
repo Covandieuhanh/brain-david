@@ -165,7 +165,7 @@ class WorkTicketTest(unittest.TestCase):
         self.assertEqual(run_checker('Ảnh nền bài đăng: giao ChatGPT vì quy trình tạo ảnh hai lớp · Ghép chữ lên ảnh: tự làm vì chữ tiếng Việt cần font thật'), 0)
         self.assertEqual(run_checker('Xem bài ảnh của hình mẫu: tự làm vì cần mở trang thật trong trình duyệt'), 0)
         self.assertEqual(run_checker('Ảnh bìa dọc từ khung hình thật: tự làm vì phải giữ đúng người trong video'), 0)
-        for name in ['ROOT', 'B1', 'B6', 'B7', 'B8', 'B16', 'B17', 'A5', 'A11', 'A16', 'C3', 'C6', 'C7', 'E4', 'E5']:
+        for name in ['ROOT', 'B1', 'B6', 'B7', 'B8', 'B16', 'B17', 'A5', 'A11', 'A16', 'C3', 'C6', 'C7', 'E4', 'E5', 'A2', 'A4', 'A8', 'A12', 'A15', 'A17', 'A18', 'B9', 'B18', 'C4', 'C5', 'C8', 'E1', 'E3']:
             leaf_data = json.loads((HERE / 'leaves' / f'{name}.json').read_text(encoding='utf-8'))
             ids = [candidate['id'] for candidate in leaf_data['steps']]
             self.assertEqual(ids[1], 'assign-roles', f'{name}: bước Phân vai phải nằm ngay sau bước đầu')

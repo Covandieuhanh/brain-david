@@ -65,6 +65,29 @@
    "note": "đã soát từ dễ nhận sai, dấu, tên riêng, câu phủ định, số liệu; mốc còn chưa chắc"
   },
   {
+   "id": "caption-sync",
+   "name": "Đo phụ đề khớp tiếng sau lần sửa phụ đề cuối: không dòng nào lệch quá 3 giây, đo được ít nhất một nửa số dòng, đo toàn bộ phụ đề",
+   "read": [
+    "{REPO}/skills/video-production/modules/03-captions/README.md"
+   ],
+   "command": "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-caption-sync.py {PROJECT}/media/audio.wav {PROJECT}/motion/src/captions.js --report {PROJECT}/checks/captions.sync-check.md (không dùng --from hay --to; có dòng lệch thì nghe lại đúng chỗ, sửa captions.js rồi đo lại)",
+   "evidence": [
+    "checks/captions.sync-check.md"
+   ],
+   "checks": [
+    "test {PROJECT}/checks/captions.sync-check.md -nt {PROJECT}/motion/src/captions.js",
+    "grep -q 'lệch > 3 s: 0\\*\\*' {PROJECT}/checks/captions.sync-check.md",
+    "grep -q 'phạm vi: toàn bộ' {PROJECT}/checks/captions.sync-check.md",
+    "grep -q 'đo được ít nhất một nửa số dòng: có' {PROJECT}/checks/captions.sync-check.md"
+   ],
+   "note": "số dòng, số đo được, lệch trung vị và số dòng lệch quá 3 giây (chép từ checks/captions.sync-check.md)",
+   "depends_on": [
+    "transcribe-captions"
+   ],
+   "applies_from": 1796571106,
+   "skippable_when": "video giọng đọc AI cho trang Facebook: phụ đề lấy nguyên văn kịch bản đã duyệt và mốc giây lấy từ chính tệp giọng đọc"
+  },
+  {
    "id": "speakers",
    "name": "Tách lượt người nói, sóng âm, sân khấu",
    "read": [
@@ -74,6 +97,9 @@
    "evidence": [
     "motion/src/speakers.js",
     "motion/src/audio-envelope.js"
+   ],
+   "depends_on": [
+    "transcribe-captions"
    ]
   },
   {
@@ -169,19 +195,22 @@
   },
   {
    "id": "publishing",
-   "name": "Gói phát hành: tiêu đề, chương, teaser khi đủ dài, ba ảnh bìa dọc không mặt cho mọi video, thêm ba thumbnail không mặt khi ngang, mẫu số liệu",
+   "name": "Gói phát hành: tiêu đề, chương, teaser khi đủ dài, ba ảnh bìa dọc không mặt cho mọi video, thêm ba thumbnail không mặt khi ngang, mẫu số liệu; mục \"Rà soát chính sách nền tảng\" và mục \"Ghi chú đăng\" (ai khác xuất hiện, hoặc không có)",
    "read": [
     "{REPO}/skills/video-production/modules/15-publishing/README.md",
     "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md",
     "{REPO}/skills/video-production/modules/14-thumbnail/README.md",
-    "{REPO}/skills/video-production/modules/15-publishing/packaging-standard.md"
+    "{REPO}/skills/video-production/modules/15-publishing/packaging-standard.md",
+    "{REPO}/skills/platform-policy-standard.md"
    ],
    "evidence": [
     "publishing/publishing.md"
    ],
    "checks": [
     "grep -qi 'tiêu đề' {PROJECT}/publishing/publishing.md",
-    "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-cover-image.py {PROJECT}"
+    "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-cover-image.py {PROJECT}",
+    "grep -q 'Rà soát chính sách nền tảng' {PROJECT}/publishing/publishing.md",
+    "grep -q 'Ghi chú đăng' {PROJECT}/publishing/publishing.md"
    ],
    "skippable_when": "clip highlight dựng bằng create-podcast.sh (tên highlight-*): gói đăng của clip nằm ở phiếu B8"
   },

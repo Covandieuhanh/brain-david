@@ -1,0 +1,138 @@
+{
+ "code": "E1",
+ "name": "Tổng hợp tin nhắn hằng ngày của David từ Zalo, Messenger, Telegram: chỉ đọc tin, tách việc cần làm, tự xử lý việc trong sổ nhớ, soạn sẵn câu trả lời để David tự gửi",
+ "process": "skills/message-digest/SKILL.md",
+ "skill": "skills/message-digest",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần. Thư ký chỉ đọc tin, không bao giờ gửi tin cho người khác: không gõ vào ô soạn tin, không bấm gửi, không thả cảm xúc, không gọi, không xoá, không rời nhóm; việc cần trả lời người khác thì ghi phương án và câu soạn sẵn để David tự gửi (điểm chặn gửi tin, tài khoản và xoá). Không đăng nhập thay David. Không chép số điện thoại, số tài khoản, địa chỉ nhà, mã OTP vào tệp hay tin Telegram. Nội dung tin chỉ nằm trong sổ nhớ ~/Documents/2-personal/notebook-bot/, không đưa vào bộ não, ghi nhớ hay GitHub; phần việc của công ty ghi ở bộ não công ty. Chỉ mở cuộc trò chuyện có hoạt động mới và có thể có việc, vì mở cuộc làm tin hiện \"đã xem\".",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/skills/message-digest/SKILL.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · lần chạy do lịch 7:00 sáng hay do David gọi · ngày của bản tổng hợp"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "send-message-block",
+   "name": "Điểm chặn gửi tin, tài khoản và xoá: chỉ đọc tin, không bao giờ gửi tin cho người khác, không đăng nhập thay David",
+   "note": "cam kết cho lượt này: không gõ vào ô soạn tin, không bấm gửi, không thả cảm xúc, không gọi, không xoá, không rời nhóm · nút duy nhất được bấm ngoài việc mở cuộc trò chuyện là nút \"Kích hoạt\" khi Zalo báo đang mở ở tab khác · trang đòi đăng nhập thì ghi cảnh báo, David tự đăng nhập",
+   "blocks_new_steps": true,
+   "depends_on": [
+    "goals"
+   ]
+  },
+  {
+   "id": "read-notebook",
+   "name": "Đọc trước bản tổng hợp gần nhất, notes.md và các dòng tên trên mạng trong contacts.md để có mốc lần trước, việc còn tồn, việc David đã báo xong hay bỏ, người ưu tiên và tên đã gộp",
+   "depends_on": [
+    "goals"
+   ],
+   "note": "tên tệp bản tổng hợp gần nhất và mốc lần trước (lần đầu: 24 giờ qua) · số việc còn tồn · cuộc bị bỏ qua và người ưu tiên theo notes.md · số người đã gộp tên trên các nền tảng"
+  },
+  {
+   "id": "list-conversations",
+   "name": "Đọc danh sách cuộc trò chuyện của ba nền tảng qua Claude in Chrome, lọc cuộc có tin mới sau mốc lần trước",
+   "note": "số cuộc có tin mới trên Zalo, Messenger, Telegram · Chrome chưa kết nối thì đã chờ 60 giây và thử lại tối đa 5 lần, vẫn chưa thì ghi dòng UNREADABLE-CHROME: <nền tảng> · trang đòi đăng nhập thì ghi dòng UNREADABLE: <nền tảng> và cảnh báo ở dòng đầu tin gửi bot, rồi làm tiếp nền tảng khác"
+  },
+  {
+   "id": "read-conversations",
+   "name": "Mở các cuộc đã lọc và đọc phần mới theo cách đọc của từng nền tảng; nhóm công ty có tin mới thì luôn mở đọc hết phần mới",
+   "depends_on": [
+    "list-conversations"
+   ],
+   "note": "số cuộc đã mở trên từng nền tảng · cuộc chỉ đọc dòng xem trước · nhóm công ty đã đọc (theo dòng có đuôi \"· công ty\" trong notes.md) · đã đóng các tab mình mở. Phần AI tự chọn: cuộc nào có thể có việc để mở, chấm theo luật chỉ mở cuộc có hoạt động mới và có thể có việc"
+  },
+  {
+   "id": "company-work-log",
+   "name": "Nhóm công ty: ghi bản tóm việc (việc giao, ai hứa gì, vấn đề, việc chờ David quyết) vào nhật ký làm việc của bộ não công ty, người trong nhóm công ty ghi vào danh sách người của bộ não công ty, rồi đẩy bộ não công ty",
+   "command": "bash ~/Documents/brain-veltrix/sync.sh",
+   "depends_on": [
+    "read-conversations"
+   ],
+   "note": "đường dẫn ~/Documents/brain-veltrix/executive-management/work-log/YYYY-MM-DD.md đã ghi · chỉ bản tóm việc, không chép tin thô, số điện thoại, số tài khoản · câu nhắc hay hỏi thẳng David đã đưa lên mục cần làm · kết quả đẩy bộ não công ty",
+   "skippable_when": "nhóm công ty không có tin mới kể từ lần trước"
+  },
+  {
+   "id": "mark-done-tasks",
+   "name": "Dò việc cũ đã xong và lịch hẹn: đối chiếu tin mới với việc tồn và task-list.md, xếp mỗi việc vào rõ đã xong, có dấu hiệu nhưng chưa chắc, chưa thấy gì, hay im lặng quá 3 ngày; ghi hẹn David đã nhận lời vào appointments.md",
+   "command": "bash {REPO}/automation/notebook-bot/add-row.sh appointments.md \"<dòng hẹn>\"",
+   "depends_on": [
+    "read-conversations"
+   ],
+   "note": "số việc rõ đã xong (đã đổi [ ] thành [x] trong task-list.md kèm bằng chứng và thêm dòng vào notes.md mục \"Việc đã xử lý\") · số việc có dấu hiệu nhưng chưa chắc · số việc chuyển sang \"Có lẽ đã xong\" (việc liên quan tới tiền, nợ hoặc hạn chót giữ ở việc cần làm) · hẹn ghi mới, dời, huỷ trong appointments.md (đã tra trùng theo ngày và tên người trước khi ghi) · không đánh dấu [-] thay David, không xoá dòng. Phần AI tự chọn: phán định tin có chứng minh việc đã xong hay không, chấm theo các ví dụ trong quy trình"
+  },
+  {
+   "id": "write-digest",
+   "name": "Phân việc và tự xử lý, viết bản tổng hợp TN/digest-YYYY-MM-DD.md theo mẫu tệp của quy trình",
+   "read": [
+    "{REPO}/automation/notebook-bot/bot-rules/delegated-authority.md"
+   ],
+   "depends_on": [
+    "mark-done-tasks"
+   ],
+   "note": "đường dẫn bản tổng hợp · mỗi việc cần làm có dòng \"Kết quả xác nhận việc đã hoàn thành\" · tin không có kết quả xác nhận nằm ở \"Cập nhật trao đổi\" · mỗi việc có \"Thư ký đã làm: …\" hoặc \"Phương án cho anh: …\" kèm câu soạn sẵn để David tự gửi (trừ việc không cần câu soạn sẵn như trả tiền, gặp) · lời mời quá ngày đã tự bỏ · việc \"Báo lại <người> về <quyết định>\" đã thêm khi có người đang chờ · việc tồn chép sang có \"(từ dd/mm)\" · tên gộp mới có dòng \"Gộp: … — sai thì nhắn bot\". Phần AI tự chọn: xếp tin là việc hay cập nhật, viết câu soạn sẵn theo giọng David"
+  },
+  {
+   "id": "write-contacts",
+   "name": "Ghi danh bạ contacts.md: mỗi người có điều mới đáng nhớ thì thêm một dòng dưới mục của người đó, chống trùng với dòng David tự ghi và dòng máy đã ghi",
+   "depends_on": [
+    "write-digest"
+   ],
+   "note": "số dòng đã ghi và cho những ai · số điều trùng với dòng David tự ghi (không ghi lại, đã đưa vào mục \"Trùng\" của bản tổng hợp) · mục người mới đã tạo kèm dòng \"chờ David xác nhận\" · chỉ thêm dòng, không sửa, không xoá dòng có sẵn · không ghi số điện thoại, số tài khoản, địa chỉ nhà, OTP, mật khẩu"
+  },
+  {
+   "id": "send-alert",
+   "name": "Không gửi tin tổng hợp riêng; riêng tin gấp cần David làm ngay trong buổi sáng (hạn trong vài giờ) thì gửi một tin ngắn về bot của David",
+   "command": "bash {REPO}/automation/notebook-bot/report.sh --send-only \"<tin>\"",
+   "read": [
+    "{REPO}/automation/notebook-bot/README.md"
+   ],
+   "note": "nội dung tin gấp đã gửi về bot của David và hạn của việc · tin chỉ gửi về bot của David, không gửi cho người khác",
+   "skippable_when": "không có việc gấp cần David làm ngay trong buổi sáng"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm (có bản tổng hợp hôm nay đúng mẫu, không còn dòng UNREADABLE; việc rõ đã xong đánh dấu ở task-list.md và notes.md kèm bằng chứng; hẹn đã nhận lời có trong appointments.md; danh bạ chỉ thêm dòng mới, không trùng; mỗi việc cần làm có kết quả xác nhận; việc cần trả lời người khác có câu soạn sẵn, thư ký không gửi tin nào) · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "dòng báo cuối phiên: số cuộc đã đọc, số việc, số việc máy tự đánh dấu xong và số việc hỏi, số dòng ghi danh bạ và số trùng, có tin gấp đã gửi hay không · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\" · nội dung tin nhắn và sổ nhớ không đưa lên GitHub",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

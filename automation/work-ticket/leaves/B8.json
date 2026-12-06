@@ -71,18 +71,21 @@
   },
   {
    "id": "publishing",
-   "name": "Phát hành clip: lịch đăng, ảnh bìa dọc, mô tả, bình luận ghim dẫn về bản đầy đủ",
+   "name": "Phát hành clip: lịch đăng, ảnh bìa dọc, mô tả, bình luận ghim dẫn về bản đầy đủ; mục \"Rà soát chính sách nền tảng\" và mục \"Ghi chú đăng\" (ai khác xuất hiện, hoặc không có)",
    "read": [
     "{REPO}/skills/video-production/modules/15-publishing/README.md",
     "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md",
     "{REPO}/skills/video-production/modules/14-thumbnail/README.md",
-    "{REPO}/skills/video-production/modules/15-publishing/packaging-standard.md"
+    "{REPO}/skills/video-production/modules/15-publishing/packaging-standard.md",
+    "{REPO}/skills/platform-policy-standard.md"
    ],
    "evidence": [
     "publishing/*.md"
    ],
    "checks": [
-    "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-cover-image.py {PROJECT}"
+    "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-cover-image.py {PROJECT}",
+    "! grep -L 'Rà soát chính sách nền tảng' {PROJECT}/publishing/*.md | grep -q .",
+    "! grep -L 'Ghi chú đăng' {PROJECT}/publishing/*.md | grep -q ."
    ]
   },
   {

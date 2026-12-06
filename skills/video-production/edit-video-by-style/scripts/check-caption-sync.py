@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """SOÁT PHỤ ĐỀ KHỚP TIẾNG (khối 03 + 17, 19/11/2026) — trước render, đo mỗi dòng phụ đề có hiện đúng lúc người nói nói câu đó không.
-  check-caption-sync.py <video|tiếng> <captions.json> [--from GIÂY] [--to GIÂY] [--fix <ra.json>]
-captions.json = [[vào, ra, chữ], …] cùng trục giây với file tiếng. Ghi <captions>.sync-check.md (bảng lệch) + mã thoát 1 nếu có dòng lệch > 3 s.
+  check-caption-sync.py <video|tiếng> <captions.json|captions.js> [--from GIÂY] [--to GIÂY] [--fix <ra.json>] [--report <tệp .md>]
+captions.json = [[vào, ra, chữ], …]; captions.js = tệp phụ đề của dự án (motion/src/captions.js, các dòng {start, end, text}), đọc thẳng, không cần chuyển tay.
+Phụ đề phải cùng trục giây với file tiếng (bản đã làm sạch media/source-video.mp4, hoặc media/audio.wav của podcast).
+Ghi bảng lệch vào --report (mặc định <captions>.sync-check.md) + mã thoát 1 nếu có dòng lệch > 3 s hoặc đo được dưới một nửa số dòng.
 --fix: ghi bản mốc mới (giữ nguyên chữ) — chỉ thay dòng lệch > 3 s, còn lại giữ (mốc chép lời cũng sai ±1–2 s, không tốt hơn bản đã soát).
 
 Vì sao: tập "Marketing là nỗi đau và nhu cầu" (18–19/11) — phụ đề đã soát chữ kỹ nhưng lệch tới 14 s ở chỗ lời người kia chen vào mà
@@ -15,10 +17,17 @@ import argparse, difflib, glob, json, os, re, shutil, statistics, subprocess, sy
 parser = argparse.ArgumentParser()
 parser.add_argument('source'); parser.add_argument('captions')
 parser.add_argument("--from", dest='from_time', type=float, default=None); parser.add_argument("--to", dest='to_time', type=float, default=None)
-parser.add_argument("--fix", dest='fix_path', default=None); parser.add_argument('--model', default=os.path.expanduser('~/whisper-models/ggml-large-v3-turbo.bin'))
+parser.add_argument("--fix", dest='fix_path', default=None); parser.add_argument('--report', dest='report_path', default=None); parser.add_argument('--model', default=os.path.expanduser('~/whisper-models/ggml-large-v3-turbo.bin'))
 arguments = parser.parse_args()
 normalize = lambda text: re.sub(r'[^\w]', '', unicodedata.normalize('NFC', text.lower()))
-captions = json.load(open(arguments.captions))
+def load_captions(path):
+    # Đọc phụ đề dạng JSON [[vào, ra, chữ]] hoặc tệp captions.js của dự án ({start: …, end: …, text: "…"}).
+    if path.endswith('.js'):
+        pattern = re.compile(r'\{\s*start:\s*([0-9.]+)\s*,\s*end:\s*([0-9.]+)\s*,\s*text:\s*("(?:[^"\\]|\\.)*")')
+        return [[float(start), float(end), json.loads(text)] for start, end, text in pattern.findall(open(path, encoding='utf-8').read())]
+    return json.load(open(path, encoding='utf-8'))
+captions = load_captions(arguments.captions)
+whole_range = arguments.from_time is None and arguments.to_time is None
 if not captions: sys.exit('phụ đề rỗng')
 range_start = arguments.from_time if arguments.from_time is not None else max(0, captions[0][0] - 2)
 range_end = arguments.to_time if arguments.to_time is not None else captions[-1][1] + 2
@@ -67,9 +76,10 @@ for line_index, (start, end, text) in enumerate(captions):
 report = [f'# Phụ đề khớp tiếng — {os.path.basename(arguments.captions)} ({range_start:.0f}–{range_end:.0f} s)',
           f'{len(captions)} dòng · đo được {len(rows)} · lệch trung vị {statistics.median([row[3] for row in rows]) if rows else 0:+.2f} s · '
           f'lệch 1,5–3 s: {sum(1 for row in rows if 1.5 < abs(row[3]) <= 3)} (sai số chép lời, nghe lại nếu dồn một chỗ) · **lệch > 3 s: {len(offsets)}**', '',
+          f'phạm vi: {"toàn bộ" if whole_range else "một đoạn"} · đo được ít nhất một nửa số dòng: {"có" if len(rows) * 2 >= len(captions) else "không"}', '',
           '| giây phụ đề | giây nghe được | lệch | chữ |', '|---|---|---|---|']
 report += [f'| {start:.2f} | {heard_start:.2f} | {offset:+.2f} | {text} |' for _, start, heard_start, offset, text in rows if abs(offset) > 1.5]
-out = os.path.splitext(arguments.captions)[0] + '.sync-check.md'
+out = arguments.report_path or os.path.splitext(arguments.captions)[0] + '.sync-check.md'
 open(out, 'w', encoding='utf-8').write('\n'.join(report) + '\n'); print('\n'.join(report[:3])); print(out)
 if arguments.fix_path:
     fixed = [list(line) for line in captions]
@@ -78,4 +88,4 @@ if arguments.fix_path:
     fixed.sort(key=lambda line: line[0])
     for i in range(len(fixed) - 1): fixed[i][1] = round(min(max(fixed[i][1], fixed[i][0] + 0.7), fixed[i + 1][0]), 2)
     json.dump(fixed, open(arguments.fix_path, 'w'), ensure_ascii=False, indent=0); print('→', arguments.fix_path, f'(thay {len(offsets)} dòng)')
-sys.exit(1 if offsets else 0)
+sys.exit(1 if offsets or len(rows) * 2 < len(captions) else 0)

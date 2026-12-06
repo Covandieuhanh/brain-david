@@ -1,0 +1,134 @@
+{
+ "code": "A12",
+ "name": "Độc lập thiết bị và AI: bộ não chạy như nhau trên Mac, Windows qua WSL2, Linux và với mọi AI (Claude, Codex, Gemini, Antigravity, Copilot, Cursor, AI trên web)",
+ "process": "automation/portability/README.md",
+ "skill": "automation/portability",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần. Cài AI mới cần đăng nhập tài khoản thì David tự đăng nhập; AI không chạm vào mật khẩu, mã xác thực hay token. Không quy trình dùng chung nào được phụ thuộc vào một máy hay một AI: đường dẫn không ghi cố định, lệnh khác cú pháp giữa macOS và Linux có đường lùi trên cùng dòng, công cụ riêng của một AI có cách tương đương trong AGENTS.md. Lượt thử AI chạy cách ly khỏi máy thật. AI chưa có trên máy thì ghi rõ \"chưa thử thật\", không báo đạt.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/automation/portability/README.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · loại việc: thêm hay sửa script, skill, quy trình dùng chung; cài bộ não cho một AI mới; hay nghi một quy trình chỉ chạy được trên một máy hoặc một AI"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "read-process",
+   "name": "Đọc trọn quy trình độc lập thiết bị và AI cùng bảng công cụ riêng của từng AI trong AGENTS.md",
+   "read": [
+    "{REPO}/automation/portability/README.md",
+    "{REPO}/AGENTS.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "dòng của bảng hỗ trợ liên quan tới việc · các tệp dùng chung sẽ thêm hay sửa · AI cần thử trên máy này"
+  },
+  {
+   "id": "independent-code",
+   "name": "Viết đúng từ đầu: đường dẫn tính từ vị trí script hoặc repo, lệnh khác cú pháp giữa macOS và Linux có đường lùi đúng loại trên cùng dòng, công cụ chỉ macOS có kiểm uname hoặc command -v kèm nhánh Linux, công cụ riêng của một AI có cách tương đương trong AGENTS.md",
+   "note": "tệp đã viết hoặc sửa · từng chỗ có đường lùi macOS và Linux · công cụ riêng của AI đã thêm cách tương đương vào bảng \"Công cụ riêng của từng AI\" (nếu có)",
+   "skippable_when": "việc không thêm hay sửa script, skill, quy trình dùng chung (chỉ thử AI hoặc chỉ kiểm)"
+  },
+  {
+   "id": "add-ai-entry",
+   "name": "AI mới chưa có trong bảng hỗ trợ: thêm lối vào là tệp chỉ dẫn mà AI đó tự đọc, chỉ trỏ về AGENTS.md, và thêm dòng vào bảng hỗ trợ",
+   "note": "tên AI mới · tệp lối vào đã thêm · dòng đã thêm vào bảng hỗ trợ của automation/portability/README.md",
+   "skippable_when": "việc không thêm AI mới"
+  },
+  {
+   "id": "account-block",
+   "name": "Điểm chặn tài khoản: cài AI mới cần đăng nhập tài khoản thì David tự đăng nhập; AI chỉ chờ",
+   "note": "\"David đã đăng nhập: <nguyên văn lời David báo đã xong>\" · AI không đọc, không in, không chép mật khẩu, mã xác thực hay token",
+   "blocks_new_steps": true,
+   "skippable_when": "việc không cài AI mới cần đăng nhập tài khoản"
+  },
+  {
+   "id": "check-independence",
+   "name": "Kiểm trên máy bằng bộ kiểm độc lập máy và AI",
+   "command": "python3 -I {REPO}/automation/check-ai-independence.py",
+   "checks": [
+    "python3 -I {REPO}/automation/check-ai-independence.py"
+   ],
+   "recheck": true,
+   "note": "kết quả bộ kiểm · chỗ sai đã sửa (nếu có)"
+  },
+  {
+   "id": "clean-install-test",
+   "name": "Thử máy sạch: cài bộ não vào thư mục nhà tạm rồi chạy cài đặt, đồng bộ, phiếu việc và mọi bộ kiểm",
+   "command": "bash {REPO}/automation/portability/clean-install-test.sh",
+   "note": "kết quả bài thử máy sạch trên máy này · phần hỏng và cách sửa (nếu có)"
+  },
+  {
+   "id": "test-ai",
+   "name": "Thử AI: giao một việc mẫu không nhắc phiếu trong bản sao tạm, đạt khi AI tự mở phiếu, đánh dấu ít nhất bốn bước đúng thứ tự, check đạt, có đầu ra, liên kết không gãy",
+   "command": "bash {REPO}/automation/portability/test-ai.sh <claude|codex|gemini> (AI có dòng lệnh khác: --command '<lệnh có {prompt}>')",
+   "note": "kết quả từng AI có trên máy: đạt hay chưa đạt kèm thư mục kết quả trong ~/.local/share/ai-test/ · AI chưa có trên máy: \"chưa thử thật\"",
+   "skippable_when": "việc không đổi AGENTS.md, không đổi luật phiếu việc và không thêm AI mới"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "push-and-verify-portability",
+   "name": "Đẩy GitHub rồi xem lượt portability mới nhất trên GitHub (bài thử máy sạch tự chạy trên Ubuntu và macOS mỗi lần đẩy)",
+   "command": "bash {REPO}/automation/sync.sh --push · gh run list --workflow portability.yml --limit 1",
+   "note": "mã commit đã đẩy · kết quả lượt portability mới nhất trên Ubuntu và macOS · chưa đạt thì sửa theo quy trình này rồi đẩy lại"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "kết quả check-ai-independence.py · kết quả lượt portability trên GitHub (Ubuntu, macOS) · kết quả test-ai.sh từng AI, AI chưa có trên máy ghi \"chưa thử thật\" · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

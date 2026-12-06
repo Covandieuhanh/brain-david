@@ -1,0 +1,170 @@
+{
+ "code": "B9",
+ "name": "Học cách trình bày từ video mẫu David gửi: lập phiếu học, bổ sung bố cục, thứ tự hiện, chuyển động, nhịp vào kho theo bộ nhận diện chung, kiểm không làm hỏng phần cũ",
+ "process": "skills/video-production/analyze-reference-video/SKILL.md",
+ "skill": "skills/video-production/analyze-reference-video",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần: phân tích, phiếu học, đưa vào skill tự chạy, báo sau; liên quan tới màu chủ đạo, chữ ký nhận diện thì qua điểm duyệt thông tin về David. Học là bổ sung: không xoá, không sửa nghĩa phần đã có. Chỉ học video mẫu thành công (nhóm dẫn đầu về lượt xem trong cùng kênh, cùng loại), video lượt xem thấp thì không học. Chỉ học bố cục, thứ tự hiện, chuyển động, nhịp, cách nối cảnh, chỗ đặt hiệu ứng âm thanh; màu, phông chữ, nét, bo góc, bóng, nền của mẫu chỉ là tư liệu, kho luôn vẽ theo bộ nhận diện chung lấy từ hình mẫu Sang Huỳnh. Học khác dùng: David bảo học thì chỉ học (phiếu, số đo, mã viết lại theo bộ nhận diện chung, ảnh thử khung dọc và ngang), không đưa vào video hay bản xem nào, không xuất lại, cho tới khi David duyệt ảnh thử và bảo dùng. Tệp mẫu tải về chỉ để học, không đưa lên repo, học xong thì xoá. Không chép công cụ của nguồn: giữ Remotion, chỉ học ý.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/skills/video-production/analyze-reference-video/SKILL.md",
+    "{REPO}/skills/video-production/layout-design/README.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · nguồn mẫu (đường dẫn hay tệp David gửi) · chế độ: học bổ sung kho (mục 4 \"Quy trình học một video mẫu mới\") hay tái dựng theo đúng video mẫu (mục 4a \"Tái dựng theo đúng video mẫu\") · David bảo học hay bảo dùng"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "download-sample",
+   "name": "Lấy mẫu: dùng tệp David gửi, hoặc tải bản 720p chỉ để học vào thư mục tạm, đọc mô tả và danh sách chương; nguồn là cả kênh hay trang thì chỉ học nhóm video dẫn đầu về lượt xem trong cùng kênh, cùng loại",
+   "read": [
+    "{REPO}/skills/video-production/layout-design/README.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "command": "yt-dlp --dump-json <đường dẫn> · yt-dlp -f \"bv*[height<=720]+ba/b[height<=720]\" -o <thư mục tạm>/<tên>.%(ext)s <đường dẫn>",
+   "note": "nguồn mẫu và lượt xem so với các video khác trong cùng kênh, cùng loại (video lượt xem thấp thì không học) · thư mục tạm chứa tệp tải về · đã nhắc David một dòng có thể tự đổi sang mô hình chi phí thấp hơn cho ba bước nhẹ lấy mẫu, cắt khung, nghe"
+  },
+  {
+   "id": "cut-frames",
+   "name": "Cắt khung: bảng khung theo nhịp 1,5 tới 3 giây ở đoạn mở đầu và đoạn đúng loại cần học",
+   "read": [
+    "{REPO}/skills/video-production/layout-design/README.md"
+   ],
+   "command": "ffmpeg -i <tệp mẫu> -vf \"fps=1/2,scale=480:-1,tile=4x4\" <bảng khung>.jpg",
+   "note": "các đoạn đã cắt khung (mốc thời gian) và đường dẫn bảng khung"
+  },
+  {
+   "id": "listen",
+   "name": "Nghe: vẽ phổ âm để thấy chỗ có tiếng hiệu ứng, nhạc nền, nốt chuyển chương",
+   "read": [
+    "{REPO}/skills/video-production/layout-design/README.md",
+    "{REPO}/skills/video-production/layout-design/audio.md"
+   ],
+   "command": "ffmpeg -i <tệp mẫu> -lavfi showspectrumpic=s=1920x480 <phổ âm>.png",
+   "note": "chỗ có tiếng hiệu ứng, nhạc nền, nốt chuyển chương (mốc thời gian)"
+  },
+  {
+   "id": "storytelling",
+   "name": "Rút ra cách kể và thẩm mỹ: hình mẫu tổ chức cả khung, hướng mắt, thay đổi nhịp và tạo cảm xúc thế nào; điền bảng cấu tạo chuyển động theo khung hình cho từng hiệu ứng ở lúc vào, trạng thái chính và lúc ra",
+   "read": [
+    "{REPO}/skills/video-production/analyze-reference-video/SKILL.md",
+    "{REPO}/skills/video-production/layout-design/README.md",
+    "{REPO}/skills/video-production/asset-library/shared-identity.md",
+    "{REPO}/skills/video-production/layout-design/layout.md"
+   ],
+   "note": "từng cách kể: cách tổ chức toàn khung trước và sau, điểm nhìn, nhịp đổi theo lời, điều kiện nguồn cần có, một cách chuyển thể sang tư liệu của David · từng hiệu ứng: mặt nạ, thứ tự lớp, nhịp thay đổi của từng lớp, vị trí theo tỷ lệ khung · màu và phông chữ của mẫu chỉ ghi làm tư liệu · điều mới có trùng với kho đã có (layout.md, audio.md) không"
+  },
+  {
+   "id": "learning-sheet",
+   "name": "Phiếu học: điền mẫu phiếu học thành tệp trong reference-sources/, gồm học được gì, dùng cho loại video nào, thêm thành phần nào, mỗi thành phần đối chiếu với các quy tắc chặn đã có; báo David",
+   "read": [
+    "{REPO}/skills/video-production/layout-design/learning-sheet-template.md",
+    "{REPO}/skills/video-production/shared-rules.md",
+    "{REPO}/skills/video-production/edit-video-by-style/references/common-errors.md"
+   ],
+   "note": "đường dẫn phiếu học skills/video-production/layout-design/reference-sources/<tên nguồn>-<ngày>.md · điểm cần chọn: \"đã chọn X vì Y\" theo tiêu chí của skill · điểm liên quan tới màu chủ đạo, chữ ký nhận diện (nếu có) chờ điểm duyệt thông tin về David · đã báo David"
+  },
+  {
+   "id": "david-profile-approval",
+   "name": "Điểm duyệt thông tin về David: điều học được đụng tới màu chủ đạo, chữ ký nhận diện thì chờ David trả lời \"duyệt\" trước khi sửa",
+   "note": "\"David đã duyệt: <nguyên văn lời David>\"",
+   "skippable_when": "điều học được không đụng tới màu chủ đạo, chữ ký nhận diện",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "write-library",
+   "name": "Ghi vào kho: mỗi cách mới thêm một dòng ở layout.md hoặc audio.md ghi rõ \"đã có code\" hay \"chưa có code\", thêm vào dòng \"Đã học\" của nguyên lý ở viewer-needs.md và một dòng cách thể hiện dưới đúng nguyên lý ở bảng 4c của selection-guide.md; không xoá, không sửa nghĩa dòng cũ",
+   "read": [
+    "{REPO}/skills/video-production/layout-design/layout.md",
+    "{REPO}/skills/video-production/layout-design/audio.md",
+    "{REPO}/skills/video-production/layout-design/viewer-needs.md",
+    "{REPO}/skills/video-production/layout-design/selection-guide.md"
+   ],
+   "note": "các dòng đã thêm ở layout.md hoặc audio.md, viewer-needs.md, bảng 4c của selection-guide.md · điều học được làm đổi luật thì câu luật đã sửa trực tiếp và lý do đã ghi vào sổ quyết định, hoặc \"không đổi luật\""
+  },
+  {
+   "id": "write-code",
+   "name": "Viết mã khi cần: thêm biến thể mới trong layout.jsx, màu nhấn và phông chữ lấy từ COLORS, HEAD, BODY, vị trí lấy từ hằng số chung, không viết số vị trí riêng",
+   "read": [
+    "{REPO}/skills/video-production/asset-library/shared-identity.md"
+   ],
+   "note": "biến thể đã thêm trong skills/video-production/edit-video-by-style/assets/remotion-template/src/components/layout.jsx (hoặc asset-library/motion.js) · hằng số vị trí chung đã dùng (SAFE, BRAND_TOP, BRAND_BOT, PODCAST_FRAME, CAPTION_HEIGHT) · màu, phông, nét, bo góc, bóng theo token của bộ nhận diện chung",
+   "skippable_when": "điều học được chưa cần mã mới (dòng trong kho ghi \"chưa có code\")"
+  },
+  {
+   "id": "trial-preview",
+   "name": "Kiểm không làm hỏng phần cũ và ảnh thử: thành phần mới qua đủ quy tắc chặn; chụp thử đủ lớp ở cả khung ngang lẫn dọc trên ít nhất một dự án cũ đã duyệt, so với ảnh trước khi thêm; chạy soát cảnh và mẫu chuẩn",
+   "read": [
+    "{REPO}/skills/video-production/layout-design/README.md"
+   ],
+   "command": "node {REPO}/skills/video-production/edit-video-by-style/scripts/review-scenes.mjs <dự án cũ đã duyệt> · python3 -I {REPO}/skills/video-production/standard-samples/check-sample.py",
+   "note": "quy tắc chặn đã qua: không che mặt, không đè phụ đề, nằm dưới dấu góc, trên thanh thời gian, trong vùng an toàn, chữ tiếng Việt đủ dấu không chồng dòng, chữ đúng lời David · dự án cũ đã dùng để chụp thử · kết quả review-scenes.mjs và check-sample.py; lệch thì đã sửa thành phần mới, không sửa phần cũ cho vừa · ảnh thử khung dọc và ngang trên tư liệu thật để David duyệt trước khi dùng",
+   "visual_review": "đặt ảnh chụp đủ lớp (cảnh, dấu góc, phụ đề, thanh thời gian) ở khung ngang và khung dọc cạnh ảnh trước khi thêm; phần cũ giữ nguyên, thành phần mới không che mặt, không đè phụ đề, đọc rõ"
+  },
+  {
+   "id": "delete-downloads",
+   "name": "Xoá tệp mẫu đã tải khỏi thư mục tạm",
+   "note": "thư mục tạm đã xoá, hoặc \"David gửi tệp, không tải gì\""
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu của skill học video mẫu: đạt, chưa đạt, chưa kiểm (phiếu học trong reference-sources/ và đã báo David; kho có cách kể mới viết lại theo bộ nhận diện chung kèm tình huống áp dụng và ảnh thử khung dọc và ngang; layout.md hoặc audio.md có dòng mới ghi \"đã có code\" hay \"chưa có code\"; ảnh kiểm khung ngang và dọc đã xem, phần cũ giữ nguyên; tệp mẫu đã xoá) · hiệu ứng nào đã kiểm trên bản xuất có tiếng, hiệu ứng nào chỉ có phiếu học · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473,
+   "skippable_when": "không viết mã cảnh đồ hoạ chuyển động phức tạp (bảng phân vai đội AI chỉ giao Codex soát mã cảnh khi cảnh phức tạp)"
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "thêm gì vào kho · đường dẫn phiếu học · ảnh thử khung dọc và ngang gửi David duyệt · nhắc rõ chưa đưa vào video hay bản xem nào cho tới khi David duyệt ảnh thử và bảo dùng · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

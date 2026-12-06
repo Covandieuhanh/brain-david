@@ -109,6 +109,28 @@
    "skippable_when": "vlog ghép cảnh câm: mọi cảnh gốc không có lời nói rõ (chỉ tiếng ồn phòng, Whisper chép ra câu ảo), đã tắt tiếng và dựng bằng nhạc nền; ghi rõ trong sources.md của dự án"
   },
   {
+   "id": "caption-sync",
+   "name": "Đo phụ đề khớp tiếng sau lần sửa phụ đề cuối: không dòng nào lệch quá 3 giây, đo được ít nhất một nửa số dòng, đo toàn bộ phụ đề",
+   "read": [
+    "{REPO}/skills/video-production/modules/03-captions/README.md"
+   ],
+   "command": "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-caption-sync.py {PROJECT}/media/source-video.mp4 {PROJECT}/motion/src/captions.js --report {PROJECT}/checks/captions.sync-check.md (không dùng --from hay --to; có dòng lệch thì nghe lại đúng chỗ, sửa captions.js rồi đo lại)",
+   "evidence": [
+    "checks/captions.sync-check.md"
+   ],
+   "checks": [
+    "test {PROJECT}/checks/captions.sync-check.md -nt {PROJECT}/motion/src/captions.js",
+    "grep -q 'lệch > 3 s: 0\\*\\*' {PROJECT}/checks/captions.sync-check.md",
+    "grep -q 'phạm vi: toàn bộ' {PROJECT}/checks/captions.sync-check.md",
+    "grep -q 'đo được ít nhất một nửa số dòng: có' {PROJECT}/checks/captions.sync-check.md"
+   ],
+   "note": "số dòng, số đo được, lệch trung vị và số dòng lệch quá 3 giây (chép từ checks/captions.sync-check.md)",
+   "depends_on": [
+    "captions"
+   ],
+   "applies_from": 1796571106
+  },
+  {
    "id": "diagnosis",
    "name": "Chẩn đoán lời và hình (chủ thể, vật mang thông tin, nhịp)",
    "read": [
@@ -120,7 +142,10 @@
     "checks/diagnosis.md",
     "checks/diagnosis.jpg"
    ],
-   "visual_review": "mở checks/diagnosis.jpg: chủ thể từng cảnh, vật đang mang thông tin (màn hình điện thoại là bằng chứng thì giữ hình), chỗ có rác"
+   "visual_review": "mở checks/diagnosis.jpg: chủ thể từng cảnh, vật đang mang thông tin (màn hình điện thoại là bằng chứng thì giữ hình), chỗ có rác",
+   "depends_on": [
+    "captions"
+   ]
   },
   {
    "id": "music-style",
@@ -213,19 +238,22 @@
   },
   {
    "id": "publishing",
-   "name": "Gói phát hành: tiêu đề, mô tả, ba ảnh bìa dọc cho mọi video, thêm ba thumbnail khi ngang, mẫu số liệu",
+   "name": "Gói phát hành: tiêu đề, mô tả, ba ảnh bìa dọc cho mọi video, thêm ba thumbnail khi ngang, mẫu số liệu; mục \"Rà soát chính sách nền tảng\" và mục \"Ghi chú đăng\" (ai khác xuất hiện, hoặc không có)",
    "read": [
     "{REPO}/skills/video-production/modules/15-publishing/README.md",
     "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md",
     "{REPO}/skills/video-production/modules/14-thumbnail/README.md",
-    "{REPO}/skills/video-production/modules/15-publishing/packaging-standard.md"
+    "{REPO}/skills/video-production/modules/15-publishing/packaging-standard.md",
+    "{REPO}/skills/platform-policy-standard.md"
    ],
    "evidence": [
     "publishing/publishing.md"
    ],
    "checks": [
     "grep -qi 'tiêu đề' {PROJECT}/publishing/publishing.md",
-    "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-cover-image.py {PROJECT}"
+    "python3 -I {REPO}/skills/video-production/edit-video-by-style/scripts/check-cover-image.py {PROJECT}",
+    "grep -q 'Rà soát chính sách nền tảng' {PROJECT}/publishing/publishing.md",
+    "grep -q 'Ghi chú đăng' {PROJECT}/publishing/publishing.md"
    ]
   },
   {

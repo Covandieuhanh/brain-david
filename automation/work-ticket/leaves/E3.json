@@ -1,0 +1,153 @@
+{
+ "code": "E3",
+ "name": "Vận hành bot Sổ nhớ (bot Telegram duy nhất), lịch tự chạy và trang xem kết quả trên Mac chính: cài, sửa, khởi động lại",
+ "process": "automation/notebook-bot/README.md",
+ "skill": "automation/notebook-bot",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần. Bot và AI không gửi tin thay David: trước mọi lần gửi tin thay David là điểm chặn gửi tin, tài khoản và xoá; bot chỉ gửi tin máy cho chính David. Token bot, mã đăng nhập dài hạn, đăng nhập Claude trong Terminal và quyền truy cập ổ đĩa do David tự làm; AI không mở, không in, không chép token. Bot không sửa tệp của bộ não, lời David về luật đi qua hàng chờ brain-queue.md. Luật bot sửa ở bot-rules.md trong repo, không sửa CLAUDE.md của bot. Phiếu này chỉ chạy trên Mac chính.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/maps/main-mac.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · loại việc: cài mới, sửa, hay khởi động lại · phần đụng tới: bot Sổ nhớ, máy canh bot, lịch tự chạy, trang xem kết quả"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "read-process",
+   "name": "Đọc trọn bản đồ Mac chính, quy trình bot Sổ nhớ, luật bot và bảng lịch tự chạy",
+   "read": [
+    "{REPO}/maps/main-mac.md",
+    "{REPO}/automation/notebook-bot/README.md",
+    "{REPO}/automation/notebook-bot/bot-rules.md",
+    "{REPO}/automation/schedule/run-schedule-table.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "tệp sẽ cài, sửa hay khởi động lại · bài học cũ trong README liên quan tới việc (mục \"Vì sao làm vậy\", \"Canh 24/7\")"
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "read-process"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "account-send-block",
+   "name": "Điểm chặn gửi tin, tài khoản và xoá: trước khi gửi tin thay David; token bot, mã đăng nhập dài hạn, đăng nhập Claude trong Terminal, quyền truy cập ổ đĩa do David tự làm",
+   "note": "\"David đồng ý: <nguyên văn lời David cho đúng lần gửi hoặc đúng thao tác tài khoản này>\" · các bước David tự làm và David đã báo xong · AI không mở, không in, không chép token",
+   "blocks_new_steps": true,
+   "skippable_when": "việc không gửi tin thay David và không đụng token, đăng nhập hay quyền của máy"
+  },
+  {
+   "id": "install-bot",
+   "name": "Cài bot trên máy mới: Bun, plugin Telegram, David tự ghi token vào tệp khoá bot (đường dẫn ở automation/notebook-bot/README.md, đoạn \"Cài trên máy mới\") và cấp Toàn quyền truy cập ổ đĩa cho /usr/bin/screen, chạy bộ cài, ghép cặp và đặt dmPolicy allowlist; lần đầu chạy claude --chrome cho lịch tự chạy",
+   "command": "bash {REPO}/automation/notebook-bot/install.sh",
+   "note": "các bước cài đã làm · launchd com.david.notebook-bot đã đăng ký · mã ghép cặp đã thêm vào allowFrom, dmPolicy là allowlist · lịch tự chạy đọc từ run-schedule-table.md",
+   "skippable_when": "bot đã cài trên Mac chính (việc chỉ sửa hoặc khởi động lại)"
+  },
+  {
+   "id": "install-viewer",
+   "name": "Cài trang xem kết quả localhost:8765 tự khởi động khi bật máy",
+   "command": "bash {REPO}/automation/install-viewer-page.sh",
+   "note": "launchd com.david.results-viewer đã đăng ký · trang mở được ở localhost:8765",
+   "skippable_when": "trang xem kết quả đã cài (việc chỉ sửa hoặc khởi động lại bot hay lịch)"
+  },
+  {
+   "id": "edit-bot",
+   "name": "Sửa luật bot (bot-rules.md, bot-rules/), máy canh, script của bot, lịch tự chạy hay trang xem kết quả trong repo; máy canh tự chép bot-rules.md vào CLAUDE.md của bot và tự nạp lại chính nó khi script đổi",
+   "checks": [
+    "bash -n {REPO}/automation/notebook-bot/bot-watchdog.sh"
+   ],
+   "recheck": true,
+   "note": "tệp đã sửa và vì sao · nguyên nhân gốc nếu là sửa lỗi · câu kiểm đã thêm (nếu lỗi David phải tự chỉ ra)",
+   "skippable_when": "việc chỉ cài hoặc chỉ khởi động lại, không sửa tệp nào"
+  },
+  {
+   "id": "start-service",
+   "name": "Khởi động lại phần cần chạy lại (phiên bot, máy canh, trang xem kết quả) để bot nạp luật và script mới",
+   "note": "phần đã khởi động lại và bằng cách nào · bot đã dọn phiên nạp luật mới chưa",
+   "skippable_when": "việc không cần khởi động lại (máy canh tự nạp bản mới)"
+  },
+  {
+   "id": "verify-service",
+   "name": "Kiểm theo Tiêu chí nghiệm thu: dịch vụ chạy, CLAUDE.md của bot trùng bot-rules.md, thẻ bộ não của bot đủ mục, hàng chờ bộ não hiện ở đầu phiên, nhật ký bot không có lỗi mới",
+   "command": "launchctl list | grep com.david · python3 -I {REPO}/automation/notebook-bot/build-brain-card.py --print · python3 -I {REPO}/automation/notebook-bot/secretary-summary.py · tail ~/Documents/2-personal/notebook-bot/.status/bot-watchdog.log",
+   "checks": [
+    "launchctl list | grep -q com.david.notebook-bot",
+    "launchctl list | grep -q com.david.results-viewer",
+    "cmp -s ~/Documents/2-personal/notebook-bot/CLAUDE.md {REPO}/automation/notebook-bot/bot-rules.md"
+   ],
+   "recheck": true,
+   "note": "dòng launchctl của com.david.notebook-bot và com.david.results-viewer · CLAUDE.md của bot trùng bot-rules.md · thẻ bộ não có mục sáu luật chung và mục việc các phiên Claude Code vừa làm · secretary-summary.py in hàng chờ brain-queue.md · nhật ký bot không có lỗi mới"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "phần đã cài, sửa hay khởi động lại · kết quả kiểm từng Tiêu chí nghiệm thu · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

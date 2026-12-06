@@ -1,0 +1,196 @@
+{
+ "code": "B18",
+ "name": "Thiết lập bộ nhận diện một kênh YouTube mới: đo hình mẫu cùng thể loại, kế hoạch sơ bộ, tên, mô tả, ảnh đại diện và ảnh bìa",
+ "process": "automation/channel-setup/README.md",
+ "skill": "automation/channel-setup",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần. Đo hình mẫu cùng thể loại trước khi thiết kế, không ít hơn 10 kênh, tới khi kênh mới không còn thêm điểm chung mới. Ảnh và bản nháp là sản phẩm, nằm trong thư mục dự án ngoài repo. Tên kênh, màu chủ đạo và chữ ký nhận diện qua điểm duyệt thông tin về David. Lập kênh, đổi tên định danh, tải ảnh và mô tả lên kênh là thao tác tài khoản: David tự làm hoặc AI hỏi trước từng lần (điểm chặn gửi tin, tài khoản và xoá). Không dựng ảnh đại diện từ ảnh mờ hay độ phân giải thấp; thiếu ảnh chân dung tốt thì báo David trước khi dựng.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình; mở thư mục dự án ngoài repo và soát đầu vào",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/automation/channel-setup/README.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · loại việc: lập kênh mới hay làm lại bộ nhận diện kênh đã có · thư mục dự án ngoài repo (~/Documents/1-career/<tên kênh bằng tiếng Anh>/) · ý tưởng kênh lấy từ đâu (mục đích, khán giả, nhịp đăng) · ảnh chân dung thật, sắc nét của David đã có ở đâu, hoặc \"thiếu ảnh tốt, đã báo David trước khi dựng\" · kênh thể hiện con người David thì đã xét ngoại lệ trong knowledge-base/career-strategy.md mục 4.1"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "study-role-models",
+   "name": "Đo hình mẫu cùng thể loại trước khi thiết kế theo quy trình nghiên cứu hình mẫu (mã A8), rút bảng tiêu chí từ khán giả vào bản đồ hình mẫu",
+   "read": [
+    "{REPO}/skills/working-standards.md",
+    "{REPO}/knowledge-base/role-models/README.md",
+    "{REPO}/knowledge-base/role-models/research-process.md"
+   ],
+   "command": "yt-dlp --flat-playlist -J <đường dẫn kênh hình mẫu> cho từng kênh",
+   "depends_on": [
+    "goals"
+   ],
+   "note": "việc lớn · số kênh hình mẫu cùng thể loại đã đo (không ít hơn 10, tới khi kênh mới không còn thêm điểm chung mới) · đã đo lượt xem, bình luận, chia sẻ của từng video, độ dài video, cách đặt tiêu đề (số người theo dõi chỉ là bối cảnh) · \"mẫu chụp: <thư mục ảnh chụp ảnh đại diện và ảnh bìa của các kênh hình mẫu>\" · \"bằng chứng: <kết quả đo được của các kênh hình mẫu, kèm nguồn và ngày đo>\" · bảng tiêu chí từ khán giả (ảnh đại diện, ảnh bìa, tên, mô tả, tiêu đề, độ dài) đã ghi vào tệp nào của bản đồ hình mẫu knowledge-base/role-models/",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-model-samples.py \"{PROJECT}\" \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "draft-plan",
+   "name": "Viết kế hoạch sơ bộ của kênh: mục tiêu, phạm trù, khung một video, nhịp quay và đăng, cách đặt tiêu đề theo hình mẫu, mốc thử và điều sẽ đo khi nhìn lại",
+   "depends_on": [
+    "study-role-models"
+   ],
+   "note": "mục tiêu · phạm trù (Tài chính, Thị trường hay Con người) · khung một video · nhịp quay và đăng · cách đặt tiêu đề theo hình mẫu · mốc thử (ví dụ 30 ngày) và điều sẽ đo · điểm khác hình mẫu mà chưa có bằng chứng ghi là \"khác biệt chưa có bằng chứng, đo sau\""
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "draft-plan"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "channel-name",
+   "name": "Tên kênh theo tiêu chí khán giả, ba phương án tên định danh theo thứ tự để David thử khi lập kênh, liên kết và từ khoá",
+   "read": [
+    "{REPO}/skills/brand-guide/README.md"
+   ],
+   "note": "tên kênh và tiêu chí khán giả mà tên đáp ứng · ba phương án tên định danh theo thứ tự · liên kết · từ khoá"
+  },
+  {
+   "id": "david-profile-approval",
+   "name": "Điểm duyệt thông tin về David: tên kênh, màu chủ đạo và chữ ký nhận diện chờ David duyệt",
+   "read": [
+    "{REPO}/skills/brand-guide/README.md",
+    "{REPO}/skills/brand-guide/brand-tokens.json"
+   ],
+   "note": "\"David đã duyệt: <nguyên văn lời David>\" · tên kênh được duyệt · màu chủ đạo và chữ ký nhận diện dùng trên ảnh: giữ theo bộ nhận diện hiện hành hay đổi, kèm lời duyệt",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "channel-summary",
+   "name": "Mô tả kênh dưới 1000 ký tự theo giọng David, nói người xem nhận được gì, đặt trong khối chữ để David dán nguyên văn",
+   "read": [
+    "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md"
+   ],
+   "note": "số ký tự đã đếm · không hứa điều kênh chưa làm · từng chữ tiếng Việt đã soát · mô tả nằm trong khối chữ ở README.md của dự án"
+  },
+  {
+   "id": "avatar-image",
+   "name": "Ảnh đại diện bằng trang HTML 800x800: mặt thật cười, nhìn thẳng, chiếm phần lớn khung tròn, nền một màu tách khỏi tóc trên cả giao diện sáng và tối, không ký hiệu phụ",
+   "note": "ảnh chân dung nguồn · đường dẫn trang HTML · màu nền đã chọn và vì sao tách khỏi tóc trên nền sáng và nền tối · không đặt ký hiệu phụ"
+  },
+  {
+   "id": "banner-image",
+   "name": "Ảnh bìa bằng trang HTML 2560x1440: chữ trong vùng an toàn 1546x423 ở giữa, nhiều nhất hai cấp chữ; ảnh nền do ChatGPT vẽ theo quy trình tạo ảnh (mã C3)",
+   "read": [
+    "{REPO}/automation/ai-team/README.md",
+    "{REPO}/skills/image-design-standard.md"
+   ],
+   "command": "python3 -I {REPO}/automation/image-tools/save-browser-image.py <tệp kết quả có dấu IMAGEDATA> \"{PROJECT}\"",
+   "note": "lời giao ChatGPT ghi mục đích, phân cấp, bố cục theo vùng (vùng ghép chữ tối trơn), màu, \"không có chữ\", danh sách cấm · đường dẫn ảnh nền đã lấy về · đường dẫn trang HTML · chữ ảnh bìa: tên kênh và một câu · ảnh nền đã có điểm nhấn thì không thêm ký hiệu kênh, chỉ một điểm nhấn chính · trang ChatGPT không dùng được thì dừng phần này và báo David, không làm thay bằng bản tạm"
+  },
+  {
+   "id": "export-images",
+   "name": "Xuất ảnh bằng Chrome chạy ẩn qua một script trong thư mục dự án, ra PNG và bản JPG nhẹ dưới 6 MB",
+   "command": "bash \"{PROJECT}/render-channel-images.sh\" (tên script ví dụ, script nằm trong thư mục dự án) · kiểm cỡ: python3 -c \"from PIL import Image; print(Image.open('output/banner-2560x1440.png').size)\" · ls -l output/",
+   "evidence": [
+    "output/*.png"
+   ],
+   "note": "tên script xuất ảnh · cỡ ảnh đại diện 800x800 và ảnh bìa 2560x1440 đã in ra · dung lượng ảnh bìa dưới 6 MB"
+  },
+  {
+   "id": "simulate-display",
+   "name": "Mô phỏng cỡ hiện thật bằng Python: ảnh tròn cỡ 200, 98, 48 điểm ảnh trên nền sáng và nền tối; ảnh bìa ở vùng hiện trên điện thoại và máy tính; lưu vào checks/ và tự xem từng ảnh",
+   "depends_on": [
+    "export-images"
+   ],
+   "evidence": [
+    "checks/*.png"
+   ],
+   "visual_review": "mặt vẫn nhận ra ở cỡ 48 điểm ảnh trên cả nền sáng và nền tối; nền ảnh đại diện tách khỏi tóc; chữ ảnh bìa nằm trọn trong vùng hiện trên điện thoại và máy tính, không bị cắt, không quá nhỏ",
+   "note": "danh sách ảnh trong checks/: ảnh tròn ba cỡ trên hai nền và hai bản vùng hiện của ảnh bìa"
+  },
+  {
+   "id": "scoring-table",
+   "name": "Chấm bảng tiêu chí khán giả (tiêu chí từ khán giả · bộ này · chấm), ghi vào README.md của dự án cùng thông tin điền khi lập kênh, mô tả nguyên văn, cách sửa và câu giao ChatGPT để vẽ lại",
+   "note": "số dòng đạt trên tổng số dòng · dòng khác biệt ghi rõ chưa có bằng chứng · README.md của dự án đủ để AI khác dựng lại ảnh và mô tả mà không cần hỏi"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm (bảng tiêu chí từ không ít hơn 10 kênh hình mẫu có ngày đo nằm trong bản đồ hình mẫu; ảnh đại diện 800x800 và ảnh bìa 2560x1440 dưới 6 MB; chữ ảnh bìa trong vùng an toàn 1546x423; mặt nhận ra ở cỡ 48 điểm ảnh trên cả nền sáng và tối; mô tả dưới 1000 ký tự đúng giọng David; README.md của dự án đủ để AI khác dựng lại) · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "account-delete-block",
+   "name": "Điểm chặn gửi tin, tài khoản và xoá: lập kênh, đổi tên định danh, tải ảnh và mô tả lên kênh là thao tác tài khoản, David tự làm hoặc AI hỏi trước từng lần",
+   "note": "\"David tự làm\" hoặc \"David đồng ý: <nguyên văn lời David cho đúng thao tác đó>\" cho từng thao tác: lập kênh, chọn tên định danh, tải ảnh đại diện, tải ảnh bìa, dán mô tả · trang đòi mật khẩu hay mã xác thực thì dừng, David tự làm",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "bộ ảnh (đường dẫn PNG và JPG) · mô tả nguyên văn kèm số ký tự · bảng chấm tiêu chí khán giả · danh sách việc David tự làm (lập kênh, chọn tên định danh, tải ảnh) · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "verify-channel",
+   "name": "Sau khi David lập kênh: AI mở trang kênh kiểm ảnh và mô tả khớp với bộ đã giao, ghi đường dẫn kênh vào README.md của dự án",
+   "visual_review": "ảnh đại diện, ảnh bìa và mô tả trên trang kênh khớp với bộ đã giao, hiện đúng trên điện thoại và máy tính",
+   "note": "đường dẫn kênh đã ghi vào README.md của dự án · điểm không khớp và cách sửa, hoặc \"khớp hết\"",
+   "skippable_when": "David chưa lập kênh khi giao; việc kiểm trang kênh ghi vào báo cáo trạng thái để làm sau khi David lập kênh"
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}
