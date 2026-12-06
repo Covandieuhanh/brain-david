@@ -10,14 +10,14 @@ David duyệt khung ngày 05/12/2026 ("hợp lý rồi đấy, nhưng cần ch�
 
 - **Khung là chín số của David.** Tên giải pháp là tên đại diện của số. Mọi tính chất lấy từ bảng phần Đời ở [metaphysics-base-data.md](../../../knowledge-base/metaphysics-base-data.md), mục "Phần Đời theo từng số" (nguồn duy nhất của tên, nhánh, hạng mục và ý nghĩa), và tầng Nhận biết, Thấu hiểu, Vận dụng ở cùng tệp.
 - **Khung cố định, tên gọi linh hoạt:** chín số và ba phạm trù là khung bên trong; khi nói với từng khách, dùng tên gọi khách quen thuộc ở cột "Ngoài thị trường gọi là".
-- **Áp dụng cho mọi ngành nghề:** không đưa ngành nghề cụ thể nào vào giải pháp, trừ bất động sản trong giải pháp Tài chính (số 7): ngành bất động sản ở Việt Nam đặc thù và liên quan tới tài sản dài hạn của nhiều doanh nghiệp, nên giải pháp Tài chính có thêm phần dành cho bất động sản để David tư vấn cho khách. Ví dụ ngành nghề khác trong phần Đời được viết lại thành tính chất chung.
+- **Áp dụng cho mọi ngành nghề:** không đưa ngành nghề cụ thể nào vào giải pháp. Riêng bất động sản là ngành nghề đặc biệt chỉ được nhắc tới làm ví dụ đặc biệt cho giải pháp Tài chính (số 7, phạm trù Tài chính), không gom vào tính năng của giải pháp: ngành bất động sản ở Việt Nam đặc thù và liên quan tới tài sản dài hạn của nhiều doanh nghiệp, nên David cũng tư vấn cho khách về bất động sản. Ví dụ ngành nghề khác trong phần Đời được viết lại thành tính chất chung.
 - **Không lấy danh mục phần mềm của bất kỳ đơn vị nào làm khung.** Tên ứng dụng ở cột đối chiếu chỉ để khách nhận ra loại giải pháp, không phải để bán ứng dụng đó.
 - **Bốn lớp mô tả:**
   - **Chức năng** là việc giải pháp làm, mỗi nhánh một chức năng.
   - **Tính năng** là công cụ cụ thể người dùng thao tác.
   - **Ngoài thị trường gọi là** gồm bốn cách gọi, ngăn bằng dấu "·": thuật ngữ quản trị kinh doanh (tiếng Anh kèm tiếng Việt) · loại ứng dụng phổ biến · cách nói khi buôn bán thông thường · cách nói bán hàng trên mạng xã hội. Cách nói thị trường đặt trong ngoặc kép vì là lời của khách, không phải thuật ngữ của bộ não.
   - **Công năng** là kết quả khách nhận được, lấy từ hạng mục và ý nghĩa của số, đo được.
-- **Ba nhánh của mỗi số:** số 1 Kết nối có sẵn ba nhánh trong phần Đời. Tám số còn lại chia theo cùng mẫu (tài chính, thị trường, con người), nhánh David đã ghi là nội dung bên trong.
+- **Ba nhánh của mỗi số:** số 1 Kết nối có sẵn ba nhánh trong phần Đời. Tám số còn lại chia theo cùng mẫu (tài chính, thị trường, con người), nhánh David đã ghi là nội dung bên trong; ba nhánh của tám số này do AI dựng, David duyệt 06/12/2026.
 
 ## Bảng tóm tắt
 
@@ -129,7 +129,7 @@ Ví dụ: khách chọn giải pháp Bán hàng thì gợi ý thêm giải pháp
 
 **Công năng:** đầu tư dài hạn và nắm được cơ hội xa.
 
-**Phần bất động sản:** nhánh Tài chính thị trường dùng bản đồ giá tài sản và so sánh khu vực cho cả bất động sản; David tư vấn cho khách về bất động sản khi khách cần.
+**Ví dụ đặc biệt:** bất động sản là ngành nghề đặc biệt được nhắc tới làm ví dụ cho giải pháp này, vì là tài sản dài hạn của nhiều doanh nghiệp; bất động sản không phải tính năng của giải pháp.
 
 ## 8. Giải pháp Kinh doanh
 

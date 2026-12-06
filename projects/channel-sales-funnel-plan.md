@@ -21,13 +21,14 @@ Tiêu chí nghiệm thu:
 
 | Nơi đăng | Người xem đang ở đâu | Vai trò | Lời mời duy nhất |
 |---|---|---|---|
-| TikTok (tài khoản mới) | người lạ đang lướt, chưa biết David | thu hút | "Bình luận hoặc nhắn **số hoá** để nhận phiếu tư vấn thiết kế giải pháp" |
+| TikTok (tài khoản mới) | người lạ đang lướt, chưa biết David | thu hút | "Bình luận hoặc nhắn **số hoá** để nhận **Hồ sơ vận hành số**" |
 | Trang Facebook "Giải pháp công nghệ cho doanh nhân" | chủ doanh nghiệp đã có vấn đề, đang tìm hiểu | nuôi dưỡng và chốt | nút nhắn tin của trang, từ khoá **số hoá** |
 | YouTube "4 phút mỗi ngày cùng David Cường" | người trẻ muốn phát triển bản thân | niềm tin vào con người David (hướng ẩn) | không mời mua; mô tả kênh có liên kết sang Facebook cá nhân |
 
 ```text
 TikTok, Reels, bài trang Facebook (nỗi đau + bằng chứng thật)
-  → nhắn "số hoá" (bình luận TikTok, tin nhắn trang Facebook) → David trả lời bằng câu Claude soạn sẵn, gửi số Zalo → David gửi phiếu tư vấn thiết kế giải pháp qua Zalo
+  → nhắn "số hoá" (bình luận TikTok, tin nhắn trang Facebook) → David trả lời bằng câu Claude soạn sẵn, gửi số Zalo và quà "Hồ sơ vận hành số" qua Zalo
+  → mời làm phiếu tư vấn thiết kế giải pháp
   → buổi Zoom 60 phút, hai tuần một lần
   → buổi tư vấn thiết kế giải pháp một kèm một 30 phút cho người hợp
   → đề xuất và báo giá do người Veltrix phụ trách gửi trong 3 ngày (Claude soạn mẫu đề xuất, David theo dõi hạn phản hồi)
@@ -39,7 +40,7 @@ TikTok, Reels, bài trang Facebook (nỗi đau + bằng chứng thật)
 | Nơi | Điểm yếu | Việc sửa | AI làm | David làm |
 |---|---|---|---|---|
 | Trang Facebook | Toàn bài ảnh chữ, không có bằng chứng thật | Mỗi tuần ít nhất 2 bài có màn hình phần mềm thật hoặc clip David từ việc thật | dựng bài từ màn hình và clip | xin anh Mạnh tài khoản chạy thử 16 phần mềm Veltrix để quay màn hình |
-| Trang Facebook | Bài nêu vấn đề rồi dừng, không có bước tiếp theo | Thêm một dòng mời nhắn "số hoá" nhận phiếu tư vấn thiết kế giải pháp vào mẫu bài, sửa cả 90 bài lô 12/12 | sửa mẫu và 90 bài | duyệt mẫu bài mới |
+| Trang Facebook | Bài nêu vấn đề rồi dừng, không có bước tiếp theo | Thêm một dòng mời nhắn "số hoá" nhận Hồ sơ vận hành số vào mẫu bài, sửa cả 90 bài lô 12/12 | sửa mẫu và 90 bài | duyệt mẫu bài mới |
 | Trang Facebook | Dàn trải 9 ngành mỗi lô | Tập trung 3 ngành Veltrix đã có phần mềm, đề xuất: spa và thẩm mỹ, nhà hàng và café, bán hàng online; ba ngành chỉ dùng ở phần truyền thông để chọn bài viết và ví dụ, chín giải pháp vẫn áp dụng chung cho mọi ngành (David chốt 06/12/2026) | giữ bài của 3 ngành, cất bài ngành khác | chọn 3 ngành |
 | Trang Facebook | Chưa có video, Reels chưa chạy | 3 Reels mỗi tuần cắt từ việc thật | cắt clip, hẹn giờ | quay việc thật |
 | Trang Facebook | Lô bài đang dừng vì đổi màu nhận diện | Chạy lại lô 12/12 sau khi có màu mới | đổi mã màu trong mẫu và vẽ tiếp ảnh nền | chốt màu nhận diện mới |
@@ -49,7 +50,7 @@ TikTok, Reels, bài trang Facebook (nỗi đau + bằng chứng thật)
 | TikTok | Chưa có đường dẫn về phễu | Lời mời "bình luận số hoá" cuối mỗi clip và trong bình luận ghim; khi ứng dụng cho đặt liên kết ở phần giới thiệu thì đặt liên kết Zalo | viết lời mời, bình luận ghim | trả lời người bình luận, người nhắn |
 | YouTube 4 phút | Quay mỗi tối tốn sức trong giới hạn 4 tiếng việc trí óc | Giữ 30 ngày luyện; tuần mệt thì ít nhất 4 video, không quay bù | nhắc nhẹ, không thúc | quay khoảng 10 phút mỗi tối |
 | YouTube 4 phút | Chưa có đường ra tiền | Không bán trong 30 ngày; ngày 03/01/2027 đo tập nào được xem lại, rồi quyết có mở phí thành viên hệ 135 khi bài giảng tự động xong | đo và báo | quyết sau buổi nhìn lại |
-| Cả phễu | Chưa có quà, chưa có buổi Zoom, chưa có giá, chưa có bảng chỉ số | Làm phiếu tư vấn thiết kế giải pháp, kịch bản Zoom từ slide hội thảo 13/12, bảng chỉ số tuần; giá lấy từ Veltrix | soạn cả ba | hỏi anh Mạnh bảng giá và cách David nhận phí trên mỗi hợp đồng; chốt giờ buổi Zoom |
+| Cả phễu | Chưa có quà, chưa có buổi Zoom, chưa có giá, chưa có bảng chỉ số | Quà tặng là Hồ sơ vận hành số, lấy từ gói năm năng lực; phiếu tư vấn thiết kế giải pháp là bước sau quà (David chốt 06/12/2026). Làm bản quà, phiếu tư vấn thiết kế giải pháp, kịch bản Zoom từ slide hội thảo 13/12, bảng chỉ số tuần; giá lấy từ Veltrix | soạn cả ba | hỏi anh Mạnh bảng giá và cách David nhận phí trên mỗi hợp đồng; chốt giờ buổi Zoom |
 
 ## 4. Ba hướng ra tiền để chọn
 
@@ -57,7 +58,7 @@ TikTok, Reels, bài trang Facebook (nỗi đau + bằng chứng thật)
 |---|---|---|---|
 | Bán gì | giải pháp số hoá Veltrix làm theo vấn đề từng doanh nghiệp | một phần mềm đóng sẵn theo ngành, ví dụ trợ lý trả lời tin nhắn và đặt lịch cho spa, giá theo tháng | lớp nhóm 90 phút 199.000 đồng rồi gói dựng video bằng AI hoặc gói bộ não cho AI |
 | Khách | chủ doanh nghiệp nhỏ dưới 20 người | chủ cửa hàng nhỏ muốn thử trước, ngại chi lớn | cá nhân, người tự làm nội dung, chủ shop tự quay |
-| Đường đi | nội dung → phiếu tư vấn thiết kế giải pháp → Zoom → tư vấn thiết kế giải pháp một kèm một → hợp đồng | nội dung → nhắn "số hoá" → video chạy thử → dùng thử 7 ngày có người kèm → trả theo tháng | TikTok → lớp nhóm → gói 4 buổi |
+| Đường đi | nội dung → nhắn "số hoá" nhận quà Hồ sơ vận hành số → phiếu tư vấn thiết kế giải pháp → Zoom → tư vấn thiết kế giải pháp một kèm một → hợp đồng | nội dung → nhắn "số hoá" → video chạy thử → dùng thử 7 ngày có người kèm → trả theo tháng | TikTok → lớp nhóm → gói 4 buổi |
 | Hình mẫu | Liam Ottley, Russell Brunson, Dan Martell | MISA AMIS, Sapo, KiotViet | Alex Hormozi (quà miễn phí), Nhật Anh AI |
 | Hợp năng lực David | mạnh nhất: đứng lớp, bóc tách, con người | David ít phải xuất hiện, đội Veltrix lo cài và kèm | David đứng lớp, nhưng tốn giờ dạy |
 | Tiền mỗi khách | cao nhất | thấp, cộng dồn theo tháng | thấp |
@@ -85,7 +86,7 @@ TikTok, Reels, bài trang Facebook (nỗi đau + bằng chứng thật)
 |---|---|---|
 | Thứ 2 sáng | quay 1–2 việc thật theo danh sách AI gửi | gửi danh sách việc thật nên quay |
 | Mỗi tối | quay video 4 phút khoảng 10 phút, xem bản cuối và nói đồng ý | dựng, hẹn giờ |
-| Mỗi ngày buổi trưa | trả lời người nhắn "số hoá", hẹn buổi tư vấn thiết kế giải pháp | soạn sẵn câu trả lời, gửi phiếu tư vấn thiết kế giải pháp qua câu soạn sẵn để David tự gửi |
+| Mỗi ngày buổi trưa | trả lời người nhắn "số hoá", hẹn buổi tư vấn thiết kế giải pháp | soạn sẵn câu trả lời kèm quà Hồ sơ vận hành số và lời mời làm phiếu tư vấn thiết kế giải pháp để David tự gửi |
 | Trong tuần | xem bản cuối clip và nói đồng ý; tự đăng TikTok tới khi câu luật TikTok đủ hai lần xác nhận | cắt clip, viết bài; hẹn giờ trên trang Facebook và kênh 4 phút; TikTok chỉ hẹn giờ sau khi luật được sửa |
 | Thứ 6 sáng | xem bảng chỉ số tuần trong buổi tổng kết | tổng hợp chỉ số và nỗi đau mới từ lời khách |
 | Hai tuần một lần | dẫn buổi Zoom 60 phút | soạn slide, tin nhắc, phiếu sau buổi |
