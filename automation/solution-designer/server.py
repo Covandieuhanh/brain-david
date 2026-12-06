@@ -351,7 +351,7 @@ def main():
     parser.add_argument('--leads-file', default='',
                         help='tệp lưu thông tin khách để lại, đặt ngoài repo (mặc định ~/Documents/1-career/solution-designer/data/leads.jsonl)')
     parser.add_argument('--allowed-host', action='append', default=[],
-                        help='tên miền công khai được phép (ví dụ giaiphap.nhanviec.vn), lặp lại được')
+                        help='tên miền công khai được phép (ví dụ thietkegiaiphap.david.vn), lặp lại được')
     arguments = parser.parse_args()
     global LEADS_FILE
     if arguments.leads_file:
