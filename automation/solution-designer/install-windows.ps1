@@ -1,7 +1,7 @@
 ﻿# Cài lịch tự chạy của Windows cho trang thiết kế giải pháp: máy chủ nghe 127.0.0.1 cổng 8794,
 # tự bật khi tài khoản Windows này đăng nhập, không giới hạn thời gian chạy, tự chạy lại khi dừng.
 # Chạy một lần trong PowerShell, bằng chính tài khoản sẽ đăng nhập trên máy chủ:
-#   powershell -ExecutionPolicy Bypass -File automation\solution-designer\install-windows.ps1 -PublicDomain giaiphap.nhanviec.vn
+#   powershell -ExecutionPolicy Bypass -File automation\solution-designer\install-windows.ps1 -PublicDomain thietkegiaiphap.david.vn
 # Gỡ: Unregister-ScheduledTask -TaskName solution-designer -Confirm:$false
 # Cập nhật bản mới từ GitHub: git pull trong thư mục repo, rồi chạy
 #   Stop-ScheduledTask -TaskName solution-designer; Start-ScheduledTask -TaskName solution-designer

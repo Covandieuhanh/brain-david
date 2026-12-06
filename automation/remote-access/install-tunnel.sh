@@ -7,12 +7,12 @@
 set -euo pipefail
 
 TUNNEL_NAME="mac-main"
-# Tên miền: david.vn là tên miền chính. nhanviec.vn là tên miền cũ, còn chạy song song tới khi David đồng ý bỏ;
-# khi bỏ thì xoá nhanviec.vn khỏi danh sách, chạy lại bộ cài, rồi xoá bản ghi trên Cloudflare (hỏi David trước).
-DOMAINS=("david.vn" "nhanviec.vn")
-# Tệp đăng nhập ~/.cloudflared/cert.pem chỉ gắn với một vùng tên miền, nên lệnh gắn địa chỉ chỉ chạy cho vùng đó.
-# Vùng khác (david.vn) thì tạo bản ghi CNAME trên trang Cloudflare: tên miền con trỏ <mã đường hầm>.cfargotunnel.com, bật Proxied.
-CERTIFICATE_ZONE="nhanviec.vn"
+# Tên miền: chỉ david.vn (tên miền cũ nhanviec.vn đã bỏ ngày 06/12/2026 theo lời David).
+# Thêm tên miền khác thì thêm vào danh sách, thêm tên miền đó vào ứng dụng Access mac-main-pages, chạy lại bộ cài, tạo bản ghi.
+DOMAINS=("david.vn")
+# Bộ cài không tự gắn bản ghi tên miền: tệp đăng nhập ~/.cloudflared/cert.pem gắn với vùng nhanviec.vn cũ, nên lệnh
+# "cloudflared tunnel route dns" sẽ tạo nhầm bản ghi trong vùng đó. Bản ghi tạo trên trang Cloudflare (mục DNS, Records):
+# loại CNAME, tên là tên miền con, đích <mã đường hầm>.cfargotunnel.com, bật Proxied (README mã E5, bước 4).
 # Danh sách địa chỉ: tên miền con, cổng trang chạy trên máy, và tên máy gửi kèm yêu cầu.
 # Tên miền con của trang là sản phẩm thì dùng đúng tên sản phẩm David chốt, viết liền không dấu (tên riêng, David chốt 06/12/2026):
 # thuky là trang tổng ba phạm trù của bot Thư ký, quantri4buoc là nền tảng Quản trị 4 bước, thietkegiaiphap là trang thiết kế giải pháp.
@@ -172,14 +172,3 @@ if config_replaced=true && mv -f "$NEW_CONFIG" "$CONFIG_DIR/config.yml" \
 else
   rollback
 fi
-
-# Gắn địa chỉ sau khi đường hầm đã chạy: chỉ khi cổng đăng nhập Access cho tên miền đó đã bật (ứng dụng mac-main-pages có *.<tên miền>).
-for route in "${ROUTES[@]}"; do
-  set -- $route
-  # Lỗi gắn một bản ghi không làm hỏng đường hầm; bộ cài báo rõ để sửa tay trên Cloudflare.
-  if ! output="$("$CLOUDFLARED" tunnel route dns --overwrite-dns "$TUNNEL_NAME" "$1.$CERTIFICATE_ZONE" 2>&1)"; then
-    echo "CẢNH BÁO: chưa gắn được bản ghi $1.$CERTIFICATE_ZONE: $(echo "$output" | tail -1)" >&2
-  else
-    echo "$output" | tail -1
-  fi
-done

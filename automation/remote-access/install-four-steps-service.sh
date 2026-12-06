@@ -13,8 +13,8 @@ PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 PYTHON="$(command -v python3)"
 LOG="$HOME/Library/Logs/four-steps-work.log"
 PORT=8792
-# david.vn là tên miền chính; nhanviec.vn là tên miền cũ, giữ tới khi David đồng ý bỏ (cùng danh sách với install-tunnel.sh).
-ALLOWED_HOSTS=("quantri4buoc.david.vn" "quantri4buoc.nhanviec.vn")
+# Tên miền công khai được phép (cùng danh sách tên miền với install-tunnel.sh).
+ALLOWED_HOSTS=("quantri4buoc.david.vn")
 HOST_ARGUMENTS=""
 for host in "${ALLOWED_HOSTS[@]}"; do HOST_ARGUMENTS="$HOST_ARGUMENTS<string>--allowed-host</string><string>$host</string>"; done
 cat > "$PLIST" <<PLIST_CONTENT

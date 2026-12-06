@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 rem Chạy máy chủ trang thiết kế giải pháp trên máy chủ Windows, tự chạy lại sau 5 giây nếu máy chủ dừng.
-rem Dùng: run-windows.bat <tên miền công khai>   (ví dụ: run-windows.bat giaiphap.nhanviec.vn)
+rem Dùng: run-windows.bat <tên miền công khai>   (ví dụ: run-windows.bat thietkegiaiphap.david.vn)
 rem Dữ liệu khách lưu ngoài repo ở %USERPROFILE%\Documents\1-career\solution-designer\data\leads.jsonl
 rem Nhật ký máy chủ ghi ở %USERPROFILE%\Documents\1-career\solution-designer\server.log
 rem Lịch tự chạy do install-windows.ps1 cài; tệp này cũng chạy tay được để thử.

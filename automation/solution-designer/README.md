@@ -46,7 +46,7 @@ David duyệt 06/12/2026 ("Duyệt"), thêm yêu cầu cùng ngày: "cần làm 
 1. Sửa luật hay câu chữ trong `rules.json`, chạy `python3 -I scoring.py --test` (phải đạt ít nhất 10 trên 12, mọi câu mơ hồ được hỏi thêm, và xem dòng kiểm lỗi quay lại không tụt). Sai thì sửa bảng luật, không sửa đáp án.
 2. Cài hoặc nạp bản mới: `bash automation/solution-designer/install-website.sh` (phải in `→ 200`).
 3. Xem khách để lại thông tin: `cat ~/Documents/1-career/solution-designer/data/leads.jsonl` (mỗi dòng một khách: thời gian, tên, liên hệ, nhu cầu, ba giải pháp đã gợi ý).
-4. Mở ra ngoài bằng tên miền con của `nhanviec.vn` (David duyệt trước, mọi thao tác tài khoản Cloudflare do David tự làm). Điều kiện trước khi mở:
+4. Mở ra ngoài bằng tên miền con của `david.vn` (David duyệt trước, mọi thao tác tài khoản Cloudflare do David tự làm). Điều kiện trước khi mở:
    1. Đường hầm Cloudflare trỏ đúng `http://127.0.0.1:8794` (không dùng `localhost`, vì có thể phân giải thành `::1` làm cả thế giới dùng chung một bộ đếm giới hạn).
    2. Thêm tên miền công khai vào lịch tự chạy bằng cờ `--allowed-host <tên miền>` của `server.py`; thiếu cờ này máy chủ từ chối mọi yêu cầu gửi đi từ tên miền đó.
    3. Trong Cloudflare: bật quy tắc giới hạn tốc độ, chế độ chặn máy tự động (Bot Fight Mode), đệm bộ nhớ tạm cho `/`, `/app.js`, `/questions`; cân nhắc thêm kiểm tra người thật (Turnstile) cho ô để lại thông tin.
