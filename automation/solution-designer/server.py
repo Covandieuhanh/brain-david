@@ -34,6 +34,8 @@ STATIC_FILES = {
     '/': ((FOLDER / 'index.html').read_bytes(), 'text/html; charset=utf-8'),
     '/index.html': ((FOLDER / 'index.html').read_bytes(), 'text/html; charset=utf-8'),
     '/app.js': ((FOLDER / 'app.js').read_bytes(), 'text/javascript; charset=utf-8'),
+    # Hoạ tiết mặt trống đồng Ngọc Lũ (bản vẽ của Ebaychatter0 trên Wikimedia Commons, giấy phép CC BY-SA 3.0), chỉ giữ độ trong để trang tự tô màu.
+    '/drum-face.webp': ((FOLDER / 'drum-face.webp').read_bytes(), 'image/webp'),
     '/questions': (json.dumps(questions(), ensure_ascii=False).encode('utf-8'), 'application/json; charset=utf-8'),
 }
 LEADS_FILE = (Path.home() / 'Documents' / '1-career' / 'solution-designer' / 'data' / 'leads.jsonl').resolve()

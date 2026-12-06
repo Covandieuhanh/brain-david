@@ -37,7 +37,7 @@ safe safety sales sample samples sandbox sang save scan scenario scene scenes sc
 table tag tail talking tap target task tasks taste team teaser technical technology telegram television template temporary test tests text theme thinking this thread three threshold thresholds through thumbnail ticket tickets tiktok tier timeline timestamp timestamps timezone ting title to tokens toolkit tools top tracing track trainer training transcribe transcript transcription transfer transition travel tree trial trim trust truth ts tsconfig tsx turns two txt type typed types time tunnel
 unclear under understand uniqueness unreadable untracked up upgrade upgrades upload uppercase url urlencode usage user
 venv verbatim verification verify version veltrix versions versus vertical via video videos vietnam vietnamese view viewer viewers visual visuals vlog vlogs vocals voice virtual
-wait waiting warnings watch watchdog wav waving website week weekly weeks what when whisper white why wide width window windows wipe with without woff2 word wording words work workflows working workspace world wrapped write writing wrong
+wait waiting warnings watch watchdog wav waving webp website week weekly weeks what when whisper white why wide width window windows wipe with without woff2 word wording words work workflows working workspace world wrapped write writing wrong
 yml yourself youtube zalo
 zone
 ```
