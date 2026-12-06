@@ -1,7 +1,7 @@
 #!/bin/bash
 # Cài lịch com.david.solution-designer: máy chủ trang thiết kế giải pháp nghe 127.0.0.1 cổng 8794
 # tự bật mỗi khi mở máy và tự chạy lại nếu tắt. Chỉ chạy trên Mac chính.
-# Dùng: bash automation/solution-designer/install-website.sh [tên miền công khai được phép, mặc định solutions.nhanviec.vn]
+# Dùng: bash automation/solution-designer/install-website.sh [tên miền công khai được phép, mặc định thietkegiaiphap.nhanviec.vn]
 # Gỡ:   launchctl bootout gui/$(id -u)/com.david.solution-designer && rm ~/Library/LaunchAgents/com.david.solution-designer.plist
 set -e
 FOLDER="$(cd "$(dirname "$0")" && pwd)"
@@ -11,7 +11,7 @@ PYTHON="$(command -v python3)"
 LOG="$HOME/Library/Logs/solution-designer.log"
 PORT=8794
 # Tên miền công khai đi qua đường hầm Cloudflare (automation/remote-access/install-tunnel.sh); thiếu cờ này máy chủ từ chối biểu mẫu gửi từ tên miền đó.
-ALLOWED_HOST="${1:-solutions.nhanviec.vn}"
+ALLOWED_HOST="${1:-thietkegiaiphap.nhanviec.vn}"
 mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
 cat > "$PLIST" <<PLIST_CONTENT
 <?xml version="1.0" encoding="UTF-8"?>

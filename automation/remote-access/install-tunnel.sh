@@ -9,12 +9,16 @@ set -euo pipefail
 TUNNEL_NAME="mac-main"
 DOMAIN="nhanviec.vn"
 # Danh sách địa chỉ: tên miền con, cổng trang chạy trên máy, và tên máy gửi kèm yêu cầu.
-# "localhost": trang chỉ nhận tên máy localhost. "keep": giữ nguyên tên miền công khai, vì trang thiết kế giải pháp
-# kiểm tên miền khi nhận biểu mẫu và đã được cài cờ --allowed-host solutions.nhanviec.vn (automation/solution-designer/install-website.sh).
+# Tên miền con của trang là sản phẩm thì dùng đúng tên sản phẩm David chốt, viết liền không dấu (tên riêng, David chốt 06/12/2026):
+# thuky là trang tổng ba phạm trù của bot Thư ký, quantri4buoc là nền tảng Quản trị 4 bước, thietkegiaiphap là trang thiết kế giải pháp.
+# "localhost": trang chỉ nhận tên máy localhost. "keep": giữ nguyên tên miền công khai, vì trang đó so tên miền với trường Origin
+# khi nhận biểu mẫu: trang thiết kế giải pháp được cài cờ --allowed-host thietkegiaiphap.nhanviec.vn (automation/solution-designer/install-website.sh),
+# Quản trị 4 bước được cài cờ --allowed-host quantri4buoc.nhanviec.vn (automation/remote-access/install-four-steps-service.sh).
 # Luôn trỏ 127.0.0.1, không dùng localhost, vì localhost có thể phân giải thành ::1.
 ROUTES=(
-  "dashboard 8780 localhost"
-  "solutions 8794 keep"
+  "thuky 8780 localhost"
+  "quantri4buoc 8792 keep"
+  "thietkegiaiphap 8794 keep"
   "videos 8765 localhost"
 )
 # Cổng đăng nhập Cloudflare Access: tên nhóm Zero Trust và mã ứng dụng mac-main-pages (Application Audience Tag).

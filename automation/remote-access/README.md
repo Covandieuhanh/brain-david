@@ -11,8 +11,9 @@ Trình duyệt của David → Cloudflare (cổng đăng nhập Access: chỉ em
 
 | Địa chỉ công khai | Trang trên máy |
 |---|---|
-| `https://dashboard.nhanviec.vn` | trang tổng ba phạm trù, cổng 8780 |
-| `https://solutions.nhanviec.vn` | trang thiết kế giải pháp, cổng 8794 |
+| `https://thuky.nhanviec.vn` | trang tổng ba phạm trù của bot Thư ký, cổng 8780 |
+| `https://quantri4buoc.nhanviec.vn` | nền tảng Quản trị 4 bước, cổng 8792 (bản mẫu) |
+| `https://thietkegiaiphap.nhanviec.vn` | trang thiết kế giải pháp, cổng 8794 |
 | `https://videos.nhanviec.vn` | trang xem kết quả video, cổng 8765 |
 
 Đường hầm tự kiểm phiên đăng nhập Access (`access.required`, tên nhóm và mã ứng dụng ghi trong bộ cài) trước khi chuyển yêu cầu vào máy. Tên miền con khác của `nhanviec.vn` đi vào đường hầm đều trả lỗi 404. Máy chủ tạm (trang xem tiến độ, trang thử) không được đưa ra ngoài.
@@ -20,8 +21,8 @@ Trình duyệt của David → Cloudflare (cổng đăng nhập Access: chỉ em
 ## Cài trên Mac chính (đã cài ngày 06/12/2026)
 1. Cài công cụ: `brew install cloudflared`. Đăng nhập một lần: `cloudflared tunnel login` (David chọn tên miền `nhanviec.vn` trên trang Cloudflare; tệp `~/.cloudflared/cert.pem` là chứng chỉ, AI không đọc, không in, không đưa lên repo).
 2. Trong Cloudflare Zero Trust, **trước khi gắn bản ghi tên miền**: ứng dụng tự lưu trữ `mac-main-pages` cho `*.nhanviec.vn`, luật Allow `owner-only` chỉ gồm email của David; cách đăng nhập: tài khoản Cloudflare và mã một lần qua email (One-time PIN). Sau khi tạo phải mở thử một địa chỉ và thấy trang đăng nhập Cloudflare Access.
-3. Cài trang thiết kế giải pháp với cờ cho phép tên miền: `bash automation/solution-designer/install-website.sh` (mặc định `solutions.nhanviec.vn`).
-4. Chạy bộ cài: `bash automation/remote-access/install-tunnel.sh`. Bộ cài tạo đường hầm nếu chưa có, viết `~/.cloudflared/config.yml`, gắn ba bản ghi tên miền, cài dịch vụ `com.david.cloudflare-tunnel` tự chạy khi mở máy và tự chạy lại khi tắt.
+3. Cài trang thiết kế giải pháp với cờ cho phép tên miền: `bash automation/solution-designer/install-website.sh` (mặc định `thietkegiaiphap.nhanviec.vn`). Cài lịch tự chạy cho Quản trị 4 bước: `bash automation/remote-access/install-four-steps-service.sh` (dự án ở `~/Documents/1-career/four-steps-work`, ngoài repo).
+4. Chạy bộ cài: `bash automation/remote-access/install-tunnel.sh`. Bộ cài tạo đường hầm nếu chưa có, viết `~/.cloudflared/config.yml`, gắn bản ghi tên miền cho từng địa chỉ, cài dịch vụ `com.david.cloudflare-tunnel` tự chạy khi mở máy và tự chạy lại khi tắt.
 5. Cho Mac không ngủ khi cắm sạc (David tự chạy vì cần mật khẩu máy): `sudo pmset -c sleep 0 displaysleep 10 autorestart 1`. Gập máy thì Mac vẫn ngủ, trang không vào được.
 
 ## Trang mở ra ngoài phải chịu được yêu cầu từ xa
@@ -34,11 +35,11 @@ Trình duyệt của David → Cloudflare (cổng đăng nhập Access: chỉ em
 - Tên tệp và tiêu đề đưa vào nút đi qua thuộc tính `data-*` dạng JSON đã mã hoá HTML rồi đọc như dữ liệu, không chèn thẳng vào mã JavaScript của `onclick`.
 
 ## Thêm hay bớt một trang
-Sửa danh sách `ROUTES` trong `install-tunnel.sh` (tên miền con tiếng Anh đủ chữ theo từ vựng tên máy đọc, cổng, cách gửi tên máy), chạy lại bộ cài. Trang mới kiểm tên miền khi nhận biểu mẫu thì cho phép đúng tên miền công khai trong máy chủ của trang đó. Cổng Access phủ `*.nhanviec.vn` nên trang mới tự nằm sau cổng đăng nhập; vẫn phải mở thử để thấy trang đăng nhập.
+Sửa danh sách `ROUTES` trong `install-tunnel.sh` (tên miền con, cổng, cách gửi tên máy), chạy lại bộ cài. Tên miền con: trang là sản phẩm thì dùng đúng tên sản phẩm David chốt, viết liền không dấu (tên riêng, ví dụ `quantri4buoc`); trang chưa có tên sản phẩm thì dùng tiếng Anh đủ chữ theo từ vựng tên máy đọc (ví dụ `videos`). Trang bỏ hay đổi tên thì bản ghi tên miền cũ vẫn trỏ vào đường hầm nhưng chỉ ra lỗi 404 sau cổng đăng nhập; xoá bản ghi cũ trên Cloudflare chỉ khi David đồng ý. Trang mới kiểm tên miền khi nhận biểu mẫu thì cho phép đúng tên miền công khai trong máy chủ của trang đó. Cổng Access phủ `*.nhanviec.vn` nên trang mới tự nằm sau cổng đăng nhập; vẫn phải mở thử để thấy trang đăng nhập.
 
 ## Kiểm
 - `launchctl list | grep com.david.cloudflare-tunnel` có dòng với mã thoát 0; `tail ~/Library/Logs/cloudflare-tunnel.log` có "Registered tunnel connection".
-- Chưa đăng nhập: `curl -s -o /dev/null -w "%{http_code}" https://dashboard.nhanviec.vn/` trả 302 về `cloudflareaccess.com`; làm tương tự cho mọi địa chỉ.
+- Chưa đăng nhập: `curl -s -o /dev/null -w "%{http_code}" https://thuky.nhanviec.vn/` trả 302 về `cloudflareaccess.com`; làm tương tự cho mọi địa chỉ.
 - David mở trên điện thoại bằng 4G, nhập email, nhận mã, vào được trang.
 
 ## Tiêu chí nghiệm thu

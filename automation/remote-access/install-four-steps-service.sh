@@ -1,0 +1,39 @@
+#!/bin/bash
+# Cài lịch tự chạy cho nền tảng Quản trị 4 bước trên Mac chính, để trang luôn sẵn ở http://127.0.0.1:8792
+# và mở được từ xa qua quantri4buoc.nhanviec.vn (đường hầm Cloudflare, automation/remote-access/install-tunnel.sh).
+# Dùng: bash automation/remote-access/install-four-steps-service.sh [thư mục dự án, mặc định ~/Documents/1-career/four-steps-work]
+# Trang chỉ nhận tên máy trên máy và tên miền quantri4buoc.nhanviec.vn (cờ --allowed-host); yêu cầu ghi qua tên miền công khai phải có Origin https đúng tên miền.
+# Trang chạy bản mẫu (cờ --demo, cơ sở dữ liệu riêng data/demo.sqlite3) như David đang dùng thử.
+# Gỡ: launchctl bootout gui/$(id -u)/com.david.four-steps-work && rm ~/Library/LaunchAgents/com.david.four-steps-work.plist
+set -euo pipefail
+FOLDER="${1:-$HOME/Documents/1-career/four-steps-work}"
+[ -f "$FOLDER/run.py" ] || { echo "Không thấy $FOLDER/run.py: máy này chưa có dự án Quản trị 4 bước." >&2; exit 1; }
+LABEL="com.david.four-steps-work"
+PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+PYTHON="$(command -v python3)"
+LOG="$HOME/Library/Logs/four-steps-work.log"
+PORT=8792
+ALLOWED_HOST="quantri4buoc.nhanviec.vn"
+cat > "$PLIST" <<PLIST_CONTENT
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>$LABEL</string>
+  <key>ProgramArguments</key><array><string>$PYTHON</string><string>-I</string><string>$FOLDER/run.py</string><string>--demo</string><string>--port</string><string>$PORT</string><string>--allowed-host</string><string>$ALLOWED_HOST</string></array>
+  <key>WorkingDirectory</key><string>$FOLDER</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>$LOG</string>
+  <key>StandardErrorPath</key><string>$LOG</string>
+</dict></plist>
+PLIST_CONTENT
+# Tắt bản đang chạy tay (nếu có) để lịch tự chạy giữ cổng.
+pkill -f "$FOLDER/run.py" 2>/dev/null || pkill -f "run.py --demo" 2>/dev/null || true
+sleep 1
+launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
+for attempt in 1 2 3 4 5; do
+  launchctl bootstrap "gui/$(id -u)" "$PLIST" 2>/dev/null && break
+  sleep 2
+done
+sleep 2
+curl -s -o /dev/null -w "Quản trị 4 bước trả mã %{http_code} ở http://127.0.0.1:$PORT/login\n" "http://127.0.0.1:$PORT/login"
