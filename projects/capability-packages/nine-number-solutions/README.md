@@ -10,7 +10,7 @@ David duyệt khung ngày 05/12/2026 ("hợp lý rồi đấy, nhưng cần ch�
 
 - **Khung là chín số của David.** Tên giải pháp là tên đại diện của số. Mọi tính chất lấy từ bảng phần Đời ở [metaphysics-base-data.md](../../../knowledge-base/metaphysics-base-data.md), mục "Phần Đời theo từng số" (nguồn duy nhất của tên, nhánh, hạng mục và ý nghĩa), và tầng Nhận biết, Thấu hiểu, Vận dụng ở cùng tệp.
 - **Khung cố định, tên gọi linh hoạt:** chín số và ba phạm trù là khung bên trong; khi nói với từng khách, dùng tên gọi khách quen thuộc ở cột "Ngoài thị trường gọi là".
-- **Áp dụng cho mọi ngành nghề:** không đưa ngành nghề cụ thể nào vào giải pháp. Ví dụ ngành nghề có trong phần Đời được viết lại thành tính chất chung.
+- **Áp dụng cho mọi ngành nghề:** không đưa ngành nghề cụ thể nào vào giải pháp, trừ bất động sản trong giải pháp Tài chính (số 7): ngành bất động sản ở Việt Nam đặc thù và liên quan tới tài sản dài hạn của nhiều doanh nghiệp, nên giải pháp Tài chính có thêm phần dành cho bất động sản để David tư vấn cho khách. Ví dụ ngành nghề khác trong phần Đời được viết lại thành tính chất chung.
 - **Không lấy danh mục phần mềm của bất kỳ đơn vị nào làm khung.** Tên ứng dụng ở cột đối chiếu chỉ để khách nhận ra loại giải pháp, không phải để bán ứng dụng đó.
 - **Bốn lớp mô tả:**
   - **Chức năng** là việc giải pháp làm, mỗi nhánh một chức năng.
@@ -128,6 +128,8 @@ Ví dụ: khách chọn giải pháp Bán hàng thì gợi ý thêm giải pháp
 | Tài chính con người | rõ ai giữ tiền, ai quyết đầu tư | phân quyền tài chính; kế hoạch tài chính cho cổ đông; sổ đối tác đầu tư | Financial Governance, Shareholder Management (quản trị tài chính, quản lý cổ đông) · phân quyền trên phần mềm kế toán · "ai cầm tiền", "góp vốn chung" · "minh bạch tài chính", "chia cổ tức" |
 
 **Công năng:** đầu tư dài hạn và nắm được cơ hội xa.
+
+**Phần bất động sản:** nhánh Tài chính thị trường dùng bản đồ giá tài sản và so sánh khu vực cho cả bất động sản; David tư vấn cho khách về bất động sản khi khách cần.
 
 ## 8. Giải pháp Kinh doanh
 
