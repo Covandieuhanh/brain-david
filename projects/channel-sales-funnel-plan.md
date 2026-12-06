@@ -40,7 +40,7 @@ TikTok, Reels, bài trang Facebook (nỗi đau + bằng chứng thật)
 |---|---|---|---|---|
 | Trang Facebook | Toàn bài ảnh chữ, không có bằng chứng thật | Mỗi tuần ít nhất 2 bài có màn hình phần mềm thật hoặc clip David từ việc thật | dựng bài từ màn hình và clip | xin anh Mạnh tài khoản chạy thử 16 phần mềm Veltrix để quay màn hình |
 | Trang Facebook | Bài nêu vấn đề rồi dừng, không có bước tiếp theo | Thêm một dòng mời nhắn "số hoá" nhận phiếu tư vấn thiết kế giải pháp vào mẫu bài, sửa cả 90 bài lô 12/12 | sửa mẫu và 90 bài | duyệt mẫu bài mới |
-| Trang Facebook | Dàn trải 9 ngành mỗi lô | Tập trung 3 ngành Veltrix đã có phần mềm, đề xuất: spa và thẩm mỹ, nhà hàng và café, bán hàng online | giữ bài của 3 ngành, cất bài ngành khác | chọn 3 ngành |
+| Trang Facebook | Dàn trải 9 ngành mỗi lô | Tập trung 3 ngành Veltrix đã có phần mềm, đề xuất: spa và thẩm mỹ, nhà hàng và café, bán hàng online; ba ngành chỉ dùng ở phần truyền thông để chọn bài viết và ví dụ, chín giải pháp vẫn áp dụng chung cho mọi ngành (David chốt 06/12/2026) | giữ bài của 3 ngành, cất bài ngành khác | chọn 3 ngành |
 | Trang Facebook | Chưa có video, Reels chưa chạy | 3 Reels mỗi tuần cắt từ việc thật | cắt clip, hẹn giờ | quay việc thật |
 | Trang Facebook | Lô bài đang dừng vì đổi màu nhận diện | Chạy lại lô 12/12 sau khi có màu mới | đổi mã màu trong mẫu và vẽ tiếp ảnh nền | chốt màu nhận diện mới |
 | Cả phễu | Ý bài lấy từ danh mục giải pháp, chưa lấy từ lời khách thật | Hội thảo 13/12 làm buổi nghiên cứu khách: phiếu 5 câu hỏi, quay lại; mỗi thứ 6 cập nhật danh sách nỗi đau theo lời khách | soạn phiếu 5 câu, tổng hợp câu trả lời | phát phiếu, xin người dự đồng ý cho liên hệ lại |
