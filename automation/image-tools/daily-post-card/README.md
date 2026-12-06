@@ -41,7 +41,7 @@ Sổ chủ đề `daily-posts/topic-catalog.json` (705 mục của 26 ngành, l�
 
 Ba hướng đã thử, học từ bài thật của hình mẫu (`knowledge-base/role-models/3-social-media-posts.md` mục "Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ"), mẫu bài 01 nằm ở `daily-posts/direction-samples/`:
 
-| Hướng | Hình mẫu | Nền ChatGPT vẽ | Chữ ghép |
+| Hướng | Nguồn từng tham khảo (chấm lại 06/12/2026: chỉ Simon Sinek và Gary Vaynerchuk còn là căn cứ) | Nền ChatGPT vẽ | Chữ ghép |
 |---|---|---|---|
 | Chữ trong cảnh thật | Gary Vaynerchuk | tấm thẻ giấy trên bàn lễ tân spa về đêm, chụp từ trên xuống | chữ viết tay Patrick Hand trên thẻ, câu kết luận ở vùng tối phía dưới |
 | Thẻ chữ nền giấy | Simon Sinek, Phạm Thành Long | giấy trắng ngà, đồ vật ở một góc | tiêu đề lớn Be Vietnam Pro (hướng đã thử, không còn dùng; tiêu đề theo bộ nhận diện là Barlow Condensed), từ khoá màu cam, dấu nhận diện cố định |

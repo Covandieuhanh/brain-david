@@ -31,7 +31,7 @@ Không có cho phần nghiên cứu và ghi bản đồ (phần chuẩn bị c�
 - Kết luận đã vào kế hoạch hoặc vào kết quả; tin bàn giao có 2–3 dòng đối chiếu.
 
 ## Kiểm gì
-- Bằng chứng thành công là kết quả của chính sản phẩm được học, đo bằng điều sản phẩm đó mang lại cho người xem: bài đăng đo bằng lượt bày tỏ cảm xúc, bình luận, chia sẻ của chính bài; video đo bằng lượt xem, bình luận, chia sẻ của chính video. Số người theo dõi của kênh, danh tiếng hay lời người thành công tự nói không phải bằng chứng; kênh lớn mà sản phẩm có kết quả thấp thì không học sản phẩm đó. Bằng chứng là số kiểm chứng được (có ngày, có cách đo), không phải cảm nhận.
+- Bằng chứng thành công là kết quả của chính sản phẩm được học, đo bằng điều sản phẩm đó mang lại cho người xem: bài đăng đo bằng lượt bày tỏ cảm xúc, bình luận, chia sẻ của chính bài; video đo bằng lượt xem, bình luận, chia sẻ của chính video. Số người theo dõi của kênh, danh tiếng hay lời người thành công tự nói không phải bằng chứng; kênh lớn mà sản phẩm có kết quả thấp thì không học sản phẩm đó. Sản phẩm không phải nội dung (gói, chương trình, phần mềm) thì đo bằng điều người dùng nhận được và công khai được: số người mua, số học viên, doanh thu công bố, đánh giá của người dùng. Bằng chứng là số kiểm chứng được (có ngày, có cách đo), không phải cảm nhận.
 - Không sao chép nội dung, nhận diện, logo của người khác; chữ trên video vẫn là lời David.
 
 ## Lỗi thường gặp

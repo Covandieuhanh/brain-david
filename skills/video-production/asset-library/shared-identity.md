@@ -17,7 +17,7 @@ màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ
 
 **Ngoại lệ duy nhất: clip sự kiện không lời (chuyến thăm, buổi gặp, hội ngộ; khuôn `event-highlight-template`) dùng biến thể thứ tư `event-gold` (vàng kim sang trọng): nền tối, chữ tiêu đề chuyển màu vàng kim viết bằng font Playfair Display (chữ có chân), vạch và chấm nhãn vàng kim; dòng phụ và nhãn nhỏ giữ Be Vietnam Pro. Mọi loại video khác, cùng phụ đề, dấu góc, thanh thời gian và màn chốt, vẫn dùng ba biến thể và hai font lấy từ hình mẫu Sang Huỳnh.** (David xác nhận hai lần ngày 02/12/2026: màu "Chỉ clip sự kiện", "Xác nhận"; font "Playfair Display", "oke".)
 
-**Vì sao:** một bộ nhận diện duy nhất giúp người xem nhận ra video của David ở bất kỳ video nào; Sang Huỳnh là hình mẫu đã được người xem thật kiểm qua, còn thẩm mỹ tự dựng hoặc phối nhiều bộ trong một video hay sinh lỗi nhỏ.
+**Vì sao:** một bộ nhận diện duy nhất giúp người xem nhận ra video của David ở bất kỳ video nào; bộ nhận diện lấy nguồn gốc từ kênh Sang Huỳnh và đang áp dụng theo quyết định của David; nguồn gốc đó không còn là căn cứ từ người xem (xem đoạn "Căn cứ" ở đầu phần "Một bộ nhận diện cho cả kho"). Thẩm mỹ tự dựng hoặc phối nhiều bộ trong một video hay sinh lỗi nhỏ.
 
 **Bộ nhận diện** (mã nguồn duy nhất: `design-tokens.js`; số đo gốc: `../layout-design/reference-sources/sang-huynh-claude-graphics-2026-11-07.md` mục "Giao diện đo"). Ba biến thể của cùng một bộ, Sang Huỳnh dùng cả ba:
 

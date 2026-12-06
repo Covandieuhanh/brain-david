@@ -1,41 +1,72 @@
 ---
-description: "Hình mẫu mục lớn 5 — giải pháp công nghệ: nội dung dạy dùng AI, gói đào tạo kỹ năng AI, giải pháp số hoá cho doanh nghiệp nhỏ, gói quy trình năng lực hai mức, giao diện ứng dụng và trang web cho khách Việt Nam."
+description: "Hình mẫu mục lớn 5 — giải pháp công nghệ: nội dung dạy dùng AI, gói đào tạo kỹ năng AI, giải pháp số hoá cho doanh nghiệp nhỏ, gói quy trình năng lực hai mức, giao diện ứng dụng và trang web cho khách Việt Nam; bằng chứng là kết quả của chính sản phẩm (chấm lại 06/12/2026)."
 ---
 
 # 5. Giải pháp công nghệ
 
 Định hướng: hướng nghề 3 (`../career-strategy.md` 4.1, luật soạn gói). Hình mẫu cho công ty Veltrix ghi ở bộ não công ty.
-Luật bản đồ: [README](README.md).
+Luật bản đồ: [README](README.md). Chấm lại mục 5.1 tới 5.4 ngày 06/12/2026 theo điểm 8 "Bằng chứng là kết quả của chính sản phẩm". Số ghi "qua kết quả tìm kiếm" là số chỉ thấy trong đoạn tóm tắt của công cụ tìm kiếm, chưa mở được trang gốc.
 
 ## 5.1 Nội dung dạy dùng AI ✅
-| Hình mẫu | Bằng chứng (đo 20/11/2026) | Học được | Đã dùng |
+Video đo bằng `yt-dlp` ngày 06/12/2026 (lượt xem, lượt thích, bình luận của chính video).
+
+| Hình mẫu | Bằng chứng (đo 06/12/2026) | Học được | Đã dùng |
 |---|---|---|---|
-| Ali Abdaal (quốc tế) | video tự động hoá dựng video bằng AI 625 nghìn lượt | thử thật, cho thấy kết quả | `../../skills/video-production/layout-design/solved-cases.md` |
-| Jeff Su (quốc tế) | video dùng ChatGPT trong 20 phút 596 nghìn lượt | hướng dẫn màn hình từng bước | như trên |
-| Nhật Anh AI (Việt Nam) | 16 bài học sau 1000 giờ dùng Claude 285 nghìn lượt (gấp khoảng 19 lần số theo dõi) | bài học từ giờ thực hành thật | như trên |
-| Cường Mê AI (Việt Nam) | học 20/11 | minh hoạ dễ hiểu, tinh gọn | `selection-guide.md` bước 4a |
+| Ali Abdaal (quốc tế) · "I Tried Fully Automating My Video Editing With AI (RAW RESULTS)" (`C0jOKDJtK9s`) | 704.218 lượt xem, 8.421 lượt thích, 485 bình luận | thử thật, cho thấy kết quả thô | `../../skills/video-production/layout-design/solved-cases.md` |
+| Jeff Su (quốc tế) · "Learn 95% of ChatGPT Work in Under 20 Minutes" (`KmcTu2EigTs`) | 656.084 lượt xem, 6.841 lượt thích, 385 bình luận | hướng dẫn màn hình từng bước | như trên |
+| Jeff Su (quốc tế) · "Master the Perfect ChatGPT Prompt Formula (in just 8 minutes)!" (`jC4v5AS4RIM`) | 3.963.080 lượt xem, 90.781 lượt thích, khoảng 1,8 nghìn bình luận | một công thức có tên, dạy trong dưới 10 phút, ví dụ trước và sau trên màn hình | chưa dùng |
+| Nhật Anh AI (Việt Nam) · "16 Bài Học Sau 1000 Giờ Sử Dụng Claude" (`mM0YzxgeyJQ`) | 361.758 lượt xem, 4.338 lượt thích, 154 bình luận | bài học rút từ giờ thực hành thật, đánh số rõ | như trên |
+| Huy Dao (Việt Nam) · "Hướng dẫn xài Claude AI: từ Cơ Bản đến Nâng Cao trong 21 phút" (`XSpYx8IEk6c`) | 464.576 lượt xem, 7.253 lượt thích, 195 bình luận | tiêu đề hứa lộ trình từ cơ bản tới nâng cao kèm thời lượng cụ thể | chưa dùng |
+| Phan Đông Giang - Học AI (Việt Nam) · "Làm Chủ Claude AI Toàn Diện Cho Người Mới" (`W6uvxZ8s8Bo`) | 191.066 lượt xem, 4.911 lượt thích, 216 bình luận | liệt kê sẵn các việc làm được trong tiêu đề (tạo web, video, mã) để người mới thấy mình | chưa dùng |
+| Thái Vân Linh Skills Bridge (Việt Nam) · "Làm Chủ Claude AI Dành Cho Người Mới (Mini-Course)" (`Muyb8QK-kjI`) | 148.800 lượt xem, 2.707 lượt thích, 67 bình luận | đóng gói video miễn phí thành "khoá mini", làm cửa vào cho khoá trả phí | chưa dùng |
+| Cường Mê AI (Việt Nam, youtube.com/@cuongmeai) | video ngắn cao nhất khoảng 55 nghìn lượt xem, phần lớn video ngắn vài nghìn lượt (đo 06/12/2026) | **không lấy**: kết quả sản phẩm thấp so với các mẫu trên; bỏ nguyên lý "minh hoạ dễ hiểu, tinh gọn" lấy từ kênh này (đã bỏ cùng lý do ở mục 2.6 tệp hình mẫu video) | từng dùng: `../../skills/video-production/layout-design/selection-guide.md` bước 4a, cần xét lại |
 
-## 5.2 Gói đào tạo kỹ năng AI ⬜
-Chưa nghiên cứu khoá học AI bán chạy (giá, cấu trúc buổi học, tiêu chí đạt). Gói hiện có: `../../projects/training-package-ai-video-editing/`.
+Điểm chung: (1) bằng chứng tự dùng thật trên màn hình; (2) tiêu đề hứa một kết quả cụ thể kèm thời lượng; (3) chủ đề Claude tiếng Việt đang có khán giả lớn (ba video Việt Nam trên 140 nghìn lượt xem).
 
-## 5.3 Giải pháp số hoá cho doanh nghiệp nhỏ ⬜
-Chưa nghiên cứu (phần do đội đối tác làm ghi ở bộ não công ty).
+## 5.2 Gói đào tạo kỹ năng AI ✅
+Nghiên cứu 06/12/2026, 6 hình mẫu. Gói hiện có: `../../projects/training-package-ai-video-editing/`. Không khoá nào công bố tiêu chí đạt riêng ngoài "học xong thì nhận chứng chỉ".
+
+| Hình mẫu | Bằng chứng | Học được | Đã dùng |
+|---|---|---|---|
+| "AI For Everyone" của Andrew Ng trên Coursera (quốc tế) · [trang khoá](https://www.coursera.org/learn/ai-for-everyone) | 2.689.239 người ghi danh; 4,8 điểm từ 53.612 lượt đánh giá; 4 phần, khoảng 7 giờ (đã mở nguồn, tra 06/12/2026) | gói "AI cho chủ doanh nghiệp" giữ dưới 8 giờ, mỗi phần trả lời một câu hỏi của người quản lý | chưa dùng |
+| "Generative AI for Everyone" của Andrew Ng trên Coursera (quốc tế) · [trang khoá](https://www.coursera.org/learn/generative-ai-for-everyone) | 851.009 người ghi danh; 4,8 điểm từ 5.414 lượt đánh giá; 3 phần, 6 giờ (đã mở nguồn, tra 06/12/2026) | khoá nền đã bán tốt thì làm tiếp khoá nối dài theo chủ đề mới, bán lại cho chính người học cũ | chưa dùng |
+| Google AI Essentials trên Coursera (quốc tế) · [trang Google](https://grow.google/ai-essentials/) | 49 đô la Mỹ mỗi tháng sau 7 ngày học thử; dưới 5 giờ; 5 phần theo việc thật (đã mở nguồn); 4,7 điểm từ 10.514 lượt chấm (qua kết quả tìm kiếm) (tra 06/12/2026) | cấu trúc theo việc thật (năng suất, viết câu lệnh, dùng có trách nhiệm) kèm buổi học thử miễn phí | chưa dùng |
+| "The Complete AI Guide: Learn ChatGPT, Claude & Generative AI" trên Udemy (quốc tế) · [trang khoá](https://www.udemy.com/course/complete-ai-guide/) | 407.618 học viên; 4,5 điểm từ 65.807 lượt chấm; khoảng 45 giờ (đã mở nguồn, tra 06/12/2026) | khoá bán chạy liên tục cập nhật công cụ mới vào tên và nội dung: gói của David có phần "công cụ mới của tháng" | chưa dùng |
+| "Khoá học ChatGPT và AI Đỉnh Cao" của Nguyễn Minh Toàn trên Unica (Việt Nam) · [trang khoá](https://unica.vn/khoa-hoc-chatgpt-va-ai-dinh-cao) | 576 học viên; 4,5 điểm từ 32 đánh giá; giá 599.000 đồng, giá gốc 1.990.000 đồng (đã mở nguồn, tra 06/12/2026) | khoá AI tự học tiếng Việt bán quanh 600.000 đồng và chỉ có vài trăm học viên công khai: gói của David khác biệt bằng phần đồng hành theo vấn đề thật, không cạnh tranh bằng giá video | chưa dùng |
+| "Khoá học ChatGPT: 12 cách kiếm tiền và x10 năng suất công việc" của Nguyễn Văn Lâm trên Unica (Việt Nam) · [trang khoá](https://unica.vn/khoa-hoc-chatgpt-12-cach-kiem-tien-va-x10-nang-suat-cong-viec) | 127 học viên; 4,8 điểm từ 28 đánh giá; giá 699.000 đồng (đã mở nguồn, tra 06/12/2026) | tên khoá hứa kết quả bằng con số; với David, lời hứa chỉ nêu điều gói thật sự giải quyết | chưa dùng |
+
+Điểm chung: (1) khoá nền ngắn dưới 8 giờ, 3–5 phần theo việc thật thì đạt hàng triệu người học; (2) học thử miễn phí rồi thu tiền ở chứng chỉ hay gói tháng; (3) cập nhật công cụ mới liên tục; (4) ở Việt Nam khoá tự học có ít học viên công khai, phần đồng hành là chỗ còn trống. Không lấy: khoá AI trên Gitiho (không ghi số học viên), Edumall (không tìm được khoá có số liệu), khoá Udemy chỉ có vài lượt chấm.
+
+## 5.3 Giải pháp số hoá cho doanh nghiệp nhỏ ✅
+Nghiên cứu 06/12/2026, 7 hình mẫu (phần do đội đối tác làm ghi ở bộ não công ty).
+
+| Hình mẫu | Bằng chứng | Học được | Đã dùng |
+|---|---|---|---|
+| KiotViet, phần mềm quản lý bán hàng (Việt Nam) · [trang chủ](https://www.kiotviet.vn/) · [App Store](https://apps.apple.com/vn/app/kiotviet/id1146695068?l=vi) | hơn 300.000 nhà kinh doanh dùng, hơn 10.000 doanh nghiệp mới mỗi tháng (đơn vị tự công bố); App Store Việt Nam 3,0 điểm từ khoảng 1.500 lượt chấm (đã mở nguồn, tra 06/12/2026) | bán theo ngành, mỗi ngành một trang và một nỗi đau riêng; quy mô lớn mà điểm hài lòng thấp cho thấy chăm sóc sau bán là chỗ để khác biệt | chưa dùng |
+| Sapo, nền tảng bán hàng hợp kênh (Việt Nam) · [bảng giá](https://www.sapo.vn/bang-gia.html) | hơn 230.000 khách (đơn vị tự công bố); bảng giá tháng 6 mức từ 170.000 tới 999.000 đồng và mức doanh nghiệp; dùng thử 7 ngày; cam kết từ 2 năm thì giảm giá (đã mở nguồn, tra 06/12/2026) | bảng giá nhiều mức theo tháng, cam kết dài thì giảm; 7 ngày dùng thử là chuẩn thị trường Việt Nam | chưa dùng |
+| Chương trình hỗ trợ doanh nghiệp nhỏ và vừa chuyển đổi số SMEdx (Việt Nam) · [VnEconomy](https://vneconomy.vn/them-35-000-doanh-nghiep-su-dung-cac-nen-tang-chuyen-doi-so.htm) | đến 30/9/2022 khoảng 490.923 doanh nghiệp được tiếp cận, chỉ 62.047 doanh nghiệp thật sự dùng nền tảng (khoảng 13%) (đã mở nguồn, tra 06/12/2026) | có phần mềm mà không có người đồng hành triển khai theo từng vấn đề thì doanh nghiệp không dùng thật: đúng vai David định hướng, đội Veltrix vận hành | chưa dùng |
+| HubSpot cho doanh nghiệp nhỏ (quốc tế) · [kết quả năm 2025](https://www.businesswire.com/news/home/20260211469584/en/HubSpot-Reports-Strong-Q4-and-Full-Year-2025-Results) | báo cáo tài chính công khai: 288.706 khách ngày 31/12/2025, tăng 16%; doanh thu thuê bao trung bình khoảng 11.683 đô la Mỹ mỗi khách (qua kết quả tìm kiếm, tra 06/12/2026) | vào cửa miễn phí rồi lên gói trả phí theo nhu cầu; bắt đầu bằng một vấn đề nhỏ rồi mở rộng | chưa dùng |
+| Shopify (quốc tế) · [kết quả năm 2025](https://www.shopify.com/news/shopify-q4-2025-financial-results) | doanh thu năm 2025 khoảng 11,6 tỷ đô la Mỹ, tăng 30% (báo cáo công ty niêm yết, đã mở nguồn, tra 06/12/2026) | doanh thu của nền tảng lớn lên cùng doanh số của khách: đo giải pháp bằng doanh số hoặc thời gian khách tiết kiệm, không bằng số tính năng | chưa dùng |
+| Zoho One (quốc tế) · [Capterra](https://www.capterra.com/p/166175/Zoho-One/reviews/) | 4,1 điểm từ khoảng 132 đánh giá; điểm dịch vụ khách hàng 3,6 (qua kết quả tìm kiếm, tra 06/12/2026) | gói trọn bộ một giá theo đầu người dễ bán nhưng dịch vụ bị chấm thấp nhất: phần hỗ trợ con người là điểm cộng bán được | chưa dùng |
+| Nghiên cứu của Ngân hàng Thế giới, Cusolito, Lederman và Peña 2020, Policy Research Working Paper 9333 (quốc tế) · [EconPapers](https://econpapers.repec.org/RePEc:wbk:wbrwps:9333) | doanh nghiệp ở 82 nền kinh tế đang phát triển: năng suất tăng trung vị 1,6% khi dùng thư điện tử, 2,2% khi có trang web; chỉ khoảng 55–67% doanh nghiệp được lợi (qua kết quả tìm kiếm, tra 06/12/2026) | lợi ích số hoá có thật nhưng nhỏ và không đều: cam kết theo từng vấn đề đo được, không hứa "chuyển đổi số là tăng trưởng" | chưa dùng |
+
+Điểm chung: (1) bán theo ngành và theo vấn đề, dùng thử 7–14 ngày, giá tháng nhiều mức; (2) phần mềm thiếu người triển khai thì khách không dùng thật; (3) điểm hài lòng của phần mềm đại trà thấp, đồng hành con người là lợi thế; (4) đo kết quả cụ thể cho từng khách. Không lấy: MISA AMIS và Base.vn cho mục này (gần như không có đánh giá độc lập trên G2, Capterra), Haravan và Nhanh.vn (chỉ có số tự công bố dẫn lại qua bài đối tác).
 
 ## 5.4 Gói quy trình năng lực hai mức (một quy trình chung, ba quy trình chi tiết theo Tài chính, Thị trường, Con người) ✅
-Dùng cho `../../projects/capability-packages/`. Nghiên cứu 05/12/2026, 10 hình mẫu (việc lớn).
+Dùng cho `../../projects/capability-packages/`. Nghiên cứu 05/12/2026, 10 hình mẫu (việc lớn); chấm lại 06/12/2026: 8 giữ, 2 chưa đo được.
 
 | Hình mẫu | Bằng chứng | Học được | Đã dùng |
 |---|---|---|---|
 | Atul Gawande, The Checklist Manifesto và danh sách kiểm an toàn phẫu thuật của Tổ chức Y tế Thế giới (quốc tế) · [Harvard Gazette 2009](https://news.harvard.edu/gazette/story/2009/01/surgical-safety-checklist-drops-deaths-and-complications-by-more-than-one-third/) · [PubMed 19144931](https://pubmed.ncbi.nlm.nih.gov/19144931/) | 19 mục, 7.688 ca ở 8 bệnh viện; tử vong sau mổ giảm từ 1,5% xuống 0,8%, biến chứng từ 11% xuống 7% (NEJM 2009) | quy trình ngắn, chỉ giữ bước hay bị quên; mỗi bước có điểm dừng kiểm được bằng mắt | khung mẫu: mỗi bước có "xong khi" kiểm được |
 | Training Within Industry, Job Instruction (quốc tế) · [Lean Enterprise Institute](https://www.lean.org/lexicon-terms/training-within-industry-twi/) | khoảng 1,6 triệu người ở 16.500 nhà máy được cấp chứng nhận thời Thế chiến hai; trưởng nhóm Toyota vẫn dùng | bốn bước dạy việc: chuẩn bị người học, trình bày, cho làm thử, theo dõi; tách bước chính, điểm then chốt, lý do | khung mẫu: mỗi bước ghi "vì sao", có lượt chạy thử trước khi giao |
-| Michael Gerber, The E-Myth Revisited (quốc tế) | sách quản trị doanh nghiệp nhỏ in lại nhiều lần từ 1995 (chưa đo số bản) | "mẫu nhượng quyền": viết cách làm sao cho người bình thường làm ra kết quả như chủ | tiêu chí: người lạ làm theo quy trình chung vẫn ra kết quả |
-| McDonald's, sổ tay vận hành nhượng quyền (quốc tế) | hơn 40.000 cửa hàng chạy cùng chuẩn (chưa đo ngày) | một chuẩn chung cho mọi cửa hàng, phần riêng theo từng vị trí | hai mức: quy trình chung cố định, quy trình chi tiết theo phạm trù |
-| EOS, Hệ điều hành doanh nhân của Gino Wickman (quốc tế) · [EOS Worldwide](https://www.eosworldwide.com/eos-history-team) | hơn 257.000 công ty dùng (EOS tự công bố, chưa kiểm độc lập) | chỉ ghi khoảng 20% bước tạo 80% kết quả; quy trình được ghi, rút gọn, mọi người làm theo | quy trình chung 5–8 bước, không viết sổ tay dày |
-| Agent Skills của Anthropic, tệp SKILL.md (quốc tế) · [bài kỹ thuật](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) · [agentskills.io](https://agentskills.io/) | chuẩn mở từ 18/12/2025, nhiều nền tảng AI đọc được | mở dần: tên và mô tả trước, hướng dẫn chính khi cần, tài liệu phụ để riêng | quy trình chung là lối vào; quy trình chi tiết là phần mở thêm |
-| Dự án (Projects) của Claude và GPT tuỳ chỉnh của ChatGPT (quốc tế) | công cụ có sẵn trong gói trả phí phổ thông (chưa đo số người dùng) | cấu trúc chỉ dẫn cố định cộng tệp kiến thức tải lên | đầu ra của năng lực Bộ não cho AI dùng được ngay trên công cụ miễn phí hoặc phổ thông |
-| Thư viện mẫu của Notion theo phòng ban (quốc tế) | thư viện mẫu chia theo nhóm Tài chính, Marketing, Nhân sự (chưa đo) | cùng một khung, mỗi nhóm một mẫu điền sẵn có ví dụ | quy trình chi tiết có mẫu điền và ví dụ riêng mỗi phạm trù |
-| Sam Carpenter, Work the System (quốc tế) | chủ doanh nghiệp nhỏ tự viết lại quy trình để rút giờ làm (chưa đo) | mỗi quy trình một trang, viết từ việc đang làm thật, sửa ngay khi sai | quy trình chi tiết chạy thử trên công ty mẫu rồi sửa |
-| ISO 9001, hệ thống quản lý chất lượng (quốc tế) | chuẩn chứng nhận phổ biến nhất thế giới (chưa đo số chứng chỉ) | mỗi quy trình có đầu vào, đầu ra, người chịu trách nhiệm, bằng chứng nghiệm thu | khung mẫu có đầu vào, tiêu chí nghiệm thu, lỗi hay gặp |
+| Michael Gerber, sách "The E-Myth Revisited" (quốc tế) · [Goodreads](https://www.goodreads.com/book/show/81948.The_E_myth_Revisited) | Goodreads 4,07 điểm, khoảng 97 nghìn lượt chấm (qua kết quả tìm kiếm, tra 06/12/2026); số bản bán chưa có nguồn nhà xuất bản | "mẫu nhượng quyền": viết cách làm sao cho người bình thường làm ra kết quả như chủ | tiêu chí: người lạ làm theo quy trình chung vẫn ra kết quả |
+| McDonald's, sổ tay vận hành nhượng quyền (quốc tế) · [số cửa hàng 2024](https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202024.pdf) | 43.477 cửa hàng cuối năm 2024 (năm 2023: 41.822), khoảng 95% là cửa hàng nhượng quyền chạy cùng chuẩn (qua kết quả tìm kiếm, tra 06/12/2026) | một chuẩn chung cho mọi cửa hàng, phần riêng theo từng vị trí | hai mức: quy trình chung cố định, quy trình chi tiết theo phạm trù |
+| EOS, Hệ điều hành doanh nhân của Gino Wickman, sách "Traction" (quốc tế) · [Goodreads](https://www.goodreads.com/en/book/show/18886376-traction) · [EOS Worldwide](https://www.eosworldwide.com/eos-history-team) | sách "Traction": Goodreads 4,13 điểm, 18.031 lượt chấm (qua kết quả tìm kiếm, tra 06/12/2026); số công ty dùng EOS do đơn vị tự công bố và không nhất quán (hơn 200.000 tháng 8/2025, hơn 310.000 tháng 2/2026), không tính làm bằng chứng | chỉ ghi khoảng 20% bước tạo 80% kết quả; quy trình được ghi, rút gọn, mọi người làm theo | quy trình chung 5–8 bước, không viết sổ tay dày |
+| Agent Skills của Anthropic, tệp SKILL.md (quốc tế) · [kho anthropics/skills](https://github.com/anthropics/skills) · [trang Anthropic](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation) | kho anthropics/skills 204.862 sao GitHub (đo bằng giao diện lập trình GitHub, 06/12/2026); hơn 70 nền tảng dùng chuẩn, khoảng 1 triệu kỹ năng đã đăng (đơn vị tự công bố) | mở dần: tên và mô tả trước, hướng dẫn chính khi cần, tài liệu phụ để riêng | quy trình chung là lối vào; quy trình chi tiết là phần mở thêm |
+| Dự án (Projects) của Claude và GPT tuỳ chỉnh của ChatGPT (quốc tế) | chưa đo được: chỉ có số hơn 3 triệu GPT tuỳ chỉnh được tạo (OpenAI tự công bố tháng 1/2024), là số lượt tạo, không phải mức dùng; Claude Projects không có số công bố (tra 06/12/2026) | giữ làm định dạng đầu ra, không tính vào số hình mẫu đo được: cấu trúc chỉ dẫn cố định cộng tệp kiến thức tải lên | đầu ra của năng lực Bộ não cho AI dùng được ngay trên công cụ miễn phí hoặc phổ thông |
+| Thư viện mẫu của Notion theo phòng ban (quốc tế) | chưa đo được: hơn 10.000 mẫu do đơn vị tự công bố, không có số lượt dùng từng mẫu (tra 06/12/2026) | giữ làm định dạng, không tính vào số hình mẫu đo được: cùng một khung, mỗi nhóm một mẫu điền sẵn có ví dụ | quy trình chi tiết có mẫu điền và ví dụ riêng mỗi phạm trù |
+| Sam Carpenter, sách "Work the System" (quốc tế) · [Goodreads](https://www.goodreads.com/book/show/6019060-work-the-system) | Goodreads 3,87 điểm, khoảng 6.345 lượt chấm (qua kết quả tìm kiếm, tra 06/12/2026) | mỗi quy trình một trang, viết từ việc đang làm thật, sửa ngay khi sai | quy trình chi tiết chạy thử trên công ty mẫu rồi sửa |
+| ISO 9001, hệ thống quản lý chất lượng (quốc tế) · [ISO Survey](https://www.iso.org/the-iso-survey.html) | khảo sát ISO 2023: khoảng 837.978 chứng chỉ ISO 9001 còn hiệu lực, chưa gồm dữ liệu Trung Quốc (qua kết quả tìm kiếm, tra 06/12/2026) | mỗi quy trình có đầu vào, đầu ra, người chịu trách nhiệm, bằng chứng nghiệm thu | khung mẫu có đầu vào, tiêu chí nghiệm thu, lỗi hay gặp |
 
 Điểm chung: (1) quy trình ngắn, chỉ giữ bước tạo kết quả; (2) mỗi bước kiểm được; (3) người lạ làm theo vẫn ra kết quả là thước đo; (4) phần chung cố định, phần riêng là mẫu điền có ví dụ; (5) chạy thử thật rồi mới giao.
 

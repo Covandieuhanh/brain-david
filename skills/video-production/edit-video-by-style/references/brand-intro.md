@@ -1,5 +1,5 @@
 ---
-description: "Quy trình dựng đoạn mở đầu thương hiệu (mã B14): dựng intro thương hiệu DAVID CƯỜNG (khung ngang, 10–13 giây theo hình mẫu kênh lớn, sang trọng kiểu intro diễn giả) từ album / thư mục tư liệu, chỉ cảnh đẹp và ấn tượng nhất, chuyển cảnh mềm, nhạc tiếng Anh có lời CC BY trích trọn câu, nhạc nhỏ dần 2 giây ở cuối."
+description: "Quy trình dựng đoạn mở đầu thương hiệu (mã B14): dựng intro thương hiệu DAVID CƯỜNG (khung ngang, 10–13 giây là quy cách hiện hành của intro đứng riêng, sang trọng, tiết chế) từ album / thư mục tư liệu, chỉ cảnh đẹp và ấn tượng nhất, chuyển cảnh mềm, nhạc tiếng Anh có lời CC BY trích trọn câu, nhạc nhỏ dần 2 giây ở cuối."
 ---
 
 # Intro thương hiệu DAVID CƯỜNG (cây quy trình lá B14)
@@ -19,15 +19,13 @@ Bản hiện hành được làm ngày 23/11/2026 (việc #41, bản 7, 12,7 gi�
 2. "Đưa nhân vật làm trung tâm nhé. Các cảnh cần hiển thị được toàn cảnh để thể hiện được tính chất sân khấu và năng lực chia sẻ của tôi."
 3. "Không cảnh nào lấy lại 2 lần cả." · "Intro cần ấn tượng nên thẩm mỹ là quan trọng nhất."
 4. Kết quả luôn là video ngang. Video dọc còn nét thì "cắt một cái khung ngang ở trong video dọc đấy" vừa chỗ David xuất hiện; quá mờ thì bỏ.
-5. **Hiện hành:** "Không phải là cần cố để nhét hết tất cả các cái cảnh… đôi khi lại khiến cái intro nó bị dài quá. Đây là phần intro có thể nhét vào bất kỳ cái video nào" → độ dài theo hình mẫu kênh lớn; chỉ "những cái cảnh kiểu đẹp nhất và ấn tượng nhất… để nhấn mạnh vào"; thêm hiệu ứng chuyển cảnh cho thẩm mỹ; cảnh sẽ được thay dần khi David quay thêm cảnh đẹp. Nhạc "trích một cái đoạn nào mà nó đầy đủ câu từ", cuối intro có "1 đến 2 giây để nhạc bé dần" để nối sang âm thanh chính, không "đứt mạch về cảm xúc".
+5. **Lời David ngày 23/11/2026** (phần chèn intro vào video đã được thay bằng quyết định 30/11/2026 ở đầu tệp): "Không phải là cần cố để nhét hết tất cả các cái cảnh… đôi khi lại khiến cái intro nó bị dài quá. Đây là phần intro có thể nhét vào bất kỳ cái video nào" → độ dài 10–13 giây là quy cách hiện hành; chỉ "những cái cảnh kiểu đẹp nhất và ấn tượng nhất… để nhấn mạnh vào"; thêm hiệu ứng chuyển cảnh cho thẩm mỹ; cảnh sẽ được thay dần khi David quay thêm cảnh đẹp. Nhạc "trích một cái đoạn nào mà nó đầy đủ câu từ", cuối intro có "1 đến 2 giây để nhạc bé dần" để nối sang âm thanh chính, không "đứt mạch về cảm xúc".
 
 ## Nguyên lý
 Hình mẫu đã học và nhật ký: `knowledge-base/role-models/1-personal-image.md` mục 1.2, `2-video-content.md` mục 2.9.
 
-1. **Độ dài theo hình mẫu:** số liệu đo trên các tập thật ngày 23/11 — Mel Robbins Podcast: đoạn mở đầu hút người xem khoảng 52 giây rồi thẻ thương hiệu khoảng 4–5 giây; Tony Robbins Podcast: mở đầu khoảng 45 giây rồi thẻ tên khoảng 5 giây; Vietcetera "10.000 hours": mở đầu khoảng
-   57 giây rồi tít tập cộng logo động khoảng 10–11 giây; The Diary Of A CEO: 100 giây đầu toàn là đoạn mở đầu dựng từ câu nói. Các bài
-   hướng dẫn cũng cho thẻ thương hiệu 1–10 giây. Intro của David: **10–13 giây kể cả 2 giây nhạc nhỏ dần**, khoảng 8–10 cảnh, đặt sau đoạn mở đầu hút người xem của mỗi video.
-2. **Sang trọng nằm ở màu và sự tiết chế:** màu điện ảnh tối, ấm, ít màu, viền tối nhẹ, hạt phim rất nhẹ, khung 2,35:1. Học từ intro diễn giả John Sanei, Jacob Brown, Tony Robbins, Trần Hồng Hải; tránh mẫu rối mắt (hạt lấp lánh, hình khối dồn dập).
+1. **Độ dài:** hình mẫu giữ lại sau lần chấm 06/12/2026 (Mel Robbins thẻ khoảng 4–5 giây sau 52 giây mở đầu; The Diary Of A CEO, Dr. Wynn Tran, Have A Sip, Hieu Nguyen thẻ 0–5 giây hoặc không có thẻ) đều ngắn hơn intro của David. Quy cách hiện hành của intro đứng riêng: **10–13 giây kể cả 2 giây nhạc nhỏ dần**, khoảng 8–10 cảnh; không chèn vào video (mỗi video dùng intro riêng 3–6 giây ở khối mở đầu). Rút ngắn chỉ khi David quyết.
+2. **Sang trọng nằm ở màu và sự tiết chế:** màu điện ảnh tối, ấm, ít màu, viền tối nhẹ, hạt phim rất nhẹ, khung 2,35:1. Nguồn gốc từ intro diễn giả John Sanei, Jacob Brown, Tony Robbins, Trần Hồng Hải, nay không còn là căn cứ vì các đoạn đó có lượt xem thấp; giữ vì David đã duyệt bản 7; tránh mẫu rối mắt (hạt lấp lánh, hình khối dồn dập).
 3. **Nhân vật làm trung tâm, cảnh toàn, cảnh ấn tượng nhất:** David ở giữa khung hoặc là điểm nhìn chính; ưu tiên cảnh rộng thấy sân khấu, phòng đào tạo có học viên, phòng thu, ký kết, chia sẻ. Một **cảnh nhấn** (cảnh sân khấu lớn nhất) đặt đúng câu cao trào của lời bài hát: lóe trắng ấm, tia sáng tỏa từ giữa, quay chậm 0,6 lần, đẩy máy vào (cột `emphasized` trong bảng `SHOTS`).
 4. **Chuyển cảnh mềm, mỗi lần một kiểu khác** (bảng `SHOTS`, cột kiểu chuyển; mỗi lần dài 12 khung hình, nửa trước nửa sau điểm cắt):
    `bright` tan qua vệt sáng ấm · `zoom` phóng xuyên có nhòe · `slide` / `slideReverse` lướt ngang có nhòe · `diagonal-wipe` quét chéo mép mềm có đường sáng · `blur` mở nét dần · `ring` mở tròn từ giữa có vòng sáng · `rotate` xoay phóng nhẹ · `white-flash` lóe trắng ấm (chỉ cho cảnh nhấn)

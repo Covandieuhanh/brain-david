@@ -6,6 +6,12 @@ description: "Nhật ký hình mẫu: mỗi lần nghiên cứu một mục — 
 
 Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số mẫu · kết luận · áp dụng. Luật: [README](README.md).
 
+## 06/12/2026 — chấm lại hình mẫu trainer, giải pháp công nghệ, tài chính, chín kỹ năng kinh doanh, bộ não theo kết quả của chính sản phẩm
+- Câu hỏi: hình mẫu nào trong `4-people-trainer.md`, `5-ai-technology-solutions.md`, `6-finance.md`, `7-business-9-skills.md`, `8-brain-and-automation.md` có bằng chứng là kết quả của chính sản phẩm; mục nào còn trống thì tìm thêm.
+- Mẫu: video đo bằng `yt-dlp`, sách đo bằng số lượt chấm trên Goodreads (qua kết quả tìm kiếm vì trang chặn truy cập tự động), phần mềm mã nguồn mở đo bằng sao GitHub, phần mềm và dịch vụ đo bằng số khách và đánh giá của người dùng. Bỏ Cường Mê AI, Bonnie Low-Kramen, Phùng Văn Nam, sách "The Making of a Manager". Chuyển sang "chưa đo được": dịch vụ Athena, Văn phòng Thư ký Nhà Trắng, IAAP, Projects của Claude và GPT tuỳ chỉnh, thư viện mẫu Notion, Aristotle, Descartes, Deming, Boyd, Argyris, Kolb, bộ slide hội thảo Veltrix. Mở mới và đủ ít nhất năm hình mẫu: gói đào tạo kỹ năng AI, giải pháp số hoá cho doanh nghiệp nhỏ, kết nối, marketing, R&D, điều hành, tài chính, kinh doanh, chăm sóc khách hàng, trợ lý AI tự học, tổ chức tri thức cá nhân.
+- Kết luận: số người theo dõi chỉ ghi sau chữ "bối cảnh:"; CCL đứng đầu bảng xếp hạng Financial Times trong giai đoạn 2007–2018, không có tên năm 2026; phần "phong cách học" của Kolb bị bỏ vì cỡ hiệu ứng gần bằng 0. Còn dưới năm hình mẫu đo được: hợp tác môi giới hợp pháp, đàm phán, thư ký và trợ lý điều hành (nếu không tính BELAY).
+- Áp dụng: năm tệp hình mẫu trên; ghi chú căn cứ vào bot Sổ nhớ (`automation/notebook-bot/README.md`) và hướng dẫn chọn bố cục video.
+
 ## 06/12/2026 — chấm lại hình mẫu hình tượng cá nhân và nội dung video theo kết quả của chính sản phẩm
 - Câu hỏi: hình mẫu nào có bằng chứng là kết quả của chính sản phẩm (lượt xem, lượt thích, bình luận của từng video; trung vị lượt xem 12 video gần nhất của kênh), không phải số người theo dõi; tìm thêm hình mẫu cho định vị, intro thương hiệu, thumbnail, nhạc nền.
 - Mẫu: đo khoảng 75 dòng trên trang kênh và trang video YouTube; bỏ 20 dòng (bốn đoạn giới thiệu diễn giả, Tony Robbins Podcast, Vietcetera "10.000 hours", Daily Stoic, Nguyễn Hữu Trí ở bộ nhận diện kênh, Huy Luong, video ngắn của Ali Abdaal, Alex Hormozi, Matt Wolfe, Cường Mê AI, Sang Huỳnh, Audio Library, Epidemic Pop, ba kênh định vị Việt Nam); thêm 21 dòng mới.

@@ -62,4 +62,4 @@ THUMBNAIL_ICON=list THUMBNAIL_TAG=PODCAST zsh edit-video-by-style/scripts/thumbn
 
 `THUMBNAIL_ICON` = `list` hoặc tên trong `ICONS` của `asset-library/icons.jsx` (puzzle, target, people, tree...). Khi thiếu hình phù hợp, người dựng vẽ thêm vào `ICONS`. Nền và hình nằm ở `assets/thumbnail-template/podcast-visuals.jsx`.
 
-**Căn cứ:** 5 kênh podcast không mặt có lượt xem cao (Better Version, Tri Kỷ Cảm Xúc, Hieu Nguyen, Vì sao thế nhỉ!, Tư Duy Và Sách) đều dùng hình theo nội dung cộng câu ngắn. Chỉ là mẫu nhỏ, có thể thử thêm bằng Test & Compare của YouTube.
+**Căn cứ:** chưa đo theo kết quả của chính tập (chấm lại 06/12/2026): 5 kênh podcast không mặt (Better Version, Tri Kỷ Cảm Xúc, Hieu Nguyen, Vì sao thế nhỉ!, Tư Duy Và Sách) dùng hình theo nội dung cộng câu ngắn, nhưng chưa ghi tập cụ thể và số đo của tập; Tri Kỷ Cảm Xúc đã bị loại ở mục bộ nhận diện kênh. Chỉ là mẫu nhỏ, có thể thử thêm bằng Test & Compare của YouTube.

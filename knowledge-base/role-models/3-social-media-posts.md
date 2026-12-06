@@ -45,7 +45,7 @@ Chấm lại ngày 06/12/2026 theo bản đồ hình mẫu điểm 8 "Bằng ch�
 
 | Hình mẫu và bài cụ thể | Bằng chứng của chính bài | Vì sao không lấy |
 |---|---|---|
-| Phạm Thành Long (Việt Nam), tranh hai ô "Tôi nghĩ nó sẽ thế này" và "Nhưng thực tế thường là" | 126 lượt bày tỏ cảm xúc, 9 bình luận, 19 lượt chia sẻ; bối cảnh: 2,1 triệu người theo dõi | kết quả thấp nhất trong các bài đã đo có số; đây là hình mẫu mà kiểu tranh hai khung của bài hằng ngày từng dựa vào |
+| Phạm Thành Long (Việt Nam), tranh hai ô "Tôi nghĩ nó sẽ thế này" và "Nhưng thực tế thường là" | 126 lượt bày tỏ cảm xúc, 9 bình luận, 19 lượt chia sẻ; bối cảnh: 2,1 triệu người theo dõi | thuộc nhóm kết quả thấp; đây là hình mẫu mà kiểu tranh hai khung của bài hằng ngày từng dựa vào |
 | Phạm Thành Long (Việt Nam), thẻ chữ nền giấy | 358 lượt bày tỏ cảm xúc, 21 bình luận | thấp hơn rõ so với thẻ chữ của Simon Sinek cùng kiểu |
 | Liz Fosslien, tranh hai khung "quản lý vi mô" và "dẫn dắt" | 101 lượt bày tỏ cảm xúc, 1 bình luận, 6 lượt chia sẻ (06/12/2026) | cùng tác giả, cùng nét vẽ với bài 1,9 nghìn lượt mà kết quả thấp: hai khung minh hoạ một cảnh công việc kèm nhãn khái niệm không chạm cảm xúc người xem |
 | Tom Fishburne, trang "Marketoonist" (quốc tế), tranh hoạt hình cảnh văn phòng có lời thoại | 49, 32 và 38 lượt bày tỏ cảm xúc ở ba bài gần nhất (06/12/2026) | tranh cảnh kinh doanh có lời thoại cho dân văn phòng: kết quả đều thấp |
