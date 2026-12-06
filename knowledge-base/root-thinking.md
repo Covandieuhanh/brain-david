@@ -81,7 +81,7 @@ Sau bước Thực thi có hai trạng thái: **Kết quả** hoặc **Vấn đ�
 - **Chẩn đoán trước khi đổi** (Dalio; Toyota): hỏi "vì sao" cho tới khi tìm ra nguyên nhân gốc sửa được; dựa vào ba phạm trù để biết hỏi theo hướng nào.
   **Kiểm tra tại hiện trường**: xem chính sản phẩm, chính khung hình, chính lời khách hàng, không đoán từ báo cáo.
 - **Khi bế tắc thì giải bài toán nhỏ hơn hoặc bài toán tương tự đã giải** (Pólya): việc này chính là tra [hình mẫu](role-models/README.md).
-- **Nhìn lại sau kết quả** (Pólya, Deming): khi đã có kết quả thì rút ra cách làm dùng lại được — quy trình gốc bước 7 ghi nháp vào sổ việc phát sinh, lặp lần thứ hai mà đạt thì thành quy trình.
+- **Nhìn lại sau kết quả** (Pólya, Deming): khi đã có kết quả thì rút ra cách làm dùng lại được — kết quả đạt thì cách làm đó chính là giải pháp tốt hiện tại, bước ghi lại của quy trình gốc viết ngay cách làm đó thành quy trình giải pháp (xem đoạn "Giải pháp đạt thành quy trình" ở khối Học và thay đổi).
 - **Vấn đề lặp lại sau khi đã sửa** nghĩa là người làm đang sửa ở đòn bẩy yếu (Meadows) hoặc cách nhìn sai (Boyd): xét ở tầng cao hơn, xem lại giả định, mục tiêu của hệ thống, hay cách mình đang nhìn vấn đề.
 - **Đổi mục tiêu là quyết định riêng của David**, không phải lối thoát khi gặp vướng mắc: AI trình David, chờ vài ngày (`david.md` mục 2 "Cách David làm việc").
 
@@ -99,6 +99,11 @@ Sau bước Thực thi có hai trạng thái: **Kết quả** hoặc **Vấn đ�
 |---|---|---|---|
 | **Bộ não học** (trục tri thức) | David cung cấp thông tin, chỉnh cách hiểu hoặc giao nguồn để bộ não học | áp dụng vào việc thực tế | lần sau xử lý đúng hơn, có đầu ra hoặc bài kiểm làm bằng chứng |
 | **David dạy học viên** | bộ não hỗ trợ David tạo tài liệu hoặc gói đào tạo | học viên áp dụng vào việc của chính họ | học viên làm khác đi và tự tạo ra kết quả, không cần David (thước đo nghề, `david.md` mục 1 "David là ai") |
+
+**Giải pháp đạt thành quy trình** (David xác nhận hai lần ngày 06/12/2026): khối Hành động và khối Học và thay đổi nối với nhau thành một vòng cải tiến không dừng.
+- **Vấn đề → Giải pháp → Kết quả:** cách làm nào đạt kết quả nghĩa là cách làm đó hiện là giải pháp tốt. Lần sau gặp vấn đề tương tự thì mang giải pháp đó ra dùng, nên giải pháp đó chính là quy trình xử lý vấn đề đó. Vì vậy, việc nào ra kết quả mà phiếu chấm đạt thì AI viết ngay cách làm thành quy trình giải pháp trong cây quy trình (`process-tree.md`, mục "Việc chưa có quy trình trong cây").
+- **Đào tạo → Áp dụng → Thay đổi:** quy trình giải pháp đã có kết quả nên được dùng để đào tạo, thành skill. Lần sau áp dụng quy trình đó cho vấn đề tương tự. Áp dụng rồi mà vẫn cần cải tiến thêm thì đó là bước thay đổi: AI sửa bổ sung vào chính quy trình đó, không viết quy trình mới song song.
+- Vòng này lặp lại sau mỗi lần áp dụng, nên tư duy, logic và mọi giải pháp ngày càng được cải tiến.
 
 **Nguyên lý (bổ sung từ thế giới):**
 - **Giữa áp dụng và thay đổi phải có bước nhìn lại có chủ đích** (Kolb): trải nghiệm cụ thể → quan sát suy ngẫm → khái quát → thử lại.
@@ -151,7 +156,7 @@ Quy trình gốc 7 bước ([process-tree.md](../process-tree.md) mục 0 "Gốc
 | 3. Trình kế hoạch hoặc qua điểm duyệt kế hoạch bốn phần | Dùng khối Hành động khi David yêu cầu bản kế hoạch hoặc quy trình yêu cầu điểm duyệt kế hoạch bốn phần. R&D giúp kiểm phương án và giả định. |
 | 4. Làm từng bước | khối 2 (Hành động): khi phát sinh vấn đề thì dùng phép thử hai loại vấn đề |
 | 5–6. Tự rà soát, bàn giao kèm so sánh với hình mẫu | khối 4 (Nghiên cứu và phát triển) câu 5, khối 2 (Hành động) "nhìn lại" |
-| 7. Ghi lại, push lên GitHub | khối 3 (Học và thay đổi): thay đổi — sửa đúng nguồn, câu kiểm, việc lặp lần thứ hai mà đạt thì thành quy trình |
+| 7. Ghi lại, push lên GitHub | khối 3 (Học và thay đổi): thay đổi — sửa đúng nguồn, câu kiểm, việc ra kết quả đạt thì viết ngay thành quy trình giải pháp |
 
 ## 6. Điểm nối để phát triển trên gốc
 

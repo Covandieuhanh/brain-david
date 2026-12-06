@@ -1,10 +1,10 @@
 ---
-description: "Sổ việc phát sinh: mỗi loại việc chưa có quy trình một dòng (lần làm, ngày, phiếu chấm, nơi ghi nháp cách làm); cùng loại việc tới lần thứ hai mà phiếu chấm đạt thì AI tự viết thành quy trình và thêm vào cây quy trình."
+description: "Sổ việc phát sinh: mỗi loại việc chưa có quy trình mà chưa đạt kết quả một dòng (lần làm, ngày, phiếu chấm, nơi ghi nháp cách làm), để lần sau làm tiếp; việc ra kết quả mà phiếu chấm đạt thì AI viết ngay thành quy trình giải pháp, không ghi nháp ở đây."
 ---
 
 # Sổ việc phát sinh
 
-Luật nằm ở [cây quy trình](../process-tree.md) mục 2: việc chưa có quy trình thì lần làm đầu tiên AI ghi nháp cách làm vào sổ này. Cùng loại việc làm tới lần thứ hai mà phiếu chấm đạt (`knowledge-base/business-model.md` mục 5b "Phiếu chấm ba phạm trù cho mọi đầu ra giao David"), AI tự viết cách làm thành quy trình, thêm vào cây quy trình, chuyển dòng xuống mục "Đã thành quy trình" và báo David trong kết quả.
+Luật nằm ở [cây quy trình](../process-tree.md) mục 2: việc chưa có quy trình mà ra kết quả, phiếu chấm đạt (`knowledge-base/business-model.md` mục 5b "Phiếu chấm ba phạm trù cho mọi đầu ra giao David"), thì AI viết ngay cách làm thành quy trình giải pháp, thêm vào cây quy trình và báo David trong kết quả. Sổ này chỉ ghi những việc chưa đạt, để lần sau làm tiếp; khi việc đó đạt thì AI viết thành quy trình và chuyển dòng xuống mục "Đã thành quy trình". Các dòng ghi phiếu chấm đạt trước ngày 06/12/2026 là theo luật cũ và đang chờ viết thành quy trình giải pháp.
 
 Cách ghi một dòng:
 - **Loại việc:** tên chung của việc, đủ để nhận ra lần sau là cùng loại (ví dụ "tổng hợp nỗi đau khách hàng từ nhiều nguồn").

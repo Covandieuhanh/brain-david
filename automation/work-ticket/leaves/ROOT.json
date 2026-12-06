@@ -79,9 +79,9 @@
   },
   {
    "id": "write-back",
-   "name": "Ghi lại: việc chưa có quy trình thì ghi nháp hoặc tự thành quy trình, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
    "command": "bash {REPO}/automation/sync.sh --push",
-   "note": "đã ghi ở đâu · việc chưa có quy trình: dòng trong sổ việc phát sinh projects/new-task-log.md (lần thứ hai mà phiếu chấm đạt thì tên quy trình mới) · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub",
    "read": [
     "{REPO}/projects/new-task-log.md"
    ]

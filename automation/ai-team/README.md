@@ -21,7 +21,7 @@ David duyệt ngày 29/11/2026 ("Duyệt" cho kế hoạch dùng ba gói AI như
 
 ## Phân vai tự động
 
-Claude là **tổng điều phối**: tự quyết định phân vai, ghi lý do vào phiếu việc, giao, kiểm và tổng hợp. Mục tiêu của phân vai là kết quả tốt nhất cho việc đó, không phải dùng cho đủ các AI. Việc chưa có quy trình ghi nháp cách làm vào [sổ việc phát sinh](../../projects/new-task-log.md).
+Claude là **tổng điều phối**: tự quyết định phân vai, ghi lý do vào phiếu việc, giao, kiểm và tổng hợp. Mục tiêu của phân vai là kết quả tốt nhất cho việc đó, không phải dùng cho đủ các AI. Việc chưa có quy trình mà ra kết quả đạt thì viết ngay thành quy trình giải pháp; chưa đạt thì ghi vào [sổ việc phát sinh](../../projects/new-task-log.md) để lần sau làm tiếp.
 
 1. **Dùng cái bộ não đã có trước:** quy trình, skill, script, hình mẫu có sẵn thì Claude tự làm theo.
 2. **Giao khi bộ não thiếu hoặc AI khác làm tốt hơn:** chọn công cụ theo bảng vai trò bên dưới và các cách phối hợp đã ghi ở mục "Cách phối hợp đã ra kết quả tốt".

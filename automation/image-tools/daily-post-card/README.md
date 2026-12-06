@@ -4,7 +4,7 @@ description: "Khuôn ảnh thẻ bài hằng ngày cho trang Facebook giải ph�
 
 # Ảnh thẻ bài hằng ngày cho trang Facebook
 
-Định hướng trang: `knowledge-base/career-strategy.md`, đoạn về trang Facebook "Giải pháp công nghệ cho doanh nhân". Đăng bài: quy trình quản lý trang Facebook qua Graph API (mã E4, `skills/facebook-page/SKILL.md`). Cách làm còn ở dạng nháp trong sổ việc phát sinh (`projects/new-task-log.md`), lần làm thứ hai đạt thì viết thành quy trình.
+Định hướng trang: `knowledge-base/career-strategy.md`, đoạn về trang Facebook "Giải pháp công nghệ cho doanh nhân". Đăng bài: quy trình quản lý trang Facebook qua Graph API (mã E4, `skills/facebook-page/SKILL.md`). Cách làm còn ở dạng nháp trong sổ việc phát sinh (`projects/new-task-log.md`); khi phiếu chấm đạt thì viết ngay thành quy trình giải pháp.
 
 ## Một bài gồm gì
 
