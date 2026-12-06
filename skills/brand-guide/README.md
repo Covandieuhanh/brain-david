@@ -6,6 +6,8 @@ description: "Hướng dẫn nhận diện thương hiệu David Cường - Cố
 
 Một nguồn duy nhất cho mọi thứ người xem nhìn thấy và nhận ra David: tên, chức danh, màu, phông chữ, dấu nhận diện, giọng. Khuôn ảnh và khuôn video đọc giá trị từ [brand-tokens.json](brand-tokens.json); đổi một giá trị ở đó thì mọi khuôn đổi theo. Định vị gốc: [david.md](../../knowledge-base/david.md) mục 1 "David là ai", [career-strategy.md](../../knowledge-base/career-strategy.md) đoạn "Bài giới thiệu bản thân".
 
+**Phạm vi dùng bộ nhận diện này** (David 06/12/2026): bộ nhận diện David Cường chỉ dùng trên sản phẩm cá nhân của David không liên quan tới người khác, như kênh, trang Facebook, ảnh bài, slide và video của chính David. Sản phẩm làm cho khách hàng (ứng dụng, trang web, slide, tài liệu, giải pháp giao hay bán cho khách, kể cả sản phẩm David tự xây để khách dùng) thì thẩm mỹ chọn theo khách hàng và người trả tiền: có bộ nhận diện của khách thì dùng bộ đó, chưa có thì chọn theo ngành và người dùng của khách; không đặt màu, phông, dấu nhận diện hay tên David Cường lên sản phẩm đó.
+
 Sửa tên, chức danh, màu chủ đạo hay dấu nhận diện là sửa thông tin về David: AI luôn hỏi David trước (luật bốn bước làm việc trong `AGENTS.md`, điểm "Luôn hỏi trước").
 
 ## 1. Tên và chức danh
@@ -76,8 +78,8 @@ Khuôn ảnh bìa trang ngành: [automation/image-tools/industry-page/](../../au
 
 | Kênh | Ảnh đại diện | Ảnh bìa | Tên hiện | Mô tả ngắn |
 |---|---|---|---|---|
-| Trang Facebook chính | ảnh chân dung, viền hoặc nền màu cam | một trong ba hướng ảnh bìa David chọn | Giải pháp công nghệ cho doanh nhân | chức danh đầy đủ và câu về đội ngũ |
-| Facebook cá nhân | cùng ảnh đại diện với trang chính | cùng ảnh bìa với trang chính | tên tài khoản do David tự đổi | bản 5 giây |
+| Trang Facebook chính (kênh chung, David xác nhận hai lần ngày 06/12/2026) | dấu thương hiệu của kênh chung Giải pháp công nghệ cho doanh nhân, có logo đối tác Veltrix, không dùng ảnh David | một trong ba hướng ảnh bìa kênh chung David chọn, có logo Veltrix | Giải pháp công nghệ cho doanh nhân | chức danh đầy đủ và câu về đội ngũ |
+| Facebook cá nhân | ảnh chân dung David, viền hoặc nền màu cam (không dùng chung với trang) | ảnh bìa cá nhân riêng, không dùng chung với trang | tên tài khoản do David tự đổi | bản 5 giây |
 | YouTube (kênh công khai hướng giải pháp công nghệ, tên hiện tại "David Trần - Trainer định hướng" giữ tới khi David tự đổi) | cùng ảnh đại diện | ảnh bìa khổ kênh, cùng hướng với Facebook | tên đích: David Cường - Cố vấn công nghệ | chỉnh sau khi David chọn hướng ảnh bìa |
 | TikTok `@giaiphapchodoanhnhan` (tài khoản mới, thay tài khoản cũ @davidsuckhoe) | ảnh chân dung cười nền nâu đồng David chọn ngày 05/12/2026 | không có | David Cường · Cố vấn công nghệ (TikTok chỉ cho đổi tên hiện 7 ngày một lần) | "Doanh nghiệp đưa công nghệ vào việc thật" xuống dòng "Bình luận số hoá nhận phiếu chẩn đoán" |
 | Đoạn mở đầu video | không có | không có | DAVID CƯỜNG | không có |
