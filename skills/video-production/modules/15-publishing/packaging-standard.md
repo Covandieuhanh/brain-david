@@ -8,6 +8,8 @@ description: "Tiêu chuẩn đóng gói video của David: ý tưởng, tiêu đ
 > Nguồn kiến thức: lời giảng kênh Aprilynne Alter (`../../layout-design/reference-sources/aprilynne-alter-youtube-lessons-2026-11-30.md`). Nguồn hình: ảnh bìa video ngắn Sang Huỳnh (`../../layout-design/reference-sources/sang-huynh-thumbnail-2026-11-30.md`).
 > Luật thumbnail: khối thumbnail (khối 14). Luật kênh (lịch, bình luận ghim, bài Mời): khối phát hành (khối 15).
 
+**Người xem là ưu tiên số một** (David nhắc ngày 06/12/2026): người xem nhìn thumbnail và tiêu đề là hiểu ngay vấn đề của chính mình mà video giải quyết. Claude được tự do sáng tạo hình, bố cục và chữ, nhưng mọi lựa chọn đi từ góc nhìn của người xem và khách hàng: họ đang khổ gì, đang cần gì; nội dung, tiêu đề và thumbnail phải giải quyết đúng nỗi đau và nhu cầu đó, không đi từ điều người làm muốn nói.
+
 ## 1. Thứ tự làm
 
 Đóng gói làm **trước hoặc ngay khi lọc ý tưởng**, không sát giờ đăng: ý tưởng không viết được tiêu đề và thumbnail mạnh thì ý tưởng còn yếu (khối 00).
