@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Máy chủ của trang thiết kế giải pháp: khách kể vấn đề, trang gợi ý ba giải pháp trong chín giải pháp theo chín số.
 
-Chạy: python3 -I server.py [--host 127.0.0.1] [--port 8794]
+Chạy: python3 -I server.py [--host 127.0.0.1] [--port 8794] [--allowed-host <tên miền>] [--leads-file <tệp ngoài repo>]
+Trên Windows: py -3 -I server.py … (cách cài lịch tự chạy ở run-windows.bat và install-windows.ps1).
 - GET /            trang index.html
 - GET /app.js      mã JavaScript của trang (tách riêng để chính sách bảo mật nội dung chặn mọi mã nội tuyến)
 - GET /questions   chín câu chọn nhanh
@@ -35,7 +36,7 @@ STATIC_FILES = {
     '/app.js': ((FOLDER / 'app.js').read_bytes(), 'text/javascript; charset=utf-8'),
     '/questions': (json.dumps(questions(), ensure_ascii=False).encode('utf-8'), 'application/json; charset=utf-8'),
 }
-LEADS_FILE = Path.home() / 'Documents' / '1-career' / 'solution-designer' / 'data' / 'leads.jsonl'
+LEADS_FILE = (Path.home() / 'Documents' / '1-career' / 'solution-designer' / 'data' / 'leads.jsonl').resolve()
 LEADS_PER_MINUTE = 3
 LEADS_PER_DAY = 200
 ALLOWED_HOSTS = {'127.0.0.1:8794', 'localhost:8794'}
@@ -168,7 +169,7 @@ def save_lead(data):
             raise InputError('Hệ thống đang bận. Vui lòng thử lại sau.')
         lead_day_counter['count'] += 1
         descriptor = os.open(LEADS_FILE, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
-        with os.fdopen(descriptor, 'a', encoding='utf-8') as file:
+        with os.fdopen(descriptor, 'a', encoding='utf-8', newline='\n') as file:
             file.write(json.dumps(record, ensure_ascii=True) + '\n')  # chỉ ký tự ASCII: không ký tự nào cắt dòng ngầm
 
 
@@ -341,9 +342,17 @@ def main():
     parser = argparse.ArgumentParser(description='Máy chủ trang thiết kế giải pháp')
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=8794)
+    parser.add_argument('--leads-file', default='',
+                        help='tệp lưu thông tin khách để lại, đặt ngoài repo (mặc định ~/Documents/1-career/solution-designer/data/leads.jsonl)')
     parser.add_argument('--allowed-host', action='append', default=[],
                         help='tên miền công khai được phép (ví dụ giaiphap.nhanviec.vn), lặp lại được')
     arguments = parser.parse_args()
+    global LEADS_FILE
+    if arguments.leads_file:
+        LEADS_FILE = Path(arguments.leads_file).expanduser().resolve()
+    repository_folder = FOLDER.parent.parent
+    if LEADS_FILE.is_relative_to(repository_folder):
+        sys.exit('Tệp dữ liệu khách không được nằm trong repo bộ não; hãy chọn thư mục ngoài repo.')
     ALLOWED_HOSTS.update({f'127.0.0.1:{arguments.port}', f'localhost:{arguments.port}'})
     ALLOWED_HOSTS.update(host.strip().lower() for host in arguments.allowed_host)
     server = LimitedServer((arguments.host, arguments.port), Handler)
