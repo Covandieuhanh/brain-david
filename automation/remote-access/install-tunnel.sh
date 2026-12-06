@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bộ cài đường hầm Cloudflare cho Mac chính: mở các trang chạy trên máy ra tên miền nhanviec.vn.
+# Bộ cài đường hầm Cloudflare cho Mac chính: mở các trang chạy trên máy ra tên miền david.vn (tên miền chính từ 06/12/2026).
 # Mọi địa chỉ đều nằm sau cổng đăng nhập Cloudflare Access (ứng dụng mac-main-pages, chỉ email của David).
 # Cách dùng: bash automation/remote-access/install-tunnel.sh
 # Điều kiện: đã có cloudflared, đã đăng nhập (tệp ~/.cloudflared/cert.pem), đã tạo đường hầm mac-main.
@@ -7,13 +7,18 @@
 set -euo pipefail
 
 TUNNEL_NAME="mac-main"
-DOMAIN="nhanviec.vn"
+# Tên miền: david.vn là tên miền chính. nhanviec.vn là tên miền cũ, còn chạy song song tới khi David đồng ý bỏ;
+# khi bỏ thì xoá nhanviec.vn khỏi danh sách, chạy lại bộ cài, rồi xoá bản ghi trên Cloudflare (hỏi David trước).
+DOMAINS=("david.vn" "nhanviec.vn")
+# Tệp đăng nhập ~/.cloudflared/cert.pem chỉ gắn với một vùng tên miền, nên lệnh gắn địa chỉ chỉ chạy cho vùng đó.
+# Vùng khác (david.vn) thì tạo bản ghi CNAME trên trang Cloudflare: tên miền con trỏ <mã đường hầm>.cfargotunnel.com, bật Proxied.
+CERTIFICATE_ZONE="nhanviec.vn"
 # Danh sách địa chỉ: tên miền con, cổng trang chạy trên máy, và tên máy gửi kèm yêu cầu.
 # Tên miền con của trang là sản phẩm thì dùng đúng tên sản phẩm David chốt, viết liền không dấu (tên riêng, David chốt 06/12/2026):
 # thuky là trang tổng ba phạm trù của bot Thư ký, quantri4buoc là nền tảng Quản trị 4 bước, thietkegiaiphap là trang thiết kế giải pháp.
 # "localhost": trang chỉ nhận tên máy localhost. "keep": giữ nguyên tên miền công khai, vì trang đó so tên miền với trường Origin
-# khi nhận biểu mẫu: trang thiết kế giải pháp được cài cờ --allowed-host thietkegiaiphap.nhanviec.vn (automation/solution-designer/install-website.sh),
-# Quản trị 4 bước được cài cờ --allowed-host quantri4buoc.nhanviec.vn (automation/remote-access/install-four-steps-service.sh).
+# khi nhận biểu mẫu: trang thiết kế giải pháp được cài cờ --allowed-host thietkegiaiphap trên từng tên miền (automation/solution-designer/install-website.sh),
+# Quản trị 4 bước được cài cờ --allowed-host quantri4buoc trên từng tên miền (automation/remote-access/install-four-steps-service.sh).
 # Luôn trỏ 127.0.0.1, không dùng localhost, vì localhost có thể phân giải thành ::1.
 ROUTES=(
   "thuky 8780 localhost"
@@ -40,9 +45,10 @@ fi
   echo "tunnel: $TUNNEL_ID"
   echo "credentials-file: $CONFIG_DIR/$TUNNEL_ID.json"
   echo "ingress:"
+  for domain in "${DOMAINS[@]}"; do
   for route in "${ROUTES[@]}"; do
     set -- $route
-    echo "  - hostname: $1.$DOMAIN"
+    echo "  - hostname: $1.$domain"
     echo "    service: http://127.0.0.1:$2"
     echo "    originRequest:"
     [ "$3" = "localhost" ] && echo "      httpHostHeader: localhost"
@@ -51,14 +57,15 @@ fi
     echo "        teamName: $ACCESS_TEAM_NAME"
     echo "        audTag: [$ACCESS_AUDIENCE_TAG]"
   done
+  done
   echo "  - service: http_status:404"
 } > "$CONFIG_DIR/config.yml"
 "$CLOUDFLARED" tunnel --config "$CONFIG_DIR/config.yml" ingress validate
 
-# Gắn địa chỉ: chỉ chạy sau khi cổng đăng nhập Access cho *.nhanviec.vn đã bật.
+# Gắn địa chỉ: chỉ chạy sau khi cổng đăng nhập Access cho tên miền đó đã bật (ứng dụng mac-main-pages có *.<tên miền>).
 for route in "${ROUTES[@]}"; do
   set -- $route
-  "$CLOUDFLARED" tunnel route dns --overwrite-dns "$TUNNEL_NAME" "$1.$DOMAIN" 2>&1 | tail -1
+  "$CLOUDFLARED" tunnel route dns --overwrite-dns "$TUNNEL_NAME" "$1.$CERTIFICATE_ZONE" 2>&1 | tail -1
 done
 
 cat > "$PLIST" <<PLIST
