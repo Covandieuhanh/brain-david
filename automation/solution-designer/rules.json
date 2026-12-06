@@ -5,9 +5,9 @@
   "minimum_score": 3,
   "minimum_text_characters": 12,
   "priority_labels": [
-   "Ưu tiên một: làm ngay",
-   "Ưu tiên hai: làm tiếp theo",
-   "Ưu tiên ba: chuẩn bị"
+   "Ưu tiên một: thực thi ngay",
+   "Ưu tiên hai: thực thi tiếp theo",
+   "Ưu tiên ba: chuẩn bị nền tảng"
   ]
  },
  "solutions": [
@@ -16,14 +16,14 @@
    "name": "Kết nối",
    "category": "Tài chính",
    "tier": "Nhận biết",
-   "market_name": "Tìm khách mới, không sót tin nhắn, thu tiền về",
-   "benefit": "Không sót khách nào đang chờ trả lời, tiền khách hẹn trả có người nhắc, và biết rõ 5 cơ hội ra tiền trong tháng tới.",
+   "market_name": "Tìm khách hàng mới, không bỏ sót tin nhắn, thu hồi công nợ",
+   "benefit": "Không bỏ sót khách hàng nào đang chờ phản hồi, công nợ có người phụ trách nhắc, và nắm rõ 5 cơ hội tạo doanh thu trong tháng tới.",
    "seven_days": [
-    "Gom khách nhắn từ mọi nơi về một bảng, mỗi người một dòng.",
-    "Ghi ra các khoản khách hẹn trả, kèm câu nhắc soạn sẵn.",
-    "Viết ra 5 cơ hội có thể ra tiền trong tháng, mỗi cơ hội một người lo."
+    "Tổng hợp khách hàng nhắn tin từ mọi kênh vào một bảng, mỗi khách hàng một dòng.",
+    "Liệt kê các khoản công nợ khách hàng hẹn trả, kèm mẫu tin nhắc soạn sẵn.",
+    "Liệt kê 5 cơ hội tạo doanh thu trong tháng, mỗi cơ hội có một người phụ trách."
    ],
-   "question": "Khách mới nhắn từ nhiều nơi nên hay bị sót, hoặc tiền khách hẹn trả chưa thu về.",
+   "question": "Khách hàng nhắn tin từ nhiều kênh nên hay bị bỏ sót, hoặc công nợ khách hàng hẹn trả chưa thu hồi được.",
    "keywords": {
     "inbox": 3,
     "tin nhắn": 2,
@@ -77,14 +77,14 @@
    "name": "Đàm phán",
    "category": "Con người",
    "tier": "Nhận biết",
-   "market_name": "Thoả thuận giá, chia phần trăm, làm hợp đồng",
-   "benefit": "Biết trước mức giá mình muốn, mức chấp nhận được và mức phải dừng; ăn chia tính rõ ràng; điều hai bên đã đồng ý được ghi lại.",
+   "market_name": "Đàm phán giá, phân chia lợi ích, soạn hợp đồng",
+   "benefit": "Xác định trước mức giá mục tiêu, mức chấp nhận được và mức dừng; phân chia lợi ích minh bạch; mọi cam kết của hai bên được ghi nhận bằng văn bản.",
    "seven_days": [
-    "Ghi ra các cuộc thoả thuận đang dở, mỗi cuộc ai quyết, hạn khi nào.",
-    "Với cuộc quan trọng nhất, viết ba mức: mong muốn, chấp nhận, dừng.",
-    "Ghi lại các lời hứa của hai bên và đặt lịch nhắc."
+    "Liệt kê các thoả thuận chưa hoàn tất, mỗi thoả thuận ghi người quyết định và hạn chót.",
+    "Với thoả thuận quan trọng nhất, xác định ba mức: mục tiêu, chấp nhận được, dừng.",
+    "Ghi nhận cam kết của hai bên và đặt lịch nhắc theo dõi."
    ],
-   "question": "Hay phải thoả thuận giá, chia phần trăm hoặc làm hợp đồng với khách và đối tác.",
+   "question": "Doanh nghiệp thường xuyên phải đàm phán giá, phân chia lợi ích hoặc ký hợp đồng với khách hàng và đối tác.",
    "keywords": {
     "đàm phán": 3,
     "thương lượng": 3,
@@ -115,14 +115,14 @@
    "name": "Marketing",
    "category": "Thị trường",
    "tier": "Nhận biết",
-   "market_name": "Quảng cáo, đăng bài, xây thương hiệu",
-   "benefit": "Biết mỗi đồng quảng cáo mang về bao nhiêu người hỏi, biết rõ mình nói với ai, và có sẵn bài đăng cho cả tuần.",
+   "market_name": "Quảng cáo, nội dung, xây dựng thương hiệu",
+   "benefit": "Đo được mỗi đồng quảng cáo mang về bao nhiêu khách hàng tiềm năng, xác định rõ khách hàng mục tiêu, và có sẵn nội dung đăng cho cả tuần.",
    "seven_days": [
-    "Ghi ra tháng trước chi bao nhiêu cho từng kênh và có bao nhiêu người hỏi.",
-    "Tả rõ một nhóm khách chính: họ là ai, họ lo gì.",
-    "Soạn sẵn bài đăng 7 ngày cho hai kênh."
+    "Thống kê chi phí tháng trước của từng kênh và số khách hàng tiềm năng mỗi kênh mang về.",
+    "Mô tả rõ một nhóm khách hàng mục tiêu: họ là ai, vấn đề họ đang gặp là gì.",
+    "Soạn sẵn nội dung đăng 7 ngày cho hai kênh chính."
    ],
-   "question": "Chi tiền quảng cáo, đăng bài mà ít người biết tới, hoặc không rõ kênh nào hiệu quả.",
+   "question": "Doanh nghiệp chi cho quảng cáo và đăng nội dung nhưng tiếp cận được ít khách hàng mục tiêu, hoặc chưa đo lường được hiệu quả của từng kênh.",
    "keywords": {
     "quảng cáo": 3,
     "marketing": 3,
@@ -155,14 +155,14 @@
    "name": "Bán hàng",
    "category": "Tài chính",
    "tier": "Thấu hiểu",
-   "market_name": "Theo khách tới chốt đơn, biết trước doanh thu",
-   "benefit": "Mỗi khách đang hỏi có người theo và có việc tiếp theo, biết trước tháng này thu được khoảng bao nhiêu, tiền cọc và tiền còn nợ nằm một chỗ.",
+   "market_name": "Theo dõi khách hàng đến khi chốt đơn, dự báo doanh thu",
+   "benefit": "Mỗi khách hàng tiềm năng có người phụ trách và bước tiếp theo rõ ràng, dự báo được doanh thu tháng này, tiền đặt cọc và công nợ được quản lý tập trung.",
    "seven_days": [
-    "Gom mọi khách đang hỏi vào một danh sách, bỏ trùng.",
-    "Ghi mỗi khách đang ở bước nào và việc tiếp theo là gì.",
-    "Ghi tiền cọc và tiền còn nợ, khoản quá hạn đứng đầu."
+    "Tổng hợp mọi khách hàng tiềm năng đang hỏi vào một danh sách, loại bỏ trùng lặp.",
+    "Ghi rõ mỗi khách hàng tiềm năng đang ở giai đoạn nào, ai phụ trách và bước tiếp theo là gì.",
+    "Ghi nhận tiền đặt cọc và công nợ, khoản quá hạn xếp lên đầu."
    ],
-   "question": "Khách hỏi giá rồi im, không ai theo, không biết tháng này bán được bao nhiêu.",
+   "question": "Khách hàng tiềm năng hỏi giá rồi không phản hồi, không có người phụ trách theo dõi, doanh nghiệp không dự báo được doanh thu tháng này.",
    "keywords": {
     "chốt đơn": 3,
     "lên đơn": 3,
@@ -201,14 +201,14 @@
    "name": "Nghiên cứu và phát triển",
    "category": "Thị trường",
    "tier": "Thấu hiểu",
-   "market_name": "Thử giá, ra sản phẩm mới có số liệu",
-   "benefit": "Biết món nào lãi thật, khách đang phàn nàn điều gì, và chọn ra đúng ba việc nên cải tiến dựa trên số liệu thật.",
+   "market_name": "Thử nghiệm giá, phát triển sản phẩm mới dựa trên số liệu",
+   "benefit": "Biết sản phẩm nào thực sự có lợi nhuận, khách hàng đang phàn nàn điều gì, và chọn đúng ba điểm cần cải tiến dựa trên số liệu thực tế.",
    "seven_days": [
-    "Tính mỗi sản phẩm, dịch vụ lãi bao nhiêu sau khi trừ chi phí.",
-    "Đếm khách hay phàn nàn và góp ý điều gì nhiều nhất.",
-    "So sánh giá và cách làm với ba đối thủ gần nhất."
+    "Tính lợi nhuận của từng sản phẩm, dịch vụ sau khi trừ chi phí.",
+    "Thống kê các phàn nàn và góp ý khách hàng nêu nhiều nhất.",
+    "So sánh giá và cách làm với ba đối thủ cạnh tranh gần nhất."
    ],
-   "question": "Muốn đổi giá hoặc ra sản phẩm, dịch vụ mới nhưng chưa có số liệu để quyết.",
+   "question": "Doanh nghiệp muốn điều chỉnh giá hoặc ra mắt sản phẩm, dịch vụ mới nhưng chưa có số liệu để quyết định.",
    "keywords": {
     "sản phẩm mới": 3,
     "dịch vụ mới": 3,
@@ -247,14 +247,14 @@
    "name": "Điều hành",
    "category": "Con người",
    "tier": "Thấu hiểu",
-   "market_name": "Giao việc, quy trình chuẩn, quản lý nhân viên",
-   "benefit": "Việc giao ra có người nhận, có hạn, có người kiểm; mỗi khoản chi có người duyệt; nhân viên làm cùng một cách mà không cần chủ đứng cạnh.",
+   "market_name": "Giao việc, quy trình vận hành chuẩn, quản lý nhân sự",
+   "benefit": "Mỗi việc giao ra có người phụ trách, có hạn chót, có người kiểm tra; mỗi khoản chi có người duyệt; nhân viên làm theo quy trình vận hành chuẩn mà không cần chủ doanh nghiệp giám sát trực tiếp.",
    "seven_days": [
-    "Lập mẫu giao việc ghi rõ ai làm, hạn khi nào, ai kiểm.",
-    "Viết cách làm chuẩn cho việc khách hay phàn nàn nhất, không quá 8 dòng.",
-    "Ghi rõ ai được duyệt khoản chi nào, mỗi bộ phận được chi bao nhiêu."
+    "Lập mẫu giao việc ghi rõ người thực hiện, hạn chót và người kiểm tra.",
+    "Viết quy trình vận hành chuẩn cho việc khách hàng hay phàn nàn nhất, không quá 8 dòng.",
+    "Quy định rõ ai được duyệt khoản chi nào và hạn mức chi của từng bộ phận."
    ],
-   "question": "Việc giao cho nhân viên hay bị trôi, mỗi người làm một kiểu, chủ phải có mặt mới đúng.",
+   "question": "Việc giao cho nhân viên thường không hoàn thành đúng hạn, mỗi người làm một cách, chủ doanh nghiệp phải có mặt thì công việc mới đúng.",
    "keywords": {
     "mỗi người một kiểu": 3,
     "mỗi người làm một kiểu": 3,
@@ -284,13 +284,13 @@
    "category": "Tài chính",
    "tier": "Vận dụng",
    "market_name": "Dòng tiền, tài sản, đầu tư dài hạn",
-   "benefit": "Biết mình có bao nhiêu tài sản, nợ bao nhiêu, tháng nào có thể hụt tiền trong 12 tháng tới, và so sánh được các cơ hội đầu tư.",
+   "benefit": "Nắm rõ tổng tài sản, tổng nợ, dự báo được tháng nào có nguy cơ thiếu hụt tiền trong 12 tháng tới, và so sánh được các cơ hội đầu tư.",
    "seven_days": [
-    "Ghi ra toàn bộ tài sản và khoản nợ, khoản chưa rõ số thì ghi chưa rõ.",
-    "Tính tiền vào ra 12 tháng tới, tìm tháng dễ hụt tiền nhất.",
+    "Liệt kê toàn bộ tài sản và khoản nợ, khoản chưa rõ số liệu thì ghi chưa rõ.",
+    "Lập dự báo dòng tiền vào và ra 12 tháng tới, xác định tháng có nguy cơ thiếu hụt nhất.",
     "Đưa các cơ hội đầu tư vào một bảng để so sánh."
    ],
-   "question": "Chưa rõ tài sản, nợ, dòng tiền, hoặc đang cân nhắc đầu tư, góp vốn.",
+   "question": "Doanh nghiệp chưa nắm rõ tài sản, công nợ, dòng tiền, hoặc đang cân nhắc đầu tư, góp vốn.",
    "keywords": {
     "tài sản": 3,
     "nợ bao nhiêu": 3,
@@ -327,14 +327,14 @@
    "name": "Kinh doanh",
    "category": "Thị trường",
    "tier": "Vận dụng",
-   "market_name": "Hướng đi chung, chính sách, một trang nhìn số tổng",
-   "benefit": "Cả đội hiểu cùng một hướng: một trang nhìn 9 con số quan trọng, tối đa 3 mục tiêu cho quý tới, và một bản chính sách chung.",
+   "market_name": "Định hướng chung, chính sách, bảng theo dõi các chỉ số kinh doanh chính",
+   "benefit": "Toàn đội thống nhất một định hướng: một bảng theo dõi 9 chỉ số kinh doanh chính, tối đa 3 mục tiêu cho quý tới, và một bộ chính sách chung.",
    "seven_days": [
-    "Chọn 9 con số quan trọng nhất và đặt lên một trang.",
-    "Đặt tối đa 3 mục tiêu cho quý tới, mỗi mục tiêu đo được.",
-    "Gom các chính sách giá, huỷ, hoa hồng vào một bản chung."
+    "Chọn 9 chỉ số kinh doanh chính và đưa lên một bảng theo dõi.",
+    "Đặt tối đa 3 mục tiêu cho quý tới, mỗi mục tiêu đo lường được.",
+    "Tổng hợp chính sách giá, chính sách huỷ và hoa hồng vào một văn bản chung."
    ],
-   "question": "Cả đội chưa cùng một hướng, thiếu mục tiêu, chính sách chung hoặc một trang nhìn số tổng.",
+   "question": "Đội ngũ chưa thống nhất một định hướng, thiếu mục tiêu, chính sách chung hoặc bảng theo dõi các chỉ số kinh doanh chính.",
    "keywords": {
     "chiến lược": 3,
     "hướng đi": 3,
@@ -366,14 +366,14 @@
    "name": "Chăm sóc khách hàng",
    "category": "Con người",
    "tier": "Vận dụng",
-   "market_name": "Giữ khách cũ, khách quay lại, khách giới thiệu khách",
-   "benefit": "Biết khách nào sắp hết hạn, khách nào đã rời; có tin nhắc soạn sẵn, cách thưởng cho khách giới thiệu khách, và câu trả lời mẫu cho câu khách hay hỏi.",
+   "market_name": "Giữ chân khách hàng, khách hàng quay lại, khách hàng giới thiệu",
+   "benefit": "Biết khách hàng nào có gói dịch vụ sắp hết hạn, khách hàng nào đã rời đi; có mẫu tin nhắc soạn sẵn, chính sách thưởng cho khách hàng giới thiệu, và câu trả lời mẫu cho các câu hỏi thường gặp.",
    "seven_days": [
-    "Gom danh sách khách, bỏ trùng, chia theo còn hạn, sắp hết hạn, đã rời.",
-    "Soạn tin nhắc cho khách sắp hết hạn để chủ tự gửi.",
-    "Viết luật thưởng khi khách giới thiệu khách."
+    "Tổng hợp danh sách khách hàng, loại bỏ trùng lặp, phân loại theo gói dịch vụ còn hạn, sắp hết hạn, đã rời đi.",
+    "Soạn mẫu tin nhắc cho khách hàng có gói dịch vụ sắp hết hạn để chủ doanh nghiệp tự gửi.",
+    "Xây dựng chính sách thưởng khi khách hàng giới thiệu khách hàng mới."
    ],
-   "question": "Khách mua một lần rồi không quay lại, ít khách giới thiệu khách.",
+   "question": "Khách hàng mua một lần rồi không quay lại, ít khách hàng giới thiệu khách hàng mới.",
    "keywords": {
     "quay lại": 3,
     "khách cũ": 3,

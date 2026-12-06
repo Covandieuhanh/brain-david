@@ -146,9 +146,9 @@ lead_limiter = RateLimiter(LEADS_PER_MINUTE, TRACKED_ADDRESSES)
 def save_lead(data):
     """Kiểm từng trường rồi nối một dòng JSON vào tệp dữ liệu khách; tệp chỉ chủ máy đọc được."""
     if data.get('consent') is not True:
-        raise InputError('Hãy đồng ý để chúng tôi lưu tên và cách liên hệ của bạn.')
-    name = clean_text(data.get('name'), 80, 'Hãy nhập tên của bạn (tối đa 80 ký tự).')
-    contact = clean_text(data.get('contact'), 80, 'Hãy nhập số điện thoại, Zalo hoặc email (tối đa 80 ký tự).')
+        raise InputError('Vui lòng đồng ý để chúng tôi lưu tên và cách liên hệ của bạn.')
+    name = clean_text(data.get('name'), 80, 'Vui lòng nhập họ tên (tối đa 80 ký tự).')
+    contact = clean_text(data.get('contact'), 80, 'Vui lòng nhập số điện thoại, Zalo hoặc email (tối đa 80 ký tự).')
     need = clean_text(data.get('need', ''), 1500, 'Nhu cầu dài quá 1500 ký tự.', required=False)
     solutions = data.get('solutions', [])
     if (not isinstance(solutions, list) or len(solutions) > 3
@@ -160,11 +160,11 @@ def save_lead(data):
         if lead_day_counter['day'] != today:
             lead_day_counter.update(day=today, count=0)
         if lead_day_counter['count'] >= LEADS_PER_DAY:
-            raise InputError('Hôm nay đã nhận đủ lượt đăng ký. Hãy thử lại vào ngày mai.')
+            raise InputError('Hệ thống đã đạt giới hạn đăng ký trong ngày. Vui lòng thử lại vào ngày mai.')
         LEADS_FILE.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         os.chmod(LEADS_FILE.parent, 0o700)
         if LEADS_FILE.exists() and LEADS_FILE.stat().st_size > LEADS_FILE_MAXIMUM_BYTES:
-            raise InputError('Hệ thống đang bận. Hãy thử lại sau.')
+            raise InputError('Hệ thống đang bận. Vui lòng thử lại sau.')
         lead_day_counter['count'] += 1
         descriptor = os.open(LEADS_FILE, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
         with os.fdopen(descriptor, 'a', encoding='utf-8') as file:
@@ -222,10 +222,10 @@ class Handler(BaseHTTPRequestHandler):
             self.refuse(400, 'Yêu cầu không hợp lệ.')
             return False
         if not page_limiter.allow(self.caller_address()):
-            self.refuse(429, 'Bạn tải trang hơi nhiều trong một phút. Hãy thử lại sau ít phút.')
+            self.refuse(429, 'Số lượt truy cập trong một phút đã vượt giới hạn. Vui lòng thử lại sau ít phút.')
             return False
         if not total_limiter.allow('all'):
-            self.refuse(503, 'Trang đang quá tải. Hãy thử lại sau ít phút.')
+            self.refuse(503, 'Trang đang quá tải. Vui lòng thử lại sau ít phút.')
             return False
         return True
 
@@ -299,7 +299,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         limiter = lead_limiter if path == '/lead' else rate_limiter
         if not limiter.allow(self.caller_address()):
-            self.refuse(429, 'Bạn gửi hơi nhiều trong một phút. Hãy thử lại sau ít phút.')
+            self.refuse(429, 'Số lượt gửi trong một phút đã vượt giới hạn. Vui lòng thử lại sau ít phút.')
             return
         # Ranh giới phần thân phải rõ ràng: đúng một Content-Length chỉ gồm chữ số ASCII, không có Transfer-Encoding.
         lengths = self.headers.get_all('Content-Length') or []
@@ -333,7 +333,7 @@ class Handler(BaseHTTPRequestHandler):
         except InputError as error:
             self.send_json(400, {'error': str(error)})
         except (OSError, ValueError):
-            self.send_json(500, {'error': 'Chưa lưu được. Hãy thử lại sau.'})
+            self.send_json(500, {'error': 'Chưa lưu được thông tin. Vui lòng thử lại sau.'})
 
 
 def main():

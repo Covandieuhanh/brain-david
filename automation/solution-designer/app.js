@@ -26,8 +26,8 @@ function element(tag, className, text) {
 
 async function postJson(path, data) {
   const response = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
-  const body = await response.json().catch(() => ({error: 'Có lỗi. Hãy thử lại sau.'}));
-  if (!response.ok) throw new Error(body.error || 'Có lỗi. Hãy thử lại sau.');
+  const body = await response.json().catch(() => ({error: 'Hệ thống đang gặp lỗi. Vui lòng thử lại sau.'}));
+  if (!response.ok) throw new Error(body.error || 'Hệ thống đang gặp lỗi. Vui lòng thử lại sau.');
   return body;
 }
 
@@ -38,7 +38,7 @@ function selectedChoices() {
 function updateSelectedCount() {
   if (!selectedCount) return;
   const count = selectedChoices().length;
-  selectedCount.textContent = count ? `Đã chọn ${count} câu` : '';
+  selectedCount.textContent = count ? `Đã chọn ${count} tình huống` : '';
 }
 
 function buildBlock(label, content) {
@@ -59,11 +59,11 @@ function buildCard(result, index) {
   titles.append(element('p', 'plain-name', result.market_name));
   head.append(titles);
   const body = element('div', 'card-body');
-  body.append(buildBlock('Vì sao', element('p', 'reason', result.reason)));
-  body.append(buildBlock('Bạn nhận được', element('p', 'benefit', result.benefit)));
+  body.append(buildBlock('Căn cứ đề xuất', element('p', 'reason', result.reason)));
+  body.append(buildBlock('Kết quả bạn nhận được', element('p', 'benefit', result.benefit)));
   const list = element('ol', 'steps');
   result.seven_days.forEach((step) => list.append(element('li', '', step)));
-  body.append(buildBlock('Làm trong 7 ngày', list));
+  body.append(buildBlock('Kế hoạch 7 ngày', list));
   if (foldLater && index > 0) {
     const details = element('details', 'fold');
     const summary = element('summary');
@@ -81,7 +81,7 @@ function showNeedMore(data) {
   contactBox.hidden = true;
   noticeBox.textContent = data.message;
   noticeBox.hidden = false;
-  choicesBox.scrollIntoView({behavior: 'smooth', block: 'start'});
+  noticeBox.scrollIntoView({behavior: 'smooth', block: 'center'});
 }
 
 function showResults(data) {
@@ -120,7 +120,7 @@ leadForm.addEventListener('submit', async (event) => {
       solutions: lastSolutions,
       consent: document.getElementById('consent').checked,
     });
-    leadForm.replaceWith(element('p', 'saved', 'Đã nhận thông tin. Chúng tôi sẽ liên hệ bạn sớm.'));
+    leadForm.replaceWith(element('p', 'saved', 'Chúng tôi đã nhận thông tin bạn gửi và sẽ liên hệ với bạn trong thời gian sớm nhất.'));
   } catch (error) {
     leadError.textContent = error.message;
     leadButton.disabled = false;
@@ -139,4 +139,4 @@ fetch('/questions').then((response) => response.json()).then((list) => {
     choicesBox.append(label);
   });
   submitButton.disabled = false;
-}).catch(() => { errorBox.textContent = 'Không tải được câu hỏi. Hãy tải lại trang.'; });
+}).catch(() => { errorBox.textContent = 'Không tải được danh sách tình huống. Vui lòng tải lại trang.'; });

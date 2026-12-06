@@ -45,13 +45,13 @@ def clean_input(text, choices):
         raise InputError('Mô tả không hợp lệ.')
     text = text.strip()
     if len(text) > MAXIMUM_TEXT_CHARACTERS:
-        raise InputError(f'Mô tả dài quá {MAXIMUM_TEXT_CHARACTERS} ký tự. Hãy viết gọn lại.')
+        raise InputError(f'Mô tả dài quá {MAXIMUM_TEXT_CHARACTERS} ký tự. Vui lòng viết ngắn gọn hơn.')
     if not isinstance(choices, list) or len(choices) > 9:
-        raise InputError('Câu chọn nhanh không hợp lệ.')
+        raise InputError('Tình huống đã chọn không hợp lệ.')
     cleaned = set()
     for choice in choices:
         if isinstance(choice, bool) or not isinstance(choice, int) or choice not in SOLUTIONS:
-            raise InputError('Câu chọn nhanh không hợp lệ.')
+            raise InputError('Tình huống đã chọn không hợp lệ.')
         cleaned.add(choice)
     return text, sorted(cleaned)
 
@@ -78,14 +78,15 @@ def score_all(text, choices):
 def reason_for(number, detail, first_number):
     parts = []
     if detail['chosen']:
-        parts.append(f'bạn chọn câu "{SOLUTIONS[number]["question"]}"')
+        parts.append(f'Bạn đã chọn tình huống: "{SOLUTIONS[number]["question"]}"')
     if detail['matched']:
-        parts.append('bạn nhắc tới ' + ', '.join(f'"{keyword}"' for keyword in detail['matched'][:5]))
+        # Không trích nguyên văn từ khoá ra giao diện vì từ khoá giữ cách nói thường ngày của khách để chấm điểm.
+        parts.append(f'Nội dung bạn chia sẻ liên quan trực tiếp tới nhóm vấn đề: {SOLUTIONS[number]["market_name"].lower()}.')
     if parts:
-        return 'Vì ' + ' và '.join(parts) + '.'
+        return ' '.join(parts)
     first = SOLUTIONS[first_number]
-    return (f'Bạn chưa nhắc tới việc này. Đây là bước nên làm tiếp sau giải pháp {first["name"]}, '
-            f'để kết quả vừa đạt được không bị mất.')
+    return (f'Giải pháp {SOLUTIONS[number]["name"]} được đề xuất bổ sung vì cùng phạm trù {first["category"]} '
+            f'với giải pháp {first["name"]}: nên thực thi sau giải pháp {first["name"]} để giữ vững kết quả đã đạt.')
 
 
 def recommend(text, choices):
@@ -99,8 +100,8 @@ def recommend(text, choices):
     if not choices and (too_short or best < SETTINGS['minimum_score']):
         return {
             'status': 'need_more',
-            'message': ('Mô tả chưa đủ để chọn đúng giải pháp. Hãy kể thêm một việc cụ thể đang làm bạn mất thời gian '
-                        'hoặc mất tiền, hoặc chọn những câu dưới đây đúng với doanh nghiệp của bạn.'),
+            'message': ('Thông tin chưa đủ để xác định đúng giải pháp. Vui lòng chia sẻ thêm một vấn đề cụ thể đang làm doanh nghiệp '
+                        'tốn thời gian hoặc thất thoát tiền, hoặc chọn các tình huống bên dưới.'),
             'questions': questions(),
         }
     picked = [number for number in order if scores[number]['score'] > 0][:3]
