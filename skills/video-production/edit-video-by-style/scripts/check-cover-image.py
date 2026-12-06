@@ -5,6 +5,9 @@ Luật thumbnail và ảnh bìa (shared-rules.md, David xác nhận hai lần ng
 - mọi video có ba ảnh bìa dọc 1080×1920 khác nhau (publishing/cover-vertical-1.jpg đến cover-vertical-3.jpg) kèm bản thu nhỏ @160,
   vì Facebook (cả video ngang lẫn dọc), Reels, TikTok và Shorts hiện ảnh bìa khung dọc;
 - video xuất ngang có thêm ba thumbnail ngang 1280×720 khác nhau (publishing/thumbnail-1.jpg đến thumbnail-3.jpg) kèm bản thu nhỏ @160.
+Ảnh ghép chữ bằng trang HTML (publishing/thumbnail-design/*/overlay.html) thì bộ kiểm chạy thêm công cụ kiểm giãn dòng tiếng Việt
+(skills/interface-design/scripts/check-vietnamese-line-height.py): font chữ cao, hẹp như Barlow Condensed để giãn dòng dưới 1,4 thì dấu
+của dòng dưới dính vào dấu của dòng trên (lỗi David chỉ ra ngày 06/12/2026 ở thumbnail Ngày 1 kênh 4 phút mỗi ngày).
 Thư mục highlight (không có final-video.mp4 nhưng có các thư mục clip-*) thì bộ kiểm xét từng clip.
 Cách dùng: python3 -I check-cover-image.py <thư mục dự án hoặc thư mục highlight>
 """
@@ -48,9 +51,23 @@ def check_project(project):
     errors = []
     for kind in kinds:
         errors += check_images(project, kind)
+    errors += check_overlay_line_height(project)
     if not errors:
         print(f'{project.name}: đạt, ' + ' và '.join(f'{REQUIRED_COUNT} {IMAGE_KINDS[kind][2]}' for kind in kinds) + ' kèm bản thu nhỏ.')
     return errors
+
+
+def check_overlay_line_height(project):
+    """Chạy công cụ kiểm giãn dòng tiếng Việt trên mọi trang ghép chữ của ảnh bìa; trả danh sách lỗi."""
+    overlays = sorted((project / 'publishing' / 'thumbnail-design').glob('*/overlay.html'))
+    if not overlays:
+        return []
+    checker = pathlib.Path(__file__).resolve().parents[3] / 'interface-design' / 'scripts' / 'check-vietnamese-line-height.py'
+    result = subprocess.run([sys.executable, '-I', str(checker), *map(str, overlays)], capture_output=True, text=True)
+    if result.returncode == 0:
+        return []
+    lines = [line for line in result.stdout.splitlines() if line.startswith('VI PHẠM')]
+    return [f'{project.name}: chữ trên ảnh bìa có giãn dòng quá sát, dấu tiếng Việt sẽ dính dòng: {line}' for line in lines] or [result.stdout.strip() or result.stderr.strip()]
 
 
 def check_images(project, kind):
@@ -68,6 +85,8 @@ def check_images(project, kind):
         small = image.with_name(image.stem + '@160.jpg')
         if image_size(small) is None:
             errors.append(f'{project.name}: thiếu hoặc hỏng bản thu nhỏ {small.name} để kiểm trên điện thoại.')
+        elif small.stat().st_mtime < image.stat().st_mtime:
+            errors.append(f'{project.name}: bản thu nhỏ {small.name} cũ hơn {image.name}; làm ảnh mới thì phải xuất lại bản thu nhỏ.')
         digest = hashlib.sha256(image.read_bytes()).hexdigest()
         if digest in fingerprints:
             errors.append(f'{project.name}: {image.name} trùng hệt {fingerprints[digest]}; mỗi {label} phải là một ý tưởng khác.')
