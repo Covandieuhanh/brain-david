@@ -56,3 +56,14 @@ Chạy `python3 -I tests/test_full_cycle.py` và `python3 -I tests/capture_scree
 - Danh sách con sửa được (các bước của một việc): ghép theo mã của từng dòng, không ghép theo tên hay theo vị trí; hai dòng trùng tên hoặc đổi thứ tự sẽ nhận nhầm tiến độ của nhau.
 - Máy chủ gửi phản hồi trước khi ghi xong cơ sở dữ liệu: giữ phản hồi lại và chỉ gửi sau khi giao dịch ghi hoàn tất; lấy khoá ghi trước rồi mới đọc phiên và quyền.
 - Soát chéo nhiều lượt bằng hai AI: ghi các quy ước đã chốt và giới hạn của bản chạy trên máy vào mục "Điểm đã biết" của tệp yêu cầu soát. Thiếu mục này thì các lượt soát đề xuất hai hướng ngược nhau cho cùng một điểm và vòng sửa không dừng.
+- Giao diện bản đầu chỉ đổi màu và phông nên David trả lại vì "quá cơ bản" (06/12/2026: "ứng dụng làm việc thì ít hiệu ứng là đúng, nhưng vẫn cần có thẩm mỹ đẹp"). Ứng dụng làm việc đẹp nhờ chi tiết, không nhờ hiệu ứng. Trước khi viết kiểu dáng, ghi một câu ý đồ (ai dùng, họ cần làm gì, cảm giác gì) và làm đủ các điểm sau:
+  - Biểu tượng vẽ bằng nét cùng một độ dày cho điều hướng, nút và dấu trạng thái; không dùng ký tự thay biểu tượng.
+  - Ảnh đại diện bằng chữ cái cho mọi chỗ hiện tên người.
+  - Số liệu có sẵn thì hiện bằng hình: ô lọc có số đếm, vạch tiến độ trong danh sách, thanh tiến độ ở trang chi tiết.
+  - Trang chi tiết chia hai cột: cột chính là nội dung, cột bên là người, hạn, tiến độ; phần đang cần làm được đánh dấu bằng màu nhấn.
+  - Một màu chính, một màu nhấn chỉ cho điều đang chờ xử lý, màu trạng thái tách riêng; chiều sâu chỉ chọn một cách (đường viền mảnh hoặc bóng), không dùng cả hai.
+  - Tiêu đề trang dùng chữ có chân của hệ thống, phần còn lại dùng chữ không chân; thang khoảng cách gốc 4 điểm ảnh.
+  - Thẻ chỉ chứa biểu mẫu rộng tối đa khoảng 760 điểm ảnh; ô nhập cùng chiều cao.
+  - Trên khung hẹp không ẩn nhãn của thanh tiến trình: chuyển nhãn xuống dưới vòng tròn.
+  - Tên lớp trạng thái (`problem`, `result`, `current`, `done`) luôn viết kèm thành phần chứa nó, vì lớp dùng chung tên sẽ tô màu nhầm ở thành phần khác.
+  - Nguồn nguyên tắc đã đọc: skill `interface-design` (kho GitHub `Dammyjay93/interface-design`) và `Impeccable` (kho GitHub `pbakaus/impeccable`). Hai skill này chưa cài vào bộ não, chờ David đồng ý.
