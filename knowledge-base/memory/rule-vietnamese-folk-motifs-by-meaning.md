@@ -1,17 +1,17 @@
 ---
 name: rule-vietnamese-folk-motifs-by-meaning
-description: "David rất thích hoạ tiết huyền học và văn hoá dân gian Việt Nam (trống đồng Đông Sơn, hồng hạc, hoa sen); chỉ cân nhắc dùng khi thiết kế sản phẩm cá nhân của David, chọn hoạ tiết đúng ý nghĩa với tính chất việc; sản phẩm cho khách thì không tự đưa vào"
+description: "David rất thích hoạ tiết cổ Việt Nam (cờ Việt Nam, ngôi sao vàng, dấu ấn rồng thiêng, trống đồng Đông Sơn, hồng hạc chi tiết); mọi thiết kế, cho David hay cho khách, ưu tiên các hoạ tiết này, bố trí theo nội dung, chọn đúng ý nghĩa"
 metadata:
   type: feedback
   modified: 2026-12-06
 ---
 
-Khi thiết kế sản phẩm cá nhân của David dùng bộ nhận diện David Cường (ảnh bìa, ảnh bài, thiệp mời, giao diện, thumbnail của David), AI cân nhắc đưa hoạ tiết huyền học và văn hoá dân gian Việt Nam vào: trống đồng Đông Sơn, chim hồng hạc (chim Lạc), hoa sen và các hoạ tiết cùng họ. Hoạ tiết phải đúng ý nghĩa với tính chất của sản phẩm: việc kinh doanh, thu tiền thì không dùng hoa sen nhiều vì hoa sen mang nghĩa thanh tịnh, buông bỏ, lệch với ý kiếm tiền; trống đồng hợp với ý gốc rễ, bản lĩnh, cộng đồng.
+Mọi sản phẩm thiết kế, cho David hay cho khách hàng (ảnh, thiệp mời, giao diện, thumbnail, slide), ưu tiên đưa vào hoạ tiết cổ và văn hoá dân gian Việt Nam: cờ Việt Nam, dấu ấn rồng thiêng, trống đồng Đông Sơn, chim hồng hạc vẽ chi tiết, hoa sen. AI tự chọn cách bố trí cho phù hợp nội dung; sản phẩm cho khách vẫn theo bộ nhận diện của khách, hoạ tiết là lớp thêm hài hoà. Hoạ tiết phải đúng ý nghĩa với tính chất sản phẩm (kinh doanh, thu tiền thì không dùng hoa sen nhiều). Cờ Việt Nam: nơi bị hạn chế thì ít dùng, nơi được phép thì thiết kế mang tính nghệ thuật như cờ bay, uốn lượn; David đặc biệt thích ngôi sao vàng của cờ.
 
-**Why:** David 06/12/2026: "tôi rất thích các hoạ tiết thuộc về huyền học và văn hoá dân gian của việt nam như trống đồng đông sơn, hồng hạc, hoa sen ... tuy nhiên vẫn phải sử dụng hoạ tiết đúng với tính chất, ví dụ kinh doanh thu tiền thì đừng dùng hoa sen nhiều quá, bị sai ý nghĩa". Ảnh bìa trang cá nhân David chọn ngày 05/12/2026 dùng mặt trống đồng Ngọc Lũ thật.
+Luật hiện hành: `skills/image-design-standard.md`, đoạn "Hoạ tiết dân gian Việt Nam được ưu tiên"; quy trình thiết kế giao diện trỏ tới đoạn đó.
 
-**Phạm vi** (David xác nhận hai lần ngày 06/12/2026: "đưa vào quy trình đi, nhưng là giới hạn khi làm các thiết kế cho chính tôi thôi đấy nhé"): chỉ cho thiết kế của chính David; sản phẩm làm cho khách hàng thì AI không tự đưa các hoạ tiết này vào. Luật hiện hành: `skills/brand-guide/README.md`, đoạn "Hoạ tiết dân gian Việt Nam, chỉ cho sản phẩm cá nhân của David".
+**Why:** David 06/12/2026: "tôi rất thích các hoạ tiết thuộc về huyền học và văn hoá dân gian của việt nam như trống đồng đông sơn, hồng hạc, hoa sen ... kinh doanh thu tiền thì đừng dùng hoa sen nhiều quá, bị sai ý nghĩa". Cùng ngày David có lúc giới hạn chỉ cho thiết kế của chính David, rồi bỏ giới hạn đó: "làm cho khách hàng cũng có thể đưa vào ... tôi rất thích các hoạ tiết cổ của việt nam, cờ việt nam, dấu ấn rồng thiêng, trống đồng đông sơn, hồng hạc chi tiết nhé"; về cờ: "nếu hạn chế thì ít dùng thôi, còn nếu được dùng thì dùng và thiết kế theo kiểu mang tính nghệ thuật bay uốn lượn ... tôi thích hoạ tiết ngôi sao trong cờ việt nam". Ảnh bìa trang cá nhân David chọn ngày 05/12/2026 dùng mặt trống đồng Ngọc Lũ thật.
 
-**How to apply:** trước khi chọn hoạ tiết, ghi một câu ý nghĩa của hoạ tiết và vì sao hợp với sản phẩm; hoạ tiết vẫn theo chuẩn thiết kế ảnh (chỉ ở rìa, không chồng lên chữ). Hoạ tiết thật (bản vẽ mặt trống có nguồn) hơn hoạ tiết AI tự vẽ. Liên quan [[rule-learn-from-role-models]], [[video-aesthetics-keep-identity-only]].
+**How to apply:** trước khi chọn hoạ tiết, ghi một câu ý nghĩa của hoạ tiết và vì sao hợp với sản phẩm; hoạ tiết không chồng lên chữ; bản vẽ thật có nguồn hơn hình AI tự vẽ. Liên quan [[rule-customer-products-customer-identity]], [[rule-vietnamese-customer-aesthetics-first]], [[rule-learn-from-role-models]].
 
-Gốc: khối 3 (Học và thay đổi) của root-thinking.md — sở thích thẩm mỹ mới của David được ghi lại để áp vào mọi việc thiết kế sau.
+Gốc: khối 3 (Học và thay đổi) của root-thinking.md — sở thích thẩm mỹ của David được ghi lại để áp vào mọi việc thiết kế sau.
