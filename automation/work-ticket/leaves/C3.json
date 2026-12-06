@@ -93,7 +93,7 @@
    "evidence": [
     "background.png"
    ],
-   "note": "đường dẫn ảnh nền đã lưu là background.png trong thư mục dự án (thumbnail, ảnh bìa video và ảnh bài hằng ngày: khung gốc của video hoặc ảnh thật cũng lưu là background.png) · cách lấy: trình duyệt tách biệt có sẵn trong ứng dụng Claude, không dùng thẻ tải xuống, bộ nhớ tạm, token hay cookie · ảnh có số điện thoại hay dữ liệu riêng thì thư mục bị .gitignore chặn. Trang ChatGPT chưa đăng nhập hoặc không dùng được thì dừng phần này và báo David nguyên nhân, không làm thay bằng bản tạm; phiên không có trình duyệt tách biệt thì ghi \"cần ảnh\", không tìm đường vòng."
+   "note": "đường dẫn ảnh nền đã lưu là background.png trong thư mục dự án (thumbnail, ảnh bìa video và ảnh bài hằng ngày: khung gốc của video hoặc ảnh thật cũng lưu là background.png) · cách lấy: trình duyệt tách biệt có sẵn trong ứng dụng Claude, không dùng thẻ tải xuống, bộ nhớ tạm, token hay cookie · ảnh có số điện thoại hay dữ liệu riêng thì thư mục bị .gitignore chặn. Trang ChatGPT chưa đăng nhập hoặc không dùng được thì dừng phần này và báo David nguyên nhân, không làm thay bằng bản tạm; phiên không có trình duyệt tách biệt thì xoá cuộc trò chuyện vừa mở cho lượt này (không xoá cuộc trò chuyện có sẵn) và ghi \"cần ảnh\", không tìm đường vòng."
   },
   {
    "id": "review-background-image",

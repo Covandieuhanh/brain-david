@@ -114,7 +114,7 @@
   {
    "id": "remove-old-names",
    "name": "Không để lại lối tắt, bí danh lệnh cũ hay bản sao: dữ liệu cũ chuyển hẳn sang tên mới, tệp thừa chuyển vào Thùng rác",
-   "note": "lối tắt, bí danh, bản sao đã bỏ (hoặc \"không có\") · tệp thừa đã chuyển vào Thùng rác (hoặc \"không có\")",
+   "note": "lối tắt, bí danh, bản sao đã bỏ (hoặc \"không có\") · tệp thừa đã chuyển vào Thùng rác (hoặc \"không có\") · chuyển vào Thùng rác là phần của quy trình dọn, không hỏi lại David",
    "skippable_when": "không đổi tên hàng loạt: việc chỉ là đặt một tên mới theo từ vựng, hoặc chỉ là chuyển một dự án video dựng trước đợt đổi tên"
   },
   {
