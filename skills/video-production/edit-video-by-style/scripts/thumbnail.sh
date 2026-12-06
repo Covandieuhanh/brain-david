@@ -1,5 +1,5 @@
 #!/bin/zsh
-# ẢNH THUMBNAIL YOUTUBE VÀ ẢNH BÌA DỌC (khối 14): ghép hộp tối và chữ bằng phông thật lên khung gốc của chính video, kiểu ảnh bìa video ngắn Sang Huỳnh.
+# ẢNH THUMBNAIL YOUTUBE VÀ ẢNH BÌA DỌC (khối 14): ghép hộp tối và chữ bằng phông thật lên khung gốc của chính video, kiểu ảnh bìa video ngắn Sang Huỳnh; từ 06/12/2026 chỉ dùng cho ảnh bìa podcast không mặt, video có hình quay dùng khuôn nhận diện automation/image-tools/identity-template/.
 # Giữ đúng người trong video, mặc định người thật từ khung gốc; cảnh nền do AI vẽ thì ghép người đã tách nền lên trước rồi đưa ảnh đã ghép làm <nguồn> (packaging-standard.md mục 5 "Cách làm thumbnail và ảnh bìa: giữ đúng người trong video").
 #   thumbnail.sh <dự án> <nguồn> "<dòng dẫn>" "<DÒNG CHÍNH>" [số] [left|right] [vị trí] [mức phóng]
 #   <nguồn>: giây trong media/source-video.mp4 (một video) · cN@giây (dự án ghép: motion/public/video-segments/cN.mp4) · đường dẫn ảnh .jpg/.png

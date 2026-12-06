@@ -108,6 +108,11 @@ Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số 
 - Hình mẫu: cách làm slide khẳng định và bằng chứng của Michael Alley (có thí nghiệm đối chứng), các nguyên tắc học đa phương tiện của Richard Mayer, bảng tách bước Training Within Industry, bộ slide hội thảo Veltrix tháng 12/2026.
 - Dùng cho năm bộ slide năng lực ở `projects/capability-packages/`.
 
+## 06/12/2026 — 5.6 Trang web bán giải pháp công nghệ cho chủ doanh nghiệp Việt Nam
+- Câu hỏi: màn hình đầu của trang david.vn nên xếp thế nào để chủ doanh nghiệp Việt để lại thông tin (yếu tố tĩnh: bố cục, lời hứa, nút, bằng chứng tin cậy).
+- Mẫu: 12 trang có lượt truy cập ước tính Similarweb tháng 10/2026 và số khách tự công bố (KiotViet, Pancake, Base.vn, MISA AMIS, Sapo, Nhanh.vn, 1Office, Haravan, PACE, LadiPage, Getfly, Nguyễn Phi Vân); thêm thử nghiệm trang chủ có trợ lý trò chuyện của Contentsquare. Trang cá nhân của cố vấn quốc tế không có bằng chứng kết quả nên không lấy.
+- Kết luận áp dụng: học trọn KiotViet; việc chính của màn hình đầu là một nút dẫn tới phiếu tư vấn thiết kế giải pháp, trợ lý của David thành nút phụ và nút nổi; tiêu đề gọi tên loại giải pháp; chín giải pháp xếp thành ba thẻ nhóm. Lần đầu làm việc này AI tự chọn mười một trang không có bằng chứng kết quả; bộ kiểm bước học hình mẫu của phiếu việc đã thêm điều kiện ghi bằng chứng.
+
 ## 06/12/2026 — 5.5 Giao diện ứng dụng và trang web cho khách Việt Nam
 - Câu hỏi: khách Việt ưa chuộng thẩm mỹ giao diện thế nào, học từ ứng dụng iPhone và ứng dụng giới trẻ, doanh nhân Việt dùng nhiều.
 - Mẫu: 18 ứng dụng có số liệu App Store Việt Nam ngày 06/12/2026 (MB Bank, Xanh SM, Grab, Shopee, Techcombank Mobile, be, MoMo, ZaloPay, VPBank NEO, Cake, TPBank, Zalo, MISA AMIS, KiotViet, Base, Things 3, Revolut, Notion) và 8 skill giao diện trên GitHub.

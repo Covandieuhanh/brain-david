@@ -156,7 +156,7 @@ Từ đây đi đủ phiếu như mọi video: chép lời nguồn đã nối, p
 Nhạc theo tuyến nội dung (khối 09: `route` trong `motion/src/projects.js`), Claude tự chọn.
 
 ### 5. Phát hành, giao và sửa theo góp ý
-Vlog đăng YouTube dài hơn 3 phút: màn kết YouTube và `chapters.py` (chương theo nơi chốn). Chuyến dài hơn 25 phút: đề xuất tách phần (mỗi phần một video) — Claude tự quyết theo nội dung, ghi báo cáo. Phát hành theo `../../shared-rules.md` mục 7; thumbnail bằng `thumbnail.sh`; chép `../../modules/16-metrics-analysis/metrics-form.md` thành `metrics.md`.
+Vlog đăng YouTube dài hơn 3 phút: màn kết YouTube và `chapters.py` (chương theo nơi chốn). Chuyến dài hơn 25 phút: đề xuất tách phần (mỗi phần một video) — Claude tự quyết theo nội dung, ghi báo cáo. Phát hành theo `../../shared-rules.md` mục 7; thumbnail và ảnh bìa dọc theo khối thumbnail (khối 14) `../../modules/14-thumbnail/README.md`: kiểu A, D1, D2 dựng bằng `automation/image-tools/identity-template/render-identity-image.py`, kiểu B, C bằng trang HTML ghép chữ; chép `../../modules/16-metrics-analysis/metrics-form.md` thành `metrics.md`.
 Gửi bản cuối, bảng mạch chương trình theo mốc, các đoạn bỏ và lý do. Góp ý kiểu "bỏ đoạn 0:13–0:16" thì sửa dòng tương ứng trong `segments.tsv` và dựng lại trong dự án mới.
 
 ### 6. Bản dài từ nhiều file của MỘT buổi nói chuyện (máy quay tách file)

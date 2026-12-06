@@ -38,4 +38,7 @@ needed = 10 if 'việc lớn' in note.lower() else 5
 images = [item for item in folder.glob('*') if item.suffix.lower() in IMAGE_SUFFIXES] if folder.is_dir() else []
 if len(images) < needed:
     print(f'Hình mẫu chưa đạt: thư mục mẫu chụp "{folder}" có {len(images)} ảnh, cần ít nhất {needed} ảnh chụp bài thật của hình mẫu'); sys.exit(1)
+if not re.search(r'bằng chứng\s*[:：]\s*\S', note, re.IGNORECASE):
+    print('Hình mẫu chưa đạt: ghi chú thiếu "bằng chứng: <kết quả đo được của chính sản phẩm được học, kèm nguồn và ngày đo>" '
+          '(knowledge-base/role-models/README.md, điểm "Bằng chứng là kết quả của chính sản phẩm"); hình mẫu tự chọn mà chưa có số kiểm chứng được thì chưa tính là hình mẫu'); sys.exit(1)
 print(f'Hình mẫu đạt: {len(images)} ảnh chụp bài thật của hình mẫu trong "{folder}"')

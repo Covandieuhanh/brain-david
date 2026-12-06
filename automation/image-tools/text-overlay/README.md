@@ -4,7 +4,7 @@ description: "Mẫu ghép chữ, logo và mã QR bằng font thật lên ảnh n
 
 # Mẫu ghép chữ lên ảnh nền (quy trình tạo ảnh hai lớp)
 
-Dùng cho ảnh có chữ (thiệp mời, poster, banner, backdrop, ảnh bài đăng có chữ) theo [bảng phân vai đội AI, mục "Tạo ảnh"](../../ai-team/README.md#tạo-ảnh): ChatGPT vẽ ảnh nền và hình chính không có chữ; Claude ghép chữ, logo và mã QR bằng font thật có hỗ trợ tiếng Việt.
+Dùng cho ảnh có chữ (thiệp mời, poster, banner, backdrop, ảnh bài đăng có chữ; trừ ảnh bài hằng ngày của trang Facebook, làm theo `automation/image-tools/daily-post-card/README.md`) theo [bảng phân vai đội AI, mục "Tạo ảnh"](../../ai-team/README.md#tạo-ảnh): ChatGPT vẽ ảnh nền và hình chính không có chữ; Claude ghép chữ, logo và mã QR bằng font thật có hỗ trợ tiếng Việt.
 
 1. Chép `overlay.html` vào thư mục dự án; đặt ảnh nền do ChatGPT vẽ là `background.png`. Thumbnail và ảnh bìa video: `background.png` là khung gốc của chính video, hoặc cảnh nền AI vẽ đã ghép người thật tách nền từ khung gốc (giữ đúng người trong video; tiêu chuẩn đóng gói `skills/video-production/modules/15-publishing/packaging-standard.md` mục 5 "Cách làm thumbnail và ảnh bìa: giữ đúng người trong video").
 2. Sửa chữ trong `overlay.html` theo bố cục đã định (ba cấp chữ, nội dung đủ theo bản đã chốt); đổi màu ở phần `:root`; dời vùng chữ cho khớp vùng trống của ảnh nền.

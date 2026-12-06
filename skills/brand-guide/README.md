@@ -35,12 +35,12 @@ Màu nhấn duy nhất là màu cam của logo Claude `#D97757`, dùng chung tr�
 
 | Vai trò | Mã màu | Luật dùng |
 |---|---|---|
-| Màu nhấn (cam của logo Claude) | `#D97757` | khoảng 10% diện tích, dùng chung trên nền sáng và nền tối: từ khoá trong tiêu đề, một đường kẻ, nhãn "Thực tế" |
+| Màu nhấn (cam của logo Claude) | `#D97757` | khoảng 10% diện tích, dùng chung trên nền sáng và nền tối: từ khoá trong tiêu đề, một đường kẻ, hộp cam của ảnh bìa, dải cam của ảnh bài |
 | Màu nhấn đậm | `#B85F42` | chỉ dùng cho dải chuyển màu đi cùng màu nhấn trong video; không dùng trên thumbnail, ảnh bìa, ảnh bài vì ảnh không có chuyển sắc |
 | Mực | `#111111` | chữ chính trên nền sáng |
 | Mực nhạt | `#7A716A` | nhãn phụ, chữ cấp 3 |
 | Giấy | `#F2EEE6` | nền sáng mặc định |
-| Nền tối | `#141414` | ảnh bìa, thumbnail tông tối |
+| Nền tối | `#111111` (màu mực, tên `ink` trong `brand-tokens.json`) | ảnh bìa, thumbnail tông tối, khối nền tối đặc của khuôn nhận diện. Khoá `dark` (`#141414`) trong `brand-tokens.json` chỉ còn cho video và trang chiếu đã làm; không dùng trên ảnh |
 | Chữ sáng | `#F4F2EE` | chữ chính trên nền tối |
 | Đen than | `#1C1B1A` | chữ đặt trên khối cam của thumbnail, ảnh bìa, ảnh bài |
 
@@ -59,7 +59,7 @@ Cả hai phông có đủ dấu tiếng Việt. Đường dẫn tải phông dù
 
 ## 5. Dấu nhận diện, hashtag, giọng
 
-- **Dấu nhận diện chỉ bằng chữ, không biểu tượng:** "David Cường · Cố vấn công nghệ", Barlow Condensed in hoa, giãn chữ, đặt cố định ở cạnh dưới của mọi ảnh bài. Trên nền tối có thể thêm một gạch ngắn màu cam đứng trước.
+- **Dấu nhận diện chỉ bằng chữ, không biểu tượng:** "David Cường · Cố vấn công nghệ", Barlow Condensed in hoa, giãn chữ, đặt cố định trên nền đặc của mọi ảnh bài: cạnh dưới ảnh bài kiểu chính, cuối khối nền trầm ngay trên ảnh thật ở ảnh bài kiểu phụ. Trên nền tối có thể thêm một gạch ngắn màu cam đứng trước.
 - **Hashtag thương hiệu:** `#giaiphapcongnghe`, đứng trong ba hashtag cuối mỗi bài.
 - **Giọng:** [david-brand-voice.md](../video-production/brand-profiles/david-brand-voice.md) mục "Bài giải pháp công nghệ": câu khẳng định, ngắn, không giọng bán hàng. Số liệu chỉ dùng số thật đã đo, không hứa kết quả (luật viết bài ở `automation/image-tools/daily-post-card/README.md` mục "Viết bài").
 
@@ -98,6 +98,6 @@ AI chỉ chuẩn bị ảnh và chữ; David tự đổi tên, ảnh và phần 
 | Ảnh bìa Facebook và Zalo | `automation/image-tools/facebook-cover/` | câu về đội ngũ, phông (câu nói về việc David làm ghi tên "David Cường" thay cho "tôi", theo luật tự gọi David Cường trong hồ sơ giọng văn `skills/video-production/brand-profiles/david-brand-voice.md`) |
 | Ảnh bìa trang ngành | `automation/image-tools/industry-page/` | toàn bộ khoá `industry_pages` |
 | Đoạn mở đầu thương hiệu (quy trình dựng đoạn mở đầu thương hiệu, mã B14) | `skills/video-production/edit-video-by-style/assets/intro-template/src/intro.jsx` | tên in hoa DAVID CƯỜNG ghi thẳng trong mã, vì khuôn được chép sang thư mục dự án video nên không đọc được tệp giá trị; đổi tên thì sửa cả tệp này |
-| Thumbnail video | `skills/video-production/edit-video-by-style/assets/thumbnail-template/` | không đọc gì: luật thumbnail không đặt tên hay dấu nhận diện |
+| Ảnh bìa podcast không mặt (`thumbnail.sh`) | `skills/video-production/edit-video-by-style/assets/thumbnail-template/` | đọc tên `BRAND.name`; khuôn này còn chuyển sắc, quầng sáng và viền chữ đen, phải làm lại theo luật tương phản trước tập podcast kế tiếp |
 
 Đoạn mở đầu riêng của từng video (khối mở đầu, khối 06) đang ghi chữ "TRAINER DAVID CƯỜNG" theo lời David xác nhận hai lần ngày 01/12/2026; đổi chữ này phải qua luật xác nhận hai lần trước khi đổi quy trình.

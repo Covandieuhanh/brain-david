@@ -36,7 +36,7 @@
     "{REPO}/skills/working-standards.md",
     "{REPO}/knowledge-base/role-models/README.md"
    ],
-   "note": "đã đọc trọn file nào · hình mẫu tham chiếu · việc có làm ảnh thì thêm \"mẫu chụp: <thư mục ảnh chụp bài thật của hình mẫu>\"",
+   "note": "đã đọc trọn file nào · hình mẫu tham chiếu · việc có làm ảnh thì thêm \"mẫu chụp: <thư mục ảnh chụp bài thật của hình mẫu>\" và \"bằng chứng: <kết quả đo được của chính sản phẩm được học, kèm nguồn và ngày đo>\"",
    "depends_on": [
     "goals"
    ],

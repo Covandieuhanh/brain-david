@@ -12,7 +12,7 @@ Mỗi bài là một thư mục trong `~/Documents/1-career/facebook-page-manage
 
 | Tệp | Nội dung |
 |---|---|
-| `card.json` | `style` (`question` cho kiểu chính, `quote-card` cho kiểu phụ), `sentence` (câu trên ảnh), `photo_position` (chiều cao, lề trái, lề trên của ảnh dùng khi dựng), `industry_label`, `series_number`, `catalog_post_numbers` (mục trong sổ chủ đề), `schedule` (giờ đăng, lệnh hẹn giờ `facebook-page.py schedule-due` đọc khoá này) |
+| `card.json` | `style` (`question` cho kiểu chính, `quote-card` cho kiểu phụ), `sentence` (câu trên ảnh), `photo_position` (ghi lại số đo đã dùng cho cờ `--photo-height`, `--photo-left`, `--photo-top` của lệnh dựng), `industry_label`, `series_number`, `catalog_post_numbers` (mục trong sổ chủ đề), `schedule` (giờ đăng, lệnh hẹn giờ `facebook-page.py schedule-due` đọc khoá này) |
 | `post.md` | dòng đầu là câu hỏi nỗi đau → kể trường hợp thật bằng giọng người trong cuộc → kết bằng câu hỏi để chủ doanh nghiệp kể trường hợp của mình → 3 hashtag |
 | `photo.png` hoặc `photo.jpg` | ảnh thật của bài: khung hình của chính David trong video, hoặc ảnh chụp thật cảnh làm việc tại Việt Nam |
 | `image.png` | ảnh dựng bằng lệnh khuôn nhận diện theo mục "Làm ảnh" |
@@ -35,7 +35,7 @@ Sổ chủ đề `daily-posts/topic-catalog.json` (705 mục của 26 ngành, l�
    - Kiểu chính: `python3 -I automation/image-tools/identity-template/render-identity-image.py daily-post-question <thư mục bài>/photo.png "<câu hỏi nỗi đau>" <thư mục bài>/image.png`.
    - Kiểu phụ: `python3 -I automation/image-tools/identity-template/render-identity-image.py daily-post-quote-card <thư mục bài>/photo.png "<câu một ý, [chữ then chốt]>" <thư mục bài>/image.png`.
    - Chỉnh `--photo-height`, `--photo-left`, `--photo-top` tới khi mặt hoặc cảnh chính nằm trọn phía trên dải cam (kiểu chính) hoặc trong khối ảnh (kiểu phụ). Dấu nhận diện lấy từ tệp giá trị nhận diện chung (`skills/brand-guide/brand-tokens.json`).
-3. Soát `image.png`: câu đọc riêng vẫn hiểu, không quá khoảng 14 chữ, dấu tiếng Việt không dính dòng trên, dải cam không che mặt.
+3. Soát `image.png`: câu đọc riêng vẫn hiểu, không quá khoảng 14 chữ và tối đa ba dòng (dải cam cố định, dòng thứ tư đè dấu nhận diện; ảnh bài kiểu phụ tối đa bốn dòng, dòng thứ năm đè dấu nhận diện), dấu tiếng Việt không dính dòng trên, dải cam không che mặt.
 4. Ghép ảnh của từng tuần thành `daily-posts/week-<số tuần>-contact-sheet.png` (mỗi bảng 21 bài, xếp theo ngày và khung giờ).
 
 **Lịch đăng:** mỗi ngày ba bài ở ba khung giờ 07:30, 12:00 và 20:00, mỗi khung giờ một ngành khác nhau trong cùng ngày (David xác nhận hai lần ngày 05/12/2026). Bài được làm theo lô một tháng, khoảng 90 bài, và ghép thành bảng xem theo tuần, mỗi bảng 21 bài. David duyệt cả tháng trong một lần, rồi AI hẹn giờ đủ cả tháng. Mỗi bài ghi giờ đăng ở khoá `schedule` ("YYYY-MM-DD HH:MM") trong `card.json`; số bài trong tuần đánh theo thứ tự giờ đăng.

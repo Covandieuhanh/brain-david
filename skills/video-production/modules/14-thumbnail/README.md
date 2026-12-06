@@ -13,7 +13,8 @@ description: "Khối 14 thumbnail YouTube 1280×720 cho video ngang và ảnh b�
 **Sửa khối này thì chạy lại:** —
 
 **File thật (code, một bản duy nhất):**
-- `edit-video-by-style/scripts/thumbnail.sh`
+- `automation/image-tools/identity-template/` (khuôn thumbnail kiểu A, ảnh bìa dọc D1, D2 và lệnh dựng `render-identity-image.py`)
+- `edit-video-by-style/scripts/thumbnail.sh` (chỉ dùng cho ảnh bìa podcast không mặt; khuôn còn chuyển sắc, quầng sáng và viền chữ đen, trái luật tương phản cho mọi ảnh, nên phải làm lại trước tập podcast kế tiếp, ghi ở báo cáo trạng thái)
 - `edit-video-by-style/assets/thumbnail-template/` (khung `thumbnail` 1280×720 và khung `cover-vertical` 1080×1920)
 - `edit-video-by-style/scripts/check-cover-image.py` (bộ kiểm ở bước phát hành của phiếu việc: video thiếu ba ảnh bìa dọc, hoặc video ngang thiếu ba thumbnail ngang, thì không qua)
 

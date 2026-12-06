@@ -4,7 +4,7 @@ description: "Chuẩn thiết kế ảnh bằng AI (thiệp mời, poster, ảnh
 
 # Chuẩn thiết kế ảnh bằng AI
 
-Dùng cho mọi ảnh tạo theo quy trình tạo ảnh (mã C3) ở [bảng phân vai đội AI, mục "Tạo ảnh"](../automation/ai-team/README.md#tạo-ảnh). Thumbnail và ảnh bìa video có chuẩn riêng ở `skills/video-production/modules/15-publishing/packaging-standard.md`; nguyên lý phân cấp dưới đây vẫn áp dụng.
+Dùng cho mọi ảnh tạo theo quy trình tạo ảnh (mã C3) ở [bảng phân vai đội AI, mục "Tạo ảnh"](../automation/ai-team/README.md#tạo-ảnh). Thumbnail và ảnh bìa video có chuẩn riêng ở `skills/video-production/modules/15-publishing/packaging-standard.md`; ảnh bài hằng ngày của trang Facebook có quy trình riêng ở `automation/image-tools/daily-post-card/README.md`; nguyên lý phân cấp dưới đây vẫn áp dụng. Mọi ảnh theo luật tương phản ở bộ nhận diện `skills/brand-guide/README.md` mục 3 "Màu": chữ cam chỉ trên nền tối đặc, trên khối cam chỉ chữ đen than, không chuyển sắc, lớp phủ mờ dần hay làm mờ nền.
 
 Nguồn: hình mẫu ở [bản đồ hình mẫu, mục 1.6 "Thiệp mời, ảnh chủ đạo sự kiện"](../knowledge-base/role-models/1-personal-image.md), nghiên cứu phân cấp thị giác của Nielsen Norman Group và hướng dẫn viết yêu cầu tạo ảnh chính thức của OpenAI (02/12/2026).
 
@@ -48,7 +48,7 @@ Thử nheo mắt (làm mờ ảnh): vẫn phải thấy đúng thứ tự điể
 11. **Hoạ tiết không chồng lên nội dung** (David 04/12/2026: "các chữ với các hoạ tiết đang chồng lên nhau ... có trang trí thì cũng không được phép gây rối cho các nội dung"; "tôi chỉ quan tâm là người xem đọc được trong cả trường hợp bị vỡ ảnh"):
    - Thước đo là đọc được sau khi ảnh bị nén, không phải chữ to hay nhỏ.
    - Dưới mọi chữ, logo, mã phản hồi nhanh (QR) và ảnh khách mời, nền phải dịu và phẳng: không vân đá, cánh hoa, hoạ tiết cây cỏ, tia sáng đi qua. Hoạ tiết chỉ nằm ở viền ngoài vùng nội dung.
-   - Cách làm với ảnh nền có sẵn: chạy `automation/image-tools/text-overlay/calm-under-content.py` sau lượt xuất đầu, công cụ đọc `text-only.png` để biết vùng nội dung, nới thêm khoảng đệm rồi làm mờ và pha màu nền vào đúng vùng đó; xuất lại lần hai.
+   - Cách làm với ảnh nền có sẵn: đặt chữ trên một khối nền đặc có ranh giới cứng, theo luật tương phản ở bộ nhận diện `skills/brand-guide/README.md` mục 3 "Màu"; không làm mờ hay pha màu nền dưới chữ. Công cụ `automation/image-tools/text-overlay/calm-under-content.py` (làm mờ và pha màu nền dưới chữ) chỉ còn để sửa ảnh làm trước ngày 06/12/2026.
    - Soát: thu ảnh về 1280 điểm ảnh, nén JPEG chất lượng 70, phóng từng vùng chữ xem còn nét hoạ tiết nào cắt qua chữ không.
    - **Hoạ tiết dân gian Việt Nam được ưu tiên** (David xác nhận hai lần ngày 06/12/2026): David rất thích hoạ tiết cổ Việt Nam. Vì vậy mọi sản phẩm thiết kế, cho David hay cho khách hàng (ảnh, thiệp mời, giao diện, thumbnail, slide), ưu tiên đưa vào hoạ tiết cổ và văn hoá dân gian Việt Nam: cờ Việt Nam, dấu ấn rồng thiêng, trống đồng Đông Sơn, chim hồng hạc vẽ chi tiết, hoa sen.
      - Bố trí: AI tự chọn cách đặt hoạ tiết sao cho phù hợp với nội dung, miễn không nằm dưới chữ, logo hay mã QR.
