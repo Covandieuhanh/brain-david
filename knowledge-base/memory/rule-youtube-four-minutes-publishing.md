@@ -12,6 +12,8 @@ Luật hiện hành nằm ở `AGENTS.md`, luật không tự động vào mạn
 
 Cùng ngày David yêu cầu AI tự gắn màn kết và tự ghim bình luận cho từng video: lần một "Đồng ý đổi", lần hai "Xác nhận" (AI đọc lại đúng câu luật mới trước khi viết). Lý do: David chỉ muốn quay video gốc, mọi bước sau do AI làm.
 
+Ngày 06/12/2026 David hỏi đăng video của kênh lên Facebook cá nhân có hợp không; AI kết luận hợp vì Facebook cá nhân dành cho đời tư. David xác nhận đổi câu "con người David chỉ thể hiện ở kênh YouTube 4 phút" để thêm Facebook cá nhân: lần một "Có, bắt đầu", lần hai "Xác nhận, viết lại". Luật hiện hành: `knowledge-base/career-strategy.md`, đoạn kênh 4 phút. AI chỉ soạn gói đăng Facebook cá nhân, David tự đăng.
+
 **How to apply:** giao bản cuối của kênh thì mời David xem và trả lời đồng ý; lời "đăng" nói trước khi có bản cuối chưa được tính; có góp ý thì sửa, render lại, chờ lời đồng ý mới. Gặp mã xác minh, đăng nhập lại, CAPTCHA thì dừng và gọi David. Kênh YouTube khác vẫn theo luật cũ. Liên quan: [[rule-facebook-page-official-management]], [[rule-double-confirm-process-change]].
 
 Gốc: khối 2 (Hành động) của root-thinking.md — David chỉ quay video gốc và xem bản cuối, AI làm trọn phần còn lại tới khi video nằm trên kênh.

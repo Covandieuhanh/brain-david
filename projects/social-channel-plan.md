@@ -12,7 +12,7 @@ Trạng thái: **bản đề xuất, chờ David chốt** (03/12/2026). Bản đ
 |---|---|---|
 | TikTok @davidsuckhoe | 84 video công khai, tổng 4,65 triệu lượt xem; 99% lượt xem nằm ở năm 2024 (khu vui chơi Vinhome Ocean Park 2,4 triệu lượt; "Tôi rất hối hận vì đã ngủ muộn" 1,6 triệu lượt); năm 2025–2026 trung vị khoảng 450 lượt mỗi video; hai video giải pháp AI gần nhất 276 và 79 lượt | Người theo dõi cũ thích du lịch, sức khoẻ, đời sống, không phải chủ doanh nghiệp cần AI; kênh trộn nhiều chủ đề nên nền tảng không biết đưa video cho ai |
 | YouTube "David Trần - Trainer định hướng" | 3 người theo dõi, trung vị 4 lượt xem | Gần như kênh mới: đổi hẳn sang giải pháp công nghệ không mất gì |
-| YouTube "4 phút mỗi ngày cùng David Cường" | lập ngày 03/12/2026, chưa có video | Kênh con người, ngoại lệ duy nhất |
+| YouTube "4 phút mỗi ngày cùng David Cường" | lập ngày 03/12/2026, chưa có video | Kênh con người, ngoại lệ duy nhất; đăng lại trên Facebook cá nhân |
 | Trang Facebook "David Sức khoẻ" | tên và ảnh bìa còn của hướng sức khoẻ cũ | Cần đổi tên, ảnh bìa, giới thiệu |
 | Facebook cá nhân | đang chạy lịch bốn bài mỗi tuần, có trụ con người (đã bỏ từ 03/12/2026) | Cần vai trò mới khi nội dung chính chuyển sang trang Facebook |
 
@@ -108,7 +108,7 @@ Trả lời câu hỏi của David: **không đăng y nguyên một tệp lên b
 | **TikTok** | Cửa vào: người lạ gặp David lần đầu | 3–5 clip mỗi tuần | **Đề xuất mở tài khoản mới chỉ làm AI** (lịch sử sạch, nền tảng nhận đúng nhóm khách); @davidsuckhoe ngừng đăng, chuyển video cũ sang riêng tư dần. Phương án thay thế: giữ @davidsuckhoe, đổi tên định danh và ẩn hết video không phải AI |
 | **Trang Facebook** | Nơi bán: Reels, bài viết, nút nhắn tin, sau này chạy quảng cáo | 3 Reels và 2 bài viết mỗi tuần | Đổi tên trang và tên định danh, ảnh bìa, giới thiệu; nút nhắn tin dẫn về từ khoá "số hoá" |
 | **Facebook cá nhân** | **Nơi tạo niềm tin và chốt khách quen:** người thật phía sau thương hiệu. Đăng hậu trường nghề (đứng lớp, gặp khách, sự kiện, đội làm giải pháp, không nêu tên đơn vị phía sau), chia sẻ lại bài trang Facebook kèm một hai câu riêng, trò chuyện trực tiếp với người quen có nhu cầu | 2 bài mỗi tuần và chia sẻ lại khi có bài hay | Ảnh bìa và giới thiệu theo câu định vị mới; liên kết tới trang Facebook và kênh "4 phút mỗi ngày" (mục "con người tôi") |
-| **YouTube "4 phút mỗi ngày cùng David Cường"** | Ngoại lệ thể hiện con người, gián tiếp dẫn tới hướng ẩn | 1 video mỗi tối | Đã xong |
+| **YouTube "4 phút mỗi ngày cùng David Cường"** | Ngoại lệ thể hiện con người, gián tiếp dẫn tới hướng ẩn; đăng lại trên Facebook cá nhân | 1 video mỗi tối | Đã xong |
 
 ## 6. Sức làm việc của David mỗi tuần
 
