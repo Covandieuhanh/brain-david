@@ -145,6 +145,7 @@
   .bar { height: 6px; background: var(--line); }
   .bar i { display: block; height: 100%; background: var(--ink); }
   .health .note { margin-top: 10px; }
+  .health .days { font-size: 15px; line-height: 1.5; color: var(--text-soft); padding: 0 0 8px; overflow-wrap: anywhere; }
   h2.part-title:first-child { margin-top: 8px; }
 
   details.more { margin-top: 22px; border-top: 1px solid var(--line); }
@@ -178,7 +179,7 @@
     .health { grid-template-columns: minmax(0, 1fr); }
     table.habits td.bar-cell { width: 26%; padding: 5px 8px; }
   }
-  @media (max-width: 1000px) { .split { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1180px) { .split { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -527,7 +528,12 @@ function selfBlocks(self) {
   const stimulantGroup = group("Chất kích thích · số ngày có dùng", true);
   const stimulants = element("div", "health");
   for (const stimulant of data.stimulants)
-    stimulants.append(plainRow(stimulant.name, stimulant.days ? stimulant.days + " ngày (" + stimulant.day_list.map(shortDay).join(", ") + ")" : "không dùng"));
+  {
+    const cell = element("div");
+    cell.append(plainRow(stimulant.name, stimulant.days ? stimulant.days + " / 7 ngày" : "không dùng"));
+    if (stimulant.days) cell.append(element("div", "days", stimulant.day_list.map(shortDay).join(", ")));
+    stimulants.append(cell);
+  }
   stimulantGroup.append(stimulants);
   result.append(health, element("div", "note", "Đọc từ nhật ký và sổ kiến thức của thư ký. Lời khuyên lối sống, không phải chẩn đoán."));
   const split = element("div", "split");

@@ -946,34 +946,43 @@ HABITS = [
     ("thiền", re.compile(r"(?<!\w)thiền(?!\w)", re.IGNORECASE)),
     ("vận động", re.compile(r"(?<!\w)(?:chống đẩy|đi bộ|chạy bộ|vận động|tập thể dục|tập gym|đạp xe|bơi|plank|gập bụng)(?!\w)", re.IGNORECASE)),
     ("đọc sách", re.compile(r"(?<!\w)(?:đọc sách|đọc \d+ trang|đọc được \d+ trang)(?!\w)", re.IGNORECASE)),
-    ("ăn uống", re.compile(r"(?<!\w)(?:ăn uống|bữa (?:sáng|trưa|tối|ăn|đầu tiên|thứ \d)|ăn (?:sáng|trưa|tối|cơm|bún|phở|mì|cháo|bánh|\d+ quả|\d+ bát|1 quả|một quả))(?!\w)", re.IGNORECASE)),
+    ("ăn uống", re.compile(r"(?<!\w)(?:ăn uống|bữa (?:sáng|trưa|tối|ăn|đầu tiên|thứ \d)|ăn (?:sáng|trưa|tối|cơm|bún|phở|mì|cháo|bánh|\d+ quả|\d+ bát|\d+ bữa|1 quả|một quả|đủ bữa))(?!\w)", re.IGNORECASE)),
     ("viết sổ", re.compile(r"(?<!\w)(?:viết sổ|viết nhật ký|viết tay|viết sổ tay)(?!\w)", re.IGNORECASE)),
 ]
 # Chất kích thích; "trà" phân biệt chữ hoa để tên riêng như "Trà Opic" không bị tính
 STIMULANTS = [
     ("cà phê", re.compile(r"(?<!\w)(?:cà phê|cafe|cafê|cà-phê|coffee)(?!\w)", re.IGNORECASE)),
     ("thuốc lá", re.compile(r"(?<!\w)(?:thuốc lá|hút thuốc|hút \d+ điếu|hút một điếu|\d+ điếu|điếu thuốc|điếu thứ)(?!\w)", re.IGNORECASE)),
-    ("trà", re.compile(r"(?<!\w)(?:trà|Trà(?=\s+(?:mạn|đá|xanh|sen|chanh|nóng|ly|cốc|chén|một|\d)))(?!\w)")),  # "Trà" viết hoa đứng riêng thường là tên người
+    ("trà", re.compile(r"(?<!\w)(?:trà|Trà(?=\s*:?\s+(?:mạn|đá|xanh|sen|chanh|nóng|ly|cốc|chén|một|\d)))(?!\w)")),  # "Trà" viết hoa đứng riêng thường là tên người
     ("bia, rượu", re.compile(r"(?<!\w)(?:bia|rượu|nhậu)(?!\w)", re.IGNORECASE)),
 ]
 # vế so sánh hay ý định ("so với cà phê", "muốn bớt rượu bia") không phải lần dùng thật
-STIMULANT_NOT_USE = re.compile(r"so với|muốn|bớt|định|nên|nếu|sẽ|mỗi lần|thường xuyên", re.IGNORECASE)  # chỉ xét phần trước từ khoá trong cùng vế
-HABIT_NOT_DONE = re.compile(r"muốn|định|sẽ|nên|nếu|kế hoạch|dự định", re.IGNORECASE)  # ý định chưa phải đã làm
-BODY_REACTION = re.compile(r"(?<!\w)(?:mồ hôi tay|ra mồ hôi|đổ mồ hôi|tim đập nhanh|tim đập nhiều|rát cổ họng|rát họng|đau cổ họng|nôn nao|người run)(?!\w)",
+STIMULANT_NOT_USE = re.compile(r"(?<!\w)(?<!ổn )(?<!quy )(?<!quyết )(?<!trở )(?:so với|muốn|bớt|định|nên|nếu|sẽ|mỗi lần|thường xuyên)(?!\w)", re.IGNORECASE)  # chỉ xét phần trước từ khoá trong cùng vế
+HABIT_NOT_DONE = re.compile(r"(?<!\w)(?<!ổn )(?<!quy )(?<!quyết )(?<!trở )(?:muốn|định|sẽ|nên|nếu|kế hoạch|dự định)(?!\w)", re.IGNORECASE)  # ý định chưa phải đã làm
+BODY_REACTION = re.compile(r"(?<!\w)(?:(?:ra |đổ )?mồ hôi tay(?: chân)?|ra mồ hôi|đổ mồ hôi|tim đập nhanh|tim đập nhiều|rát cổ họng|rát họng|đau cổ họng|nôn nao|người run)(?!\w)",
                            re.IGNORECASE)
-NEGATION = re.compile(r"(?<!\w)(?:không|chưa|chẳng|bỏ|hết)(?!\w)", re.IGNORECASE)
+NEGATION = re.compile(r"(?<!\w)(?:không(?!\s+(?:chỉ|những))|chưa|chẳng(?!\s+những)|bỏ|hết)(?!\w)", re.IGNORECASE)  # "không chỉ … mà còn" là khẳng định
 LOG_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2})(?:\s*→\s*(\d{4}-\d{2}-\d{2}))?(?:\s+(\d{1,2}):(\d{2}))?[^·]*·\s*(.*)$")
 TIME_TEXT = r"(\d{1,2})(?::(\d{2})|h(\d{2})?)(?!\d)"
 BEDTIME = re.compile(r"(?<!\w)(?:đi )?ngủ(?! trưa)(?:\s*:)?(?:\s+(?:lúc|khoảng|từ|vào))*\s+" + TIME_TEXT, re.IGNORECASE)
 WAKE = re.compile(r"(?<!\w)(?:thức dậy|ngủ dậy|dậy|tự tỉnh|tỉnh dậy)(?:\s+(?:lúc|khoảng|vào))*\s+" + TIME_TEXT, re.IGNORECASE)
 NIGHT_DAY = re.compile(r"(?<!\w)đêm\s+(?:hôm\s+)?(\d{1,2})/(\d{1,2})(?![\d/])", re.IGNORECASE)
 BODY_MEASURE = re.compile(r"^- (\d{4}-\d{2}-\d{2})\s*·\s*Đo thể trạng:\s*([\d.,]+)\s*kg,\s*bụng\s*([\d.,]+)\s*cm", re.IGNORECASE)
+SLEEP_LABEL = re.compile(r"(?<!\w)giấc ngủ\s*:", re.IGNORECASE)  # mẫu thư ký "Giấc ngủ: ngủ HH:MM đêm dd/mm · dậy HH:MM"
+PLAN_LABEL = re.compile(r"(?<!\w)(?:kế hoạch|dự định)[^:·]{0,30}:", re.IGNORECASE)  # "Kế hoạch hôm nay: …"
+AFTER_NEGATION = re.compile(r"\s*:?\s*(?:chưa|không)(?!\s+(?:chỉ|những))(?!\w)", re.IGNORECASE)  # "Đọc sách: chưa"
 ALL_HABITS_LINE = re.compile(r"đầy đủ (?:tất cả|hết) (?:các )?thói quen", re.IGNORECASE)
 
 
 def clauses(text):
     """Chia câu nhật ký thành từng vế (dấu phẩy, chấm phẩy, chấm, chấm than, dấu cộng) để chữ "không" chỉ phủ định vế của nó."""
-    return [part for part in re.split(r"[,;.!?+]|\s→\s|\s-\s", text) if part.strip()]
+    return [part for part in re.split(r"[,;.!?+·]|\s→\s|\s-\s", text) if part.strip()]
+
+
+def blocked_before(text, start):
+    """Phần trước vị trí start trong cùng vế có phủ định hay ý định ("chưa dậy lúc 07:00", "muốn làm đầy đủ các thói quen") thì không phải việc đã xảy ra."""
+    before = re.split(r"[,;.!?+·]|\s→\s|\s-\s", text[:start])[-1]
+    return bool(NEGATION.search(before) or HABIT_NOT_DONE.search(before))
 
 
 def mentioned(pattern, text, extra_exclude=None):
@@ -982,12 +991,28 @@ def mentioned(pattern, text, extra_exclude=None):
     for part in clauses(text):
         for match in pattern.finditer(part):
             before = part[:match.start()]
-            if NEGATION.search(before):
+            if NEGATION.search(before) or AFTER_NEGATION.match(part[match.end():]):  # "không hút thuốc", "Cà phê: chưa"
                 continue
             if extra_exclude and extra_exclude.search(before):
                 continue
             return True
     return False
+
+
+def habit_state(pattern, text):
+    """Một thói quen trong dòng nhật ký: "done" khi đã làm, "not done" khi báo chưa làm (phủ định trước tên, hoặc "Đọc sách: chưa" sau tên),
+    None khi không nhắc hay chỉ là ý định."""
+    state = None
+    for part in clauses(text):
+        for match in pattern.finditer(part):
+            before, after = part[:match.start()], part[match.end():]
+            if HABIT_NOT_DONE.search(before):
+                continue
+            if NEGATION.search(before) or AFTER_NEGATION.match(after):
+                state = state or "not done"
+            else:
+                return "done"
+    return state
 
 
 def clock(match):
@@ -1034,22 +1059,24 @@ def sleep_records(entries):
         if entry["range"]:
             continue
         text = entry["text"]
-        stated_night = None
+        bed_marks = []
         for match in BEDTIME.finditer(text):
             time_of_bed = clock(match)
-            if not time_of_bed or NEGATION.search(next((part for part in clauses(text[:match.start()] + "|")[-1:]), "")):
+            if not time_of_bed or blocked_before(text, match.start()):
                 continue
-            explicit = re.match(r"\s*\((\d{1,2})/(\d{1,2})\)", text[match.end():]) or NIGHT_DAY.search(text)
+            clause_rest = re.split(r"[,;.!?+·]|\s→\s|\s-\s", text[match.end():])[0]  # ngày ghi rõ chỉ lấy trong chính vế của giờ ngủ
+            explicit = re.match(r"\s*\((\d{1,2})/(\d{1,2})\)", text[match.end():]) or NIGHT_DAY.search(clause_rest)
             night = parse_day(f"{explicit.group(1)}/{explicit.group(2)}", entry["day"], entry["day"]) if explicit else None
             if night is None or night > entry["day"]:
                 explicit = None
                 night = entry["day"] - datetime.timedelta(days=1) if time_of_bed[0] < 12 else entry["day"]
             nights[night] = {"time": time_of_bed, "late": time_of_bed < (12, 0) and time_of_bed != (0, 0),  # sau 0 giờ; dòng ghi sau cùng là đúng
                              "source": entry["source"]}
-            stated_night = night if explicit else stated_night
+            bed_marks.append((match.start(), night if explicit else None))
         for match in WAKE.finditer(text):
+            stated_night = next((night for position, night in reversed(bed_marks) if position < match.start()), None)  # giờ ngủ gần nhất phía trước
             time_of_wake = clock(match)
-            if time_of_wake and 3 <= time_of_wake[0] <= 14:  # giờ dậy buổi sáng; thức giấc giữa đêm không phải giờ dậy
+            if time_of_wake and (time_of_wake[0] >= 3 or SLEEP_LABEL.search(text)) and not blocked_before(text, match.start()):  # thức giấc trước 3 giờ là giữa đêm, trừ dòng "Giấc ngủ:" theo luật thư ký
                 wake_day = stated_night + datetime.timedelta(days=1) if stated_night else entry["day"]  # dậy sáng hôm sau của đêm ghi rõ
                 wakes[wake_day] = {"time": time_of_wake, "source": entry["source"]}
     return nights, wakes
@@ -1094,6 +1121,10 @@ def self_problem(kind, text, detail, options, reason, sources):
 def self_report(today, now=None):
     now = now or datetime.datetime.now()
     entries = log_entries(today)
+    for entry in entries:  # phần từ nhãn kế hoạch trở đi là ý định, không phải kết quả; vế trước nhãn vẫn giữ
+        plan = PLAN_LABEL.search(entry["text"])
+        if plan:
+            entry["text"] = entry["text"][:plan.start()]
     week = [today - datetime.timedelta(days=offset) for offset in range(6, -1, -1)]  # bảy ngày gần nhất, tính cả hôm nay
     nights_window = [today - datetime.timedelta(days=offset) for offset in range(7, 0, -1)]  # bảy đêm gần nhất, đêm qua là đêm cuối
     nights, wakes = sleep_records(entries)
@@ -1125,8 +1156,10 @@ def self_report(today, now=None):
 
     habit_days = {name: set() for name, _ in HABITS}
     habit_sources = {name: None for name, _ in HABITS}
+    habit_reports = {name: set() for name, _ in HABITS}  # ngày có báo thói quen nhưng chưa làm
     for entry in entries:
-        if ALL_HABITS_LINE.search(entry["text"]) and not NEGATION.search(entry["text"].split("thói quen")[0]):
+        all_habits = ALL_HABITS_LINE.search(entry["text"])
+        if all_habits and not blocked_before(entry["text"], all_habits.start()):
             span = (entry["end"] - entry["day"]).days
             for name, _ in HABITS:
                 habit_days[name].update(entry["day"] + datetime.timedelta(days=offset) for offset in range(span + 1))
@@ -1135,12 +1168,17 @@ def self_report(today, now=None):
         if entry["range"]:
             continue
         for name, pattern in HABITS:
-            if mentioned(pattern, entry["text"], HABIT_NOT_DONE):
+            state = habit_state(pattern, entry["text"])
+            if state == "done":
                 habit_days[name].add(entry["day"])
+            elif state == "not done":
+                habit_reports[name].add(entry["day"])  # báo "chưa đọc sách" là đã báo, chỉ không cộng ngày thực hiện
+            if state:
                 habit_sources[name] = entry["source"]
     silent = []
     for name, _ in HABITS:
-        last = max(habit_days[name]) if habit_days[name] else None
+        reported = habit_days[name] | habit_reports[name]
+        last = max(reported) if reported else None
         if last is None or (today - last).days > HABIT_SILENT_DAYS:
             silent.append((name, last))
     if silent:
