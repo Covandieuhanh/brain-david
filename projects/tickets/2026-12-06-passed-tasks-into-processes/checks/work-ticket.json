@@ -1,0 +1,31 @@
+{
+ "leaf": "ROOT",
+ "opened_at": 1796537741.5420642,
+ "commit": "2e1a2c4b",
+ "steps": {
+  "goals": {
+   "status": "passed",
+   "timestamp": 1796537752.39676,
+   "fingerprints": {},
+   "note": "Mục tiêu: mọi dòng đã Đạt trong bảng Đang theo dõi của sổ việc phát sinh thành quy trình giải pháp thật trong cây quy trình. Tiêu chí nghiệm thu: bảng Đang theo dõi không còn dòng phiếu chấm Đạt; mỗi dòng chuyển có tệp quy trình đủ khung và một dòng trong mục Nhánh và quy trình; check-process-tree, standalone-wording, check-two-layer-language đạt; tác tử soát độc lập trả Đạt. Quy trình khớp: luật viết quy trình giải pháp ở cây quy trình mục 2, chạy dưới quy trình gốc."
+  },
+  "assign-roles": {
+   "status": "passed",
+   "timestamp": 1796537855.0966809,
+   "fingerprints": {},
+   "note": "Đọc nháp cách làm và viết quy trình giải pháp: tự làm vì nháp nằm trong repo và các thư mục phiếu trên máy, bộ não đã có khung một quy trình · Soát độc lập bản sửa: tự làm vì giao một tác tử Claude độc lập không đọc lập luận của phiên này, Codex chỉ dùng khi tác tử không chạy được"
+  },
+  "study-role-models": {
+   "status": "passed",
+   "timestamp": 1796537877.945118,
+   "fingerprints": {},
+   "note": "Đã đọc trọn: process-tree.md, skills/working-standards.md, knowledge-base/role-models/README.md, automation/ai-team/README.md, automation/solution-designer/README.md, sổ việc phát sinh. Hình mẫu tham chiếu: các quy trình giải pháp đã viết từ việc đạt trong cây (quy trình đóng năng lực thành gói mã A15, quy trình đổi câu quy trình mã A16, quy trình góp ý ứng dụng web mã C4, quy trình xây ứng dụng web mã C5) và cách viết quy trình vận hành chuẩn có khi nào dùng, đầu vào, các bước, tiêu chí. Việc này chỉ viết văn bản quy trình."
+  },
+  "approval": {
+   "status": "passed",
+   "timestamp": 1796537883.4518259,
+   "fingerprints": {},
+   "note": "có quy trình ROOT, tự chạy: luật viết quy trình giải pháp ở cây quy trình mục 2 do David xác nhận hai lần ngày 06/12/2026, việc dọn dữ liệu cũ của sổ được phiên chính giao theo luật đó"
+  }
+ }
+}
