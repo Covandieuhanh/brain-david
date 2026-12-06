@@ -1,5 +1,5 @@
 ---
-description: "Hình mẫu mục lớn 5 — giải pháp công nghệ: nội dung dạy dùng AI, gói đào tạo kỹ năng AI, giải pháp số hoá cho doanh nghiệp nhỏ."
+description: "Hình mẫu mục lớn 5 — giải pháp công nghệ: nội dung dạy dùng AI, gói đào tạo kỹ năng AI, giải pháp số hoá cho doanh nghiệp nhỏ, gói quy trình năng lực hai mức, giao diện ứng dụng và trang web cho khách Việt Nam."
 ---
 
 # 5. Giải pháp công nghệ
@@ -64,3 +64,5 @@ Dùng cho `../../skills/interface-design/SKILL.md` (quy trình thiết kế giao
 | Notion (quốc tế) | 4,84 điểm, khoảng 10 nghìn lượt | hình vẽ nét tay đen trắng làm nét riêng cho ứng dụng làm việc | như trên |
 
 Điểm chung (đo trên ảnh màn hình và số liệu, không phải khảo sát người dùng): (1) mười một ứng dụng phổ thông Việt Nam có trên 50 nghìn lượt đánh giá đều có điểm từ 4,36 tới 4,84 và đều dùng một màu thương hiệu đặc phủ mảng lớn, hình minh hoạ hoặc biểu tượng màu có chiều sâu, ảnh thật; (2) ứng dụng tài chính dẫn đầu chào người dùng bằng tên, cho cá nhân hoá hình nền hoặc trang chủ, và khoe giải thưởng làm bằng chứng tin cậy; (3) ứng dụng quản trị doanh nghiệp Việt Nam dùng giao diện xanh dương mặc định có điểm thấp hơn hẳn (Base 2,79, KiotViet 3,05), MISA AMIS là ngoại lệ 4,51; đây là tương quan, chưa chứng minh giao diện là nguyên nhân; (4) chưa tìm được khảo sát công khai về thẩm mỹ giao diện của người Việt, nên các nguyên tắc rút ra là quan sát trên sản phẩm thật, cần đo lại bằng phản hồi của khách khi giao.
+
+Skill giao diện trên GitHub đã đọc ngày 06/12/2026 (chỉ đọc trang công khai, không cài): skill frontend-design của Anthropic (khoảng 205 nghìn sao cho cả kho skills), web-interface-guidelines của Vercel (1,3 nghìn sao), awesome-design-md của VoltAgent (135 nghìn sao), ui-ux-pro-max-skill (sao lệch giữa các nguồn), đặc tả DESIGN.md của Google Labs (29,6 nghìn sao), bộ kỹ năng Apple Human Interface Guidelines hig-doctor (172 sao), SwiftUI Pro (6,7 nghìn sao), mobile-taste-skill của Draftbit (33 sao). Luật đo được chung của các kho (vùng chạm 44 điểm trên điện thoại, chữ số cùng bề rộng, chữ nội dung trên điện thoại ít nhất 16 điểm ảnh, chỉ chuyển động `transform` và độ trong, tôn trọng giảm chuyển động, tương phản 4,5 trên 1) đã có sẵn trong skill thiết kế giao diện. Một điểm phải dung hoà: mobile-taste-skill cấm câu chào khuôn mẫu "Chào mừng trở lại" kèm biểu tượng cảm xúc, còn ứng dụng Việt dẫn đầu đều chào bằng tên; skill giữ lời chào bằng tên, bỏ biểu tượng cảm xúc, và đặt cạnh thông tin thật của người dùng.

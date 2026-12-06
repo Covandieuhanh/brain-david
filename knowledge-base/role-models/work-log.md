@@ -91,6 +91,11 @@ Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số 
 - Hình mẫu: cách làm slide khẳng định và bằng chứng của Michael Alley (có thí nghiệm đối chứng), các nguyên tắc học đa phương tiện của Richard Mayer, bảng tách bước Training Within Industry, bộ slide hội thảo Veltrix tháng 12/2026.
 - Dùng cho năm bộ slide năng lực ở `projects/capability-packages/`.
 
+## 06/12/2026 — 5.5 Giao diện ứng dụng và trang web cho khách Việt Nam
+- Câu hỏi: khách Việt ưa chuộng thẩm mỹ giao diện thế nào, học từ ứng dụng iPhone và ứng dụng giới trẻ, doanh nhân Việt dùng nhiều.
+- Mẫu: 18 ứng dụng có số liệu App Store Việt Nam ngày 06/12/2026 (MB Bank, Xanh SM, Grab, Shopee, Techcombank Mobile, be, MoMo, ZaloPay, VPBank NEO, Cake, TPBank, Zalo, MISA AMIS, KiotViet, Base, Things 3, Revolut, Notion) và 8 skill giao diện trên GitHub.
+- Kết luận áp dụng: năm dấu hiệu thẩm mỹ cho khách Việt (chào bằng tên, biểu tượng kèm nhãn, một thẻ con số chính, hình thật hoặc minh hoạ ở trang đăng nhập và trạng thái rỗng, bằng chứng tin cậy) trong `skills/interface-design/SKILL.md`; chưa có khảo sát công khai về thẩm mỹ của người Việt nên cần đo lại bằng phản hồi của khách.
+
 ## 05/12/2026 — 7.4 Bán hàng: phễu từ nội dung tới hợp đồng giải pháp
 - Việc: kế hoạch sửa điểm yếu và phễu ra tiền của trang Facebook, YouTube "4 phút mỗi ngày" và TikTok (`projects/channel-sales-funnel-plan.md`).
 - Mẫu: 10 (Liam Ottley, Dan Martell, Alex Hormozi, Russell Brunson, MISA AMIS, Sapo, KiotViet, Nhật Anh AI, Jeff Su, số liệu hội thảo trực tuyến B2B của ON24).

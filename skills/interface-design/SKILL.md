@@ -121,6 +121,20 @@ Phiếu ý đồ ghi ở đầu tệp kiểu dáng (dạng chú thích) hoặc t
 - Thao tác lặp hơn một trăm lần mỗi ngày thì không có chuyển động, luật này đứng trên luật nút thu nhỏ khi bấm. Chưa có số liệu tần suất thì nút nằm trên từng dòng của danh sách, nút duyệt hàng loạt và phím tắt được tính là thao tác lặp.
 - Luôn tôn trọng tuỳ chọn giảm chuyển động của thiết bị (`prefers-reduced-motion`): bỏ mọi dịch chỗ, phóng to và thu nhỏ; giữ hiện và ẩn bằng độ trong, còn mọi đổi màu vẫn tức thời như mục Chuyển động đã quy định.
 
+**Thẩm mỹ cho khách Việt Nam** (hình mẫu: 18 ứng dụng ở `knowledge-base/role-models/5-ai-technology-solutions.md` mục 5.5)
+
+Khách Việt đánh giá sản phẩm bằng hình ảnh trước khi dùng thử chức năng. Vì vậy, khi người dùng hoặc người trả tiền là người Việt, màn hình đầu của mọi loại trang phải cho thấy sản phẩm được chăm chút ngay lần nhìn đầu. Mục này không áp cho trang cuộn có hiệu ứng (thẩm mỹ của trang cuộn theo skill làm trang cuộn). Năm dấu hiệu bắt buộc, kiểm trên ảnh chụp màn hình đầu; dấu hiệu nào không áp dụng thì ghi lý do:
+
+- Sản phẩm có đăng nhập thì màn hình đầu sau khi đăng nhập gọi người dùng bằng tên (lời chào theo buổi kèm tên, hoặc tên kèm ảnh đại diện), không kèm biểu tượng cảm xúc, và đứng cạnh thông tin thật của người đó (số việc trong ngày, số dư, ngày hôm nay) thay vì một câu chào suông.
+- Chức năng chính trên màn hình đầu có biểu tượng kèm nhãn chữ tiếng Việt đủ dấu; không để biểu tượng đứng một mình.
+- Màn hình có con số chính (số dư, doanh thu, số việc trong ngày) thì con số đó nằm trong một thẻ ở đầu màn hình, cỡ chữ lớn nhất màn hình; chỉ một thẻ như vậy, không lặp thành hàng.
+- Trang đăng nhập và trạng thái rỗng có một hình minh hoạ hoặc ảnh thật hợp lĩnh vực (người Việt, sản phẩm, nơi làm việc thật), lấy từ khách hoặc từ nguồn có giấy phép; người dùng là người Việt thì không dùng ảnh người nước ngoài.
+- Trang đăng nhập hoặc trang Thuyết phục hiện bằng chứng tin cậy khi khách có (giải thưởng, chứng nhận, tên khách hàng lớn đã đồng ý cho nêu); khách không có thì bỏ qua, không bịa.
+
+Gợi ý, không bắt buộc: sản phẩm có tài khoản người dùng thì cho cá nhân hoá nhẹ (chọn hình nền hoặc màu nhấn trong bộ màu đã đo tương phản); giao diện theo dịp như Tết là tuỳ chọn bật tắt, không thay bộ màu chính.
+
+Điều tránh: giao diện danh sách xanh dương mặc định không có nét riêng (nhóm phần mềm quản trị Việt Nam có điểm App Store thấp nhất trong hình mẫu); hộp thoại ép người dùng đồng ý hay quảng cáo chặn màn hình.
+
 **Khung hẹp**
 
 - Làm lại trải nghiệm cho điện thoại, không thu nhỏ bản máy tính. Ứng dụng có từ ba khu chính trở lên thì điều hướng chính xuống thanh dưới có biểu tượng; trang đọc một bài hoặc trang giới thiệu giữ thanh trên gọn.
@@ -141,6 +155,7 @@ Phiếu ý đồ ghi ở đầu tệp kiểu dáng (dạng chú thích) hoặc t
    - AI có liệt kê được các chỗ dấu nhận diện xuất hiện trên toàn sản phẩm, đủ số ghi ở mục dấu nhận diện riêng của phiếu ý đồ (năm chỗ, hoặc ba chỗ với sản phẩm một hai trang) không?
    - Đọc to tên các biến màu: chúng thuộc về thế giới của sản phẩm này hay của bất kỳ dự án nào?
    - Với trang Làm việc: chỉ nhìn ảnh chụp màn hình đầu tiên, không cuộn, có nói ngay được việc chính của trang và phải bấm vào đâu không? Trang xử lý việc đang chờ thì việc chính là việc đang chờ người dùng, và khi không có việc nào chờ thì trạng thái rỗng nói rõ điều đó; trang tra cứu (danh bạ, danh sách) thì việc chính là ô tìm kiếm hoặc bộ lọc.
+   - Khi người dùng hoặc người trả tiền là người Việt (trừ trang cuộn có hiệu ứng): ghi từng dấu hiệu của mục "Thẩm mỹ cho khách Việt Nam" là đạt hay không áp dụng (kèm lý do), chỉ chỗ cụ thể trên ảnh màn hình đầu; khi chỉ sửa một phần thì chỉ kiểm trên vùng đã sửa.
 5. **Dấu hiệu giao diện làm theo mặc định, thấy là sửa:** một phông cho mọi thứ mà không có lý do; dải màu tím sang xanh; thẻ lồng thẻ; khối số lớn kèm nhãn nhỏ lặp thành hàng chỉ để trang trí; màn hình xám với đúng một màu nhấn và không có gì riêng; viền gắt; nhiều màu nhấn; trộn hai cách tạo chiều sâu; thiếu trạng thái; góc bo lớn trên thành phần nhỏ.
 6. **Bộ chọn của lớp trạng thái** (`problem`, `result`, `current`, `done`) luôn viết kèm thành phần chứa nó, ví dụ `.part-card div.problem` thay cho `.problem`; bộ chọn chỉ có tên lớp trạng thái sẽ tô màu nhầm ở thành phần khác có cùng tên lớp (như `.way.problem`).
 7. **Soát độc lập:** giao một AI khác người viết soát khác biệt mã và ảnh chụp theo bảng phân vai của đội AI (`automation/ai-team/README.md`): Codex trước; Codex hết hạn mức thì một tác tử Claude độc lập nhận cùng tệp yêu cầu. AI đang làm không gọi được cả hai thì làm theo bảng công cụ riêng của từng AI trong `AGENTS.md` (dòng tác tử phụ). Sửa tới khi lượt soát sau lần sửa cuối trả "Đạt".
@@ -160,6 +175,7 @@ Trang cuộn có hiệu ứng chỉ cần bốn tiêu chí: ảnh hai khung khô
 - Có phiếu ý đồ sáu dòng, và giao diện khớp loại trang đã xếp (Thuyết phục, Làm việc, Đọc hiểu hoặc Thưởng thức).
 - Ảnh chụp hai khung của mọi màn hình (mỗi trang có đường dẫn riêng và mỗi lớp phủ, hộp thoại) và mọi trạng thái mà màn hình đó thật sự có (ví dụ có dữ liệu, rỗng, lỗi, đang tải, chờ người dùng; trang tĩnh không có trạng thái lỗi thì không phải dựng); trạng thái của điều khiển (rê chuột, đang bấm, tiêu điểm bàn phím, đang chọn, bị khoá, và mọi tổ hợp thật sự xảy ra như đang chọn cộng tiêu điểm bàn phím) không cần ảnh toàn màn hình, chỉ cần một ảnh cắt cho mỗi loại điều khiển ở từng trạng thái không vỡ bố cục, không tràn chữ, không ẩn thông tin trên khung hẹp.
 - Các câu kiểm áp dụng cho loại trang có bằng chứng đúng loại: câu che tên sản phẩm, câu khuôn mẫu phổ thông, câu nheo mắt và câu việc chính của trang Làm việc chỉ ra chỗ cụ thể trên ảnh chụp; câu dấu nhận diện có danh sách vị trí trên toàn sản phẩm; câu tên biến màu có đoạn trích tên biến trong mã.
+- Khi người dùng hoặc người trả tiền là người Việt (trừ trang cuộn có hiệu ứng), năm dấu hiệu của mục "Thẩm mỹ cho khách Việt Nam" đạt hoặc có lý do không áp dụng, chỉ chỗ trên ảnh màn hình đầu.
 - Khoảng cách dòng tiếng Việt đạt cả hai bằng chứng: tệp lệnh kiểm khoảng cách dòng chạy trên thư mục giao diện của dự án báo 0 vi phạm kèm số tệp đã kiểm lớn hơn 0, và phép đo trên trình duyệt bằng `getComputedStyle` cho mọi phần tử có chữ báo 0 vi phạm; không tiêu đề nào chồng dấu trên ảnh chụp.
 - Mọi cặp màu đã đo bằng tệp lệnh đo màu và đạt: chữ thường (kể cả chữ trên nút) ít nhất 4,5 trên 1; chữ lớn và phần không phải chữ mang nghĩa ít nhất 3 trên 1.
 - Chức năng không đổi: sửa giao diện có sẵn thì bài chạy thử của sản phẩm đạt từng điểm kiểm như trước khi sửa (đối chiếu danh sách điểm kiểm trước và sau, không chỉ đếm số); ứng dụng mới thì bài chạy thử trọn vòng của quy trình xây ứng dụng web (mã C5) đạt; bấm thử chỉ làm trên máy hoặc môi trường thử với dữ liệu mẫu, trên trang đang chạy thật AI không bấm thử liên kết, nút hay biểu mẫu nào (vì cả liên kết như "Đăng xuất" cũng có thể đổi dữ liệu), nên khi chỉ có trang thật thì AI ghi tiêu chí chức năng không đổi là chưa đạt và báo David cần một môi trường thử; sửa trang có sẵn chưa có bài chạy thử thì AI bấm thử từng liên kết, nút và biểu mẫu trước và sau khi sửa, ghi kết quả từng cái vào thư mục dự án; trang mới chưa có bài chạy thử thì AI bấm thử từng liên kết, nút và biểu mẫu trên trang, đối chiếu với kết quả mong đợi lấy từ yêu cầu ban đầu (liên kết điều hướng thì mở đúng trang đích) và ghi kết quả từng cái.
