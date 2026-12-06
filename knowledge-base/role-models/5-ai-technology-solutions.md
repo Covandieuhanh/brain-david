@@ -38,3 +38,29 @@ Dùng cho `../../projects/capability-packages/`. Nghiên cứu 05/12/2026, 10 h�
 | ISO 9001, hệ thống quản lý chất lượng (quốc tế) | chuẩn chứng nhận phổ biến nhất thế giới (chưa đo số chứng chỉ) | mỗi quy trình có đầu vào, đầu ra, người chịu trách nhiệm, bằng chứng nghiệm thu | khung mẫu có đầu vào, tiêu chí nghiệm thu, lỗi hay gặp |
 
 Điểm chung: (1) quy trình ngắn, chỉ giữ bước tạo kết quả; (2) mỗi bước kiểm được; (3) người lạ làm theo vẫn ra kết quả là thước đo; (4) phần chung cố định, phần riêng là mẫu điền có ví dụ; (5) chạy thử thật rồi mới giao.
+
+## 5.5 Giao diện ứng dụng và trang web cho khách Việt Nam ✅
+Dùng cho `../../skills/interface-design/SKILL.md` (quy trình thiết kế giao diện, mã C6), mục "Thẩm mỹ cho khách Việt Nam". Nghiên cứu 06/12/2026, 18 ứng dụng (việc lớn). Số liệu lấy từ trang tra cứu công khai của App Store Việt Nam ngày 06/12/2026; ảnh màn hình App Store lưu ở `~/Documents/1-career/interface-design-vietnam-role-models/app-store/screenshots/`.
+
+| Hình mẫu | Bằng chứng (App Store Việt Nam, 06/12/2026) | Học được | Đã dùng |
+|---|---|---|---|
+| MB Bank (Việt Nam) | 4,73 điểm, khoảng 2,15 triệu lượt đánh giá | trang chủ cho người dùng tự xếp ("siêu cá nhân hoá"), thẻ số dư lớn ở đầu, lưới biểu tượng có nhãn | mục "Thẩm mỹ cho khách Việt Nam" |
+| Xanh SM, tên quốc tế Green SM (Việt Nam) | 4,79 điểm, khoảng 1,91 triệu lượt | một màu thương hiệu xuyên suốt, hình khối ba chiều bóng nhẹ, nhiều khoảng thở | như trên |
+| Grab (Đông Nam Á) | 4,68 điểm, khoảng 1,84 triệu lượt | bốn ô dịch vụ đầu trang có hình minh hoạ màu, ảnh món ăn thật làm nội dung chính | như trên |
+| Shopee (Đông Nam Á) | 4,40 điểm, khoảng 1,81 triệu lượt | màu cam phủ mảng lớn, ảnh sản phẩm và ưu đãi dày đặc, giao diện theo dịp (12.12) | như trên, phần "giao diện theo dịp" |
+| Techcombank Mobile (Việt Nam) | 4,77 điểm, khoảng 946 nghìn lượt; giải Good Design 2022 (theo bài của Techcombank) | tông kem ấm sang trọng, chọn hình nền và giao diện theo cá nhân, khoe giải thưởng làm bằng chứng tin cậy | như trên |
+| be (Việt Nam) | 4,84 điểm, khoảng 541 nghìn lượt | nhân vật minh hoạ hoạt hình riêng, màu vàng và xanh đặc | như trên, phần "nhân vật" |
+| MoMo (Việt Nam) | 4,36 điểm, khoảng 393 nghìn lượt | lời chào theo buổi kèm tên người dùng, nhân vật Moni, biểu tượng màu có nhãn tiếng Việt đủ dấu | như trên |
+| ZaloPay (Việt Nam) | 4,81 điểm, khoảng 381 nghìn lượt | biểu tượng ba chiều bóng, màu xanh lục và xanh dương tươi | như trên |
+| VPBank NEO (Việt Nam) | 4,79 điểm, khoảng 366 nghìn lượt | nền xanh lục đặc, lưới chức năng đầy đủ ngay màn hình đầu, ảnh ưu đãi | như trên |
+| Cake by VPBank (Việt Nam) | 4,62 điểm, khoảng 70 nghìn lượt | màu hồng đậm chuyển sắc cho người trẻ, chữ lớn, khoe giải thưởng | như trên |
+| TPBank Mobile (Việt Nam) | 4,39 điểm, khoảng 59 nghìn lượt | nền tím chuyển sắc, lời chào kèm tên, hình ba chiều | như trên |
+| Zalo (Việt Nam) | 2,03 điểm, khoảng 370 nghìn lượt (điểm thấp do phản ứng về điều khoản, không phải do giao diện) | ảnh người Việt thật, màu xanh dương quen thuộc; bài học tránh: ép người dùng đồng ý làm mất thiện cảm | phần "điều tránh" |
+| MISA AMIS (Việt Nam, phần mềm doanh nghiệp) | 4,51 điểm, khoảng 16 nghìn lượt | ứng dụng doanh nghiệp có điểm cao nhất nhóm: bảng tin có ảnh người thật, màu xanh dương sạch | như trên |
+| KiotViet (Việt Nam, phần mềm bán hàng) | 3,05 điểm, khoảng 1,5 nghìn lượt | giao diện xanh dương mặc định, ít nét riêng; bài học về khoảng trống thẩm mỹ của phần mềm doanh nghiệp | phần "khoảng trống của phần mềm doanh nghiệp" |
+| Base (Việt Nam, phần mềm quản trị) | 2,79 điểm, khoảng 520 lượt | giao diện danh sách mặc định, ít màu và ít hình | như trên |
+| Things 3 (quốc tế, Apple Design Award 2017) | 4,78 điểm, 188 lượt | ứng dụng làm việc tối giản vẫn đẹp nhờ biểu tượng màu nhỏ, khoảng cách đều, chữ rõ | phần "đẹp nhờ chi tiết" |
+| Revolut (quốc tế) | 4,76 điểm, khoảng 2,3 nghìn lượt | thẻ ngân hàng chuyển sắc làm điểm nhấn trên nền tối, khoe giải thưởng | như trên |
+| Notion (quốc tế) | 4,84 điểm, khoảng 10 nghìn lượt | hình vẽ nét tay đen trắng làm nét riêng cho ứng dụng làm việc | như trên |
+
+Điểm chung (đo trên ảnh màn hình và số liệu, không phải khảo sát người dùng): (1) mười một ứng dụng phổ thông Việt Nam có trên 50 nghìn lượt đánh giá đều có điểm từ 4,36 tới 4,84 và đều dùng một màu thương hiệu đặc phủ mảng lớn, hình minh hoạ hoặc biểu tượng màu có chiều sâu, ảnh thật; (2) ứng dụng tài chính dẫn đầu chào người dùng bằng tên, cho cá nhân hoá hình nền hoặc trang chủ, và khoe giải thưởng làm bằng chứng tin cậy; (3) ứng dụng quản trị doanh nghiệp Việt Nam dùng giao diện xanh dương mặc định có điểm thấp hơn hẳn (Base 2,79, KiotViet 3,05), MISA AMIS là ngoại lệ 4,51; đây là tương quan, chưa chứng minh giao diện là nguyên nhân; (4) chưa tìm được khảo sát công khai về thẩm mỹ giao diện của người Việt, nên các nguyên tắc rút ra là quan sát trên sản phẩm thật, cần đo lại bằng phản hồi của khách khi giao.
