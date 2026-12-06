@@ -1,0 +1,196 @@
+{
+ "code": "E4",
+ "name": "Quản lý trang Facebook qua Graph API: đăng hoặc hẹn giờ bài đã duyệt, trả lời bình luận công khai, xem tình hình trang",
+ "process": "skills/facebook-page/SKILL.md",
+ "skill": "skills/facebook-page",
+ "reminder": "Đăng bài thì mở phiếu ở chính thư mục bài; việc khác (trả lời bình luận, xem tình hình trang) mở ở thư mục bất kỳ. Chỉ dùng Graph API qua facebook-page.py, không dùng trình duyệt để thao tác trang. AI không mở, không in, không chép tệp mã truy cập của trang. Không đọc, không gửi tin nhắn riêng của trang; không đổi tên, ảnh, cài đặt trang; không chạy quảng cáo. Mỗi phần không thuộc việc này thì bỏ bằng work-ticket.py skip kèm lý do.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, đọc trọn quy trình quản lý trang Facebook",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/skills/facebook-page/SKILL.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu lấy từ mục \"Tiêu chí nghiệm thu\" của skill · việc thuộc phần nào: đăng hoặc hẹn giờ bài, trả lời bình luận, xem tình hình trang · đăng bài thì đường dẫn thư mục bài (phiếu mở ở chính thư mục bài)"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "page-access-check",
+   "name": "Kiểm mã truy cập của trang bằng facebook-page.py check: đúng trang, loại mã PAGE, không thiếu quyền; AI không mở, không in, không chép tệp mã",
+   "depends_on": [
+    "goals"
+   ],
+   "checks": [
+    "python3 -I {REPO}/automation/facebook-page/facebook-page.py check"
+   ],
+   "note": "tên trang · loại mã · thiếu quyền: không. Mã hỏng hoặc hết quyền thì dừng, báo David một tin kèm đường dẫn hướng dẫn lấy mã; AI không tự lấy mã"
+  },
+  {
+   "id": "post-package",
+   "name": "Thư mục bài đủ tệp: post.md (chữ đăng nguyên văn trong gói đăng), ảnh hoặc video.mp4 liên kết cứng tới bản cuối, thumbnail.jpg là ảnh bìa dọc 1080×1920, title.txt khi gói đăng có tiêu đề riêng cho trang",
+   "evidence": [
+    "post.md"
+   ],
+   "note": "loại bài (chữ, ảnh, video) · các tệp có trong thư mục bài",
+   "skippable_when": "việc này không phải đăng bài lên trang (chỉ trả lời bình luận hoặc xem tình hình trang)"
+  },
+  {
+   "id": "platform-policy-check",
+   "name": "Kiểm chữ đăng và bình luận ghim theo tiêu chuẩn nội dung trên nền tảng của người khác, mục 6: lời mời nhận quà đi qua tin nhắn của trang, không mời bình luận một chữ để nhận",
+   "read": [
+    "{REPO}/skills/platform-policy-standard.md"
+   ],
+   "note": "kết quả bảng kiểm · câu nào đã sửa trong gói đăng và đã báo David trước khi đăng (hoặc không có lỗi)",
+   "skippable_when": "việc này không phải đăng bài lên trang (chỉ trả lời bình luận hoặc xem tình hình trang)"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập gói bài trước khi David duyệt đăng: chỉ đăng khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473,
+   "skippable_when": "việc này không phải đăng bài lên trang (câu trả lời bình luận chấm theo tiêu chí của skill ở bước phân loại bình luận)"
+  },
+  {
+   "id": "post-approval",
+   "name": "Điểm chặn đăng công khai: chỉ đăng bài có approved.txt, tệp chỉ được tạo khi David nói duyệt đúng bài đó, ghi ngày giờ và nguyên lời David",
+   "evidence": [
+    "approved.txt"
+   ],
+   "blocks_new_steps": true,
+   "note": "\"David đã duyệt: <nguyên văn lời David>\" · lúc <ngày giờ> · cho đúng bài <tên thư mục bài> · nói trong phiên Claude hay nhắn bot",
+   "skippable_when": "việc này không phải đăng bài lên trang (chỉ trả lời bình luận hoặc xem tình hình trang)"
+  },
+  {
+   "id": "dry-run",
+   "name": "Chạy thử lệnh đăng trước khi đăng thật",
+   "command": "python3 -I {REPO}/automation/facebook-page/facebook-page.py post {PROJECT} [--schedule \"YYYY-MM-DD HH:MM\"] --dry-run",
+   "checks": [
+    "python3 -I {REPO}/automation/facebook-page/facebook-page.py post {PROJECT} --dry-run"
+   ],
+   "note": "dòng kết quả chạy thử · đăng ngay hay hẹn giờ lúc nào (cách bây giờ từ 10 phút tới 28 ngày)",
+   "skippable_when": "việc này không phải đăng bài lên trang (chỉ trả lời bình luận hoặc xem tình hình trang)"
+  },
+  {
+   "id": "post-to-page",
+   "name": "Đăng hoặc hẹn giờ bài thật qua Graph API; công cụ ghi posted.json để chặn đăng trùng",
+   "depends_on": [
+    "post-approval",
+    "dry-run"
+   ],
+   "command": "python3 -I {REPO}/automation/facebook-page/facebook-page.py post {PROJECT} [--schedule \"YYYY-MM-DD HH:MM\"]",
+   "evidence": [
+    "posted.json"
+   ],
+   "note": "mã bài · đăng ngay hay đã hẹn giờ lúc nào",
+   "skippable_when": "việc này không phải đăng bài lên trang (chỉ trả lời bình luận hoặc xem tình hình trang)"
+  },
+  {
+   "id": "pin-comment",
+   "name": "Video đã công khai thì trang đăng câu bình luận ghim của gói đăng; Graph API không ghim được nên David tự bấm ghim trên trang",
+   "command": "python3 -I {REPO}/automation/facebook-page/facebook-page.py comment <mã video> \"<câu bình luận ghim>\"",
+   "note": "mã bình luận · đã báo David tự bấm ghim",
+   "skippable_when": "bài không phải video, hoặc gói đăng không có câu bình luận ghim"
+  },
+  {
+   "id": "change-thumbnail",
+   "name": "Đổi ảnh bìa cho video đã đăng bằng ảnh bìa dọc của gói đăng",
+   "command": "python3 -I {REPO}/automation/facebook-page/facebook-page.py thumbnail <mã video> <ảnh bìa dọc>",
+   "note": "mã video · ảnh đã đặt làm ảnh bìa ưu tiên",
+   "skippable_when": "việc này không có yêu cầu đổi ảnh bìa cho video đã đăng"
+  },
+  {
+   "id": "scan-comments",
+   "name": "Lấy hàng chờ bình luận mới chưa được trang trả lời (máy canh vừa quét thì đọc pending-comments.json)",
+   "read": [
+    "{REPO}/automation/schedule/assignment-prompts/facebook-page-comments.md"
+   ],
+   "command": "python3 -I {REPO}/automation/facebook-page/facebook-page.py comments",
+   "note": "số bình luận chờ (hàng chờ trống thì ghi 0 và bỏ các bước bình luận còn lại)",
+   "skippable_when": "việc này không phải trả lời bình luận (chỉ đăng bài hoặc xem tình hình trang)"
+  },
+  {
+   "id": "classify-comments",
+   "name": "Phân loại từng bình luận theo bảng của skill: bình luận thường, cần David quyết, rác",
+   "read": [
+    "{REPO}/skills/video-production/brand-profiles/david-brand-voice.md",
+    "{REPO}/knowledge-base/career-strategy.md"
+   ],
+   "note": "mỗi bình luận một đoạn, ngăn bằng dấu ·: \"<mã bình luận>: <loại> vì <dấu hiệu>\". Phần AI tự chọn là câu trả lời cho bình luận thường; chấm theo tiêu chí của skill: giọng David, 1 tới 3 câu, gọi tên người bình luận, chỉ nói điều bài viết và bộ não đã có, không hứa, không báo giá, không mời nhắn tin riêng, không nhắc hướng ẩn, không thêm quan điểm David chưa nói",
+   "skippable_when": "việc này không phải trả lời bình luận (chỉ đăng bài hoặc xem tình hình trang), hoặc hàng chờ trống"
+  },
+  {
+   "id": "forward-to-david",
+   "name": "Điểm chặn gửi tin: bình luận cần David quyết (hỏi giá, hỏi dịch vụ, muốn hẹn, khiếu nại, chạm lằn ranh) không được trả lời, chuyển David một tin kèm câu soạn sẵn qua bot Telegram; rác chỉ ghi lý do, không ẩn, không xoá",
+   "command": "bash {REPO}/automation/notebook-bot/report.sh --send-only \"<tin ngắn kèm câu soạn sẵn>\" → python3 -I {REPO}/automation/facebook-page/facebook-page.py forward <mã bình luận> \"<lý do>\"",
+   "blocks_new_steps": true,
+   "note": "mỗi bình luận chuyển hoặc rác: mã bình luận · lý do · đã gửi tin cho David (bình luận cần David quyết) · đã ghi forward. Không có bình luận nào thuộc hai loại này thì ghi \"không có bình luận cần David quyết hay rác\"",
+   "skippable_when": "việc này không phải trả lời bình luận (chỉ đăng bài hoặc xem tình hình trang), hoặc hàng chờ trống"
+  },
+  {
+   "id": "reply-comments",
+   "name": "Trả lời bình luận thường bằng facebook-page.py reply theo giọng David; không đọc, không gửi tin nhắn riêng, không thích, ẩn, xoá bình luận của người khác",
+   "command": "python3 -I {REPO}/automation/facebook-page/facebook-page.py reply <mã bình luận> \"<câu trả lời>\"",
+   "note": "số bình luận đã trả lời · mã từng câu trả lời (không có bình luận thường thì ghi \"không có bình luận thường\")",
+   "skippable_when": "việc này không phải trả lời bình luận (chỉ đăng bài hoặc xem tình hình trang), hoặc hàng chờ trống"
+  },
+  {
+   "id": "page-report",
+   "name": "Xem tình hình trang: số người theo dõi, số bài, bình luận 24 giờ qua; số liệu từng bài đọc bằng các chỉ số còn chạy của Graph API",
+   "command": "python3 -I {REPO}/automation/facebook-page/facebook-page.py stats",
+   "note": "số liệu chính kèm thời điểm đọc",
+   "skippable_when": "David không hỏi tình hình trang trong việc này"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu của skill: mã truy cập không nằm trong repo, mọi thao tác có dòng trong action-log.jsonl",
+   "checks": [
+    "python3 -I {REPO}/automation/scan-secrets.py {REPO}"
+   ],
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm"
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

@@ -14,7 +14,7 @@ Mọi việc cần đầu ra, với mọi AI. Câu hỏi nhanh, tra cứu, trao 
 
 ## Đầu vào
 
-Quy trình của việc (tra ở [cây quy trình](../../process-tree.md)) và thư mục dự án. Quy trình đã có danh sách bước: `B1`, `B6`, `B7`, `B8`, `MONTAGE` (quy trình ghép nhiều video, chỉ để dựng lại dự án cũ tạo bằng khuôn ghép; dự án mới đi qua khuôn dựng duy nhất và mã B6), `ROOT` (quy trình gốc bảy bước cho mọi việc chưa có danh sách bước riêng, kể cả việc chưa có quy trình). Danh sách bước nằm ở `leaves/<mã quy trình>.json`.
+Quy trình của việc (tra ở [cây quy trình](../../process-tree.md)) và thư mục dự án. Quy trình đã có danh sách bước: `B1`, `B6`, `B7`, `B8`, `B16`, `B17`, `A5`, `A11`, `A16`, `C3`, `C6`, `C7`, `E4`, `E5`, `MONTAGE` (quy trình ghép nhiều video, chỉ để dựng lại dự án cũ tạo bằng khuôn ghép; dự án mới đi qua khuôn dựng duy nhất và mã B6), `ROOT` (quy trình gốc bảy bước cho mọi việc chưa có danh sách bước riêng, kể cả việc chưa có quy trình). Danh sách bước nằm ở `leaves/<mã quy trình>.json`.
 
 ## Các bước
 
@@ -23,6 +23,8 @@ Quy trình của việc (tra ở [cây quy trình](../../process-tree.md)) và t
 3. **Kiểm cả phiếu:** `work-ticket.py check <thư mục>`. Đạt thì vân tay đầu ra (file video cuối) vào sổ đạt của máy (`~/.local/share/work-ticket/passed.jsonl`).
 4. **Bước sau khi đạt** (giao, ghi lại): giao video chỉ qua `ready-to-post.sh send <tập>`; lệnh này chạy cổng giao `work-ticket.py delivery-check` và từ chối video không phải đầu ra của phiếu đạt.
 5. **Góp ý của David** (quy trình sửa video theo góp ý, mã B13): sửa trong chính dự án; bước nào có bằng chứng bị đổi thì tự hết hiệu lực cùng mọi bước dựa vào nó; lệnh `next` chỉ đúng bước phải làm lại.
+
+**Bước chung của phiếu quy trình gốc:** soát phần định giữ nguyên (`keep-check`, lệnh kiểm `check-keep-check.py`: mỗi phần giữ ghi căn cứ còn đúng, hoặc căn cứ đã mất và đưa thành điểm David quyết) đứng trước điểm duyệt; lượt soát độc lập (`independent-review`, lệnh kiểm `check-independent-review.py`: lượt soát sau lần sửa cuối trả đúng "Đạt") đứng trước bước giao.
 
 **Máy tự bắt:** nhảy bước · thiếu bằng chứng · lệnh kiểm chưa đạt · bỏ bước bắt buộc · bằng chứng đổi sau khi đánh dấu (đổi điểm cắt thì khung, phụ đề, cảnh, render, soát hết hiệu lực) · bản cuối không do lệnh xuất của repo làm ra (`checks/export-stamp.json`) hoặc bị sửa sau khi xuất · cảnh trong `scenes.js` không có trong bản xuất · kế hoạch cảnh thiếu chẩn đoán hay lập luận (`review-scenes.mjs --official`, chạy cả trong lệnh xuất chính thức) · video giao không qua phiếu · báo cáo giao thiếu phiếu chấm ba phạm trù Tài chính, Thị trường, Con người (`check-three-categories.py`, [business-model.md](../../knowledge-base/business-model.md) mục 5b "Phiếu chấm ba phạm trù cho mọi đầu ra giao David") · bước Phân vai thiếu phần việc, thiếu tên AI hợp lệ hoặc thiếu lý do (`check-role-assignment.py`, [quy trình đội AI](../ai-team/README.md) mục "Phân vai tự động").
 

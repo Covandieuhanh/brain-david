@@ -1,0 +1,130 @@
+{
+ "code": "E5",
+ "name": "Truy cập từ xa: mở các trang chạy trên Mac chính ra tên miền david.vn qua đường hầm Cloudflare, sau cổng đăng nhập Cloudflare Access",
+ "process": "automation/remote-access/README.md",
+ "skill": "automation/remote-access",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần. Thao tác tài khoản Cloudflare chỉ khi David giao; thêm người được vào luật owner-only thì hỏi David trước; xoá hay đổi bản ghi tên miền chỉ khi David đồng ý. Thẻ thanh toán, mật khẩu, mã xác thực do David tự làm. AI không đọc, không in chứng chỉ ~/.cloudflared/cert.pem. Phiếu này chỉ chạy trên Mac chính.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · loại việc: cài mới, thêm trang, bớt hay đổi tên trang, hay chỉ kiểm"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "read-process",
+   "name": "Đọc trọn quy trình truy cập từ xa và danh sách ROUTES hiện có trong bộ cài đường hầm",
+   "read": [
+    "{REPO}/automation/remote-access/README.md",
+    "{REPO}/automation/remote-access/install-tunnel.sh"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "các tên miền con và cổng hiện có · trang cần thêm, bớt hay đổi · tên miền con định dùng: tên sản phẩm David chốt viết liền không dấu, hoặc tiếng Anh đủ chữ theo từ vựng tên máy đọc khi trang chưa có tên sản phẩm"
+  },
+  {
+   "id": "account-delete-block",
+   "name": "Điểm chặn tài khoản và xoá: thao tác trên tài khoản Cloudflare (bản ghi tên miền, luật đăng nhập, ứng dụng Access), thêm người được vào, xoá hay đổi bản ghi chỉ làm khi David giao hoặc đồng ý cho đúng việc đó",
+   "note": "\"David giao hoặc đồng ý: <nguyên văn lời David cho đúng việc này>\" · thao tác được phép: <danh sách> · đòi thẻ thanh toán, mật khẩu hay mã xác thực thì dừng, David tự làm",
+   "blocks_new_steps": true,
+   "skippable_when": "việc không có thao tác nào trên tài khoản Cloudflare (chỉ kiểm, hoặc chỉ sửa trang chạy trên máy)"
+  },
+  {
+   "id": "install-tunnel",
+   "name": "Cài lần đầu trên Mac chính: công cụ cloudflared, ứng dụng Access trước khi gắn bản ghi, bộ cài đường hầm, dịch vụ tự chạy, Mac không ngủ khi cắm sạc",
+   "command": "bash {REPO}/automation/remote-access/install-tunnel.sh (đăng nhập cloudflared tunnel login và lệnh sudo pmset do David tự chạy)",
+   "note": "các bước cài đã làm · ứng dụng mac-main-pages và luật owner-only đã tạo trước khi gắn bản ghi, đã mở thử thấy trang đăng nhập Cloudflare Access",
+   "skippable_when": "đường hầm đã cài trên Mac chính (đã cài ngày 06/12/2026)"
+  },
+  {
+   "id": "page-safety",
+   "name": "Trang mở ra ngoài chịu được yêu cầu từ xa: không phục vụ tệp mặc định, tiêu đề bảo mật, chặn nút làm việc trên máy, kiểm Origin và Host, giới hạn công cụ ngoài, dữ liệu qua thuộc tính data",
+   "note": "với từng trang mới hoặc đã sửa: bảy điểm của mục \"Trang mở ra ngoài phải chịu được yêu cầu từ xa\" đạt hoặc không áp dụng kèm lý do · trang kiểm tên miền khi nhận biểu mẫu đã cho phép đúng tên miền công khai",
+   "skippable_when": "việc không thêm hay sửa trang nào (chỉ bớt trang hoặc chỉ kiểm)"
+  },
+  {
+   "id": "edit-tunnel-list",
+   "name": "Sửa danh sách ROUTES trong bộ cài đường hầm (tên miền con, cổng, cách gửi tên máy) rồi chạy lại bộ cài",
+   "command": "bash {REPO}/automation/remote-access/install-tunnel.sh",
+   "checks": [
+    "bash -n {REPO}/automation/remote-access/install-tunnel.sh"
+   ],
+   "note": "dòng ROUTES đã thêm, bớt hay đổi · kết quả chạy lại bộ cài",
+   "skippable_when": "việc không đổi danh sách trang (chỉ kiểm hoặc chỉ cài lần đầu)"
+  },
+  {
+   "id": "dns-record",
+   "name": "Bản ghi tên miền trên trang Cloudflare: thêm CNAME cho tên miền con mới (đích <mã đường hầm>.cfargotunnel.com, bật Proxied); xoá bản ghi cũ chỉ khi David đồng ý",
+   "depends_on": [
+    "account-delete-block"
+   ],
+   "note": "bản ghi đã tạo hoặc đã xoá · trang hiện loại \"Tunnel\", nội dung mac-main",
+   "skippable_when": "việc không thêm tên miền con mới và không xoá bản ghi"
+  },
+  {
+   "id": "verify-access",
+   "name": "Kiểm: dịch vụ đường hầm chạy, mọi địa chỉ chưa đăng nhập chuyển về cổng đăng nhập Cloudflare Access, tên miền con lạ không trả nội dung trang trên Mac",
+   "command": "launchctl list | grep com.david.cloudflare-tunnel · tail ~/Library/Logs/cloudflare-tunnel.log · curl -s -o /dev/null -w \"%{http_code} %{redirect_url}\" https://<tên miền con>.david.vn/ cho từng địa chỉ",
+   "note": "dòng launchctl có mã thoát 0 · nhật ký có \"Registered tunnel connection\" · từng địa chỉ in 302 kèm đích https://still-grass-c7f6.cloudflareaccess.com/... · tên miền con ngoài danh sách không trả nội dung trang chạy trên Mac"
+  },
+  {
+   "id": "owner-access-test",
+   "name": "David mở trên điện thoại bằng 4G, nhập email, nhận mã, vào được trang",
+   "note": "\"David xác nhận: <nguyên văn lời David>\"",
+   "skippable_when": "việc chỉ là kiểm tra định kỳ, không thêm hay đổi trang, tên miền con hay đường hầm"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát an toàn độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "địa chỉ công khai đã thêm, bớt hay đổi · kết quả kiểm từng địa chỉ · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

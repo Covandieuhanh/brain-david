@@ -1,0 +1,179 @@
+{
+ "code": "B17",
+ "name": "Kênh YouTube \"4 phút mỗi ngày cùng David Cường\": dựng tập, giao, rồi sau lời đồng ý của David thì tải lên, hẹn giờ, gắn màn kết, ghim bình luận",
+ "process": "skills/video-production/edit-video-by-style/references/four-minutes-daily-channel.md",
+ "skill": "skills/video-production/edit-video-by-style",
+ "reminder": "Phiếu này đặt ở thư mục tập ~/Movies/videos/<mã video gốc>/<ngày>-four-minutes-day-<số ngày>; dự án dựng bên trong có phiếu riêng của quy trình dựng video tự quay (mã B6) và phải đạt. Phiếu đạt ở bước giao; các bước từ điểm chặn đăng trở đi là bước sau khi đạt, chỉ làm sau khi David xem bản cuối và nói đồng ý cho đúng video đó. Lời \"đăng youtube\" cho tập đã có bản cuối: làm tiếp phiếu đã có trong thư mục tập, từ bước điểm chặn đăng. Claude không đổi cài đặt kênh, không trả lời bình luận của người xem, không đụng tới kênh khác.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, đọc trọn quy trình kênh và kế hoạch kênh",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/skills/video-production/edit-video-by-style/references/four-minutes-daily-channel.md",
+    "~/Documents/1-career/youtube-channel-four-minutes-daily/README.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu lấy từ mục \"Tiêu chí nghiệm thu\" của quy trình kênh · số ngày của tập · nguồn (đường dẫn video gốc) · sổ danh mục: đã làm chưa"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "build-video",
+   "name": "Dựng tập theo quy trình dựng video tự quay (mã B6) với bảng lựa chọn cố định của kênh; phiếu việc của dự án dựng phải đạt",
+   "read": [
+    "{REPO}/skills/video-production/edit-video-by-style/references/four-minutes-daily-channel.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "đường dẫn dự án dựng trong thư mục tập (ví dụ <tập>/2-full-version), tạo bằng create-video.sh, thư mục tập đặt tên <ngày>-four-minutes-day-<số ngày>. Phần AI tự chọn trong khung cố định của kênh: câu mở đại diện khoảng 15 giây, bốn cảnh intro câm, 10 tới 14 cảnh đồ hoạ trong kho đã duyệt; chấm theo tiêu chí của quy trình kênh (mỗi cảnh một ý David vừa nói, đỉnh cảm xúc là câu chúc hoặc câu khẳng định của David) và ghi \"đã chọn X vì Y\" cho tin giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-children.py \"{NOTE}\""
+   ]
+  },
+  {
+   "id": "channel-package-check",
+   "name": "Kiểm lựa chọn cố định của kênh và gói đăng: khung ba phần, nhạc lắng, màn kết YouTube 20 giây, ba tiêu đề kết bằng \"| Ngày N\", bình luận ghim, mục Facebook cá nhân, ba phương án thumbnail",
+   "read": [
+    "{REPO}/skills/video-production/edit-video-by-style/references/four-minutes-daily-channel.md",
+    "{REPO}/skills/video-production/modules/15-publishing/packaging-standard.md",
+    "{REPO}/skills/video-production/modules/14-thumbnail/README.md"
+   ],
+   "evidence": [
+    "*/motion/src/projects.js",
+    "*/publishing/publishing.md"
+   ],
+   "checks": [
+    "grep -q 'intro:' {PROJECT}/*/motion/src/projects.js",
+    "grep -q 'heartfelt' {PROJECT}/*/motion/src/projects.js",
+    "grep -q 'youtubeEndSeconds: 20' {PROJECT}/*/motion/src/projects.js",
+    "test $(cat {PROJECT}/*/publishing/publishing.md | grep -c '| Ngày [0-9]') -ge 3",
+    "grep -q '^## Bình luận ghim' {PROJECT}/*/publishing/publishing.md",
+    "grep -q 'Facebook cá nhân' {PROJECT}/*/publishing/publishing.md",
+    "grep -q 'youtube.com/@4phutmoingaycungDavidCuong' {PROJECT}/*/publishing/publishing.md",
+    "test $(find {PROJECT}/*/publishing/thumbnail-design -mindepth 1 -maxdepth 1 -type d | wc -l) -ge 3"
+   ],
+   "note": "tiêu đề đề xuất đứng đầu và lý do không hứa điều video không làm · phương án thumbnail theo kiểu riêng của kênh (tiêu đề ngắn trên, hai ô đối lập, người thật ở giữa) là phương án nào, hai phương án còn lại chọn kiểu nào trong tiêu chuẩn đóng gói · ChatGPT đã đọc thử như người xem lạ: góp ý nào làm theo, góp ý nào không và vì sao · chữ nghe không chắc trong phụ đề (nếu có) để hỏi David trong tin giao",
+   "visual_review": "xem ba thumbnail ngang và ba ảnh bìa dọc: không nền làm mờ, không dải mờ dần, không chuyển sắc, người tách nền trọn trong khung và chạm đáy khung hoặc đứng trên khối nền đặc, chữ tiêu đề giãn dòng ít nhất 1,4"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "delivery-gate",
+   "name": "Giao bản cuối và gói đăng qua cổng giao: chép đúng file đã kiểm vào ready-to-post của tập, ready-to-post.sh send, Drive đọc lại khớp",
+   "command": "chép final-video.mp4 và publishing vào <tập>/ready-to-post/long-version/ → zsh {REPO}/skills/video-production/edit-video-by-style/scripts/ready-to-post.sh send <tập>",
+   "note": "đường dẫn đầy đủ của thư mục ready-to-post trong tập (ví dụ /Users/<tên>/Movies/videos/<mã video gốc>/<ngày>-four-minutes-day-<số ngày>/ready-to-post)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/work-ticket.py delivery-check \"{NOTE}\""
+   ],
+   "note_minimum_length": 1
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn, cập nhật sổ danh mục, mời David xem bản cuối và trả lời đồng ý để hẹn giờ đăng",
+   "note": "đã làm gì · đã chọn X vì Y · đã kiểm gì · chưa kiểm gì · chữ nghe không chắc cần David xác nhận · câu mời David xem bản cuối và trả lời đồng ý để hẹn giờ đăng · sổ danh mục đã ghi · luật, script và mẫu vừa dùng đã đẩy GitHub ngay khi giao (bước 7 của quy trình kênh) · phiếu chấm \"Tài chính: Không có – … · Thị trường: Không có – … · Con người: Kết quả – …\", mỗi phạm trù chọn Kết quả, Vấn đề hoặc Không có kèm bằng chứng (business-model.md mục 5b, cách chấm thứ hai cho nội dung)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py --content \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "final-approval",
+   "name": "Điểm chặn đăng: David xem bản cuối và nói đồng ý cho đúng video này; chưa có lời đồng ý sau bản cuối thì không tải lên, không hẹn giờ, không gắn màn kết, không ghim bình luận",
+   "read": [
+    "{REPO}/AGENTS.md",
+    "{REPO}/skills/video-production/modules/19-posting/README.md"
+   ],
+   "after_pass": true,
+   "blocks_new_steps": true,
+   "note": "\"David đã đồng ý: <nguyên văn lời David, ví dụ oke, đồng ý, đăng, đăng youtube>\" · lúc <ngày giờ>, sau khi đã giao bản cuối · cho đúng video <tên tập> · giờ đăng: 20:00 giờ Việt Nam của ngày gần nhất còn kịp, hoặc giờ David nói · tiêu đề và thumbnail: đề xuất trong gói đăng, hoặc phương án David chọn. Lời nói trước khi có bản cuối chưa được tính; góp ý sau khi giao thì sửa, render lại toàn bộ, giao lại và chờ lời đồng ý mới"
+  },
+  {
+   "id": "upload",
+   "name": "Tải video lên YouTube Studio của kênh, điền tiêu đề, mô tả có chương, thumbnail theo gói đăng, chọn nội dung không dành cho trẻ em",
+   "read": [
+    "{REPO}/skills/video-production/modules/19-posting/README.md"
+   ],
+   "after_pass": true,
+   "depends_on": [
+    "final-approval"
+   ],
+   "command": "theo khối đăng bài (khối 19), mục YouTube: playwright-cli -s=mxh với hồ sơ Chrome ~/.cache/david-mxh-chrome hoặc Claude in Chrome trên Chrome David đã đăng nhập; đòi đăng nhập, mã xác minh hay giao diện lỗi thì dừng và báo David",
+   "note": "mã video · tiêu đề đã dùng · thumbnail đã đặt, hoặc kênh chưa xác minh số điện thoại nên dùng ảnh YouTube tự chọn và đã ghi việc \"David xác minh số điện thoại kênh, Claude thay thumbnail đề xuất\" vào báo cáo trạng thái"
+  },
+  {
+   "id": "end-screen",
+   "name": "Gắn màn kết trong 20 giây cuối: nút đăng ký, ô video mới nhất, một ô video của kênh có lượt xem cao nhất",
+   "read": [
+    "{REPO}/skills/video-production/modules/19-posting/README.md"
+   ],
+   "after_pass": true,
+   "note": "các ô đã gắn và vị trí · tập trước còn thiếu màn kết thì đã gắn bù chưa",
+   "skippable_when": "kênh chưa có video thứ hai: để màn kết tới tập sau rồi gắn bù cho tập này"
+  },
+  {
+   "id": "schedule",
+   "name": "Hẹn giờ công khai trên YouTube Studio, chụp màn hình trước cú bấm cuối và sau khi hẹn, ghi \"đã hẹn giờ <ngày giờ>\" vào sổ danh mục",
+   "read": [
+    "{REPO}/skills/video-production/modules/19-posting/README.md"
+   ],
+   "after_pass": true,
+   "evidence": [
+    "*/checks/posting/*.png"
+   ],
+   "note": "đã hẹn giờ <ngày giờ> · đường liên kết video · tên hai ảnh chụp trong checks/posting/ của dự án dựng · sổ danh mục đã ghi ngày giờ đăng"
+  },
+  {
+   "id": "pin-comment",
+   "name": "Sau giờ công khai: đăng và ghim đúng câu bình luận ghim của gói đăng bằng lịch tự chạy khoảng 15 phút sau giờ công khai; không trả lời bình luận của người xem",
+   "read": [
+    "{REPO}/skills/video-production/modules/19-posting/README.md"
+   ],
+   "after_pass": true,
+   "command": "bash {REPO}/automation/youtube-channel/pin-comment.sh <mã video> <dự án dựng>/publishing/publishing.md <dự án dựng>/checks/posting --dry-run, rồi chạy lại không có --dry-run trong lịch tự chạy",
+   "evidence": [
+    "*/checks/posting/pin-comment-*.png"
+   ],
+   "note": "lịch tự chạy đặt lúc nào · kết quả của pin-comment.sh · ảnh chụp có nhãn \"Đã ghim\"",
+   "skippable_when": "lịch tự chạy không chạy được: Claude ghim ở lần đăng kế tiếp và ghi việc này vào báo cáo trạng thái"
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ],
+   "after_pass": true
+  }
+ ]
+}

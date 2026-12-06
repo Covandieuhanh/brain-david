@@ -25,7 +25,7 @@ David xác nhận hai lần ngày 29/11/2026: "ok làm và sửa quy trình gom 
 
 ## Các bước
 
-1. **Mở phiếu việc** quy trình gốc (mã ROOT) cho việc này.
+1. **Mở phiếu việc** của quy trình gom video theo gốc và dọn máy (mã B16) cho việc này.
 2. **Đối chiếu máy với Drive:** với mỗi thư mục video trên máy, so từng tệp với Drive theo tên và kích thước. Ghi rõ tệp nào chưa có trên Drive (thường là video gốc tải về Downloads và bản cuối chưa gửi).
 3. **Lập bảng ánh xạ** JSON, để ngoài repo vì có tên người và tên buổi họp: `~/.local/share/rename-personal/videos-map.json`, mỗi mục `{"from": "<chỗ cũ>", "to": "videos/<mã video gốc>/<ngày>-<tên>[/ready-to-post]"}`.
    - Video gốc của từng tập tra trong sổ danh mục (`projects/content-catalog.md`), tệp `read-first.md` của buổi, thư mục `1-source/` của dự án cũ.

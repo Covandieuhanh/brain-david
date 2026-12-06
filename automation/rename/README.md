@@ -55,6 +55,10 @@ Lịch `daily-standards-check` (07:20, `automation/schedule/run-schedule-table.m
 
 Bộ kiểm tên trong mã `automation/wording/check-code-names.py` tách mỗi tên trong mã (tên biến, tên hàm, tên khoá, tên lớp giao diện, biến giao diện) thành từng từ rồi tra từ điển tiếng Anh của hệ điều hành, từ vựng tên máy đọc và danh sách tên ngoài được giữ `automation/wording/code-name-allowlist.txt` (từ khoá ngôn ngữ, tên thư viện, cờ lệnh hệ thống). Bộ kiểm bỏ qua chuỗi văn bản, chú thích, thân heredoc và skill trang cuộn của tác giả ngoài. `sync.sh` chặn đẩy GitHub khi tệp mã đã đổi còn tên chưa đạt; `post-task-review.sh` kiểm tệp đã đổi; `standards-check.sh` kiểm mọi tệp mã mỗi sáng. Tên do thư viện hoặc lệnh ngoài quy định thì thêm vào danh sách tên ngoài được giữ, kèm một dòng chú thích nguồn; tên do bộ não tự đặt thì đổi sang từ tiếng Anh đủ chữ.
 
+## Điểm duyệt
+
+Đổi tên hàng loạt có điểm duyệt kế hoạch bốn phần: AI trình danh sách đổi và phạm vi máy và Drive, chờ David "duyệt" rồi mới chạy thật. Đặt một tên mới theo từ vựng thì không có điểm duyệt.
+
 ## 5. Tiêu chí nghiệm thu
 
 - `rename.py` chạy lại trên repo và `~/Movies` báo 0 tệp đổi tên, 0 tệp đổi nội dung.

@@ -1,0 +1,151 @@
+{
+ "code": "C7",
+ "name": "Tạo lại dự án và công việc trên ứng dụng giao việc bằng tài khoản David (sửa dữ liệu ứng dụng giao việc)",
+ "process": "automation/work-app-data/README.md",
+ "skill": "automation/work-app-data",
+ "reminder": "Phiếu và nhật ký nằm trong bộ não đúng chủ: ứng dụng của công ty thì đặt thư mục dự án trong bộ não Veltrix. AI dùng trình duyệt Claude in Chrome đã đăng nhập sẵn tài khoản David; AI không đăng nhập, không chạm mật khẩu hay mã xác thực, ứng dụng đòi đăng nhập hay mã xác thực thì dừng và báo David. David duyệt bảng bản mới trước khi tạo hay huỷ bất kỳ thứ gì; việc ngoài bảng thì hỏi David trước. AI không nhắn người làm, David tự báo.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/automation/work-app-data/README.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · danh sách việc David muốn giao (tên, người làm, hạn, các bước, dự án) và các việc cần huỷ hay giữ · thư mục dự án nằm ở bộ não nào"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "list-existing",
+   "name": "Kiểm kê mọi dự án và công việc bằng cách mở từng trang chi tiết, không chỉ đọc danh sách",
+   "depends_on": [
+    "goals"
+   ],
+   "evidence": [
+    "inventory.md"
+   ],
+   "note": "số dự án và số công việc đã mở trang chi tiết · đã xem mục \"Đã xong\" của danh sách dự án · đã lưu đường dẫn từng việc (việc đã huỷ không hiện trong danh sách nào) · inventory.md ghi mã, tên, người làm, hạn, trạng thái, có bước hay chưa, dự án"
+  },
+  {
+   "id": "new-version-table",
+   "name": "Lập bảng bản mới bốn phần: tạo dự án, tạo việc có bước, huỷ (kèm lý do), giữ nguyên",
+   "evidence": [
+    "new-version-table.md"
+   ],
+   "note": "số dòng của từng phần trong bốn phần · dự án còn việc đang chạy mà giao diện không sửa hay huỷ được thì giữ dự án cũ và đặt việc mới vào đó · phần AI tự chọn: cách xếp việc vào dự án, chấm theo danh sách việc David muốn giao"
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "new-version-table"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "table-approval",
+   "name": "Điểm duyệt bảng bản mới bốn phần: David duyệt trước khi tạo hay huỷ bất kỳ thứ gì; đây cũng là phạm vi của điểm chặn gửi tin, tài khoản và xoá cho mọi lần gửi biểu mẫu",
+   "note": "\"David đã duyệt: <nguyên văn lời duyệt bảng bản mới>\" · việc đã Xong cần huỷ: \"David nói: <nguyên văn lời mở lại rồi huỷ>\" hoặc \"không có việc đã Xong cần huỷ\"",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "screenshot-before",
+   "name": "Chụp ảnh trước từng trang sẽ đổi vào screenshots/ (chỉ giữ trên máy, không đẩy lên GitHub)",
+   "note": "danh sách ảnh chụp trước, mỗi ảnh ứng với trang nào"
+  },
+  {
+   "id": "create-tasks",
+   "name": "Tạo dự án và công việc theo bảng đã duyệt: ô chữ bấm vào rồi gõ phím thật, ô ngày và ô chọn điền bằng form_input, tệp đính kèm tải từng tệp một; mở trang chi tiết kiểm các bước đã khoá và người nghiệm thu đúng",
+   "depends_on": [
+    "screenshot-before"
+   ],
+   "note": "dự án và công việc đã tạo (tên, số bước, người làm, hạn, dự án) · kết quả kiểm trang chi tiết sau khi tạo · dòng không làm được và lý do do giao diện · việc ngoài bảng: \"David nói: <nguyên văn lời David cho đúng việc đó>\" hoặc \"không có việc ngoài bảng\"",
+   "skippable_when": "bảng đã duyệt không có dòng tạo dự án hay tạo việc"
+  },
+  {
+   "id": "abort-tasks",
+   "name": "Huỷ việc theo bảng đã duyệt: bấm \"Huỷ việc\", tìm ô lý do bằng find, bấm vào ô rồi gõ phím thật, bấm \"Xác nhận huỷ\", tải lại trang kiểm trạng thái \"Đã huỷ\"; việc đã Xong chỉ mở lại rồi huỷ khi David nói rõ \"mở lại rồi huỷ\"",
+   "depends_on": [
+    "screenshot-before"
+   ],
+   "note": "việc đã huỷ kèm lý do · trạng thái sau khi tải lại trang · việc đã Xong đã mở lại rồi huỷ (chỉ khi bước điểm duyệt có lời \"mở lại rồi huỷ\") · dòng không làm được và lý do do giao diện · việc ngoài bảng: \"David nói: <nguyên văn lời David cho đúng việc đó>\" hoặc \"không có việc ngoài bảng\"",
+   "skippable_when": "bảng đã duyệt không có dòng huỷ"
+  },
+  {
+   "id": "screenshot-after-log",
+   "name": "Chụp ảnh sau và ghi nhật ký thực thi execution-log.md: bảng đã tạo, danh sách đã huỷ kèm lý do, phần không làm được và vì sao, điều thấy thêm về ứng dụng cho lượt góp ý sau",
+   "depends_on": [
+    "create-tasks",
+    "abort-tasks"
+   ],
+   "evidence": [
+    "execution-log.md"
+   ],
+   "note": "danh sách ảnh chụp sau · điều thấy thêm về ứng dụng đưa vào lượt góp ý sau theo quy trình góp ý ứng dụng web (mã C4)"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm (mọi dòng của bảng đã duyệt có kết quả kiểm bằng trang chi tiết sau khi tải lại; dòng không làm được ghi rõ lý do; có ảnh trước và sau cho mỗi trang đã đổi; execution-log.md đủ để người khác kiểm lại) · phiên mới chỉ đọc GitHub có làm lại được không",
+   "visual_review": "đếm số dòng \"Đã tạo\" và \"Đã huỷ\" trong execution-log.md khớp số dòng tương ứng trong new-version-table.md; mở ngẫu nhiên ba việc mới sau khi tải lại trang, thấy các bước đã khoá và người nghiệm thu là David"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "giao David nhật ký thực thi và câu soạn sẵn để David tự báo người làm bấm nhận việc (AI không nhắn người làm) · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "code": "A5",
+ "name": "Học, sửa, lưu thông tin mới vào bộ não (ghi nhớ, kiến thức, hồ sơ) theo trục tri thức",
+ "process": "knowledge-base/knowledge-axis.md",
+ "skill": "knowledge-base",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần. Thông tin về David thì qua điểm duyệt thông tin về David. Thông tin mới luôn vào tầng dữ liệu trước; thăng cấp tầng theo luật của trục, tự chạy. Mỗi ý ở đúng một nguồn duy nhất, có dòng ở maps/, công cụ kiểm tra liên kết đạt.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · thông tin mới cần học, sửa hay lưu (nguyên văn nếu là lời David)"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "classify-content",
+   "name": "Câu 1 của trục: thông tin là gì (dữ kiện, quyết định của David, cách làm, ví dụ hay số liệu), từ đó ra tầng và loại file",
+   "read": [
+    "{REPO}/knowledge-base/knowledge-axis.md",
+    "{REPO}/knowledge-base/link-conventions.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "loại thông tin · tầng (trục, nguyên lý, quy trình, dữ liệu) theo bảng knowledge-base/layers.json · loại file · thuật ngữ trùng tên, khác tên hay đổi nghĩa đã đối chiếu hệ thuật ngữ knowledge-base/glossary.md (hoặc \"không có thuật ngữ mới\")"
+  },
+  {
+   "id": "fit-check",
+   "name": "Câu 2 của trục: thông tin phục vụ mục đích nào ở tầng trục và có hợp không, đối chiếu với hồ sơ David, ba hướng nghề, tư duy gốc, nội dung đang có",
+   "read": [
+    "{REPO}/knowledge-base/root-thinking.md"
+   ],
+   "note": "mục đích phục vụ · hợp ở đâu, không hợp ở đâu, vì sao · điều kiện dùng và không dùng · phần không hợp thì đề xuất, không học máy móc · không gắn được mục đích nào thì không lưu hoặc chỉ ghi projects/idea-list.md"
+  },
+  {
+   "id": "single-source",
+   "name": "Câu 3 của trục: đã có nguồn duy nhất chưa; có thì sửa trực tiếp đúng nguồn đó, chưa có thì tạo nguồn mới ở tầng dữ liệu trước",
+   "command": "grep -i \"<từ khoá>\" {REPO}/knowledge-base/index-catalog.md",
+   "note": "nguồn duy nhất đã có <đường dẫn>, hoặc nguồn mới ở tầng dữ liệu <đường dẫn>"
+  },
+  {
+   "id": "root-link",
+   "name": "Câu 4 của trục: gốc là gì, liên kết với khối nào của tư duy gốc, lý do đúng",
+   "note": "khối của root-thinking.md và gốc trong khung · lý do giúp AI làm đúng (viết trong luật) · ngày và lời David (ghi vào sổ)"
+  },
+  {
+   "id": "layer-promotion",
+   "name": "Luật thăng cấp: thông tin mới vào tầng dữ liệu trước; lên tầng quy trình khi lặp ít nhất hai lần hoặc David nói thành cách làm; lên tầng nguyên lý chỉ khi công cụ thăng cấp báo đủ ba trường hợp cùng gốc và đã có câu kiểm; tầng trục đổi dần có sổ dẫn chứng",
+   "command": "python3 -I {REPO}/automation/continuous-learning/promotion.py",
+   "note": "tầng đích và luật cho phép (ví dụ \"tầng dữ liệu: thông tin mới\" hay \"tầng quy trình: lặp hai lần ngày … và ngày …\") · không đưa một lời nói đơn lẻ thẳng vào tầng nguyên lý · đổi tầng trục thì dòng sổ dẫn chứng ở knowledge-base/root-evidence-log.md (ngày, file, loại, lời David)"
+  },
+  {
+   "id": "double-confirm",
+   "name": "Điểm xác nhận hai lần khi yêu cầu khác quy trình: lời David nói thẳng để đổi luật chỉ áp dụng sau khi David xác nhận đủ hai lần",
+   "note": "\"lần một: <nguyên văn lời David> · lần hai: <nguyên văn lời David>\"",
+   "skippable_when": "thông tin không đổi một luật hay quy trình đang có",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "david-profile-approval",
+   "name": "Điểm duyệt thông tin về David: sửa david.md hay hồ sơ David thì chờ David duyệt",
+   "note": "\"David đã duyệt: <nguyên văn lời David>\"",
+   "skippable_when": "thông tin không phải về David (không sửa knowledge-base/david.md hay hồ sơ David)",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "write-source",
+   "name": "Ghi vào đúng nguồn: sửa trực tiếp câu cũ, mô tả đầu file có khối description, dữ liệu tầng dữ liệu chỉ thêm không sửa nghĩa",
+   "note": "các file đã sửa hoặc tạo · khối description đã có (file mới) · dòng sổ đã ghi (ngày và lời David) · luật lâu không dùng đã chuyển vào thư mục archive cạnh tệp (nếu có)"
+  },
+  {
+   "id": "link-and-map",
+   "name": "Câu 5 của trục: liên kết tới nguyên lý và nơi dùng, một dòng ở maps/, công cụ kiểm tra liên kết đạt",
+   "read": [
+    "{REPO}/maps/README.md"
+   ],
+   "checks": [
+    "python3 -I {REPO}/automation/links/check-links.py"
+   ],
+   "note": "trang maps/ đã thêm dòng · các liên kết hai chiều đã thêm (luật, ghi nhớ, skill, dự án) · không có file mồ côi mới"
+  },
+  {
+   "id": "check-question",
+   "name": "Câu 6 của trục: câu kiểm, mẫu chuẩn hay số liệu cho biết thông tin hữu ích; lỗi David phải sửa thành một câu kiểm của bộ đó",
+   "note": "câu kiểm đã thêm <đường dẫn>, hoặc giả thuyết \"kỳ vọng Y, đo lại sau N lần\""
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "các file đã sửa và tầng của từng file · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

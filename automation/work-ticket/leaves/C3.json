@@ -1,0 +1,188 @@
+{
+ "code": "C3",
+ "name": "Tạo ảnh: thiệp mời, poster, banner, backdrop, ảnh bìa, ảnh bài đăng, thumbnail, ảnh minh hoạ",
+ "process": "automation/ai-team/README.md",
+ "skill": "automation/ai-team",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần; nhiều phong cách cũ khác nhau thì hỏi David một câu chọn phong cách. Thumbnail, ảnh bìa video và ảnh bài hằng ngày của trang Facebook làm bằng ảnh thật và khuôn nhận diện; ảnh khác do ChatGPT vẽ ảnh nền trong trình duyệt tách biệt, Claude không tự vẽ ảnh. Ảnh có chữ làm hai lớp: ảnh nền không chữ, chữ, logo và mã QR do Claude ghép bằng font thật qua HTML lưu trong dự án.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · loại ảnh (thiệp mời, poster, banner, backdrop, ảnh bìa, ảnh bài đăng, thumbnail, ảnh minh hoạ) · ảnh có chữ hay không có chữ · bản nội dung đã chốt (thường là README.md của dự án hoặc bản mẫu khách gửi)"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "find-old-versions",
+   "name": "Tìm bản cũ cùng sự kiện hoặc cùng loại trước khi viết yêu cầu, chép bản cũ vào thư mục sources của dự án",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "nơi đã tìm: thư mục dự án, ~/Documents/brain-veltrix/projects/, ~/Documents, ~/Downloads, Drive (tên tệp có invitation, banner, backdrop, poster, cover, thiep) · bản cũ tìm thấy và đã chép vào sources/, hoặc \"không có bản cũ\" · số phong cách cũ khác nhau. Có bản cũ thì giữ đúng phong cách đó (màu, bố cục, kiểu chữ, logo) và đính kèm bản cũ vào yêu cầu gửi ChatGPT."
+  },
+  {
+   "id": "choose-style",
+   "name": "Nhiều phong cách cũ khác nhau thì hỏi David một câu chọn phong cách",
+   "note": "\"David chọn phong cách: <nguyên văn lời David>\"",
+   "skippable_when": "không có bản cũ, hoặc mọi bản cũ cùng một phong cách"
+  },
+  {
+   "id": "study-role-models",
+   "name": "Học hình mẫu cùng loại ở bản đồ hình mẫu trước khi viết yêu cầu (thiếu thì áp dụng quy trình nghiên cứu hình mẫu, mã A8)",
+   "read": [
+    "{REPO}/skills/working-standards.md",
+    "{REPO}/knowledge-base/role-models/README.md",
+    "{REPO}/skills/image-design-standard.md"
+   ],
+   "note": "đã đọc trọn file nào · hình mẫu tham chiếu cùng loại với sản phẩm (ảnh nhiều chữ như thư mời, chương trình thì hình mẫu cũng là ảnh nhiều chữ đã thành công) · \"mẫu chụp: <thư mục ảnh chụp bài thật của hình mẫu>\" · \"bằng chứng: <kết quả đo được của chính sản phẩm được học, kèm nguồn và ngày đo>\"",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-model-samples.py \"{PROJECT}\" \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796267190
+  },
+  {
+   "id": "write-request",
+   "name": "Viết yêu cầu theo chuẩn thiết kế ảnh bằng AI: một điểm nhấn chính, yếu tố phụ, hoạ tiết nền, ba cấp chữ, màu 60-30-10, bố cục chữ định trước, khung yêu cầu có nhãn",
+   "read": [
+    "{REPO}/skills/image-design-standard.md",
+    "{REPO}/skills/brand-guide/README.md"
+   ],
+   "note": "điểm nhấn chính · yếu tố phụ · hoạ tiết nền · ba cấp chữ · màu nền, màu phụ, màu nhấn và vị trí màu nhấn · bố cục chữ (vùng nào chữ gì, cỡ nào) · nội dung chữ lấy đủ từ <tệp nội dung đã chốt>, không tự bỏ mục, không đổi tiêu đề theo ảnh cũ · đường dẫn tệp yêu cầu theo khung có nhãn (MỤC ĐÍCH, PHONG CÁCH, PHÂN CẤP, BỐ CỤC THEO VÙNG, HÌNH CHÍNH, MÀU, CHỮ, CẤM) · thumbnail và ảnh bìa video thì ghi khuôn theo tiêu chuẩn đóng gói skills/video-production/modules/15-publishing/packaging-standard.md mục 5; ảnh bài hằng ngày của trang Facebook thì theo automation/image-tools/daily-post-card/README.md; ảnh bìa trang cá nhân Facebook và Zalo thì theo bước 6 của mục \"Tạo ảnh\". Bố cục, hoạ tiết dân gian và cách trình bày là phần AI tự chọn, chấm theo chuẩn thiết kế ảnh."
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "write-request"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "save-background-image",
+   "name": "Có ảnh nền: ChatGPT vẽ trên trang ChatGPT trong trình duyệt tách biệt (ảnh có chữ thì không chữ, không logo, chừa vùng trống), lấy ảnh về im lặng; thumbnail, ảnh bìa video và ảnh bài hằng ngày dùng ảnh thật",
+   "command": "python3 -I {REPO}/automation/image-tools/save-browser-image.py <tệp kết quả có dấu IMAGEDATA> \"{PROJECT}\"",
+   "evidence": [
+    "background.png"
+   ],
+   "note": "đường dẫn ảnh nền đã lưu là background.png trong thư mục dự án (thumbnail, ảnh bìa video và ảnh bài hằng ngày: khung gốc của video hoặc ảnh thật cũng lưu là background.png) · cách lấy: trình duyệt tách biệt có sẵn trong ứng dụng Claude, không dùng thẻ tải xuống, bộ nhớ tạm, token hay cookie · ảnh có số điện thoại hay dữ liệu riêng thì thư mục bị .gitignore chặn. Trang ChatGPT chưa đăng nhập hoặc không dùng được thì dừng phần này và báo David nguyên nhân, không làm thay bằng bản tạm; phiên không có trình duyệt tách biệt thì ghi \"cần ảnh\", không tìm đường vòng."
+  },
+  {
+   "id": "review-background-image",
+   "name": "Soát ảnh nền: đúng một điểm nhấn chính, không còn dấu hiệu lộ AI, không có chữ hay ký tự lạ, vùng trống không bị hoạ tiết lấn vào",
+   "read": [
+    "{REPO}/skills/image-design-standard.md"
+   ],
+   "visual_review": "nheo mắt thấy đúng một điểm nhấn chính; bảng dấu hiệu lộ AI ở chuẩn thiết kế ảnh mục 6 \"Bớt vẻ AI\" (da, ánh sáng, viền sáng, tay, logo); không chữ hay ký tự lạ trong ảnh nền; vùng trống cho chữ sạch",
+   "note": "số lượt yêu cầu ChatGPT vẽ lại và chỗ đã sửa (mỗi lượt soát lại cả ảnh) · vệt nhỏ tô lại bằng Python thì ghi tên tệp lệnh chỉnh lưu trong dự án và báo David, hoặc \"không tô lại\""
+  },
+  {
+   "id": "overlay-text",
+   "name": "Ghép chữ, logo và mã QR bằng font thật có hỗ trợ tiếng Việt qua trang HTML lưu trong dự án, xuất ảnh",
+   "read": [
+    "{REPO}/automation/image-tools/text-overlay/README.md"
+   ],
+   "command": "chép mẫu {REPO}/automation/image-tools/text-overlay/ vào thư mục dự án, đặt ảnh nền là background.png, viết chữ vào overlay.html → bash {REPO}/automation/image-tools/text-overlay/render-overlay.sh \"{PROJECT}\" (thumbnail, ảnh bìa video và ảnh bài hằng ngày thì dùng khuôn {REPO}/automation/image-tools/identity-template/)",
+   "evidence": [
+    "overlay.html"
+   ],
+   "checks": [
+    "python3 -I {REPO}/skills/interface-design/scripts/check-vietnamese-line-height.py \"{PROJECT}\""
+   ],
+   "note": "đường dẫn tệp HTML ghép chữ và ảnh xuất · chữ đủ nội dung đã chốt, ba cấp chữ, tiêu đề chữ có chân, chi tiết chữ không chân (thương hiệu có kiểu chữ riêng thì dùng kiểu chữ đó) · logo gốc và mã QR đã chèn",
+   "skippable_when": "ảnh không có chữ (ảnh minh hoạ do ChatGPT vẽ trọn); hoặc ảnh dựng bằng khuôn nhận diện automation/image-tools/identity-template/ (thumbnail, ảnh bìa video, ảnh bài hằng ngày): lý do ghi lệnh render-identity-image.py đã chạy và đường dẫn ảnh xuất"
+  },
+  {
+   "id": "measure-repeated-cells",
+   "name": "Đo khối lặp lại bằng máy: cùng rộng, cùng cao, thẳng hàng, chữ căn giữa",
+   "checks": [
+    "python3 -I {REPO}/automation/image-tools/text-overlay/measure-repeated-cells.py \"{PROJECT}/overlay.html\" \"{NOTE}\""
+   ],
+   "note": "bộ chọn CSS của khối lặp lại trong overlay.html, ví dụ .pain-card",
+   "note_minimum_length": 2,
+   "skippable_when": "ảnh không có khối lặp lại cùng vai trò (thẻ nỗi đau, cột lợi ích, ô diễn giả, logo nhà tài trợ), hoặc ảnh không có chữ"
+  },
+  {
+   "id": "profile-cover-check",
+   "name": "Ảnh bìa trang cá nhân Facebook và Zalo (một bộ, cùng nội dung): đo vùng chữ trên điện thoại và máy tính bằng hai công cụ xem trước",
+   "command": "bash {REPO}/automation/image-tools/facebook-cover/render-cover.sh \"{PROJECT}\" <mẫu> và bash {REPO}/automation/image-tools/facebook-cover/render-cover.sh \"{PROJECT}\" <mẫu Zalo> zalo",
+   "checks": [
+    "python3 {REPO}/automation/image-tools/facebook-cover/preview-cover.py \"{PROJECT}\"",
+    "python3 {REPO}/automation/image-tools/facebook-cover/preview-zalo-cover.py \"{PROJECT}\""
+   ],
+   "visual_review": "bản Zalo thu về rộng 390 điểm ảnh đọc được trên điện thoại; hoạ tiết chỉ ở vùng riêng không có chữ; chỉ có logo của đối tác đã đồng ý hợp tác",
+   "skippable_when": "ảnh không phải ảnh bìa trang cá nhân Facebook và Zalo"
+  },
+  {
+   "id": "acceptance-review",
+   "name": "Nghiệm thu theo chuẩn thiết kế ảnh bằng AI: một điểm nhấn, ba cấp chữ, màu nhấn đúng chỗ, từng chữ tiếng Việt và con số đúng, mã QR quét đúng, đặt cạnh hình mẫu chấm từng điểm",
+   "read": [
+    "{REPO}/skills/image-design-standard.md"
+   ],
+   "visual_review": "nheo mắt thấy đúng một điểm nhấn chính; màu nhấn chỉ ở vị trí đã định; đủ ba cấp chữ, không cấp thứ tư; không hình trong danh sách cấm; từng chữ tiếng Việt và con số đúng ở độ phóng to 100%; không còn dấu hiệu lộ AI; bản thu về 1280 điểm ảnh nén JPEG chất lượng 70 vẫn đọc rõ và mã QR vẫn quét được; chữ nhỏ nhất đọc được ở bề ngang khoảng 400 điểm ảnh; đặt cạnh hình mẫu cùng cỡ chấm từng điểm (số khối lớn, khoảng trống, cỡ chữ, độ tương phản)",
+   "note": "kết quả từng điểm so với hình mẫu (đạt hoặc chưa đạt; còn điểm chưa đạt thì làm tiếp, không giao) · mã QR quét ra đúng nội dung <nội dung> · ảnh nhiều chữ: chữ nhỏ nhất 13 điểm ảnh trên khung 1600×900 và bản gửi điện thoại một ảnh ngang ba cột 3240×1920 có chữ nhỏ nhất 30 điểm ảnh trên mỗi cột rộng 1080 · giao nhiều phương án thì ba hướng khác nhau ở bố cục, font và tông màu, không chỉ khác ảnh nền"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "đường dẫn ảnh giao và tệp HTML ghép chữ · 2–3 dòng so với hình mẫu · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

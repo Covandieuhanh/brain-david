@@ -1,0 +1,165 @@
+{
+ "code": "C6",
+ "name": "Thiết kế giao diện web và ứng dụng web có thẩm mỹ hợp nội dung và chức năng của từng trang",
+ "process": "skills/interface-design/SKILL.md",
+ "skill": "skills/interface-design",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần. Giao diện mới hoặc làm lại toàn bộ thì dựng thử ba hướng thẩm mỹ, tự chọn hướng đề xuất và giao kèm ảnh ba bản thử; hướng đã chốt hoặc chỉ sửa một phần thì làm một kết quả và nghiệm thu theo mục \"Phạm vi nghiệm thu khi chỉ sửa một phần\" của skill. Người dùng hoặc người trả tiền là người Việt thì thẩm mỹ đứng trước chức năng. Trang cuộn có hiệu ứng dùng thêm skill làm trang cuộn (quy trình làm trang cuộn, mã C1). Màu chủ đạo, chữ ký nhận diện và tên sản phẩm do David chốt. Sửa khoảng cách dòng tiếng Việt hàng loạt trên mẫu cũ thì theo đoạn cùng tên trong skill.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · phạm vi: giao diện mới, làm lại toàn bộ, hay chỉ sửa một phần · trang cuộn có hiệu ứng hay không · người dùng và người trả tiền có phải người Việt không"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "study-role-models",
+   "name": "Bước 0 của skill: học từ hình mẫu cùng loại sản phẩm và cùng nhóm người dùng trước khi dựng, chụp màn hình chính của từng hình mẫu vào thư mục dự án",
+   "read": [
+    "{REPO}/skills/working-standards.md",
+    "{REPO}/knowledge-base/role-models/README.md",
+    "{SKILL}/SKILL.md"
+   ],
+   "note": "đã đọc trọn file nào · hình mẫu tham chiếu (ít nhất năm, việc lớn ít nhất mười; việc lớn là giao diện mới hoặc làm lại toàn bộ của sản phẩm có từ ba màn hình chính trở lên) · điều học được về bố cục, cách xếp thông tin, cách dùng màu · \"mẫu chụp: <thư mục ảnh chụp màn hình hình mẫu>\" · \"bằng chứng: <kết quả đo được của chính sản phẩm được học, kèm nguồn và ngày đo>\"",
+   "depends_on": [
+    "goals"
+   ],
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-model-samples.py \"{PROJECT}\" \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796267190
+  },
+  {
+   "id": "classify-page-type",
+   "name": "Bước 1 của skill: xếp từng trang vào một trong bốn loại (Thuyết phục, Làm việc, Đọc hiểu, Thưởng thức) theo việc chính của màn hình đầu tiên",
+   "note": "mỗi trang: loại trang · việc chính · thiết bị người dùng dùng nhiều nhất (chưa biết thì khung máy tính) · màn hình đại diện của từng loại trang (loại Làm việc là màn hình đầu tiên sau khi đăng nhập)",
+   "skippable_when": "việc chỉ là sửa khoảng cách dòng tiếng Việt hàng loạt trên mẫu cũ (lý do ghi danh sách tệp đã sửa)"
+  },
+  {
+   "id": "write-design-specification",
+   "name": "Bước 2 của skill: viết phiếu ý đồ sáu dòng trước khi viết kiểu dáng, chọn số hướng thẩm mỹ, chọn bộ nhận diện theo người trả tiền",
+   "note": "đường dẫn phiếu ý đồ · số hướng: ba phiếu ý đồ khác nhau thật sự (giao diện mới hoặc làm lại toàn bộ) hoặc một kết quả kèm lý do (sửa một phần, hướng đã chốt) · bộ nhận diện dùng: của khách, hay David Cường khi là sản phẩm cá nhân của David · hoạ tiết dân gian Việt Nam và ý nghĩa nếu dùng. Trang cuộn có hiệu ứng thì phiếu ý đồ theo skill làm trang cuộn. Cảm giác, thế giới nội dung, dấu nhận diện riêng là phần AI tự chọn, chấm theo sáu câu kiểm.",
+   "skippable_when": "chỉ sửa một phần và sản phẩm chưa có phiếu ý đồ (mục \"Phạm vi nghiệm thu khi chỉ sửa một phần\" của skill)"
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "write-design-specification"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "brand-approval",
+   "name": "Điểm duyệt chung: màu chủ đạo, chữ ký nhận diện và tên sản phẩm do David chốt",
+   "note": "\"David đã chốt: <nguyên văn lời David>\"",
+   "skippable_when": "việc không chọn mới hay đổi màu chủ đạo, chữ ký nhận diện hoặc tên sản phẩm (dùng đúng giá trị đã chốt)",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "build-trial-directions",
+   "name": "Dựng thử màn hình đại diện của ba hướng thẩm mỹ với dữ liệu mẫu, tự chọn hướng đề xuất theo tiêu chí theo thứ tự",
+   "visual_review": "mỗi bản thử: ảnh khung máy tính và khung điện thoại không vỡ, khoảng cách dòng tiếng Việt đạt, tương phản đạt, các câu kiểm trả lời được trên ảnh (che tên sản phẩm, đổi sang khuôn mẫu phổ thông, nheo mắt, việc chính của trang Làm việc); trang cuộn có hiệu ứng thì ba bản thử phần mở đầu và ảnh sáu khung",
+   "note": "đường dẫn ảnh ba bản thử · hướng đề xuất đứng đầu kèm lý do theo tiêu chí theo thứ tự (khách Việt: đẹp và chăm chút nhất ở lần nhìn đầu, đối chiếu năm dấu hiệu thẩm mỹ cho khách Việt và ảnh hình mẫu; rồi việc chính đọc ra nhanh; rồi hợp người đọc; rồi khác khuôn mẫu phổ thông)",
+   "skippable_when": "hướng đã được chốt hoặc chỉ sửa một phần (lý do ghi trong phiếu ý đồ)"
+  },
+  {
+   "id": "build-interface",
+   "name": "Bước 3 của skill: dựng đủ các màn hình theo hướng đã chọn, đặt màu, chữ, khoảng cách, chiều sâu, biểu tượng, trạng thái, chuyển động theo luật có số đo",
+   "note": "các màn hình đã dựng · thang chữ, thang khoảng cách và bộ màu theo vai đã ghi thành biến · trạng thái rỗng, lỗi, đang tải (khi có) · không thêm chức năng, không đổi luật nghiệp vụ",
+   "skippable_when": "việc chỉ là sửa khoảng cách dòng tiếng Việt hàng loạt trên mẫu cũ (lý do ghi danh sách tệp đã sửa)"
+  },
+  {
+   "id": "screenshot-frames",
+   "name": "Bước 4 của skill, ý 1: chụp ảnh thật ở sáu khung màn hình cho mọi màn hình và mọi trạng thái, việc chính của mọi trang nằm trong màn hình đầu",
+   "visual_review": "sáu khung 1440 × 760, 1280 × 680, 1024 × 640, 768 × 950, 390 × 664, 375 × 635 điểm ảnh; không tràn ngang, không trùng tên lớp, không tràn chữ, không lệch hàng; việc chính và nút bấm đầu tiên của mọi trang (gồm trang đăng nhập) nằm trong màn hình đầu; chiều dài trang tính bằng số màn hình so với bản trước",
+   "note": "thư mục ảnh chụp · số màn hình, số trạng thái đã chụp · chiều dài trang tính bằng số màn hình so với bản trước",
+   "skippable_when": "việc chỉ là sửa khoảng cách dòng tiếng Việt hàng loạt trên mẫu cũ (lý do ghi danh sách tệp đã sửa, thư mục ảnh trước và sau ghép cạnh nhau, và kết quả preview-cover.py nếu có ảnh bìa)"
+  },
+  {
+   "id": "check-vietnamese-line-height",
+   "name": "Bước 4 của skill, ý 2: kiểm khoảng cách dòng tiếng Việt bằng hai phép bắt buộc: tệp lệnh đọc mã và phép đo getComputedStyle trên trình duyệt",
+   "command": "python3 -I {REPO}/skills/interface-design/scripts/check-vietnamese-line-height.py <thư mục giao diện của dự án> (chỉ sửa một phần thì thêm --new-only <tệp bản cũ> <tệp bản mới> cho từng tệp đã sửa)",
+   "note": "kết quả tệp lệnh: 0 vi phạm, số tệp đã kiểm lớn hơn 0 · kết quả phép đo trên trình duyệt: 0 vi phạm · không tiêu đề nào chồng dấu trên ảnh chụp"
+  },
+  {
+   "id": "measure-color",
+   "name": "Bước 4 của skill, ý 3: đo tương phản mọi cặp màu bằng tệp lệnh đo màu ở mọi trạng thái đứng yên",
+   "command": "python3 -I {REPO}/skills/interface-design/scripts/measure-color.py \"<màu chữ>\" \"<màu nền>\" (chữ lớn và phần không phải chữ mang nghĩa thêm --minimum 3)",
+   "note": "danh sách cặp màu đã đo kèm tỷ lệ và kết quả: chữ thường ít nhất 4,5 trên 1; chữ lớn và phần không phải chữ mang nghĩa ít nhất 3 trên 1; chữ trên ảnh hoặc video đo theo nền đặc hoặc hai màu giới hạn của lớp phủ"
+  },
+  {
+   "id": "check-questions",
+   "name": "Bước 4 của skill, ý 4 tới ý 6: sáu câu kiểm, năm dấu hiệu thẩm mỹ cho khách Việt, dấu hiệu giao diện làm theo mặc định, bộ chọn của lớp trạng thái",
+   "visual_review": "từng câu kiểm chỉ ra chỗ cụ thể trên ảnh chụp: che tên sản phẩm, khuôn mẫu phổ thông (ít nhất ba thành phần mất đi), nheo mắt, việc chính của trang Làm việc; khách Việt thì năm dấu hiệu chỉ chỗ trên ảnh của đúng màn hình mà dấu hiệu nói tới",
+   "note": "câu dấu nhận diện: danh sách vị trí trên toàn sản phẩm · câu tên biến màu: đoạn trích tên biến trong mã · năm dấu hiệu khách Việt: đạt hoặc không áp dụng kèm lý do · dấu hiệu làm theo mặc định đã sửa · bộ chọn lớp trạng thái viết kèm thành phần chứa nó. Trang cuộn có hiệu ứng thì sáu câu kiểm không áp, ghi kết quả tiêu chí nghiệm thu của skill làm trang cuộn.",
+   "skippable_when": "việc chỉ là sửa khoảng cách dòng tiếng Việt hàng loạt trên mẫu cũ (lý do ghi danh sách tệp đã sửa)"
+  },
+  {
+   "id": "test-run-comparison",
+   "name": "Chức năng không đổi: đối chiếu từng điểm kiểm của bài chạy thử trước và sau, hoặc bấm thử từng liên kết, nút, biểu mẫu trên máy hoặc môi trường thử với dữ liệu mẫu",
+   "note": "cách kiểm (bài chạy thử của sản phẩm, bài chạy thử trọn vòng của quy trình xây ứng dụng web mã C5, hoặc bấm thử) · kết quả từng điểm kiểm hay từng liên kết, nút, biểu mẫu, ghi vào thư mục dự án ở <đường dẫn> · trang đang chạy thật thì không bấm thử gì, ghi \"chưa đạt, cần môi trường thử\" và báo David",
+   "skippable_when": "việc chỉ là sửa khoảng cách dòng tiếng Việt hàng loạt trên mẫu cũ, mẫu không có nút hay biểu mẫu để bấm thử"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex soát trước; Codex hết hạn mức thì tác tử Claude độc lập> · đã soát: <khác biệt mã và ảnh chụp> · kết quả sau lần sửa cuối: Đạt\"; Codex trước, Codex hết hạn mức thì một tác tử Claude độc lập nhận cùng tệp yêu cầu; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "ảnh ba bản thử và lý do chọn hướng (khi dựng ba hướng) · vi phạm cũ ngoài vùng sửa (khi chỉ sửa một phần) · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

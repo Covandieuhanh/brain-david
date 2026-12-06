@@ -165,7 +165,7 @@ class WorkTicketTest(unittest.TestCase):
         self.assertEqual(run_checker('Ảnh nền bài đăng: giao ChatGPT vì quy trình tạo ảnh hai lớp · Ghép chữ lên ảnh: tự làm vì chữ tiếng Việt cần font thật'), 0)
         self.assertEqual(run_checker('Xem bài ảnh của hình mẫu: tự làm vì cần mở trang thật trong trình duyệt'), 0)
         self.assertEqual(run_checker('Ảnh bìa dọc từ khung hình thật: tự làm vì phải giữ đúng người trong video'), 0)
-        for name in ['ROOT', 'B1', 'B6', 'B7', 'B8']:
+        for name in ['ROOT', 'B1', 'B6', 'B7', 'B8', 'B16', 'B17', 'A5', 'A11', 'A16', 'C3', 'C6', 'C7', 'E4', 'E5']:
             leaf_data = json.loads((HERE / 'leaves' / f'{name}.json').read_text(encoding='utf-8'))
             ids = [candidate['id'] for candidate in leaf_data['steps']]
             self.assertEqual(ids[1], 'assign-roles', f'{name}: bước Phân vai phải nằm ngay sau bước đầu')
@@ -173,6 +173,17 @@ class WorkTicketTest(unittest.TestCase):
             self.assertTrue(any('check-role-assignment.py' in check for check in step.get('checks', [])), f'{name}: thiếu bộ kiểm phân vai')
             self.assertTrue(step.get('applies_from') and step.get('recheck') and step.get('blocks_new_steps'))
             self.assertEqual(leaf_data['steps'][2].get('depends_on'), [ids[0]], f'{name}: bước sau Phân vai phải dựa vào bước đầu để phiếu đang mở không hết hiệu lực')
+
+    def test_keep_check_and_independent_review(self):
+        run = lambda name, note: subprocess.run([sys.executable, '-I', str(HERE / name), note], capture_output=True, text=True).returncode
+        self.assertEqual(run('check-keep-check.py', 'Phụ đề: căn cứ hình mẫu Hormozi đo 06/12, còn đúng'), 0)
+        self.assertEqual(run('check-keep-check.py', 'Nền tối: căn cứ đã mất vì hình mẫu dưới trung vị kênh, đưa thành điểm David quyết'), 0)
+        self.assertEqual(run('check-keep-check.py', 'Đọc lạnh: căn cứ đã mất vì David bác cách này, David đã quyết: "tìm cách khác"'), 0)
+        self.assertEqual(run('check-keep-check.py', 'Nền tối: giữ'), 1)                       # không ghi căn cứ
+        self.assertEqual(run('check-keep-check.py', 'Nền tối: căn cứ đã mất vì kết quả thấp'), 1)   # căn cứ mất mà không đưa David quyết
+        self.assertEqual(run('check-independent-review.py', 'người soát: tác tử phụ đọc lạnh · đã soát: bảy tệp luật · kết quả sau lần sửa cuối: Đạt'), 0)
+        self.assertEqual(run('check-independent-review.py', 'người soát: Codex · đã soát: bảy tệp luật · kết quả sau lần sửa cuối: Chưa đạt'), 1)
+        self.assertEqual(run('check-independent-review.py', 'đã soát xong, ổn'), 1)
 
     def test_role_model_samples(self):
         checker = HERE / 'check-role-model-samples.py'

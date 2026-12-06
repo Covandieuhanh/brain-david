@@ -9,6 +9,8 @@ Với video, sổ [projects/content-catalog.md](projects/content-catalog.md) là
 
 ## Ưu tiên
 
+Hoàn thiện bộ não trước khi triển khai bất kì sản phẩm nào khác, kể cả video (David 06/12/2026). Đang làm: gắn mỗi luật và quy trình với một trong hai không gian làm việc (cách nghĩ gốc mục "Hai không gian làm việc"); quy trình nào thuộc không gian quy trình thì có danh sách bước của phiếu việc (tệp trong `automation/work-ticket/leaves/`) với bước, đầu ra bắt buộc và lệnh kiểm. Đã có danh sách bước của phiếu việc cho mười quy trình rủi ro cao: học, sửa, lưu bộ não (mã A5), đặt tên và đổi tên (mã A11), đổi một câu quy trình (mã A16), gom video và dọn máy (mã B16), kênh YouTube 4 phút mỗi ngày (mã B17), tạo ảnh (mã C3), thiết kế giao diện web (mã C6), sửa dữ liệu ứng dụng giao việc (mã C7), quản lý trang Facebook (mã E4), truy cập từ xa (mã E5); còn lại các quy trình khác và các lệnh kiểm còn thiếu (bảng kiểm nội quy nền tảng ở bước đăng, kiểm phụ đề khớp lời, quét khoá bí mật ở bước ghi lại, bước xin đồng ý).
+
 Tạo doanh thu (David chốt 13/11/2026), ba hướng chạy song song (`knowledge-base/david.md` 4.1, 4.3). Thứ tự khi phải chọn: giải pháp công nghệ — gói cá nhân và giải pháp cho tổ chức qua đội đối tác David tổng điều hành từ 18/11 ([technology-package-sales-funnel.md](projects/technology-package-sales-funnel.md)), rồi Giai đoạn 1 trainer (1–3 trường hợp thực tế), rồi kênh tài chính David Trần Official.
 
 ## Đang làm chưa xong
@@ -67,7 +69,10 @@ Tạo doanh thu (David chốt 13/11/2026), ba hướng chạy song song (`knowle
 
 ## Chờ David quyết định (câu hỏi mở từ trước, chưa thấy trả lời)
 
-
+- (06/12) Nới các con số cố định quá cứng trong quy trình (5 hoặc 10 hình mẫu, podcast phủ hình 30%, video 10 phút dựng trong 1 giờ, im lặng 3 ngày, 5 người cùng một nỗi đau, clip cách nhau 1–2 ngày, mô tả 150 ký tự, luôn đủ ba hướng): đổi nghĩa quy trình nên cần David xác nhận hai lần; chưa đổi.
+- (06/12) Câu "xoá cuộc trò chuyện" ở bảng phân vai đội AI (`automation/ai-team/README.md`, mục "Tạo ảnh") trái với luật không xoá cuộc trò chuyện có sẵn: giữ hay bỏ?
+- (06/12) Quy trình đặt tên và đổi tên (mã A11) bước 7 chuyển tệp tên cũ vào Thùng rác mà không hỏi: có giữ là phần của quy trình dọn không?
+- (06/12) Nền sáng cho đồ hoạ video (phiếu `video-motion-upgrade-2026-12-06`): làm sau khi bộ não hoàn thiện; bốn phiếu quy trình gốc đang mở cần làm bước soát phần định giữ nguyên rồi đánh dấu lại các bước sau, không cần David duyệt lại trừ khi bước đó nêu điểm mới cần quyết.
 - (04/12) Nhìn lại tuần: duyệt ba câu đề xuất cho hồ sơ thấu hiểu con người David (thiền và hơi thở, nhịp ngủ sớm dậy sớm, chép hình mẫu rồi cải tiến) ở `projects/continuous-learning/2026-12-04.md` mục "Cần David duyệt".
 - (05–07/11) Cắt lại Clip 1 và 2 của "Đi trainer" theo luật mới? · "bạn ấy" hay "bạn em" ở khoảng 5:12 video dài "Mục tiêu"? · kế hoạch đăng "Đi trainer".
 - (19/11) Trên Mac chạy một lần lệnh `! sudo pmset repeat wakeorpoweron MTWRFSU 06:55:00` để lịch 7:00 chạy được khi Mac ngủ.

@@ -1,0 +1,202 @@
+{
+ "code": "A11",
+ "name": "Đặt tên và đổi tên theo hai lớp ngôn ngữ",
+ "process": "automation/rename/README.md",
+ "skill": "automation/rename",
+ "reminder": "Tên máy đọc tiếng Anh chuẩn, viết đủ chữ, chữ thường, gạch nối, mỗi từ có trong từ vựng tên máy đọc; chữ người đọc tiếng Việt có dấu, đủ chữ. Ba trường hợp: đặt một tên mới (tệp quy trình mục 2 \"Đặt một tên mới\"), đổi tên hàng loạt (tệp quy trình mục 3 \"Đổi tên hàng loạt\"), chuyển một dự án video dựng trước đợt đổi tên (tệp quy trình mục 7 \"Chuyển một dự án video dựng trước đợt đổi tên sang tên mới của mẫu dựng\"); bước không thuộc trường hợp của việc thì bỏ kèm lý do. Đổi tên hàng loạt có điểm duyệt kế hoạch bốn phần (danh sách đổi, phạm vi máy và Drive); đặt một tên mới theo từ vựng thì không có. Không để lại lối tắt, bí danh tên cũ hay bản sao.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/automation/rename/README.md",
+    "{REPO}/knowledge-base/machine-vocabulary.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · trường hợp của việc: đặt một tên mới, đổi tên hàng loạt, hay chuyển một dự án video dựng trước đợt đổi tên"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "naming-check",
+   "name": "Đặt tên mới theo từ vựng: từ tiếng Anh chuẩn, viết đủ chữ, đúng nghĩa; từ chưa có thì thêm vào từ vựng tên máy đọc trong cùng lần đổi; cờ dòng lệnh mới theo cùng luật",
+   "depends_on": [
+    "goals"
+   ],
+   "read": [
+    "{REPO}/knowledge-base/glossary.md"
+   ],
+   "checks": [
+    "python3 -I {REPO}/automation/check-two-layer-language.py"
+   ],
+   "note": "các tên mới (hoặc \"không có tên mới\") · từ mới đã thêm vào từ vựng tên máy đọc (hoặc không có) · dòng gọi công cụ ngoài có cờ không đổi được đã ghi chú external-tool (hoặc không có) · phần AI tự chọn: chọn từ tiếng Anh cho từng tên, chấm theo đúng nghĩa và đủ chữ"
+  },
+  {
+   "id": "rename-table",
+   "name": "Đổi tên hàng loạt: thêm dòng vào bảng đổi tên (tên cũ, tên mới, nghĩa tiếng Việt); tên do người đặt thì lập bảng tên đầy đủ ngoài repo",
+   "read": [
+    "{REPO}/knowledge-base/rename-table.md"
+   ],
+   "note": "số dòng đã thêm vào bảng đổi tên · bảng tên đầy đủ ngoài repo (~/.local/share/rename-personal/…) nếu có",
+   "skippable_when": "không đổi tên hàng loạt: việc chỉ là đặt một tên mới theo từ vựng, hoặc chỉ là chuyển một dự án video dựng trước đợt đổi tên"
+  },
+  {
+   "id": "rename-preview",
+   "name": "Xem trước đổi tên hàng loạt: công cụ đổi tên chạy không có --apply tới khi trùng tên bằng 0 và mẫu đúng nghĩa; tìm tên còn sót bằng công cụ tìm tên cũ; tên do người đặt thì thử trên bản sao trước",
+   "command": "python3 -I {REPO}/automation/rename/rename.py {REPO}/knowledge-base/rename-table.md <thư mục> · python3 -I {REPO}/automation/rename/find-old-names.py <thư mục> [--skip <tên>] · tên do người đặt: python3 -I {REPO}/automation/rename/rename-by-map.py <bảng.json> <bản sao> --content rồi xem git diff",
+   "note": "dòng \"trùng tên: 0\" của lần xem trước cuối · số tệp đổi tên, số tệp đổi nội dung · tên còn sót chỉ còn ngoại lệ",
+   "skippable_when": "không đổi tên hàng loạt: việc chỉ là đặt một tên mới theo từ vựng, hoặc chỉ là chuyển một dự án video dựng trước đợt đổi tên"
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "rename-preview"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "rename-approval",
+   "name": "Điểm duyệt kế hoạch bốn phần khi đổi tên hàng loạt: trình danh sách đổi, phạm vi máy và Drive, chờ David \"duyệt\"",
+   "read": [
+    "{REPO}/skills/requirements-gathering/SKILL.md"
+   ],
+   "note": "\"David đã duyệt: <nguyên văn lời duyệt danh sách đổi và phạm vi máy, Drive>\"",
+   "skippable_when": "không đổi tên hàng loạt: việc chỉ là đặt một tên mới theo từ vựng, hoặc chỉ là chuyển một dự án video dựng trước đợt đổi tên",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "stop-bot-schedule",
+   "name": "Dừng bot và lịch dùng tệp sắp đổi (launchctl bootout gui/$(id -u)/com.david.<tên>), vì script đang chạy sẽ ghi lại tên cũ",
+   "note": "các nhãn com.david.* đã dừng (hoặc \"không có bot, lịch nào dùng tệp sắp đổi\")",
+   "skippable_when": "không đổi tên hàng loạt: việc chỉ là đặt một tên mới theo từ vựng, hoặc chỉ là chuyển một dự án video dựng trước đợt đổi tên"
+  },
+  {
+   "id": "apply-rename",
+   "name": "Đổi tên thật trên repo bằng --apply, rồi đổi dữ liệu ngoài repo cho khớp (~/Movies, Drive videos, mac-backup và tệp trạng thái bot chỉ đổi tên, kho phiếu, tín hiệu tự học, bộ nhớ đệm); đổi tên khoá trong mã thì chuyển dữ liệu bằng tập lệnh chuyển dữ liệu (xem trước bằng --dry-run)",
+   "note": "nơi đã đổi (repo và từng nơi ngoài repo) · tập lệnh chuyển dữ liệu đã chạy (migrate-state.py, migrate-signals.py, migrate-collection-milestone.py, migrate-tickets.py, kể cả --refresh-evidence) hoặc \"không đổi tên khoá\"",
+   "skippable_when": "không đổi tên hàng loạt: việc chỉ là đặt một tên mới theo từ vựng, hoặc chỉ là chuyển một dự án video dựng trước đợt đổi tên"
+  },
+  {
+   "id": "find-missed",
+   "name": "Tự tìm chỗ công cụ đổi tên hàng loạt không tự đổi được: tên một từ ghép bằng mã, tên ghép với biến, cờ argparse, chuỗi so khớp, mã bước và mã quy trình một từ, nhãn com.david.*, tên phiên screen; đổi khoá dữ liệu thì đổi cả phía ghi lẫn phía đọc",
+   "note": "chỗ đã tìm thấy và đã sửa (hoặc \"không có\") · đã quét mọi chuỗi có gạch nối trong mã, không chỉ tên tệp",
+   "skippable_when": "không đổi tên hàng loạt: việc chỉ là đặt một tên mới theo từ vựng, hoặc chỉ là chuyển một dự án video dựng trước đợt đổi tên"
+  },
+  {
+   "id": "install-after-rename",
+   "name": "Cài lại sau đổi tên: install-brain.sh (hook, lối tắt skill, bộ nhớ), codex/install-codex.py, bot (notebook-bot/install.sh, install-viewer-page.sh, plist bot Điều hành)",
+   "note": "các bộ cài đã chạy và kết quả",
+   "skippable_when": "không đổi tên hàng loạt: việc chỉ là đặt một tên mới theo từ vựng, hoặc chỉ là chuyển một dự án video dựng trước đợt đổi tên"
+  },
+  {
+   "id": "remove-old-names",
+   "name": "Không để lại lối tắt, bí danh lệnh cũ hay bản sao: dữ liệu cũ chuyển hẳn sang tên mới, tệp thừa chuyển vào Thùng rác",
+   "note": "lối tắt, bí danh, bản sao đã bỏ (hoặc \"không có\") · tệp thừa đã chuyển vào Thùng rác (hoặc \"không có\")",
+   "skippable_when": "không đổi tên hàng loạt: việc chỉ là đặt một tên mới theo từ vựng, hoặc chỉ là chuyển một dự án video dựng trước đợt đổi tên"
+  },
+  {
+   "id": "rename-verify",
+   "name": "Kiểm đổi tên hàng loạt theo Tiêu chí nghiệm thu: công cụ đổi tên chạy lại báo 0 thay đổi, kiểm hai lớp ngôn ngữ toàn repo đạt, chạy thật mọi quy trình bị chạm",
+   "checks": [
+    "python3 -I {REPO}/automation/check-two-layer-language.py --all",
+    "python3 -I {REPO}/automation/work-ticket/test_work_ticket.py"
+   ],
+   "note": "kết quả rename.py chạy lại trên repo và ~/Movies (0 tệp đổi tên, 0 tệp đổi nội dung) · liên kết 0 gãy (cả sổ nhớ) · độc lập AI · cú pháp mọi script · tạo được dự án video mới và chụp được khung · bot chạy lại (launchctl list | grep com.david), không lỗi mới trong nhật ký bot · không còn hook, lịch, bot, bộ nhớ đệm nào trỏ vào tên cũ",
+   "skippable_when": "không đổi tên hàng loạt: việc chỉ là đặt một tên mới theo từ vựng, hoặc chỉ là chuyển một dự án video dựng trước đợt đổi tên"
+  },
+  {
+   "id": "migrate-old-project-backup",
+   "name": "Chuyển dự án video dựng trước đợt đổi tên: sao lưu tệp kế hoạch, tệp mặt người và ảnh thử cũ vào checks/ của dự án trước khi đổi",
+   "note": "đường dẫn dự án · các tệp đã sao lưu vào checks/",
+   "skippable_when": "không chuyển dự án video dựng trước đợt đổi tên sang tên mới của mẫu dựng"
+  },
+  {
+   "id": "migrate-old-project-map",
+   "name": "Dò tên cũ sang tên mới bằng một worktree của phiên bản bộ não trước đợt đổi tên, đối chiếu với bảng đổi tên",
+   "read": [
+    "{REPO}/knowledge-base/rename-table.md"
+   ],
+   "command": "git -C {REPO} worktree add <thư mục tạm> <mã commit trước đợt đổi tên>",
+   "note": "thư mục worktree tạm và mã commit · các khoá cũ đã dò được kèm tên mới",
+   "skippable_when": "không chuyển dự án video dựng trước đợt đổi tên sang tên mới của mẫu dựng"
+  },
+  {
+   "id": "migrate-old-project-scenes",
+   "name": "Lấy scenes.js của mẫu dựng hiện hành rồi chỉ thay khối cảnh của dự án vào, đổi khoá theo bảng đổi tên, sinh lại tệp mặt người bằng face-position.sh, không ghi màn chốt trong motion-plan.json",
+   "note": "các khoá đã đổi trong khối cảnh · đã sinh lại tệp mặt người bằng face-position.sh · không sửa tay tệp cũ cho khớp mẫu mới",
+   "skippable_when": "không chuyển dự án video dựng trước đợt đổi tên sang tên mới của mẫu dựng"
+  },
+  {
+   "id": "migrate-old-project-ticket",
+   "name": "Chép lại ảnh so sánh phương án vào checks/motion/alternatives, đánh dấu lại phiếu việc của dự án từ bước kế hoạch cảnh trở đi tới khi phiếu của dự án đạt, rồi gỡ worktree tạm",
+   "note": "đường dẫn đầy đủ của thư mục dự án video (bộ kiểm chạy work-ticket.py check cho dự án đó)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-children.py \"{NOTE}\""
+   ],
+   "skippable_when": "không chuyển dự án video dựng trước đợt đổi tên sang tên mới của mẫu dựng"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu của trường hợp đã làm: đạt, chưa đạt, chưa kiểm (chuyển dự án cũ: ready-to-post.sh send nhận dự án, chụp khung thử không lỗi, rename.py chạy trên thư mục dự án báo 0 thay đổi, đã gỡ worktree tạm bằng git worktree remove) · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "máy khác chạy một lần bash automation/rename/migrate-device.sh khi có đổi tên hàng loạt (hoặc \"không cần\") · đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "code": "A16",
+ "name": "Đổi một câu quy trình sau khi David xác nhận hai lần",
+ "process": "automation/process-change/README.md",
+ "skill": "automation/process-change",
+ "reminder": "Điểm duyệt chính là điểm xác nhận hai lần khi yêu cầu khác quy trình (lần hỏi thứ nhất và lần hỏi thứ hai), ghi nguyên văn lời David ở cả hai lần; chưa đủ hai lần xác nhận thì làm theo quy trình hiện hành. Không có điểm duyệt kế hoạch bốn phần riêng. Câu đụng tới thông tin về David, màu chủ đạo, chữ ký nhận diện thì thêm điểm duyệt thông tin về David. Viết lại câu đúng nguyên văn câu đã đọc ở lần hỏi thứ hai, không để hai bản cùng tồn tại.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/automation/process-change/README.md",
+    "{REPO}/AGENTS.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · lời yêu cầu nguyên văn của David · câu quy trình hiện hành và nơi gốc của câu đó"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "find-sentence-location",
+   "name": "Tìm câu hiện hành và mọi nơi chép: grep trong repo, luật của bot, ghi nhớ, báo cáo trạng thái, sổ xử lý sự cố của công cụ liên quan",
+   "depends_on": [
+    "goals"
+   ],
+   "command": "grep -rn \"<cụm từ đặc trưng>\" --include=*.md --include=*.py --include=*.html {REPO} ; xem thêm {REPO}/automation/notebook-bot/bot-rules.md, bot-rules.draft.md, {REPO}/knowledge-base/memory/, {REPO}/status-report.md",
+   "note": "cụm từ đặc trưng đã tìm · danh sách mọi tệp chép câu"
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "find-sentence-location"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "confirm-first",
+   "name": "Lần hỏi thứ nhất của điểm xác nhận hai lần: chỉ ra quy trình đang định gì, yêu cầu khác ở đâu, hỏi David có muốn đổi quy trình không; điểm David chưa nói thì đưa đề xuất đứng đầu kèm lý do",
+   "read": [
+    "{REPO}/skills/requirements-gathering/SKILL.md"
+   ],
+   "note": "câu hỏi lần thứ nhất (quy trình đang định gì, yêu cầu khác ở đâu, đề xuất đứng đầu) · \"David trả lời lần thứ nhất: <nguyên văn>\"",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "confirm-last",
+   "name": "Lần hỏi thứ hai của điểm xác nhận hai lần: đọc lại đúng câu quy trình sẽ được viết, kèm các đề xuất ở lần hỏi thứ nhất, hỏi xác nhận lần cuối; chưa đủ hai lần xác nhận thì làm theo quy trình hiện hành",
+   "note": "\"câu sẽ viết: <nguyên văn câu quy trình mới>\" · \"David xác nhận lần thứ hai: <nguyên văn>\"",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "david-profile-approval",
+   "name": "Điểm duyệt thông tin về David: câu đụng tới thông tin về David, màu chủ đạo, chữ ký nhận diện thì David duyệt riêng",
+   "note": "\"David đã duyệt: <nguyên văn>\"",
+   "skippable_when": "câu quy trình mới không đụng tới thông tin về David, màu chủ đạo, chữ ký nhận diện",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "rewrite-sentence",
+   "name": "Viết lại câu ở mọi nơi chép bằng đúng nguyên văn câu đã đọc ở lần hỏi thứ hai; sửa thẳng câu cũ, không để hai bản cùng tồn tại; ghi nhớ của luật đó thêm một dòng ngày và lời David",
+   "depends_on": [
+    "confirm-last"
+   ],
+   "note": "các tệp đã sửa · kết quả grep câu cũ trong repo (0 chỗ, trừ sổ quyết định và ghi nhớ ghi lịch sử) · ghi nhớ đã thêm dòng ngày và lời David"
+  },
+  {
+   "id": "modify-code",
+   "name": "Sửa mã và máy canh cho khớp: mã, trang, luật của bot, bản tóm tắt sáng, bộ kiểm; giữ nguyên phần cũ mà câu mới không nhắc tới",
+   "note": "các tệp mã và máy canh đã sửa (hoặc \"câu mới không kéo theo mã, trang, bot\") · phần cũ giữ nguyên · phần AI tự chọn: cách sửa mã, chấm theo câu quy trình mới và luật thêm việc không phá việc cũ"
+  },
+  {
+   "id": "simulate-test",
+   "name": "Thử bằng dữ liệu giả lập: sổ giả trong thư mục tạm của phiên, biến môi trường trỏ tới sổ giả, có sẵn các trường hợp sát biên ngay từ đầu; chạy cả dữ liệu thật để chắc trang không lỗi",
+   "note": "thư mục sổ giả và biến môi trường đã đặt · từng trường hợp sát biên và kết quả (ngày không có thật, năm nhuận, dòng sửa ghi sau dòng cũ, hai mục cùng tên khác ngày, câu kể chuyện có ngày, sát hạn và chạy bù, cùng các trường hợp riêng của việc) · kết quả chạy dữ liệu thật",
+   "skippable_when": "câu mới không kéo theo mã, trang, bot hay máy canh nào đọc dữ liệu"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm (lời xác nhận hai lần ghi nguyên văn trong phiếu việc; grep câu cũ trả 0 chỗ trừ sổ quyết định và ghi nhớ ghi lịch sử; sổ giả lập đúng mọi trường hợp sát biên; bash automation/post-task-review.sh đạt) · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập bằng Codex chỉ đọc: lặp tới khi Codex trả đúng \"Đạt\" sau lần sửa cuối; lỗi thật thì sửa và thêm vào sổ giả, điều đúng thiết kế thì ghi rõ vào tệp yêu cầu ở lượt sau",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: Codex · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\" · số lượt soát · từng phát hiện của Codex đã kiểm lại trên tệp thật; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao (quy trình đổi một câu quy trình bước 7 bắt buộc Codex soát)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\"",
+    "echo \"{NOTE}\" | grep -q \"người soát: Codex\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473,
+   "command": "bash {REPO}/automation/ai-team/codex-review.sh automation <tệp yêu cầu soát> <thư mục kết quả> 900"
+  },
+  {
+   "id": "service-restarted-check",
+   "name": "Khởi động lại dịch vụ đang chạy (launchctl kickstart -k gui/$(id -u)/<nhãn>), kiểm trang trả mã 200, đợi một phút rồi kiểm bản luật của bot đã chép đúng",
+   "note": "các dịch vụ đã khởi động lại · mã trả về của trang · bản luật của bot đã chép đúng · dữ liệu thật hiện đúng",
+   "skippable_when": "không có dịch vụ, trang hay bot nào đang chạy theo câu cũ"
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "commit đúng các tệp của việc này, không gom tệp của phiên khác · đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}

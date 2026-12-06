@@ -1,0 +1,151 @@
+{
+ "code": "B16",
+ "name": "Gom video theo video gốc và dọn máy",
+ "process": "automation/videos/README.md",
+ "skill": "automation/videos",
+ "reminder": "Mọi kết quả từ cùng một video gốc nằm chung videos/<mã video gốc>/, giống hệt trên máy (~/Movies/videos/) và trên Drive (videos/). Bảng ánh xạ để ngoài repo ở ~/.local/share/rename-personal/videos-map.json vì có tên người và tên buổi họp. Điểm chặn gửi tin, tài khoản và xoá: xoá dữ liệu trên máy chỉ khi David đã nói đúng việc đó trong yêu cầu; không có lời đó thì liệt kê và hỏi trước. Không có điểm duyệt kế hoạch bốn phần.",
+ "outputs": [],
+ "steps": [
+  {
+   "id": "goals",
+   "name": "Nhận yêu cầu, đặt mục tiêu và Tiêu chí nghiệm thu, tra cây quy trình",
+   "read": [
+    "{REPO}/process-tree.md",
+    "{REPO}/knowledge-base/goals.md",
+    "{REPO}/automation/videos/README.md",
+    "{REPO}/skills/video-production/shared-rules.md"
+   ],
+   "note": "mục tiêu một dòng · hai tới bốn dòng Tiêu chí nghiệm thu · quy trình khớp (hoặc chưa có quy trình) · lời yêu cầu nguyên văn của David · lý do chạy quy trình: David yêu cầu, ổ máy trống dưới 30 GB, hay còn thư mục kiểu cũ trên máy hoặc Drive"
+  },
+  {
+   "id": "assign-roles",
+   "name": "Phân vai đội AI: Claude là tổng điều phối, ghi từng phần tự làm hay giao AI nào, kèm lý do",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "mỗi phần việc một đoạn, ngăn bằng dấu ·: \"<phần việc>: tự làm vì <lý do>\" hoặc \"<phần việc>: giao <Codex, Gemini, ChatGPT hoặc NotebookLM> vì <lý do>\"; dùng cái bộ não đã có trước, giao khi bộ não thiếu hoặc AI khác làm tốt hơn",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-role-assignment.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796027720,
+   "blocks_new_steps": true
+  },
+  {
+   "id": "device-drive-comparison",
+   "name": "Đối chiếu máy với Drive: so từng tệp của mỗi thư mục video trên máy với Drive theo tên và kích thước",
+   "read": [
+    "{REPO}/skills/video-production/edit-video-by-style/scripts/storage-location.sh"
+   ],
+   "depends_on": [
+    "goals"
+   ],
+   "note": "dung lượng trống của ổ máy (df -h /System/Volumes/Data) · các thư mục video trên máy đã so · tệp chưa có trên Drive (tên, kích thước; thường là video gốc tải về Downloads và bản cuối chưa gửi) · thư mục kiểu cũ còn trên máy hoặc Drive"
+  },
+  {
+   "id": "build-map",
+   "name": "Lập bảng ánh xạ JSON ngoài repo và chạy thử: công cụ gom video in kế hoạch, chưa đổi gì",
+   "read": [
+    "{REPO}/projects/content-catalog.md"
+   ],
+   "command": "python3 -I {REPO}/automation/videos/group-by-source.py \"$HOME/.local/share/rename-personal/videos-map.json\"",
+   "checks": [
+    "python3 -I {REPO}/automation/videos/group-by-source.py \"$HOME/.local/share/rename-personal/videos-map.json\""
+   ],
+   "note": "số mục trong bảng ánh xạ · nguồn tra video gốc của từng tập (sổ danh mục, tệp read-first.md của buổi, thư mục 1-source/ của dự án cũ) · kết quả cũ đã được bản làm lại của cùng video gốc thay thế nên không đưa vào bảng, kèm lý do · phần AI tự chọn: cách đặt mã video gốc khi không đọc được tên máy quay, chấm theo luật đặt mã của cấu trúc đích"
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "build-map"
+   ],
+   "applies_from": 1796562145,
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-keep-check.py \"{NOTE}\""
+   ],
+   "recheck": true
+  },
+  {
+   "id": "apply-map",
+   "name": "Làm thật: công cụ gom video chuyển trong Drive trước (gộp thư mục, không tải lại), rồi chép phần còn thiếu từ máy lên",
+   "command": "python3 -I {REPO}/automation/videos/group-by-source.py \"$HOME/.local/share/rename-personal/videos-map.json\" --apply",
+   "note": "số mục đã chuyển trong Drive · số mục đã chép từ máy lên · mục bỏ qua và vì sao"
+  },
+  {
+   "id": "verify-drive",
+   "name": "Kiểm mọi mục đã đúng chỗ trên Drive, xoá thư mục cũ đã trống trên Drive",
+   "checks": [
+    "python3 -I {REPO}/automation/videos/group-by-source.py \"$HOME/.local/share/rename-personal/videos-map.json\" --verify"
+   ],
+   "note": "kết quả --verify · thư mục cũ đã trống trên Drive đã xoá · Drive còn hay không còn deliverables/, mac-backup/video/, source-footage/"
+  },
+  {
+   "id": "check-upload",
+   "name": "Kiểm Drive đã tải lên xong thư mục videos/: công cụ kiểm tải lên báo pending=0",
+   "checks": [
+    "zsh -c 'source \"$1/skills/video-production/edit-video-by-style/scripts/drive-shared.sh\" && find_drive && check_uploaded \"$DRIVE_DIR/videos\"' _ {REPO} | grep -q 'pending=0 '"
+   ],
+   "note": "dòng kết quả của công cụ kiểm tải lên (total=… pending=0)"
+  },
+  {
+   "id": "delete-approval",
+   "name": "Điểm chặn gửi tin, tài khoản và xoá: xoá dữ liệu trên máy chỉ khi David đã nói đúng việc đó",
+   "note": "\"David đã nói: <nguyên văn lời David cho đúng việc xoá trên máy này, ví dụ những gì có trên Drive rồi thì xoá trên máy>\" · không có lời đó trong yêu cầu thì liệt kê thư mục và tệp định xoá kèm dung lượng, hỏi David, rồi ghi \"David trả lời: <nguyên văn>\"",
+   "blocks_new_steps": true
+  },
+  {
+   "id": "delete-local",
+   "name": "Xoá trên máy sau khi Drive đã đủ: thư mục tập cũ, bản chờ đăng cũ, video gốc trong Downloads đã có trên Drive cùng kích thước, bản nén khác kích thước mà bản gốc đầy đủ đã có trên Drive",
+   "depends_on": [
+    "delete-approval"
+   ],
+   "note": "đã xoá những gì · dung lượng đã giải phóng · máy còn hay không còn ~/Movies/episode-* và ~/Movies/ready-to-post/",
+   "skippable_when": "David không đồng ý xoá ở bước điểm chặn xoá; ghi nguyên văn lời David làm lý do"
+  },
+  {
+   "id": "self-review",
+   "name": "Tự rà soát theo Tiêu chí nghiệm thu, chạy công cụ kiểm",
+   "command": "bash {REPO}/automation/post-task-review.sh",
+   "note": "từng dòng Tiêu chí nghiệm thu: đạt, chưa đạt, chưa kiểm (--verify đạt; Drive không còn thư mục kiểu cũ; pending=0 trước khi xoá; máy không còn ~/Movies/episode-* và ~/Movies/ready-to-post/; trang xem kết quả automation/results-viewer.py vẫn hiện đủ các tập từ Drive) · phiên mới chỉ đọc GitHub có làm lại được không"
+  },
+  {
+   "id": "independent-review",
+   "name": "Lượt soát độc lập sau lần sửa cuối: chỉ giao khi lượt soát mới nhất trả đúng \"Đạt\"",
+   "read": [
+    "{REPO}/automation/ai-team/README.md"
+   ],
+   "note": "\"người soát: <Codex, Gemini, tác tử phụ đọc lạnh hoặc phiên AI khác> · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\"; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\""
+   ],
+   "recheck": true,
+   "applies_from": 1796562473
+  },
+  {
+   "id": "deliver",
+   "name": "Giao kết quả kèm báo cáo ngắn",
+   "note": "báo David: dung lượng đã giải phóng, tệp nào đã tải bổ sung, mục nào bỏ qua và vì sao · đã làm gì · đã kiểm gì · chưa kiểm gì · cần David xác nhận gì · phiếu chấm \"Tài chính: Kết quả – … · Thị trường: Vấn đề – … · Con người: Kết quả – …\", mỗi phạm trù chọn một phán định kèm bằng chứng (business-model.md mục 5b)",
+   "checks": [
+    "python3 -I {REPO}/automation/work-ticket/check-three-categories.py \"{NOTE}\""
+   ],
+   "read": [
+    "{REPO}/knowledge-base/business-model.md"
+   ],
+   "recheck": true
+  },
+  {
+   "id": "write-back",
+   "name": "Ghi lại: việc chưa có quy trình mà đạt thì viết ngay thành quy trình giải pháp, chưa đạt thì ghi sổ việc phát sinh, ghi cách phối hợp đội AI tốt, đẩy GitHub",
+   "command": "bash {REPO}/automation/sync.sh --push",
+   "note": "đã ghi ở đâu · việc chưa có quy trình: phiếu chấm đạt thì tên quy trình giải pháp mới trong cây quy trình, chưa đạt thì dòng trong sổ việc phát sinh projects/new-task-log.md · cách phối hợp đội AI tốt đã ghi vào bảng phân vai (nếu có) · kết quả đẩy GitHub · lỗi David phải tự chỉ ra trong việc này: \"<lỗi>, nguyên nhân gốc <bước nào>, đã chặn ở <bài kiểm hoặc bước>\" hoặc \"không có lỗi David phải tự chỉ ra\"",
+   "read": [
+    "{REPO}/projects/new-task-log.md"
+   ]
+  }
+ ]
+}
