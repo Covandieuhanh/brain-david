@@ -13,17 +13,17 @@ import {SceneBackground, useBackground} from '../library/scene-background';
 export const FullShell = ({children, hold, keepVideoClear}) => {   // hold: không mờ ra ở cuối (màn chốt kết thúc video)
   const frame = useCurrentFrame();
   const {durationInFrames: duration} = useVideoConfig();
-  // vào: mờ nhoè → nét, đuôi dài; ra: ngắn hơn ~40 %, tăng tốc, mờ nhoè (thư viện hình motion.js)
-  const motionStyle = enterExit(frame, hold ? 1e9 : duration, {enter: 9, exit: 5, blurAmount: 12});
+  // vào: hiện đặc trong 2 khung, khung lùi nhẹ 1,03 → 1; ra: tắt trong 5 khung, không mờ nhoè (bộ quy tắc chuyển động ở library/motion.js)
+  const motionStyle = enterExit(frame, hold ? 1e9 : duration, {exit: 5, variant: 'zoom'});
   return (
-    <AbsoluteFill style={keepVideoClear ? undefined : {opacity: motionStyle.opacity, filter: motionStyle.filter, transform: `scale(${1.03 - 0.03 * progress(frame, 0, 14, EASE.camera)})`}}>
+    <AbsoluteFill style={keepVideoClear ? undefined : {opacity: motionStyle.opacity, transform: `scale(${motionStyle.scale})`}}>
       <SceneBackground />
       {!useBackground().backgroundStyle && (COLORS.paper
         // nền giấy Sang Huỳnh: sáng ở giữa, tối dần ra mép, lưới chấm rất mờ (đo khung 12:48)
         ? <><AbsoluteFill style={{background: `radial-gradient(ellipse 70% 65% at 50% 42%, ${COLORS.card}, ${COLORS.background} 60%, ${COLORS.surface})`}} />
           <AbsoluteFill style={{backgroundImage: `radial-gradient(rgba(${COLORS.lightRgb},0.07) 1.3px, transparent 1.6px)`, backgroundSize: '30px 30px'}} /></>
         : <AbsoluteFill style={{backgroundImage: `linear-gradient(${COLORS.line} 2px, transparent 2px), linear-gradient(90deg, ${COLORS.line} 2px, transparent 2px)`,
-          backgroundSize: '120px 120px', opacity: 0.35, maskImage: 'radial-gradient(circle at 50% 45%, black, transparent 75%)'}} />)}
+          backgroundSize: '120px 120px', opacity: 0.22}} />)}
       {IS_PODCAST ? <AbsoluteFill style={{transform: `scale(${FULL_SCALE})`, transformOrigin: FULL_ORIGIN}}>{children}</AbsoluteFill> : children}
     </AbsoluteFill>
   );

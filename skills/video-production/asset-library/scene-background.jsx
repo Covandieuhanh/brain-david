@@ -10,7 +10,7 @@ export const BackgroundContext = createContext({backgroundStyle: null, firstFram
 export const useBackground = () => useContext(BackgroundContext);
 const GRAIN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
 
-export const SceneBackground = ({glow = true}) => {
+export const SceneBackground = () => {   // nền màu đặc, không vầng sáng loang (bộ quy tắc chuyển động ở motion.js, luật 10)
   const {backgroundStyle, firstFrame} = useBackground();
   return (
     <>
@@ -21,7 +21,6 @@ export const SceneBackground = ({glow = true}) => {
             style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(0.42) saturate(0.8)', transform: 'scale(1.08)'}} />
         </AbsoluteFill>
       )}
-      {glow && <AbsoluteFill style={{background: `radial-gradient(circle at 45% 38%, rgba(${COLORS.accentRgb},${backgroundStyle === 'blurred-person' ? 0.1 : COLORS.paper ? 0 : 0.16}), transparent 60%)`}} />}
       {backgroundStyle === 'grain' && <AbsoluteFill style={{backgroundImage: GRAIN, opacity: 0.6, mixBlendMode: 'overlay'}} />}
     </>
   );
