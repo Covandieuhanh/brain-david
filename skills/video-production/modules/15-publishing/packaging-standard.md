@@ -93,6 +93,7 @@ Trước khi làm, Claude ghi cho từng phương án năm dòng: **nỗi đau h
 | Một gói | thumbnail, tiêu đề, dòng đầu mô tả không lặp chữ nhau, cùng phục vụ một lời hứa |
 | Phương án | ba phương án mỗi khung, khác ý tưởng |
 | Hình | người chỉ lấy từ khung của chính video; cảnh nền và biểu tượng do AI vẽ được dùng nhưng không có người; không logo của bên khác ngoài điều có sẵn trong khung |
+| Chính sách nền tảng | `publishing.md` có mục "Rà soát chính sách nền tảng" đủ mười dòng của bảng kiểm trong [tiêu chuẩn nội dung trên nền tảng của người khác](../../../platform-policy-standard.md) mục 6; bình luận ghim mời nhắn tin riêng, không mời bình luận một chữ để nhận quà |
 
 ## 7. Sau khi đăng
 

@@ -54,3 +54,4 @@ Mọi hướng giữ dấu nhận diện nhỏ "David Cường · Cố vấn cô
 - Chọn trong mỗi ngành những mục có nỗi đau chủ doanh nghiệp nhận ra ngay, không đi theo thứ tự trong tài liệu.
 - Không con số bịa, không báo giá, không hứa kết quả, không giọng bán hàng; giọng David (`skills/video-production/brand-profiles/david-brand-voice.md`, mục "Bài giải pháp công nghệ").
 - Tiêu chí khán giả: `knowledge-base/role-models/3-social-media-posts.md` mục 3.6.
+- Kiểm theo [tiêu chuẩn nội dung trên nền tảng của người khác](../../../skills/platform-policy-standard.md) mục 6 trước khi trình David duyệt lô bài: lời mời là nhắn tin cho trang, không mời bình luận một chữ để nhận quà; ảnh nền nét mực, tranh vẽ không cần nhãn AI, ảnh nền giống ảnh chụp thật thì phải bật nhãn nội dung tạo bằng AI khi đăng.
