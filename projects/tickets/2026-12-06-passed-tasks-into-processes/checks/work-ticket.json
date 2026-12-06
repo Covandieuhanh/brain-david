@@ -26,6 +26,30 @@
    "timestamp": 1796537883.4518259,
    "fingerprints": {},
    "note": "có quy trình ROOT, tự chạy: luật viết quy trình giải pháp ở cây quy trình mục 2 do David xác nhận hai lần ngày 06/12/2026, việc dọn dữ liệu cũ của sổ được phiên chính giao theo luật đó"
+  },
+  "execute": {
+   "status": "passed",
+   "timestamp": 1796538695.631349,
+   "fingerprints": {},
+   "note": "Đã làm: viết bốn quy trình mới (tổng hợp nỗi đau khách hàng mã A17, đóng gói sản phẩm bán mã A18, thiết lập kênh YouTube mã B18, sửa dữ liệu ứng dụng giao việc mã C7), thêm trang thiết kế giải pháp vào cây (mã C8), bổ sung vào quy trình đổi tên mục 7, tiêu chuẩn đóng gói mục 8, skill thiết kế giao diện, trang thiết kế giải pháp; chuyển 13 dòng Đạt xuống mục Đã thành quy trình; xoá câu luật cũ. Sửa quy trình: cây quy trình thêm năm dòng và sửa chữ bốn dòng."
+  },
+  "self-review": {
+   "status": "passed",
+   "timestamp": 1796538700.919341,
+   "fingerprints": {},
+   "note": "Bảng Đang theo dõi không còn dòng phiếu chấm Đạt: đạt. Mỗi dòng đã chuyển có quy trình thật trong cây quy trình: đạt (check-process-tree.py 48 quy trình). Bộ kiểm lời văn tự đủ nghĩa, hai lớp ngôn ngữ, liên kết 0 gãy, post-task-review.sh: đạt. Tác tử Claude độc lập soát lượt hai trả Đạt. Phiên mới chỉ đọc GitHub làm lại được: đạt, mọi quy trình nằm trong repo, dữ liệu nguồn ngoài repo chỉ là dự án mẫu."
+  },
+  "deliver": {
+   "status": "passed",
+   "timestamp": 1796538715.6870852,
+   "fingerprints": {},
+   "note": "Đã làm: 13 dòng Đạt của sổ việc phát sinh thành quy trình giải pháp (bốn tệp quy trình mới, năm dòng mới trong cây quy trình, bốn phần bổ sung vào quy trình sẵn có), xoá câu luật cũ ở đầu sổ, chuyển ba dòng chưa Đạt nằm nhầm bảng về bảng Đang theo dõi. Đã kiểm: post-task-review.sh đạt, cây quy trình 48 quy trình, tác tử Claude độc lập lượt hai trả Đạt. Chưa kiểm: chưa có lượt dùng thật của bốn quy trình mới. Cần David xác nhận: không có. Tài chính: Kết quả – khoảng hai giờ làm, hai lượt tác tử soát, không chi tiền, lần sau gặp việc cùng loại không phải dò lại phiếu cũ · Thị trường: Vấn đề – người dùng cuối là AI và David, bốn quy trình mới chưa chạy qua một việc thật · Con người: Kết quả – mọi AI tra cây quy trình là thấy quy trình, David không phải làm gì. Vấn đề đã đoán trước: sổ có dòng sai dạng nằm nhầm bảng, đã xử lý bằng cách chuyển về đúng bảng."
+  },
+  "write-back": {
+   "status": "passed",
+   "timestamp": 1796538730.3569238,
+   "fingerprints": {},
+   "note": "Đã ghi ở: cây quy trình process-tree.md (A17, A18, B18, C7, C8 và chữ A11, B10, C5, C6), bốn tệp quy trình mới trong automation/, sổ việc phát sinh projects/new-task-log.md. Việc này thuộc quy trình ở cây quy trình mục 2, không cần quy trình giải pháp mới. Phối hợp đội AI: tác tử Claude độc lập soát hai lượt, không có cách phối hợp mới cần ghi vào bảng phân vai. Đẩy GitHub bằng git add tệp của phiên, commit, git pull --rebase --autostash và git push (lời giao cấm sync.sh --push vì phiên khác có tệp sửa dở)."
   }
  }
 }

@@ -15,8 +15,8 @@ Viết thành quy trình ngày 06/12/2026 từ lần làm có phiếu chấm đ�
 ## Đầu vào
 
 - Ý tưởng kênh: lời David trong sổ nhớ, ghi âm hay tin nhắn (mục đích, khán giả, nhịp đăng).
-- Ảnh chân dung thật của David (đã tách nền nếu có); ảnh độ phân giải thấp thì ghi rõ trong kết quả để thay sau.
-- Bộ nhận diện hiện hành (`skills/brand-guide/README.md`, `brand-tokens.json`); kênh thể hiện con người David thì xét ngoại lệ trong `knowledge-base/career-strategy.md` mục 4.1.
+- Ảnh chân dung thật, sắc nét của David (đã tách nền nếu có). Không dựng ảnh đại diện từ ảnh mờ hay độ phân giải thấp; thiếu ảnh tốt thì báo David trước khi dựng.
+- Bộ nhận diện hiện hành (`skills/brand-guide/README.md`, `skills/brand-guide/brand-tokens.json`); kênh thể hiện con người David thì xét ngoại lệ trong `knowledge-base/career-strategy.md` mục 4.1.
 
 ## Các bước
 

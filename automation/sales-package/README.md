@@ -11,6 +11,8 @@ Viết thành quy trình ngày 06/12/2026 từ lần làm có phiếu chấm đ�
 - David nói "đóng cái này thành sản phẩm để bán", "tạo nền tảng chuẩn theo quy trình X để mang đi bán", "làm gói bán cho chủ doanh nghiệp".
 - Đã có một cách làm việc đang chạy thật (của David hay của đội), cần biến thành thứ khách trả tiền.
 - Không dùng cho gói năng lực để giảng dạy: việc đó theo quy trình đóng năng lực thành gói (mã A15).
+- Không dùng để dựng phần mềm: mục đích là mang đi bán thì làm quy trình này trước; quy trình xây ứng dụng web theo đúng lõi David yêu cầu (mã C5) chỉ làm sau khi có khách đồng ý giờ giữ chỗ, hoặc khi David nói rõ dựng phần mềm luôn.
+- Không dùng cho việc gom và đóng gói nguyên liệu nội dung hằng tuần: việc đó theo skill productize (mã E2).
 
 ## Đầu vào
 

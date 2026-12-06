@@ -100,3 +100,15 @@ Trước khi làm, Claude ghi cho từng phương án năm dòng: **nỗi đau h
 - Thử thumbnail ngay sau khi đăng; tiêu đề thường chờ hai đến ba ngày rồi mới đổi. Video ra mắt rất kém ngay từ đầu thì đóng gói lại sớm.
 - Video giữ chân tốt nhưng ít lượt xem thì đóng gói lại (thumbnail và tiêu đề mới), có thể dẫn về bằng màn kết của video đang có lượt xem.
 - Đổi tiêu đề hoặc thumbnail khi tỷ lệ nhấp và số lần hiển thị đều dưới trung bình kênh sau 24 giờ; chưa rõ thì chờ. Ghi kết quả vào `metrics.md` (khối 16).
+
+## 8. Làm lại ảnh bìa dọc cho reel đã đăng
+
+Viết ngày 06/12/2026 từ lần làm có phiếu chấm đạt ngày 03/12/2026 (51 ảnh cho 17 reel trên trang Facebook, dự án `~/Movies/videos/facebook-reels`). Dùng khi các reel đã đăng chưa có ảnh bìa đạt mục 5 "Cách làm thumbnail và ảnh bìa: giữ đúng người trong video" và mục 6 "Bảng kiểm trước khi giao"; mỗi reel ba phương án.
+
+1. Tải reel về `sources/` của dự án.
+2. Viết tệp kế hoạch `cover-plan-real-frame.tsv`, mỗi dòng một ảnh: reel, số thứ tự ảnh, giây cắt, vị trí x y, mức phóng, dòng dẫn, dòng chính. Chữ theo mục 2 "Chữ trên thumbnail": đánh vào nỗi đau hoặc nhu cầu, không trích nguyên lời video.
+3. Cắt khung thật bằng `ffmpeg -nostdin` vào `real-frames/` (bản gốc để làm bước "Soát đúng người" ở mục 5 "Cách làm thumbnail và ảnh bìa: giữ đúng người trong video").
+4. Ghép chữ bằng `THUMBNAIL_FRAME=vertical thumbnail.sh`; trong vòng đọc tệp kế hoạch, lấy đầu vào của lệnh dựng từ `/dev/null` để lệnh không nuốt các dòng còn lại của tệp kế hoạch.
+5. Reel đã đăng có phụ đề và nhãn in sẵn trong hình: tăng mức phóng và chọn điểm neo để đẩy chúng ra khỏi khung (toạ độ y sau phóng bằng neo cộng với (y trừ neo) nhân mức phóng).
+6. Chạy tối đa khoảng sáu bản dựng Remotion cùng lúc để máy không quá tải.
+7. Kiểm bằng `skills/video-production/edit-video-by-style/scripts/check-cover-image.py`, rồi soát bằng một bảng ghép mọi ảnh có vạch vùng an toàn ở y 1440; đạt mục 6 "Bảng kiểm trước khi giao" thì giao. Thay ảnh bìa reel trên Facebook là thao tác tài khoản: David tự thay ảnh bìa reel.

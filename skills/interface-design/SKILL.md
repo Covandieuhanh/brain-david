@@ -163,6 +163,19 @@ Hai gợi ý, không bắt buộc, chỉ làm khi chức năng đã có trong đ
 6. **Bộ chọn của lớp trạng thái** (`problem`, `result`, `current`, `done`) luôn viết kèm thành phần chứa nó, ví dụ `.part-card div.problem` thay cho `.problem`; bộ chọn chỉ có tên lớp trạng thái sẽ tô màu nhầm ở thành phần khác có cùng tên lớp (như `.way.problem`).
 7. **Soát độc lập:** giao một AI khác người viết soát khác biệt mã và ảnh chụp theo bảng phân vai của đội AI (`automation/ai-team/README.md`): Codex trước; Codex hết hạn mức thì một tác tử Claude độc lập nhận cùng tệp yêu cầu. AI đang làm không gọi được cả hai thì làm theo bảng công cụ riêng của từng AI trong `AGENTS.md` (dòng tác tử phụ). Sửa tới khi lượt soát sau lần sửa cuối trả "Đạt".
 
+## Sửa khoảng cách dòng tiếng Việt hàng loạt trên mẫu cũ
+
+Viết ngày 06/12/2026 từ lần làm có phiếu chấm đạt (phiếu `~/Documents/1-career/vietnamese-line-height-fix`). Dùng khi nhiều mẫu giao diện, ảnh bìa hay slide cũ có dấu tiếng Việt chồng nhau.
+
+1. Quét: `python3 -I skills/interface-design/scripts/check-vietnamese-line-height.py .` để có danh sách tệp vi phạm.
+2. Chụp ảnh trước khi sửa bằng Chrome chạy ẩn: khuôn ảnh bìa điền thẻ thương hiệu trước bằng `automation/image-tools/fill-brand-tokens.py`, slide dựng lại bằng lệnh dựng slide của dự án.
+3. Nâng giãn dòng tới ngưỡng ở mục khoảng cách dòng của bước 3, không hạ (chữ in hoa 1,4, tiêu đề lớn 1,2). Chữ cao lên làm tràn khung thì bù bằng giảm cỡ chữ, lề hoặc đệm khung.
+4. Quy tắc chỉ chứa chữ số thì ghi chú `vietnamese-line-height: ignore` kèm lý do bên trong khối, để công cụ không báo nhầm.
+5. Ảnh bìa: đo lại vùng chữ, phải nằm trong vùng điện thoại y 240–550 (dùng `automation/image-tools/facebook-cover/preview-cover.py`).
+6. Ghép ảnh trước và sau cạnh nhau cho từng tệp, rồi nhờ lượt soát độc lập soát diff và ảnh.
+
+Xong khi quét lại toàn repo báo 0 vi phạm và lượt soát độc lập cuối trả "Đạt". Công cụ từng bỏ sót quy tắc chứa thẻ thay thế `{{...}}`; đã sửa, nhưng khuôn có thẻ thay thế vẫn phải xem trên ảnh.
+
 ## Giới hạn và điểm chặn
 
 - Skill này chỉ lo phần trình bày: không thêm chức năng, không đổi luật nghiệp vụ (bài học "quá thừa" ở `automation/app-build/README.md`).

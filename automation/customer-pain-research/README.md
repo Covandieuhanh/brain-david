@@ -26,7 +26,7 @@ Viết thành quy trình ngày 06/12/2026 từ lần làm có phiếu chấm đ�
 4. **Giao ChatGPT đóng vai khách hàng** (trang ChatGPT trong trình duyệt tách biệt, cuộc trò chuyện mới): cho vai một chủ doanh nghiệp cùng ngành với khách thật, hỏi về lần gần nhất gặp vấn đề, nỗi sợ khi mua, lý do chưa mua. Câu của vai giả lập chỉ được ghi là giả thuyết, kèm chữ "vai giả lập".
 5. **Claude tổng hợp:** kết luận chính; nỗi đau chia theo nhóm; nỗi đau có số liệu; điều khách thật sự muốn mua; lý do chưa mua dù thấy hay; đối chiếu từng mục của tài liệu sản phẩm với nỗi đau (mục nào trả lời được, mục nào còn thiếu giá, ví dụ khách, con số kết quả); câu hỏi chẩn đoán cho buổi đầu, hỏi về việc đã xảy ra, không hỏi ý kiến; đề xuất đổi tài liệu và cách bán.
 6. **Cân đối với khách thật David đã gặp:** mỗi đầu mối một dòng: giả thuyết nỗi đau theo ngành, năng lực có sẵn, việc thử nhỏ đầu tiên, một chỉ số chính, câu hỏi để xác nhận. Ghi rõ điểm nào đã chắc, điểm nào còn là giả thuyết.
-7. **Giao Codex soát** (`bash automation/ai-team/codex-review.sh`, chỉ đọc): yêu cầu chỉ ra nhận định thiếu căn cứ, số liệu không có nguồn, câu của vai giả lập bị viết như lời khách thật. Claude kiểm từng phát hiện, sửa, lặp tới khi lượt soát mới nhất trả "Đạt".
+7. **Giao Codex soát** (`bash automation/ai-team/codex-review.sh`, chỉ đọc; Codex hết hạn mức thì giao một tác tử Claude độc lập): yêu cầu chỉ ra nhận định thiếu căn cứ, số liệu không có nguồn, câu của vai giả lập bị viết như lời khách thật. Claude kiểm từng phát hiện, sửa, lặp tới khi lượt soát mới nhất trả "Đạt".
 8. **Ghi mục "Việc chờ David quyết"** ở cuối bản tổng hợp (đổi tài liệu bán, đổi giá, chọn khách thử), rồi giao David kèm phiếu chấm ba phạm trù.
 
 ## Điểm duyệt
@@ -40,7 +40,7 @@ Viết thành quy trình ngày 06/12/2026 từ lần làm có phiếu chấm đ�
 - Mỗi số liệu thị trường có đường dẫn bài gốc đã được Claude mở kiểm.
 - Mọi câu lấy từ vai giả lập hoặc suy luận của AI đều ghi là giả thuyết; lời khách thật ghi nguyên văn kèm nguồn.
 - Có bảng đối chiếu tài liệu sản phẩm với nỗi đau và bảng cân đối với từng đầu mối thật, mỗi đầu mối có câu hỏi xác nhận.
-- Lượt soát Codex mới nhất trên bản giao trả "Đạt"; bản tổng hợp nằm đúng bộ não, không có dữ liệu khách trong repo công khai.
+- Lượt soát độc lập mới nhất (Codex, hoặc tác tử Claude độc lập khi Codex hết hạn mức) trên bản giao trả "Đạt"; bản tổng hợp nằm đúng bộ não, không có dữ liệu khách trong repo công khai.
 
 ## Kiểm gì
 

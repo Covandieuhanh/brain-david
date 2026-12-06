@@ -1,5 +1,5 @@
 ---
-description: "Trang thiết kế giải pháp cho chủ doanh nghiệp mọi quy mô: khách kể vấn đề hoặc tích câu chọn nhanh, trang gợi ý ba giải pháp trong chín giải pháp theo chín số kèm việc làm trong 7 ngày; luật cố định, không gọi trí tuệ nhân tạo; chạy trên Mac chính ở 127.0.0.1:8794."
+description: "Trang thiết kế giải pháp cho chủ doanh nghiệp mọi quy mô: khách kể vấn đề hoặc tích câu chọn nhanh, trang gợi ý ba giải pháp trong chín giải pháp theo chín số kèm việc làm trong 7 ngày; luật cố định, không gọi trí tuệ nhân tạo; chạy trên Mac chính ở 127.0.0.1:8794; có mục hướng dẫn làm một trang công khai cùng loại cho khách tự chẩn đoán bằng luật cố định."
 ---
 
 # Trang thiết kế giải pháp
@@ -13,6 +13,7 @@ David duyệt 06/12/2026 ("Duyệt"), thêm yêu cầu cùng ngày: "cần làm 
 - David hỏi trang thiết kế giải pháp ở đâu, trang không vào được, hay cần sửa luật gợi ý, câu chữ, giao diện.
 - Xem danh sách khách đã để lại thông tin.
 - Cài lại sau khi đổi máy hoặc cài lại hệ điều hành.
+- Làm một trang công khai khác cùng loại (khách tự chẩn đoán bằng luật cố định): theo mục "Làm một trang cùng loại (khách tự chẩn đoán bằng luật cố định)" ở dưới.
 
 ## Đầu vào
 
@@ -87,6 +88,19 @@ Mỗi giải pháp gợi ý có một nhãn phạm trù (Tài chính, Thị trư
 - `curl -s http://127.0.0.1:8794/health` trả `ok`; `launchctl list | grep solution-designer` thấy lịch.
 - Nhật ký: `~/Library/Logs/solution-designer.log`.
 - Bảo vệ trong `server.py` giống trang Từ trường số (thời hạn mỗi kết nối, trần kết nối, giới hạn số yêu cầu mỗi phút theo địa chỉ), thêm: 3 lần gửi thông tin mỗi phút mỗi địa chỉ, trần 200 lần gửi thông tin mỗi ngày, phần thân tối đa 12288 byte, tệp dữ liệu khách tối đa khoảng 5 MB; chỉ nhận yêu cầu gửi kiểu `application/json` với tên máy và nguồn gửi nằm trong danh sách cho phép (chặn trang khác gửi thay trình duyệt khách); bỏ ký tự điều khiển, ký tự tách dòng ngầm và ký tự đổi hướng chữ; tệp dữ liệu ghi toàn ký tự ASCII, thư mục dữ liệu quyền 700, tệp quyền 600. Tác tử phụ soát bảo mật 06/12/2026: không có lỗi nặng; bốn lỗi mức vừa và bốn lỗi mức nhẹ đã sửa trong mã hoặc ghi thành điều kiện ở bước "Mở ra ngoài".
+
+## Làm một trang cùng loại (khách tự chẩn đoán bằng luật cố định)
+
+Viết ngày 06/12/2026 từ lần làm trang này (phiếu chấm đạt, phiếu `~/Documents/1-career/solution-designer`). Dùng khi cần một trang công khai khác cho khách tự kể vấn đề và nhận gợi ý bằng luật cố định, không gọi trí tuệ nhân tạo, có ô để lại thông tin.
+
+1. Viết mẫu thử kèm đáp án trước khi viết bảng luật (như `test-samples.json`), gồm cả câu mơ hồ phải được hỏi thêm.
+2. Chấm bằng từ khoá có trọng số sau khi bỏ dấu và đổi chữ viết tắt; tránh từ ngắn trùng nghĩa với từ khác khi bỏ dấu.
+3. Đo bằng các lượt AI đóng vai khách độc lập: mỗi lượt một AI mới và một nhóm ngành mới, AI không xem bảng luật. Sai thì sửa bảng luật, không sửa đáp án; câu sai đưa vào bộ kiểm lỗi quay lại. Mẫu do chính AI viết bảng luật luôn đạt, nên chỉ lượt khách độc lập mới là thước đo thật.
+4. Máy chủ dựng theo mẫu trang Từ trường số (thư viện chuẩn Python, chỉ nghe 127.0.0.1), thêm kiểm kiểu nội dung, tên máy và nguồn gửi, trần số lần gửi theo ngày; dữ liệu khách nằm ngoài repo với quyền 600.
+5. Luồng gửi tư vấn viết sẵn ba ca từ đầu: gửi trùng, phản hồi về muộn, đầu vào đổi sau khi đã có kết quả (lần mẫu Codex cần tám lượt soát vì thiếu ba ca này).
+6. Giao diện theo skill thiết kế giao diện web (quy trình thiết kế giao diện, mã C6); trang cho khách dùng phông theo người đọc, không lấy phông ảnh in hoa của bộ nhận diện.
+
+Tiêu chí nghiệm thu như mục "Tiêu chí nghiệm thu" của trang này: bộ mẫu thử đạt, lượt AI khách độc lập đạt ít nhất 8 trên 10, dữ liệu khách ngoài repo, lượt soát độc lập cuối "Đạt".
 
 ## Gỡ
 

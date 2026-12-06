@@ -34,6 +34,10 @@ Danh mục tám tệp lấy theo [bảng phân tầng](../knowledge-base/layers.
 - [link-conventions](../knowledge-base/link-conventions.md) — Bộ quy tắc liên kết của bộ não — mô tả đầu file, đường nối, bản đồ nội dung, chỉ mục tự sinh, ghi chú kiến thức, công cụ kiểm tra; để Claude tra nhanh, ít token, không sót.
 - [glossary](../knowledge-base/glossary.md) — Hệ thuật ngữ, định nghĩa, phạm vi sử dụng và quy ước đặt tên.
 - [index-catalog](../knowledge-base/index-catalog.md) — Chỉ mục tự sinh của bộ não — mỗi file .md một dòng (đường dẫn, mô tả, số file nối tới); Claude grep file này trước khi tìm toàn repo.
+- [customer-pain-research](../automation/customer-pain-research/README.md) — Quy trình tổng hợp nỗi đau khách hàng từ nhiều nguồn và nhiều AI (mã A17), vì mọi tài liệu bán phải bắt đầu từ nỗi đau thật của khách.
+- [sales-package](../automation/sales-package/README.md) — Quy trình đóng một cách làm việc đang vận hành thành sản phẩm bán (mã A18): kiểm thị trường trước, quy tắc đo viết từ đầu.
+- [channel-setup](../automation/channel-setup/README.md) — Quy trình thiết lập bộ nhận diện một kênh YouTube mới (mã B18): đo khán giả hình mẫu trước khi thiết kế ảnh và mô tả.
+- [work-app-data](../automation/work-app-data/README.md) — Quy trình tạo lại dự án và công việc trên ứng dụng giao việc bằng tài khoản David (mã C7), có bảng bản mới cho David duyệt trước.
 
 - [Nhật ký công việc](../automation/work-log/README.md) — ghi lịch sử gốc theo phiên và thiết bị, nhập bản xuất và chuyển kho.
 

@@ -74,3 +74,17 @@ Bộ kiểm tên trong mã `automation/wording/check-code-names.py` tách mỗi 
 - Hook đồng bộ cuối phiên tự đẩy bản giữa chừng khi phiên dừng: không hỏng, nhưng phải làm tiếp tới khi nhất quán rồi đẩy lại.
 - Đợt đổi tên đầu làm hỏng ngầm ba chỗ, chỉ lộ khi chạy thật: địa chỉ ngoài (lệnh cài Homebrew `.../install.sh` bị dịch thành tên khác), khoá dữ liệu nối hai script (`slides` đổi ở mã Python nhưng không đổi ở mã Node), tên trang trong danh sách thứ tự (`slide-deck.json`) không đổi theo tên tệp. Từ nay công cụ giữ nguyên địa chỉ ngoài, và sau mỗi đợt đổi tên phải chạy thật mọi quy trình bị chạm (dựng bộ trang, tạo dự án video, chụp khung), không chỉ chạy bộ kiểm.
 - Đợt đổi tên trong mã 01/12/2026 lộ nhiều chỗ nối giữa Python và JavaScript đã lệch từ trước (Python ghi khoá mà JavaScript không đọc, thư mục ghi một tên mà nơi đọc dùng tên khác, đạo cụ ảnh bìa truyền sai tên): đổi khoá dữ liệu thì đổi cả phía ghi lẫn phía đọc trong cùng một lượt, rồi chuyển dữ liệu ngoài repo (dấu xuất, phiếu việc, trạng thái bot) bằng `migrate-device.sh` và dựng thử một cảnh mẫu.
+
+## 7. Chuyển một dự án video dựng trước đợt đổi tên sang tên mới của mẫu dựng
+
+Viết ngày 06/12/2026 từ lần làm có phiếu chấm đạt ngày 01/12/2026 (dự án `hdbank-global-capital-summit-2026/2026-11-30-big-groups-ai/2-full-version` trong `~/Movies/videos`). Dùng khi một dự án video tạo trước đợt đổi tên trong mã cần dựng tiếp hay giao lại, mà cổng giao `ready-to-post.sh` và phiếu việc báo lỗi vì tệp còn tên khoá cũ.
+
+1. Sao lưu tệp kế hoạch, tệp mặt người và ảnh thử cũ vào `checks/` của dự án trước khi đổi.
+2. Dò tên cũ sang tên mới bằng một worktree của phiên bản bộ não trước đợt đổi tên (`git worktree add <thư mục tạm> <mã commit trước đợt đổi tên>`), đối chiếu với [bảng đổi tên](../../knowledge-base/rename-table.md).
+3. Lấy `scenes.js` của mẫu dựng hiện hành rồi chỉ thay khối cảnh của dự án vào; không sửa tay tệp cũ cho khớp mẫu mới.
+4. Đổi khoá trong khối cảnh theo bảng đổi tên (ví dụ lần mẫu: `layout`, `drawing`, `variant`, `lines`, `nameTag`, `quote`, `highlights`, `route`, loại màn chốt `callToAction`).
+5. Sinh lại tệp mặt người bằng `face-position.sh` thay cho đổi tay từng khoá.
+6. Màn chốt là cảnh cố định của mẫu, nên không ghi trong bản đồ ý `motion-plan.json`.
+7. Chép lại ảnh so sánh phương án vào `checks/motion/alternatives`, rồi đánh dấu lại phiếu việc của dự án từ bước kế hoạch cảnh trở đi.
+
+Tiêu chí nghiệm thu: `work-ticket.py check <thư mục dự án>` đạt, `ready-to-post.sh send` nhận dự án, chụp khung thử không lỗi, và `rename.py` chạy trên thư mục dự án báo 0 thay đổi. Xong thì gỡ worktree tạm bằng `git worktree remove <thư mục tạm>`.
