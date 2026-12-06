@@ -10,12 +10,13 @@
      - Thị trường quản trị theo vòng gốc Vấn đề, Giải pháp, Kết quả (knowledge-base/root-thinking.md mục 2): khối Vấn đề gồm vấn đề
        máy phát hiện, việc quá hạn và việc làm ngay, kèm ba giải pháp gợi ý, đề xuất đứng đầu; khối Kết quả gồm việc hoàn thành trong
        bảy ngày, mỗi việc ghi vấn đề, giải pháp đã thực thi và kết quả. Mọi việc trong sổ (cả việc Tài chính, Con người) nằm ở thẻ này.
-     - Đối tác (cách gọi phạm trù Con người trên trang; mọi người trong sổ người quen đều là đối tác) có hai phần: phần trên là lời
-       nhắc chăm sóc do thư ký chuẩn bị (sinh nhật, dịp đặc biệt, quá 30 ngày chưa liên lạc), mỗi lời nhắc kèm ba giải pháp, đề xuất
-       đứng đầu; phần dưới là danh sách mọi đối tác, liên lạc gần nhất đứng đầu, có ô tìm theo tên, mỗi người mở ra thấy toàn bộ
-       thông tin và các lần làm việc, mới nhất đứng trước.
+     - Con người có hai phần (David xác nhận hai lần 06/12/2026). Phần trên là David Cường theo vòng gốc Vấn đề, Giải pháp, Kết quả:
+       khối Vấn đề (ngủ sau 0 giờ, phản ứng cơ thể, thói quen quá ba ngày chưa báo, thứ Sáu chưa báo cân nặng và vòng bụng), mỗi vấn đề
+       kèm ba giải pháp, đề xuất đứng đầu; khối Kết quả là số liệu bảy ngày gần nhất. Phần dưới là Đối tác, giữ nguyên: lời nhắc chăm
+       sóc do thư ký chuẩn bị (sinh nhật, dịp đặc biệt, quá 30 ngày chưa liên lạc), mỗi lời nhắc kèm ba giải pháp, đề xuất đứng đầu;
+       danh sách mọi đối tác, liên lạc gần nhất đứng đầu, có ô tìm theo tên, mỗi người mở ra thấy toàn bộ thông tin và các lần làm việc.
      Ba thẻ riêng (David 05/12/2026: "phân thành 3 tab riêng… trên cùng 1 màn hình bị nhiều thông tin quá"); thẻ đang xem giữ qua lần
-     đọc lại và qua địa chỉ #finance, #market, #partners. Phần thêm gập trong mục "Xem thêm".
+     đọc lại và qua địa chỉ #finance, #market, #people. Phần thêm gập trong mục "Xem thêm".
      Chữ (David 05/12/2026): Be Vietnam Pro cỡ 18, dòng thưa 1,7, nhãn chữ thường cho dịu mắt khi đọc lâu. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +120,32 @@
   .done-row { margin-top: 4px; }
   .done-label { color: var(--ink-soft); }
   details.more h3 { margin-top: 18px; }
+  h2.part-title { font: 700 30px/1.4 var(--display); text-transform: uppercase; letter-spacing: .02em; color: var(--ink); margin: 28px 0 0; }
+  /* Thẻ Con người gọn trong ít màn hình: trên màn hình rộng, hai khối của mỗi phần đứng cạnh nhau thay vì xếp dọc */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; align-items: start; }
+  .split > section { min-width: 0; }
+  /* Kết quả của phần David Cường: bốn nhóm số liệu xếp lưới hai cột, mỗi nhóm vài dòng ngắn */
+  .health { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; }
+  .health .group { min-width: 0; }
+  .health .group.wide { grid-column: 1 / -1; }
+  .health .part { font: 600 15px/1.3 var(--body); color: var(--ink-soft); margin: 14px 0 2px; }
+  .health .plain { padding: 5px 0; font-size: 16px; }
+  .clock { display: flex; gap: 18px; align-items: baseline; padding: 4px 0 2px; border-top: 1px solid var(--line); }
+  .clock b { font: 700 32px/1.2 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .clock small { display: block; font-size: 14px; line-height: 1.4; color: var(--ink-soft); white-space: nowrap; }
+  /* Danh sách mọi đối tác cuộn trong khung riêng, ô tìm luôn ở trên, để trang không kéo dài theo số người */
+  .partner-list { max-height: min(60vh, 560px); overflow-y: auto; border-bottom: 1px solid var(--line); overscroll-behavior: contain; }
+  .partner-list:focus-visible { outline: 3px solid var(--copper); outline-offset: 2px; }
+  /* Bảng thói quen: một dòng mỗi thói quen, cột bảy ngày và cột tiến độ 66 ngày */
+  table.habits { width: 100%; border-collapse: collapse; font-size: 16px; }
+  table.habits th { font: 600 14px/1.4 var(--body); color: var(--ink-soft); text-align: left; padding: 4px 0; }
+  table.habits th.num, table.habits td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.habits td { border-top: 1px solid var(--line); padding: 5px 0; vertical-align: middle; }
+  table.habits td.bar-cell { width: 34%; padding: 5px 12px; }
+  .bar { height: 6px; background: var(--line); }
+  .bar i { display: block; height: 100%; background: var(--ink); }
+  .health .note { margin-top: 10px; }
+  h2.part-title:first-child { margin-top: 8px; }
 
   details.more { margin-top: 22px; border-top: 1px solid var(--line); }
   details.more > summary { cursor: pointer; font: 600 16px/1.3 var(--body); color: var(--ink-soft); padding: 10px 0; list-style: none; }
@@ -148,7 +175,10 @@
     .tab .name { font-size: 21px; white-space: normal; overflow-wrap: anywhere; }
     .state { font-size: 14px; padding: 4px 6px; white-space: normal; max-width: 100%; }
     .tab > * { max-width: 100%; }
+    .health { grid-template-columns: minmax(0, 1fr); }
+    table.habits td.bar-cell { width: 26%; padding: 5px 8px; }
   }
+  @media (max-width: 1000px) { .split { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -159,10 +189,10 @@
 
 <main class="wrap">
   <div class="error" id="error"></div>
-  <nav class="tabs" role="tablist" aria-label="Tài chính, Thị trường, Đối tác">
+  <nav class="tabs" role="tablist" aria-label="Tài chính, Thị trường, Con người">
     <button class="tab" role="tab" id="tab-finance" aria-controls="finance" data-hash="finance"><span class="name">Tài chính</span><span class="state">…</span></button>
     <button class="tab" role="tab" id="tab-market" aria-controls="market" data-hash="market"><span class="name">Thị trường</span><span class="state">…</span></button>
-    <button class="tab" role="tab" id="tab-people" aria-controls="people" data-hash="partners"><span class="name">Đối tác</span><span class="state">…</span></button>
+    <button class="tab" role="tab" id="tab-people" aria-controls="people" data-hash="people"><span class="name">Con người</span><span class="state">…</span></button>
   </nav>
   <section class="panel" id="finance" role="tabpanel" tabindex="-1" aria-labelledby="tab-finance"></section>
   <section class="panel" id="market" role="tabpanel" tabindex="-1" aria-labelledby="tab-market" hidden></section>
@@ -297,7 +327,7 @@ function heading(text, count) {
   return node;
 }
 
-/* Gốc của thẻ Thị trường là vòng Vấn đề, Giải pháp, Kết quả (knowledge-base/root-thinking.md mục 2). Chỉ thẻ Thị trường hiện hai khối gốc:
+/* Gốc của thẻ Thị trường là vòng Vấn đề, Giải pháp, Kết quả (knowledge-base/root-thinking.md mục 2). Thẻ Thị trường và phần David Cường của thẻ Con người hiện hai khối gốc:
    khối Vấn đề (vấn đề máy phát hiện, việc quá hạn và việc làm ngay, kèm ba giải pháp gợi ý) và khối Kết quả
    (một dòng tổng hợp và việc hoàn thành trong bảy ngày gần nhất, mỗi việc gồm vấn đề, giải pháp đã thực thi và kết quả).
    Phần thêm (việc lên lịch, việc theo dõi, sổ chi tiết) gập trong một mục "Xem thêm" ở cuối, để không đá vào phần gốc.
@@ -446,6 +476,65 @@ function renderMarket(report) {
   panel.append(more);
 }
 
+/* Phần David Cường của thẻ Con người (David xác nhận hai lần 06/12/2026): chính David theo vòng gốc Vấn đề, Giải pháp, Kết quả,
+   đọc từ nhật ký và sổ kiến thức của thư ký. Mỗi vấn đề kèm ba giải pháp, đề xuất đứng đầu; khối Kết quả là số liệu bảy ngày gần nhất. */
+function selfBlocks(self) {
+  const block = element("section", "problems");
+  block.append(heading("Vấn đề", self.problems.length));
+  if (!self.problems.length) block.append(element("div", "empty", "Không có vấn đề."));
+  for (const problem of self.problems) {
+    const text = problem.text.charAt(0).toUpperCase() + problem.text.slice(1);
+    block.append(item("self-problem-" + problem.kind, text, "", "", false,
+      [{ label: "Chi tiết", lines: problem.detail },
+       { label: "Ba giải pháp", options: problem.options, reason: problem.option_reason }], problem.sources[problem.sources.length - 1]));
+  }
+  const data = self.results, number = value => String(value).replace(".", ",");
+  const result = element("section", "result");
+  result.append(heading("Kết quả · bảy ngày gần nhất"));
+  const health = element("div", "health");
+  const group = (title, wide) => { const node = element("div", "group" + (wide ? " wide" : "")); node.append(element("div", "part", title)); health.append(node); return node; };
+  const sleep = data.sleep, sleepGroup = group("Giấc ngủ trung bình");
+  const clock = element("div", "clock");
+  for (const [value, label] of [[sleep.bedtime, "giờ ngủ · " + sleep.nights + " đêm"], [sleep.wake, "giờ dậy · " + sleep.wake_days + " ngày"]]) {
+    const cell = element("div");
+    cell.append(element("b", "", value || "–"), element("small", "", label));
+    clock.append(cell);
+  }
+  sleepGroup.append(clock, plainRow("Đêm ngủ sau 0 giờ", sleep.late_nights + " / " + sleep.nights + " đêm"));
+  const body = data.body, bodyGroup = group("Cân nặng và vòng bụng");
+  const base = "mốc " + shortDay(body.baseline.day) + ": " + number(body.baseline.weight) + " kg, " + number(body.baseline.waist) + " cm";
+  if (body.last) {
+    const change = (now, then) => { const diff = Math.round((now - then) * 10) / 10; return (diff > 0 ? "+" : diff < 0 ? "−" : "±") + number(Math.abs(diff)); };
+    bodyGroup.append(plainRow("Cân nặng " + shortDay(body.last.day), number(body.last.weight) + " kg (" + change(body.last.weight, body.baseline.weight) + ")"),
+      plainRow("Vòng bụng " + shortDay(body.last.day), number(body.last.waist) + " cm (" + change(body.last.waist, body.baseline.waist) + ")"),
+      element("div", "note", "So với " + base + "."));
+  } else bodyGroup.append(plainRow("Chưa có lần đo", base));
+  const habitGroup = group("Thói quen · còn " + data.habit_days_left + " ngày tới mốc 66 ngày (" + shortDay(data.habit_target_day) + ")", true);
+  const table = element("table", "habits"), head = element("tr");
+  head.append(element("th", "", "Thói quen"), element("th", "num", "7 ngày"), element("th", "", ""), element("th", "num", "66 ngày"));
+  table.append(head);
+  for (const habit of data.habits) {
+    const row = element("tr"), barCell = element("td", "bar-cell"), bar = element("div", "bar"), fill = element("i");
+    fill.style.width = Math.min(100, Math.round(habit.days / habit.target * 100)) + "%";
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", habit.name + ": " + habit.days + " trên " + habit.target + " ngày");
+    bar.append(fill);
+    barCell.append(bar);
+    row.append(element("td", "", habit.name), element("td", "num", habit.week_days + " / 7"), barCell, element("td", "num", habit.days + " / " + habit.target));
+    table.append(row);
+  }
+  habitGroup.append(table);
+  const stimulantGroup = group("Chất kích thích · số ngày có dùng", true);
+  const stimulants = element("div", "health");
+  for (const stimulant of data.stimulants)
+    stimulants.append(plainRow(stimulant.name, stimulant.days ? stimulant.days + " ngày (" + stimulant.day_list.map(shortDay).join(", ") + ")" : "không dùng"));
+  stimulantGroup.append(stimulants);
+  result.append(health, element("div", "note", "Đọc từ nhật ký và sổ kiến thức của thư ký. Lời khuyên lối sống, không phải chẩn đoán."));
+  const split = element("div", "split");
+  split.append(block, result);
+  return [element("h2", "part-title", "David Cường"), split, element("h2", "part-title", "Đối tác")];
+}
+
 /* Thẻ Đối tác: lời nhắc chăm sóc do thư ký chuẩn bị (sinh nhật, dịp đặc biệt, quá 30 ngày chưa liên lạc), mỗi lời nhắc kèm ba giải pháp */
 function reminderItem(reminder) {
   const badge = reminder.in_days === null ? "" : reminder.in_days === 0 ? "hôm nay" : "còn " + reminder.in_days + " ngày";
@@ -459,7 +548,8 @@ function renderPeople(report) {
   const panel = document.getElementById("people");
   const dated = people.reminders.filter(reminder => reminder.kind !== "chăm sóc lại");
   const reconnect = people.reminders.filter(reminder => reminder.kind === "chăm sóc lại");
-  setTabState("people", dated.length, people.reminders.length ? people.reminders.length + " lời nhắc" : "Không có lời nhắc");
+  const selfCount = people.self.problems.length;
+  setTabState("people", selfCount + dated.length, [selfCount ? "Vấn đề " + selfCount : "", people.reminders.length ? people.reminders.length + " lời nhắc" : ""].filter(Boolean).join(" · ") || "Kết quả");
   const days = element("section", "problems");
   days.append(heading("Sinh nhật và dịp đặc biệt · 14 ngày tới", dated.length));
   if (!dated.length) days.append(element("div", "empty", "Không có sinh nhật hay dịp đặc biệt nào trong 14 ngày tới."));
@@ -470,7 +560,9 @@ function renderPeople(report) {
   care.append(heading("Chăm sóc lại · quá 30 ngày chưa liên lạc", reconnect.length));
   if (!reconnect.length) care.append(element("div", "empty", "Không có mối quan hệ nào quá 30 ngày chưa liên lạc."));
   for (const reminder of reconnect.slice(0, 10)) care.append(reminderItem(reminder));
-  const blocks = [days, care];
+  const partnerSplit = element("div", "split");
+  partnerSplit.append(days, care);
+  const blocks = [...selfBlocks(people.self), partnerSplit];
   if (reconnect.length > 10) {
     const more = moreBlock("partner-more", "Xem thêm · " + (reconnect.length - 10) + " người cần chăm sóc lại");
     for (const reminder of reconnect.slice(10)) more.append(reminderItem(reminder));
@@ -484,7 +576,10 @@ function renderPeople(report) {
     partnerSearch.setAttribute("aria-label", "Tìm đối tác theo tên");
     partnerSearch.addEventListener("input", filterPartners);
     partnerSearchBlock = element("section", "result");
-    partnerList = element("div");
+    partnerList = element("div", "partner-list");
+    partnerList.tabIndex = 0;  /* cuộn được bằng bàn phím */
+    partnerList.setAttribute("role", "region");
+    partnerList.setAttribute("aria-label", "Danh sách mọi đối tác");
     partnerSearchHeading = element("div");
     partnerSearchBlock.append(partnerSearchHeading, partnerSearch, partnerList);
     partnerTop = element("div");
@@ -530,7 +625,7 @@ function partnerItem(person) {
   return row;
 }
 
-/* Chọn thẻ: bấm, phím mũi tên trái phải, hoặc địa chỉ #finance, #market, #partners; nhớ thẻ đang xem */
+/* Chọn thẻ: bấm, phím mũi tên trái phải, hoặc địa chỉ #finance, #market, #people; nhớ thẻ đang xem */
 const tabs = [...document.querySelectorAll(".tab")];
 function showTab(tab, focus) {
   for (const other of tabs) {

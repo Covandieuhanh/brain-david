@@ -11,7 +11,8 @@ description: "Quy trình nghiên cứu hình mẫu (mã A8): nghiên cứu hình
 ## Các bước
 1. **Xác định mục nhỏ và câu hỏi:** việc này cần học điều gì cụ thể (độ dài, cấu trúc, nhịp, cách mở, cách bán…). Một câu hỏi một lần.
 2. **Tìm nhiều mẫu:** ít nhất 5, việc lớn ít nhất 10; trộn quốc tế và Việt Nam cùng lĩnh vực hoặc cùng nhóm khách hàng mục tiêu của David. Ưu tiên mẫu có bằng chứng kiểm chứng được:
-   - Kênh video: `yt-dlp --flat-playlist -I 1:10 --print "%(id)s|%(duration)s|%(view_count)s|%(title)s" "<kênh>/videos"`, so trung vị lượt xem với số người theo dõi; tìm theo chủ đề: `yt-dlp --flat-playlist --print … "ytsearch10:<từ khoá>"`.
+   - Kênh video: liệt kê video bằng `yt-dlp --flat-playlist -I 1:10 --print "%(id)s|%(duration)s|%(view_count)s|%(title)s" "<kênh>/videos"`, rồi đo từng video định học bằng `yt-dlp --skip-download --print "%(id)s|%(view_count)s|%(like_count)s|%(comment_count)s|%(title)s" <đường dẫn video>`; chỉ học video có kết quả cao của chính video, không chọn vì kênh đông người theo dõi; tìm theo chủ đề: `yt-dlp --flat-playlist --print … "ytsearch10:<từ khoá>"`.
+   - Bài đăng mạng xã hội: mở bài thật, ghi lượt bày tỏ cảm xúc, bình luận, chia sẻ của chính bài kèm ngày đo; bài có kết quả thấp thì ghi vào "không lấy" dù trang lớn tới đâu.
    - Sản phẩm, gói, chương trình: trang chính thức, giá công bố, số học viên, đánh giá công khai.
    - Web search cho số liệu chung; ưu tiên số đo trực tiếp hơn bài hướng dẫn.
 3. **Xem đúng phần cần, tốn ít tài nguyên:** với video, người làm chỉ tải đoạn cần (`--download-sections "*0-100"`, 480p), xem bằng lưới mỗi giây một khung hình (`ffmpeg -i <file> -vf "fps=1,scale=192:-2,tile=10x10" -frames:v 1 <ra>.jpg`); đếm cắt cảnh khi cần nhịp (`select='gt(scene,0.3)'`). Học xong thì người làm xoá file tải về.
@@ -25,12 +26,12 @@ description: "Quy trình nghiên cứu hình mẫu (mã A8): nghiên cứu hình
 Không có cho phần nghiên cứu và ghi bản đồ (phần chuẩn bị của việc chính). Đưa kết luận vào skill, luật: tự sửa, báo sau; liên quan tới thông tin về David: điểm duyệt thông tin về David.
 
 ## Tiêu chí nghiệm thu
-- Mục nhỏ có ít nhất 5 hình mẫu (việc lớn 10), mỗi dòng đủ bốn cột, có ngày đo; trạng thái mục nhỏ trong README đã cập nhật.
+- Mục nhỏ có ít nhất 5 hình mẫu (việc lớn 10), mỗi dòng đủ bốn cột, có ngày đo, cột "Bằng chứng" ghi kết quả của chính sản phẩm được học; trạng thái mục nhỏ trong README đã cập nhật.
 - Nhật ký có mục mới; file tải về đã xoá.
 - Kết luận đã vào kế hoạch hoặc vào kết quả; tin bàn giao có 2–3 dòng đối chiếu.
 
 ## Kiểm gì
-- Bằng chứng là số kiểm chứng được (có ngày, có cách đo), không phải cảm nhận.
+- Bằng chứng thành công là kết quả của chính sản phẩm được học, đo bằng điều sản phẩm đó mang lại cho người xem: bài đăng đo bằng lượt bày tỏ cảm xúc, bình luận, chia sẻ của chính bài; video đo bằng lượt xem, bình luận, chia sẻ của chính video. Số người theo dõi của kênh, danh tiếng hay lời người thành công tự nói không phải bằng chứng; kênh lớn mà sản phẩm có kết quả thấp thì không học sản phẩm đó. Bằng chứng là số kiểm chứng được (có ngày, có cách đo), không phải cảm nhận.
 - Không sao chép nội dung, nhận diện, logo của người khác; chữ trên video vẫn là lời David.
 
 ## Lỗi thường gặp

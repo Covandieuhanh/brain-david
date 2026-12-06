@@ -47,6 +47,10 @@ Không đọc, không gửi tin nhắn riêng của trang; không thích, ẩn, 
 
 `check` báo thiếu quyền hay mã không hợp lệ (David đổi mật khẩu Facebook, gỡ ứng dụng, quá 90 ngày không dùng thì Meta có thể thu quyền đọc dữ liệu): máy canh ghi lỗi vào `watch.log`; AI báo David một tin và gửi lại đường dẫn hướng dẫn lấy mã. AI không tự lấy mã.
 
+## Đọc số liệu từng bài
+
+Cổng lập trình của Meta đã bỏ các chỉ số cũ `post_impressions`, `post_impressions_unique`: gọi sẽ báo lỗi mã 100 "not a valid insights metric". Ngày 06/12/2026 các chỉ số còn chạy là `post_media_view` (lượt hiển thị nội dung của bài), `post_total_media_view_unique` (số người xem), `post_clicks` (lượt nhấp), đọc qua `<mã bài>/insights?metric=...` bằng hàm gọi cổng lập trình của `facebook-page.py`. Lượt bày tỏ cảm xúc, bình luận, chia sẻ đọc ở trường `reactions.summary(true)`, `comments.summary(true)`, `shares` của bài.
+
 ## Tiêu chí nghiệm thu
 
 - `facebook-page.py check` báo đúng trang, loại mã PAGE, không thiếu quyền.

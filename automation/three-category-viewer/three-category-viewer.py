@@ -12,9 +12,11 @@ Phán định Kết quả hoặc Vấn đề của từng phạm trù theo phi�
 
 Ba thẻ, mỗi thẻ đúng việc của phạm trù đó (David xác nhận hai lần 05/12/2026): Tài chính chỉ nhập, xuất, tồn; Thị trường
 quản trị theo vòng gốc Vấn đề, Giải pháp, Kết quả và giữ mọi việc trong sổ (việc nào cũng ghi phạm trù của nó theo khung gốc:
-ô "phạm trù <tên>" thư ký ghi, chưa có thì máy xếp theo nội dung); Đối tác (cách gọi phạm trù Con người trên trang) có lời
-nhắc chăm sóc do thư ký chuẩn bị (sinh nhật, dịp đặc biệt, quá 30 ngày chưa liên lạc, mỗi lời nhắc kèm ba giải pháp) và danh sách
-mọi đối tác trong sổ người quen, mỗi người mở ra thấy toàn bộ thông tin và các lần làm việc.
+ô "phạm trù <tên>" thư ký ghi, chưa có thì máy xếp theo nội dung). Thẻ Con người có hai phần (David xác nhận hai lần 06/12/2026):
+phần trên là David Cường theo vòng gốc Vấn đề, Giải pháp, Kết quả (giấc ngủ, phản ứng cơ thể, thói quen, chất kích thích, cân nặng
+và vòng bụng, đọc từ nhật ký và sổ kiến thức của thư ký); phần dưới là Đối tác: lời nhắc chăm sóc do thư ký chuẩn bị (sinh nhật,
+dịp đặc biệt, quá 30 ngày chưa liên lạc, mỗi lời nhắc kèm ba giải pháp) và danh sách mọi đối tác trong sổ người quen, mỗi người
+mở ra thấy toàn bộ thông tin và các lần làm việc.
 
 Chạy:  python3 -I automation/three-category-viewer/three-category-viewer.py   → http://127.0.0.1:8780
 Bản gọn cho bot Thư ký: thêm --summary (phiếu chấm và dòng sổ cần sửa); bản đầy đủ dạng JSON: --print
@@ -748,7 +750,7 @@ def people_report(today, open_tasks):
                        "days_since": (today - datetime.date.fromisoformat(last_day)).days if last_day else None,
                        "last_note": last_note["text"] if last_note else "", "last_source": last_note["source"] if last_note else None,
                        "open_tasks": [{"title": task["title"], "due_text": task["due_text"], "source": task["source"]} for task in linked],
-                       # toàn bộ ghi chép của đối tác (David xác nhận hai lần 05/12/2026: thẻ Đối tác phải đủ hết về đối tác):
+                       # toàn bộ ghi chép của đối tác (David xác nhận hai lần 05/12/2026: phần Đối tác của thẻ Con người phải đủ hết về đối tác):
                        # dòng chỉ ghi thông tin (sinh nhật, dịp, phương án chăm sóc) và dòng chưa có ngày là "thông tin"; còn lại là lần làm việc
                        "notes": [{"day": note["day"], "text": re.sub(r"^\d{4}-\d{2}-\d{2}\s*·\s*", "", note["text"]),
                                   "kind": "thông tin" if not note["day"] or RECORD_ONLY_PATTERN.match(note["text"]) else "làm việc",
@@ -772,7 +774,7 @@ def people_report(today, open_tasks):
                               "Thư ký tự gộp các mục trùng khi gửi tóm tắt sáng; anh không cần làm gì.",
                               [item["name"] for item in duplicates]))
     counts = {kind: sum(1 for item in reminders if item["kind"] == kind) for kind in ("sinh nhật", "dịp đặc biệt", "chăm sóc lại")}
-    verdict = {"category": "Đối tác", "verdict": "Vấn đề" if problems else "Kết quả",
+    verdict = {"category": "Con người", "verdict": "Vấn đề" if problems else "Kết quả",
                "evidence": f"{counts['sinh nhật']} sinh nhật và {counts['dịp đặc biệt']} dịp đặc biệt trong {UPCOMING_DAYS} ngày tới · {counts['chăm sóc lại']} người quá {RECONNECT_DAYS} ngày chưa liên lạc",
                "problems": problems}
     return {"verdict": verdict, "reminders": reminders, "people": result, "duplicates": duplicates,
@@ -930,6 +932,272 @@ def partner_reminders(today, order, people, result):
     return reminders
 
 
+# ---------- Con người · phần David Cường ----------
+# Thẻ Con người, phần trên là David Cường (David xác nhận hai lần 06/12/2026): chính David theo vòng gốc Vấn đề, Giải pháp, Kết quả,
+# đọc từ nhật ký (work-log/<YYYY-MM>.md) và sổ kiến thức (knowledge.md) của thư ký. Trang chỉ đọc, không ghi sổ.
+# Khối Vấn đề: ít nhất ba đêm trong bảy đêm gần nhất ngủ sau 0 giờ; ngày có ghi phản ứng cơ thể; thói quen đang theo dõi quá ba ngày
+# chưa được báo; sáng thứ Sáu chưa báo cân nặng và vòng bụng. Khối Kết quả: số liệu bảy ngày gần nhất.
+# Đây là lời khuyên lối sống, không chẩn đoán (automation/notebook-bot/bot-rules/eating-habits.md).
+HABIT_START, HABIT_TARGET_DAYS = datetime.date(2026, 11, 1), 66  # mốc hình thành thói quen 66 ngày (thư ký nhắc từ 01/11/2026)
+BODY_BASELINE = {"day": datetime.date(2026, 11, 14), "weight": 65.0, "waist": 80.0}  # mốc đo thể trạng 14/11/2026 trong luật thư ký
+LATE_NIGHTS_LIMIT, HABIT_SILENT_DAYS = 3, 3
+# Năm thói quen đang theo dõi; mỗi thói quen là các cụm chữ thư ký hay ghi trong nhật ký
+HABITS = [
+    ("thiền", re.compile(r"(?<!\w)thiền(?!\w)", re.IGNORECASE)),
+    ("vận động", re.compile(r"(?<!\w)(?:chống đẩy|đi bộ|chạy bộ|vận động|tập thể dục|tập gym|đạp xe|bơi|plank|gập bụng)(?!\w)", re.IGNORECASE)),
+    ("đọc sách", re.compile(r"(?<!\w)(?:đọc sách|đọc \d+ trang|đọc được \d+ trang)(?!\w)", re.IGNORECASE)),
+    ("ăn uống", re.compile(r"(?<!\w)(?:ăn uống|bữa (?:sáng|trưa|tối|ăn|đầu tiên|thứ \d)|ăn (?:sáng|trưa|tối|cơm|bún|phở|mì|cháo|bánh|\d+ quả|\d+ bát|1 quả|một quả))(?!\w)", re.IGNORECASE)),
+    ("viết sổ", re.compile(r"(?<!\w)(?:viết sổ|viết nhật ký|viết tay|viết sổ tay)(?!\w)", re.IGNORECASE)),
+]
+# Chất kích thích; "trà" phân biệt chữ hoa để tên riêng như "Trà Opic" không bị tính
+STIMULANTS = [
+    ("cà phê", re.compile(r"(?<!\w)(?:cà phê|cafe|cafê|cà-phê|coffee)(?!\w)", re.IGNORECASE)),
+    ("thuốc lá", re.compile(r"(?<!\w)(?:thuốc lá|hút thuốc|hút \d+ điếu|hút một điếu|\d+ điếu|điếu thuốc|điếu thứ)(?!\w)", re.IGNORECASE)),
+    ("trà", re.compile(r"(?<!\w)(?:trà|Trà(?=\s+(?:mạn|đá|xanh|sen|chanh|nóng|ly|cốc|chén|một|\d)))(?!\w)")),  # "Trà" viết hoa đứng riêng thường là tên người
+    ("bia, rượu", re.compile(r"(?<!\w)(?:bia|rượu|nhậu)(?!\w)", re.IGNORECASE)),
+]
+# vế so sánh hay ý định ("so với cà phê", "muốn bớt rượu bia") không phải lần dùng thật
+STIMULANT_NOT_USE = re.compile(r"so với|muốn|bớt|định|nên|nếu|sẽ|mỗi lần|thường xuyên", re.IGNORECASE)  # chỉ xét phần trước từ khoá trong cùng vế
+HABIT_NOT_DONE = re.compile(r"muốn|định|sẽ|nên|nếu|kế hoạch|dự định", re.IGNORECASE)  # ý định chưa phải đã làm
+BODY_REACTION = re.compile(r"(?<!\w)(?:mồ hôi tay|ra mồ hôi|đổ mồ hôi|tim đập nhanh|tim đập nhiều|rát cổ họng|rát họng|đau cổ họng|nôn nao|người run)(?!\w)",
+                           re.IGNORECASE)
+NEGATION = re.compile(r"(?<!\w)(?:không|chưa|chẳng|bỏ|hết)(?!\w)", re.IGNORECASE)
+LOG_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2})(?:\s*→\s*(\d{4}-\d{2}-\d{2}))?(?:\s+(\d{1,2}):(\d{2}))?[^·]*·\s*(.*)$")
+TIME_TEXT = r"(\d{1,2})(?::(\d{2})|h(\d{2})?)(?!\d)"
+BEDTIME = re.compile(r"(?<!\w)(?:đi )?ngủ(?! trưa)(?:\s*:)?(?:\s+(?:lúc|khoảng|từ|vào))*\s+" + TIME_TEXT, re.IGNORECASE)
+WAKE = re.compile(r"(?<!\w)(?:thức dậy|ngủ dậy|dậy|tự tỉnh|tỉnh dậy)(?:\s+(?:lúc|khoảng|vào))*\s+" + TIME_TEXT, re.IGNORECASE)
+NIGHT_DAY = re.compile(r"(?<!\w)đêm\s+(?:hôm\s+)?(\d{1,2})/(\d{1,2})(?![\d/])", re.IGNORECASE)
+BODY_MEASURE = re.compile(r"^- (\d{4}-\d{2}-\d{2})\s*·\s*Đo thể trạng:\s*([\d.,]+)\s*kg,\s*bụng\s*([\d.,]+)\s*cm", re.IGNORECASE)
+ALL_HABITS_LINE = re.compile(r"đầy đủ (?:tất cả|hết) (?:các )?thói quen", re.IGNORECASE)
+
+
+def clauses(text):
+    """Chia câu nhật ký thành từng vế (dấu phẩy, chấm phẩy, chấm, chấm than, dấu cộng) để chữ "không" chỉ phủ định vế của nó."""
+    return [part for part in re.split(r"[,;.!?+]|\s→\s|\s-\s", text) if part.strip()]
+
+
+def mentioned(pattern, text, extra_exclude=None):
+    """Có vế nào nhắc tới cụm chữ mà không bị phủ định hay loại trừ ở phần trước nó trong cùng vế ("không hút thuốc", "muốn bớt bia");
+    phần sau cụm chữ không xét, nên "uống cà phê ít hơn hôm qua" vẫn tính là đã dùng."""
+    for part in clauses(text):
+        for match in pattern.finditer(part):
+            before = part[:match.start()]
+            if NEGATION.search(before):
+                continue
+            if extra_exclude and extra_exclude.search(before):
+                continue
+            return True
+    return False
+
+
+def clock(match):
+    """Giờ và phút từ một cụm giờ ("22:30", "2h", "2h30"); giờ không có thật thì trả None."""
+    hour = int(match.group(1))
+    minute = int(match.group(2) or match.group(3) or 0)
+    return (hour, minute) if hour < 24 and minute < 60 else None
+
+
+def log_entries(today):
+    """Các dòng nhật ký có ngày, từ mọi tệp work-log/<YYYY-MM>.md; dòng sai dạng thì bỏ qua (nhật ký là lời kể tự do)."""
+    directory = notebook_path("work-log")
+    try:
+        names = sorted(name for name in os.listdir(directory) if re.fullmatch(r"\d{4}-\d{2}\.md", name)) if directory else []
+    except OSError:
+        names = []
+    if not names:
+        MISSING_FILES.add("work-log")
+    entries = []
+    for name in names:
+        relative = os.path.join("work-log", name)
+        for index, line in enumerate(read_lines(relative), start=1):
+            match = LOG_LINE.match(line.strip())
+            if not match:
+                continue
+            try:
+                day = datetime.date.fromisoformat(match.group(1))
+                end = datetime.date.fromisoformat(match.group(2)) if match.group(2) else day
+            except ValueError:
+                continue
+            if day > today or end < day or day.year < 2000:  # năm lạ là dòng sai dạng; chặn cả khoảng ngày quá dài
+                continue
+            entries.append({"day": day, "end": min(end, today), "range": end != day, "text": match.group(5),
+                            "hour": int(match.group(3)) if match.group(3) else None,
+                            "source": source(relative, index, line.strip())})
+    return entries
+
+
+def sleep_records(entries):
+    """Giờ ngủ theo đêm và giờ dậy theo ngày. Đêm của một giờ ngủ: ngày ghi rõ ("đêm 05/12", "22:30 (11/11)"); không ghi thì giờ ngủ
+    từ 0 giờ tới trước 12 giờ trưa là đêm hôm trước của ngày ghi dòng, giờ ngủ từ 12 giờ trưa trở đi là đêm của chính ngày ghi dòng."""
+    nights, wakes = {}, {}
+    for entry in entries:
+        if entry["range"]:
+            continue
+        text = entry["text"]
+        stated_night = None
+        for match in BEDTIME.finditer(text):
+            time_of_bed = clock(match)
+            if not time_of_bed or NEGATION.search(next((part for part in clauses(text[:match.start()] + "|")[-1:]), "")):
+                continue
+            explicit = re.match(r"\s*\((\d{1,2})/(\d{1,2})\)", text[match.end():]) or NIGHT_DAY.search(text)
+            night = parse_day(f"{explicit.group(1)}/{explicit.group(2)}", entry["day"], entry["day"]) if explicit else None
+            if night is None or night > entry["day"]:
+                explicit = None
+                night = entry["day"] - datetime.timedelta(days=1) if time_of_bed[0] < 12 else entry["day"]
+            nights[night] = {"time": time_of_bed, "late": time_of_bed < (12, 0) and time_of_bed != (0, 0),  # sau 0 giờ; dòng ghi sau cùng là đúng
+                             "source": entry["source"]}
+            stated_night = night if explicit else stated_night
+        for match in WAKE.finditer(text):
+            time_of_wake = clock(match)
+            if time_of_wake and 3 <= time_of_wake[0] <= 14:  # giờ dậy buổi sáng; thức giấc giữa đêm không phải giờ dậy
+                wake_day = stated_night + datetime.timedelta(days=1) if stated_night else entry["day"]  # dậy sáng hôm sau của đêm ghi rõ
+                wakes[wake_day] = {"time": time_of_wake, "source": entry["source"]}
+    return nights, wakes
+
+
+def average_clock(times, evening):
+    """Giờ trung bình; giờ ngủ tính lệch qua nửa đêm (01:00 sau 23:00) để trung bình không rơi vào giữa trưa."""
+    if not times:
+        return None
+    minutes = [hour * 60 + minute + (24 * 60 if evening and hour < 12 else 0) for hour, minute in times]
+    mean = round(sum(minutes) / len(minutes)) % (24 * 60)
+    return f"{mean // 60:02d}:{mean % 60:02d}"
+
+
+def body_measurements(today):
+    result = []
+    for index, line in enumerate(read_lines("knowledge.md"), start=1):
+        match = BODY_MEASURE.match(line.strip())
+        if not match:
+            continue
+        try:
+            day = datetime.date.fromisoformat(match.group(1))
+            weight, waist = float(match.group(2).replace(",", ".")), float(match.group(3).replace(",", "."))
+        except ValueError:
+            continue
+        if day > today or not (20 <= weight <= 300 and 30 <= waist <= 250):  # số đo tương lai hoặc không có thật thì bỏ, để trang không hỏng
+            continue
+        result.append({"day": day, "weight": weight, "waist": waist, "source": source("knowledge.md", index, line.strip())})
+    result.sort(key=lambda item: item["day"])
+    return result
+
+
+def number_text(value):
+    return (f"{value:.1f}".rstrip("0").rstrip(".")).replace(".", ",")
+
+
+def self_problem(kind, text, detail, options, reason, sources):
+    return {"kind": kind, "text": text, "detail": detail, "options": [{"number": index + 1, "text": option} for index, option in enumerate(options)],
+            "option_reason": reason, "sources": sources}
+
+
+def self_report(today, now=None):
+    now = now or datetime.datetime.now()
+    entries = log_entries(today)
+    week = [today - datetime.timedelta(days=offset) for offset in range(6, -1, -1)]  # bảy ngày gần nhất, tính cả hôm nay
+    nights_window = [today - datetime.timedelta(days=offset) for offset in range(7, 0, -1)]  # bảy đêm gần nhất, đêm qua là đêm cuối
+    nights, wakes = sleep_records(entries)
+    problems = []
+
+    late = [night for night in nights_window if night in nights and nights[night]["late"]]
+    if len(late) >= LATE_NIGHTS_LIMIT:
+        problems.append(self_problem(
+            "late-sleep", f"{len(late)} trong bảy đêm gần nhất ngủ sau 0 giờ",
+            [f"đêm {night.strftime('%d/%m')}: ngủ lúc {nights[night]['time'][0]:02d}:{nights[night]['time'][1]:02d}" for night in late],
+            ["Tối nay bỏ máy tính và điện thoại lúc 21 giờ, viết sổ hoặc đọc sách, lên giường trước 22 giờ 30",
+             "Ghi ý tưởng nảy ra ban đêm vào sổ đặt cạnh giường rồi ngủ, sáng hôm sau mới làm",
+             "Thử dậy 4 giờ sáng làm việc yên tĩnh như anh muốn, để buổi tối buồn ngủ sớm hơn"],
+            "nhật ký ghi khi anh bỏ thiết bị từ 19 giờ rồi viết và đọc sách thì ngủ ngon, liền mạch",
+            [nights[night]["source"] for night in late]))
+
+    reactions = [(entry["day"], entry) for entry in entries if entry["day"] in week and not entry["range"]
+                 and mentioned(BODY_REACTION, entry["text"], re.compile(r"đỡ|bớt", re.IGNORECASE))]
+    if reactions:
+        reaction_days = sorted({day for day, _ in reactions})
+        problems.append(self_problem(
+            "body-reaction", f"{len(reaction_days)} ngày trong bảy ngày gần nhất có ghi phản ứng cơ thể",
+            [f"{day.strftime('%d/%m')}: {shorten(entry['text'], 140)}" for day, entry in reactions],
+            ["Bảy ngày tới chỉ dùng trà mạn loãng trước 14 giờ thay cho cà phê, không hút thuốc, rồi báo thư ký tay có còn ra mồ hôi không",
+             "Ăn sáng và uống một cốc nước trước khi dùng cà phê hay trà, uống đủ khoảng 2 lít nước mỗi ngày",
+             "Nếu vẫn ra mồ hôi tay nhiều ngày liền khi không dùng chất kích thích, đặt lịch khám sức khoẻ tổng quát để bác sĩ kiểm tra"],
+            "sổ kiến thức ghi cơ thể anh phản ứng rất rõ với chất kích thích, và trà mạn làm anh tỉnh táo mà ít bồn chồn hơn cà phê",
+            [entry["source"] for _, entry in reactions]))
+
+    habit_days = {name: set() for name, _ in HABITS}
+    habit_sources = {name: None for name, _ in HABITS}
+    for entry in entries:
+        if ALL_HABITS_LINE.search(entry["text"]) and not NEGATION.search(entry["text"].split("thói quen")[0]):
+            span = (entry["end"] - entry["day"]).days
+            for name, _ in HABITS:
+                habit_days[name].update(entry["day"] + datetime.timedelta(days=offset) for offset in range(span + 1))
+                habit_sources[name] = entry["source"]
+            continue
+        if entry["range"]:
+            continue
+        for name, pattern in HABITS:
+            if mentioned(pattern, entry["text"], HABIT_NOT_DONE):
+                habit_days[name].add(entry["day"])
+                habit_sources[name] = entry["source"]
+    silent = []
+    for name, _ in HABITS:
+        last = max(habit_days[name]) if habit_days[name] else None
+        if last is None or (today - last).days > HABIT_SILENT_DAYS:
+            silent.append((name, last))
+    if silent:
+        problems.append(self_problem(
+            "silent-habits", f"{len(silent)} thói quen quá ba ngày chưa được báo",
+            [f"{name}: " + (f"lần báo gần nhất {last.strftime('%d/%m')} ({(today - last).days} ngày trước)" if last else "chưa có lần báo nào trong nhật ký")
+             for name, last in silent],
+            ["Tối nay trả lời lần hỏi thăm 19 giờ của thư ký một dòng gọn cho đủ năm thói quen, ví dụ \"thiền 10 phút, đi bộ, đọc 10 trang, ăn 3 bữa, viết sổ\"",
+             "Chọn một thói quen dễ nhất làm lại ngay hôm nay rồi báo thư ký, quay lại nhịp bằng việc nhỏ nhất",
+             "Thói quen nào không còn muốn giữ thì nhắn thư ký bỏ khỏi danh sách theo dõi"],
+            "một dòng báo mỗi tối giữ số liệu đúng mà tốn ít thời gian nhất",
+            [habit_sources[name] for name, _ in silent if habit_sources[name]]))
+
+    measurements = body_measurements(today)
+    friday = today - datetime.timedelta(days=(today.weekday() - 4) % 7)
+    if friday == today and now.hour < 12:  # sáng thứ Sáu chưa hết thì chưa tính là thiếu
+        friday -= datetime.timedelta(days=7)
+    if not any(item["day"] >= friday for item in measurements):
+        last = measurements[-1] if measurements else None
+        problems.append(self_problem(
+            "body-measure", f"sáng thứ Sáu {friday.strftime('%d/%m')} chưa báo cân nặng và vòng bụng",
+            [f"lần đo gần nhất {last['day'].strftime('%d/%m')}: {number_text(last['weight'])} kg, bụng {number_text(last['waist'])} cm" if last
+             else f"chưa có lần đo nào trong sổ kiến thức; mốc {BODY_BASELINE['day'].strftime('%d/%m')}: {number_text(BODY_BASELINE['weight'])} kg, bụng {number_text(BODY_BASELINE['waist'])} cm"],
+            ["Sáng mai sau khi đi vệ sinh, trước khi ăn, cân và đo vòng bụng ngang rốn rồi nhắn thư ký \"cân X kg, bụng Y cm\"",
+             "Đo đúng sáng thứ Sáu tới, lúc thư ký nhắc 07:30",
+             "Để cân và thước dây cạnh chỗ đánh răng để đo ngay khi vừa dậy"],
+            "số đo đều đặn mỗi tuần mới so được với mốc và thấy thay đổi thật",
+            [last["source"]] if last else []))
+
+    week_nights = [nights[night]["time"] for night in nights_window if night in nights]
+    week_wakes = [wakes[day]["time"] for day in week if day in wakes]
+    stimulant_days = {name: sorted({entry["day"] for entry in entries if entry["day"] in week and not entry["range"]
+                                    and mentioned(pattern, entry["text"], STIMULANT_NOT_USE)}) for name, pattern in STIMULANTS}
+    last_measure = measurements[-1] if measurements else None
+    body = {"baseline": {"day": BODY_BASELINE["day"].isoformat(), "weight": BODY_BASELINE["weight"], "waist": BODY_BASELINE["waist"]},
+            "last": {"day": last_measure["day"].isoformat(), "weight": last_measure["weight"], "waist": last_measure["waist"],
+                     "source": last_measure["source"]} if last_measure else None}
+    target_day = HABIT_START + datetime.timedelta(days=HABIT_TARGET_DAYS - 1)
+    progress = [{"name": name, "days": len({day for day in habit_days[name] if HABIT_START <= day <= min(today, target_day)}), "target": HABIT_TARGET_DAYS,
+                 "week_days": len({day for day in habit_days[name] if day in week})} for name, _ in HABITS]
+    results = {
+        "sleep": {"bedtime": average_clock(week_nights, True), "wake": average_clock(week_wakes, False),
+                  "nights": len(week_nights), "wake_days": len(week_wakes), "late_nights": len(late)},
+        "habits": progress,
+        "stimulants": [{"name": name, "days": len(days), "day_list": [day.isoformat() for day in days]} for name, days in stimulant_days.items()],
+        "body": body,
+        "habit_target_day": target_day.isoformat(),
+        "habit_days_left": max(0, (target_day - today).days),
+    }
+    if not entries:
+        problems.insert(0, self_problem("missing-log", "chưa đọc được nhật ký của thư ký (work-log), chưa đủ dữ liệu về anh",
+                                        [], ["Nhắn thư ký kiểm tra thư mục work-log trong sổ nhớ", "Mở lại máy chủ trang tổng",
+                                             "Báo thư ký giấc ngủ và thói quen hôm nay để có dòng nhật ký đầu tiên"],
+                                        "nhật ký là nguồn duy nhất của phần David Cường", []))
+    return {"problems": problems, "results": results, "updated": file_time("knowledge.md")}
+
+
 # ---------- Hôm nay ----------
 def alerts(today):
     result = []
@@ -977,9 +1245,14 @@ def build_report_unlocked():
     market = market_report(today)
     open_tasks = market["overdue"] + market["due_today"] + market["this_week"] + market["later"] + market["no_date"]
     people = people_report(today, open_tasks)
+    people["self"] = self_report(today)
+    people["verdict"]["evidence"] = f"David Cường: {len(people['self']['problems'])} vấn đề · Đối tác: " + people["verdict"]["evidence"]
+    if people["self"]["problems"]:
+        people["verdict"]["verdict"] = "Vấn đề"
     message_alerts = alerts(today)
-    # Vòng Vấn đề, Giải pháp, Kết quả chỉ có ở thẻ Thị trường (David xác nhận hai lần 05/12/2026): mọi việc của sổ (cả việc
-    # phạm trù Tài chính, Con người) và cảnh báo của bản tổng hợp tin đều nằm ở khối Vấn đề, Kết quả của thẻ Thị trường.
+    # Mọi việc của sổ (cả việc phạm trù Tài chính, Con người) và cảnh báo của bản tổng hợp tin nằm ở khối Vấn đề, Kết quả của thẻ
+    # Thị trường (David xác nhận hai lần 05/12/2026). Phần David Cường của thẻ Con người có vòng Vấn đề, Giải pháp, Kết quả riêng về
+    # chính David, đọc từ nhật ký và sổ kiến thức (David xác nhận hai lần 06/12/2026).
     market["verdict"]["problems"] += [issue(alert["text"], "Làm đúng việc ghi trong câu; bản tổng hợp tin kế tiếp sẽ tự hết dòng này.",
                                             [alert["source"]["text"]] if alert["source"] else []) for alert in message_alerts]
     market["tasks"], overdue_problems = category_tasks(market)
@@ -991,7 +1264,7 @@ def build_report_unlocked():
     market["verdict"]["verdict"] = "Vấn đề" if market["verdict"]["problem_count"] else "Kết quả"
     market["verdict"]["evidence"] = (f"{len(open_tasks)} việc đang mở · {len(market['due_today'])} tới hạn hôm nay · {len(market['this_week'])} trong 7 ngày"
                                      f" · xong {len(market['recent_results'])} việc trong 7 ngày gần nhất")
-    # Thẻ Tài chính chỉ nhập, xuất, tồn; thẻ Đối tác là lời nhắc chăm sóc và danh sách đối tác: phiếu chấm hai phạm trù này chỉ để thư ký sửa sổ
+    # Thẻ Tài chính chỉ nhập, xuất, tồn; phiếu chấm của thẻ Tài chính và phần Đối tác chỉ để thư ký sửa sổ; vấn đề của phần David Cường đi riêng
     for part in (finance, people):
         part["verdict"]["problem_count"] = len(part["verdict"]["problems"])
     appointments_today = [item for item in market["appointments"] if item["in_days"] in (0, 1)]
@@ -1004,15 +1277,26 @@ def build_report_unlocked():
         "today_panel": {"overdue": market["overdue"][:8], "due_today": market["due_today"], "appointments": appointments_today,
                         "debts_soon": debts_soon, "alerts": message_alerts},
         "finance": finance, "market": market, "people": people,
-        "sources": {name: file_time(name) for name in ("finance.md", "task-list.md", "appointments.md", "contacts.md")},
+        "sources": {name: file_time(name) for name in ("finance.md", "task-list.md", "appointments.md", "contacts.md", "knowledge.md", latest_work_log())},
     }
+
+
+def latest_work_log():
+    """Tệp nhật ký tháng mới nhất (thư ký ghi tiếp vào tệp này nên dấu của thư mục không đổi)."""
+    directory = notebook_path("work-log")
+    try:
+        names = sorted(name for name in os.listdir(directory) if re.fullmatch(r"\d{4}-\d{2}\.md", name)) if directory else []
+    except OSError:
+        names = []
+    return os.path.join("work-log", names[-1]) if names else "work-log"
 
 
 def change_signature():
     """Dấu thay đổi của mọi tệp trang đọc: chỉ lấy thời điểm sửa và cỡ tệp, rất nhẹ, để trang hỏi mỗi 2 giây
     và đọc lại ngay khi thư ký vừa ghi sổ, không phải chờ lượt đọc lại mỗi phút."""
     # tệp trong sổ đi qua notebook_path: liên kết trỏ ra ngoài sổ thì không lấy dấu của đích
-    paths = [notebook_path(name) for name in ("finance.md", "task-list.md", "appointments.md", "contacts.md", "messages", ".status/schedule-runs-done")]
+    paths = [notebook_path(name) for name in ("finance.md", "task-list.md", "appointments.md", "contacts.md", "knowledge.md", "work-log",
+                                              latest_work_log(), "messages", ".status/schedule-runs-done")]
     paths += [os.path.join(REPOSITORY, "status-report.md"), os.path.join(REPOSITORY, "automation/schedule/run-schedule-table.md")]
     # Bản tổng hợp tin mới nhất: thư ký sửa ngay trong tệp thì dấu của thư mục không đổi, nên lấy thêm dấu của chính tệp đó
     messages_directory = notebook_path("messages")
@@ -1123,6 +1407,8 @@ if __name__ == "__main__":
                     print(f"- Việc đã xong thiếu {', '.join(missing)} (task-list.md dòng {item['source']['line']}): {item['title'][:80]}")
         for item in report["finance"]["unreadable"]:
             print(f"- Dòng tiền cần sửa dạng (finance.md dòng {item['line']}): {item['text'][:120]}")
+        for problem in report["people"]["self"]["problems"]:  # phần David Cường: thư ký báo anh kèm giải pháp đề xuất
+            print(f"- David Cường: {problem['text']} → {problem['options'][0]['text']}")
         for item in report["people"]["reminders"]:  # lời nhắc chăm sóc đối tác: thư ký báo anh trong tóm tắt sáng
             if item["kind"] != "chăm sóc lại":
                 print(f"- Đối tác: {item['occasion']} của {item['name']} ngày {item['day'][8:10]}/{item['day'][5:7]} (còn {item['in_days']} ngày) → {item['options'][0]['text']}")

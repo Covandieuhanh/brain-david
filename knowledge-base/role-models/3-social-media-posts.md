@@ -6,8 +6,8 @@ description: "Hình mẫu mục lớn 3 — bài đăng mạng xã hội: bài k
 
 Luật hiện hành của bài đăng: `../../projects/personal-facebook-image.md`, `../../projects/posting-schedule.md`, giọng văn `../../skills/video-production/brand-profiles/david-brand-voice.md`. Luật bản đồ: [README](README.md).
 
-## 3.1 Bài kể chuyện đồng cảm trên Facebook cá nhân ⬜
-Chưa nghiên cứu. Câu hỏi nghiên cứu khi có việc: trainer, coach Việt Nam nào có bài Facebook cá nhân tương tác cao; mở bài, độ dài, ảnh, lời kêu gọi hành động (CTA) như thế nào.
+## 3.1 Bài kể chuyện đồng cảm trên Facebook cá nhân 🟡
+Mới có một mẫu đo theo kết quả của chính bài (06/12/2026): Tony Buổi Sáng (Việt Nam, facebook.com/TonyBuoiSang), bài kể chuyện dài bằng chữ đi kèm một tranh minh hoạ vẽ tay: khoảng 2,2 nghìn lượt bày tỏ cảm xúc, 45 bình luận, 454 lượt chia sẻ. Học được: câu chuyện đời thường có bài học, giọng kể gần gũi, một tranh minh hoạ không chữ làm điểm dừng mắt. Còn thiếu ít nhất bốn mẫu. Câu hỏi nghiên cứu khi có việc: trainer, coach Việt Nam nào có bài Facebook cá nhân tương tác cao; mở bài, độ dài, ảnh, lời kêu gọi hành động (CTA) như thế nào.
 
 ## 3.2 Caption video, bình luận ghim 🟡
 Đã học kèm các hình mẫu video (dẫn về bản đầy đủ ở caption + bình luận ghim; `../../skills/video-production/guidelines.md` điều 6). Chưa đo riêng.
@@ -26,27 +26,36 @@ Chưa nghiên cứu hình mẫu bên ngoài; Facebook cá nhân không còn lị
 - **Kiếm tiền ở Việt Nam:** Subscriptions không có Việt Nam, Kiếm tiền từ nội dung chỉ theo lời mời, Stars chưa xác nhận; đường chính là gián tiếp (trang → nhắn tin → buổi riêng, dự án).
 - Còn thiếu: trang Facebook trainer người Việt có số liệu kiểm được; tỷ lệ chuyển đổi phễu gián tiếp; chất lượng giọng tiếng Việt đo độc lập.
 
-## 3.6 Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ 🟢
-Tự xem trang Facebook thật ngày 03/12/2026 trong trình duyệt riêng của AI (số người theo dõi và lượt tương tác đọc ngay trên Facebook). Ảnh chụp mẫu lưu ở `~/Documents/1-career/facebook-page-management/daily-posts/role-model-samples/` (ngoài repo).
+## 3.6 Bài ảnh và chữ nêu nỗi đau doanh nghiệp, mời liên hệ 🟡
+Chấm lại ngày 06/12/2026 theo bản đồ hình mẫu điểm 8 "Bằng chứng là kết quả của chính sản phẩm": chỉ học bài có kết quả cao của chính bài (lượt bày tỏ cảm xúc, bình luận, chia sẻ), số người theo dõi chỉ là bối cảnh. Số đọc trên Facebook thật trong trình duyệt riêng của AI ngày 03/12/2026 và 06/12/2026. Ảnh chụp bài thật: `~/Documents/1-career/facebook-page-management/daily-posts/role-model-samples/` và `~/Documents/1-career/process-changes/role-model-product-result-2026-12-06/role-model-samples/` (ngoài repo).
 
-| Hình mẫu (trang Facebook) | Bằng chứng đọc trên Facebook | Cách làm ảnh | Cách viết chữ đăng |
+**Giữ để học (bài có kết quả cao):**
+
+| Hình mẫu và bài cụ thể | Bằng chứng của chính bài | Cách làm ảnh | Cách viết chữ đăng |
 |---|---|---|---|
-| Gary Vaynerchuk (quốc tế, cá nhân) | bài chữ viết trên kính xe bụi: khoảng 1 nghìn lượt bày tỏ cảm xúc, 37 bình luận, 169 lượt chia sẻ sau 23 giờ | câu nói nằm ngay trong cảnh thật (kính xe, cốc, khăn giấy, giấy nhớ cầm tay, tờ tiền); ảnh chân dung kèm một câu đậm; tranh so sánh "người nói" và "người làm" | hai dòng ngắn |
-| Simon Sinek (quốc tế, cá nhân) | bài thẻ chữ: khoảng 2,8 nghìn lượt bày tỏ cảm xúc, 62 bình luận, 418 lượt chia sẻ | nền một màu trầm (be, rêu, xanh đậm, than), chữ đánh máy nhỏ, một chữ đổi màu nhấn, một dấu nhận diện nhỏ cố định, rất nhiều khoảng trống | không viết gì, ảnh mang trọn ý |
-| Phạm Thành Long (Việt Nam, cá nhân, 2,1 triệu người theo dõi) | thẻ chữ nền giấy: 358 lượt bày tỏ cảm xúc, 21 bình luận; tranh "tưởng thế này, thực tế là": 126 lượt bày tỏ cảm xúc | nền giấy có vân, chữ không chân lớn, từ khoá in đậm; tranh nét đơn hai ô "tưởng" và "thực tế" với từ khoá tô dạ quang; logo nhỏ góc trên; xen ảnh đời thường | thẻ chữ: một dòng "Thông điệp hôm nay!"; tranh: câu hỏi mở bài rồi giải thích bằng dòng ngắn |
-| Alex Hormozi (quốc tế, cá nhân) | 66 nghìn người theo dõi trang cá nhân; bài ảnh chữ: 620 lượt bày tỏ cảm xúc, 113 bình luận | chữ rất lớn đậm trên nền màu một khối, ảnh người với nét mặt mạnh làm điểm nhìn | đoạn kể chuyện cá nhân dài |
-| Codie Sanchez (quốc tế, cá nhân, 1,3 triệu người theo dõi) | xem lúc bài mới đăng, chưa đủ số liệu | thẻ dạng bài đăng mạng xã hội: ảnh đại diện, tên, chữ đen trên trắng hoặc trắng trên đen; ảnh chân dung có câu trích nhỏ | ngắn |
-| Sahil Bloom (quốc tế, cá nhân, 65 nghìn người theo dõi) | xem lưới ảnh | thẻ dạng bài đăng mạng xã hội xen kẽ trắng, đen; thẻ chữ viết tay; ảnh cắt từ video có phụ đề | ngắn |
-| Nguyễn Vân Chia Sẻ (Việt Nam, cá nhân, 225 nghìn người theo dõi) | xem lưới ảnh | ảnh thật của chính người đăng kèm một câu chữ vàng đậm | ngắn |
-| Haravan (Việt Nam, thương hiệu phần mềm, 95 nghìn người theo dõi) | bài "Khách bỏ giỏ? Hệ thống tự nhắc": 0 lượt bày tỏ cảm xúc sau 3 ngày | tiêu đề câu hỏi nỗi đau rồi cụm giải pháp; nền xanh nhạt, màn hình điện thoại dựng ba chiều | chào mời dùng thử |
-| KiotViet (Việt Nam, thương hiệu phần mềm, 308 nghìn người theo dõi) | bài tính năng: 0 lượt bày tỏ cảm xúc, 0 bình luận | ảnh cửa hàng thật, màn hình điện thoại, tiêu đề có khối màu nhấn | "Dùng thử miễn phí" |
-| MISA AMIS (Việt Nam, thương hiệu phần mềm) | xem lưới ảnh | băng rôn sự kiện xanh dày chữ, ảnh diễn giả | chào mời sự kiện |
+| Simon Sinek (quốc tế, cá nhân), bài thẻ chữ | khoảng 2,8 nghìn lượt bày tỏ cảm xúc, 62 bình luận, 418 lượt chia sẻ (03/12/2026) | nền một màu trầm (be, rêu, xanh đậm, than), chữ đánh máy nhỏ, một chữ đổi màu nhấn, một dấu nhận diện nhỏ cố định, rất nhiều khoảng trống | không viết gì, ảnh mang trọn ý |
+| Liz Fosslien (quốc tế, trang "Liz and Mollie", facebook.com/lizandmollie), tranh "khoảnh khắc → vội phản ứng (rối) / dừng lại để đáp (ngôi sao)" | khoảng 1,9 nghìn lượt bày tỏ cảm xúc, 50 bình luận, 571 lượt chia sẻ (06/12/2026) | tranh nét đơn trên nền một màu, cùng một điểm xuất phát rẽ ra hai kết cục, mỗi kết cục chỉ một hình ẩn dụ và một nhãn ba bốn chữ, gần như không có chữ khác | rất ngắn |
+| Gary Vaynerchuk (quốc tế, cá nhân), bài chữ viết trên kính xe bụi | khoảng 1 nghìn lượt bày tỏ cảm xúc, 37 bình luận, 169 lượt chia sẻ sau 23 giờ (03/12/2026) | câu nói nằm ngay trong cảnh thật (kính xe, cốc, khăn giấy, giấy nhớ cầm tay, tờ tiền) | hai dòng ngắn |
+| Alex Hormozi (quốc tế, cá nhân), bài ảnh chữ | 620 lượt bày tỏ cảm xúc, 113 bình luận (03/12/2026); bối cảnh: 66 nghìn người theo dõi | chữ rất lớn đậm trên nền màu một khối, ảnh người với nét mặt mạnh làm điểm nhìn | đoạn kể chuyện cá nhân dài |
 
-Bảng tiêu chí khán giả (rút ra từ điều đã xem):
-- Trang của một người thắng xa trang thương hiệu phần mềm: bài của Gary Vaynerchuk, Simon Sinek, Phạm Thành Long có hàng trăm tới hàng nghìn lượt bày tỏ cảm xúc; bài tính năng của Haravan, KiotViet có trên 95 nghìn người theo dõi mà gần như không ai bày tỏ cảm xúc. Bài của David phải trông như một suy nghĩ của người cố vấn, không như quảng cáo phần mềm: không màn hình giả lập, không băng rôn dày chữ, không nút "dùng thử".
-- Ảnh mang trọn ý, chữ đăng ngắn: một câu lớn hoặc một đối lập, người lướt hiểu trong khoảng 2 giây; chữ đăng chỉ thêm câu hỏi mở bài và vài dòng ngắn.
-- Bốn kiểu ảnh có kết quả: thẻ chữ có nhận diện cố định (Simon Sinek, Phạm Thành Long) · chữ nằm trong cảnh thật (Gary Vaynerchuk, nhiều lượt chia sẻ nhất) · tranh đối lập "tưởng" và "thực tế" (Phạm Thành Long, Gary Vaynerchuk) · ảnh người kèm câu đậm (Hormozi, Nguyễn Vân).
-- Cấu trúc chữ học từ Haravan nhưng giao bằng giọng một người: câu hỏi nỗi đau, rồi cụm lối ra ngắn.
-- Dấu nhận diện nhỏ và cố định ở cùng một chỗ mọi bài (logo góc trên của Phạm Thành Long, tên ở chân của Simon Sinek).
+**Không lấy (kết quả của chính bài thấp, dù trang lớn):**
 
-Đã dùng: ba hướng ảnh của bài ảnh và chữ hằng ngày trang Facebook giải pháp công nghệ (`automation/image-tools/daily-post-card/README.md`).
+| Hình mẫu và bài cụ thể | Bằng chứng của chính bài | Vì sao không lấy |
+|---|---|---|
+| Phạm Thành Long (Việt Nam), tranh hai ô "Tôi nghĩ nó sẽ thế này" và "Nhưng thực tế thường là" | 126 lượt bày tỏ cảm xúc, 9 bình luận, 19 lượt chia sẻ; bối cảnh: 2,1 triệu người theo dõi | kết quả thấp nhất trong các bài đã đo có số; đây là hình mẫu mà kiểu tranh hai khung của bài hằng ngày từng dựa vào |
+| Phạm Thành Long (Việt Nam), thẻ chữ nền giấy | 358 lượt bày tỏ cảm xúc, 21 bình luận | thấp hơn rõ so với thẻ chữ của Simon Sinek cùng kiểu |
+| Liz Fosslien, tranh hai khung "quản lý vi mô" và "dẫn dắt" | 101 lượt bày tỏ cảm xúc, 1 bình luận, 6 lượt chia sẻ (06/12/2026) | cùng tác giả, cùng nét vẽ với bài 1,9 nghìn lượt mà kết quả thấp: hai khung minh hoạ một cảnh công việc kèm nhãn khái niệm không chạm cảm xúc người xem |
+| Tom Fishburne, trang "Marketoonist" (quốc tế), tranh hoạt hình cảnh văn phòng có lời thoại | 49, 32 và 38 lượt bày tỏ cảm xúc ở ba bài gần nhất (06/12/2026) | tranh cảnh kinh doanh có lời thoại cho dân văn phòng: kết quả đều thấp |
+| Haravan (Việt Nam, thương hiệu phần mềm), bài "Khách bỏ giỏ? Hệ thống tự nhắc" | 0 lượt bày tỏ cảm xúc sau 3 ngày; bối cảnh: 95 nghìn người theo dõi | quảng cáo tính năng |
+| KiotViet (Việt Nam, thương hiệu phần mềm), bài tính năng | 0 lượt bày tỏ cảm xúc, 0 bình luận; bối cảnh: 308 nghìn người theo dõi | quảng cáo tính năng, "Dùng thử miễn phí" |
+
+**Chưa đo được (chỉ xem lưới ảnh, không có số của chính bài, chưa dùng làm căn cứ):** Codie Sanchez, Sahil Bloom, Nguyễn Vân Chia Sẻ, MISA AMIS.
+
+Bảng tiêu chí khán giả (chỉ rút từ bài có kết quả cao):
+- Ảnh mang trọn một ý chạm cảm xúc chung của người xem, hiểu trong khoảng 2 giây: một câu lớn trên nền trơn (Simon Sinek), một câu nằm trong cảnh thật (Gary Vaynerchuk), một ẩn dụ hình ảnh rẽ hai kết cục (Liz Fosslien), chữ lớn kèm nét mặt mạnh (Alex Hormozi).
+- Tranh đối lập chỉ có kết quả khi mỗi bên là một hình ẩn dụ đơn giản và gần như không chữ; tranh vẽ cảnh công việc chi tiết kèm nhãn hay lời thoại có kết quả thấp (Liz Fosslien bài "quản lý vi mô", Marketoonist, Phạm Thành Long).
+- Bài trông như một suy nghĩ của người, không như quảng cáo phần mềm: không màn hình giả lập, không băng rôn dày chữ, không nút "dùng thử" (Haravan, KiotViet có 0 lượt).
+- Dấu nhận diện nhỏ và cố định ở cùng một chỗ mọi bài (tên ở chân của Simon Sinek, chữ ký góc dưới của Liz Fosslien).
+- Còn thiếu: chưa có bài tiếng Việt nêu nỗi đau doanh nghiệp đạt kết quả cao để học trực tiếp; cần tìm thêm ít nhất 3 bài như vậy.
+
+Đã dùng: bài ảnh hằng ngày trang Facebook giải pháp công nghệ (`automation/image-tools/daily-post-card/README.md`). Kiểu tranh hai khung "Vấn đề" và "Có công nghệ" đang dùng chưa có bài mẫu kết quả cao cùng kiểu; điều gần nhất có bằng chứng là tranh ẩn dụ rẽ hai kết cục của Liz Fosslien.

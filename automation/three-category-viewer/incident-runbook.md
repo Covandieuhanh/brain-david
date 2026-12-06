@@ -33,12 +33,23 @@
 | Phạm trù máy xếp nhầm | Mở việc thấy dòng "Máy xếp vào … theo nội dung việc; sai thì nhắn thư ký đổi" | Thư ký ghi ô phạm trù theo khung gốc ở tóm tắt sáng | Thấy xếp sai | Nhắn thư ký phạm trù đúng |
 | Việc tự chạy quá giờ chưa chạy | Trang báo "việc tự chạy quá giờ chưa chạy" | Máy canh lịch chạy bù ở lượt canh kế tiếp | Sau lượt chạy bù vẫn chưa chạy | Mở app Claude xem phiên của việc đó |
 
-## Danh bạ (thẻ Đối tác, phạm trù Con người)
+## Sức khoẻ và thói quen (thẻ Con người, phần David Cường)
+
+| Vấn đề | Dấu hiệu | Máy hoặc thư ký tự xử lý | Cần David khi | Việc David làm |
+|---|---|---|---|---|
+| Giấc ngủ không hiện hoặc tính sai đêm | Mục Giấc ngủ ghi "0 đêm có ghi" dù David đã báo | Thư ký ghi lại dòng `Giấc ngủ: ngủ HH:MM đêm dd/mm · dậy HH:MM` theo `notebook-bot/bot-rules/eating-habits.md` | David chưa báo giờ ngủ | Nhắn thư ký giờ ngủ và giờ dậy |
+| Thói quen báo quá 3 ngày chưa báo dù David đã làm | Khối Vấn đề có dòng thói quen chưa báo | Thư ký ghi đúng tên thói quen khi David báo | Luôn, vì chỉ David biết mình đã làm | Nhắn thư ký thói quen đã làm |
+| Chất kích thích tính nhầm câu "không dùng" | Mục Chất kích thích có ngày David không dùng | Máy bỏ vế câu có "không", "chưa", câu so sánh và ý định; thư ký ghi rõ chữ "không" | Vẫn tính nhầm | Mở phiên Claude, nói "trang tổng tính nhầm chất kích thích" |
+| Chưa có số đo thứ 6 | Khối Vấn đề có dòng chưa đo cân nặng và vòng bụng | Thư ký nhắc 07:30 sáng thứ 6 | Luôn | Nhắn thư ký "cân X kg, bụng Y cm" |
+
+Số liệu sức khoẻ trên trang là lời khuyên lối sống, không phải chẩn đoán.
+
+## Danh bạ (thẻ Con người, phần Đối tác)
 
 | Vấn đề | Dấu hiệu | Máy hoặc thư ký tự xử lý | Cần David khi | Việc David làm |
 |---|---|---|---|---|
 | Một người có hai mục trong danh bạ | Tóm tắt có dòng "Mục danh bạ trùng" | Thư ký gộp ở tóm tắt sáng | Không rõ là cùng một người | Trả lời thư ký "cùng người" hoặc "khác người" |
-| Thẻ Đối tác không báo sinh nhật dù David biết sắp tới | Thẻ ghi "Sổ người quen đã có ngày sinh nhật của N trên M người" | Thư ký ghi `sinh nhật dd/mm` khi thấy trong tin nhắn | Ngày sinh nhật chưa có trong tin nào | Nhắn thư ký "sinh nhật anh X ngày dd/mm" |
+| Phần Đối tác không báo sinh nhật dù David biết sắp tới | Thẻ ghi "Sổ người quen đã có ngày sinh nhật của N trên M người" | Thư ký ghi `sinh nhật dd/mm` khi thấy trong tin nhắn | Ngày sinh nhật chưa có trong tin nào | Nhắn thư ký "sinh nhật anh X ngày dd/mm" |
 | Lời nhắc chăm sóc lại báo nhầm người đã liên lạc | Người vừa gặp vẫn nằm trong mục "Chăm sóc lại" | Thư ký ghi dòng mới có ngày `YYYY-MM-DD` vào mục người đó khi thấy tin hay cuộc gặp | Cuộc gặp không có trong tin nhắn | Nhắn thư ký "vừa gặp anh X" |
 
 ## Máy chủ trang và thư ký

@@ -1127,4 +1127,5 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | tutruongso-incident-runbook | number-field-incident-runbook | sổ xử lý sự cố của trang web Từ trường số (tên tiếng Anh theo thư mục automation/number-field-website) |
 | thi-truong | market | địa chỉ thẻ Thị trường trên trang tổng ba phạm trù |
 | doi-tac | partners | địa chỉ thẻ Đối tác trên trang tổng ba phạm trù |
+| partners | people | địa chỉ thẻ Con người trên trang tổng ba phạm trù (thẻ Đối tác đổi tên thành Con người ngày 06/12/2026) |
 | tutruongso-website | number-field-website | thư mục dự án dựng trang web Từ trường số trong ~/Documents/1-career |

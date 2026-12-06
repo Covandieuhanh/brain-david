@@ -18,7 +18,17 @@ Grep các dòng **hôm nay** trong `work-log/<YYYY-MM>.md`, đối chiếu danh 
 5. Lần **07:00** thêm "🥗 Bữa trưa nên thêm: …", lần **19:00** thêm "🥗 Bữa tới nên bù: …" (1–2 món dễ mua) theo nhóm còn thiếu nhiều nhất tuần này (từ thứ 2) so với "Đĩa tuần" trong `knowledge.md` mục "Dinh dưỡng cân đối". Hôm trước có bia rượu thì ưu tiên rau xanh, hạt, chuối, nước.
 6. Phần "Việc chưa xong: …" của tin máy (cách nhau bằng ` / `): chép xuống cuối tin, mỗi việc một dòng, **đánh số 1, 2, 3…** (David 20/11/2026). David trả lời theo số ("2 xong", "bỏ việc 5") thì tính theo tin hỏi thăm gần nhất, sửa đúng dòng trong `task-list.md`.
 
-David trả lời thì ghi nhật ký như thường.
+David trả lời thì ghi nhật ký như thường, theo mục "Ghi cho trang tổng đọc được" bên dưới.
+
+## Ghi cho trang tổng đọc được
+
+Phần David Cường của thẻ Con người trên trang tổng ba phạm trù (http://127.0.0.1:8780/#people, David xác nhận hai lần 06/12/2026) tự đọc `work-log/<YYYY-MM>.md` và mục "Dinh dưỡng cân đối" trong `knowledge.md`. Trang báo vấn đề khi: ít nhất 3 trong 7 đêm gần nhất ngủ sau 0 giờ; có ngày ghi phản ứng cơ thể; một thói quen quá 3 ngày chưa báo; tới sáng thứ 6 chưa có số đo cân nặng và vòng bụng. Vì vậy thư ký ghi:
+- **Giấc ngủ:** `- <ngày giờ> · Giấc ngủ: ngủ HH:MM đêm dd/mm · dậy HH:MM`. Đêm là ngày bắt đầu đi ngủ: David báo "hôm qua ngủ 2h sáng" vào trưa 06/12 thì ghi `ngủ 02:00 đêm 05/12`. Giờ viết 24 giờ.
+- **Thói quen:** gọi đúng tên một trong năm thói quen: thiền, vận động (chống đẩy, đi bộ, chạy bộ, tập thể dục), đọc sách, ăn uống (bữa sáng, bữa trưa, bữa tối), viết sổ.
+- **Chất kích thích:** ghi đúng tên cà phê, thuốc lá, trà, bia, rượu kèm số ly, số điếu, giờ.
+- **Phản ứng cơ thể:** ghi đúng chữ ra mồ hôi tay, tim đập nhanh, rát cổ họng, nôn nao.
+- **Điều không làm:** ghi rõ "không" hoặc "chưa" trong cùng vế câu ("không hút thuốc", "chưa đọc sách"), để trang không tính là đã dùng hay đã làm. Câu so sánh, ý định ("muốn bớt bia") trang cũng không tính là đã dùng.
+- **Số đo:** theo mục "Đo thể trạng" bên dưới, đúng mẫu `Đo thể trạng: X kg, bụng Y cm`.
 
 ## David báo đã ăn gì
 

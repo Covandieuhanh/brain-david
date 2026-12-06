@@ -8,6 +8,8 @@ Một nguồn duy nhất cho mọi thứ người xem nhìn thấy và nhận ra
 
 **Phạm vi dùng bộ nhận diện này** (David 06/12/2026): bộ nhận diện David Cường chỉ dùng trên sản phẩm cá nhân của David không liên quan tới người khác, như kênh, trang Facebook, ảnh bài, slide và video của chính David. Sản phẩm làm cho khách hàng (ứng dụng, trang web, slide, tài liệu, giải pháp giao hay bán cho khách, kể cả sản phẩm David tự xây để khách dùng) thì thẩm mỹ chọn theo khách hàng và người trả tiền: có bộ nhận diện của khách thì dùng bộ đó, chưa có thì chọn theo ngành và người dùng của khách; không đặt màu, phông, dấu nhận diện hay tên David Cường lên sản phẩm đó.
 
+**Hoạ tiết dân gian Việt Nam, chỉ cho sản phẩm cá nhân của David** (David xác nhận hai lần ngày 06/12/2026): khi thiết kế sản phẩm dùng bộ nhận diện David Cường (ảnh bìa, ảnh bài, thiệp mời, giao diện, thumbnail của David), AI cân nhắc đưa vào hoạ tiết huyền học và văn hoá dân gian Việt Nam như trống đồng Đông Sơn, chim hồng hạc, hoa sen. Hoạ tiết phải đúng ý nghĩa với tính chất sản phẩm: việc kinh doanh, thu tiền thì không dùng hoa sen nhiều, vì hoa sen mang nghĩa thanh tịnh, buông bỏ; trống đồng hợp với ý gốc rễ, bản lĩnh, cộng đồng. Trước khi dùng, AI ghi một câu nói ý nghĩa của hoạ tiết và vì sao hợp với sản phẩm. AI ưu tiên bản vẽ hoạ tiết thật có nguồn hơn hình AI tự vẽ, và chỉ đặt hoạ tiết ở rìa, không chồng lên chữ. Sản phẩm làm cho khách hàng thì AI không tự đưa các hoạ tiết này vào.
+
 Sửa tên, chức danh, màu chủ đạo hay dấu nhận diện là sửa thông tin về David: AI luôn hỏi David trước (luật bốn bước làm việc trong `AGENTS.md`, điểm "Luôn hỏi trước").
 
 ## 1. Tên và chức danh
