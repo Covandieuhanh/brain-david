@@ -19,8 +19,9 @@ description: "Quy trình nghiên cứu hình mẫu (mã A8): nghiên cứu hình
 4. **Bóc tách:** với mỗi mẫu, người làm ghi yếu tố tạo nên thành công (không phải hiệu ứng rời chỉ để trang trí); rồi tìm điểm chung của nhiều mẫu để loại cái sai. Thẩm mỹ và cách làm thì chọn một đến hai hình mẫu làm tốt nhất yếu tố đó, sao chép trọn rồi mới cải tiến (luật hình mẫu điểm 10 "Học bản tốt nhất"); phép đếm điểm chung không dùng để quyết định thẩm mỹ. Điểm riêng phù hợp với David thành điều cải tiến. Mẫu nào kém hoặc rối thì ghi vào "không lấy" kèm lý do.
 5. **Ghi lại:** mỗi mẫu một dòng ở bảng mục nhỏ (file mục lớn), đổi trạng thái mục nhỏ trong README; một mục [work-log.md](work-log.md)
    (ngày, câu hỏi, số mẫu, kết luận, áp dụng vào đâu). Phiếu học dài để ở file nghiên cứu của skill liên quan, bản đồ đặt liên kết.
-6. **Áp dụng:** người làm đưa kết luận vào kế hoạch hoặc kết quả của việc. Đưa vào skill / luật thì tự sửa theo `continuous-learning`, báo sau, như mọi lần sửa skill.
-7. **Đối chiếu khi giao:** 2–3 dòng "so với hình mẫu" trong tin báo cáo cuối: giống ở đâu, khác ở đâu, nên chỉnh gì tiếp.
+6. **Tìm quyết định đang dựa vào hình mẫu vừa chấm lại:** khi chấm lại một hình mẫu cho kết quả dưới trung vị kết quả của chính kênh đó (đo theo bản đồ hình mẫu điểm 8 "Bằng chứng là kết quả của chính sản phẩm"), người làm tìm trong toàn bộ bộ não các tệp nhắc tới hình mẫu đó (theo tên kênh và tên tệp số đo) và lập danh sách quyết định đang dựa vào nó. Trong cùng lượt trả lời, người làm đưa từng quyết định cho David chọn giữ hay đổi, kèm bằng chứng và đề xuất. Quyết định đang chờ được ghi vào mục việc chờ David quyết của báo cáo trạng thái.
+7. **Áp dụng:** người làm đưa kết luận vào kế hoạch hoặc kết quả của việc. Đưa vào skill / luật thì tự sửa theo `continuous-learning`, báo sau, như mọi lần sửa skill.
+8. **Đối chiếu khi giao:** 2–3 dòng "so với hình mẫu" trong tin báo cáo cuối: giống ở đâu, khác ở đâu, nên chỉnh gì tiếp.
 
 ## Điểm duyệt
 Không có cho phần nghiên cứu và ghi bản đồ (phần chuẩn bị của việc chính). Đưa kết luận vào skill, luật: tự sửa, báo sau; liên quan tới thông tin về David: điểm duyệt thông tin về David.
@@ -29,6 +30,7 @@ Không có cho phần nghiên cứu và ghi bản đồ (phần chuẩn bị c�
 - Mục nhỏ có ít nhất 5 hình mẫu (việc lớn 10), mỗi dòng đủ bốn cột, có ngày đo, cột "Bằng chứng" ghi kết quả của chính sản phẩm được học; trạng thái mục nhỏ trong README đã cập nhật.
 - Nhật ký có mục mới; file tải về đã xoá.
 - Kết luận đã vào kế hoạch hoặc vào kết quả; tin bàn giao có 2–3 dòng đối chiếu.
+- Hình mẫu chấm lại có kết quả dưới trung vị của chính kênh thì mọi quyết định đang dựa vào hình mẫu đó đã được đưa cho David chọn giữ hay đổi, và quyết định còn chờ có trong mục việc chờ David quyết của báo cáo trạng thái.
 - Sản phẩm nhìn thấy được thì phiếu chấm có một dòng so bằng mắt: bản mới đặt cạnh hình mẫu tốt nhất và cạnh bản cũ cùng nội dung; bản mới không đẹp hơn bản cũ, hoặc không dễ hiểu hơn cho người xem, thì chưa đạt, dù số liệu đúng hết (luật hình mẫu điểm 11 "Tiêu chí nghiệm thu có chấm bằng mắt").
 
 ## Kiểm gì

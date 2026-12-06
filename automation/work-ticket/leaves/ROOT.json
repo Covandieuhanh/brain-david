@@ -3,7 +3,7 @@
  "name": "Quy trình gốc bảy bước (việc chưa có danh sách bước riêng, kể cả việc chưa có quy trình)",
  "process": "process-tree.md",
  "skill": ".",
- "reminder": "Việc chưa có quy trình: bước 3 là điểm duyệt kế hoạch bốn phần, dừng chờ David \"duyệt\". Việc đã có quy trình: bước 3 ghi \"có quy trình X, tự chạy\".",
+ "reminder": "Việc chưa có quy trình: bước điểm duyệt kế hoạch bốn phần (approval) dừng chờ David \"duyệt\", và các điểm David quyết từ bước soát phần định giữ nguyên (keep-check) nằm trong kế hoạch bốn phần. Việc đã có quy trình: bước điểm duyệt ghi \"có quy trình X, tự chạy\".",
  "outputs": [],
  "steps": [
   {
@@ -45,6 +45,18 @@
    ],
    "recheck": true,
    "applies_from": 1796267190
+  },
+  {
+   "id": "keep-check",
+   "name": "Soát phần định giữ nguyên: mọi quyết định cũ mà việc giữ làm nền được đối chiếu với bằng chứng mới nhất, để David luôn quyết trên bằng chứng mới nhất",
+   "read": [
+    "{REPO}/knowledge-base/role-models/README.md"
+   ],
+   "note": "câu kiểm: \"Phần nào tôi đang giữ nguyên mà chưa đối chiếu với bằng chứng?\"; phần thường được giữ: màu nền, bố cục, kiểu hiệu ứng, luật đã có; bằng chứng đối chiếu: kết quả người xem và hình mẫu mới nhất. Mỗi phần định giữ một đoạn, ngăn bằng dấu ·: \"<phần>: căn cứ <căn cứ đang dựa vào>, còn đúng\" hoặc \"<phần>: căn cứ đã mất vì <bằng chứng>, đưa thành điểm David quyết\". Điểm David quyết: việc chưa có quy trình thì đưa vào kế hoạch bốn phần; việc có quy trình thì đưa vào tin bàn giao và mục việc chờ David quyết của báo cáo trạng thái. Ví dụ sai (06/12/2026): AI biết hình mẫu làm căn cứ cho nền tối có kết quả thấp, vẫn giữ nền tối, chỉ nói ra khi David hỏi.",
+   "depends_on": [
+    "study-role-models"
+   ],
+   "applies_from": 1796562145
   },
   {
    "id": "approval",

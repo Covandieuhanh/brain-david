@@ -13,7 +13,7 @@ description: "Bộ nhận diện chung của mọi loại video: vị trí, thà
 > "Về thẩm mỹ thì tôi chỉ cần duy nhất 1 thứ là người xem có thể nhận diện được dù xem video nào cũng là của cùng 1 người làm." — David
 
 **Luật (nguồn duy nhất, các tệp khác chỉ trỏ về đây):** Mọi hiệu ứng trong kho dùng chung một bộ nhận diện lấy từ hình mẫu Sang Huỳnh:
-màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp, rồi viết lại một lần ở kho theo bộ nhận diện này, chụp ảnh thử ở khung dọc và ngang, David duyệt rồi mới dùng. Khi dựng video, AI chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh.
+màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ lấy bố cục, thứ tự hiện, chuyển động và nhịp, rồi viết lại một lần ở kho theo bộ nhận diện này, chụp ảnh thử ở khung dọc và ngang, David duyệt rồi mới dùng. Bằng chứng về màu, nền, font từ hình mẫu đạt tiêu chí chọn theo kết quả (bản đồ hình mẫu điểm 8 "Bằng chứng là kết quả của chính sản phẩm") thì AI không tự áp dụng, nhưng phải trình David theo điểm duyệt thông tin về David. Khi dựng video, AI chỉ chọn trong kho đã duyệt, không đổi thẩm mỹ từng cảnh.
 
 **Ngoại lệ duy nhất: clip sự kiện không lời (chuyến thăm, buổi gặp, hội ngộ; khuôn `event-highlight-template`) dùng biến thể thứ tư `event-gold` (vàng kim sang trọng): nền tối, chữ tiêu đề chuyển màu vàng kim viết bằng font Playfair Display (chữ có chân), vạch và chấm nhãn vàng kim; dòng phụ và nhãn nhỏ giữ Be Vietnam Pro. Mọi loại video khác, cùng phụ đề, dấu góc, thanh thời gian và màn chốt, vẫn dùng ba biến thể và hai font lấy từ hình mẫu Sang Huỳnh.** (David xác nhận hai lần ngày 02/12/2026: màu "Chỉ clip sự kiện", "Xác nhận"; font "Playfair Display", "oke".)
 

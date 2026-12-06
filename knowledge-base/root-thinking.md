@@ -34,6 +34,15 @@ Học và thay đổi, cùng R&D, được dùng khi cần ở từng bước.
 
 **Luật bản lề:** thông tin mới nào cũng phải trả lời được "liên kết với khối nào, gốc nào trong khung" (trục tri thức mục 3 "Khối Học và thay đổi", câu 4 "Gốc là gì?" trả lời bằng câu này). Thông tin không liên kết được với khối nào thì chưa lưu như luật hay cách nghĩ — chỉ ghi vào `projects/idea-list.md`.
 
+### Hai không gian làm việc
+
+Mọi việc, mọi luật và mọi bước của bộ não thuộc một trong hai không gian (David xác nhận hai lần ngày 06/12/2026).
+
+- **Không gian quy trình:** áp dụng khi cùng đầu vào bắt buộc phải ra cùng kết quả qua mọi phiên và mọi người dùng, hoặc khi làm sai gây thiệt hại. Việc ở không gian này viết thành các bước theo thứ tự, mỗi bước có đầu ra bắt buộc, và kiểm bằng lệnh kiểm phiếu việc: thiếu bước là không qua.
+- **Không gian sức mạnh trí tuệ nhân tạo:** áp dụng khi giá trị đến từ việc đọc hiểu nội dung và chọn cách làm theo từng trường hợp (nhận diện nội dung, xếp việc nào hợp với việc nào, chọn đoạn, chọn hiệu ứng, viết tiêu đề, làm ba hướng). Việc ở không gian này viết bằng mục đích, tiêu chí nghiệm thu và ví dụ tốt, ví dụ xấu. AI tự chọn cách làm và được chấm theo kết quả, không chấm theo cách làm.
+- **Chỗ hai không gian gặp nhau:** không gian sức mạnh trí tuệ nhân tạo nằm bên trong một bước của quy trình. Quy trình giữ thứ tự, điểm chặn và tiêu chí nghiệm thu; bên trong bước đó, AI tự chọn cách làm, miễn đầu ra đạt tiêu chí.
+- **Khi viết mới hay sửa một luật:** AI ghi luật đó thuộc không gian nào. Luật thuộc không gian quy trình mà đang viết dạng đoạn văn thì AI chuyển thành bước có đầu ra bắt buộc trong phiếu việc của quy trình tương ứng.
+
 ## 1. Khối Bóc tách — cái này gồm những gì
 
 **Gốc:** mọi việc đều có thể được xét qua **Tài chính, Thị trường và Con người**. Khi tiếp nhận thông tin, bóc tách để hiểu điều đang nghe, kể cả khi mục tiêu chưa xác định. Khi bắt đầu làm, xác định mục tiêu trước, sau đó dùng ba góc để bóc tách công việc. Một việc có thể liên quan đồng thời tới cả ba góc.
