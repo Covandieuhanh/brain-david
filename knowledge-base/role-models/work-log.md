@@ -6,6 +6,11 @@ description: "Nhật ký hình mẫu: mỗi lần nghiên cứu một mục — 
 
 Mới nhất ở trên. Mỗi mục: ngày · mục nhỏ · câu hỏi · số mẫu · kết luận · áp dụng. Luật: [README](README.md).
 
+## 06/12/2026 — sửa logic học hình mẫu sau bộ nhận diện video sơ sài
+- Câu hỏi: vì sao học 13 video có kết quả cao mà bộ nhận diện video mới kém thẩm mỹ hơn bản cũ.
+- Kết luận: bốn lỗi gốc là chọn mẫu theo lượt xem của cả video thay vì theo yếu tố cần học, đo chuyển động trên ảnh tĩnh, quyết định thẩm mỹ bằng phép đếm điểm chung, và phiếu soát không chấm bằng mắt.
+- Áp dụng: luật hình mẫu điểm 6, 8, 9, 10, 11 trong `README.md` và các bước 1, 2, 3, 4 cùng tiêu chí nghiệm thu của `research-process.md` (David xác nhận hai lần).
+
 ## 06/12/2026 — chấm lại hình mẫu trainer, giải pháp công nghệ, tài chính, chín kỹ năng kinh doanh, bộ não theo kết quả của chính sản phẩm
 - Câu hỏi: hình mẫu nào trong `4-people-trainer.md`, `5-ai-technology-solutions.md`, `6-finance.md`, `7-business-9-skills.md`, `8-brain-and-automation.md` có bằng chứng là kết quả của chính sản phẩm; mục nào còn trống thì tìm thêm.
 - Mẫu: video đo bằng `yt-dlp`, sách đo bằng số lượt chấm trên Goodreads (qua kết quả tìm kiếm vì trang chặn truy cập tự động), phần mềm mã nguồn mở đo bằng sao GitHub, phần mềm và dịch vụ đo bằng số khách và đánh giá của người dùng. Bỏ Cường Mê AI, Bonnie Low-Kramen, Phùng Văn Nam, sách "The Making of a Manager". Chuyển sang "chưa đo được": dịch vụ Athena, Văn phòng Thư ký Nhà Trắng, IAAP, Projects của Claude và GPT tuỳ chỉnh, thư viện mẫu Notion, Aristotle, Descartes, Deming, Boyd, Argyris, Kolb, bộ slide hội thảo Veltrix. Mở mới và đủ ít nhất năm hình mẫu: gói đào tạo kỹ năng AI, giải pháp số hoá cho doanh nghiệp nhỏ, kết nối, marketing, R&D, điều hành, tài chính, kinh doanh, chăm sóc khách hàng, trợ lý AI tự học, tổ chức tri thức cá nhân.
