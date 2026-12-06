@@ -18,7 +18,7 @@ David chọn hướng A ngày 05/12/2026: *"làm hướng a chuẩn đấy"*. K�
 - Bình luận trang Facebook chuyển cho David (quy trình quản lý trang Facebook, mã E4).
 - Thư mục làm việc của phễu, ngoài repo vì có dữ liệu khách: `~/Documents/1-career/channel-funnel/`:
   - `funnel-metrics.md`: bảng chỉ số tuần và danh sách khách (tên, nguồn đầu tiên, tầng đang đứng, việc tiếp theo, hạn).
-  - `materials/`: phiếu tư vấn thiết kế giải pháp, câu trả lời mẫu, phiếu 5 câu hỏi, mẫu bài, hồ sơ TikTok.
+  - `materials/`: cách gửi phiếu tư vấn thiết kế giải pháp, bản quà "Hồ sơ vận hành số", câu trả lời mẫu, phiếu 5 câu hỏi, mẫu bài, hồ sơ TikTok.
   - `weekly/YYYY-MM-DD/`: danh sách quay, câu trả lời soạn sẵn, báo cáo chỉ số của tuần.
   - `session/YYYY-MM-DD/`: buổi Zoom, gồm kịch bản, slide, câu mời, tin nhắc, tổng kết buổi.
   - `diagnosis/<tên khách>/`: phiếu tư vấn thiết kế giải pháp khách gửi, phiếu chuẩn bị, tóm tắt vấn đề, mẫu đề xuất.
@@ -29,9 +29,9 @@ David chọn hướng A ngày 05/12/2026: *"làm hướng a chuẩn đấy"*. K�
 
 | Bước | Ai làm | Khi nào | Làm gì | Xong khi |
 |---|---|---|---|---|
-| Chuẩn bị 1 | David | 06/12 – 09/12 | Xác nhận lần hai câu luật TikTok, chọn 3 ngành, chốt màu nhận diện, hỏi anh Mạnh về báo giá, hợp đồng, thu tiền và phí của David, tạo tài khoản TikTok, chốt giờ buổi Zoom đầu | đủ sáu việc trong sổ việc của bot được đánh dấu xong |
-| Chuẩn bị 2 | AI (phiên lịch `funnel-setup-materials`) | 07/12 07:40 | Soạn vào `materials/`: hồ sơ tài khoản TikTok (tên, giới thiệu, ảnh đại diện), phiếu tư vấn thiết kế giải pháp "doanh nghiệp đang mất khách ở đâu" (10 câu, chấm điểm theo Tài chính, Thị trường, Con người), bản quà "Hồ sơ vận hành số" từ quy trình năng lực Hồ sơ vận hành số (`projects/capability-packages/1-operations-profile/`), câu trả lời mẫu cho người nhắn "số hoá" (bình luận TikTok, tin nhắn trang, Zalo), phiếu 5 câu hỏi nghiên cứu khách cho hội thảo, mẫu bài trang Facebook có lời mời "số hoá", bảng `funnel-metrics.md` trống. David chưa chọn 3 ngành thì dùng 3 ngành đề xuất | đủ các tệp kể trên có trong `materials/`, gồm bản quà, báo David qua bot |
-| Chuẩn bị 3 | David | 10/12 và 12/12 | Duyệt phiếu tư vấn thiết kế giải pháp, mẫu bài, phiếu 5 câu hỏi | David nói duyệt hoặc góp ý; góp ý thì AI sửa trong ngày |
+| Chuẩn bị 1 | David | 06/12 – 09/12 | Chọn 3 ngành, chốt màu nhận diện, hỏi anh Mạnh về báo giá, hợp đồng, thu tiền và phí của David, tạo tài khoản TikTok, chốt giờ buổi Zoom đầu | đủ năm việc trong sổ việc của bot được đánh dấu xong |
+| Chuẩn bị 2 | AI (phiên lịch `funnel-setup-materials`) | 07/12 07:40 | Soạn vào `materials/`: hồ sơ tài khoản TikTok (tên, giới thiệu, ảnh đại diện), cách gửi phiếu tư vấn thiết kế giải pháp cho khách (phiếu là trang thiết kế giải pháp `automation/solution-designer/`, không soạn phiếu mới; khi trang chưa mở ra Internet thì David gửi khách đúng các câu hỏi của trang qua Zalo, AI nhập câu trả lời vào trang trên máy để lấy gợi ý), bản quà "Hồ sơ vận hành số" từ quy trình năng lực Hồ sơ vận hành số (`projects/capability-packages/1-operations-profile/`), câu trả lời mẫu cho người nhắn "số hoá" (bình luận TikTok, tin nhắn trang, Zalo), phiếu 5 câu hỏi nghiên cứu khách cho hội thảo, mẫu bài trang Facebook có lời mời "số hoá", bảng `funnel-metrics.md` trống. David chưa chọn 3 ngành thì dùng 3 ngành đề xuất | đủ các tệp kể trên có trong `materials/`, gồm bản quà, báo David qua bot |
+| Chuẩn bị 3 | David | 10/12 và 12/12 | Duyệt cách gửi phiếu tư vấn thiết kế giải pháp, mẫu bài, phiếu 5 câu hỏi | David nói duyệt hoặc góp ý; góp ý thì AI sửa trong ngày |
 | Chuẩn bị 4 | David | 13/12 | Hội thảo: phát phiếu 5 câu hỏi, quay lại buổi, xin người dự đồng ý cho liên hệ lại | có video và phiếu trả lời |
 | Chuẩn bị 5 | AI (khi David gửi video hội thảo) | từ 14/12 | Cắt clip theo quy trình cắt clip nổi bật (mã B8), tổng hợp câu trả lời phiếu 5 câu hỏi thành danh sách nỗi đau theo lời khách vào `materials/pain-list.md` | clip có gói đăng; danh sách nỗi đau có ít nhất 5 dòng lời khách |
 
@@ -41,7 +41,7 @@ David chọn hướng A ngày 05/12/2026: *"làm hướng a chuẩn đấy"*. K�
 |---|---|---|---|---|
 | Tuần 1 | AI (phiên lịch `funnel-weekly-shot-list`) | Chủ nhật 20:00 | Đọc danh sách nỗi đau, việc thật của Veltrix trong tuần (bộ não công ty), số liệu tuần trước; soạn 1–2 việc thật nên quay (cảnh, câu hỏi gợi ý, độ dài) và lịch đăng tuần cho TikTok 3–5 clip, Reels 3 clip, trang Facebook theo lô bài; lưu `weekly/<ngày thứ 2>/shot-list.md`, gửi David qua bot | David nhận danh sách trước 21:00 Chủ nhật |
 | Tuần 2 | David | thứ 2 09:00 | Quay 1–2 việc thật theo danh sách, bỏ tệp vào thư mục video gốc | có tệp video gốc |
-| Tuần 3 | AI | trong tuần | Dựng clip theo quy trình dựng video (mã B6) và quy trình cắt clip nổi bật (mã B8), mỗi clip kết bằng lời mời "số hoá"; hẹn giờ trang Facebook theo quy trình quản lý trang Facebook (mã E4); TikTok: chỉ chuẩn bị gói đăng cho David tự đăng tới khi câu luật TikTok đủ hai lần xác nhận | clip đạt phiếu, có gói đăng |
+| Tuần 3 | AI | trong tuần | Dựng clip theo quy trình dựng video (mã B6) và quy trình cắt clip nổi bật (mã B8), mỗi clip kết bằng lời mời "số hoá"; hẹn giờ trang Facebook theo quy trình quản lý trang Facebook (mã E4); TikTok: AI tự tải lên rồi đăng hoặc hẹn giờ qua TikTok Studio theo luật đăng kênh TikTok @giaiphapchodoanhnhan (David xác nhận hai lần 05/12/2026), chỉ sau khi David xem bản cuối và nói đồng ý cho đúng video đó | clip đạt phiếu, có gói đăng |
 | Tuần 4 | AI (phiên lịch `funnel-reply-draft`) | mỗi ngày 11:30 | Đọc bản tổng hợp tin sáng nay và bình luận trang đã chuyển David; lọc người nhắn hoặc bình luận "số hoá", người hỏi giá, người hỏi dịch vụ; với mỗi người soạn một câu trả lời theo câu mẫu (gửi số Zalo và quà "Hồ sơ vận hành số", mời làm phiếu tư vấn thiết kế giải pháp, mời Zoom gần nhất, hẹn buổi tư vấn thiết kế giải pháp khi đã gửi phiếu); thêm người mới vào danh sách khách trong `funnel-metrics.md`; gửi David một tin gọn qua bot. Không có ai thì không gửi tin | tin gửi David trước 12:00, danh sách khách cập nhật |
 | Tuần 5 | David | mỗi ngày 12:00 | Tự gửi câu trả lời, quà "Hồ sơ vận hành số", phiếu tư vấn thiết kế giải pháp, lời mời; hẹn buổi tư vấn thiết kế giải pháp | David trả lời bot "đã gửi" hoặc sửa câu |
 | Tuần 6 | AI (phiên lịch `funnel-weekly-metrics`) | thứ 6 08:00 | Đếm năm tầng của tuần (người nhắn "số hoá", người dự Zoom, buổi tư vấn thiết kế giải pháp, hợp đồng đã ký, tiền đã thu) theo nguồn khách; so với mục tiêu ít nhất 3 người nhắn mỗi tuần từ 21/12; chỉ ra một nút nghẽn và một việc sửa cho tuần sau; lưu `weekly/<ngày>/metrics-report.md`, cập nhật bảng, gửi David | báo cáo có đủ năm tầng và một việc sửa |
@@ -61,7 +61,7 @@ David chọn hướng A ngày 05/12/2026: *"làm hướng a chuẩn đấy"*. K�
 
 | Bước | Ai làm | Khi nào | Làm gì | Xong khi |
 |---|---|---|---|---|
-| Chẩn đoán 1 | AI | ngay khi khách gửi phiếu tư vấn thiết kế giải pháp (phát hiện trong phiên `funnel-reply-draft`) | Soạn phiếu chuẩn bị buổi tư vấn thiết kế giải pháp: điểm yếu nhất theo ba phạm trù, ba câu hỏi đào sâu, phần mềm Veltrix có thể khớp; lưu `diagnosis/<tên khách>/` | phiếu có trước buổi ít nhất một ngày |
+| Chẩn đoán 1 | AI | ngay khi khách gửi phiếu tư vấn thiết kế giải pháp (phát hiện trong phiên `funnel-reply-draft`) | Soạn phiếu chuẩn bị buổi tư vấn thiết kế giải pháp: điểm yếu nhất theo ba phạm trù, ba câu hỏi đào sâu, giải pháp khớp trong chín giải pháp, kèm giải pháp đi kèm theo cặp hình và bóng (`projects/capability-packages/nine-number-solutions/README.md`); lưu `diagnosis/<tên khách>/` | phiếu có trước buổi ít nhất một ngày |
 | Chẩn đoán 2 | David | giờ hẹn | Làm buổi tư vấn thiết kế giải pháp 30 phút | David ghi vài dòng hoặc gửi ghi âm |
 | Chẩn đoán 3 | AI | trong ngày sau buổi | Viết tóm tắt vấn đề và mẫu đề xuất (vấn đề, giải pháp, phạm vi, người Veltrix phụ trách) để David chuyển người Veltrix phụ trách báo giá; ghi hạn báo giá 3 ngày vào bảng | mẫu đề xuất có trong thư mục khách |
 | Chẩn đoán 4 | David và người Veltrix phụ trách | trong 3 ngày | Gửi báo giá, chốt hợp đồng, thu khoản đầu tiên; Veltrix chuyển phí cho David | bảng ghi hợp đồng đã ký, tiền khách đã trả, phí David đã nhận |
@@ -83,7 +83,7 @@ David chọn hướng A ngày 05/12/2026: *"làm hướng a chuẩn đấy"*. K�
 
 - Điểm chặn gửi tin, tài khoản và xoá: AI không nhắn tin, không mời, không trả lời người nhắn, không gửi báo giá thay David; AI chỉ soạn sẵn câu, David tự gửi. AI không tạo tài khoản, không tạo phòng Zoom.
 - Trang Facebook: AI hẹn giờ bài và trả lời bình luận thường theo quy trình quản lý trang Facebook (mã E4); bình luận "số hoá", hỏi giá, hỏi dịch vụ thì chuyển David kèm câu soạn sẵn.
-- TikTok: David tự đăng tới khi câu luật TikTok đủ hai lần xác nhận và đã được sửa vào luật.
+- TikTok: AI tự tải lên rồi đăng hoặc hẹn giờ qua TikTok Studio theo luật đăng kênh TikTok @giaiphapchodoanhnhan (David xác nhận hai lần 05/12/2026), chỉ sau khi David xem bản cuối và nói đồng ý cho đúng video đó; AI không trả lời bình luận, không nhắn tin trên TikTok.
 - Giá: AI không tự đặt giá giải pháp; giá lấy từ người Veltrix phụ trách báo giá.
 - Đổi giờ buổi Zoom: David báo giờ mới thì AI dời các dòng lịch `funnel-session-plan` và lời nhắc của buổi đó.
 

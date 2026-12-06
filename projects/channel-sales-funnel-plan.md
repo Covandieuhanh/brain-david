@@ -46,11 +46,10 @@ TikTok, Reels, bài trang Facebook (nỗi đau + bằng chứng thật)
 | Trang Facebook | Lô bài đang dừng vì đổi màu nhận diện | Chạy lại lô 12/12 sau khi có màu mới | đổi mã màu trong mẫu và vẽ tiếp ảnh nền | chốt màu nhận diện mới |
 | Cả phễu | Ý bài lấy từ danh mục giải pháp, chưa lấy từ lời khách thật | Hội thảo 13/12 làm buổi nghiên cứu khách: phiếu 5 câu hỏi, quay lại; mỗi thứ 6 cập nhật danh sách nỗi đau theo lời khách | soạn phiếu 5 câu, tổng hợp câu trả lời | phát phiếu, xin người dự đồng ý cho liên hệ lại |
 | TikTok | Tài khoản cũ @davidsuckhoe có người theo dõi du lịch và sức khoẻ, lệch nhóm khách | Mở tài khoản doanh nghiệp mới chỉ làm giải pháp công nghệ; tài khoản cũ ngừng đăng | soạn tên, giới thiệu, ảnh đại diện | tự tạo tài khoản, đăng nhập trên Chrome |
-| TikTok | AI chưa được tự hẹn giờ | Xác nhận lần hai câu luật tự hẹn giờ qua TikTok Studio (câu luật ở phần "Câu luật TikTok chờ xác nhận lần hai"); trong lúc chờ, AI chỉ chuẩn bị gói đăng, David tự đăng TikTok | sửa luật ở mọi nơi chép câu đó sau khi đủ hai lần xác nhận | nhắn "đồng ý câu luật TikTok"; tự đăng TikTok tới khi luật được sửa |
 | TikTok | Chưa có đường dẫn về phễu | Lời mời "bình luận số hoá" cuối mỗi clip và trong bình luận ghim; khi ứng dụng cho đặt liên kết ở phần giới thiệu thì đặt liên kết Zalo | viết lời mời, bình luận ghim | trả lời người bình luận, người nhắn |
 | YouTube 4 phút | Quay mỗi tối tốn sức trong giới hạn 4 tiếng việc trí óc | Giữ 30 ngày luyện; tuần mệt thì ít nhất 4 video, không quay bù | nhắc nhẹ, không thúc | quay khoảng 10 phút mỗi tối |
 | YouTube 4 phút | Chưa có đường ra tiền | Không bán trong 30 ngày; ngày 03/01/2027 đo tập nào được xem lại, rồi quyết có mở phí thành viên hệ 135 khi bài giảng tự động xong | đo và báo | quyết sau buổi nhìn lại |
-| Cả phễu | Chưa có quà, chưa có buổi Zoom, chưa có giá, chưa có bảng chỉ số | Quà tặng là Hồ sơ vận hành số, lấy từ gói năm năng lực; phiếu tư vấn thiết kế giải pháp là bước sau quà (David chốt 06/12/2026). Làm bản quà, phiếu tư vấn thiết kế giải pháp, kịch bản Zoom từ slide hội thảo 13/12, bảng chỉ số tuần; giá lấy từ Veltrix | soạn cả ba | hỏi anh Mạnh bảng giá và cách David nhận phí trên mỗi hợp đồng; chốt giờ buổi Zoom |
+| Cả phễu | Chưa có quà, chưa có buổi Zoom, chưa có giá, chưa có bảng chỉ số | Quà tặng là Hồ sơ vận hành số, lấy từ gói năm năng lực; phiếu tư vấn thiết kế giải pháp là bước sau quà (David chốt 06/12/2026). Làm bản quà, cách gửi phiếu tư vấn thiết kế giải pháp (phiếu là trang thiết kế giải pháp), kịch bản Zoom từ slide hội thảo 13/12, bảng chỉ số tuần; giá lấy từ Veltrix | soạn bản quà, cách gửi phiếu, kịch bản Zoom, bảng chỉ số | hỏi anh Mạnh bảng giá và cách David nhận phí trên mỗi hợp đồng; chốt giờ buổi Zoom |
 
 ## 4. Ba hướng ra tiền để chọn
 
@@ -72,7 +71,7 @@ TikTok, Reels, bài trang Facebook (nỗi đau + bằng chứng thật)
 
 | Thời gian | Việc chính | Mốc nghiệm thu |
 |---|---|---|
-| 06/12 – 12/12 | David chốt: câu luật TikTok, hướng ra tiền, 3 ngành, màu nhận diện, giờ buổi Zoom; hỏi anh Mạnh giá và tài khoản chạy thử; tạo tài khoản TikTok. AI soạn hồ sơ TikTok, phiếu tư vấn thiết kế giải pháp, phiếu 5 câu hỏi, mẫu bài mới | đủ năm quyết định của David; ba bản soạn sẵn đã duyệt |
+| 06/12 – 12/12 | David chốt: hướng ra tiền, 3 ngành, màu nhận diện, giờ buổi Zoom; hỏi anh Mạnh giá và tài khoản chạy thử; tạo tài khoản TikTok. AI soạn hồ sơ TikTok, cách gửi phiếu tư vấn thiết kế giải pháp, phiếu 5 câu hỏi, mẫu bài mới | đủ bốn quyết định của David; các bản soạn sẵn đã duyệt |
 | 13/12 (Chủ nhật) | Hội thảo Veltrix: phát phiếu 5 câu, quay lại, xin người dự đồng ý cho liên hệ | có video hội thảo, có câu trả lời phiếu |
 | 14/12 – 20/12 | AI cắt clip từ hội thảo và hai video đã có (livestream nhân vật AI, ứng dụng web may đo); bắt đầu TikTok 3–5 clip, Reels 3 clip mỗi tuần; trang Facebook chạy lại với mẫu bài mới; David mời người quen và người dự hội thảo vào buổi Zoom đầu | clip đầu tiên lên TikTok và Reels; danh sách mời Zoom |
 | 23/12 (thứ 4) 20:30 | Buổi Zoom đầu tiên (giờ đề xuất, David chốt) | có người dự, có người đặt buổi tư vấn thiết kế giải pháp |
@@ -87,15 +86,13 @@ TikTok, Reels, bài trang Facebook (nỗi đau + bằng chứng thật)
 | Thứ 2 sáng | quay 1–2 việc thật theo danh sách AI gửi | gửi danh sách việc thật nên quay |
 | Mỗi tối | quay video 4 phút khoảng 10 phút, xem bản cuối và nói đồng ý | dựng, hẹn giờ |
 | Mỗi ngày buổi trưa | trả lời người nhắn "số hoá", hẹn buổi tư vấn thiết kế giải pháp | soạn sẵn câu trả lời kèm quà Hồ sơ vận hành số và lời mời làm phiếu tư vấn thiết kế giải pháp để David tự gửi |
-| Trong tuần | xem bản cuối clip và nói đồng ý; tự đăng TikTok tới khi câu luật TikTok đủ hai lần xác nhận | cắt clip, viết bài; hẹn giờ trên trang Facebook và kênh 4 phút; TikTok chỉ hẹn giờ sau khi luật được sửa |
+| Trong tuần | xem bản cuối clip và nói đồng ý cho từng video | cắt clip, viết bài; hẹn giờ trên trang Facebook, kênh 4 phút và TikTok sau khi David đồng ý bản cuối |
 | Thứ 6 sáng | xem bảng chỉ số tuần trong buổi tổng kết | tổng hợp chỉ số và nỗi đau mới từ lời khách |
 | Hai tuần một lần | dẫn buổi Zoom 60 phút | soạn slide, tin nhắc, phiếu sau buổi |
 
-## 7. Câu luật TikTok chờ xác nhận lần hai
+## 7. Luật đăng TikTok
 
-> **Riêng tài khoản TikTok giải pháp công nghệ của David:** AI được tự tải lên video đã dựng và đạt phiếu, điền mô tả và ảnh bìa theo gói đăng, rồi hẹn giờ công khai qua TikTok Studio trên Chrome mà David đã đăng nhập sẵn. AI chỉ hẹn giờ sau khi David xem bản cuối và nói đồng ý cho đúng video đó. AI không đổi cài đặt tài khoản, không trả lời bình luận, không nhắn tin, không đụng tới tài khoản khác. Giao diện lỗi thì AI dừng và báo David.
-
-David xác nhận lần thứ nhất ngày 05/12/2026 ("được, làm theo cách đơn giản nhất là qua chrome đi"). Khi David xác nhận lần hai, AI sửa câu này vào `AGENTS.md` luật không tự động vào mạng xã hội, `process-tree.md` phần điểm duyệt, `knowledge-base/david.md` phần cách Claude làm việc với David, `~/.claude/CLAUDE.md`, khối đăng bài (khối 19) và ghi nhớ quy định đăng bài; TikTok Studio chỉ cho hẹn trước từ 15 phút tới 10 ngày.
+Luật hiện hành là luật đăng kênh TikTok @giaiphapchodoanhnhan trong `AGENTS.md` (David xác nhận hai lần ngày 05/12/2026); kế hoạch này không chép lại câu luật.
 
 ## 8. Lời nhắc của David
 
@@ -103,13 +100,12 @@ Việc của David nằm ở sổ việc `~/Documents/2-personal/notebook-bot/ta
 
 | Ngày giờ nhắc | Việc |
 |---|---|
-| 06/12 09:00 | Nhắn Claude "đồng ý câu luật TikTok" (câu luật ở phần "Câu luật TikTok chờ xác nhận lần hai") |
 | 06/12 09:00 | Chọn hướng ra tiền chính (đề xuất A) và 3 ngành tập trung (đề xuất spa và thẩm mỹ, nhà hàng và café, bán hàng online) |
 | 07/12 09:00 | Chốt màu nhận diện mới để lô bài trang Facebook chạy lại |
 | 07/12 12:00 | Hỏi anh Mạnh: căn cứ báo giá giải pháp và gói đóng sẵn, gói nào được dùng thử và ai kèm khách 7 ngày, ai báo giá, ký hợp đồng và thu tiền, cách David nhận phí trên mỗi hợp đồng, tài khoản chạy thử 16 phần mềm để quay màn hình |
 | 08/12 09:00 | Tạo tài khoản TikTok doanh nghiệp mới, đăng nhập trên Chrome, đổi tên và ảnh theo hồ sơ Claude soạn |
 | 09/12 20:00 | Chốt giờ buổi Zoom đầu tiên (đề xuất thứ 4 23/12 lúc 20:30) |
-| 10/12 20:00 | Duyệt phiếu tư vấn thiết kế giải pháp và mẫu bài trang Facebook mới |
+| 10/12 20:00 | Duyệt cách gửi phiếu tư vấn thiết kế giải pháp và mẫu bài trang Facebook mới |
 | 12/12 20:00 | Duyệt phiếu 5 câu hỏi cho hội thảo, nhờ người quay hội thảo |
 | 13/12 07:30 | Hội thảo: phát phiếu, quay lại, xin người dự đồng ý cho liên hệ |
 | 14/12 09:00 | Gửi video hội thảo và câu trả lời phiếu cho Claude |
@@ -125,7 +121,7 @@ Việc của David nằm ở sổ việc `~/Documents/2-personal/notebook-bot/ta
 ## 9. Việc AI làm (không cần nhắc David)
 
 - Soạn hồ sơ tài khoản TikTok mới: tên, giới thiệu, ảnh đại diện (trước 08/12).
-- Hoàn thiện phiếu tư vấn thiết kế giải pháp "doanh nghiệp đang mất khách ở đâu" từ chín giải pháp (`projects/capability-packages/nine-number-solutions/README.md`) và danh mục nỗi đau (trước 10/12).
+- Phiếu tư vấn thiết kế giải pháp là trang thiết kế giải pháp (`automation/solution-designer/`), lấy nguồn từ chín giải pháp (`projects/capability-packages/nine-number-solutions/README.md`); trước 10/12 soạn cách gửi phiếu cho khách khi trang chưa mở ra Internet: David gửi khách đúng các câu hỏi của trang qua Zalo, AI nhập câu trả lời vào trang trên máy để lấy gợi ý.
 - Soạn mẫu bài trang Facebook có lời mời "số hoá"; sau khi David duyệt mẫu và chốt màu thì sửa 90 bài lô 12/12, giữ 3 ngành đã chọn.
 - Soạn phiếu 5 câu hỏi nghiên cứu khách cho hội thảo 13/12 (trước 12/12).
 - Cắt clip từ hội thảo và hai video đã có; hẹn giờ theo luật của từng nơi đăng.
