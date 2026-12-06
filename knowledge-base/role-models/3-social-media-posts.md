@@ -37,6 +37,9 @@ Chấm lại ngày 06/12/2026 theo bản đồ hình mẫu điểm 8 "Bằng ch�
 | Liz Fosslien (quốc tế, trang "Liz and Mollie", facebook.com/lizandmollie), tranh "khoảnh khắc → vội phản ứng (rối) / dừng lại để đáp (ngôi sao)" | khoảng 1,9 nghìn lượt bày tỏ cảm xúc, 50 bình luận, 571 lượt chia sẻ (06/12/2026) | tranh nét đơn trên nền một màu, cùng một điểm xuất phát rẽ ra hai kết cục, mỗi kết cục chỉ một hình ẩn dụ và một nhãn ba bốn chữ, gần như không có chữ khác | rất ngắn |
 | Gary Vaynerchuk (quốc tế, cá nhân), bài chữ viết trên kính xe bụi | khoảng 1 nghìn lượt bày tỏ cảm xúc, 37 bình luận, 169 lượt chia sẻ sau 23 giờ (03/12/2026) | câu nói nằm ngay trong cảnh thật (kính xe, cốc, khăn giấy, giấy nhớ cầm tay, tờ tiền) | hai dòng ngắn |
 | Alex Hormozi (quốc tế, cá nhân), bài ảnh chữ | 620 lượt bày tỏ cảm xúc, 113 bình luận (03/12/2026); bối cảnh: 66 nghìn người theo dõi | chữ rất lớn đậm trên nền màu một khối, ảnh người với nét mặt mạnh làm điểm nhìn | đoạn kể chuyện cá nhân dài |
+| Hoa Nguyễn (Việt Nam, cá nhân), bài "Doanh nghiệp đang kiệt sức vì kinh doanh hay vì những báo cáo không có điểm dừng?" (27/11/2026) | khoảng 2,7 nghìn lượt bày tỏ cảm xúc, 506 bình luận, 490 lượt chia sẻ (06/12/2026) | ảnh chụp thật một vật đời thường cầm tay (cốc cây xương rồng), câu hỏi nỗi đau chữ trắng trên dải đỏ đè lên ảnh | câu hỏi viết hoa mở đầu, rồi phân tích dài về vấn đề mọi doanh nghiệp gặp |
+| Hải Anh (Việt Nam, cá nhân), bài "Vì sao doanh nghiệp nhỏ và siêu nhỏ muốn rời bỏ thị trường?" (23/10/2026) | khoảng 1,8 nghìn lượt bày tỏ cảm xúc, 333 bình luận, 241 lượt chia sẻ (06/12/2026) | ảnh tự chụp thật của người viết với nét mặt trầm tư, không chữ trên ảnh | câu hỏi nỗi đau mở đầu, kể và phân tích dài bằng giọng người trong cuộc |
+| Đức Vinh TV (Việt Nam, cá nhân), bài "Kỷ lục doanh nghiệp giải thể: vì sao siết thuế lại đẩy doanh nghiệp nhỏ và hộ kinh doanh ra khỏi cuộc chơi?" (18/11/2026) | khoảng 3,2 nghìn lượt bày tỏ cảm xúc, 348 bình luận, 411 lượt chia sẻ (06/12/2026) | ảnh chụp thật phố Việt Nam, một câu chốt trong hộp màu giữa ảnh | câu hỏi viết hoa mở đầu, phân tích dài |
 
 **Không lấy (kết quả của chính bài thấp, dù trang lớn):**
 
@@ -48,6 +51,7 @@ Chấm lại ngày 06/12/2026 theo bản đồ hình mẫu điểm 8 "Bằng ch�
 | Tom Fishburne, trang "Marketoonist" (quốc tế), tranh hoạt hình cảnh văn phòng có lời thoại | 49, 32 và 38 lượt bày tỏ cảm xúc ở ba bài gần nhất (06/12/2026) | tranh cảnh kinh doanh có lời thoại cho dân văn phòng: kết quả đều thấp |
 | Haravan (Việt Nam, thương hiệu phần mềm), bài "Khách bỏ giỏ? Hệ thống tự nhắc" | 0 lượt bày tỏ cảm xúc sau 3 ngày; bối cảnh: 95 nghìn người theo dõi | quảng cáo tính năng |
 | KiotViet (Việt Nam, thương hiệu phần mềm), bài tính năng | 0 lượt bày tỏ cảm xúc, 0 bình luận; bối cảnh: 308 nghìn người theo dõi | quảng cáo tính năng, "Dùng thử miễn phí" |
+| Đặng Mã (Việt Nam, cá nhân), bài "Nhiều chủ doanh nghiệp nhỏ tính lương theo kiểu trả bao nhiêu thì vừa đủ giữ người" (21/11/2026) | 2 lượt bày tỏ cảm xúc, 0 bình luận (06/12/2026) | cùng chủ đề nỗi đau doanh nghiệp nhỏ nhưng ảnh là phòng làm việc đẹp kiểu ảnh kho hoặc ảnh AI, không liên quan tới nỗi đau |
 
 **Chưa đo được (chỉ xem lưới ảnh, không có số của chính bài, chưa dùng làm căn cứ):** Codie Sanchez, Sahil Bloom, Nguyễn Vân Chia Sẻ, MISA AMIS.
 
@@ -56,6 +60,7 @@ Bảng tiêu chí khán giả (chỉ rút từ bài có kết quả cao):
 - Tranh đối lập chỉ có kết quả khi mỗi bên là một hình ẩn dụ đơn giản và gần như không chữ; tranh vẽ cảnh công việc chi tiết kèm nhãn hay lời thoại có kết quả thấp (Liz Fosslien bài "quản lý vi mô", Marketoonist, Phạm Thành Long).
 - Bài trông như một suy nghĩ của người, không như quảng cáo phần mềm: không màn hình giả lập, không băng rôn dày chữ, không nút "dùng thử" (Haravan, KiotViet có 0 lượt).
 - Dấu nhận diện nhỏ và cố định ở cùng một chỗ mọi bài (tên ở chân của Simon Sinek, chữ ký góc dưới của Liz Fosslien).
-- Còn thiếu: chưa có bài tiếng Việt nêu nỗi đau doanh nghiệp đạt kết quả cao để học trực tiếp; cần tìm thêm ít nhất 3 bài như vậy.
+- Bài tiếng Việt nêu nỗi đau doanh nghiệp có kết quả cao (Hoa Nguyễn, Hải Anh, Đức Vinh TV, tìm qua ô tìm bài viết của Facebook ngày 06/12/2026) cùng một khuôn: câu hỏi "vì sao" hay "đang… hay…" nói trúng nỗi đau chung của chủ doanh nghiệp nhỏ, ảnh chụp thật (người thật, vật đời thường, phố Việt), chữ đăng phân tích dài bằng giọng người trong cuộc. Cùng chủ đề mà ảnh đẹp kiểu ảnh kho hay ảnh AI không liên quan tới nỗi đau thì gần như không ai tương tác (Đặng Mã, 2 lượt). Chưa có bài tiếng Việt nào dùng tranh vẽ đạt kết quả cao.
+- Còn thiếu: bài tiếng Việt nêu nỗi đau vận hành cụ thể của một ngành (spa, bán lẻ, môi giới) có kết quả cao; ba bài trên nêu nỗi đau chung ở tầm thị trường.
 
 Đã dùng: bài ảnh hằng ngày trang Facebook giải pháp công nghệ (`automation/image-tools/daily-post-card/README.md`). Kiểu tranh hai khung "Vấn đề" và "Có công nghệ" đang dùng chưa có bài mẫu kết quả cao cùng kiểu; điều gần nhất có bằng chứng là tranh ẩn dụ rẽ hai kết cục của Liz Fosslien.
