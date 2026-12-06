@@ -5,6 +5,12 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
 
+## 06/12/2026: gói đăng kênh 4 phút có thêm mục Facebook cá nhân
+
+- Lời David: "3. đúng rồi, nên bổ sung"; về ảnh xem trước: "video đăng lên facebook thì dù là ngang hay dọc thì ảnh thumbnail của nó vẫn là dọc vì khung cố định xem trước bên ngoài của reels luôn là khung dọc".
+- Lý do: David đã xác nhận hai lần cùng ngày cho việc đăng lại video kênh 4 phút lên Facebook cá nhân, AI soạn gói, David tự đăng; quy trình kênh chưa có bước soạn phần chữ cho Facebook. Meta đăng mọi video Facebook dưới dạng Reels từ tháng 6/2025, nên ảnh xem trước luôn là khung dọc.
+- Đã sửa: `references/four-minutes-daily-channel.md` bước gói đăng có mục "Facebook cá nhân" (lời bài, câu bình luận dẫn kênh, ảnh bìa dọc cùng phương án với thumbnail đề xuất), tiêu chí nghiệm thu có dòng kiểm mục này; `knowledge-base/career-strategy.md` sửa câu "bản dọc thì đăng dạng Reels" cho đúng.
+
 ## 05/12/2026: cột video dọc đặt được sang trái hoặc phải
 
 - Lời David: "hình như bị luật giới hạn là chỉ được để video dọc ở giữa à? có thể đưa video dọc về 2 bên để có nhiều không gian làm motion và hiệu ứng hơn mà."
