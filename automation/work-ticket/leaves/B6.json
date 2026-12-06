@@ -128,7 +128,8 @@
    "depends_on": [
     "captions"
    ],
-   "applies_from": 1796571106
+   "applies_from": 1796571106,
+   "skippable_when": "vlog ghép cảnh câm: mọi cảnh gốc không có lời nói rõ (chỉ tiếng ồn phòng, Whisper chép ra câu ảo), đã tắt tiếng và dựng bằng nhạc nền; ghi rõ trong sources.md của dự án"
   },
   {
    "id": "diagnosis",
