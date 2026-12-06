@@ -8,7 +8,7 @@
 #   python3 automation/results-viewer.py            → http://localhost:8765 (mở luôn trình duyệt; --not-opened để không mở)
 # Giao diện (David 13/11/2026: "xem được video và ảnh bìa ngay khi mở, giảm thao tác, file ấn mới xem"): mỗi tập một hàng
 # bìa · bản dài · clip phát ngay tại chỗ; bài đăng, kế hoạch, lời clip, số liệu ẩn sau nút "Tài liệu", bấm mở khung xem có nút chép.
-import html, http.server, os, re, socketserver, sys, time, urllib.parse, webbrowser
+import html, http.server, json, os, re, socketserver, sys, time, urllib.parse, webbrowser
 
 HOME_DIRECTORY = os.path.expanduser("~")
 DRIVE = os.environ.get("DRIVE_ROOT") or os.path.join(HOME_DIRECTORY, "Library/CloudStorage/GoogleDrive-covandieuhanh@gmail.com/Drive của tôi")   # cùng biến môi trường với drive-shared.sh
@@ -156,7 +156,9 @@ def inline(line):
     line = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", line)
     line = re.sub(r"(?<![\w*])\*([^*\n]+?)\*(?![\w*])", r"<i>\1</i>", line)
     line = re.sub(r"`(.+?)`", r"<code>\1</code>", line)
-    return re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2" target=_blank>\1</a>', line)
+    # Địa chỉ liên kết được mã hoá dấu ngoặc kép và dấu nháy để không thoát khỏi thuộc tính href.
+    return re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
+                  lambda match: f'<a href="{match.group(2).replace(chr(34), "&quot;").replace(chr(39), "&#39;")}" target=_blank rel=noopener>{match.group(1)}</a>', line)
 
 def md(text):
     """Markdown tối giản → HTML: tiêu đề, gạch đầu dòng, danh sách số, bảng, đậm, nghiêng, mã, đoạn."""
@@ -219,8 +221,11 @@ def media_image(root, relative_path, label):
     return (f'<figure class=media><img loading=lazy src="{url(root, relative_path)}" onclick="viewImage(this.src)" alt="">'
             f'<figcaption>{escape_html(label)}</figcaption><button class=finder-button onclick="finder(\'{root}/{quote_path(relative_path)}\',event)" title="Mở trong Finder">{FOLDER_ICON}</button></figure>')
 
-def button(label, onclick, disabled=False):
-    return f'<button class=file-button{" disabled" if disabled else ""} onclick="{escape_html(onclick)}"{" disabled" if disabled else ""}>{escape_html(label)}</button>'
+def button(label, action="", arguments=(), disabled=False):
+    # Tên hàm và tham số đi qua thuộc tính data-call dạng JSON đã mã hoá HTML, không chèn vào mã JavaScript,
+    # nên tên tệp có dấu nháy không làm hỏng nút hay chạy mã lạ.
+    call = f' data-call="{escape_html(json.dumps([action, *arguments], ensure_ascii=False))}" onclick="runButton(this)"' if action else ""
+    return f'<button class=file-button{" disabled" if disabled else ""}{call}{" disabled" if disabled else ""}>{escape_html(label)}</button>'
 
 def status_html(episode):
     out = ""
@@ -246,15 +251,15 @@ def section(episode):
         if not text.strip() or file_name in seen: continue   # cùng tên ở hai nguồn (dự án + deliverables) → giữ bản đọc trước
         seen.add(file_name)
         label = TEXT_LABELS.get(file_name, file_name)
-        if file_name == "metrics.md" and is_empty_metrics(text): files.append(button(f"{label}: chưa có", "", True)); continue
-        files.append(button(label, f"viewDocument('/document/{item[0]}/{quote_path(item[1])}','{escape_html(display_name(episode))} · {label}','{finder_path(item)}')"))
+        if file_name == "metrics.md" and is_empty_metrics(text): files.append(button(f"{label}: chưa có", disabled=True)); continue
+        files.append(button(label, "viewDocument", (f"/document/{item[0]}/{quote_path(item[1])}", f"{display_name(episode)} · {label}", finder_path(item))))
     for letter in sorted(episode.clips):
-        for item in episode.clips[letter]["texts"]: files.append(button(f"Lời clip {letter}", f"viewDocument('/document/{item[0]}/{quote_path(item[1])}','{escape_html(display_name(episode))} · Lời clip {letter}','{finder_path(item)}')"))
+        for item in episode.clips[letter]["texts"]: files.append(button(f"Lời clip {letter}", "viewDocument", (f"/document/{item[0]}/{quote_path(item[1])}", f"{display_name(episode)} · Lời clip {letter}", finder_path(item))))
     for item in episode.long_videos:
-        if item not in main_videos: files.append(button(video_label(item[1]), f"playVideo('{url(*item)}','{finder_path(item)}')"))
+        if item not in main_videos: files.append(button(video_label(item[1]), "playVideo", (url(*item), finder_path(item))))
     for index, item in enumerate(thumbs):
-        if item not in covers: files.append(button(f"Bìa phương án {index}", f"viewImage('{url(*item)}','{finder_path(item)}')"))
-    if episode.catalog_rows: files.insert(0, button("Lọc & trạng thái", f"viewTemplate('status-{key}','{escape_html(display_name(episode))} · Lọc & trạng thái')"))
+        if item not in covers: files.append(button(f"Bìa phương án {index}", "viewImage", (url(*item), finder_path(item))))
+    if episode.catalog_rows: files.insert(0, button("Lọc & trạng thái", "viewTemplate", (f"status-{key}", f"{display_name(episode)} · Lọc & trạng thái")))
     status = episode.catalog_rows[-1].get("Trạng thái", "") if episode.catalog_rows else ""
     first_item = (main_videos + [video for clip in episode.clips.values() for video in clip["videos"]] + episode.thumbnails + episode.long_texts + episode.highlight_texts)[:1]
     folder_button = (f'<button class="more folder-button" onclick="finder(\'{first_item[0][0]}/{quote_path(first_item[0][1].split("/")[0])}\',event)" title="Mở thư mục tập trong Finder">{FOLDER_ICON}</button>' if first_item else "")
@@ -322,6 +327,7 @@ let currentFinderPath='';const dialogFinderButton=document.getElementById('dialo
 function showDialog(title,content,copyable,finderPath){dialogTitle.textContent=title;dialogBody.innerHTML=content;copyButton.hidden=!copyable;currentFinderPath=finderPath||'';dialogFinderButton.hidden=!finderPath;dialogElement.showModal();dialogBody.scrollTop=0}
 async function viewDocument(address,title,finderPath){showDialog(title,'<p style="color:var(--dim)">Đang mở…</p>',true,finderPath);dialogBody.innerHTML=await (await fetch(address)).text()}
 function finder(path,event){event&&(event.preventDefault(),event.stopPropagation());const button=event&&event.currentTarget;fetch('/finder/'+path,{method:'POST'}).then(()=>{if(button){button.classList.add('ok');setTimeout(()=>button.classList.remove('ok'),1200)}})}
+function runButton(element){const call=JSON.parse(element.dataset.call),actions={viewDocument,playVideo,viewImage,viewTemplate};if(actions[call[0]])actions[call[0]](...call.slice(1))}
 function viewTemplate(templateId,title){showDialog(title,document.getElementById(templateId).innerHTML,true)}
 function viewImage(address,finderPath){showDialog('Ảnh bìa','<img src="'+address+'">',false,finderPath)}
 function playVideo(address,finderPath){showDialog('Video','<video controls autoplay playsinline src="'+address+'"></video>',false,finderPath)}
@@ -395,12 +401,28 @@ def poster(path):
     if not is_file(cache_file):
         os.makedirs(CACHE, exist_ok=True)
         for seek_second in ("3", "0"):
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", seek_second, "-i", path, "-frames:v", "1", "-vf", "scale=640:-2", cache_file], timeout=120)
+            # Chỉ cho FFmpeg đọc tệp trên đĩa theo định dạng video thường gặp: không mở danh sách phát, không mở địa chỉ mạng.
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-protocol_whitelist", "file", "-format_whitelist", "mov,mp4,m4a,3gp,3g2,mj2,matroska,webm,avi", "-ss", seek_second, "-i", path, "-frames:v", "1", "-vf", "scale=640:-2", cache_file], timeout=120)
             if is_file(cache_file): break
     return cache_file if is_file(cache_file) else path
+# Loại tệp có thể chạy mã trong trình duyệt: luôn buộc tải xuống, không hiển thị trực tiếp dưới tên miền của trang.
+ACTIVE_CONTENT_TYPES = ("text/html", "application/xhtml+xml", "image/svg+xml", "text/javascript", "application/javascript", "text/xml", "application/xml")
+LOCAL_HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
+VIDEO_EXTENSIONS_FOR_POSTER = (".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi")
 class RequestHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *arguments): pass
+    def end_headers(self):
+        # Mọi trả lời: không đoán loại nội dung, không cho trang khác nhúng vào khung.
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        super().end_headers()
+    def do_HEAD(self):   # không dùng cơ chế phục vụ tệp mặc định của Python (đi từ thư mục làm việc của tiến trình)
+        self.send_error(405)
+    def from_tunnel(self):   # yêu cầu đi qua đường hầm Cloudflare luôn mang các trường Cf-
+        return any(name.lower().startswith("cf-") for name in self.headers.keys())
     def do_GET(self):
+        # Chỉ nhận tên máy của chính máy này (có cổng) hoặc "localhost" do đường hầm Cloudflare gửi kèm; chặn tấn công đổi đích phân giải tên miền.
+        if (self.headers.get("Host") or "").strip().lower() not in LOCAL_HOSTS | {"localhost"}: return self.send_error(403)
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path.rstrip("/") == "/mac":
             try: body = page_mac().encode()
@@ -416,12 +438,16 @@ class RequestHandler(http.server.SimpleHTTPRequestHandler):
                 body = document_html(root_id, os.path.relpath(path, base)).encode()
                 self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", len(body)); self.end_headers()
                 return self.wfile.write(body)
+            if kind == "poster" and os.path.splitext(path)[1].lower() not in VIDEO_EXTENSIONS_FOR_POSTER: return self.send_error(404)
             return self.send_file(poster(path) if kind == "poster" else path)
         try: body = page(urllib.parse.parse_qs(parsed.query).get("episode", [""])[0]).encode()
         except Exception as error: body = f"<pre>Lỗi đọc kết quả: {escape_html(error)}</pre>".encode()
         self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", len(body)); self.end_headers()
         self.wfile.write(body)
-    def do_POST(self):   # nút "Finder": hiện file trong Finder (máy chủ chỉ nghe 127.0.0.1)
+    def do_POST(self):   # nút "Finder": hiện file trong Finder, chỉ nhận từ trình duyệt ngay trên máy
+        host = (self.headers.get("Host") or "").strip().lower()
+        if self.from_tunnel() or host not in LOCAL_HOSTS or (self.headers.get("Origin") or "").strip().lower() != "http://" + host:
+            return self.send_error(403)
         parsed = urllib.parse.urlparse(self.path)
         if not parsed.path.startswith("/finder/"): return self.send_error(404)
         root_id, _, relative_path = parsed.path[8:].partition("/")
@@ -438,7 +464,10 @@ class RequestHandler(http.server.SimpleHTTPRequestHandler):
             else: start = max(0, size - int(match.group(2)))
             self.send_response(206); self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
         else: self.send_response(200)
-        self.send_header("Content-Type", self.guess_type(path)); self.send_header("Accept-Ranges", "bytes"); self.send_header("Content-Length", end - start + 1)
+        content_type = self.guess_type(path)
+        if content_type.split(";")[0].strip().lower() in ACTIVE_CONTENT_TYPES:
+            self.send_header("Content-Disposition", "attachment")
+        self.send_header("Content-Type", content_type); self.send_header("Accept-Ranges", "bytes"); self.send_header("Content-Length", end - start + 1)
         self.end_headers()
         with open(path, "rb") as file:
             file.seek(start); remaining = end - start + 1

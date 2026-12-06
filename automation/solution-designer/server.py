@@ -297,8 +297,12 @@ class Handler(BaseHTTPRequestHandler):
         content_type = (self.headers.get('Content-Type') or '').split(';')[0].strip().lower()
         host = (self.headers.get('Host') or '').strip().lower()
         origin = self.headers.get('Origin')
+        # Tên miền công khai (đi qua đường hầm) bắt buộc có Origin khớp đúng địa chỉ HTTPS; trên máy thì Origin có thể vắng.
+        local_host = host in {f'127.0.0.1:{self.server.server_address[1]}', f'localhost:{self.server.server_address[1]}'}
+        allowed_origins = {'http://' + host, 'https://' + host} if local_host else {'https://' + host}
         if (content_type != 'application/json' or host not in ALLOWED_HOSTS
-                or (origin is not None and origin.strip().lower() not in {'http://' + host, 'https://' + host})):
+                or (origin is None and not local_host)
+                or (origin is not None and origin.strip().lower() not in allowed_origins)):
             self.send_json(403, {'error': 'Yêu cầu không hợp lệ.'})
             return
         limiter = lead_limiter if path == '/lead' else rate_limiter

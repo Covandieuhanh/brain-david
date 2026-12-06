@@ -1,7 +1,7 @@
 #!/bin/bash
 # Cài lịch com.david.solution-designer: máy chủ trang thiết kế giải pháp nghe 127.0.0.1 cổng 8794
 # tự bật mỗi khi mở máy và tự chạy lại nếu tắt. Chỉ chạy trên Mac chính.
-# Dùng: bash automation/solution-designer/install-website.sh
+# Dùng: bash automation/solution-designer/install-website.sh [tên miền công khai được phép, mặc định solutions.nhanviec.vn]
 # Gỡ:   launchctl bootout gui/$(id -u)/com.david.solution-designer && rm ~/Library/LaunchAgents/com.david.solution-designer.plist
 set -e
 FOLDER="$(cd "$(dirname "$0")" && pwd)"
@@ -10,13 +10,15 @@ PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 PYTHON="$(command -v python3)"
 LOG="$HOME/Library/Logs/solution-designer.log"
 PORT=8794
+# Tên miền công khai đi qua đường hầm Cloudflare (automation/remote-access/install-tunnel.sh); thiếu cờ này máy chủ từ chối biểu mẫu gửi từ tên miền đó.
+ALLOWED_HOST="${1:-solutions.nhanviec.vn}"
 mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
 cat > "$PLIST" <<PLIST_CONTENT
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>$LABEL</string>
-  <key>ProgramArguments</key><array><string>$PYTHON</string><string>-I</string><string>$FOLDER/server.py</string><string>--host</string><string>127.0.0.1</string><string>--port</string><string>$PORT</string></array>
+  <key>ProgramArguments</key><array><string>$PYTHON</string><string>-I</string><string>$FOLDER/server.py</string><string>--host</string><string>127.0.0.1</string><string>--port</string><string>$PORT</string><string>--allowed-host</string><string>$ALLOWED_HOST</string></array>
   <key>WorkingDirectory</key><string>$FOLDER</string>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
