@@ -15,6 +15,8 @@ const SAMPLES = [
  ['diagram-state-change', 'diagram', {mode: 'state-change', items: [{at: 0.3, label: 'RỐI', icon: 'chat'}, {at: 1.2, label: 'RÕ'}]}],
  ['diagram-handoff', 'diagram', {mode: 'handoff', items: [{at: 0.3, label: 'CHỦ', icon: 'person'}, {at: 0.9, label: 'BÁO CÁO', icon: 'write'}, {at: 1.5, label: 'ĐỘI', icon: 'people'}]}],
  ['diagram-chain', 'diagram', {mode: 'chain', items: [{at: 0.3, label: 'CÂU LỆNH'}, {at: 0.9, label: 'VIẾT CODE'}, {at: 1.5, label: 'CHỤP KHUNG'}, {at: 2.1, label: 'GHÉP VIDEO'}]}],
+ ['card-steps', 'card', {variant: 'steps', eyebrow: 'BA VIỆC MỖI TUẦN', steps: [{text: 'nhìn lại tuần', at: 0.3}, {text: 'chia việc', at: 0.9}, {text: 'đo kết quả', at: 1.5}]}],
+ ['card-versus', 'card', {variant: 'versus', eyebrow: 'TRƯỚC VÀ SAU', rows: [{tag: 'TRƯỚC', title: 'GIAO MIỆNG', note: 'rồi quên', at: 0.3}, {tag: 'SAU', title: 'BẢNG VIỆC', note: 'ai cũng thấy', at: 1.1, highlighted: true}]}],
  ['layout-person-box', 'layout', {variant: 'person-box', content: {type: 'card', props: {title: 'Ba việc', lines: [{text: 'nhìn lại tuần', at: 0.4}, {text: 'chia việc', at: 1, large: true}]}}}],
  ['layout-person-box-bottom', 'layout', {variant: 'person-box', personAtBottom: true, content: {type: 'diagram', props: {mode: 'chain', items: [{at: 0.3, label: 'GHI'}, {at: 0.9, label: 'ĐO'}, {at: 1.5, label: 'SỬA'}]}}}],
  ['layout-side-card', 'layout', {variant: 'side-card', title: 'Không cần', lines: [{text: 'biết code', at: 0.4, strikeAt: 1.2}, {text: 'chỉ cần prompt', at: 1.5, large: true}]}],

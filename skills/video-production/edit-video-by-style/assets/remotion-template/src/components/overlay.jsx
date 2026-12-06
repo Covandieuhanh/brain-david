@@ -7,6 +7,7 @@ import {VIETNAMESE_LINE_METRICS, aboveGap} from '../podcast-frame';
 import BRAND from '../library/brand.json';
 import {CornerMark} from '../library/corner-mark';
 import {Pictogram} from '../library/icons';
+import {cardShadow, leave, reveal} from '../library/motion';
 
 const Arrow = ({size = 30, color = COLORS.accent}) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.4"
@@ -79,7 +80,7 @@ export const Kinetic = ({lines}) => {
           </div>
         ))}
         <div style={{height: 9, marginTop: 28, borderRadius: 5, background: COLORS.accent,
-          width: `${ease(frame, lineDone, lineDone + 14) * 80}%`, boxShadow: `0 0 24px rgba(${COLORS.accentRgb},0.55)`}} />
+          width: `${ease(frame, lineDone, lineDone + 14) * 80}%`}} />
       </div>
     </AbsoluteFill>
   );
@@ -140,21 +141,20 @@ const CardShell = ({children}) => {
   const inline = useContext(CardInline);
   const frame = useCurrentFrame();
   const {durationInFrames: duration} = useVideoConfig();
-  const progress = popSpring(frame, 0);
-  const exitProgress = ease(frame, duration - 9, duration, 0, 1);
+  // thẻ hiện đặc trong 2 khung rồi trượt lên 32 điểm ảnh trong 8 khung (khoảng 3 % cạnh ngắn); ra trong 5 khung, nhanh hơn vào (library/motion.js)
+  const motion = reveal(frame, 0, {distance: 32, direction: 'up'});
+  const exitOpacity = leave(frame, duration, 5);
+  const shadow = cardShadow(1080, COLORS.shadowRgb, COLORS.shadowOpacity);
   if (inline) return (
     <div style={{width: SAFE_WIDTH, boxSizing: 'border-box', background: COLORS.card, border: `2px solid ${COLORS.line}`, borderRadius: 36,
-      padding: '32px 40px 34px', boxShadow: '0 30px 80px rgba(0,0,0,0.45)', opacity: Math.min(1, progress * 1.4),
-      transform: `translateY(${(1 - progress) * 50}px) scale(${0.94 + 0.06 * progress})`}}>{children}</div>
+      padding: '32px 40px 34px', boxShadow: shadow, ...motion}}>{children}</div>
   );
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: SAFE.left, width: SAFE_WIDTH, top: SAFE.overlayTop, boxSizing: 'border-box',
         maxHeight: SAFE.bottom - SAFE.overlayTop, overflow: 'hidden',
         background: COLORS.card, border: `2px solid ${COLORS.line}`, borderRadius: 36, padding: '32px 40px 34px',
-        boxShadow: '0 30px 80px rgba(0,0,0,0.45)',
-        opacity: Math.min(1, progress * 1.4) * (1 - exitProgress),
-        transform: `translateY(${(1 - progress) * 50 + exitProgress * 24}px) scale(${0.94 + 0.06 * progress})`, transformOrigin: 'left top'}}>
+        boxShadow: shadow, opacity: motion.opacity * exitOpacity, transform: motion.transform}}>
         {children}
       </div>
     </AbsoluteFill>
@@ -233,7 +233,7 @@ export const Card = ({start, ...props}) => {
             return <rect key={i} x={x - 16} y={165 - barHeight} width="32" height={barHeight} rx="7" fill={COLORS.accentSoft} />;
           })}
           <path d={path} fill="none" stroke={COLORS.accent} strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"
-            strokeDasharray={pathLength} strokeDashoffset={pathLength * (1 - draw)} style={{filter: `drop-shadow(0 0 10px rgba(${COLORS.accentRgb},.6))`}} />
+            strokeDasharray={pathLength} strokeDashoffset={pathLength * (1 - draw)} />
           <circle cx="730" cy="16" r={11 * ease(frame, 48, 56)} fill={COLORS.accent} />
         </svg>
         <Footer text={props.footer} at={toSceneFrame(props.footerAt)} />
@@ -292,15 +292,16 @@ export const Card = ({start, ...props}) => {
       <Eyebrow>{props.eyebrow}</Eyebrow>
       <div style={{marginTop: 8}}>
         {props.steps.map((step, i) => {
-          const startFrame = toSceneFrame(step.at);
-          const opacity = ease(frame, startFrame, startFrame + 10);
-          const check = ease(frame, startFrame + 6, startFrame + 16);
+          // dòng chưa được nói thì chưa chiếm chỗ; dòng hiện đặc trước từ khoá 2 khung rồi trượt từ trái; vòng số nảy rồi tô cam (library/motion.js)
+          const startFrame = toSceneFrame(step.at) - 2;
+          if (frame < startFrame - 1) return null;
+          const check = ease(frame, startFrame + 6, startFrame + 10);
           return (
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 26, padding: '16px 0',
-              borderBottom: i < props.steps.length - 1 ? `2px solid ${COLORS.line}` : 'none',
-              opacity: 0.25 + 0.75 * opacity, transform: `translateX(${(1 - opacity) * -20}px)`}}>
-              <div style={{width: 68, height: 68, borderRadius: 34, flexShrink: 0, display: 'flex', alignItems: 'center',
-                justifyContent: 'center', background: check > 0.5 ? COLORS.accent : 'transparent', border: `3px solid ${opacity > 0.5 ? COLORS.accent : COLORS.dim}`,
+              borderBottom: i < props.steps.length - 1 && frame >= toSceneFrame(props.steps[i + 1].at) - 3 ? `2px solid ${COLORS.line}` : 'none',
+              ...reveal(frame, startFrame, {distance: 28, direction: 'right'})}}>
+              <div style={{width: 68, height: 68, borderRadius: 34, flexShrink: 0, display: 'flex', alignItems: 'center', ...reveal(frame, startFrame + 2, {kind: 'pop'}),
+                justifyContent: 'center', background: check > 0.5 ? COLORS.accent : 'transparent', border: `3px solid ${COLORS.accent}`,
                 fontFamily: HEAD, fontWeight: 800, fontSize: String(step.number ?? i + 1).length > 1 ? 32 : 42, color: check > 0.5 ? COLORS.background : COLORS.muted}}>{step.number ?? i + 1}</div>
               <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 42, color: COLORS.text}}>{step.text}</div>
             </div>
@@ -313,12 +314,12 @@ export const Card = ({start, ...props}) => {
       <Eyebrow>{props.eyebrow}</Eyebrow>
       <div style={{marginTop: 10}}>
         {props.rows.map((row, i) => {
-          const startFrame = toSceneFrame(row.at);
-          const opacity = ease(frame, startFrame, startFrame + 10);
+          const startFrame = toSceneFrame(row.at) - 2;   // dòng chưa được nói thì chưa chiếm chỗ; hiện đặc rồi trượt từ trái
+          if (frame < startFrame - 1) return null;
           return (
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 24, padding: '16px 0',
-              borderBottom: i < props.rows.length - 1 ? `2px solid ${COLORS.line}` : 'none',
-              opacity: 0.2 + 0.8 * opacity, transform: `translateX(${(1 - opacity) * -24}px)`}}>
+              borderBottom: i < props.rows.length - 1 && frame >= toSceneFrame(props.rows[i + 1].at) - 3 ? `2px solid ${COLORS.line}` : 'none',
+              ...reveal(frame, startFrame, {distance: 28, direction: 'right'})}}>
               <div style={{width: 190, flexShrink: 0, fontFamily: BODY, fontWeight: 700, fontSize: 28, letterSpacing: 2,
                 color: row.highlighted ? COLORS.accent : COLORS.muted}}>{row.tag}</div>
               <div>
@@ -391,7 +392,7 @@ export const ListItem = ({number, of, text}) => {
     <AbsoluteFill style={{opacity}}>
       <div style={{position: 'absolute', left: SAFE.left, width: SAFE_WIDTH, top: 1110, display: 'flex', alignItems: 'center', gap: 26}}>
         <div style={{flex: '0 0 auto', width: 150, height: 150, borderRadius: 75, background: COLORS.accent, display: 'flex', alignItems: 'center',
-          justifyContent: 'center', transform: `scale(${progress})`, boxShadow: `0 0 40px rgba(${COLORS.accentRgb},0.5)`}}>
+          justifyContent: 'center', transform: `scale(${progress})`, boxShadow: cardShadow(1080, COLORS.shadowRgb, COLORS.shadowOpacity)}}>
           <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 104, lineHeight: 1, color: COLORS.background, paddingTop: 8}}>{n}</div>
         </div>
         <div style={{display: 'flex', flexDirection: 'column', gap: 6, transform: `translateX(${(1 - ease(frame, 2, 12)) * 30}px)`}}>

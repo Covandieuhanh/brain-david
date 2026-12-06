@@ -8,33 +8,36 @@
 //   start: giây bắt đầu cảnh (cùng hệ giây với items[].at) — khung dựng truyền sẵn
 // Vùng vẽ: dọc 10%–56% chiều cao (chừa đáy cho phụ đề + nút nền tảng) · ngang 12%–80% (dưới dấu góc, trên phụ đề); tự cân theo khung dọc / ngang.
 import React from 'react';
-import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {BODY, COLORS, HEAD, ease} from './design-tokens';
+import {CARD_RADIUS_RATIO, LEAD_FRAMES, cardShadow, leave, reveal} from './motion';
 import {Icon} from './icons';
 import {SceneBackground, useBackground} from './scene-background';
 
 const clampOptions = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
-const Arrow = ({size, opacity, flip}) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={COLORS.accent} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"
-    style={{opacity, transform: flip ? 'scaleX(-1)' : 'none'}}><path d="M4 12h15M13 6l6 6-6 6" strokeDasharray="30" strokeDashoffset={30 * (1 - opacity)} /></svg>
+// Mũi tên vẽ nét trước khi hình kế tiếp hiện (luật nét trước, số sau): draw 0 → 1, không mờ dần.
+const Arrow = ({size, draw, flip}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={COLORS.accent} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"
+    style={{opacity: draw > 0 ? 1 : 0, transform: flip ? 'scaleX(-1)' : 'none'}}><path d="M4 12h15M13 6l6 6-6 6" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} /></svg>
 );
-const Mark = ({good, size, opacity}) => (
-  <div style={{position: 'absolute', right: -size * 0.08, top: -size * 0.08, width: size * 0.34, height: size * 0.34, borderRadius: size, opacity,
-    background: good ? COLORS.good : COLORS.bad, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${opacity})`,
-    boxShadow: `0 0 30px ${good ? 'rgba(61,220,132,0.5)' : 'rgba(255,77,77,0.5)'}`}}>
+// Dấu nên / tránh: vật nhỏ nên nảy (vượt 6 % rồi đứng), không phát sáng.
+const Mark = ({good, size, motion}) => (
+  <div style={{position: 'absolute', right: -size * 0.08, top: -size * 0.08, width: size * 0.34, height: size * 0.34, borderRadius: size, ...motion,
+    background: good ? COLORS.good : COLORS.bad, display: 'flex', alignItems: 'center', justifyContent: 'center',
+    boxShadow: cardShadow(size, COLORS.shadowRgb, 0.35)}}>
     <svg width={size * 0.22} height={size * 0.22} viewBox="0 0 24 24" fill="none" stroke={COLORS.background} strokeWidth="3.4" strokeLinecap="round">
       {good ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <path d="M6 6l12 12M18 6L6 18" />}</svg>
   </div>
 );
 
 // KIỂU VÀO theo ý của câu (khối 07 — không để mọi cảnh cùng "trồi lên"): 1 hình = phóng tại chỗ · nhân quả = đi theo hướng đọc ·
-// so sánh = hai phía tiến vào · danh sách = trồi lên lần lượt. Hình đã vào là ĐỨNG YÊN (không lơ lửng, không vòng xoay).
-const enter = (mode, i, progress, iconSize) => {
-  const offset = (1 - progress) * iconSize * 0.22;
-  if (mode === 'flow') return `translateX(${-offset}px)`;
-  if (mode === 'versus') return `translateX(${i === 0 ? -offset : offset}px)`;
-  if (mode === 'list') return `translateY(${offset}px)`;
-  return `scale(${0.82 + 0.18 * progress})`;
+// so sánh = hai phía tiến vào · danh sách = trồi lên lần lượt. Mọi kiểu hiện đặc trong 2 khung (motion.js); hình đã vào là ĐỨNG YÊN.
+const enter = (mode, i, frame, startFrame, shortSide) => {
+  const distance = shortSide * 0.035;
+  if (mode === 'flow') return reveal(frame, startFrame, {distance, direction: 'right'});
+  if (mode === 'versus') return reveal(frame, startFrame, {distance, direction: i === 0 ? 'right' : 'left'});
+  if (mode === 'list') return reveal(frame, startFrame, {distance, direction: 'up'});
+  return reveal(frame, startFrame, {kind: 'grow'});
 };
 
 export const Illustration = ({mode = 'single', items = [], label = '', counter = null, start = 0, lengthInFrames, compact = false, surface = true}) => {   // surface=false: không vẽ nền (lồng trong bố cục Layout)   // compact: chừa giữa khung cho chữ chính
@@ -44,40 +47,39 @@ export const Illustration = ({mode = 'single', items = [], label = '', counter =
   const relativeFrame = (seconds) => Math.round(((seconds ?? start) - start) * fps);
   const isLandscape = videoWidth > videoHeight, shortSide = Math.min(videoWidth, videoHeight);
   const {backgroundStyle} = useBackground();
-  const fadeOut = interpolate(frame, [lengthFrames - 5, lengthFrames], [1, 0], clampOptions);   // ra ngắn hơn vào ~40% (vào 8 khung · ra 5 khung)
+  const exitOpacity = leave(frame, lengthFrames, 5);   // vào bằng cắt cảnh, ra trong 5 khung (nhanh hơn vào)
   const count = Math.max(1, items.length);
   // khung ngang (podcast 1920×1080): hình nhỏ hơn để cả dấu ✓/✗ + nhãn nằm gọn trong vùng vẽ (2026-11-05: bản cũ bị cắt mép trên)
   const iconSize = compact ? shortSide * 0.36 : mode === 'count' ? shortSide * (isLandscape ? 0.22 : 0.5) : mode === 'single' ? shortSide * (isLandscape ? 0.34 : 0.5) : count === 2 ? shortSide * (isLandscape ? 0.26 : 0.36) : shortSide * (isLandscape ? 0.2 : 0.24);
   const icon = (item, i) => {
-    const startFrame = relativeFrame(item.at), progress = spring({frame: frame - startFrame, fps, config: {damping: 14, stiffness: 150, mass: 0.7}});
+    // hình vào trước từ khoá LEAD_FRAMES khung để rõ hẳn đúng lúc từ được nói; nhãn theo sau 3 khung
+    const startFrame = relativeFrame(item.at) - LEAD_FRAMES, motion = enter(mode, i, frame, startFrame, shortSide);
     const dim = mode === 'versus' && item.good === false ? 0.55 : 1;
+    const labelMotion = reveal(frame, startFrame + 3, {distance: iconSize * 0.06, direction: 'up'});
     return (
-      <div key={i} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: iconSize * 0.1, opacity: Math.min(1, progress * 1.3) * dim,
-        transform: enter(mode, i, progress, iconSize)}}>
-        <div style={{position: 'relative', width: iconSize, height: iconSize}}>
-          <svg width={iconSize} height={iconSize} style={{position: 'absolute', inset: 0}}>
-            <circle cx={iconSize / 2} cy={iconSize / 2} r={iconSize * 0.47} fill={`rgba(${COLORS.accentRgb},0.07)`} stroke={COLORS.accent} strokeOpacity={0.32} strokeWidth={2}
-              strokeDasharray={`${iconSize * 0.06} ${iconSize * 0.05}`} />
-          </svg>
-          <div style={{position: 'absolute', left: iconSize * 0.18, top: iconSize * 0.18, filter: `drop-shadow(0 0 22px rgba(${COLORS.accentRgb},0.45))`}}>
-            <Icon name={item.icon} size={iconSize * 0.64} at={startFrame} stroke={iconSize > 400 ? 2.6 : 3} />
+      <div key={i} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: iconSize * 0.12, opacity: motion.opacity * dim, transform: motion.transform}}>
+        {/* ô biểu tượng: thẻ đặc bo góc khoảng 3 % cạnh ngắn, bóng mềm lệch xuống; không vòng nét đứt, không phát sáng */}
+        <div style={{position: 'relative', width: iconSize, height: iconSize, borderRadius: Math.max(iconSize * 0.14, shortSide * CARD_RADIUS_RATIO), background: COLORS.card,
+          border: `2px solid ${COLORS.line}`, boxSizing: 'border-box', boxShadow: cardShadow(shortSide, COLORS.shadowRgb, COLORS.shadowOpacity)}}>
+          <div style={{position: 'absolute', left: iconSize * 0.2, top: iconSize * 0.2}}>
+            <Icon name={item.icon} size={iconSize * 0.6} at={startFrame} stroke={iconSize > 400 ? 2.6 : 3} />
           </div>
-          {mode === 'versus' && typeof item.good === 'boolean' && <Mark good={item.good} size={iconSize} opacity={ease(frame, startFrame + 14, startFrame + 22)} />}
+          {mode === 'versus' && typeof item.good === 'boolean' && <Mark good={item.good} size={iconSize} motion={reveal(frame, startFrame + 12, {kind: 'pop'})} />}
         </div>
-        {item.label && <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: Math.round(iconSize * (count > 2 ? 0.2 : 0.16)), color: COLORS.text,
-          textTransform: COLORS.headingCase, letterSpacing: 1, opacity: ease(frame, startFrame + 8, startFrame + 16), textAlign: 'center', maxWidth: iconSize * 1.3}}>{item.label}</div>}
+        {item.label && <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: Math.round(iconSize * (count > 2 ? 0.22 : 0.18)), lineHeight: 1.1, paddingTop: '0.1em', color: COLORS.text,
+          textTransform: COLORS.headingCase, letterSpacing: 1, textAlign: 'center', maxWidth: iconSize * 1.4, ...labelMotion}}>{item.label}</div>}
       </div>
     );
   };
   // số chạy (count): đúng con số người nói, chạy trong `dur` giây từ `at`
   let numberElement = null;
   if (mode === 'count' && counter) {
-    const startFrame = relativeFrame(counter.at), durationFrames = Math.round((counter.duration || 1.2) * fps);
+    const startFrame = relativeFrame(counter.at) - LEAD_FRAMES, durationFrames = Math.round((counter.duration || 0.5) * fps);   // số chạy đuôi dài khoảng 15 khung
     const value = Math.round(interpolate(frame, [startFrame, startFrame + durationFrames], [counter.from || 0, counter.to], {...clampOptions, easing: (x) => 1 - Math.pow(1 - x, 3)}));
     numberElement = (
-      <div style={{display: 'flex', alignItems: 'baseline', gap: shortSide * 0.02, opacity: ease(frame, startFrame, startFrame + 6)}}>
+      <div style={{display: 'flex', alignItems: 'baseline', gap: shortSide * 0.02, ...reveal(frame, startFrame, {kind: 'pop'})}}>
         <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: shortSide * (isLandscape ? 0.17 : 0.3), lineHeight: 1, color: COLORS.accent,
-          fontVariantNumeric: 'tabular-nums', textShadow: `0 0 60px rgba(${COLORS.accentRgb},0.35)`}}>{value.toLocaleString('vi-VN')}</div>
+          fontVariantNumeric: 'tabular-nums'}}>{value.toLocaleString('vi-VN')}</div>
         {counter.unit && <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: shortSide * (isLandscape ? 0.06 : 0.08), color: COLORS.text, textTransform: COLORS.headingCase}}>{counter.unit}</div>}
       </div>
     );
@@ -87,10 +89,9 @@ export const Illustration = ({mode = 'single', items = [], label = '', counter =
   // list 4–5 hình ở khung dọc: lưới 2 cột (một cột tràn khỏi vùng vẽ — vlog VF3 2026-11-05); khung ngang / ≤ 3 hình: một hàng
   const grid = mode === 'list' && !isLandscape && count > 3;
   return (
-    <AbsoluteFill style={{opacity: Math.min(ease(frame, 0, 8), fadeOut)}}>
+    <AbsoluteFill style={{opacity: exitOpacity}}>
       {surface && backgroundStyle && <SceneBackground />}
       {surface && !backgroundStyle && <AbsoluteFill style={{background: COLORS.background}} />}
-      {surface && !backgroundStyle && <AbsoluteFill style={{background: `radial-gradient(circle at 50% ${isLandscape ? 42 : 38}%, rgba(${COLORS.accentRgb},0.2), transparent 60%)`}} />}
       <div style={{position: 'absolute', left: videoWidth * 0.06, right: videoWidth * 0.06, top: compact ? videoHeight * 0.115 : videoHeight * (isLandscape ? 0.12 : 0.1), height: compact ? videoHeight * 0.235 : videoHeight * (isLandscape ? 0.68 : 0.46), display: 'flex', flexDirection: 'column',
         alignItems: 'center', justifyContent: 'center', gap: shortSide * 0.05}}>
         {numberElement}
@@ -98,18 +99,18 @@ export const Illustration = ({mode = 'single', items = [], label = '', counter =
           justifyContent: 'center', gap: shortSide * 0.035, ...(grid ? {width: iconSize * 2.7 + shortSide * 0.035, rowGap: shortSide * 0.02} : {})}}>
           {items.map((item, i) => (
             <React.Fragment key={i}>
-              {mode === 'flow' && i > 0 && <Arrow size={iconSize * 0.32} opacity={ease(frame, relativeFrame(item.at) - 6, relativeFrame(item.at) + 4)} />}
+              {mode === 'flow' && i > 0 && <Arrow size={iconSize * 0.32} draw={ease(frame, relativeFrame(item.at) - LEAD_FRAMES - 10, relativeFrame(item.at) - LEAD_FRAMES)} />}
               {mode === 'versus' && i > 0 && <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: iconSize * 0.22, color: COLORS.muted,
-                opacity: ease(frame, relativeFrame(item.at) - 6, relativeFrame(item.at))}}>VS</div>}
+                ...reveal(frame, relativeFrame(item.at) - LEAD_FRAMES - 4, {kind: 'pop'})}}>VS</div>}
               {icon(item, i)}
             </React.Fragment>
           ))}
         </div>
-        {label && <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: shortSide * 0.018,
-          opacity: ease(frame, first + 10, first + 20), transform: `translateY(${(1 - ease(frame, first + 10, first + 20)) * 20}px)`}}>
-          <div style={{width: shortSide * 0.12 * ease(frame, first + 12, first + 26), height: 6, borderRadius: 3, background: COLORS.accent}} />
+        {label && <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: shortSide * 0.018}}>
+          {/* nét gạch vẽ trước, chữ nhãn hiện sau (luật nét trước, số sau) */}
+          <div style={{width: shortSide * 0.12 * ease(frame, first + 6, first + 16), height: 6, borderRadius: 3, background: COLORS.accent}} />
           <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: shortSide * (isLandscape ? 0.07 : 0.085), lineHeight: 1.1, paddingTop: '0.1em', color: COLORS.text,
-            textTransform: COLORS.headingCase, textAlign: 'center'}}>{label}</div>
+            textTransform: COLORS.headingCase, textAlign: 'center', ...reveal(frame, first + 14, {distance: shortSide * 0.025})}}>{label}</div>
         </div>}
       </div>
     </AbsoluteFill>

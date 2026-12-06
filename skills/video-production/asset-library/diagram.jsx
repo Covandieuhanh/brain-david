@@ -23,6 +23,7 @@ import {AbsoluteFill, Easing, Img, interpolate, interpolateColors, spring, stati
 import {BODY, COLORS, HEAD, ease} from './design-tokens';
 import {Icon} from './icons';
 import {SceneBackground, useBackground} from './scene-background';
+import {CARD_RADIUS_RATIO, LEAD_FRAMES, cardShadow, leave, springConfig} from './motion';
 
 const clampOptions = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 const HEADING_TEXT = {textTransform: 'uppercase', fontFamily: HEAD, fontWeight: 800, lineHeight: 1.15, paddingTop: '0.12em'};
@@ -34,8 +35,10 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
   const lengthFrames = lengthInFrames || durationInFrames;
   const isLandscape = videoWidth > videoHeight, shortSide = Math.min(videoWidth, videoHeight);
   const relativeFrame = (seconds) => Math.round(((seconds ?? start) - start) * fps);
-  const springIn = (startFrame) => spring({frame: frame - startFrame, fps, config: {damping: 15, stiffness: 140, mass: 0.7}});
-  const fadeOut = interpolate(frame, [lengthFrames - 5, lengthFrames], [1, 0], clampOptions);   // ra ngắn hơn vào ~40%
+  // khối vào trước từ khoá LEAD_FRAMES khung, lò xo không nảy (khối lớn), hiện đặc: độ rõ = Math.min(1, progress * 12) đạt đủ trong khoảng 2 khung
+  const springIn = (startFrame) => spring({frame: frame - (startFrame - LEAD_FRAMES), fps, config: springConfig(1)});
+  const exitOpacity = leave(frame, lengthFrames, 5);   // vào bằng cắt cảnh, ra trong 5 khung
+  const radius = shortSide * CARD_RADIUS_RATIO;   // bo góc thẻ chung khoảng 3 % cạnh ngắn
   const area = {left: videoWidth * 0.07, width: videoWidth * 0.86, top: videoHeight * (isLandscape ? 0.12 : 0.1), height: videoHeight * (isLandscape ? 0.68 : 0.46)};
   const areaWidth = area.width, areaHeight = area.height;
   const headingSize = label ? shortSide * (isLandscape ? 0.06 : 0.07) : 0;
@@ -48,10 +51,10 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
     body = items.map((item, i) => {
       const progress = springIn(relativeFrame(item.at)), rowWidth = areaWidth * (0.58 + 0.42 * (count === 1 ? 1 : i / (count - 1))), highlighted = singlePoint ? i === currentIndex : i === 0;
       return (
-        <div key={i} style={{position: 'absolute', left: (areaWidth - rowWidth) / 2, top: i * (rowHeight + gap), width: rowWidth, height: rowHeight, borderRadius: rowHeight * 0.22,
+        <div key={i} style={{position: 'absolute', left: (areaWidth - rowWidth) / 2, top: i * (rowHeight + gap), width: rowWidth, height: rowHeight, borderRadius: Math.min(radius, rowHeight * 0.3),
           background: highlighted ? COLORS.accent : `rgba(${COLORS.accentRgb},${0.1 + 0.1 * (count - 1 - i) / Math.max(1, count - 1)})`, border: `2px solid ${singlePoint && !highlighted ? `rgba(${COLORS.accentRgb},0.4)` : COLORS.accent}`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: rowHeight * 0.35, opacity: Math.min(1, progress * 1.4),
-          transform: `scaleX(${0.6 + 0.4 * progress})`}}>
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: rowHeight * 0.35, opacity: Math.min(1, progress * 12),
+          transform: `scaleX(${0.86 + 0.14 * progress})`}}>
           {item.value && <div style={{...HEADING_TEXT, fontSize: rowHeight * 0.56, color: highlighted ? COLORS.background : COLORS.accent, fontVariantNumeric: 'tabular-nums'}}>{item.value}</div>}
           <div style={{...HEADING_TEXT, fontSize: Math.min(rowHeight * 0.34, rowWidth * 0.6 / Math.max(4, (item.label || '').length * 0.5)), color: highlighted ? COLORS.background : singlePoint ? COLORS.muted : COLORS.text, whiteSpace: 'nowrap'}}>{item.label}</div>
         </div>
@@ -65,7 +68,7 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
         <React.Fragment key={i}>
           <div style={{position: 'absolute', left: centerX - radius, top: centerY - radius, width: radius * 2, height: radius * 2, borderRadius: radius,
             border: `${i === 0 ? 0 : 3}px solid ${COLORS.accent}`, background: i === 0 ? COLORS.accent : 'transparent',
-            opacity: Math.min(1, progress * 1.3) * (i === 0 ? 1 : 0.35 + 0.65 * (1 - i / count)), transform: `scale(${0.7 + 0.3 * progress})`}} />
+            opacity: Math.min(1, progress * 12) * (i === 0 ? 1 : 0.35 + 0.65 * (1 - i / count)), transform: `scale(${0.7 + 0.3 * progress})`}} />
           <div style={{position: 'absolute', left: centerX - radius, width: radius * 2, top: i === 0 ? centerY - outerRadius * 0.08 : centerY - radius + outerRadius * 0.06, textAlign: 'center',
             ...HEADING_TEXT, fontSize: outerRadius * (i === 0 ? 0.13 : 0.1), color: i === 0 ? COLORS.background : COLORS.text, opacity: ease(frame, relativeFrame(item.at) + 6, relativeFrame(item.at) + 14)}}>{item.label}</div>
         </React.Fragment>
@@ -82,12 +85,12 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
           const x = count === 1 ? areaWidth / 2 : padding + i * step, progress = springIn(relativeFrame(item.at)), isCurrent = i === items.filter((other) => frame >= relativeFrame(other.at)).length - 1;
           const dotSize = shortSide * (isLandscape ? 0.045 : 0.05);
           return (
-            <div key={i} style={{position: 'absolute', left: x - areaWidth * 0.12, width: areaWidth * 0.24, top: 0, height: bodyHeight, opacity: Math.min(1, progress * 1.4)}}>
+            <div key={i} style={{position: 'absolute', left: x - areaWidth * 0.12, width: areaWidth * 0.24, top: 0, height: bodyHeight, opacity: Math.min(1, progress * 12)}}>
               {item.value && <div style={{position: 'absolute', bottom: bodyHeight - y + dotSize, width: '100%', textAlign: 'center', ...HEADING_TEXT,
                 fontSize: shortSide * (isLandscape ? 0.075 : 0.085), color: isCurrent ? COLORS.accent : COLORS.text}}>{item.value}</div>}
               <div style={{position: 'absolute', left: areaWidth * 0.12 - dotSize / 2, top: y - dotSize / 2, width: dotSize, height: dotSize, borderRadius: dotSize,
                 background: isCurrent ? COLORS.accent : COLORS.background, border: `4px solid ${COLORS.accent}`, transform: `scale(${progress})`,
-                boxShadow: isCurrent ? `0 0 30px ${COLORS.accent}` : 'none'}} />
+                boxShadow: 'none'}} />
               <div style={{position: 'absolute', top: y + dotSize, width: '100%', textAlign: 'center', ...HEADING_TEXT, fontSize: shortSide * (isLandscape ? 0.036 : 0.04),
                 color: COLORS.text}}>{item.label}{item.subtext && <div style={{fontFamily: BODY, fontWeight: 500, textTransform: 'none', fontSize: '0.7em',
                   color: COLORS.muted, marginTop: 6}}>{item.subtext}</div>}</div>
@@ -136,9 +139,9 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
       if (!item) return null;
       const progress = springIn(relativeFrame(item.at));
       return (
-        <div style={{position: 'absolute', left: x, top: y, width: panelWidth, height: panelHeight, borderRadius: shortSide * 0.03, opacity: Math.min(1, progress * 1.3) * (after ? 1 : 0.6),
+        <div style={{position: 'absolute', left: x, top: y, width: panelWidth, height: panelHeight, borderRadius: radius, opacity: Math.min(1, progress * 12) * (after ? 1 : 0.6),
           background: after ? `rgba(${COLORS.accentRgb},0.14)` : `rgba(${COLORS.lightRgb},0.05)`, border: `3px solid ${after ? COLORS.accent : COLORS.dim}`,
-          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: panelHeight * 0.06, transform: `translateY(${(1 - progress) * 40}px)`}}>
+          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: panelHeight * 0.06, transform: `translateY(${(1 - progress) * shortSide * 0.03}px)`, boxShadow: cardShadow(shortSide, COLORS.shadowRgb, COLORS.shadowOpacity)}}>
           {item.icon && <Icon name={item.icon} size={panelHeight * 0.32} at={relativeFrame(item.at)} stroke={3} />}
           <div style={{...HEADING_TEXT, fontSize: panelHeight * 0.13, color: after ? COLORS.accent : COLORS.text, textAlign: 'center', padding: '0 4%'}}>{item.label}</div>
           {item.subtext && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: panelHeight * 0.065, color: COLORS.muted, textAlign: 'center', padding: '0 6%'}}>{item.subtext}</div>}
@@ -164,10 +167,10 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
       const rowWidth = areaWidth * (1 - 0.3 * (count === 1 ? 0 : i / (count - 1))), x = (areaWidth - rowWidth) / 2, y = (count - 1 - i) * (rowHeight + gap);
       return (
         <React.Fragment key={i}>
-          <div style={{position: 'absolute', left: x, top: y, width: rowWidth, height: rowHeight, borderRadius: rowHeight * 0.16, border: `3px dashed ${COLORS.dim}`, boxSizing: 'border-box'}} />
-          <div style={{position: 'absolute', left: x, top: y, width: rowWidth, height: rowHeight, borderRadius: rowHeight * 0.16, boxSizing: 'border-box',
-            background: isCurrent ? COLORS.accent : `rgba(${COLORS.accentRgb},0.16)`, border: `2px solid ${COLORS.accent}`, opacity: Math.min(1, progress * 1.4),
-            transform: `translateY(${(1 - progress) * rowHeight * 0.45}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+          <div style={{position: 'absolute', left: x, top: y, width: rowWidth, height: rowHeight, borderRadius: Math.min(radius, rowHeight * 0.3), background: `rgba(${COLORS.lightRgb},0.05)`, border: `2px solid ${COLORS.line}`, boxSizing: 'border-box'}} />
+          <div style={{position: 'absolute', left: x, top: y, width: rowWidth, height: rowHeight, borderRadius: Math.min(radius, rowHeight * 0.3), boxSizing: 'border-box',
+            background: isCurrent ? COLORS.accent : `rgba(${COLORS.accentRgb},0.16)`, border: `2px solid ${COLORS.accent}`, opacity: Math.min(1, progress * 12),
+            transform: `translateY(${(1 - progress) * rowHeight * 0.25}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
             <div style={{...HEADING_TEXT, fontSize: fit(item.label, rowWidth * 0.88, rowHeight * 0.42), color: isCurrent ? COLORS.background : COLORS.text, whiteSpace: 'nowrap'}}>{item.label}</div>
             {item.subtext && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: rowHeight * 0.15, color: isCurrent ? COLORS.background : COLORS.muted}}>{item.subtext}</div>}
           </div>
@@ -178,25 +181,23 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
     const [beforeItem, afterItem] = items, beforeStart = relativeFrame(beforeItem?.at), afterStart = afterItem ? relativeFrame(afterItem.at) : 1e9, enterProgress = springIn(beforeStart);
     const flip = interpolate(frame, [afterStart, afterStart + 12], [0, 1], {...clampOptions, easing: Easing.inOut(Easing.quad)}), swapProgress = ease(frame, afterStart, afterStart + 5);
     const circleSize = Math.min(areaWidth, bodyHeight) * 0.62, centerX = areaWidth / 2, centerY = circleSize / 2 + bodyHeight * 0.02, ringColor = interpolateColors(flip, [0, 1], [COLORS.dim, COLORS.accent]);
-    const nameLabel = (item, shown, blur) => item && (
-      <div style={{position: 'absolute', left: 0, width: areaWidth, top: circleSize + bodyHeight * 0.07, textAlign: 'center', opacity: shown, filter: `blur(${blur}px)`}}>
+    const nameLabel = (item, shown, offset) => item && (   // đổi nhãn: nhãn cũ tắt, nhãn mới hiện đặc rồi trượt lên, không mờ nhoè
+      <div style={{position: 'absolute', left: 0, width: areaWidth, top: circleSize + bodyHeight * 0.07, textAlign: 'center', opacity: shown, transform: `translateY(${offset}px)`}}>
         <div style={{...HEADING_TEXT, fontSize: fit(item.label, areaWidth * 0.94, shortSide * (isLandscape ? 0.075 : 0.095)), color: item === afterItem ? COLORS.accent : COLORS.text}}>{item.label}</div>
         {item.subtext && <div style={{fontFamily: BODY, fontWeight: 600, fontSize: shortSide * 0.032, color: COLORS.muted, marginTop: shortSide * 0.008}}>{item.subtext}</div>}
       </div>
     );
     body = (
       <>
-        <div style={{position: 'absolute', left: centerX - circleSize * 1.5, top: centerY - circleSize * 1.5, width: circleSize * 3, height: circleSize * 3, borderRadius: circleSize * 1.5,
-          background: `radial-gradient(circle, rgba(${COLORS.accentRgb},0.3), transparent 68%)`, opacity: flip, transform: `scale(${0.25 + 0.75 * flip})`}} />
         <div style={{position: 'absolute', left: centerX - circleSize / 2, top: centerY - circleSize / 2, width: circleSize, height: circleSize, borderRadius: circleSize, boxSizing: 'border-box', border: `4px solid ${ringColor}`,
-          background: flip > 0 ? `rgba(${COLORS.accentRgb},${0.12 * flip})` : `rgba(${COLORS.lightRgb},0.04)`, opacity: Math.min(1, enterProgress * 1.4), transform: `scale(${0.85 + 0.15 * enterProgress})`}}>
+          background: flip > 0 ? `rgba(${COLORS.accentRgb},${0.12 * flip})` : `rgba(${COLORS.lightRgb},0.04)`, opacity: Math.min(1, enterProgress * 12), transform: `scale(${0.85 + 0.15 * enterProgress})`}}>
           {beforeItem?.icon && <div style={{position: 'absolute', left: circleSize * 0.18, top: circleSize * 0.18, opacity: afterItem?.icon ? 1 - swapProgress : 1, filter: `grayscale(${1 - flip}) brightness(${0.75 + 0.25 * flip})`}}>
             <Icon name={beforeItem.icon} size={circleSize * 0.64} at={beforeStart} stroke={2.8} /></div>}
           {afterItem?.icon && frame >= afterStart && <div style={{position: 'absolute', left: circleSize * 0.18, top: circleSize * 0.18, opacity: swapProgress}}>
             <Icon name={afterItem.icon} size={circleSize * 0.64} at={afterStart} stroke={2.8} /></div>}
         </div>
-        {nameLabel(beforeItem, Math.min(1, enterProgress * 1.4) * (1 - swapProgress), 8 * swapProgress)}
-        {nameLabel(afterItem, swapProgress, 8 * (1 - swapProgress))}
+        {nameLabel(beforeItem, Math.min(1, enterProgress * 12) * (swapProgress > 0 ? 0 : 1), 0)}
+        {nameLabel(afterItem, swapProgress > 0 ? 1 : 0, (1 - swapProgress) * shortSide * 0.03)}
       </>
     );
   } else if (mode === 'handoff') {   // việc rời bên giao, đi theo đường cong (đường cam chạy theo), lọt vào bên nhận rồi nằm lại; bên giao nhẹ dần
@@ -210,7 +211,7 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
     const ripple = landedItems.length ? ease(frame, lastLanding, lastLanding + 16) : 1;
     const lighten = movedItems.length ? landedItems.length / movedItems.length : 0;
     const node = (item, x, after, nodeScale = 1, nodeOpacity = 1) => (
-      <div style={{position: 'absolute', left: x, top: nodeTop, width: nodeSize, opacity: nodeOpacity * Math.min(1, springIn(relativeFrame(item.at)) * 1.4)}}>
+      <div style={{position: 'absolute', left: x, top: nodeTop, width: nodeSize, opacity: nodeOpacity * Math.min(1, springIn(relativeFrame(item.at)) * 12)}}>
         <div style={{position: 'relative', width: nodeSize, height: nodeSize, borderRadius: nodeSize, boxSizing: 'border-box', border: `4px solid ${after ? COLORS.accent : COLORS.dim}`,
           background: after ? `rgba(${COLORS.accentRgb},0.14)` : `rgba(${COLORS.lightRgb},0.05)`, transform: `scale(${nodeScale})`}}>
           {item.icon && <div style={{position: 'absolute', left: nodeSize * 0.2, top: nodeSize * 0.2}}><Icon name={item.icon} size={nodeSize * 0.6} at={relativeFrame(item.at)} stroke={3} /></div>}
@@ -255,12 +256,12 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
           );
         })}
         <div style={{position: 'absolute', left: receiverX - nodeSize * 0.1, width: nodeSize * 1.2, top: nodeTop + nodeSize * 1.38, display: 'flex', justifyContent: 'center', gap: nodeSize * 0.05}}>
-          {landedItems.map((item, i) => { const progress = springIn(landingFrame(item)); return <div key={i} style={{opacity: Math.min(1, progress * 1.4), transform: `scale(${0.6 + 0.4 * progress})`}}><Icon name={item.icon} size={nodeSize * 0.24} at={-99} stroke={4} /></div>; })}
+          {landedItems.map((item, i) => { const progress = springIn(landingFrame(item)); return <div key={i} style={{opacity: Math.min(1, progress * 12), transform: `scale(${0.6 + 0.4 * progress})`}}><Icon name={item.icon} size={nodeSize * 0.24} at={-99} stroke={4} /></div>; })}
         </div>
-        {movedItems.map((item, i) => {   // tên việc: đổi bằng mờ nhoè ngắn, không đè lên nhau
+        {movedItems.map((item, i) => {   // tên việc: đổi bằng hiện đặc và trượt ngắn, không đè lên nhau
           const next = movedItems[i + 1], opacity = ease(frame, relativeFrame(item.at) - 6, relativeFrame(item.at) + 2) * (next ? 1 - ease(frame, relativeFrame(next.at) - 8, relativeFrame(next.at) - 4) : 1);
           return opacity > 0 && <div key={i} style={{position: 'absolute', left: 0, width: areaWidth, top: nodeTop + nodeSize * 1.74, textAlign: 'center', ...HEADING_TEXT,
-            fontSize: fit(item.label, areaWidth * 0.92, shortSide * (isLandscape ? 0.07 : 0.085)), color: COLORS.text, opacity, filter: `blur(${(1 - opacity) * 8}px)`}}>{item.label}</div>;
+            fontSize: fit(item.label, areaWidth * 0.92, shortSide * (isLandscape ? 0.07 : 0.085)), color: COLORS.text, opacity: opacity > 0.15 ? 1 : 0, transform: `translateY(${(1 - opacity) * shortSide * 0.025}px)`}}>{item.label}</div>;
         })}
       </>
     );
@@ -283,7 +284,7 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
           <div style={{position: 'absolute', left: startPoint[0] - (vertical ? 2 : 0), top: startPoint[1] - (vertical ? 0 : 2), width: vertical ? 4 : headX - startPoint[0], height: vertical ? headY - startPoint[1] : 4,
             borderRadius: 2, background: COLORS.accent, opacity: shown ? 1 : 0}} />
           {shown && fraction < 1 && <div style={{position: 'absolute', left: headX - dotRadius, top: headY - dotRadius, width: dotRadius * 2, height: dotRadius * 2, borderRadius: dotRadius,
-            background: COLORS.accent, boxShadow: `0 0 ${dotRadius * 3}px ${COLORS.accent}`}} />}
+            background: COLORS.accent}} />}
         </React.Fragment>
       );
     });
@@ -291,11 +292,11 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
       const startFrame = relativeFrame(item.at), progress = springIn(startFrame), isCurrent = i === currentIndex, isPast = i < currentIndex, [x, y] = at(i);
       const fontSize = fit(item.label, boxWidth * (item.icon ? 0.62 : 0.86), Math.min(boxHeight * 0.36, shortSide * (isLandscape ? 0.05 : 0.065)));
       return (
-        <div key={i} style={{position: 'absolute', left: x, top: y, width: boxWidth, height: boxHeight, borderRadius: Math.min(boxHeight, boxWidth) * 0.18, boxSizing: 'border-box',
+        <div key={i} style={{position: 'absolute', left: x, top: y, width: boxWidth, height: boxHeight, borderRadius: Math.min(radius, boxHeight * 0.3), boxSizing: 'border-box',
           background: isCurrent ? COLORS.accentSoft : COLORS.card, border: `${isCurrent ? 3 : 2}px solid ${isCurrent ? COLORS.accent : COLORS.line}`,
-          boxShadow: isCurrent ? `0 0 ${shortSide * 0.05}px rgba(${COLORS.accentRgb},0.28)` : `0 20px 60px rgba(${COLORS.shadowRgb},0.45)`,
+          boxShadow: cardShadow(shortSide, COLORS.shadowRgb, COLORS.shadowOpacity),
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: boxHeight * 0.18, padding: `0 ${boxHeight * 0.2}px`,
-          opacity: Math.min(1, progress * 1.4) * (isPast ? 0.5 : 1), transform: `translateY(${(1 - progress) * boxHeight * 0.25}px) scale(${0.94 + 0.06 * progress})`}}>
+          opacity: Math.min(1, progress * 12) * (isPast ? 0.5 : 1), transform: `translateY(${(1 - progress) * boxHeight * 0.25}px) scale(${0.94 + 0.06 * progress})`}}>
           {item.icon && <div style={{flex: 'none'}}><Icon name={item.icon} size={boxHeight * 0.48} at={startFrame} stroke={3} /></div>}
           <div style={{...HEADING_TEXT, fontSize, color: isCurrent ? COLORS.text : isPast ? COLORS.muted : COLORS.text, whiteSpace: 'nowrap'}}>{item.label}</div>
         </div>
@@ -308,8 +309,8 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
     const photoScale = 1;   // không zoom ảnh (13/11/2026 — David: bỏ zoom vào / ra)
     body = (
       <>
-        <div style={{position: 'absolute', left: x, top: 0, width: panelWidth, height: panelHeight, borderRadius: shortSide * 0.035, overflow: 'hidden',
-          boxShadow: `0 30px 80px rgba(${COLORS.shadowRgb},0.55), 0 0 0 3px ${COLORS.accent}55`, opacity: Math.min(1, progress * 1.3), transform: `scale(${0.92 + 0.08 * progress})`}}>
+        <div style={{position: 'absolute', left: x, top: 0, width: panelWidth, height: panelHeight, borderRadius: radius, overflow: 'hidden',
+          boxShadow: cardShadow(shortSide, COLORS.shadowRgb, COLORS.shadowOpacity), opacity: Math.min(1, progress * 12), transform: `scale(${0.94 + 0.06 * progress})`}}>
           {item.photo && <Img src={staticFile(`images/${item.photo}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: item.position || '50% 35%', transform: `scale(${photoScale})`}} />}
           {item.credit && <div style={{position: 'absolute', right: 12, bottom: 10, fontFamily: BODY, fontSize: shortSide * 0.016, color: 'rgba(255,255,255,0.75)',
             textShadow: `0 1px 4px rgba(${COLORS.shadowRgb},0.8)`}}>{item.credit}</div>}
@@ -323,9 +324,8 @@ export const Diagram = ({mode = 'layers', items = [], label = '', total = 0, sta
 
   const first = items.length ? relativeFrame(items[0].at) : 0;
   return (
-    <AbsoluteFill style={{opacity: Math.min(ease(frame, 0, 8), fadeOut)}}>
-      {surface && (useBackground().backgroundStyle ? <SceneBackground glow={false} /> : <AbsoluteFill style={{background: COLORS.background}} />)}
-      <AbsoluteFill style={{background: `radial-gradient(circle at 50% ${isLandscape ? 40 : 36}%, rgba(${COLORS.accentRgb},0.17), transparent 62%)`}} />
+    <AbsoluteFill style={{opacity: exitOpacity}}>
+      {surface && (useBackground().backgroundStyle ? <SceneBackground /> : <AbsoluteFill style={{background: COLORS.background}} />)}
       <div style={{position: 'absolute', ...area}}>
         {label && <div style={{position: 'absolute', left: 0, width: areaWidth, top: 0, textAlign: 'center', ...HEADING_TEXT, fontSize: headingSize, color: COLORS.text,
           opacity: ease(frame, Math.min(first, 4), Math.min(first, 4) + 10)}}>{label}
