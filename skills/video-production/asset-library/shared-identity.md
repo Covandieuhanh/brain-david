@@ -27,6 +27,7 @@ màu, font, nét, bo góc, bóng, nền. Học từ hình mẫu khác thì chỉ
 | `sang-huynh-light` (bộ sáng kem) | màn đồ hoạ toàn màn hình, người trong ô | kem #ECE9E5, nền giấy sáng giữa tối dần ra mép, lưới chấm rất mờ | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | cam logo Claude #D97757 |
 | `sang-huynh-card` (bộ sáng dạng thẻ) | thẻ trắng đè lên video | không phủ nền, video giữ nguyên | trắng #FFFFFF | đen than #1C1B1A | #6E6A66 | cam logo Claude #D97757 |
 
+- **Chuyển động:** một bộ luật cho mọi hiệu ứng, nguồn duy nhất ở đầu `motion.js` (hiện đặc, trượt ngắn, không mờ dần, không nhoè, không phát sáng; thẻ bo góc khoảng 3 % cạnh ngắn, bóng mềm lệch xuống, nền đặc). Số đo làm căn cứ: `../layout-design/reference-sources/motion-measurements-2026-12-06.md`.
 - **Font:** `HEAD` là Barlow Condensed (chữ hẹp đậm, in hoa) cho tiêu đề và chữ to; `BODY` là Be Vietnam Pro cho chữ thường. Không có font thứ ba, trừ tiêu đề clip sự kiện dùng Playfair Display (ngoại lệ ở trên).
 - **Từ nhấn:** cùng font `HEAD`, đậm 800, màu nhấn, gạch chân màu nhấn (`emphasisStyle` trong `word-reveal.jsx`); mỗi cụm chữ tối đa một chỗ nhấn.
   Không dùng chữ có chân nghiêng để nhấn.

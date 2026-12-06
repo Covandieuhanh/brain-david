@@ -211,4 +211,14 @@ Nền tảng Quản trị 4 bước (`~/Documents/1-career/four-steps-work`), lo
 | Nút của phần đang làm sát mép dưới ở máy tính thấp | khoảng trống mảng đầu trang, thanh bước, thẻ đã xong tính cho màn hình cao | mốc `@media (min-width: 901px) and (max-height: 800px)` thu khoảng trống của mảng đầu trang, thanh bước, dòng tóm tắt và từng hàng việc |
 | Lựa chọn trong ô chọn bị cắt chữ ở cột hẹp | phần quyết định nằm cuối câu | đưa phần quyết định lên đầu câu, phần giải thích vào ngoặc phía sau |
 
+**Mẫu giải pháp cho trang giới thiệu có ảnh người và hoạ tiết nền trên mọi màn hình** (rút từ trang chủ david.vn ngày 06/12/2026, lượt soát độc lập trả "Đạt"; dùng ngay cho trang giới thiệu tương tự):
+
+| Dấu hiệu | Nguyên nhân gốc | Cách xử lý đã đạt |
+|---|---|---|
+| Hoạ tiết nền (trống đồng) to, đậm, nằm giữa cảnh | hoạ tiết làm thành một hình riêng, kèm hình tách rời và quầng sáng | tâm hoạ tiết neo ở mép phải khung nhìn và tràn ra ngoài, một màu tô qua mặt nạ (`mask`) với độ đậm khoảng 0,1; bỏ hình tách rời để mỗi vùng chỉ một hoạ tiết; điện thoại: ảnh người dịch sang trái, hoạ tiết neo mép phải dải ảnh; phần chốt cuối trang dùng cùng luật neo |
+| Khách chọn vấn đề xong không biết đi đâu tiếp | thẻ vấn đề chỉ đổi màu khi chọn | dòng kết quả hiện ngay dưới thẻ: tên giải pháp phù hợp, liên kết cuộn tới đúng giải pháp, nút mở phiếu tư vấn có điền sẵn vấn đề |
+| Trang điện thoại dài hơn mười màn hình | các khối nhiều cột chỉ xếp chồng thành một cột | ba nhóm giải pháp thành dải vuốt ngang có dòng chữ "Vuốt ngang để xem đủ ba nhóm"; hình vòng tròn trang trí trùng nội dung danh sách bước thì bỏ trên điện thoại; thẻ vấn đề một cột, khoảng cách gọn (từ 10,2 còn 8,3 màn hình) |
+| Nút nổi góc dưới che chữ khi đọc trên điện thoại | nút ghi đủ tên dài | điện thoại thu nút còn ảnh và chữ ngắn, tên đầy đủ giữ trong nhãn cho trình đọc màn hình |
+| Chữ hướng dẫn chỉ đúng một loại thiết bị ("Chạm để chọn") | viết theo điện thoại | dùng từ chung mọi thiết bị ("Chọn") |
+
 Nguồn đã học và nhật ký thay đổi: [references/changelog.md](references/changelog.md).

@@ -4,6 +4,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {COLORS, ease} from './design-tokens';   // thư viện hình dùng chung
+import {reveal} from './motion';
 
 const circlePath = (centerX, centerY, radius) => `M${centerX - radius} ${centerY} a${radius} ${radius} 0 1 0 ${radius * 2} 0 a${radius} ${radius} 0 1 0 ${-radius * 2} 0`;
 const roundedRectanglePath = (x, y, width, height, radius) => `M${x + radius} ${y} H${x + width - radius} Q${x + width} ${y} ${x + width} ${y + radius} V${y + height - radius} Q${x + width} ${y + height} ${x + width - radius} ${y + height} H${x + radius} Q${x} ${y + height} ${x} ${y + height - radius} V${y + radius} Q${x} ${y} ${x + radius} ${y} Z`;
@@ -82,7 +83,7 @@ export const ICONS = {
 
 export const ICON_NAMES = Object.keys(ICONS);
 
-// Biểu tượng vẽ dần: mỗi nét bắt đầu sau nét trước 4 khung, vẽ trong 16 khung
+// Biểu tượng vẽ dần: mỗi nét bắt đầu sau nét trước 4 khung, vẽ trong 12 khung (luật nét trước, số sau trong motion.js)
 export const Icon = ({name, size = 300, at = 0, color = COLORS.accent, stroke = 3.2}) => {
   const frame = useCurrentFrame();
   const parts = ICONS[name] || ICONS.star;
@@ -90,28 +91,25 @@ export const Icon = ({name, size = 300, at = 0, color = COLORS.accent, stroke = 
     <svg width={size} height={size} viewBox="0 0 64 64" fill="none" stroke={color} strokeWidth={stroke}
       strokeLinecap="round" strokeLinejoin="round" style={{overflow: 'visible'}}>
       {parts.map((pathData, i) => {
-        const progress = ease(frame, at + i * 4, at + i * 4 + 16);
+        const progress = ease(frame, at + i * 4, at + i * 4 + 12);
         return <path key={i} d={pathData} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - progress} />;
       })}
     </svg>
   );
 };
 
-// Ô minh hoạ thay ảnh: nền tối + quầng cam + vòng tròn mảnh + biểu tượng vẽ dần rồi đứng yên
+// Ô minh hoạ thay ảnh: nền thẻ đặc + đĩa tròn màu nhấn nhạt nền đặc nảy vào + biểu tượng vẽ dần rồi đứng yên; không quầng sáng, không vòng nét đứt (motion.js luật 10)
 export const Pictogram = ({name, width, height, at = 0}) => {
   const frame = useCurrentFrame();
   const side = Math.min(width, height);
-  const ring = ease(frame, at, at + 24);
-  const iconRatio = side > 400 ? 0.6 : 0.74;   // ô nhỏ (thẻ) → biểu tượng chiếm nhiều hơn
+  const iconRatio = side > 400 ? 0.5 : 0.6;   // ô nhỏ (thẻ) → biểu tượng chiếm nhiều hơn
+  const disc = reveal(frame, at, {kind: 'pop'});
   return (
-    <div style={{position: 'relative', width, height, background: `radial-gradient(circle at 50% 46%, rgba(${COLORS.accentRgb},0.22), ${COLORS.card} 62%)`}}>
-      <svg width={width} height={height} style={{position: 'absolute', inset: 0}}>
-        <circle cx={width / 2} cy={height / 2} r={side * 0.42} fill="none" stroke={COLORS.accent} strokeOpacity={0.25} strokeWidth={2}
-          strokeDasharray={`${side * 0.06} ${side * 0.05}`} opacity={ring} />
-      </svg>
-      <div style={{position: 'absolute', left: (width - side * iconRatio) / 2, top: (height - side * iconRatio) / 2,
-        filter: `drop-shadow(0 0 18px rgba(${COLORS.accentRgb},0.45))`}}>
-        <Icon name={name} size={side * iconRatio} at={at} stroke={side > 400 ? 2.6 : 3.2} />
+    <div style={{position: 'relative', width, height, background: COLORS.card}}>
+      <div style={{position: 'absolute', left: width / 2 - side * 0.38, top: height / 2 - side * 0.38, width: side * 0.76, height: side * 0.76, borderRadius: '50%',
+        background: `rgba(${COLORS.accentRgb},0.14)`, ...disc}} />
+      <div style={{position: 'absolute', left: (width - side * iconRatio) / 2, top: (height - side * iconRatio) / 2}}>
+        <Icon name={name} size={side * iconRatio} at={at + 2} stroke={side > 400 ? 2.6 : 3.2} />
       </div>
     </div>
   );

@@ -146,7 +146,7 @@ const CardShell = ({children}) => {
   const exitOpacity = leave(frame, duration, 5);
   const shadow = cardShadow(1080, COLORS.shadowRgb, COLORS.shadowOpacity);
   if (inline) return (
-    <div style={{width: SAFE_WIDTH, boxSizing: 'border-box', background: COLORS.card, border: `2px solid ${COLORS.line}`, borderRadius: 36,
+    <div style={{width: '100%', boxSizing: 'border-box', background: COLORS.card, border: `2px solid ${COLORS.line}`, borderRadius: 36,
       padding: '32px 40px 34px', boxShadow: shadow, ...motion}}>{children}</div>
   );
   return (
@@ -292,7 +292,7 @@ export const Card = ({start, ...props}) => {
       <Eyebrow>{props.eyebrow}</Eyebrow>
       <div style={{marginTop: 8}}>
         {props.steps.map((step, i) => {
-          // dòng chưa được nói thì chưa chiếm chỗ; dòng hiện đặc trước từ khoá 2 khung rồi trượt từ trái; vòng số nảy rồi tô cam (library/motion.js)
+          // dòng chưa được nói thì chưa chiếm chỗ, thẻ lớn dần (David góp ý 01/12/2026); dòng hiện đặc trước từ khoá 2 khung rồi trượt từ trái; vòng số nảy rồi tô cam (library/motion.js)
           const startFrame = toSceneFrame(step.at) - 2;
           if (frame < startFrame - 1) return null;
           const check = ease(frame, startFrame + 6, startFrame + 10);

@@ -143,7 +143,7 @@ Trước khi xuất, xem liên tiếp các đoạn nhấn ở kích thước ph�
 
 ### Gắn chuyển động với lời và hình
 
-**Nhịp xuất hiện mặc định:** dùng fade-in ngắn và easing để hình, chữ hoặc viền đi vào nhẹ. Giữ mốc kích hoạt của lời hoặc sự kiện, rồi tăng độ rõ trong phần đầu chuyển động. Có thể chọn nhịp nhanh hơn khi cần dứt khoát, hoặc giữ mềm hơn khi lời lắng. Các lớp bắt đầu ở mốc riêng. Kiểm bản thử để chắc rằng lớp cũ đứng ổn định, phần mới đọc được đúng lúc và chuyển động không làm nhòe hình quay.
+**Nhịp xuất hiện mặc định:** theo bộ luật chuyển động ở đầu `asset-library/motion.js` (số đo bảy hình mẫu: `reference-sources/motion-measurements-2026-12-06.md`). Hình hiện đặc trong 2 khung rồi trượt ngắn, bật nhỏ hoặc vẽ nét; không hiện mờ dần, không nhoè. Hình vào trước từ khoá 2 khung, danh sách so le 4 khung, ra nhanh hơn vào. Các lớp bắt đầu ở mốc riêng. Kiểm bản thử để chắc rằng lớp cũ đứng ổn định, phần mới đọc được đúng lúc và chuyển động không làm nhòe hình quay.
 
 Khi chọn kiểu trong kho, đọc hàng cấu tạo của phiếu học và thiết lập từng chi tiết phù hợp với cảnh. Gắn mỗi thay đổi có ý nghĩa với một cụm lời, một động tác hoặc một điểm cắt. Hiệu ứng có nhiều nhịp, như thu hình rồi hiện hai con số, dùng mốc riêng cho từng nhịp.
 

@@ -85,6 +85,19 @@ Bằng chứng là trung vị lượt xem 12 video ngắn gần nhất trên tra
 | Matt Wolfe (quốc tế, youtube.com/@mreflow) | trung vị video ngắn 16 nghìn; bối cảnh: 1,04 triệu người theo dõi | **không lấy**: bỏ "thẻ trích bài đăng có tô sáng; danh sách việc đánh dấu" | từng dùng: bước 4c, cần xét lại |
 | Cường Mê AI (Việt Nam, youtube.com/@cuongmeai) | trung vị video ngắn 4,15 nghìn, video ngắn cao nhất 16 nghìn; bối cảnh: 11,1 nghìn người theo dõi | **không lấy**: kết quả sản phẩm thấp nhất nhóm; bỏ "con số hoặc từ khoá gõ to ở trên, một chữ tô màu trong phụ đề" và nguyên lý ở bước 4a lấy từ kênh này | từng dùng: bước 4a, bước 4c (`hl`, `ve SoVang`), cần xét lại |
 
+### Nhịp chuyển động của đồ hoạ (đo 06/12/2026)
+Đo một video có kết quả cao của từng kênh, tách khung ở 30 khung mỗi giây, so mốc hình hiện với mốc từng chữ. Số đo và luật rút ra: `../../skills/video-production/layout-design/reference-sources/motion-measurements-2026-12-06.md`; luật dùng ở đầu `asset-library/motion.js`.
+
+| Hình mẫu | Video đo, kết quả của chính video | Học được | Đã dùng |
+|---|---|---|---|
+| Mrwhosetheboss | "Mac vs Windows - It's not close in 2026!", 11,1 triệu lượt xem, khoảng 1,75 lần trung vị kênh | nhãn hiện đặc trong 1–3 khung rồi trượt khoảng 2 %; lệch lời phần lớn dưới 0,1 giây; danh sách so le 4 khung | luật hiện đặc, lệch lời, so le (`motion.js`) |
+| Mark Tilbury | "How To Manage Your Money Like The 1%", 8,65 triệu, khoảng 3 lần trung vị | một dạng ý một kiểu hình, giữ suốt video; màu mang nghĩa | luật một dạng ý một kiểu hình |
+| Cleo Abram | "The Sun Is Weirder Than You Think", 10,3 triệu, khoảng 3 lần trung vị | nét vẽ đi trước, con số đến sau; trượt 20–50 điểm ảnh | luật nét trước số sau (`illustration.jsx`, `diagram.jsx`) |
+| Jeff Su | "AI Agents, Clearly Explained", 5,9 triệu, khoảng 21 lần trung vị | một bộ thẻ cố định có bóng lệch; bật nhỏ vượt 5–12 %; sơ đồ dựng theo thứ tự câu nói | luật bật nhỏ, hệ thẻ (`cardShadow`) |
+| Humphrey Yang | "Every Dollar Milestone From $0 to $1M", 1,1 triệu, khoảng 3 lần trung vị | ra nhanh hơn vào (4–10 khung); bo góc 2,5–3,75 % | luật ra nhanh, bo góc 3 % |
+| Duy Thẩm | "ĐÁNH GIÁ iPHONE 18 PRO MAX SAU 2 TUẦN SỬ DỤNG", 500 nghìn, khoảng 6 lần trung vị | ô so sánh đặt ngay dưới vật được so | đối chiếu; không lấy nhoè chuyển động |
+| Mỗi ngày một AI (trang Facebook) | reel ngày 03/12/2026, khoảng 333 nghìn lượt xem theo trang | số đếm 12 khung kèm hành động; đường nối vẽ 12 khung | luật số chạy 12–15 khung |
+
 ## 2.7 Thumbnail, tiêu đề ✅
 10/10 video dài Việt đã học trước đây: mặt có cảm xúc + tối đa 8 chữ, 3 tầng (`../../skills/video-production/brand-profiles/shared.json` mục `thumbnail`). David chê kiểu thumbnail cũ (30/11/2026). Chấm lại ngày 06/12/2026: ảnh bìa của Sang Huỳnh bị bỏ vì chính các video đó có kết quả rất thấp; hình mẫu thay thế là ảnh bìa của các video cụ thể có lượt xem cao, xem ảnh gốc trên YouTube. Căn cứ so sánh: các video giữ lại đều vượt trung vị của chính kênh.
 

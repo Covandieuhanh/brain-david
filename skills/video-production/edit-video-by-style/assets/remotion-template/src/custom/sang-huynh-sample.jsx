@@ -8,7 +8,7 @@
 //   BigNumber      số lớn có lớp chữ viền lặp + thanh (echo-number; mẫu 00:59)
 //   Spotlight     làm tối màn hình, viền sáng vẽ quanh vùng, nhãn + đường chỉ (spotlight-magnifier)
 //   TypedPrompt      thẻ câu lệnh gõ từng chữ trên màn hình làm tối (mẫu 02:45)
-//   CardRow     hàng thẻ trên nền tối, thẻ đang nói sáng, nhãn "làm từ" dưới thẻ (mẫu 00:10); thẻ không có ảnh thì chữ căn giữa ô
+//   CardRow     hàng thẻ trên nền tối, thẻ đang nói viền cam, nhãn "làm từ" dưới thẻ (mẫu 00:10); thẻ không có ảnh thì vẽ biểu tượng (icon) hoặc chữ căn giữa ô
 //   TwoCards      hai thẻ trắng cạnh nhau trên nền kem, lần lượt tiết lộ (mẫu 15:50)
 //   GreetingCard     thẻ chào chữ đậm hai tầng cạnh người (mẫu 18:49)
 //   PersonCards chuỗi bước, một thẻ chứa chính video người nói (mẫu bố cục 3)
@@ -18,6 +18,8 @@ import {AbsoluteFill, Easing, Img, OffthreadVideo, interpolate, staticFile, useC
 import {BODY, BRAND_BOT, COLORS, HEAD, relativeFrame} from '../theme';
 import {THEMES} from '../library/design-tokens';
 import {secondsToFrames} from '../scenes';
+import {cardShadow, reveal, solid} from '../library/motion';
+import {Pictogram} from '../library/icons';
 
 // Màu đọc từ bộ nhận diện chung (design-tokens.js): COLORS là biến thể tối đang vẽ, LIGHT là biến thể giấy sáng.
 const LIGHT = THEMES['sang-huynh-light'];
@@ -33,21 +35,22 @@ const easeRange = (frame, start, end, easing = Easing.out(Easing.cubic), from = 
 const EASE_EXPO = Easing.out(Easing.exp), EASE_BACK = Easing.out(Easing.back(1.6)), EASE_IN_OUT = Easing.inOut(Easing.quad), EASE_POLY3 = Easing.out(Easing.poly(3));
 const topOffset = (frameHeight) => Math.max(0.07 * frameHeight, BRAND_BOT + 0.02 * frameHeight);   // dòng chữ trên cùng nằm dưới dấu góc ● DAVID
 const framesSince = (frame, at, start) => frame - relativeFrame(at ?? start, start);   // số khung đã qua kể từ mốc
-const darkBackground = {background: `radial-gradient(ellipse 80% 70% at 50% 40%, ${PALETTE.darkSurface}, ${PALETTE.dark})`};
-const creamBackground = {background: `radial-gradient(ellipse 80% 70% at 50% 30%, ${PALETTE.white}, ${PALETTE.cream})`};
+// nền cảnh toàn màn hình là màu đặc (motion.js luật 10); là hàm để đọc màu của biến thể đang vẽ ở từng khung, không cố định lúc nạp tệp
+const darkBackground = () => ({background: PALETTE.dark});
+const creamBackground = () => ({background: PALETTE.cream});
 // `*từ*` thành chữ màu nhấn (mẫu dùng cùng font, chỉ đổi màu)
 const TwoTone = ({text = '', color = PALETTE.accent}) => <>{String(text).split(/(\*[^*]+\*)/).map((part, i) =>
   part.startsWith('*') ? <span key={i} style={{color}}>{part.slice(1, -1)}</span> : <span key={i}>{part}</span>)}</>;
-// chữ hiện theo từng từ (mờ + trượt), mốc riêng
+// chữ hiện theo từng từ: rõ hẳn trong 2 khung rồi trượt lên ngắn, không mờ dần (motion.js luật 1 và 6), mốc riêng
 const WordByWord = ({text, startFrame, stepFrames = 3}) => { let insideAccent = false; return <>{String(text).split(/(\s+)/).map((word, i) => {
   if (/^\s+$/.test(word)) return word;
   const progress = easeRange(startFrame - i * stepFrames / 2, 0, 8, EASE_EXPO);
   if (word.startsWith('*')) insideAccent = true;   // cụm *nhiều từ* tô màu nhấn từ đầu đến cuối cụm
   const isAccent = insideAccent;
   if (word.replace(/[.,!?;:…]+$/, '').endsWith('*')) insideAccent = false;
-  return <span key={i} style={{display: 'inline-block', opacity: progress, transform: `translateY(${(1 - progress) * 10}px)`, color: isAccent ? PALETTE.accent : undefined}}>{word.replace(/\*/g, '')}</span>;
+  return <span key={i} style={{display: 'inline-block', opacity: solid(startFrame - i * stepFrames / 2, 0), transform: `translateY(${(1 - progress) * 10}px)`, color: isAccent ? PALETTE.accent : undefined}}>{word.replace(/\*/g, '')}</span>;
 })}</>; };
-const sceneExit = (frame, duration) => easeRange(frame, duration - 9, duration, Easing.in(Easing.cubic), 1, 0);
+const sceneExit = (frame, duration) => easeRange(frame, duration - 5, duration, Easing.in(Easing.cubic), 1, 0);   // ra trong 5 khung (motion.js luật 7)
 const OriginalVideo = ({start, from, style}) => <OffthreadVideo src={staticFile('source.mp4')} trimBefore={secondsToFrames(from ?? start)} muted
   style={{width: '100%', height: '100%', objectFit: 'cover', ...style}} />;
 const Media = ({source, start}) => {
@@ -71,7 +74,7 @@ export const BranchOut = ({start, eyebrow, title, titleAt, root, branches = [], 
   const unit = frameHeight * 0.026;
   const markerX = 0.7 * frameWidth, chosenY = 0.88 * frameHeight, verdictY = 0.17 * frameHeight;
   return (
-    <AbsoluteFill style={{...darkBackground, opacity: Math.min(easeRange(frame, 0, 8), sceneExit(frame, duration))}}>
+    <AbsoluteFill style={{...darkBackground(), opacity: Math.min(solid(frame, 0), sceneExit(frame, duration))}}>
       {eyebrow && <div style={{position: 'absolute', left: 0.05 * frameWidth, top: topOffset(frameHeight), fontFamily: BODY, fontWeight: 800, fontSize: frameHeight * 0.022,
         letterSpacing: 2, color: PALETTE.accent, textTransform: 'uppercase'}}><WordByWord text={eyebrow} startFrame={frame} /></div>}
       {title && <div style={{position: 'absolute', left: 0.05 * frameWidth, top: topOffset(frameHeight) + 0.035 * frameHeight, fontFamily: HEAD, fontWeight: 800, fontSize: frameHeight * 0.07,
@@ -85,7 +88,7 @@ export const BranchOut = ({start, eyebrow, title, titleAt, root, branches = [], 
           opacity={drawProgress(difference.at, 14)} />}
       </svg>
       <div style={{position: 'absolute', left: rootX - unit * 0.9, top: rootY - unit * 0.9, width: unit * 1.8, height: unit * 1.8, borderRadius: '50%',
-        background: PALETTE.accent, boxShadow: `0 0 ${unit * 1.6}px ${PALETTE.accent}`, transform: `scale(${easeRange(frame, 2, 14, EASE_BACK)})`}} />
+        background: PALETTE.accent, transform: `scale(${easeRange(frame, 2, 14, EASE_BACK)})`}} />
       {root && <div style={{position: 'absolute', left: rootX - 0.1 * frameWidth, width: 0.2 * frameWidth, top: rootY + unit * 1.4, textAlign: 'center', fontFamily: BODY,
         fontWeight: 700, fontSize: unit * 1.1, color: PALETTE.accent, opacity: easeRange(frame, 6, 16)}}>{root}</div>}
       {branches.map((branch, i) => <div key={i} style={{position: 'absolute', left: branchX + unit, top: branchY(i) - unit * 0.8, fontFamily: MONO, fontSize: unit * 1.05,
@@ -118,7 +121,7 @@ export const GatherIn = ({start, eyebrow, inputs = [], middle, label, output, si
   const outputProgress = output ? easeRange(framesSince(frame, output.at, start), 0, 14, EASE_BACK) : 0;
   const checkProgress = output?.checkAt != null ? easeRange(framesSince(frame, output.checkAt, start), 0, 10, EASE_BACK) : 0;
   return (
-    <AbsoluteFill style={{...darkBackground, opacity: Math.min(easeRange(frame, 0, 8), sceneExit(frame, duration))}}>
+    <AbsoluteFill style={{...darkBackground(), opacity: Math.min(solid(frame, 0), sceneExit(frame, duration))}}>
       {eyebrow && <div style={{position: 'absolute', left: 0.05 * frameWidth, top: topOffset(frameHeight), fontFamily: BODY, fontWeight: 800, fontSize: frameHeight * 0.022,
         letterSpacing: 2, color: PALETTE.accent, textTransform: 'uppercase'}}>{eyebrow}</div>}
       <svg width={frameWidth} height={frameHeight} style={{position: 'absolute', inset: 0}}>
@@ -161,12 +164,12 @@ export const BigNumber = ({start, label, number, at, subtext, bar, person = {}})
   const echoLineStyle = {position: 'absolute', left: 0, right: 0, top: '50%', marginTop: -58 * scale, height: 130 * scale, lineHeight: `${130 * scale}px`,
     textAlign: 'center', fontFamily: HEAD, fontWeight: 900, fontSize: 112 * scale, letterSpacing: '-0.02em', whiteSpace: 'nowrap'};
   return (
-    <AbsoluteFill style={{background: `linear-gradient(${PALETTE.cream}, ${PALETTE.creamSurface})`, opacity: Math.min(easeRange(frame, 0, 6), sceneExit(frame, duration))}}>
+    <AbsoluteFill style={{background: PALETTE.cream, opacity: Math.min(solid(frame, 0), sceneExit(frame, duration))}}>
       <div style={{position: 'absolute', left: 1220 * scale, top: 0, right: 0, bottom: 0, overflow: 'hidden', background: PALETTE.dark}}>
         <OriginalVideo start={start} style={{objectPosition: person.position || '50% 50%'}} /></div>
       <div style={{position: 'absolute', left: cardBox.x, top: (frameHeight - cardBox.height) / 2, width: cardBox.width, height: cardBox.height, borderRadius: 22 * scale, overflow: 'hidden',
-        background: `radial-gradient(ellipse at 80% 15%, ${PALETTE.cream} 0%, ${PALETTE.white} 60%)`,
-        boxShadow: '0 30px 60px rgba(20,30,60,.22), inset 0 2px 0 rgba(255,255,255,.8)',
+        background: PALETTE.white,
+        boxShadow: '0 18px 44px rgba(20,30,60,.18)',
         transform: `translateY(${(1 - cardProgress) * 40 * scale}px) scale(${0.96 + 0.04 * cardProgress})`, opacity: Math.min(1, cardProgress * 2)}}>
         {label && <div style={{position: 'absolute', left: 40 * scale, top: 34 * scale, zIndex: 2, fontFamily: BODY, fontSize: 28 * scale, fontWeight: 800, color: PALETTE.mutedLight,
           padding: `${8 * scale}px ${20 * scale}px`, borderRadius: 999, background: 'rgba(255,255,255,.92)', boxShadow: '0 6px 18px rgba(30,40,80,.12)',
@@ -177,7 +180,7 @@ export const BigNumber = ({start, label, number, at, subtext, bar, person = {}})
             <div key={i} style={{...echoLineStyle, color: 'transparent', WebkitTextStroke: `2px rgba(61,107,255,${alpha})`, opacity: progress,
               transform: `translateY(${offsetY * scale * progress}px)`}}>{number}</div>); })}
           <div style={{...echoLineStyle, background: `linear-gradient(${PALETTE.accentLight}, ${PALETTE.accentLight})`, WebkitBackgroundClip: 'text', color: 'transparent',
-            filter: 'drop-shadow(0 10px 22px rgba(61,107,255,0.28))', opacity: mainProgress, transform: `scale(${0.8 + 0.2 * mainProgress})`}}>{number}</div>
+            opacity: mainProgress, transform: `scale(${0.8 + 0.2 * mainProgress})`}}>{number}</div>
         </div>
         {subtext && <div style={{position: 'absolute', left: 0, right: 0, bottom: bar ? 96 * scale : 48 * scale, textAlign: 'center', fontFamily: BODY, fontWeight: 700,
           fontSize: 30 * scale, color: PALETTE.mutedLight, opacity: easeRange(localFrame, secondsToFrame(0.9), secondsToFrame(1.4))}}>{subtext}</div>}
@@ -212,21 +215,17 @@ export const Spotlight = ({start, regions = [], zoom = 1.3}) => {
   const labelPosition = region && {x: (region.labelX ?? 7) / 100 * shot.width, y: (region.labelY ?? 30) / 100 * shot.height};
   const labelCharacters = region ? [...String(region.label || '')] : [];
   return (
-    <AbsoluteFill style={{background: `radial-gradient(ellipse 75% 70% at 50% 50%, ${PALETTE.darkSurface}, ${PALETTE.dark})`, opacity: Math.min(easeRange(frame, 0, 6), sceneExit(frame, duration))}}>
-      <div style={{position: 'absolute', inset: 0, opacity: easeRange(frame, 0, secondsToFrame(1)) * 0.7 + 0.3,
-        backgroundImage: 'radial-gradient(circle, rgba(227,178,91,.5) 1.6px, transparent 1.6px)', backgroundSize: '90px 90px', backgroundPosition: '30px 20px',
-        WebkitMaskImage: 'radial-gradient(ellipse 80% 75% at 50% 50%, transparent 45%, #000 100%)'}} />
+    <AbsoluteFill style={{background: PALETTE.dark, opacity: Math.min(solid(frame, 0), sceneExit(frame, duration))}}>
       <div style={{position: 'absolute', left: shot.x, top: (frameHeight - shot.height) / 2, width: shot.width, height: shot.height,
         transform: `translateY(${(1 - shotProgress) * 26 * scale}px) scale(${0.965 + 0.035 * shotProgress})`, opacity: 0.6 + 0.4 * shotProgress}}>
         <div style={{position: 'absolute', inset: 0, borderRadius: 16 * scale, overflow: 'hidden', background: PALETTE.white, boxShadow: '0 30px 80px rgba(0,0,0,.55)'}}>
-          <div style={{position: 'absolute', inset: 0, filter: dimProgress > 0 ? `blur(${7 * dimProgress}px) saturate(${1 - 0.85 * dimProgress}) brightness(${1 - 0.5 * dimProgress})` : undefined}}>
+          <div style={{position: 'absolute', inset: 0, filter: dimProgress > 0 ? `saturate(${1 - 0.85 * dimProgress}) brightness(${1 - 0.5 * dimProgress})` : undefined}}>
             <OriginalVideo start={start} /></div>
         </div>
         {regionBox && <div style={{position: 'absolute', inset: 0, transform: zoomTransform, opacity: ringProgress > 0 ? 1 : 0,
           clipPath: `inset(${regionBox.y}px ${shot.width - regionBox.x - regionBox.width}px ${shot.height - regionBox.y - regionBox.height}px ${regionBox.x}px round ${10 * scale}px)`}}>
           <div style={{position: 'absolute', inset: 0, borderRadius: 16 * scale, overflow: 'hidden'}}><OriginalVideo start={start} /></div></div>}
-        {regionBox && <svg width={shot.width} height={shot.height} style={{position: 'absolute', inset: 0, overflow: 'visible', transform: zoomTransform,
-          filter: 'drop-shadow(0 0 12px rgba(227,178,91,.7)) drop-shadow(0 0 34px rgba(227,178,91,.35))'}}>
+        {regionBox && <svg width={shot.width} height={shot.height} style={{position: 'absolute', inset: 0, overflow: 'visible', transform: zoomTransform}}>
           <rect x={regionBox.x} y={regionBox.y} width={regionBox.width} height={regionBox.height} rx={12 * scale} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - ringProgress}
             fill="none" stroke={PALETTE.accent} strokeWidth={5 / zoomScale} strokeLinecap="round" /></svg>}
         {regionBox && <svg width={shot.width} height={shot.height} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
@@ -237,7 +236,7 @@ export const Spotlight = ({start, regions = [], zoom = 1.3}) => {
           letterSpacing: '-.005em', lineHeight: 1, padding: `${34 * scale}px ${40 * scale}px`, borderRadius: 16 * scale, boxShadow: '0 14px 40px rgba(0,0,0,.35)',
           transform: `scaleY(${0.05 + 0.95 * labelRevealProgress})`, transformOrigin: 'left top', opacity: labelRevealProgress, maxWidth: shot.width * 0.5}}>
           {labelCharacters.map((character, i) => { const progress = easeRange(regionFrame - secondsToFrame(0.3) - (i * secondsToFrame(0.55)) / labelCharacters.length, 0, secondsToFrame(0.25)); return (
-            <span key={i} style={{opacity: progress, filter: progress < 1 ? `blur(${5 * (1 - progress)}px)` : undefined, display: 'inline-block', whiteSpace: 'pre',
+            <span key={i} style={{opacity: progress > 0 ? 1 : 0, display: 'inline-block', whiteSpace: 'pre',
               transform: `translateX(${(1 - progress) * -6}px)`}}>{character}</span>); })}</div>}
       </div>
     </AbsoluteFill>
@@ -252,9 +251,9 @@ export const TypedPrompt = ({start, label = 'PROMPT', text = '', at, typingSpeed
   const unit = frameHeight * 0.022, localFrame = framesSince(frame, at, start), cardProgress = easeRange(localFrame, -6, 8, EASE_EXPO);
   const typedCount = Math.max(0, Math.floor((localFrame / fps) * typingSpeed)), reveal = [...text].slice(0, typedCount).join('');
   return (
-    <AbsoluteFill style={{background: PALETTE.dark, opacity: Math.min(easeRange(frame, 0, 6), sceneExit(frame, duration))}}>
+    <AbsoluteFill style={{background: PALETTE.dark, opacity: Math.min(solid(frame, 0), sceneExit(frame, duration))}}>
       <div style={{position: 'absolute', left: 0.03 * frameWidth, top: 0.025 * frameHeight, width: 0.94 * frameWidth, height: 0.86 * frameHeight, borderRadius: unit * 0.6, overflow: 'hidden'}}>
-        <div style={{position: 'absolute', inset: 0, filter: `brightness(${1 - 0.6 * cardProgress}) blur(${3 * cardProgress}px)`}}><OriginalVideo start={start} /></div>
+        <div style={{position: 'absolute', inset: 0, filter: `brightness(${1 - 0.6 * cardProgress})`}}><OriginalVideo start={start} /></div>
         <div style={{position: 'absolute', left: '12%', right: '12%', top: '22%', minHeight: '26%', background: PALETTE.card, borderRadius: unit * 0.8,
           border: `1.5px solid ${PALETTE.border}`, padding: unit * 1.6, boxSizing: 'border-box', boxShadow: '0 24px 70px rgba(0,0,0,.6)', opacity: cardProgress,
           transform: `translateY(${(1 - cardProgress) * 20}px) scale(${0.97 + 0.03 * cardProgress})`}}>
@@ -275,33 +274,45 @@ export const TypedPrompt = ({start, label = 'PROMPT', text = '', at, typingSpeed
 };
 
 // ───────────────── 6. Hàng thẻ (mẫu 00:10–00:18) ─────────────────
-// {eyebrow, eyebrowAt, cards:[{image: {photo}|{video, from}|null, text, at, litFrom, label, labelPrefix ('làm từ' như mẫu, chỉ khi lời có), labelAt}], headline: {text, at}}
+// {eyebrow, eyebrowAt, cards:[{image: {photo}|{video, from}|null, icon (tên trong library/icons.jsx, vẽ khi thẻ không có ảnh), text, at, litFrom, label, labelPrefix ('làm từ' như mẫu, chỉ khi lời có), labelAt}], headline: {text, at}}
+// Chuyển động theo motion.js: thẻ giữ sẵn chỗ, hiện đặc trước từ khoá 2 khung rồi trượt lên ngắn; biểu tượng vẽ nét ngay sau; thẻ đang nói có viền cam và số thứ tự,
+// thẻ đã nói lùi xuống độ đậm 50 % trong 4 khung; nền thẻ đặc, bo góc 3 % cạnh ngắn, bóng mềm lệch xuống, không phát sáng.
 export const CardRow = ({start, eyebrow, eyebrowAt, cards = [], headline}) => {
   const frame = useCurrentFrame();
   const {durationInFrames: duration, width: frameWidth, height: frameHeight} = useVideoConfig();
-  const count = cards.length, gap = 0.012 * frameWidth, boxWidth = Math.min(0.26 * frameWidth, (0.9 * frameWidth - gap * (count - 1)) / count), boxHeight = boxWidth * 0.56;
-  const rowLeft = (frameWidth - (count * boxWidth + (count - 1) * gap)) / 2, y = headline ? 0.42 * frameHeight : 0.33 * frameHeight, unit = frameHeight * 0.03;
+  const shortSide = Math.min(frameWidth, frameHeight), radius = shortSide * 0.03;
+  const hasIcons = cards.some((card) => !card.image && card.icon);
+  const count = cards.length, gap = 0.02 * frameWidth, boxWidth = Math.min(0.26 * frameWidth, (0.9 * frameWidth - gap * (count - 1)) / count), boxHeight = boxWidth * (hasIcons ? 0.92 : 0.56);
+  const rowLeft = (frameWidth - (count * boxWidth + (count - 1) * gap)) / 2, unit = frameHeight * 0.03;
+  const y = headline ? Math.max(0.36 * frameHeight, (frameHeight - boxHeight) / 2 + 0.06 * frameHeight) : (frameHeight - boxHeight) / 2;
   const litIndex = cards.reduce((found, card, i) => (card.litFrom != null && framesSince(frame, card.litFrom, start) >= 0 ? i : found), -1);
   return (
-    <AbsoluteFill style={{...darkBackground, opacity: Math.min(easeRange(frame, 0, 8), sceneExit(frame, duration))}}>
+    <AbsoluteFill style={{...darkBackground(), opacity: Math.min(solid(frame, 0), sceneExit(frame, duration))}}>
       {eyebrow && <div style={{position: 'absolute', left: 0, right: 0, top: y - (headline ? 0.21 : 0.12) * frameHeight, textAlign: 'center', fontFamily: BODY, fontWeight: 600,
         fontSize: unit * 1.05, color: PALETTE.muted}}><WordByWord text={eyebrow} startFrame={framesSince(frame, eyebrowAt, start)} /></div>}
       {cards.map((card, i) => {
-        const progress = easeRange(framesSince(frame, card.at, start), 0, 14, EASE_EXPO), isLit = litIndex < 0 || litIndex === i;
-        const labelProgress = card.label ? easeRange(framesSince(frame, card.labelAt ?? card.at, start), 0, 12, EASE_EXPO) : 0;
+        const startFrame = framesSince(frame, card.at, start) + 2;   // vào trước từ khoá 2 khung
+        const isLit = litIndex < 0 || litIndex === i, wasLit = litIndex > i;
+        const dim = wasLit ? 1 - 0.5 * easeRange(framesSince(frame, cards[litIndex].litFrom, start), 0, 4) : 1;
+        const labelProgress = card.label ? easeRange(framesSince(frame, card.labelAt ?? card.at, start), 0, 8, EASE_EXPO) : 0;
+        const showIcon = !card.image && card.icon, iconSide = boxWidth * 0.62;
         return (
           <React.Fragment key={i}>
-            <div style={{position: 'absolute', left: rowLeft + i * (boxWidth + gap), top: y, width: boxWidth, height: boxHeight, borderRadius: unit * 0.5, overflow: 'hidden',
-              background: PALETTE.card, border: `2px solid ${isLit && litIndex >= 0 ? PALETTE.accent : PALETTE.border}`,
-              boxShadow: isLit && litIndex >= 0 ? `0 0 ${unit * 1.6}px rgba(${COLORS.accentRgb},.45)` : '0 14px 36px rgba(0,0,0,.5)',
-              opacity: progress * (isLit ? 1 : 0.45), transform: `translateY(${(1 - progress) * 24}px) scale(${0.95 + 0.05 * progress})`}}>
+            <div style={{position: 'absolute', left: rowLeft + i * (boxWidth + gap), top: y, width: boxWidth, height: boxHeight, borderRadius: radius, overflow: 'hidden',
+              background: PALETTE.card, border: `3px solid ${isLit && litIndex >= 0 ? PALETTE.accent : 'transparent'}`, boxSizing: 'border-box', boxShadow: cardShadow(shortSide),
+              ...reveal(startFrame, 0, {distance: shortSide * 0.03, direction: 'up'}), opacity: solid(startFrame, 0) * dim}}>
               <Media source={card.image} start={start} />
-              {card.text && <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: card.image ? 'flex-end' : 'center', justifyContent: 'center', padding: unit,
-                background: card.image ? 'linear-gradient(rgba(0,0,0,0) 30%, rgba(0,0,0,.78))' : undefined,
+              {showIcon && <div style={{position: 'absolute', left: (boxWidth - iconSide) / 2 - 3, top: boxHeight * 0.08}}>
+                <Pictogram name={card.icon} width={iconSide} height={iconSide} at={relativeFrame(card.at, start)} /></div>}
+              <div style={{position: 'absolute', left: unit * 0.7, top: unit * 0.6, width: unit * 1.5, height: unit * 1.5, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                background: isLit && litIndex >= 0 ? PALETTE.accent : PALETTE.border, color: isLit && litIndex >= 0 ? PALETTE.dark : PALETTE.light, fontFamily: HEAD, fontWeight: 800, fontSize: unit * 0.9,
+                ...reveal(startFrame, 2, {kind: 'pop'})}}>{i + 1}</div>
+              {card.text && <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, top: showIcon ? boxHeight * 0.72 : 0, display: 'flex', alignItems: showIcon ? 'flex-start' : card.image ? 'flex-end' : 'center',
+                justifyContent: 'center', padding: `0 ${unit}px ${card.image ? unit : 0}px`, background: card.image ? 'rgba(0,0,0,.62)' : undefined, ...(card.image ? {top: 'auto', paddingTop: unit * 0.6} : {}),
                 textAlign: 'center', fontFamily: HEAD, fontWeight: 800, fontSize: unit * 1.6, color: PALETTE.light, textTransform: 'uppercase', lineHeight: 1.05}}>{card.text}</div>}
             </div>
             {card.label && <div style={{position: 'absolute', left: rowLeft + i * (boxWidth + gap) + boxWidth / 2, top: y + boxHeight + unit * 1.1, transform: `translateX(-50%) translateY(${(1 - labelProgress) * 10}px)`,
-              opacity: labelProgress * (isLit ? 1 : 0.55), background: PALETTE.darkSurface, border: `1.5px solid ${PALETTE.border}`, borderRadius: 99, padding: `${unit * 0.35}px ${unit * 0.9}px`,
+              opacity: solid(framesSince(frame, card.labelAt ?? card.at, start), 0) * dim, background: PALETTE.darkSurface, border: `1.5px solid ${PALETTE.border}`, borderRadius: 99, padding: `${unit * 0.35}px ${unit * 0.9}px`,
               whiteSpace: 'nowrap', fontFamily: BODY}}>
               {card.labelPrefix && <span style={{fontSize: unit * 0.62, color: PALETTE.accent, fontWeight: 800, letterSpacing: 1.5, marginRight: unit * 0.5, textTransform: 'uppercase'}}>{card.labelPrefix}</span>}
               <span style={{fontSize: unit * 0.95, color: PALETTE.light, fontWeight: 700}}>{card.label}</span></div>}
@@ -321,7 +332,7 @@ export const TwoCards = ({start, heading, cards = []}) => {
   const unit = frameHeight * 0.03, boxWidth = 0.4 * frameWidth, boxHeight = 0.34 * frameHeight, gap = 0.03 * frameWidth, rowLeft = (frameWidth - (cards.length * boxWidth + (cards.length - 1) * gap)) / 2;
   const headingProgress = heading ? easeRange(framesSince(frame, cards[0]?.at, start), -4, 14, EASE_IN_OUT) : 1;   // tiêu đề từ giữa khung đi lên khi thẻ đầu vào
   return (
-    <AbsoluteFill style={{...creamBackground, opacity: Math.min(easeRange(frame, 0, 8), sceneExit(frame, duration))}}>
+    <AbsoluteFill style={{...creamBackground(), opacity: Math.min(solid(frame, 0), sceneExit(frame, duration))}}>
       {heading && <div style={{position: 'absolute', left: 0, right: 0, top: interpolate(headingProgress, [0, 1], [0.44 * frameHeight, 0.2 * frameHeight]), textAlign: 'center',
         fontFamily: BODY, fontWeight: 800, fontSize: interpolate(headingProgress, [0, 1], [unit * 2, unit * 1.35]), color: PALETTE.text}}>
         <span style={{display: 'inline-block', width: '0.8em', height: '0.8em', border: `0.09em solid ${PALETTE.text}`, borderRadius: '50%', marginRight: '0.4em',
@@ -380,7 +391,7 @@ export const PersonCards = ({start, eyebrow, steps = [], stepLabel = 'BƯỚC'})
   const rowLeft = (frameWidth - (count * boxWidth + (count - 1) * gap)) / 2, y = (frameHeight - boxHeight) / 2 + 0.03 * frameHeight;
   const cardHeight = (step) => (step.video || step.image ? boxHeight : boxWidth * 0.5), cardTop = (step) => y + (boxHeight - cardHeight(step)) / 2;
   return (
-    <AbsoluteFill style={{...creamBackground, opacity: Math.min(easeRange(frame, 0, 8), sceneExit(frame, duration))}}>
+    <AbsoluteFill style={{...creamBackground(), opacity: Math.min(solid(frame, 0), sceneExit(frame, duration))}}>
       {eyebrow && <div style={{position: 'absolute', left: 0.05 * frameWidth, top: topOffset(frameHeight), fontFamily: BODY, fontWeight: 800, fontSize: unit * 1.1, color: PALETTE.accent,
         letterSpacing: 2, textTransform: 'uppercase'}}>{eyebrow}</div>}
       <svg width={frameWidth} height={frameHeight} style={{position: 'absolute', inset: 0}}>

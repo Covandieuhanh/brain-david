@@ -5,6 +5,12 @@ description: "Nhật ký thay đổi skill dựng video theo phong cách: quyế
 # Nhật ký thay đổi — edit-video-by-style (quyết định của người dùng và lý do)
 
 
+## 06/12/2026: chuyển động đồ hoạ và intro viết lại theo số đo bảy hình mẫu
+
+- Lời David: "riêng phần hiệu ứng và motion giảm tính thẩm mỹ so với trước rất nhiều … tôi cần mềm mại hơn ở khung bo góc và các chuyển động mượt mà theo đúng lời nói"; "tôi không thích mấy phong cách mà bố trí thiết kế làm mờ dần ảnh"; David duyệt kế hoạch sáu bước bằng câu "Duyệt và xác nhận".
+- Lý do: hiệu ứng cũ học rời từng kênh, dùng mờ dần, nhoè, phát sáng và vòng nét đứt nên kém rõ ràng; chưa có số đo về nhịp hình hiện so với lời nói.
+- Đã sửa: bộ luật mười điều ở đầu `asset-library/motion.js` (số đo ở `layout-design/reference-sources/motion-measurements-2026-12-06.md`); `asset-library/illustration.jsx` và `asset-library/diagram.jsx` viết lại nền đặc, mũi tên vẽ nét, không phát sáng, hình lớn hơn trong khung ngang; thẻ danh sách bước và thẻ trước sau trong `components/overlay.jsx` hiện từng dòng đúng lời, dòng chưa nói thì chưa chiếm chỗ; thẻ toàn cảnh trong khung ngang đặt giữa, rộng 60 %; intro `custom/intro-title.jsx` bỏ chớp sáng, vệt sáng, mờ nhoè, dùng thẻ tên nền đặc bo tròn và chữ trượt trong khe (`modules/06-opening/README.md` sửa theo).
+
 ## 06/12/2026: gói đăng kênh 4 phút có thêm mục Facebook cá nhân
 
 - Lời David: "3. đúng rồi, nên bổ sung"; về ảnh xem trước: "video đăng lên facebook thì dù là ngang hay dọc thì ảnh thumbnail của nó vẫn là dọc vì khung cố định xem trước bên ngoài của reels luôn là khung dọc".

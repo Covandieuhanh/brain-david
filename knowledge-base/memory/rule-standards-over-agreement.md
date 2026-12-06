@@ -9,7 +9,9 @@ David nói ngày 03/12/2026, sau khi chê ba kiểu thiệp mời hội thảo V
 
 **Why:** AI đã giao ba tấm thiệp mà không tự chấm theo hình mẫu; David phải tự phát hiện lỗi, rồi AI chỉ ghi nhận thay vì đã có tiêu chuẩn để tự bắt lỗi. Hình mẫu được chọn là ảnh chủ đạo ít chữ, khác loại với thiệp nhiều chữ, và ba phương án chỉ khác ảnh nền.
 
-**How to apply:** Trước khi giao, tự chấm theo tiêu chí và hình mẫu, chưa đạt thì làm tiếp. Khi bị góp ý: đối chiếu với tiêu chí, nêu kết luận có căn cứ (tiêu chí nào chưa đạt, nguyên nhân gốc, chỗ đã sửa); góp ý trái tiêu chí thì nói rõ không đồng ý kèm căn cứ. Liên quan [[rule-learn-from-role-models]], [[rule-deliver-final-result-only]], [[rule-results-over-speed]].
+Bổ sung 06/12/2026: David phát hiện nền tối của đồ hoạ video kém hơn nền sáng theo bằng chứng, trong khi kế hoạch làm mới do AI lập lại giữ nền tối làm gốc mà không đối chiếu; khi David hỏi, AI mới nói nền sáng có lợi hơn. Lời David: "biết là có lợi hơn tại sao không làm ? … trong tư duy cần chỉnh chỗ nào thì phải cùng tranh luận, không phải đến lúc xảy ra vấn đề lại công nhận là đúng, như vậy là logic bị lỗi rất nặng". Từ đó, phần kế hoạch định giữ nguyên cũng phải soát theo bằng chứng và đưa ra tranh luận trước khi làm.
+
+**How to apply:** Trước khi giao, tự chấm theo tiêu chí và hình mẫu, chưa đạt thì làm tiếp. Khi lập kế hoạch: soát cả phần định giữ nguyên, chỗ nào bằng chứng nghiêng về phương án khác thì nêu thành điểm tranh luận ngay trong kế hoạch. Khi bị góp ý: đối chiếu với tiêu chí, nêu kết luận có căn cứ (tiêu chí nào chưa đạt, nguyên nhân gốc, chỗ đã sửa); góp ý trái tiêu chí thì nói rõ không đồng ý kèm căn cứ. Liên quan [[rule-learn-from-role-models]], [[rule-deliver-final-result-only]], [[rule-results-over-speed]].
 
 Nguồn của luật: `skills/working-standards.md` mục 0 "Khi hai điều ngược nhau" điểm 8 "Tiêu chuẩn đứng trên ý kiến"; câu mở đầu của `AGENTS.md`; câu kiểm ảnh ở `skills/image-design-standard.md` mục 7 "Nghiệm thu".
 

@@ -4,7 +4,7 @@
 // Mỗi cảnh 4–8 s quanh ý chính (mặt người nói vẫn hiện ~60% video). TỐI GIẢN: một ý · một hình · một câu — có quote thì khung
 // thẻ chỉ còn hình động + nhãn, và phụ đề tạm ẩn (captions.jsx) vì câu to giữa màn chính là phụ đề. Podcast: thẻ vẫn ở giữa sân khấu (không dùng file này).
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
+import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {BODY, COLORS, SAFE, SAFE_WIDTH, ease, relativeFrame} from '../theme';
 import {Card, CardInline} from './overlay';
 import {FullShell} from './full-screen';
@@ -37,9 +37,13 @@ export const Quote = ({text, start, at}) => {
 
 import PROFILE from '../profile.json';
 // 2 trạng thái: bỏ câu trích dài (phụ đề đã chạy bên dưới) — thẻ chỉ còn hình động + nhãn ngắn
-export const CardFull = ({start, quote: quoteText, quoteAt, ...cardProps}) => { const quote = PROFILE.two_states ? null : quoteText; return (
+export const CardFull = ({start, quote: quoteText, quoteAt, ...cardProps}) => { const quote = PROFILE.two_states ? null : quoteText;
+  // khung ngang: thẻ rộng khoảng 60 % bề ngang, đặt giữa theo cả hai chiều, để thẻ không thành một dải dài trống bên phải
+  const {width, height} = useVideoConfig(), isLandscape = width > height;
+  const area = isLandscape ? {left: width * 0.2, width: width * 0.6, top: height * 0.12, height: height * 0.76} : {left: SAFE.left, width: SAFE_WIDTH, top: TOP, height: BOTTOM - TOP};
+  return (
   <FullShell>
-    <div style={{position: 'absolute', left: SAFE.left, width: SAFE_WIDTH, top: TOP, height: BOTTOM - TOP, display: 'flex',
+    <div style={{position: 'absolute', ...area, display: 'flex',
       flexDirection: 'column', justifyContent: 'center', gap: 56}}>
       {/* có quote → khung thẻ tối giản: chỉ hình động + nhãn (bỏ tiêu đề/dòng phụ lặp lại câu); variant 'quote' không có hình → bỏ khung */}
       {!(quote && cardProps.variant === 'quote' && !cardProps.icon) && (
