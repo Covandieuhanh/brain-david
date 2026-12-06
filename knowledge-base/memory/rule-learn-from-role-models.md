@@ -1,6 +1,6 @@
 ---
 name: rule-learn-from-role-models
-description: Với mọi việc, Claude tra và nghiên cứu hình mẫu đã thành công trước (càng nhiều càng tốt, ít nhất 5, việc lớn 10), sao chép rồi cải tiến thành hình tượng riêng; ghi bản đồ hình mẫu theo cây từ mục lớn tới mục nhỏ, kèm nhật ký; bàn giao kết quả kèm đối chiếu hình mẫu (23/11)
+description: Với mọi việc, Claude tra và nghiên cứu hình mẫu đã thành công trước (tới khi hình mẫu mới không còn thêm điểm chung mới, không ít hơn 5, việc lớn 10), sao chép rồi cải tiến thành hình tượng riêng; ghi bản đồ hình mẫu theo cây từ mục lớn tới mục nhỏ, kèm nhật ký; bàn giao kết quả kèm đối chiếu hình mẫu (23/11)
 metadata:
   type: feedback
 ---
@@ -18,5 +18,7 @@ David 03/12/2026, về bộ ảnh kênh YouTube: *"làm kênh là cho khán gi�
 David 06/12/2026, xác nhận hai lần: *"kết quả tôi cần của một bài đăng là thu hút thì được đánh giá bằng like, bình luận, chia sẻ, chứ đâu đánh giá bằng số follow của cái fanpage đăng tải… kết quả không dựa vào việc người thành công nói, kết quả phải dựa vào chính việc đó điều đó mang lại gì cho người khác"*; và *"mọi thứ tôi làm để đạt kết quả, dùng kết quả này để tương tác với xã hội thì đều cần phải có điểm tựa là học từ các hình mẫu đã thành công sẵn rồi mới cải tiến theo phong cách của mình"*. Lý do: lần học kiểu tranh hai ô từ trang 2,1 triệu người theo dõi trong khi chính bài chỉ có 126 lượt bày tỏ cảm xúc. Luật ở `role-models/README.md` điểm 8 "Bằng chứng là kết quả của chính sản phẩm".
 
 David 06/12/2026, xác nhận hai lần (lần một "ok", lần hai "Xác nhận"), sau khi bộ nhận diện video học từ 13 video ra kết quả sơ sài: *"cần hiểu được logic gốc là gì mà bị cái lỗi này, không thì học nhiều cũng vô ích"*. Bốn lỗi gốc: chọn video theo lượt xem của cả video dù đồ hoạ không tạo ra lượt xem; chỉ đo ảnh tĩnh nên mất chuyển động; lấy điểm chung bằng phép đếm nên ra mẫu số chung nhỏ nhất; phiếu soát chỉ chấm đúng sai, không chấm đẹp và dễ hiểu. Luật ở `role-models/README.md` điểm 8 (câu cuối, chọn hình mẫu theo đúng yếu tố cần học), điểm 9 "Đo đúng loại của yếu tố", điểm 10 "Học bản tốt nhất", điểm 11 "Tiêu chí nghiệm thu có chấm bằng mắt", và câu cuối điểm 6.
+
+06/12/2026: David xác nhận hai lần ("theo đề xuất", "xác nhận triển khai đi"): số hình mẫu đổi thành tiêu chí kết quả, nghiên cứu tới khi hình mẫu mới không còn thêm điểm chung mới; 5 hình mẫu (việc lớn 10) chỉ còn là mức sàn để điểm chung không phải là ngẫu nhiên. Lý do: con số cố định không được đứng thay kết quả.
 
 Gốc: khối 2 (Hành động) của root-thinking.md — bí thì giải bài tương tự đã có người giải thành công, và hình mẫu cho mốc để đối chiếu kết quả khi giao.

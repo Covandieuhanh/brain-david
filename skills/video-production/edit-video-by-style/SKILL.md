@@ -19,7 +19,9 @@ video dài hơn 3 phút làm đủ gói YouTube (màn kết, chương, thumbnail
 
 **Giữ hình gốc trong thân video** theo [quy tắc hình](../shared-rules.md#4-hình). Đặt sơ đồ hoặc thẻ vào `layout beside-person` hay `layout person-box`, truyền `frame: 'full-view'` khi cần giữ trọn vùng quay. Dự án mới mặc định bật `keepOriginalFrame` trong `projects.js`; khi cập nhật bản dựng đã có, bật lại cờ này trước khi chạy kiểm. Với cảnh đồ họa toàn khung, `props.fullFrameData` ghi số liệu và lý do chúng cần trọn khung. Cảnh tự vẽ khai `props.originalFrame: false` nếu che hết hình quay.
 
-## Nhịp làm việc (mục tiêu: video 10 phút hoàn thành trong khoảng 1 giờ)
+## Nhịp làm việc
+
+Làm một mạch theo thứ tự các bước, không dừng chờ ở bước không cần David. Thời gian là số đo để tìm bước chậm, không phải hạn chót; kết quả hơn tốc độ (lần đo trước: video 10 phút khoảng 1 giờ; David xác nhận hai lần ngày 06/12/2026).
 
 - **Tự chọn trước, không thử bằng render** (`../layout-design/viewer-needs.md` → `../layout-design/selection-guide.md`): đọc `request.md` + `added-images/` → chẩn đoán → loại nội dung → bố cục nền, lớp thông tin → mỗi cảnh lập luận "Cần · Vì · Làm" → `review-scenes.mjs` chặn kiểu lỗi theo khung → chụp thử đủ lớp → render một lần.
 - Render và ghép chạy nền; `export-final.py` tự dừng khi render còn đang chạy hoặc thiếu lớp (không ghép khi thiếu lớp).

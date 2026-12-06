@@ -37,7 +37,7 @@
     "{REPO}/knowledge-base/role-models/README.md",
     "{SKILL}/SKILL.md"
    ],
-   "note": "đã đọc trọn file nào · hình mẫu tham chiếu (ít nhất năm, việc lớn ít nhất mười; việc lớn là giao diện mới hoặc làm lại toàn bộ của sản phẩm có từ ba màn hình chính trở lên) · điều học được về bố cục, cách xếp thông tin, cách dùng màu · \"mẫu chụp: <thư mục ảnh chụp màn hình hình mẫu>\" · \"bằng chứng: <kết quả đo được của chính sản phẩm được học, kèm nguồn và ngày đo>\"",
+   "note": "đã đọc trọn file nào · hình mẫu tham chiếu (tới khi hình mẫu mới không còn thêm điểm chung mới, không ít hơn năm, việc lớn mười; việc lớn là giao diện mới hoặc làm lại toàn bộ của sản phẩm có từ ba màn hình chính trở lên) · điều học được về bố cục, cách xếp thông tin, cách dùng màu · \"mẫu chụp: <thư mục ảnh chụp màn hình hình mẫu>\" · \"bằng chứng: <kết quả đo được của chính sản phẩm được học, kèm nguồn và ngày đo>\"",
    "depends_on": [
     "goals"
    ],

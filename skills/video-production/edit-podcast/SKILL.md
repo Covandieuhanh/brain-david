@@ -31,7 +31,7 @@ Luật chung về video ở `../shared-rules.md` (chữ đúng lời David, khô
 - **Màn chốt** `callToAction` cuối video: ô câu chốt giữa sân khấu là **nguyên văn câu David nói cuối tập** (shared-rules 1). "Vấn đề / Kết quả" chỉ dùng ở bài đăng; "gỡ" chỉ đưa lên video khi David nói trong tập.
 - Claude không làm bản cho app chỉnh sửa (CapCut/DaVinci); sau khi David chốt: bản cuối vào `<tập>/ready-to-post/` + `ready-to-post.sh send <tên tập>`, dọn file tạm rồi đưa dự án lên Drive (`clean-episode.py` rồi `save-to-drive.sh`, khối 17).
 - **Học nhịp từ 50 video Hieu Nguyen** (`references/learn-from-hieu-nguyen-50.md` — học nhịp và cách trình bày; lời là của David, không thêm lời, không dùng lời mẫu):
-  - **Mật độ hình:** hình phủ **khoảng 30% thời lượng** (`visual_coverage_target`), không cố định: đoạn khó hiểu hoặc quan trọng thì dày hơn, đoạn nhẹ thì thưa hơn; không để trống lâu ở phần đầu; không phủ kín. Đoạn chạm lằn ranh không vẽ hình.
+  - **Mật độ hình:** hình minh hoạ phủ **theo nội dung**: đoạn có con số, so sánh, quy trình, ví dụ cụ thể thì có hình; đoạn tâm sự, cảm xúc thì giữ sân khấu nền. Tổng thời lượng phủ hình là kết quả để đo, không phải chỉ tiêu (lần đo ngày 06/11/2026: khoảng 30%; David xác nhận hai lần ngày 06/12/2026); không để trống lâu ở phần đầu; không phủ kín. Đoạn chạm lằn ranh không vẽ hình.
   - **Ngoại lệ tạm (David 28/11/2026):** podcast giữ sơ đồ và minh hoạ hiện có cho tới khi học được mẫu podcast hoặc có mẫu khác thay thế được; video người nói chỉ dùng hiệu ứng có mẫu (`asset-library/shared-identity.md` mục 0 "Một bộ nhận diện cho cả kho").
   - **Loại cảnh:** ưu tiên **sơ đồ nói thay lời** (`diagram`, khối 07) cho câu có cấu trúc, hoặc **ảnh thật trong khung bo góc** (`diagram` mode `photo`) khi lời nói nhắc tới người / nơi / tổ chức có thật. `illustration` cho câu ngắn không có cấu trúc. Giữa các cảnh: sân khấu + phụ đề.
   - **Bản đồ chương tích luỹ** (tự bật khi có ít nhất 3 TOPICS và tập dài): mỗi phần thêm thẻ số + tên phần; trước màn chốt, sân khấu hiện cả bản đồ làm phần tóm tắt.
@@ -42,7 +42,7 @@ Luật chung về video ở `../shared-rules.md` (chữ đúng lời David, khô
   - **Teaser** là mở đầu đại diện (khối 06): sau render, Claude chạy `teaser.py` với 2–3 câu then chốt cùng tông cả tập (trọn câu, nguyên văn).
   - **Thumbnail theo mẫu cố định** cho mọi tập, không có số tập, không có khuôn mặt — mẫu ở khối thumbnail (khối 14).
   - **Nền "lắng"** cho tập tâm sự / thiền: `STAGE.background = [{at: 0, src: 'background-1.jpg'}, …]` (ảnh hoặc tranh do David cung cấp hoặc có giấy phép, trong `motion/public/`) — chuyển động rất chậm, phủ tối; nếu không có thì dùng lưới tối mặc định.
-  - Tập rất dài được giảm mật độ cảnh trong mức 30%: sân khấu + thẻ chương + TOPICS là đủ.
+  - Tập rất dài được giảm mật độ cảnh, vẫn phủ theo nội dung: sân khấu + thẻ chương + TOPICS là đủ.
   - Tài liệu podcast QUAY NGƯỜI để dùng sau này: `references/podcast-filmed-people.md`.
 
 ## Công thức — Podcast · hồ sơ `podcast`
@@ -136,7 +136,7 @@ Claude gửi `final-video.mp4` kèm thumbnail ngang hoặc ảnh bìa dọc (Sen
 1. Claude không hỏi giữa chừng, trừ khi có tín hiệu nặng; có chụp thử để Claude tự rà soát trước khi render; báo cáo có "đã chọn X vì Y".
 2. Chỉ nội dung gốc, giữ trọn tập; phụ đề và màn chốt nguyên văn, chữ đồ hoạ khác gọn, trọn ý, đúng lời ở đoạn đó; không có số tập, ngày tháng; chữ intro riêng chỉ có tên TRAINER DAVID CƯỜNG.
 3. Sân khấu, sóng âm, thanh thời gian chạy suốt video; màu sóng âm đúng người nói.
-4. Hình phủ khoảng 30% thời lượng, dày hơn ở đoạn khó, không để trống lâu ở phần đầu.
+4. Hình minh hoạ phủ theo nội dung (đoạn có con số, so sánh, quy trình, ví dụ cụ thể thì có hình), không để trống lâu ở phần đầu.
 5. Phụ đề đúng chữ, đủ dấu, khớp lượt người nói; không có gì tràn vùng đỏ.
 6. Âm lượng và thời lượng khớp bản âm thanh gốc.
 7. Đủ gói phát hành (tiêu đề, chương, teaser làm mở đầu đại diện, ba ảnh bìa dọc không có khuôn mặt, thêm ba thumbnail ngang không có khuôn mặt nếu xuất ngang, mẫu số liệu).

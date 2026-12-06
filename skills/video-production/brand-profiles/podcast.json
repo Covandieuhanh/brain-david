@@ -18,6 +18,6 @@
  "chapter_map": true,
  "summary_before_closing_seconds": 5.5,
  "closing": "theo brand-profiles/channel.json (khối 08)",
- "visual_coverage_target": 0.3,
- "_visual_coverage": "David chốt 2026-11-06: hình phủ khoảng 30% thời lượng, không cố định; đoạn khó hiểu thì dày hơn. Thay luật ít mà sâu 60–120 s."
+ "visual_coverage_reference": 0.3,
+ "_visual_coverage": "Hình minh hoạ phủ theo nội dung; tổng thời lượng phủ hình là kết quả để đo, không phải chỉ tiêu (David xác nhận hai lần 2026-12-06). 0.3 là số đo ngày 2026-11-06, chỉ để tham khảo."
 }

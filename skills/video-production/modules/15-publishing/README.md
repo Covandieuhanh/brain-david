@@ -31,11 +31,11 @@ Gửi `final-video.mp4` kèm thumbnail ngang hoặc ảnh bìa dọc (SendUserFi
 
 ## Cách làm — highlight
 Gửi `final-video.mp4` và ảnh bìa dọc của từng clip (SendUserFile). Ghi `$P/posting.md` và báo cáo tiếng Việt (một dòng phiếu chấm Tài chính, Thị trường, Con người cho cả đợt clip, `knowledge-base/business-model.md` mục 5b "Phiếu chấm ba phạm trù cho mọi đầu ra giao David"), **cho từng clip**:
-0. **Lịch đăng**: thứ tự clip (A mạnh nhất trước), cách nhau 1–2 ngày, đăng sau video dài; mỗi clip: thẻ tiêu đề (gọn, trọn ý, đúng lời), ba ảnh bìa dọc cho mỗi clip (khối 14), kèm giây của khung nên chọn làm bìa (mặc định 0,3 giây), độ dài. Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md`, một bảng cho mỗi clip.
+0. **Lịch đăng**: clip mạnh nhất trước (A), đăng sau video dài; khoảng cách giữa các clip theo số liệu của chính kênh (giờ và ngày có lượt xem cao nhất), kênh chưa đủ số liệu thì cách nhau 1–2 ngày (David xác nhận hai lần ngày 06/12/2026); mỗi clip: thẻ tiêu đề (gọn, trọn ý, đúng lời), ba ảnh bìa dọc cho mỗi clip (khối 14), kèm giây của khung nên chọn làm bìa (mặc định 0,3 giây), độ dài. Chép `video-production/modules/16-metrics-analysis/metrics-form.md` sang `$P/metrics.md`, một bảng cho mỗi clip.
 1. **Loại video gốc thì loại highlight**, **ý chính + lời kêu gọi chính của cả video**, **kiểu bố trí** + lý do, **tông** từng đoạn,
    **ý được chừa cho bản đầy đủ**, bốn câu chọn ý + lời đọc nối.
 2. **Bảng cắt** + **tổng độ dài** + kết quả kiểm lời; mọi chữ trên video kèm mốc gốc của nó.
-3. **Mô tả bài đăng** tối đa 150 ký tự — ghép từ lời nguyên văn trong clip (không thêm ý), kết bằng lời mời bình luận "Vấn đề" / "Kết quả" theo kiểu dẫn dắt, kèm hashtag (giọng văn David).
+3. **Mô tả bài đăng** đủ ngắn để hiện trọn trước chữ "xem thêm" trên nền tảng đăng — ghép từ lời nguyên văn trong clip (không thêm ý), kết bằng lời mời bình luận "Vấn đề" / "Kết quả" theo kiểu dẫn dắt, kèm hashtag (giọng văn David).
 4. **Bình luận ghim** theo luật kênh ở trên, có "Bản đầy đủ: [link YouTube]".
 5. Câu bị loại vì lằn ranh (nếu có), tên riêng chưa chắc chính tả, đã kiểm gì / chưa kiểm gì.
 6. Thẻ tít + màn chốt: chữ nào, căn cứ câu gốc nào (mốc), tên tập gốc.

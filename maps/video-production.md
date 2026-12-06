@@ -124,9 +124,9 @@ Gốc: [bản đồ bộ não](README.md). Chiến lược kênh: [content-strat
 - [video-music-by-track](../knowledge-base/memory/video-music-by-track.md) — Claude TỰ chọn nhạc theo tuyến nội dung từ kho nhạc kênh (không hỏi David), chuẩn hoá độ lớn âm thanh từng bài; chuẩn âm lượng chung mọi video — nhạc khoảng 23 dB dưới giọng, cả bài −14 LUFS (2026-11-05, 06/11, 08/11, gộp 10/11)
 - [video-shared-identity](../knowledge-base/memory/video-shared-identity.md) — Mọi loại video cùng một bộ nhận diện; video dọc ngắn bỏ thanh thời gian; không video nào có thẻ cuối; chữ nhấn kiểu nhãn dán đặc màu ở ngực, không chạm mặt, không nền đen mờ (08/11, 10/11, 13/11; gộp 15/11)
 - [video-captions-one-text-spot](../knowledge-base/memory/video-captions-one-text-spot.md) — Phụ đề clip dọc là cụm 5–8 chữ, cỡ bằng chữ thẻ (58), chữ thường; lớp chữ motion graphic hiện thì phụ đề nhường, mỗi lúc một chỗ chữ (2026-11-08)
-- [video-podcast-visual-coverage-30](../knowledge-base/memory/video-podcast-visual-coverage-30.md) — Podcast chỉ có tiếng: motion graphic phủ khoảng 30% thời lượng, không cố định, đoạn khó hiểu dày hơn; chụp thử mọi cảnh để Claude tự rà soát trước khi render (2026-11-06, sửa 11/11)
+- [video-podcast-visual-coverage-30](../knowledge-base/memory/video-podcast-visual-coverage-30.md) — Podcast chỉ có tiếng: hình minh hoạ phủ theo nội dung, tổng thời lượng phủ hình là kết quả để đo, không phải chỉ tiêu; chụp thử mọi cảnh để Claude tự rà soát trước khi render (2026-11-06, sửa 11/11)
 - [video-aesthetics-keep-identity-only](../knowledge-base/memory/video-aesthetics-keep-identity-only.md) — Thẩm mỹ chỉ giữ chữ ký nhận diện, ngoài đó sáng tạo tự do; dễ hiểu quan trọng hơn cầu kỳ: kho hiệu ứng để chọn, mỗi video ít kiểu, bỏ chữ sau người / bóng người (10/11; gộp 15/11)
-- [video-self-select-by-content](../knowledge-base/memory/video-self-select-by-content.md) — Skill dựng phải tự chẩn đoán video rồi chọn bố cục / lớp thông tin / kiểu cảnh trong kho; video 10 phút khoảng 1 giờ
+- [video-self-select-by-content](../knowledge-base/memory/video-self-select-by-content.md) — Skill dựng phải tự chẩn đoán video rồi chọn bố cục / lớp thông tin / kiểu cảnh trong kho; thời gian là số đo để tìm bước chậm, không phải hạn chót
 
 ## Phần riêng Mac chính
 - Bot Telegram, lịch tự chạy, trang xem kết quả, công cụ chỉ chạy trên Mac: [bản đồ Mac chính](main-mac.md).

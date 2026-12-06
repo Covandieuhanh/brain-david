@@ -1,5 +1,5 @@
 ---
-description: "Quy trình nghiên cứu hình mẫu (mã A8): nghiên cứu hình mẫu thành công cho một mục nhỏ trước khi làm (ít nhất 5 mẫu, việc lớn 10), chọn mẫu theo đúng yếu tố cần học, đo chuyển động trên video, học trọn bản tốt nhất, chấm bằng mắt, bóc tách yếu tố tạo nên thành công, ghi bản đồ hình mẫu và nhật ký, đối chiếu và góp ý khi giao."
+description: "Quy trình nghiên cứu hình mẫu (mã A8): nghiên cứu hình mẫu thành công cho một mục nhỏ trước khi làm (tới khi hình mẫu mới không còn thêm điểm chung mới, không ít hơn 5 mẫu, việc lớn 10), chọn mẫu theo đúng yếu tố cần học, đo chuyển động trên video, học trọn bản tốt nhất, chấm bằng mắt, bóc tách yếu tố tạo nên thành công, ghi bản đồ hình mẫu và nhật ký, đối chiếu và góp ý khi giao."
 ---
 
 # Nghiên cứu hình mẫu (cây quy trình nghiên cứu hình mẫu (mã A8))
@@ -10,7 +10,7 @@ description: "Quy trình nghiên cứu hình mẫu (mã A8): nghiên cứu hình
 
 ## Các bước
 1. **Xác định mục nhỏ, câu hỏi và yếu tố cần học:** việc này cần học điều gì cụ thể (độ dài, cấu trúc, nhịp, cách mở, cách bán, hiệu ứng…). Một câu hỏi một lần. Ghi rõ yếu tố cần học là loại tĩnh (màu, phông chữ, vị trí) hay loại chuyển động (hiệu ứng, chuyển cảnh, nhịp, hình vẽ diễn tả ý), vì loại yếu tố quyết định cách đo ở bước 3.
-2. **Tìm nhiều mẫu:** ít nhất 5, việc lớn ít nhất 10; trộn quốc tế và Việt Nam cùng lĩnh vực hoặc cùng nhóm khách hàng mục tiêu của David. Ưu tiên mẫu có bằng chứng kiểm chứng được:
+2. **Tìm nhiều mẫu:** tới khi thấy rõ điểm chung lặp lại và hình mẫu mới không còn thêm điểm chung mới, không ít hơn 5, việc lớn 10; trộn quốc tế và Việt Nam cùng lĩnh vực hoặc cùng nhóm khách hàng mục tiêu của David. Ưu tiên mẫu có bằng chứng kiểm chứng được:
    - Kênh video: liệt kê video bằng `yt-dlp --flat-playlist -I 1:10 --print "%(id)s|%(duration)s|%(view_count)s|%(title)s" "<kênh>/videos"`, rồi đo từng video định học bằng `yt-dlp --skip-download --print "%(id)s|%(view_count)s|%(like_count)s|%(comment_count)s|%(title)s" <đường dẫn video>`; chỉ học video có kết quả cao của chính video, không chọn vì kênh đông người theo dõi; video có kết quả cao nhưng kết quả đó không do yếu tố cần học tạo ra thì không chọn (luật hình mẫu điểm 8 "Bằng chứng là kết quả của chính sản phẩm", ví dụ video lượt xem cao nhờ khách mời mà gần như không có đồ hoạ thì không dùng để học đồ hoạ); tìm theo chủ đề: `yt-dlp --flat-playlist --print … "ytsearch10:<từ khoá>"`.
    - Bài đăng mạng xã hội: mở bài thật, ghi lượt bày tỏ cảm xúc, bình luận, chia sẻ của chính bài kèm ngày đo; bài có kết quả thấp thì ghi vào "không lấy" dù trang lớn tới đâu.
    - Sản phẩm, gói, chương trình: trang chính thức, giá công bố, số học viên, đánh giá công khai.
@@ -27,7 +27,7 @@ description: "Quy trình nghiên cứu hình mẫu (mã A8): nghiên cứu hình
 Không có cho phần nghiên cứu và ghi bản đồ (phần chuẩn bị của việc chính). Đưa kết luận vào skill, luật: tự sửa, báo sau; liên quan tới thông tin về David: điểm duyệt thông tin về David.
 
 ## Tiêu chí nghiệm thu
-- Mục nhỏ có ít nhất 5 hình mẫu (việc lớn 10), mỗi dòng đủ bốn cột, có ngày đo, cột "Bằng chứng" ghi kết quả của chính sản phẩm được học; trạng thái mục nhỏ trong README đã cập nhật.
+- Mục nhỏ có đủ hình mẫu để hình mẫu mới không còn thêm điểm chung mới, không ít hơn 5 (việc lớn 10), mỗi dòng đủ bốn cột, có ngày đo, cột "Bằng chứng" ghi kết quả của chính sản phẩm được học; trạng thái mục nhỏ trong README đã cập nhật.
 - Nhật ký có mục mới; file tải về đã xoá.
 - Kết luận đã vào kế hoạch hoặc vào kết quả; tin bàn giao có 2–3 dòng đối chiếu.
 - Hình mẫu chấm lại có kết quả dưới trung vị của chính kênh thì mọi quyết định đang dựa vào hình mẫu đó đã được đưa cho David chọn giữ hay đổi, và quyết định còn chờ có trong mục việc chờ David quyết của báo cáo trạng thái.

@@ -105,14 +105,15 @@
   },
   {
    "id": "independent-review",
-   "name": "Lượt soát độc lập bằng Codex chỉ đọc: lặp tới khi Codex trả đúng \"Đạt\" sau lần sửa cuối; lỗi thật thì sửa và thêm vào sổ giả, điều đúng thiết kế thì ghi rõ vào tệp yêu cầu ở lượt sau",
+   "name": "Lượt soát độc lập bằng Codex chỉ đọc (Codex hết hạn mức thì một tác tử phụ mới, không mang kết luận của phiên chính, soát thay theo bảng phân vai đội AI): lặp tới khi người soát trả đúng \"Đạt\" sau lần sửa cuối; lỗi thật thì sửa và thêm vào sổ giả, điều đúng thiết kế thì ghi rõ vào tệp yêu cầu ở lượt sau",
    "read": [
     "{REPO}/automation/ai-team/README.md"
    ],
-   "note": "\"người soát: Codex · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\" · số lượt soát · từng phát hiện của Codex đã kiểm lại trên tệp thật; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao (quy trình đổi một câu quy trình bước 7 bắt buộc Codex soát)",
+   "note": "\"người soát: Codex (Codex hết hạn mức thì ghi: tác tử phụ độc lập thay Codex hết hạn mức; tác tử phụ mới (không mang kết luận của phiên chính), sau mỗi lần sửa giao lại chính tác tử đó soát đúng chỗ sửa, báo David trong kết quả rằng Codex hết hạn mức) · đã soát: <tệp hoặc phần đã soát> · kết quả sau lần sửa cuối: Đạt\" · số lượt soát · từng phát hiện của người soát đã kiểm lại trên tệp thật; lượt soát trả \"Chưa đạt\" thì sửa rồi soát lại, không giao (quy trình đổi một câu quy trình bước 7: Codex soát, Codex hết hạn mức thì tác tử phụ mới soát thay)",
    "checks": [
     "python3 -I {REPO}/automation/work-ticket/check-independent-review.py \"{NOTE}\"",
-    "echo \"{NOTE}\" | grep -q \"người soát: Codex\""
+    "echo \"{NOTE}\" | grep -qE \"người soát: (Codex|tác tử phụ độc lập thay Codex hết hạn mức)\"",
+    "! echo \"{NOTE}\" | grep -q \"thì ghi:\""
    ],
    "recheck": true,
    "applies_from": 1796562473,

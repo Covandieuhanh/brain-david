@@ -36,6 +36,6 @@ Phụ đề + thanh thời gian nằm ở lớp trên cùng nên không cảnh n
 6. Câu cuối thì dùng màn chốt `callToAction` nguyên văn (khối 08).
 
 ## Nhịp
-- Hình phủ **khoảng 30 % thời lượng**, cân theo nội dung (`visual_coverage_target`, podcast SKILL): một màn một ý, một hình. Sân khấu (ý đang bàn + sóng âm) đã đủ "sống" giữa các cảnh, không cần lấp kín. Thẻ: chữ ngắn, hình là chính.
+- Hình minh hoạ phủ **theo nội dung**: đoạn có con số, so sánh, quy trình, ví dụ cụ thể thì có hình; tổng thời lượng phủ hình là kết quả để đo, không phải chỉ tiêu (podcast SKILL): một màn một ý, một hình. Sân khấu (ý đang bàn + sóng âm) đã đủ "sống" giữa các cảnh, không cần lấp kín. Thẻ: chữ ngắn, hình là chính.
 - `TOPICS` phủ từ 0 s đến hết, đổi **thưa** theo ý lớn (40–90 s); không lặp nguyên văn chữ của cảnh đang hiện hoặc sắp hiện.
 - Không để hai cảnh cùng kiểu liền nhau (khối 07); không chồng 2 lớp phủ.

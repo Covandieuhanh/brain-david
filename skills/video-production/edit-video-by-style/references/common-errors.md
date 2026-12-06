@@ -173,7 +173,7 @@ Nguyên nhân gốc chung: template được dựng cho khung dọc trước; c�
 - Khung ngang: `lower` (thẻ tên dưới) không hiện chữ, `action` đẩy câu trích ra ngoài vùng an toàn nên dùng `emphasis` (thẻ tên) và `layout` `person-box` + `card` (câu hành động) cho tới khi hai cảnh đó được làm lại cho khung ngang.
 - teaser.py: mỗi đoạn một đầu vào riêng; dùng chung một đầu vào cho nhiều nhánh thì ffmpeg giữ cả video trong bộ nhớ, video 14 phút bị SIGKILL.
 
-## Video cuộc gọi hợp tác (mất 4–5 giờ thay vì khoảng 1 giờ) — đã chặn
+## Video cuộc gọi hợp tác (mất 4–5 giờ, gấp nhiều lần số đo thường gặp khoảng 1 giờ) — đã chặn
 | Lỗi | Hậu quả | Chặn ở đâu |
 |---|---|---|
 | Tự đổi khung sang dọc khi David chỉ nói "tập trung vào điện thoại" | làm lại từ đầu (khoảng 2 giờ) | SKILL "Đầu vào": khung chỉ đổi khi David nói rõ khung |

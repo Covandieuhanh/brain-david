@@ -21,7 +21,7 @@ Viết thành quy trình ngày 06/12/2026 từ lần làm có phiếu chấm đ�
 ## Các bước
 
 1. **Mở phiếu việc và thư mục dự án** ngoài repo (`~/Documents/1-career/<tên kênh bằng tiếng Anh>/`), vì ảnh và bản nháp là sản phẩm, không đưa lên repo.
-2. **Đo hình mẫu cùng thể loại trước khi thiết kế** theo quy trình nghiên cứu hình mẫu (mã A8): ít nhất 10 kênh cùng thể loại đang có kết quả, đo bằng `yt-dlp --flat-playlist -J` (lượt xem, bình luận, chia sẻ của từng video, độ dài video, cách đặt tiêu đề; số người theo dõi chỉ là bối cảnh, không phải bằng chứng, theo bản đồ hình mẫu điểm 8 "Bằng chứng là kết quả của chính sản phẩm"), chụp ảnh đại diện và ảnh bìa. Rút bảng tiêu chí từ khán giả (ảnh đại diện, ảnh bìa, tên, mô tả, tiêu đề, độ dài) vào bản đồ hình mẫu `knowledge-base/role-models/`.
+2. **Đo hình mẫu cùng thể loại trước khi thiết kế** theo quy trình nghiên cứu hình mẫu (mã A8): các kênh cùng thể loại đang có kết quả, tới khi kênh mới không còn thêm điểm chung mới, không ít hơn 10 kênh, đo bằng `yt-dlp --flat-playlist -J` (lượt xem, bình luận, chia sẻ của từng video, độ dài video, cách đặt tiêu đề; số người theo dõi chỉ là bối cảnh, không phải bằng chứng, theo bản đồ hình mẫu điểm 8 "Bằng chứng là kết quả của chính sản phẩm"), chụp ảnh đại diện và ảnh bìa. Rút bảng tiêu chí từ khán giả (ảnh đại diện, ảnh bìa, tên, mô tả, tiêu đề, độ dài) vào bản đồ hình mẫu `knowledge-base/role-models/`.
 3. **Viết kế hoạch sơ bộ:** mục tiêu, phạm trù (Tài chính, Thị trường hay Con người), khung một video, nhịp quay và đăng, cách đặt tiêu đề theo hình mẫu, mốc thử (ví dụ 30 ngày) và điều sẽ đo khi nhìn lại. Điểm khác hình mẫu mà chưa có bằng chứng thì ghi là "khác biệt chưa có bằng chứng, đo sau".
 4. **Tên kênh, tên định danh, liên kết, từ khoá:** tên theo tiêu chí khán giả (thường là tên người hoặc ý tưởng kèm tên người); tên định danh đưa ba phương án theo thứ tự để David thử khi lập kênh.
 5. **Mô tả kênh:** dưới 1000 ký tự, theo giọng David (`skills/video-production/brand-profiles/david-brand-voice.md`), nói người xem nhận được gì, đặt trong khối chữ để David dán nguyên văn; đếm số ký tự và ghi kèm.
@@ -40,7 +40,7 @@ Viết thành quy trình ngày 06/12/2026 từ lần làm có phiếu chấm đ�
 
 ## Tiêu chí nghiệm thu
 
-- Bảng tiêu chí rút từ ít nhất 10 kênh hình mẫu cùng thể loại, có ngày đo, nằm trong bản đồ hình mẫu; bộ nhận diện đạt mọi dòng của bảng, dòng khác biệt ghi rõ chưa có bằng chứng.
+- Bảng tiêu chí rút từ các kênh hình mẫu (tới khi kênh mới không còn thêm điểm chung mới, không ít hơn 10 kênh) cùng thể loại, có ngày đo, nằm trong bản đồ hình mẫu; bộ nhận diện đạt mọi dòng của bảng, dòng khác biệt ghi rõ chưa có bằng chứng.
 - Ảnh đại diện 800x800 và ảnh bìa 2560x1440 dưới 6 MB; chữ ảnh bìa nằm trong vùng an toàn 1546x423; mặt vẫn nhận ra ở cỡ 48 điểm ảnh trên cả nền sáng và tối.
 - Mô tả dưới 1000 ký tự, đúng giọng David, không hứa điều kênh chưa làm; từng chữ tiếng Việt đã soát.
 - Dự án có `README.md` đủ thông tin để AI khác dựng lại ảnh và mô tả mà không cần hỏi.

@@ -1,5 +1,5 @@
 ---
-description: "Quy trình đổi một câu quy trình sau khi David xác nhận hai lần (mã A16): hỏi hai lần theo luật xác nhận hai lần, tìm mọi nơi chép câu, viết lại đúng nguyên văn câu đã đọc ở lần xác nhận thứ hai, sửa mã và máy canh cho khớp, thử bằng dữ liệu giả lập đủ trường hợp sát biên, Codex soát tới Đạt, đẩy GitHub."
+description: "Quy trình đổi một câu quy trình sau khi David xác nhận hai lần (mã A16): hỏi hai lần theo luật xác nhận hai lần, tìm mọi nơi chép câu, viết lại đúng nguyên văn câu đã đọc ở lần xác nhận thứ hai, sửa mã và máy canh cho khớp, thử bằng dữ liệu giả lập đủ trường hợp sát biên, Codex soát tới Đạt (Codex hết hạn mức thì tác tử phụ mới thay), đẩy GitHub."
 ---
 
 # Đổi một câu quy trình sau khi David xác nhận hai lần (quy trình đổi câu quy trình, mã A16)
@@ -24,7 +24,7 @@ Viết thành quy trình ngày 05/12/2026 sau hai lần làm cùng loại việc
 4. **Viết lại câu ở mọi nơi chép:** dùng đúng nguyên văn câu đã đọc ở lần hỏi thứ hai; sửa thẳng câu cũ, không để hai bản cùng tồn tại; ghi nhớ của luật đó thêm một dòng ngày và lời David.
 5. **Sửa mã và máy canh cho khớp:** mã, trang, luật của bot, bản tóm tắt sáng, bộ kiểm; giữ nguyên phần cũ mà câu mới không nhắc tới (luật thêm việc không phá việc cũ).
 6. **Thử bằng dữ liệu giả lập:** dựng sổ giả trong thư mục tạm của phiên, đặt biến môi trường trỏ tới sổ giả (ví dụ `NOTEBOOK_DIRECTORY=<thư mục> PORT=8791`), thêm sẵn các trường hợp sát biên ngay từ đầu: ngày không có thật, năm nhuận, dòng sửa ghi sau dòng cũ, hai mục cùng tên khác ngày, câu kể chuyện có ngày, sát hạn và chạy bù. Chạy cả dữ liệu thật để chắc trang không lỗi.
-7. **Codex soát chỉ đọc:** `bash automation/ai-team/codex-review.sh automation <tệp yêu cầu> <thư mục kết quả> 900`; tệp yêu cầu ghi câu quy trình mới, tiêu chí nghiệm thu, phạm vi dữ liệu đúng dạng. Mỗi lượt Claude kiểm lại từng phát hiện: lỗi thật thì sửa và thêm vào sổ giả; điều đúng thiết kế thì ghi rõ vào tệp yêu cầu ở lượt sau. Lặp tới khi Codex trả đúng "Đạt".
+7. **Codex soát chỉ đọc:** `bash automation/ai-team/codex-review.sh automation <tệp yêu cầu> <thư mục kết quả> 900`; tệp yêu cầu ghi câu quy trình mới, tiêu chí nghiệm thu, phạm vi dữ liệu đúng dạng. Mỗi lượt Claude kiểm lại từng phát hiện: lỗi thật thì sửa và thêm vào sổ giả; điều đúng thiết kế thì ghi rõ vào tệp yêu cầu ở lượt sau. Lặp tới khi Codex trả đúng "Đạt". Codex hết hạn mức thì giao một tác tử phụ mới, không mang kết luận của phiên chính, soát cùng tệp yêu cầu, theo bảng phân vai đội AI; lặp tới khi tác tử đó trả đúng "Đạt".
 8. **Khởi động lại dịch vụ đang chạy** (ví dụ `launchctl kickstart -k gui/$(id -u)/<nhãn>`), kiểm trang trả mã 200, đợi một phút rồi kiểm bản luật của bot đã chép đúng.
 9. **Đẩy GitHub:** commit đúng các tệp của việc này (không gom tệp của phiên khác), `bash automation/sync.sh --push`.
 
@@ -38,7 +38,7 @@ Viết thành quy trình ngày 05/12/2026 sau hai lần làm cùng loại việc
 - Lời xác nhận hai lần của David được ghi nguyên văn trong phiếu việc.
 - `grep` câu cũ trong repo trả 0 chỗ (trừ sổ quyết định và ghi nhớ ghi lịch sử).
 - Sổ giả lập cho ra đúng kết quả ở mọi trường hợp sát biên đã liệt kê.
-- Codex lượt cuối trả đúng "Đạt"; `bash automation/post-task-review.sh` đạt.
+- Codex lượt cuối trả đúng "Đạt" (Codex hết hạn mức thì tác tử phụ mới thay Codex, theo bảng phân vai đội AI, lượt cuối trả đúng "Đạt"); `bash automation/post-task-review.sh` đạt.
 - Dịch vụ đang chạy dùng mã mới (trang trả mã 200, dữ liệu thật hiện đúng).
 
 ## Lỗi hay gặp

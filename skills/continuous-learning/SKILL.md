@@ -39,7 +39,7 @@ Hệ thống tự động đã ghi sẵn tín hiệu cuối mỗi phiên Claude 
 
 ## Việc 2 — Học từ hình mẫu có số liệu
 1. **Số liệu của David trước:** đọc số liệu kênh (bước đo của `multichannel-distribution`, `channel.json` mục đo). Xác định video nào tốt nhất và kém nhất tuần, chúng khác nhau ở đâu.
-2. **Hình mẫu:** tra bản đồ `knowledge-base/role-models/` trước; chọn ít nhất 5 kênh (việc lớn thì 10 kênh) cùng thể loại, cùng ngôn ngữ hoặc cùng nhóm người xem mục tiêu, đang có số liệu tốt nhất **có thể kiểm chứng** (lượt xem trên số người theo dõi, lượt xem trung bình 10 video gần nhất, tương tác). Ghi nguồn, số liệu và ngày đo vào bảng mục nhỏ của bản đồ và một mục nhật ký (quy trình nghiên cứu hình mẫu, mã A8).
+2. **Hình mẫu:** tra bản đồ `knowledge-base/role-models/` trước; chọn kênh tới khi kênh mới không còn thêm điểm chung mới, không ít hơn 5 kênh (việc lớn thì 10 kênh), cùng thể loại, cùng ngôn ngữ hoặc cùng nhóm người xem mục tiêu, đang có số liệu tốt nhất **có thể kiểm chứng** (lượt xem trên số người theo dõi, lượt xem trung bình 10 video gần nhất, tương tác). Ghi nguồn, số liệu và ngày đo vào bảng mục nhỏ của bản đồ và một mục nhật ký (quy trình nghiên cứu hình mẫu, mã A8).
 3. Học **yếu tố tạo ra số liệu** (mở đầu 3 giây, nhịp, độ dài, tiêu đề, bìa, lịch đăng, câu kêu gọi hành động), không chép nội dung. Video mẫu cụ thể thì dùng `analyze-reference-video`.
 4. Đưa vào skill hoặc `channel.json` theo "Cách sửa"; ghi giả thuyết đo lại: "đổi X, kỳ vọng Y tăng; đo lại sau N video". Tuần sau đo lại:
    không cải thiện thì quay lại bản trước (git) và ghi bài học rút ra.
