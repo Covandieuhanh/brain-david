@@ -69,7 +69,6 @@ Tạo doanh thu (David chốt 13/11/2026), ba hướng chạy song song (`knowle
 
 ## Chờ David quyết định (câu hỏi mở từ trước, chưa thấy trả lời)
 
-- (06/12) Nới các con số cố định quá cứng trong quy trình (5 hoặc 10 hình mẫu, podcast phủ hình 30%, video 10 phút dựng trong 1 giờ, im lặng 3 ngày, 5 người cùng một nỗi đau, clip cách nhau 1–2 ngày, mô tả 150 ký tự, luôn đủ ba hướng): đổi nghĩa quy trình nên cần David xác nhận hai lần; chưa đổi.
 - (06/12) Nền sáng cho đồ hoạ video (phiếu `video-motion-upgrade-2026-12-06`): làm sau khi bộ não hoàn thiện; bốn phiếu quy trình gốc đang mở cần làm bước soát phần định giữ nguyên rồi đánh dấu lại các bước sau, không cần David duyệt lại trừ khi bước đó nêu điểm mới cần quyết.
 - (04/12) Nhìn lại tuần: duyệt ba câu đề xuất cho hồ sơ thấu hiểu con người David (thiền và hơi thở, nhịp ngủ sớm dậy sớm, chép hình mẫu rồi cải tiến) ở `projects/continuous-learning/2026-12-04.md` mục "Cần David duyệt".
 - (05–07/11) Cắt lại Clip 1 và 2 của "Đi trainer" theo luật mới? · "bạn ấy" hay "bạn em" ở khoảng 5:12 video dài "Mục tiêu"? · kế hoạch đăng "Đi trainer".

@@ -183,11 +183,11 @@ Nguyên nhân gốc chung: template được dựng cho khung dọc trước; c�
 | Cảnh `illustration` bắt đầu 4 s trước phần tử đầu | 4 s nền tối che người, không chữ (bị bỏ sót tới bản cuối) | `review-scenes.mjs` P0 "màn trống đầu cảnh" |
 | Vision không dò mặt trong màn hình điện thoại → đặt hình sai phía | chỉnh thủ công faces.js | `emphasis-position.py` đọc `frames.js` |
 | Ghép bản cuối khi `render-layers.mjs` còn render thẻ cuối | bản cuối mất màn kết YouTube 20 s, ghép lại 30 phút | khoá `.rendering` + `export-final.py` kiểm đủ lớp |
-| `normalize-loudness.py` chặn đỉnh −2,0 dB mà AAC đẩy lên −1,0 | 3 lượt không đạt; mổ xẻ giữa chừng khoảng 40 phút | hạ ngưỡng theo phần vượt, tối đa 6 lượt; SKILL "Nhịp làm": lỗi skill ghi `checks/skill-errors.md`, làm tiếp |
+| `normalize-loudness.py` chặn đỉnh −2,0 dB mà AAC đẩy lên −1,0 | 3 lượt không đạt; mổ xẻ giữa chừng khoảng 40 phút | hạ ngưỡng theo phần vượt, tối đa 6 lượt; SKILL "Nhịp làm việc": lỗi skill ghi `checks/skill-errors.md`, làm tiếp |
 | `renderStill` màn chốt quá hạn 28 s (đọc khung từ video gốc 1,6 GB) | chụp thử hỏng | `preview-stills.mjs` timeout 240 s |
 | Tạo liên kết cứng giữa bản nguồn và `source-video.mp4` rồi ffmpeg ghi ra `source-video.mp4` | ffmpeg cắt rỗng chính nguồn, mất bản sạch (dựng lại từ bản thô) | `subject-frame.py` xoá đích trùng nguồn; **không bao giờ `ln` file nguồn vào tên file đích** |
 | Ảnh tĩnh `-loop 1` làm đầu vào mà không `-t` | ffmpeg chạy mãi, file 7 GB, mất 1 giờ | `subject-frame.py` có `-t`; mọi lệnh có `-loop 1` phải có `-t` hoặc `shortest` ở MỌI nhánh |
-| Theo dõi việc nền bằng cỡ file thay vì thời gian dự kiến | không thấy lệnh chạy quá lâu | quá 1,5 lần dự kiến → kiểm ngay (SKILL "Nhịp làm") |
+| Theo dõi việc nền bằng cỡ file thay vì thời gian dự kiến | không thấy lệnh chạy quá lâu | quá 1,5 lần dự kiến → kiểm ngay (SKILL "Nhịp làm việc") |
 | `hallucinated-transcript.py` báo nhầm câu chen 0,4 s không có trong word-timestamps.srt | phải chạy thủ công phần sau của analyze-cleanup.sh | **chưa sửa** — gặp lại thì bỏ dòng đó, ghi `checks/skill-errors.md` |
 
 
