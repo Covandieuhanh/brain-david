@@ -85,7 +85,7 @@
       "visual": {"type": "checks", "items": [
         {"text": "Giá, chính sách, giờ mở cửa khớp tài liệu thật", "tail": "đối chiếu"},
         {"text": "Xoá điều trợ lý số tự thêm mà công ty không làm", "state": "no", "tail": "xoá"},
-        {"text": "Điền chỗ \"chưa có\" nếu chủ biết", "state": "todo", "tail": "bổ sung"},
+        {"text": "Điền chỗ \"chưa có\" nếu chủ biết", "state": "pending", "tail": "bổ sung"},
         {"text": "Không có mật khẩu, số tài khoản, lương, số điện thoại khách", "state": "no", "tail": "danh sách cấm"},
         {"text": "Không có giá vốn, doanh thu, chi phí", "state": "no", "tail": "danh sách cấm"}]},
       "caption": "Hồ sơ được tải lên phần mềm bên ngoài: chỉ ghi điều công ty sẵn sàng nói với khách hoặc nhân viên mới.",

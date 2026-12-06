@@ -43,3 +43,5 @@ getpixel
 dns ipaddress deque maxlen popleft popitem ip rfile
 dataset onkeydown commonpath casefold toordinal monthrange paid planned
 wronly
+# Thêm cho projects/capability-packages/slide-deck/build-slide-deck.py: hàm hypot của thư viện math chuẩn trong Python.
+hypot

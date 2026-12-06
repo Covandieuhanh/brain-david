@@ -15,7 +15,7 @@
        đứng đầu; phần dưới là danh sách mọi đối tác, liên lạc gần nhất đứng đầu, có ô tìm theo tên, mỗi người mở ra thấy toàn bộ
        thông tin và các lần làm việc, mới nhất đứng trước.
      Ba thẻ riêng (David 05/12/2026: "phân thành 3 tab riêng… trên cùng 1 màn hình bị nhiều thông tin quá"); thẻ đang xem giữ qua lần
-     đọc lại và qua địa chỉ #tai-chinh, #thi-truong, #doi-tac. Phần thêm gập trong mục "Xem thêm".
+     đọc lại và qua địa chỉ #finance, #market, #partners. Phần thêm gập trong mục "Xem thêm".
      Chữ (David 05/12/2026): Be Vietnam Pro cỡ 18, dòng thưa 1,7, nhãn chữ thường cho dịu mắt khi đọc lâu. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,9 +160,9 @@
 <main class="wrap">
   <div class="error" id="error"></div>
   <nav class="tabs" role="tablist" aria-label="Tài chính, Thị trường, Đối tác">
-    <button class="tab" role="tab" id="tab-finance" aria-controls="finance" data-hash="tai-chinh"><span class="name">Tài chính</span><span class="state">…</span></button>
-    <button class="tab" role="tab" id="tab-market" aria-controls="market" data-hash="thi-truong"><span class="name">Thị trường</span><span class="state">…</span></button>
-    <button class="tab" role="tab" id="tab-people" aria-controls="people" data-hash="doi-tac"><span class="name">Đối tác</span><span class="state">…</span></button>
+    <button class="tab" role="tab" id="tab-finance" aria-controls="finance" data-hash="finance"><span class="name">Tài chính</span><span class="state">…</span></button>
+    <button class="tab" role="tab" id="tab-market" aria-controls="market" data-hash="market"><span class="name">Thị trường</span><span class="state">…</span></button>
+    <button class="tab" role="tab" id="tab-people" aria-controls="people" data-hash="partners"><span class="name">Đối tác</span><span class="state">…</span></button>
   </nav>
   <section class="panel" id="finance" role="tabpanel" tabindex="-1" aria-labelledby="tab-finance"></section>
   <section class="panel" id="market" role="tabpanel" tabindex="-1" aria-labelledby="tab-market" hidden></section>
@@ -530,7 +530,7 @@ function partnerItem(person) {
   return row;
 }
 
-/* Chọn thẻ: bấm, phím mũi tên trái phải, hoặc địa chỉ #tai-chinh, #thi-truong, #doi-tac (địa chỉ cũ #con-nguoi mở thẻ Đối tác); nhớ thẻ đang xem */
+/* Chọn thẻ: bấm, phím mũi tên trái phải, hoặc địa chỉ #finance, #market, #partners; nhớ thẻ đang xem */
 const tabs = [...document.querySelectorAll(".tab")];
 function showTab(tab, focus) {
   for (const other of tabs) {
@@ -554,7 +554,6 @@ tabs.forEach((tab, index) => {
 function tabFromAddress() {
   let wanted = location.hash.slice(1);
   if (!wanted) { try { wanted = localStorage.getItem("three-category-tab") || ""; } catch (error) { wanted = ""; } }
-  if (wanted === "con-nguoi") wanted = "doi-tac";
   return tabs.find(tab => tab.dataset.hash === wanted) || tabs[0];
 }
 window.addEventListener("hashchange", () => showTab(tabFromAddress(), false));

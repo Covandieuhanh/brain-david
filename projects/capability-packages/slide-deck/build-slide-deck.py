@@ -57,7 +57,7 @@ ICON_PATHS = {
     'eye': '<path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6"/>',
 }
 ARROW = '<span class="arrow"><svg viewBox="0 0 90 60"><path d="M8 30h70M58 12l20 18-20 18"/></svg></span>'
-MARK = {'ok': '<path d="M8 18l7 7 13-14"/>', 'no': '<path d="M10 10l14 14M24 10L10 24"/>', 'todo': '<path d="M17 8v12M17 26v1"/>'}
+MARK = {'ok': '<path d="M8 18l7 7 13-14"/>', 'no': '<path d="M10 10l14 14M24 10L10 24"/>', 'pending': '<path d="M17 8v12M17 26v1"/>'}
 CATEGORY = {'finance': ('Tài chính', 'coin'), 'market': ('Thị trường', 'market'), 'people': ('Con người', 'people')}
 
 
@@ -142,9 +142,9 @@ def visual_cycle(spec):
     for index in range(len(nodes)):
         a1 = -math.pi / 2 + 2 * math.pi * (index + 0.5) / len(nodes)
         x, y = width / 2 + radius_x * math.cos(a1), height / 2 + radius_y * math.sin(a1)
-        dx, dy = -radius_x * math.sin(a1), radius_y * math.cos(a1)
-        length = math.hypot(dx, dy)
-        ring += f'<line x1="{x - dx/length*10:.0f}" y1="{y - dy/length*10:.0f}" x2="{x + dx/length*10:.0f}" y2="{y + dy/length*10:.0f}" stroke="#D97757" stroke-width="6" marker-end="url(#head)"/>'
+        delta_x, delta_y = -radius_x * math.sin(a1), radius_y * math.cos(a1)
+        length = math.hypot(delta_x, delta_y)
+        ring += f'<line x1="{x - delta_x/length*10:.0f}" y1="{y - delta_y/length*10:.0f}" x2="{x + delta_x/length*10:.0f}" y2="{y + delta_y/length*10:.0f}" stroke="#D97757" stroke-width="6" marker-end="url(#head)"/>'
     ring += '</svg>'
     center = f'<div class="cycle-center">{text(spec["center"])}</div>' if spec.get('center') else ''
     return f'<div class="cycle">{ring}{center}{"".join(html)}</div>'

@@ -1124,3 +1124,7 @@ Tên file, thư mục, script, tên do script tạo ra và tên trên Drive dùn
 | lo-sua | libreoffice-edit | thư mục tạm khi LibreOffice chuyển tệp để sửa trong app Mở Tài Liệu |
 | launchd.err | launchd-error.log | nhật ký lỗi launchd của bot Sổ nhớ |
 | 1-ai-brain | 1-operations-profile | thư mục năng lực 1 Hồ sơ vận hành số trong gói quy trình năm năng lực (David 05/12/2026: công việc ghi là giải pháp công nghệ, không đặt chữ AI trong tên) |
+| tutruongso-incident-runbook | number-field-incident-runbook | sổ xử lý sự cố của trang web Từ trường số (tên tiếng Anh theo thư mục automation/number-field-website) |
+| thi-truong | market | địa chỉ thẻ Thị trường trên trang tổng ba phạm trù |
+| doi-tac | partners | địa chỉ thẻ Đối tác trên trang tổng ba phạm trù |
+| tutruongso-website | number-field-website | thư mục dự án dựng trang web Từ trường số trong ~/Documents/1-career |

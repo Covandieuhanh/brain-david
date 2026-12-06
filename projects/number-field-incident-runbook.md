@@ -1,7 +1,7 @@
 # Sổ xử lý sự cố: Từ trường số
 
 Mục tiêu: web luôn mở được ở https://tutruongso.nhanviec.vn. Mỗi sự cố có: dấu hiệu, máy tự xử lý, khi nào cần David, việc duy nhất David làm.
-Nhật ký tự động: `D:\caddy\canh-chung.log`. Trạng thái hiện tại (mỗi giờ): `D:\caddy\trang-thai.txt`.
+Nhật ký tự động: `D:\caddy\canh-chung.log`. Trạng thái hiện tại (mỗi giờ): `D:\caddy\trang-thai.txt`. <!-- keep-old-name: tên tệp thật trên máy chủ Windows -->
 
 | # | Sự cố | Dấu hiệu | Máy tự xử lý | Cần David khi | Việc David làm |
 |---|---|---|---|---|---|

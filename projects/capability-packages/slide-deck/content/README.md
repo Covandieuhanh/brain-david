@@ -37,7 +37,7 @@ Mỗi gói năng lực có một tệp `content/<tên gói>.json`. Dựng và ki
 | `chat` | hội thoại, câu lệnh và trả lời | `messages` (`side`: left, right, note; `who`; `text`), `side` (thẻ bên cạnh) |
 | `groups` | hai tới bốn nhóm, không gian, vai | `groups` (`name`, `icon`, `items` có `tone`: hot, off), `arrows` |
 | `cycle` | vòng lặp giữ mới | `nodes`, `center` |
-| `checks` | danh sách kiểm | `items` (`text`, `state`: ok, no, todo; `tail`) |
+| `checks` | danh sách kiểm | `items` (`text`, `state`: ok, no, pending; `tail`) |
 | `compare` | trước và sau | `left`, `right` (`title`, `items`) |
 | `pairs` | lỗi hay gặp và cách sửa | `items` (`wrong`, `right`) |
 | `bars` | điểm chấm so với mức đạt | `items` (`label`, `value`, `max`, `goal`, `show`) |
