@@ -135,7 +135,9 @@ def strip_comments(text):
     def replace(match):
         kept = IGNORE_MARK if IGNORE_MARK in match.group(0) else ''
         return kept + '\n' * match.group(0).count('\n')
-    return re.sub(r'/\*.*?\*/', replace, text, flags=re.S)
+    text = re.sub(r'/\*.*?\*/', replace, text, flags=re.S)
+    # Thẻ thay thế của mẫu như {{BRAND_COLORS_ACCENT}} có dấu ngoặc nhọn; đổi thành chữ thường để quy tắc chứa nó không bị coi là khối lồng nhau rồi bị bỏ sót.
+    return re.sub(r'\{\{\s*[\w.-]+\s*\}\}', 'template-token', text)
 
 
 def leaf_rules(text, line_offset=0):
@@ -286,7 +288,9 @@ def files_of(argument):
     if path.is_file():
         return [path]
     # Quét thư mục chỉ đọc HTML và CSS; mẫu Remotion có bộ chừa dấu riêng (VIETNAMESE_LINE_METRICS) nên chỉ kiểm khi chỉ đích danh tệp JSX hoặc TSX.
-    return [file for file in path.rglob('*') if file.suffix in ('.html', '.css') and not SKIPPED_FOLDERS & set(file.parts)]
+    if not path.exists():
+        return []
+    return [file for file in path.rglob('*') if file.is_file() and file.suffix.lower() in ('.html', '.htm', '.css') and not SKIPPED_FOLDERS & set(file.parts)]
 
 
 def main(arguments):
@@ -310,9 +314,16 @@ def main(arguments):
                 problems.append(item)
     else:
         problems = []
+        checked_count = 0
         for argument in arguments:
-            for file in files_of(argument):
+            files = files_of(argument)
+            if not files:
+                print(f'LỖI: "{argument}" không tồn tại hoặc không có tệp HTML, CSS nào để kiểm.')
+                return 2
+            for file in files:
+                checked_count += 1
                 problems += problems_in(file.read_text(encoding='utf-8', errors='ignore'), str(file))
+        print(f'Đã kiểm {checked_count} tệp.')
     for name, line, selector, message, where in problems:
         print(f'VI PHẠM {name}:{line} · {selector} · {where}')
     print(f'Kiểm khoảng cách dòng tiếng Việt: {len(problems)} vi phạm.')

@@ -2,7 +2,7 @@ section { background:#F7F5F0; color:#15202B; font-family:'Be Vietnam Pro', Arial
 section.dark { background:#15202B; color:#F7F5F0; }
 section.accent { background:#E8742A; color:#15202B; }
 section.center { justify-content:center; }
-.eyebrow { font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#B04A12; }
+.eyebrow { font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; line-height:1.4; color:#B04A12; }
 section.dark .eyebrow { color:#F2A26B; }
 section.accent .eyebrow { color:#15202B; }
 h1 { font-size:104px; font-weight:800; line-height:1.2; letter-spacing:-2px; }
@@ -30,7 +30,7 @@ section.dark .caption { color:#8D9CAB; }
 .cards.two { grid-template-columns:repeat(2, 1fr); }
 .cards.four { grid-template-columns:repeat(4, 1fr); }
 .card { background:#FFFDF9; border:2px solid #E4DED2; border-radius:24px; padding:32px; display:flex; flex-direction:column; gap:14px; animation:rise 500ms ease-out both; animation-delay:calc(var(--index, 0) * 110ms); }
-.card .overline { font-size:24px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#B04A12; }
+.card .overline { font-size:24px; font-weight:700; letter-spacing:2px; text-transform:uppercase; line-height:1.4; color:#B04A12; }
 .card .description { font-size:28px; line-height:1.4; color:#4A5560; }
 section.dark .card { background:#1F2D3A; border-color:#2C3E4F; }
 section.dark .card .overline { color:#F2A26B; }
@@ -132,7 +132,7 @@ section.dark table.data tr:nth-child(even) td { background:#1F2D3A; }
 
 /* So sánh đời thường: mỗi dòng nối một chuyện đời thường với một việc trên máy */
 .analogy { display:grid; grid-template-columns:1fr 60px 1fr; gap:24px 24px; flex:1; align-content:center; align-items:center; }
-.analogy .column-heading { font-size:24px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6B737C; }
+.analogy .column-heading { font-size:24px; font-weight:700; letter-spacing:2px; text-transform:uppercase; line-height:1.4; color:#6B737C; }
 .analogy .cell { display:flex; align-items:center; gap:26px; background:#FFFDF9; border:2px solid #E4DED2; border-radius:20px; padding:20px 28px; min-height:132px; box-sizing:border-box; }
 .analogy .cell.machine { background:#15202B; border-color:#15202B; }
 .analogy .cell p { font-size:32px; line-height:1.35; color:#15202B; }
