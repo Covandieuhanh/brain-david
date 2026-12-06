@@ -120,6 +120,7 @@ def recommend(text, choices):
             'number': number,
             'name': solution['name'],
             'market_name': solution['market_name'],
+            'category': solution['category'],
             'priority': SETTINGS['priority_labels'][position],
             'reason': reason_for(number, scores[number], first_number),
             'benefit': solution['benefit'],

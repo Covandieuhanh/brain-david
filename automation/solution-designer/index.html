@@ -65,6 +65,12 @@ button:disabled{cursor:wait}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s7)}
 .card-head{display:flex;gap:var(--s5);align-items:flex-start}
 .rank{/* vietnamese-line-height: ignore (chỉ chữ số) */font:700 48px/1.1 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);min-width:36px;font-variant-numeric:tabular-nums}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin:0 0 var(--s1)}
+.meta .priority{margin:0}
+.category-tag{display:inline-block;font:600 13px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);border:1px solid var(--ink-soft);border-radius:var(--radius);padding:1px var(--s2)}
+.card.first .category-tag{color:var(--light);border-color:var(--light-soft)}
+.results-head .category-note{margin-top:var(--s3);font-size:15px}
+.category-note b{color:var(--ink);font-weight:600}
 .priority{font:700 13px/1.5 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 var(--s1)}
 .title{font:700 26px/1.3 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 var(--s1)}
 .plain-name{margin:0;color:var(--ink-soft);font-weight:500}
@@ -186,7 +192,10 @@ textarea:focus-visible,input[type=text]:focus-visible{outline:2px solid var(--in
   <div class="results-area" id="results-area" hidden>
     <div class="results-head">
       <h2>Ba giải pháp ưu tiên</h2>
-      <p>Triển khai giải pháp ưu tiên một trước, tiếp tục với giải pháp ưu tiên hai và chuẩn bị điều kiện cho giải pháp ưu tiên ba.</p>
+      <div class="results-intro">
+        <p>Triển khai giải pháp ưu tiên một trước, tiếp tục với giải pháp ưu tiên hai và chuẩn bị điều kiện cho giải pháp ưu tiên ba.</p>
+        <p class="category-note">Nhãn trên mỗi giải pháp cho biết giải pháp đó tập trung vào nhóm việc nào: <b>Tài chính</b> là dòng tiền và nguồn vốn, <b>Thị trường</b> là khách hàng và sản phẩm, <b>Con người</b> là đội ngũ và đối tác.</p>
+      </div>
     </div>
     <div class="results" id="results"></div>
   </div>

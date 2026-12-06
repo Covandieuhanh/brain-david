@@ -62,6 +62,8 @@ Câu chữ theo lời David và thuật ngữ kinh doanh chuẩn (David 06/12/20
 
 Biểu mẫu tư vấn gửi hai trường riêng: vấn đề khách đã chia sẻ (`problem`, tối đa 1500 ký tự) và nhu cầu bổ sung (`need`, tối đa 500 ký tự). Khách sửa mô tả hoặc đổi tình huống sau khi có kết quả thì nút gửi bị khoá tới khi bấm "Nhận giải pháp" lại, để yêu cầu tư vấn luôn khớp với giải pháp đang hiện.
 
+Mỗi giải pháp gợi ý có một nhãn phạm trù (Tài chính, Thị trường hoặc Con người) lấy từ trường `category` trong `rules.json`, đặt cạnh mức ưu tiên (David đồng ý 06/12/2026). Câu giải thích ngay dưới tiêu đề vùng kết quả nói nhãn mô tả giải pháp tập trung vào nhóm việc nào, không phải kết luận về vấn đề của khách. Khách không phải chọn phạm trù trước khi chia sẻ vấn đề.
+
 ## Tiêu chí nghiệm thu
 
 - `python3 -I scoring.py --test` đạt ít nhất 10 trên 12 mẫu và hỏi thêm ở hai câu mơ hồ; cùng đầu vào chạy hai lần ra giống nhau.

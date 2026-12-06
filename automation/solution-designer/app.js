@@ -60,7 +60,10 @@ function buildCard(result, index) {
   const head = element('div', 'card-head');
   head.append(element('span', 'rank', String(index + 1)));
   const titles = element('div', 'titles');
-  titles.append(element('p', 'priority', result.priority));
+  const meta = element('div', 'meta');
+  meta.append(element('p', 'priority', result.priority));
+  meta.append(element('span', 'category-tag', result.category));
+  titles.append(meta);
   titles.append(element('h3', 'title', 'Giải pháp ' + result.name));
   titles.append(element('p', 'plain-name', result.market_name));
   head.append(titles);
