@@ -16,6 +16,12 @@ const selectedCount = document.getElementById('selected-count');
 // Trang đặt data-fold-later="true" trên thẻ body thì giải pháp ưu tiên hai và ba thu gọn, khách bấm để mở.
 const foldLater = document.body.dataset.foldLater === 'true';
 let lastSolutions = [];
+// Mô tả đã dùng để ra ba giải pháp: biểu mẫu tư vấn gửi đúng mô tả này, kể cả khi khách sửa ô mô tả sau đó.
+let lastProblem = '';
+// Dấu của đầu vào (mô tả và tình huống) đã tạo ra ba giải pháp đang hiển thị.
+let resultInputKey = '';
+// Đang gửi yêu cầu tư vấn thì nút luôn khoá, tránh gửi trùng hai lần.
+let leadSending = false;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -84,12 +90,16 @@ function showNeedMore(data) {
   noticeBox.scrollIntoView({behavior: 'smooth', block: 'center'});
 }
 
-function showResults(data) {
+function showResults(data, requestText, requestKey) {
   noticeBox.textContent = '';
   resultsBox.replaceChildren(...data.results.map(buildCard));
   resultsArea.hidden = false;
   contactBox.hidden = false;
   lastSolutions = data.results.map((result) => result.number);
+  lastProblem = requestText;
+  resultInputKey = requestKey;
+  leadError.textContent = '';
+  refreshLeadState();
   document.body.classList.add('has-results');
   resultsArea.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
@@ -99,8 +109,10 @@ form.addEventListener('submit', async (event) => {
   errorBox.textContent = '';
   submitButton.disabled = true;
   try {
-    const data = await postJson('/recommend', {text: textBox.value, choices: selectedChoices()});
-    if (data.status === 'need_more') showNeedMore(data); else showResults(data);
+    const requestText = textBox.value;
+    const requestKey = currentInputKey();
+    const data = await postJson('/recommend', {text: requestText, choices: selectedChoices()});
+    if (data.status === 'need_more') showNeedMore(data); else showResults(data, requestText, requestKey);
   } catch (error) {
     errorBox.textContent = error.message;
   } finally {
@@ -110,25 +122,58 @@ form.addEventListener('submit', async (event) => {
 
 leadForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (leadSending) return;
+  if (inputIsStale()) { refreshLeadState(); return; }
+  leadSending = true;
   leadError.textContent = '';
   leadButton.disabled = true;
   try {
     await postJson('/lead', {
       name: document.getElementById('name').value,
       contact: document.getElementById('contact-info').value,
-      problem: textBox.value,
+      problem: lastProblem,
       need: document.getElementById('need').value,
       solutions: lastSolutions,
       consent: document.getElementById('consent').checked,
     });
     leadForm.replaceWith(element('p', 'saved', 'Chúng tôi đã nhận thông tin bạn gửi và sẽ liên hệ với bạn trong thời gian sớm nhất.'));
   } catch (error) {
+    leadSending = false;
     leadError.textContent = error.message;
     leadButton.disabled = false;
+    refreshLeadState();
   }
 });
 
-choicesBox.addEventListener('change', updateSelectedCount);
+// Khách sửa mô tả hoặc đổi tình huống sau khi đã có kết quả thì khoá nút gửi tư vấn tới khi nhận lại giải pháp, để yêu cầu tư vấn luôn khớp với ba giải pháp đang hiển thị.
+// Mọi chỗ (khi khách sửa, khi kết quả về, khi gửi tư vấn lỗi) dùng chung một điều kiện so khớp, nên phản hồi về muộn không mở khoá nhầm.
+function currentInputKey() {
+  return JSON.stringify([textBox.value, selectedChoices()]);
+}
+
+function inputIsStale() {
+  return lastSolutions.length > 0 && currentInputKey() !== resultInputKey;
+}
+
+function refreshLeadState() {
+  if (!lastSolutions.length || !leadForm.isConnected) return;
+  if (leadSending) {
+    leadButton.disabled = true;
+    if (inputIsStale()) leadError.textContent = 'Nội dung đã thay đổi. Vui lòng bấm Nhận giải pháp để cập nhật đề xuất trước khi gửi yêu cầu tư vấn.';
+    else if (leadError.textContent === 'Nội dung đã thay đổi. Vui lòng bấm Nhận giải pháp để cập nhật đề xuất trước khi gửi yêu cầu tư vấn.') leadError.textContent = '';
+  } else if (inputIsStale()) {
+    leadButton.disabled = true;
+    leadError.textContent = 'Nội dung đã thay đổi. Vui lòng bấm Nhận giải pháp để cập nhật đề xuất trước khi gửi yêu cầu tư vấn.';
+  } else if (leadError.textContent === 'Nội dung đã thay đổi. Vui lòng bấm Nhận giải pháp để cập nhật đề xuất trước khi gửi yêu cầu tư vấn.') {
+    leadButton.disabled = false;
+    leadError.textContent = '';
+  } else {
+    leadButton.disabled = false;
+  }
+}
+
+choicesBox.addEventListener('change', () => { updateSelectedCount(); refreshLeadState(); });
+textBox.addEventListener('input', refreshLeadState);
 
 fetch('/questions').then((response) => response.json()).then((list) => {
   list.forEach((item) => {

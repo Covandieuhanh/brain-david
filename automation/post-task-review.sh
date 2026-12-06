@@ -22,16 +22,21 @@ echo "== Bài kiểm (đáp án mẫu phải đủ điểm)"
 python3 -I knowledge-base/quiz/grade.py --answer-key > /tmp/answer-key-1.json && python3 -I knowledge-base/quiz/grade.py /tmp/answer-key-1.json | tail -1
 python3 -I skills/video-production/layout-design/quiz/grade.py --answer-key > /tmp/answer-key-2.json && python3 -I skills/video-production/layout-design/quiz/grade.py /tmp/answer-key-2.json | tail -1
 echo "== Cú pháp mã của file vừa đổi"
-for file in $( (git diff --name-only HEAD; git diff --cached --name-only) | sort -u ); do
+while IFS= read -r -d '' file; do
   [ -f "$file" ] || continue
   case "$file" in
     *.py) python3 -m py_compile "$file" || { echo "   ⛔ $file"; FAILED=1; };;
     *.sh) head -1 "$file" | grep -q zsh || bash -n "$file" || { echo "   ⛔ $file"; FAILED=1; };;
     *.mjs) node --check "$file" 2>/dev/null || { echo "   ⛔ $file"; FAILED=1; };;
     *.js|*.jsx) case "$file" in */assets/*|*/asset-library/*|*/motion/*|*/archive/*) ;; *) node --check "$file" 2>/dev/null || { echo "   ⛔ $file"; FAILED=1; };; esac;;
+    *.html|*.css)
+      # Chỉ chặn vi phạm mới so với bản đã đẩy, để vi phạm cũ trong cùng tệp không chặn việc khác.
+      old_copy="$(mktemp)"; git show "HEAD:$file" > "$old_copy" 2>/dev/null || : > "$old_copy"
+      line_report="$(python3 -I skills/interface-design/scripts/check-vietnamese-line-height.py --new-only "$old_copy" "$file")" || { echo "$line_report" | grep 'VI PHẠM'; echo "   ⛔ $file: khoảng cách dòng mới làm dấu tiếng Việt chồng nhau"; FAILED=1; }
+      rm -f "$old_copy";;
     *.json) python3 -c "import json,sys;json.load(open(sys.argv[1],encoding='utf-8'))" "$file" || { echo "   ⛔ $file"; FAILED=1; };;
   esac
-done
+done < <( (git diff -z --name-only HEAD; git diff -z --cached --name-only; git ls-files -z --others --exclude-standard) | sort -zu )
 [ -f automation/continuous-learning/promotion.py ] && { echo "== Đề xuất thăng cấp"; python3 -I automation/continuous-learning/promotion.py | tail -6; }
 [ -f automation/continuous-learning/check-coverage.py ] && { echo "== Bộ kiểm phủ luật"; python3 -I automation/continuous-learning/check-coverage.py | tail -3; }
 if [ $FAILED = 0 ]; then echo "✓ Soát sau việc: đạt. Việc sửa hàng loạt: còn bước AI khác soát diff."; else echo "⛔ Soát sau việc: có công cụ chưa đạt, sửa rồi chạy lại."; exit 1; fi

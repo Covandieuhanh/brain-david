@@ -367,9 +367,9 @@
    "category": "Con người",
    "tier": "Vận dụng",
    "market_name": "Giữ chân khách hàng, khách hàng quay lại, khách hàng giới thiệu",
-   "benefit": "Biết khách hàng nào có gói dịch vụ sắp hết hạn, khách hàng nào đã rời đi; có mẫu tin nhắc soạn sẵn, chính sách thưởng cho khách hàng giới thiệu, và câu trả lời mẫu cho các câu hỏi thường gặp.",
+   "benefit": "Biết khách hàng nào có gói dịch vụ sắp hết hạn, khách hàng nào đã ngừng sử dụng dịch vụ; có mẫu tin nhắc soạn sẵn, chính sách thưởng cho khách hàng giới thiệu, và câu trả lời mẫu cho các câu hỏi thường gặp.",
    "seven_days": [
-    "Tổng hợp danh sách khách hàng, loại bỏ trùng lặp, phân loại thành ba nhóm: gói dịch vụ còn hạn, gói dịch vụ sắp hết hạn, đã ngừng sử dụng dịch vụ.",
+    "Tổng hợp danh sách khách hàng, loại bỏ trùng lặp, phân loại thành ba nhóm: khách hàng có gói dịch vụ còn hạn, khách hàng có gói dịch vụ sắp hết hạn, khách hàng đã ngừng sử dụng dịch vụ.",
     "Soạn mẫu tin nhắc cho khách hàng có gói dịch vụ sắp hết hạn để chủ doanh nghiệp tự gửi.",
     "Xây dựng chính sách thưởng khi khách hàng giới thiệu khách hàng mới."
    ],

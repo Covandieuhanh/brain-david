@@ -38,7 +38,7 @@ echo "Lối tắt vào repo:"
 link_into_repo "$REPO/knowledge-base/global-instructions.md" "$CLAUDE_DIRECTORY/CLAUDE.md"
 link_into_repo "$REPO/knowledge-base/david.md" "$CLAUDE_DIRECTORY/david.md"
 link_into_repo "$REPO" "$CLAUDE_DIRECTORY/brain"   # gốc bộ não: CLAUDE.md nạp @~/.claude/brain/AGENTS.md, đường dẫn giống nhau ở mọi máy
-for skill in video-production productize requirements-gathering browser-control scroll-page-design restructure message-digest continuous-learning; do
+for skill in video-production productize requirements-gathering browser-control scroll-page-design interface-design restructure message-digest continuous-learning; do
   link_into_repo "$REPO/skills/$skill" "$CLAUDE_DIRECTORY/skills/$skill"
 done
 # Lối tắt để Claude nhận lệnh /<tên skill>

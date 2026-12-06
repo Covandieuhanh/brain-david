@@ -45,7 +45,9 @@ uneven visual weight looks wrong. Correct against the render, not the number.
 - **Body measure 45 to 75ch.** `--sc-measure` is 62ch. A full-width paragraph on
   a 1600px monitor is unreadable regardless of font size.
 - **Line height inverse to measure.** Wider lines need more leading. Display at
-  0.94 to 1.06, body at 1.6.
+  0.94 to 1.06, body at 1.6. Vietnamese text overrides this: stacked diacritics
+  need display line height of at least 1.2 (1.4 when uppercase), per
+  `skills/interface-design/SKILL.md`; tighten letter spacing, never leading.
 - **Light text on dark needs compensation on three axes**: slightly more line
   height, a touch more tracking, one step more weight. Dark-mode type set with
   light-mode metrics looks thin and blurry, and this is why.

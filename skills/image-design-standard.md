@@ -57,6 +57,7 @@ Thử nheo mắt (làm mờ ảnh): vẫn phải thấy đúng thứ tự điể
    - Soát: nhìn cả ảnh ở bản nén 1280, xem khoảng trống có đều giữa phần đầu, khối giữa và phần dưới không, và không chữ nào chạm mép ảnh.
 13. **Dấu tiếng Việt không bị cắt** (David 04/12/2026: "chữ Số bị lỗi font lỗi dấu rồi kìa"): chữ nhũ hay chữ chuyển màu tô bằng cách cắt nền theo hình chữ (`background-clip:text`) chỉ hiện phần nằm trong khung chữ, nên chữ in hoa có dấu chồng (Ố, Ầ, Ế, Ỗ) bị mất phần dấu khi khung đặt `line-height:1`.
    - Cách làm: phần tử chữ đó để `display:block` hoặc `inline-block`, `line-height` từ 1,4 trở lên, thêm đệm ngang khoảng 0,12em; muốn dòng sát nhau thì dùng lề âm, không thu khung chữ.
+   - Chữ thường nhiều dòng cũng chồng dấu khi dòng quá sát: tiêu đề giãn dòng ít nhất 1,2, chữ in hoa ít nhất 1,4; kiểm bằng `python3 -I skills/interface-design/scripts/check-vietnamese-line-height.py <tệp mẫu HTML>` (luật đầy đủ ở [skill thiết kế giao diện](interface-design/SKILL.md), mục "Chữ").
    - Soát: phóng bản nét từng chữ in hoa có dấu chồng và từng chữ tô bằng cắt nền, xem đủ dấu chưa, trước khi giao.
 
 ## 4. Lớp như tệp thiết kế chuyên nghiệp

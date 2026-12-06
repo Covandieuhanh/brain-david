@@ -21,11 +21,11 @@ Câu David mô tả lõi của ứng dụng; các luật trong bộ não liên q
 3. **Chụp sản phẩm thật của hình mẫu** và ghi điều học được về bố cục.
 4. **Viết mã thành bốn lớp:** dữ liệu, luật, máy chủ, giao diện. Mọi thay đổi dữ liệu đi qua lớp luật; lớp luật kiểm quyền và trạng thái rồi mới ghi. Dùng Python thư viện chuẩn và SQLite, không cài thêm gói. Mọi bảng có cột công ty và mọi truy vấn lọc theo công ty của người đang đăng nhập.
 5. **Bảo mật nền:** mật khẩu băm có muối riêng; phiên trong cookie HttpOnly, SameSite=Lax; mọi biểu mẫu có mã chống giả mạo yêu cầu; mọi chữ người dùng nhập được thoát ký tự trước khi đưa vào trang; chỉ yêu cầu ghi mới mở giao dịch.
-6. **Giao diện** theo nền thẩm mỹ của skill trang cuộn (`skills/scroll-page-design/references/design-taste.md`: sáu vai màu, một màu nhấn, thang khoảng cách gốc 4); tiếng Việt đủ dấu; có bố cục riêng cho điện thoại.
+6. **Giao diện** theo skill thiết kế giao diện web (`skills/interface-design/SKILL.md`): xếp loại trang, viết phiếu ý đồ sáu dòng, dừng ở điểm chờ David chọn một trong ba hướng thẩm mỹ khi ứng dụng mới hoặc làm lại toàn bộ (trừ khi hướng đã được chốt), đặt hệ thống theo luật có số đo, tiếng Việt đủ dấu; có bố cục riêng cho điện thoại. Bước tự soát đủ của skill (ảnh mọi trạng thái chính, chức năng không đổi, soát độc lập) làm ở bước chụp ảnh hai khung và bước soát độc lập, sau khi đã có dữ liệu mẫu và bài chạy thử.
 7. **Nạp công ty mẫu bằng chính các hàm luật**, mỗi trạng thái chính có một ví dụ. Mật khẩu mẫu sinh ngẫu nhiên, ghi vào tệp trong thư mục dữ liệu của dự án, không ghi vào khung trò chuyện.
 8. **Viết bài chạy thử trọn vòng** đóng vai từng người qua giao diện web thật trên cơ sở dữ liệu tạm và cổng trống: mỗi luật ít nhất một điểm kiểm cho đường đúng và một điểm kiểm cho đường bị từ chối; thêm điểm kiểm cho đường "làm lại sau khi bị trả về", bấm lặp nút, công ty khác, người không có quyền.
 9. **Chụp ảnh hai khung.** Chrome không giao diện có bề rộng tối thiểu 500 điểm ảnh, nên khung điện thoại chụp qua khung lồng rộng 390; kiểm thêm bằng trình duyệt thật rằng trang không tràn ngang.
-10. **Soát độc lập** bằng Codex; Codex hết hạn mức thì giao một tác tử Claude độc lập cùng tệp yêu cầu. Tệp yêu cầu có định nghĩa lỗi nghiêm trọng, mục "điểm đã biết", và câu hỏi "có chức năng nào nằm ngoài lõi không". Sửa rồi soát lại tới khi lượt sau lần sửa cuối trả "Đạt".
+10. **Soát độc lập** bằng Codex; Codex hết hạn mức thì giao một tác tử Claude độc lập cùng tệp yêu cầu. AI đang làm không gọi được cả hai thì làm theo bảng công cụ riêng của từng AI trong `AGENTS.md` (dòng tác tử phụ). Tệp yêu cầu có định nghĩa lỗi nghiêm trọng, mục "điểm đã biết", và câu hỏi "có chức năng nào nằm ngoài lõi không". Sửa rồi soát lại tới khi lượt sau lần sửa cuối trả "Đạt".
 11. **Bàn giao:** địa chỉ chạy trên máy, lệnh xem tài khoản mẫu, ảnh chụp, danh sách điều chưa có.
 
 ## Điểm duyệt
@@ -56,14 +56,4 @@ Chạy `python3 -I tests/test_full_cycle.py` và `python3 -I tests/capture_scree
 - Danh sách con sửa được (các bước của một việc): ghép theo mã của từng dòng, không ghép theo tên hay theo vị trí; hai dòng trùng tên hoặc đổi thứ tự sẽ nhận nhầm tiến độ của nhau.
 - Máy chủ gửi phản hồi trước khi ghi xong cơ sở dữ liệu: giữ phản hồi lại và chỉ gửi sau khi giao dịch ghi hoàn tất; lấy khoá ghi trước rồi mới đọc phiên và quyền.
 - Soát chéo nhiều lượt bằng hai AI: ghi các quy ước đã chốt và giới hạn của bản chạy trên máy vào mục "Điểm đã biết" của tệp yêu cầu soát. Thiếu mục này thì các lượt soát đề xuất hai hướng ngược nhau cho cùng một điểm và vòng sửa không dừng.
-- Giao diện bản đầu chỉ đổi màu và phông nên David trả lại vì "quá cơ bản" (06/12/2026: "ứng dụng làm việc thì ít hiệu ứng là đúng, nhưng vẫn cần có thẩm mỹ đẹp"). Ứng dụng làm việc đẹp nhờ chi tiết, không nhờ hiệu ứng. Trước khi viết kiểu dáng, ghi một câu ý đồ (ai dùng, họ cần làm gì, cảm giác gì) và làm đủ các điểm sau:
-  - Biểu tượng vẽ bằng nét cùng một độ dày cho điều hướng, nút và dấu trạng thái; không dùng ký tự thay biểu tượng.
-  - Ảnh đại diện bằng chữ cái cho mọi chỗ hiện tên người.
-  - Số liệu có sẵn thì hiện bằng hình: ô lọc có số đếm, vạch tiến độ trong danh sách, thanh tiến độ ở trang chi tiết.
-  - Trang chi tiết chia hai cột: cột chính là nội dung, cột bên là người, hạn, tiến độ; phần đang cần làm được đánh dấu bằng màu nhấn.
-  - Một màu chính, một màu nhấn chỉ cho điều đang chờ xử lý, màu trạng thái tách riêng; chiều sâu chỉ chọn một cách (đường viền mảnh hoặc bóng), không dùng cả hai.
-  - Tiêu đề trang dùng chữ có chân của hệ thống, phần còn lại dùng chữ không chân; thang khoảng cách gốc 4 điểm ảnh.
-  - Thẻ chỉ chứa biểu mẫu rộng tối đa khoảng 760 điểm ảnh; ô nhập cùng chiều cao.
-  - Trên khung hẹp không ẩn nhãn của thanh tiến trình: chuyển nhãn xuống dưới vòng tròn.
-  - Tên lớp trạng thái (`problem`, `result`, `current`, `done`) luôn viết kèm thành phần chứa nó, vì lớp dùng chung tên sẽ tô màu nhầm ở thành phần khác.
-  - Nguồn nguyên tắc đã đọc: skill `interface-design` (kho GitHub `Dammyjay93/interface-design`) và `Impeccable` (kho GitHub `pbakaus/impeccable`). Hai skill này chưa cài vào bộ não, chờ David đồng ý.
+- Giao diện bản đầu chỉ đổi màu và phông nên David trả lại vì "quá cơ bản" (06/12/2026). Ứng dụng làm việc đẹp nhờ chi tiết, không nhờ hiệu ứng; luật cụ thể nằm ở skill thiết kế giao diện web (`skills/interface-design/SKILL.md`).

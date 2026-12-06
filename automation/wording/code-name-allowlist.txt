@@ -45,3 +45,5 @@ dataset onkeydown commonpath casefold toordinal monthrange paid planned
 wronly
 # Thêm cho projects/capability-packages/slide-deck/build-slide-deck.py: hàm hypot của thư viện math chuẩn trong Python.
 hypot
+# Tên ngoài trong skills/interface-design và automation/post-task-review.sh: hàm có sẵn của Python (frozenset), cờ của lệnh sort (-z -u viết liền là zu).
+frozenset zu

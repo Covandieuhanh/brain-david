@@ -4,7 +4,7 @@ description: "Trang thiết kế giải pháp cho chủ doanh nghiệp mọi quy
 
 # Trang thiết kế giải pháp
 
-Trang một màn hình cho chủ doanh nghiệp ở mọi quy mô: kể vấn đề bằng lời thường hoặc tích câu đúng với mình, trang hiện ba giải pháp nên làm trước (ưu tiên một, hai, ba) trong [chín giải pháp theo chín số](../../projects/capability-packages/nine-number-solutions/README.md). Mỗi giải pháp có tên gọi bằng lời thường, lý do, điều khách nhận được và ba việc làm trong 7 ngày. Khách muốn được hướng dẫn thì để lại tên và cách liên hệ; David tự liên hệ, trang không tự gửi tin. Chỉ chạy trên Mac chính (có trong `automation/mac-only-list.txt`).
+Trang một màn hình cho chủ doanh nghiệp ở mọi quy mô: chia sẻ vấn đề từ góc nhìn của mình hoặc chọn tình huống đúng với doanh nghiệp, trang hiện ba giải pháp nên làm trước (ưu tiên một, hai, ba) trong [chín giải pháp theo chín số](../../projects/capability-packages/nine-number-solutions/README.md). Mỗi giải pháp có tên gọi bằng lời thường, lý do, điều khách nhận được và ba việc làm trong 7 ngày. Khách muốn được hướng dẫn thì để lại tên và cách liên hệ; David tự liên hệ, trang không tự gửi tin. Chỉ chạy trên Mac chính (có trong `automation/mac-only-list.txt`).
 
 David duyệt 06/12/2026 ("Duyệt"), thêm yêu cầu cùng ngày: "cần làm đơn giản hoá và tinh gọn để bất kì doanh nhân ở quy mô nào cũng sử dụng được".
 
@@ -27,7 +27,7 @@ David duyệt 06/12/2026 ("Duyệt"), thêm yêu cầu cùng ngày: "cần làm 
 | `scoring.py` | Phần chấm điểm: bỏ dấu, so từ khoá, cộng điểm câu chọn nhanh, chọn ba giải pháp, hỏi thêm khi mơ hồ. Chạy thử: `python3 -I scoring.py --test` |
 | `test-samples.json` | Mười hai yêu cầu mẫu ở mười hai ngành kèm đáp án viết trước, bốn câu mơ hồ, và hai mươi câu kiểm lỗi quay lại lấy từ hai lượt AI đóng vai khách |
 | `server.py` | Máy chủ thư viện chuẩn Python, nghe `127.0.0.1:8794`: `GET /`, `GET /app.js`, `GET /questions`, `GET /health`, `POST /recommend`, `POST /lead` |
-| `index.html`, `app.js` | Giao diện một trang, ưu tiên điện thoại; mã JavaScript tách riêng để chính sách bảo mật nội dung chặn mã nội tuyến |
+| `index.html`, `app.js` | Giao diện một trang, ưu tiên điện thoại; mã JavaScript tách riêng để chính sách bảo mật nội dung chặn mã nội tuyến. Hướng giao diện "Bàn điều hành" (David chọn ngày 06/12/2026 trong ba hướng): nền đen đầu trang, thẻ trắng, màu cam chỉ làm điểm nhấn; trên điện thoại nút "Nhận giải pháp" dính đáy màn hình. Phông Be Vietnam Pro cho cả tiêu đề và nội dung, tiêu đề viết thường như câu văn, vì trang dành cho khách hàng là chủ doanh nghiệp Việt Nam (luật "Phông chọn theo người đọc trang" trong skill thiết kế giao diện) |
 | `install-website.sh` | Cài lịch tự chạy `com.david.solution-designer` (bật khi mở máy, tự chạy lại khi tắt) |
 
 ## Cách chấm điểm
@@ -56,18 +56,25 @@ David duyệt 06/12/2026 ("Duyệt"), thêm yêu cầu cùng ngày: "cần làm 
 - Liên hệ khách đã để lại thông tin là việc liên quan tới người khác: AI chỉ soạn sẵn câu, David tự liên hệ.
 - Trên trang không có chữ "AI", không có tên công ty phần mềm, không có tên ngành cụ thể (tên ngành chỉ nằm trong `test-samples.json` để kiểm).
 
+## Câu chữ trên trang
+
+Câu chữ theo lời David và thuật ngữ kinh doanh chuẩn (David 06/12/2026: "ưu tiên sử dụng các từ ngữ của tôi và chuẩn kinh doanh hơn, ví dụ kể bằng lời của bạn thì nên dùng là chia sẻ vấn đề từ góc nhìn của bạn"): "chia sẻ vấn đề từ góc nhìn của bạn", "tình huống", "khách hàng tiềm năng", "người phụ trách", "giải pháp ưu tiên", "căn cứ đề xuất", "kết quả bạn nhận được", "kế hoạch 7 ngày". Câu nhắc khách dùng "Vui lòng", không dùng "Hãy". Trang không có chữ "AI" và không có tên công ty.
+
+Biểu mẫu tư vấn gửi hai trường riêng: vấn đề khách đã chia sẻ (`problem`, tối đa 1500 ký tự) và nhu cầu bổ sung (`need`, tối đa 500 ký tự). Khách sửa mô tả hoặc đổi tình huống sau khi có kết quả thì nút gửi bị khoá tới khi bấm "Nhận giải pháp" lại, để yêu cầu tư vấn luôn khớp với giải pháp đang hiện.
+
 ## Tiêu chí nghiệm thu
 
 - `python3 -I scoring.py --test` đạt ít nhất 10 trên 12 mẫu và hỏi thêm ở hai câu mơ hồ; cùng đầu vào chạy hai lần ra giống nhau.
 - Một AI mới đóng vai khách, tự viết yêu cầu mới không xem bảng luật, đạt ít nhất 8 trên 10. Lần nghiệm thu 06/12/2026: lượt một 6 trên 10 (sửa bảng luật), lượt hai với AI khác và mười ngành mới 9 trên 10; câu sai được sửa và đưa vào bộ kiểm lỗi quay lại.
 - Dữ liệu khách chỉ nằm ở `~/Documents/1-career/solution-designer/data/` (ngoài repo), tệp quyền đọc chỉ chủ máy; nhật ký máy chủ chỉ có thời gian, phương thức, tên tuyến cố định, mã trả về.
 - Khởi động lại máy, trang tự chạy lại không cần thao tác.
+- `python3 -I skills/interface-design/scripts/check-vietnamese-line-height.py automation/solution-designer/index.html` báo 0 vi phạm; ảnh chụp máy tính và điện thoại không có tiêu đề chồng dấu.
 
 ## Kiểm gì
 
 - `curl -s http://127.0.0.1:8794/health` trả `ok`; `launchctl list | grep solution-designer` thấy lịch.
 - Nhật ký: `~/Library/Logs/solution-designer.log`.
-- Bảo vệ trong `server.py` giống trang Từ trường số (thời hạn mỗi kết nối, trần kết nối, giới hạn số yêu cầu mỗi phút theo địa chỉ), thêm: 3 lần gửi thông tin mỗi phút mỗi địa chỉ, trần 200 lần gửi thông tin mỗi ngày, phần thân tối đa 8192 byte, tệp dữ liệu khách tối đa khoảng 5 MB; chỉ nhận yêu cầu gửi kiểu `application/json` với tên máy và nguồn gửi nằm trong danh sách cho phép (chặn trang khác gửi thay trình duyệt khách); bỏ ký tự điều khiển, ký tự tách dòng ngầm và ký tự đổi hướng chữ; tệp dữ liệu ghi toàn ký tự ASCII, thư mục dữ liệu quyền 700, tệp quyền 600. Tác tử phụ soát bảo mật 06/12/2026: không có lỗi nặng; bốn lỗi mức vừa và bốn lỗi mức nhẹ đã sửa trong mã hoặc ghi thành điều kiện ở bước "Mở ra ngoài".
+- Bảo vệ trong `server.py` giống trang Từ trường số (thời hạn mỗi kết nối, trần kết nối, giới hạn số yêu cầu mỗi phút theo địa chỉ), thêm: 3 lần gửi thông tin mỗi phút mỗi địa chỉ, trần 200 lần gửi thông tin mỗi ngày, phần thân tối đa 12288 byte, tệp dữ liệu khách tối đa khoảng 5 MB; chỉ nhận yêu cầu gửi kiểu `application/json` với tên máy và nguồn gửi nằm trong danh sách cho phép (chặn trang khác gửi thay trình duyệt khách); bỏ ký tự điều khiển, ký tự tách dòng ngầm và ký tự đổi hướng chữ; tệp dữ liệu ghi toàn ký tự ASCII, thư mục dữ liệu quyền 700, tệp quyền 600. Tác tử phụ soát bảo mật 06/12/2026: không có lỗi nặng; bốn lỗi mức vừa và bốn lỗi mức nhẹ đã sửa trong mã hoặc ghi thành điều kiện ở bước "Mở ra ngoài".
 
 ## Gỡ
 
