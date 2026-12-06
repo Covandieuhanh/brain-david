@@ -50,3 +50,4 @@ frozenset zu
 plutil xxxxxx
 # Tên ngoài trong automation/image-tools/identity-template/base.css: tên miền tải phông của Google (fonts.googleapis.com).
 googleapis
+posix

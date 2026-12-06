@@ -64,6 +64,7 @@ David duyệt 06/12/2026 ("Duyệt"), thêm yêu cầu cùng ngày: "cần làm 
 
 - Đổi tên giải pháp, câu chữ công khai, hay mở trang ra Internet: David duyệt trước.
 - Liên hệ khách đã để lại thông tin là việc liên quan tới người khác: AI chỉ soạn sẵn câu, David tự liên hệ.
+- Lượt soát độc lập cần cho mọi lần sửa mã, sửa luật trong `rules.json`, sửa câu chữ của trang hay làm trang mới cùng loại; chỉ cài lại, chỉ kiểm, chỉ xem khách để lại thông tin hay chỉ chạy trên máy chủ Windows thì không cần.
 - Trên trang không có chữ "AI", không có tên công ty phần mềm, không có tên ngành cụ thể (tên ngành chỉ nằm trong `test-samples.json` để kiểm).
 
 ## Câu chữ trên trang

@@ -81,7 +81,7 @@
     "{REPO}/skills/video-production/shared-rules.md",
     "{REPO}/skills/video-production/edit-video-by-style/references/common-errors.md"
    ],
-   "note": "đường dẫn phiếu học skills/video-production/layout-design/reference-sources/<tên nguồn>-<ngày>.md · điểm cần chọn: \"đã chọn X vì Y\" theo tiêu chí của skill · điểm liên quan tới màu chủ đạo, chữ ký nhận diện (nếu có) chờ điểm duyệt thông tin về David · đã báo David"
+   "note": "đường dẫn phiếu học skills/video-production/layout-design/reference-sources/<tên nguồn>-<ngày>.md · điểm cần chọn: \"đã chọn X vì Y\" theo tiêu chí của skill · điểm liên quan tới màu chủ đạo, chữ ký nhận diện (nếu có) chờ điểm duyệt thông tin về David · đã báo David · nguồn dựng của từng hiệu ứng: chạy mẫu gốc (tác giả công bố clip, đặc tả hoặc template) hay dựng theo khung hình (chỉ có video); dựng theo khung hình thì ghi phần chưa đối chiếu được"
   },
   {
    "id": "david-profile-approval",

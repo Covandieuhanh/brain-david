@@ -148,7 +148,7 @@
    ],
    "recheck": true,
    "applies_from": 1796562473,
-   "skippable_when": "việc không sửa mã, luật hay câu chữ của trang và không làm trang mới cùng loại (chỉ xem khách để lại thông tin, chỉ cài lại hoặc chỉ kiểm)"
+   "skippable_when": "việc không sửa mã, luật hay câu chữ của trang và không làm trang mới cùng loại (chỉ xem khách để lại thông tin, chỉ cài lại, chỉ kiểm hoặc chỉ chạy trên máy chủ Windows)"
   },
   {
    "id": "deliver",

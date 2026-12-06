@@ -36,7 +36,7 @@ Viết thành quy trình ngày 06/12/2026 từ lần làm có phiếu chấm đ�
 
 - Không có điểm duyệt kế hoạch bốn phần.
 - Điểm chặn gửi tin, tài khoản và xoá: lập kênh, đổi tên định danh, tải ảnh và mô tả lên kênh là thao tác tài khoản, David tự làm hoặc AI hỏi trước từng lần.
-- Tên kênh, màu chủ đạo và chữ ký nhận diện qua điểm duyệt thông tin về David.
+- Tên kênh, màu chủ đạo và chữ ký nhận diện qua điểm duyệt thông tin về David trước khi dựng ảnh đại diện và ảnh bìa, để ảnh dựng một lần theo đúng giá trị David đã duyệt.
 
 ## Tiêu chí nghiệm thu
 

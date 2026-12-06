@@ -27,7 +27,7 @@ Viết thành quy trình ngày 06/12/2026 từ lần làm có phiếu chấm đ�
 5. **Claude tổng hợp:** kết luận chính; nỗi đau chia theo nhóm; nỗi đau có số liệu; điều khách thật sự muốn mua; lý do chưa mua dù thấy hay; đối chiếu từng mục của tài liệu sản phẩm với nỗi đau (mục nào trả lời được, mục nào còn thiếu giá, ví dụ khách, con số kết quả); câu hỏi chẩn đoán cho buổi đầu, hỏi về việc đã xảy ra, không hỏi ý kiến; đề xuất đổi tài liệu và cách bán.
 6. **Cân đối với khách thật David đã gặp:** mỗi đầu mối một dòng: giả thuyết nỗi đau theo ngành, năng lực có sẵn, việc thử nhỏ đầu tiên, một chỉ số chính, câu hỏi để xác nhận. Ghi rõ điểm nào đã chắc, điểm nào còn là giả thuyết.
 7. **Giao Codex soát** (`bash automation/ai-team/codex-review.sh`, chỉ đọc; Codex hết hạn mức thì giao một tác tử Claude độc lập): yêu cầu chỉ ra nhận định thiếu căn cứ, số liệu không có nguồn, câu của vai giả lập bị viết như lời khách thật. Claude kiểm từng phát hiện, sửa, lặp tới khi lượt soát mới nhất trả "Đạt".
-8. **Ghi mục "Việc chờ David quyết"** ở cuối bản tổng hợp (đổi tài liệu bán, đổi giá, chọn khách thử), rồi giao David kèm phiếu chấm ba phạm trù.
+8. **Ghi mục "Việc chờ David quyết"** ở cuối bản tổng hợp (đổi tài liệu bán, đổi giá, chọn khách thử), rồi giao David kèm phiếu chấm ba phạm trù. Mục này viết sau lượt soát độc lập và chỉ liệt kê điểm cần David quyết từ bản đã soát, không thêm nhận định hay số liệu mới, nên không cần soát lại; cần thêm nhận định mới thì quay lại lượt soát độc lập.
 
 ## Điểm duyệt
 

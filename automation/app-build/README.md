@@ -17,7 +17,7 @@ Câu David mô tả lõi của ứng dụng; các luật trong bộ não liên q
 ## Các bước
 
 1. **Chốt lõi bằng lời David.** Viết lại lõi thành một danh sách luật đánh số, mỗi luật một câu. Chỉ đưa vào điều David đã nói; điều bộ não có mà David không nhắc trong yêu cầu này thì ghi vào mục "có thể thêm sau", không xây. Màn hình ngoài lõi chỉ được có đăng nhập, đăng ký, danh sách người và đổi mật khẩu.
-2. **Mở trang theo dõi tiến độ chạy trên máy** để David xem trong lúc làm (`progress-viewer.py` của dự án mẫu).
+2. **Mở trang theo dõi tiến độ chạy trên máy** để David xem trong lúc làm (`python3 -I automation/app-build/progress-viewer.py <thư mục dự án> [cổng, mặc định 8791]`; cổng bận thì trang tự thử 20 cổng kế tiếp và in địa chỉ đã mở; trang chỉ nghe 127.0.0.1, đọc phiếu việc và tệp Markdown của dự án, tự làm mới sau 10 giây).
 3. **Chụp sản phẩm thật của hình mẫu** và ghi điều học được về bố cục.
 4. **Viết mã thành bốn lớp:** dữ liệu, luật, máy chủ, giao diện. Mọi thay đổi dữ liệu đi qua lớp luật; lớp luật kiểm quyền và trạng thái rồi mới ghi. Dùng Python thư viện chuẩn và SQLite, không cài thêm gói. Mọi bảng có cột công ty và mọi truy vấn lọc theo công ty của người đang đăng nhập.
 5. **Bảo mật nền:** mật khẩu băm có muối riêng; phiên trong cookie HttpOnly, SameSite=Lax; mọi biểu mẫu có mã chống giả mạo yêu cầu; mọi chữ người dùng nhập được thoát ký tự trước khi đưa vào trang; chỉ yêu cầu ghi mới mở giao dịch.

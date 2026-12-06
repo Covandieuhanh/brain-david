@@ -100,7 +100,7 @@
   {
    "id": "david-decision-list",
    "name": "Ghi mục \"Việc chờ David quyết\" ở cuối bản tổng hợp: đổi tài liệu bán, đổi giá, chọn khách thử",
-   "note": "danh sách việc chờ David quyết · AI không tự đổi tài liệu bán, giá hay tên gói"
+   "note": "danh sách việc chờ David quyết · AI không tự đổi tài liệu bán, giá hay tên gói · mục này không thêm nhận định hay số liệu mới so với bản đã soát (có thêm thì quay lại lượt soát độc lập)"
   },
   {
    "id": "deliver",

@@ -3,7 +3,7 @@
  "name": "Đóng một cách làm việc đang vận hành thành sản phẩm bán cho chủ doanh nghiệp: kiểm thị trường trước khi viết phần mềm",
  "process": "automation/sales-package/README.md",
  "skill": "automation/sales-package",
- "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần khi David đã giao việc đóng gói. Giá báo khách, tên sản phẩm, công cụ chạy bản thử do David chốt; AI chỉ đưa công thức và phương án, giá chưa chốt ghi \"chưa định giá\". AI không liên hệ hay phỏng vấn khách, chỉ soạn câu; David tự hỏi. Không viết phần mềm trước khi có khách đồng ý giờ giữ chỗ, trừ khi David nói rõ dựng phần mềm luôn. Sản phẩm của công ty ghi vào bộ não Veltrix, sản phẩm cá nhân của David ghi vào bộ não này. Viết quy tắc đo duy nhất trước khi viết thước đo.",
+ "reminder": "Việc đã có quy trình nên không có điểm duyệt kế hoạch bốn phần khi David đã giao việc đóng gói. Giá báo khách, tên sản phẩm, công cụ chạy bản thử do David chốt; AI chỉ đưa công thức và phương án, giá chưa chốt ghi \"chưa định giá\". AI không liên hệ hay phỏng vấn khách, chỉ soạn câu; David tự hỏi. Không viết phần mềm trước khi có khách đồng ý giờ giữ chỗ, trừ khi David nói rõ dựng phần mềm luôn. Sản phẩm của công ty ghi vào bộ não Veltrix, sản phẩm cá nhân của David ghi vào bộ não này. Viết quy tắc đo duy nhất trước khi viết cách đo của từng thước đo.",
  "outputs": [],
  "steps": [
   {
@@ -68,11 +68,11 @@
   {
    "id": "write-general-process",
    "name": "Viết lõi sản phẩm: quy trình chung bỏ hết chi tiết riêng của David và tên người, ghi nguồn gốc của từng phần và ba thước đo của bản thử",
-   "note": "tệp lõi · đã chạy grep -n \"David\" <tệp lõi> không còn tên riêng ngoài dòng nguồn gốc · ba thước đo của bản thử"
+   "note": "tệp lõi · đã chạy grep -n \"David\" <tệp lõi> không còn tên riêng ngoài dòng nguồn gốc · ba thước đo của bản thử · ở bước này chỉ ghi tên ba thước đo, cách đo viết sau quy tắc đo duy nhất"
   },
   {
    "id": "measure-rule",
-   "name": "Viết một quy tắc đo duy nhất trước khi viết thước đo: mốc chốt của mỗi phiếu, đơn vị đếm, bảng phân loại hành động, thời điểm khoá số liệu, cách tính mốc thời gian (ngày nhận phí → tuần ghi mốc → các tuần của gói)",
+   "name": "Viết một quy tắc đo duy nhất trước khi viết cách đo của từng thước đo: mốc chốt của mỗi phiếu, đơn vị đếm, bảng phân loại hành động, thời điểm khoá số liệu, cách tính mốc thời gian (ngày nhận phí → tuần ghi mốc → các tuần của gói)",
    "note": "đủ năm phần của quy tắc đo · quy tắc đo nằm ở tệp nào · mọi thước đo dẫn về đúng quy tắc này"
   },
   {
@@ -140,7 +140,7 @@
   {
    "id": "write-project-readme",
    "name": "Ghi README.md của dự án: bảng tệp, việc tiếp theo theo thứ tự, việc của David (chốt công cụ, đơn giá, tự phỏng vấn khách)",
-   "note": "đường dẫn README.md của dự án · việc của David: chốt công cụ chạy bản thử, đơn giá, tên sản phẩm, tự phỏng vấn khách"
+   "note": "đường dẫn README.md của dự án · việc của David: chốt công cụ chạy bản thử, đơn giá, tên sản phẩm, tự phỏng vấn khách · README không thêm nội dung bán mới so với bản đã soát (có thêm thì quay lại lượt soát độc lập)"
   },
   {
    "id": "deliver",

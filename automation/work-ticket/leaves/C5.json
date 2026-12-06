@@ -64,7 +64,8 @@
   {
    "id": "progress-viewer",
    "name": "Mở trang theo dõi tiến độ chạy trên máy để David xem trong lúc làm",
-   "note": "địa chỉ trang theo dõi tiến độ · dùng progress-viewer.py của dự án mẫu (~/Documents/1-career/four-steps-work hoặc ~/Documents/1-career/operations-system)"
+   "note": "lệnh đã chạy: python3 -I automation/app-build/progress-viewer.py <thư mục dự án> [cổng] · địa chỉ trang theo dõi tiến độ (chỉ 127.0.0.1)",
+   "command": "python3 -I {REPO}/automation/app-build/progress-viewer.py {PROJECT}"
   },
   {
    "id": "study-role-models",
