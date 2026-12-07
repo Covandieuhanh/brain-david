@@ -1,5 +1,7 @@
 # brain-david — bộ não dùng chung của David Trần
 
+> **ĐÃ LƯU TRỮ (07/12/2026).** David Cường đã chuyển hẳn sang bộ não mới. Bộ não này không chạy, không ghi thêm, không xoá.  Bộ não mới: https://github.com/Covandieuhanh/davidcuong (thư mục `~/Documents/davidcuong`).
+
 Một repo công khai duy nhất giữ toàn bộ bộ não: luật, hồ sơ, skill, script, mẫu, và cả bot Telegram, lịch tự chạy của Mac chính ([bản đồ Mac chính](maps/main-mac.md)). Bất kỳ AI nào, tài khoản nào đọc xong cũng nhận đúng vai trò, đúng cách làm việc với David và biết việc đang làm chưa xong.
 
 **GitHub là bản gốc của bộ não.** Có gì mới cho skill hoặc bộ não thì AI đẩy lên GitHub ngay. Bộ não có đủ mọi dữ liệu dùng chung: hồ sơ, luật, bộ nhớ, skill, mẫu, biểu mẫu, tài liệu tham khảo, việc làm chưa xong. Chỉ **sản phẩm** (video, bài viết, bài đăng… làm ra từ bộ não) ở lại máy và tài khoản đã làm ra nó.
